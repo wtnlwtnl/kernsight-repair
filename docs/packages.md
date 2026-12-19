@@ -114,3 +114,47 @@ To resume an interrupted run on the same machine use --resume. Each completed
 episode has a separate gzip log. Do not mix output directories across machines
 or use the option to discard unfavourable cases. Run the archived data check
 from a fresh clone with --verify --out results/packages.
+
+## Observed outcomes
+
+The full run took 5,416 seconds, including interpreter startup. Only test
+body time enters the gate. All 20 cases are in [the ledger](../results/packages/packages.json).
+The frozen test was executable on 19 pairs. The expected incompatibility at
+25205 prevents a measurement. Ten switches triggered an eligible alarm and
+none triggered early. Seven local changes passed screen and audit. None of
+the 19 unchanged comparisons passed the screen. Report 7/20 across planned
+cases, 7/19 across executable pairs, and 7/10 conditional on an alarm.
+
+| Cohort | Scheduled | Executable | Cumulative / current hot / self / churn hits | Uniform expected hits | Timely alarms | Retained |
+|---|---:|---:|---:|---:|---:|---:|
+| All | 20 | 19 | 15 / 15 / 12 / 10 | 9.91 | 10 | 7 |
+| Multiple files | 14 | 13 | 9 / 9 / 6 / 4 | 3.91 | 8 | 5 |
+| Has an extra unlabelled file | 13 | 12 | 8 / 8 / 5 / 3 | 2.91 | 7 | 4 |
+
+The ranking counts use all available profiles, including those collected
+only for diagnostics after a miss. There was one first-place tie under
+self time, resolved lexically, and none under other scores. The cumulative
+rule and the current hot spot have equal hit counts, disagreeing on 26036
+and 27666. Only eight of the 20 scheduled cases both raise an eligible alarm
+and put a labelled file first with the proposed ranking. Of these, six
+also retain an intervention. The union-of-labelled-files target is generous
+for multi-file patches.
+
+Two single-module restorations survive both batches. In 26935 the policy
+undoes one of 13 changed production modules with 42.1% median audit gain.
+In 14278 it undoes one of eight with 78.1% gain. The full snapshot also
+passes in both. Five other cases need or receive the full version. On the
+same measured releases the policy succeeds on the same seven pairs as the
+whole-release option, touching **39 vs 58** changed production Python files
+summed across those seven cases. This measures scope, not the customer value
+of preserved changes or a guarantee about their semantics. Timings for the
+two options are separate draws from the same request protocol.
+
+In 25614 the proposed module is one of seven labelled files, yet restoring
+it saves 1.5% on audit compared with 53.0% for the release. In 14331 the
+labelled file is eighth among 25 and the entire version succeeds. In 25852
+the whole package reaches five screen wins and ten audit wins. Reading the
+unseen second batch to rescue this case would violate the protocol. The
+published timing rows pass both margin counts for ten SymPy tasks, seven
+of which also pass locally. Task, machine, warm-up and pairing differences
+preclude a direct reproduction claim.

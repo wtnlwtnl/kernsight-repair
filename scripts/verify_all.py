@@ -15,7 +15,12 @@ import pandas as pd
 from kernsight.metrics import paired_bootstrap
 
 ROOT = Path(__file__).resolve().parents[1]
-REPLAY = {"jobs": "replay_jobs", "factorial": "factorial", "published": "published_timings"}
+REPLAY = {
+    "jobs": "replay_jobs",
+    "factorial": "factorial",
+    "published": "published_timings",
+    "packages": "replay_packages",
+}
 
 
 def same(got, expected, key="result"):
