@@ -41,12 +41,23 @@ def main(argv=None):
         default=Path("runs/shift"),
         help="Only trusted local output from shift --save-models. Pickles can execute code.",
     )
+    p = commands.add_parser(
+        "traces", help="diagnose Nezha at known incident times with call residuals"
+    )
+    p.add_argument("--data", type=Path, default=Path("data/nezha"))
+    p.add_argument("--calls", type=Path, default=Path("data/nezha-traces"))
+    p.add_argument("--out", type=Path, default=Path("runs/traces"))
     p = commands.add_parser("repair", help="run reversible local interventions and controls")
     p.add_argument("--out", type=Path, default=Path("runs/repair"))
     p.add_argument("--repeats", type=int, default=1, help="repetitions per scenario")
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task == "traces":
+        from . import traces
+
+        traces.run(args.data, args.calls, args.out)
+        return
     if args.task == "repair":
         from . import replay
 
