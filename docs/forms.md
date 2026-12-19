@@ -98,3 +98,49 @@ the original 23 probes too. Use these as a separate challenge after the
 scheduled tests. Time does not establish output preservation. Any observed
 counterexample prevents recommending the shortcut unconditionally.
 All outcomes are evidence on these snapshots and inputs alone.
+
+## Results with the fixed limit
+
+[Timings and outcomes](../results/forms/forms.json) and
+[per-test evidence](../results/forms/forms.json.gz) reconstruct offline
+with `python scripts/forms_trial.py --out results/forms --verify`.
+
+|Interval / edit|Retained stable passes|Failures|Errors|Missing|Changed tests affected|
+|---|---:|---:|---:|---:|---:|
+|78380 earlier package|872 / 887|11|4|0|7|
+|85099 earlier package|setup stopped|unknown|unknown|1,436|unknown|
+|85099 list setter|1,401 / 1,436|2|10|23|10|
+|85099 L, P, LP each|1,436 / 1,436|0|0|0|0|
+
+The 78380 release had 887 reproducible passes across the two seeds,
+6 existing errors and 11 skips. The other release had 1,436 passes and
+11 skips. Of the stable passes, respectively 25 and 21 were added or
+modified test methods. There were no unstable reference identifiers.
+The first reversion lost 15 passes in seven modules, consistent with
+the original output warning. The more instructive failure is the second
+reversion. All 23 original probes matched, yet system checks stopped
+both test sessions before any witnesses could run. Five problems were
+reported, including fields.E005 on choices. The raw summary calls
+these 1,436 unavailable witnesses "lost" for the veto. No inference
+of 1,436 failures is warranted.
+
+The list setter alone left 35 passes unverified in five modules. Both
+it and the earlier package changed observations for mappings, nested
+values, callables and nested callables. None of L, P and LP changed
+any of 23 probes or 14 additional examples.
+
+|Session|Decision|Same request hits L / P / LP|Changed menu hits L / P / LP|L / P / LP median paired time ratios, same request|
+|---|---|---|---|---|
+|Primary|no nominee|5 / 9 / 5|15 / 15 / 16|0.658 / 0.572 / 0.582|
+|Replication 1|no nominee|11 / 14 / 13|15 / 18 / 19|0.650 / 0.588 / 0.575|
+|Replication 2|L retained|16 / 15 / 13|20 / 19 / 19|0.640 / 0.591 / 0.594|
+
+Each entry in the two middle columns has denominator 20. L had
+12/13 fresh witnesses in the third session. In the first session LP
+met the target twice in the pilot but lacked joint support. The
+absolute limit was 487.14 microseconds per call, at seven calls per
+sample. Median installed-version time on identical held requests
+ranged from 626 to 978 microseconds across sessions. Paired ratios
+varied less than absolute latency. These results support an efficiency
+gain and show that this implementation cannot reliably guarantee an
+absolute target in this setting. Retain the primary abstention.

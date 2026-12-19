@@ -337,6 +337,7 @@ def main():
         ("paired_study", "--root", root),
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
+        ("forms_trial", "--out", root / "forms", "--django", root / "django", "--verify"),
         ("package_panel", "--out", root / "packages", "--verify"),
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
