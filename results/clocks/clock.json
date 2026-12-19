@@ -1,0 +1,556 @@
+{
+  "archived": {
+    "group": {
+      "methods": {
+        "D": {
+          "issued": 1421,
+          "early": 152,
+          "timely": 1269,
+          "at_zero": 28,
+          "n": 1422,
+          "credit_zero": 1.0,
+          "inclusive": 0.5140646976090014,
+          "strict": 0.5133614627285513,
+          "complete": 0.5126582278481012
+        },
+        "D1": {
+          "issued": 1421,
+          "early": 970,
+          "timely": 450,
+          "at_zero": 833,
+          "n": 1422,
+          "credit_zero": 75.0,
+          "inclusive": 0.23277074542897327,
+          "strict": 0.180028129395218,
+          "complete": 0.15330520393811534
+        },
+        "F": {
+          "issued": 1421,
+          "early": 151,
+          "timely": 1270,
+          "at_zero": 10,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.45639943741209565,
+          "strict": 0.45639943741209565,
+          "complete": 0.45569620253164556
+        },
+        "M": {
+          "issued": 1421,
+          "early": 166,
+          "timely": 1253,
+          "at_zero": 12,
+          "n": 1422,
+          "credit_zero": 1.0,
+          "inclusive": 0.44233473980309423,
+          "strict": 0.44163150492264414,
+          "complete": 0.44163150492264414
+        },
+        "iqr": {
+          "issued": 844,
+          "early": 140,
+          "timely": 642,
+          "at_zero": 5,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.18424753867791843,
+          "strict": 0.18424753867791843,
+          "complete": 0.18424753867791843
+        },
+        "p90": {
+          "issued": 846,
+          "early": 141,
+          "timely": 660,
+          "at_zero": 10,
+          "n": 1422,
+          "credit_zero": 1.0,
+          "inclusive": 0.05555555555555555,
+          "strict": 0.05485232067510549,
+          "complete": 0.05485232067510549
+        },
+        "page": {
+          "issued": 1306,
+          "early": 158,
+          "timely": 1061,
+          "at_zero": 25,
+          "n": 1422,
+          "credit_zero": 2.0,
+          "inclusive": 0.3538677918424754,
+          "strict": 0.35246132208157527,
+          "complete": 0.35246132208157527
+        },
+        "peak": {
+          "issued": 699,
+          "early": 146,
+          "timely": 516,
+          "at_zero": 7,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.17053445850914206,
+          "strict": 0.17053445850914206,
+          "complete": 0.17053445850914206
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.056962025316455694,
+          "gains": 187,
+          "losses": 106,
+          "ci95": [
+            0.008485612386123406,
+            0.09625736197427373
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "strict-D-D1": {
+          "delta": 0.3333333333333333,
+          "gains": 513,
+          "losses": 39,
+          "ci95": [
+            0.2302429245610658,
+            0.43982286146858435
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-F": {
+          "delta": 0.056962025316455694,
+          "gains": 187,
+          "losses": 106,
+          "ci95": [
+            0.008485612386123406,
+            0.09625736197427373
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-D1": {
+          "delta": 0.3593530239099859,
+          "gains": 538,
+          "losses": 27,
+          "ci95": [
+            0.2485219389353374,
+            0.4709856187307878
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "time": {
+      "methods": {
+        "D": {
+          "issued": 427,
+          "early": 54,
+          "timely": 373,
+          "at_zero": 4,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.5245901639344263,
+          "strict": 0.5245901639344263,
+          "complete": 0.5245901639344263
+        },
+        "D1": {
+          "issued": 427,
+          "early": 380,
+          "timely": 47,
+          "at_zero": 292,
+          "n": 427,
+          "credit_zero": 22.0,
+          "inclusive": 0.0702576112412178,
+          "strict": 0.01873536299765808,
+          "complete": 0.0
+        },
+        "F": {
+          "issued": 427,
+          "early": 69,
+          "timely": 358,
+          "at_zero": 4,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.45550351288056207,
+          "strict": 0.45550351288056207,
+          "complete": 0.4531615925058548
+        },
+        "M": {
+          "issued": 427,
+          "early": 63,
+          "timely": 364,
+          "at_zero": 3,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.4566744730679157,
+          "strict": 0.4566744730679157,
+          "complete": 0.45433255269320844
+        },
+        "iqr": {
+          "issued": 301,
+          "early": 85,
+          "timely": 201,
+          "at_zero": 3,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.16978922716627634,
+          "strict": 0.16978922716627634,
+          "complete": 0.16978922716627634
+        },
+        "p90": {
+          "issued": 387,
+          "early": 222,
+          "timely": 155,
+          "at_zero": 7,
+          "n": 427,
+          "credit_zero": 1.0,
+          "inclusive": 0.0351288056206089,
+          "strict": 0.03278688524590164,
+          "complete": 0.03278688524590164
+        },
+        "page": {
+          "issued": 420,
+          "early": 107,
+          "timely": 302,
+          "at_zero": 11,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.3660031225604996,
+          "strict": 0.3660031225604996,
+          "complete": 0.3660031225604996
+        },
+        "peak": {
+          "issued": 306,
+          "early": 69,
+          "timely": 223,
+          "at_zero": 2,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.209992193598751,
+          "strict": 0.209992193598751,
+          "complete": 0.209992193598751
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.06908665105386416,
+          "gains": 58,
+          "losses": 29
+        },
+        "strict-D-D1": {
+          "delta": 0.5058548009367682,
+          "gains": 216,
+          "losses": 0
+        },
+        "complete-D-F": {
+          "delta": 0.07142857142857142,
+          "gains": 58,
+          "losses": 28
+        },
+        "complete-D-D1": {
+          "delta": 0.5245901639344263,
+          "gains": 224,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "strict": {
+    "group": {
+      "methods": {
+        "D": {
+          "issued": 1417,
+          "early": 125,
+          "timely": 1292,
+          "at_zero": 3,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.5928270042194093,
+          "strict": 0.5928270042194093,
+          "complete": 0.5921237693389592
+        },
+        "D1": {
+          "issued": 1416,
+          "early": 132,
+          "timely": 1284,
+          "at_zero": 5,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.6128691983122363,
+          "strict": 0.6128691983122363,
+          "complete": 0.6121659634317862
+        },
+        "F": {
+          "issued": 1415,
+          "early": 133,
+          "timely": 1282,
+          "at_zero": 5,
+          "n": 1422,
+          "credit_zero": 0.0,
+          "inclusive": 0.530239099859353,
+          "strict": 0.530239099859353,
+          "complete": 0.5295358649789029
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.06258790436005626,
+          "gains": 197,
+          "losses": 108,
+          "ci95": [
+            0.007709974332276427,
+            0.1103261653546552
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "strict-D-D1": {
+          "delta": -0.020042194092827006,
+          "gains": 101,
+          "losses": 130,
+          "ci95": [
+            -0.05155902264275561,
+            0.0026806845414157976
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-F": {
+          "delta": 0.06258790436005626,
+          "gains": 197,
+          "losses": 108,
+          "ci95": [
+            0.007709974332276427,
+            0.1103261653546552
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-D1": {
+          "delta": -0.020042194092827006,
+          "gains": 101,
+          "losses": 130,
+          "ci95": [
+            -0.05155902264275561,
+            0.0026806845414157976
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "time": {
+      "methods": {
+        "D": {
+          "issued": 427,
+          "early": 52,
+          "timely": 375,
+          "at_zero": 2,
+          "n": 427,
+          "credit_zero": 2.0,
+          "inclusive": 0.6065573770491803,
+          "strict": 0.6018735362997658,
+          "complete": 0.6018735362997658
+        },
+        "D1": {
+          "issued": 427,
+          "early": 90,
+          "timely": 337,
+          "at_zero": 19,
+          "n": 427,
+          "credit_zero": 2.0,
+          "inclusive": 0.5550351288056206,
+          "strict": 0.550351288056206,
+          "complete": 0.550351288056206
+        },
+        "F": {
+          "issued": 424,
+          "early": 49,
+          "timely": 375,
+          "at_zero": 1,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.550351288056206,
+          "strict": 0.550351288056206,
+          "complete": 0.5480093676814989
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.05152224824355972,
+          "gains": 62,
+          "losses": 40
+        },
+        "strict-D-D1": {
+          "delta": 0.05152224824355972,
+          "gains": 57,
+          "losses": 35
+        },
+        "complete-D-F": {
+          "delta": 0.053864168618266976,
+          "gains": 62,
+          "losses": 39
+        },
+        "complete-D-D1": {
+          "delta": 0.05152224824355972,
+          "gains": 57,
+          "losses": 35
+        }
+      }
+    }
+  },
+  "shift": {
+    "group": {
+      "methods": {
+        "D": {
+          "issued": 1395,
+          "early": 117,
+          "timely": 1277,
+          "at_zero": 39,
+          "n": 1422,
+          "credit_zero": 6.0,
+          "inclusive": 0.6082981715893109,
+          "strict": 0.6040787623066104,
+          "complete": 0.6019690576652602
+        },
+        "D1": {
+          "issued": 1389,
+          "early": 127,
+          "timely": 1260,
+          "at_zero": 41,
+          "n": 1422,
+          "credit_zero": 2.0,
+          "inclusive": 0.6146272855133614,
+          "strict": 0.6132208157524613,
+          "complete": 0.6104078762306611
+        },
+        "F": {
+          "issued": 1401,
+          "early": 144,
+          "timely": 1252,
+          "at_zero": 57,
+          "n": 1422,
+          "credit_zero": 8.0,
+          "inclusive": 0.5365682137834037,
+          "strict": 0.5309423347398031,
+          "complete": 0.5267229254571026
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.07313642756680731,
+          "gains": 216,
+          "losses": 112,
+          "ci95": [
+            0.012551595843309874,
+            0.1326202804021114
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "strict-D-D1": {
+          "delta": -0.009142053445850914,
+          "gains": 110,
+          "losses": 123,
+          "ci95": [
+            -0.03263906786941581,
+            0.014861993591832275
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-F": {
+          "delta": 0.07524613220815753,
+          "gains": 217,
+          "losses": 110,
+          "ci95": [
+            0.015910652993413564,
+            0.1340461219495615
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        },
+        "complete-D-D1": {
+          "delta": -0.008438818565400843,
+          "gains": 111,
+          "losses": 123,
+          "ci95": [
+            -0.03205941467741009,
+            0.01566858134036336
+          ],
+          "clusters": 25,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "time": {
+      "methods": {
+        "D": {
+          "issued": 426,
+          "early": 86,
+          "timely": 338,
+          "at_zero": 21,
+          "n": 427,
+          "credit_zero": 1.0,
+          "inclusive": 0.5807962529274004,
+          "strict": 0.5784543325526932,
+          "complete": 0.5784543325526932
+        },
+        "D1": {
+          "issued": 427,
+          "early": 80,
+          "timely": 347,
+          "at_zero": 24,
+          "n": 427,
+          "credit_zero": 0.0,
+          "inclusive": 0.5620608899297423,
+          "strict": 0.5620608899297423,
+          "complete": 0.5620608899297423
+        },
+        "F": {
+          "issued": 427,
+          "early": 97,
+          "timely": 329,
+          "at_zero": 29,
+          "n": 427,
+          "credit_zero": 5.0,
+          "inclusive": 0.48711943793911006,
+          "strict": 0.47540983606557374,
+          "complete": 0.4707259953161593
+        }
+      },
+      "paired": {
+        "strict-D-F": {
+          "delta": 0.10304449648711944,
+          "gains": 84,
+          "losses": 40
+        },
+        "strict-D-D1": {
+          "delta": 0.01639344262295082,
+          "gains": 39,
+          "losses": 32
+        },
+        "complete-D-F": {
+          "delta": 0.10772833723653395,
+          "gains": 85,
+          "losses": 39
+        },
+        "complete-D-D1": {
+          "delta": 0.01639344262295082,
+          "gains": 39,
+          "losses": 32
+        }
+      }
+    }
+  }
+}

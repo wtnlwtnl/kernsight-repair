@@ -331,6 +331,7 @@ def main():
     steps = [
         ("study", "--results", root),
         ("propagation_audit", "--root", root, "--verify"),
+        ("clock_study", "--root", root, "--verify"),
         ("paired_study", "--root", root),
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
