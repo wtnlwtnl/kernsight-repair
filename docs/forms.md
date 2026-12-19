@@ -144,3 +144,14 @@ ranged from 626 to 978 microseconds across sessions. Paired ratios
 varied less than absolute latency. These results support an efficiency
 gain and show that this implementation cannot reliably guarantee an
 absolute target in this setting. Retain the primary abstention.
+
+### Investigating missing outcomes
+
+The failed startup and variability above motivate two post hoc checks.
+Run the installed tests under each label separately, on the installed
+package, the earlier one and the list setter. Keep the two original hash
+seeds, assertions, source, launcher and system checks. Identify test
+identifiers that change status simply from isolation. Keep setup errors
+alongside the sets of passes. Independently count observations meeting
+each timing constraint on its own in the three original sessions.
+Neither check can reinstate any action or replace the primary comparison.
