@@ -89,3 +89,28 @@ The archive contains timings, named observations and digests, without
 redistributing upstream source. Restrict claims to isolated collection,
 the tested versions, the known registration interface and this host.
 Report all preflight adaptations, exclusions and departures here.
+
+## Implementation checks
+
+Using a development hash seed of 91023795, each of the ten source
+overlays collected the same 60 node IDs in the 20-class smoke check.
+The two project collections returned 295 and 340 IDs respectively,
+with all five alternatives in each era returning the same order.
+The smoke test inspected discovery and exit status only. It does not
+enter the evaluation. The ordinary control includes each installation's
+panel modules together. The study checks fixture name sequences as well.
+
+The [in-memory preview](../kernsight/fixture_index.py) accepts only the
+reviewed production file digests. An index stores positions rather than
+references to the named groups. A scan in registration order yields all
+positions whose key is a qualifying prefix. Concatenating the postings
+of the distinct qualifying prefixes and sorting their integer positions
+gives the same sequence, even with repeated names. These are distinct
+prefix predicates. In particular, the path components in E cannot be
+inferred by simply scanning the colons used by D. The empty key occurs
+once. A late insert in the existing parsefactories method invalidates the
+affected index. List replacement and observed shortening also rebuild it.
+The definition lookup uses the pinned ancestor predicate and bypasses
+_matchfactories. Plugins overriding that private method, replacing keys
+in place or changing the meaning of ischildnode are unsupported.
+No edits are proposed to an unrecognized file.
