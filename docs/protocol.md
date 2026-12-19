@@ -48,3 +48,25 @@ Use paired resampling of nodes in AMTrace and of fault families within applicati
 in RCAEval. Use paired comparisons within the same measured repair episode.
 Report coverage alongside any conditional accuracy. No guarantee of production
 recovery or of generalization to unseen systems follows from these experiments.
+
+## Exploratory follow-up after inspecting the first external results
+
+The frozen initial results at ba337ff show that 187 of 194 early alarms for the
+peer model come from Train Ticket. A clipped peak baseline has a calibration
+threshold at the clip bound and fires zero times. This motivates the following
+secondary analyses. They are exploratory on RCAEval, including under unchanged
+held-out splits. They do not replace or retroactively tune the original results.
+
+* Replace absolute resource levels by within-stream log ratios and compare a
+  candidate with previous extremes and its peers. Use positive unit floors so that
+  a zero baseline is finite. Compare with the same canonicalization given to
+  a Page CUSUM, a standardized peak, a rolling robust score, an unsupervised
+  multiscale scan and a level-free single-window learner. Compare every method
+  at the same source-calibrated false-alert targets.
+* Evaluate a deployment with separately available normal recordings of the
+  target application. For each test group the calibration normals must come from
+  disjoint fault families, and are never used to refit the model. Keep this
+  separate from the cold-start deployment. It is a retrospective sensitivity
+  analysis, not a chronological rollout.
+* Isolate the extra contribution of robust history in AMTrace. Reuse seed, alarms
+  and rankers from the first run for fixed-interval checks.
