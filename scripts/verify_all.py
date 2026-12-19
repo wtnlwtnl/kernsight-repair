@@ -1,0 +1,235 @@
+"""Reconstruct paper statistics offline. Does not import, run or download benchmark code."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from numbers import Real
+from pathlib import Path
+
+import pandas as pd
+
+from kernsight.metrics import paired_bootstrap
+
+ROOT = Path(__file__).resolve().parents[1]
+REPLAY = {"jobs": "replay_jobs", "factorial": "factorial", "published": "published_timings"}
+
+
+def same(got, expected, key="result"):
+    """Compare complete trees. Allow only CSV roundoff in floating point fields."""
+    if isinstance(expected, dict) and isinstance(got, dict):
+        if got.keys() != expected.keys():
+            raise ValueError(f"{key} fields changed by {got.keys() ^ expected.keys()}")
+        for k in expected:
+            same(got[k], expected[k], f"{key}.{k}")
+        return
+    if isinstance(expected, list) and isinstance(got, list) and len(expected) == len(got):
+        for i, (a, b) in enumerate(zip(got, expected)):
+            same(a, b, f"{key}[{i}]")
+        return
+    if isinstance(expected, Real) and isinstance(got, Real):
+        if math.isfinite(got) and math.isclose(got, expected, rel_tol=1e-12, abs_tol=1e-12):
+            return
+    elif got == expected:
+        return
+    raise ValueError(f"{key} expected {expected!r}, got {got!r}")
+
+
+def subset(row, expected, name):
+    same(row, {k: expected[k] for k in row}, name)
+
+
+def read(root, name):
+    return json.loads((root / (name + ".json")).read_text(encoding="utf8"))
+
+
+def units(root, name):
+    return pd.read_csv(root / "units" / (name + ".csv.gz"))
+
+
+def consistency(t, name):
+    if (
+        t.event.isna().any()
+        or t.event.duplicated().any()
+        or not t.detected.isin([True, False]).all()
+        or not t.right1.between(0, 1).all()
+        or not t.right3.between(0, 1).all()
+        or (t.right1 > t.right3).any()
+        or (t.right3 > t.detected).any()
+    ):
+        raise ValueError(f"{name} repeated, missing or invalid units")
+
+
+def host_metrics(t, stats, name):
+    consistency(t, name)
+    if not t.detected.eq(t.delay.notna()).all() or not (t.delay.dropna() >= 0).all():
+        raise ValueError(f"Invalid delay for {name}")
+    n, h, a = len(t), int(t.detected.sum()), stats["alarms"]
+    if a < h:
+        raise ValueError(f"Fewer alerts than detections for {name}")
+    primary = t.label_benchmark_recommendation.isin(["primary", "primary_weighted"])
+    metrics = {
+        "events": n,
+        "matched": h,
+        "precision": h / max(a, 1),
+        "recall": h / n,
+        "f1": 2 * h / (n + a),
+        "exact_rate": (t.delay == 0).mean(),
+        "single_min_recall": t.loc[t.length == 1, "detected"].mean(),
+        "within_one_rate": (t.delay <= 1).mean(),
+        "primary_n": primary.sum(),
+        "primary_yield1": t.loc[primary, "right1"].mean(),
+        "macro_yield1": t.groupby("root_metric").right1.mean().mean(),
+    }
+    for k in (1, 3):
+        right = t["right" + str(k)].sum()
+        metrics["yield" + str(k)] = right / n
+        metrics["hit" + str(k)] = right / h if h else None
+    subset(metrics, stats, name)
+
+
+def check_hosts(root):
+    data = units(root, "amtrace")
+    a = read(root, "amtrace")
+    base = data[data.method == "full"].reset_index(drop=True)
+    fixed = [
+        "event",
+        "host",
+        "length",
+        "root_metric",
+        "label_benchmark_recommendation",
+        "first_correct",
+        "first_hit",
+        "reported_before_end",
+        "overlap",
+        "overlap_one",
+    ]
+    same(read(root, "ablation")["full"], a["methods"]["full"], "ablation.full")
+    same(set(data.method), set(a["paired_full_minus"]) | {"full"}, "paired designs")
+    for method, t in data.groupby("method"):
+        t = t.reset_index(drop=True)
+        if not base[fixed].equals(t[fixed]) or (t.delay >= t.length).any():
+            raise ValueError(f"Inconsistent host events for {method}")
+        host_metrics(t, a["methods"][method], method)
+        if method != "full":
+            paired = {k: paired_bootstrap(base[k], t[k], base.host) for k in ["detected", "right1"]}
+            same(paired, a["paired_full_minus"][method], "contrast." + method)
+    legacy = read(root, "legacy")
+    for key, col in [
+        ("overlap", "overlap"),
+        ("overlap_one", "overlap_one"),
+        ("strict", "first_hit"),
+    ]:
+        row = legacy[key]
+        tp = base[col].sum()
+        p = row["hit_segments"] / legacy["alarms"]
+        r = tp / len(base)
+        if key != "overlap":
+            same(row["hit_segments"], tp, key + ".hit_segments")
+        subset({"p": p, "r": r, "hit_events": tp, "f1": 2 * p * r / (p + r)}, row, key)
+    subset(
+        {
+            "events": len(base),
+            "strict_correct": base.first_correct.sum(),
+            "strict_yield1": base.first_correct.mean(),
+            "correct_if_segment_finishes_within_event": base.reported_before_end.sum(),
+            "conditional_report_hit1": legacy["correct_reports"] / legacy["reports"],
+            "paired_full_minus_legacy": paired_bootstrap(
+                base.right1, base.first_correct, base.host
+            ),
+        },
+        legacy,
+        "legacy",
+    )
+    print(f"Reconstructed host outcomes for {len(base)} events across {base.host.nunique()} hosts")
+    return base
+
+
+def external(root):
+    for name in ("dejavu", "nezha"):
+        data = units(root, name)
+        doc = read(root, name)
+        keys = ["dataset", "method"] if name == "dejavu" else ["system", "clock", "method"]
+        covered = set()
+        for group, t in data.groupby(keys):
+            consistency(t, str(group))
+            dataset, method = group[0], group[-1]
+            view = "methods" if name == "dejavu" else group[1]
+            r = doc[dataset][view][method]
+            covered.add((dataset, view, method))
+            h, n, a = t.detected.sum(), len(t), r["alarms"]
+            if h > a:
+                raise ValueError("Impossible number of continuous-stream detections")
+            metrics = {
+                "events": n,
+                "hits": h,
+                "f1": 2 * h / (n + a),
+                "precision": h / max(1, a),
+                "recall": h / n,
+            }
+            for k in ("1", "3"):
+                credit = t["right" + k].sum()
+                metrics.update(
+                    {
+                        "correct" + k: credit,
+                        "yield" + k: credit / n,
+                        "hit" + k: credit / h if h else None,
+                    }
+                )
+            subset(metrics, r, ".".join(group))
+        tags = ["methods"] if name == "dejavu" else ["dev", "source", "dev_numeric"]
+        same(covered, {(d, k, m) for d, v in doc.items() for k in tags for m in v[k]}, name)
+        print(f"Checked {len(data)} method-event observations for {name}")
+    t = units(root, "traces")
+    if t.duplicated(["method", "event"]).any() or not t.groupby("event").size().eq(4).all():
+        raise ValueError("Mismatched trace attribution cases")
+    sums = {}
+    for k, by in (
+        ("all", ["method"]),
+        ("by_day", ["app", "day", "method"]),
+        ("by_type", ["app", "type", "method"]),
+        ("by_split", ["split", "network", "method"]),
+    ):
+        groups = t.groupby(by)
+        v = groups[["top1", "top3", "evidence"]].sum()
+        v["n"] = groups.size()
+        sums[k] = v.reset_index().to_dict(orient="records")
+    same(sums, read(root, "traces"), "trace attribution")
+    print(f"Checked {t.event.nunique()} trace comparisons")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--results", type=Path, default=ROOT / "results")
+    p.add_argument("--verbose", action="store_true", help="Also print the underlying study tables")
+    args = p.parse_args()
+    root = args.results.resolve(strict=True)
+    check_hosts(root)
+    external(root)
+    steps = [
+        ("study", "--results", root),
+        ("paired_study", "--root", root),
+        ("response_windows", "--results", root),
+        ("check_evidence", "--results", root),
+    ]
+    steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
+    for step, *flags in steps:
+        result = subprocess.run(
+            [sys.executable, ROOT / "scripts" / (step + ".py"), *flags],
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            text=True,
+            check=False,
+        )
+        if result.returncode or args.verbose:
+            print(result.stdout.strip())
+        result.check_returncode()
+        print(f"Verified {step}", flush=True)
+    print("Passed all offline evidence checks. No new timings, training, or raw input validation.")
+
+
+if __name__ == "__main__":
+    main()
