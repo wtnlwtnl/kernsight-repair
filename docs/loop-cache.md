@@ -106,3 +106,30 @@ To use your own independently recreated history add
 `--history runs/history`. The script checks for the recorded motivating
 failure. If that failure does not recur the premise has changed and the
 case follow-up should be reported as inapplicable to that fresh run.
+
+## What the forward alternative recovered
+
+[Trial summary](../results/loop/loop.json) and
+[222 individual measurements and checks](../results/loop/loop.json.gz).
+Median times in seconds refer to the timed summation only. The preceding
+version supplied the ceiling of 1.5151 s. The qualifying counts below
+require a valid result, that ceiling and the relative margin.
+
+|Alternative|Original calls meeting both|Installed median|Alternative median|Current tests passing|
+|---|---:|---:|---:|---:|
+|Extract and cache the condition|13/13|117.411|1.018|39/39|
+|Delete the condition update|13/13|117.411|1.126|36/39|
+|Cache the containing method|0/3|108.545|115.645|Unmeasured|
+
+Both the deletion and the extraction passed the extra 320 symbolic
+examples, including 2,880 value checks. Only the changed test panel
+separated them. The deletion lost three assertions. On the twenty
+related inputs held out from selection the extracted version met both
+timing conditions twenty times, with median 1.185 s against 135.235 s
+installed and 1.100 s on the parent. These timings are unadjusted for
+other jobs on this host. The complete study took 5,039 s on one CPU.
+
+The contrast identifies a reviewable, local forward alternative after
+a broad rollback failed compatibility. It depended on inspecting a single
+failure. A new test from the upstream fix may still expose missing
+behavior. See the [independent maintainer comparison](fixes.md).

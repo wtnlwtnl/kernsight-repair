@@ -346,6 +346,7 @@ def main():
         ("paired_study", "--root", root),
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
+        ("loop_trial", "--out", root / "loop", "--history", root / "history", "--verify"),
         ("forms_trial", "--out", root / "forms", "--django", root / "django", "--verify"),
         ("grade_external", "--source", root / "workloads", "--out", root / "workloads", "--verify"),
         (

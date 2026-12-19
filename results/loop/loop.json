@@ -1,0 +1,68 @@
+{
+  "seed": 883091,
+  "requests": 222,
+  "issue": "14240",
+  "limit_ns": 1515128557.5,
+  "original": {
+    "slice": {
+      "blocks": 13,
+      "valid_pairs": 13,
+      "wins": 13,
+      "median_original_ns": 117411287584,
+      "median_candidate_ns": 1018285973,
+      "median_paired_gain": 0.9912911062389119
+    },
+    "delete": {
+      "blocks": 13,
+      "valid_pairs": 13,
+      "wins": 13,
+      "median_original_ns": 117411287584,
+      "median_candidate_ns": 1126136853,
+      "median_paired_gain": 0.9910096371592012
+    },
+    "method": {
+      "blocks": 3,
+      "valid_pairs": 3,
+      "wins": 0,
+      "median_original_ns": 108544649462,
+      "median_candidate_ns": 115644631245,
+      "median_paired_gain": -0.06541070258359993
+    }
+  },
+  "panel": {
+    "after": {
+      "passed": 39
+    },
+    "slice": {
+      "passed": 39
+    },
+    "delete": {
+      "passed": 36,
+      "AssertionError": 3
+    }
+  },
+  "boundary_identical": {
+    "slice": true,
+    "delete": true
+  },
+  "timing_confirmed": true,
+  "review_candidate": true,
+  "held_out": {
+    "slice": {
+      "blocks": 20,
+      "valid_pairs": 20,
+      "wins": 20,
+      "median_original_ns": 135234961184.0,
+      "median_candidate_ns": 1185444409.5,
+      "median_paired_gain": 0.9911218877988834
+    },
+    "before": {
+      "blocks": 20,
+      "valid_pairs": 20,
+      "wins": 20,
+      "median_original_ns": 135234961184.0,
+      "median_candidate_ns": 1099875420.5,
+      "median_paired_gain": 0.9917524094769811
+    }
+  }
+}
