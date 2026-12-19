@@ -39,6 +39,12 @@ def main(argv=None):
         help="Predeclared healthy median latency in milliseconds",
     )
     p.add_argument("--out", type=Path)
+    p = commands.add_parser("propagation", help="evaluate held-out types with completed spans")
+    p.add_argument("--data", type=Path, default=Path("runs/propagation-input"))
+    p.add_argument("--out", type=Path, default=Path("runs/propagation"))
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--save-models", action="store_true")
+    p.add_argument("--resume", action="store_true")
     datasets = {
         "kubewatch": ("kubewatch", "calibrate from unlabelled histories on KubeWatch"),
         "bayes": ("rcaeval", "compare an online Bayesian detector and a rolling mean scan"),
@@ -150,6 +156,10 @@ def main(argv=None):
             ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "propagation":
+            from . import propagation_study
+
+            propagation_study.run(args.data, args.out, args.save_models, args.resume)
         elif args.task == "kubewatch":
             from . import kubewatch
 

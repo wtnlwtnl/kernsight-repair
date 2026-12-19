@@ -136,3 +136,12 @@ calendar has overlapping deployments. Intervals are descriptive. Do not
 tune a new rule on test predictions or interpret a successful diagnosis
 as evidence that a rollback will work. Any new analysis after seeing
 the scores is exploratory.
+
+### Additional outcome fixed after examining the review sample metadata
+
+Some reviewed faults annotate a pair of services. A hit on either endpoint
+may leave the other unranked. Also report the fraction with the entire pair
+in the first two positions (expected credit over ties), with all two-service
+records in the denominator. Treat this as coverage of annotations. Two
+endpoint labels need not imply two separate software defects. Record how
+many labelled services are absent from the warm candidate roster.
