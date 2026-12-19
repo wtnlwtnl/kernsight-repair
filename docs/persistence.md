@@ -39,3 +39,52 @@ and F1 floor. Report paired host uncertainty and per-duration differences,
 including gains and losses due to replacement. No test threshold may consult
 event boundaries. Additional success on these known hosts needs external
 replication.
+
+## Results on the held-out hosts
+
+| Rule | Alerts | Strict F1 | Correct first diagnoses | One minute | At least 16 min |
+|---|---:|---:|---:|---:|---:|
+| Frozen onset or validation retune | 9,180 | .6101 | 4,633 | 1,621 | 495 |
+| Active alone | 8,549 | .6214 | 4,547 | 1,264 | 650 |
+| +5% on validation | 9,642 | .6127 | 4,794 | 1,624 | 593 |
+| +10% on validation | 10,226 | .6102 | 4,907 | 1,626 | 615 |
+| Same added alerts, onset ranker | 10,226 | .6102 | 4,918 | 1,630 | 601 |
+| +20% on validation | 11,224 | .6026 | 5,075 | 1,638 | 636 |
+
+There are 9,716 events on 154 held-out hosts. The primary rule uses three
+consecutive active scores of at least 0.80868 and a six-minute gap. The
+score is stored at full precision. There are 283 gains and nine losses,
+a net improvement of 2.82 percentage points (paired host percentile
+interval 2.37 to 3.33). On 889 long events the 120 additional correct
+diagnoses include 125 gains and five losses. Extra alerts rose by
+926/9,388 on validation and **1,046/9,180 or 11.4% on test**, exceeding
+the nominal 10%. The active ranker does not improve the overall primary
+count over sharing the onset ranker. The active-only F1 is highest here
+but misses many brief cases. The selection objective matters.
+[Recorded outcomes](../results/persistent.json).
+
+## Additional test of a hard prefix budget
+
+After observing this overshoot, test a strictly enforced alternative.
+For each host and every prefix, at most floor(pF/100) secondary alerts
+may have been issued, where F counts irrevocable primary alerts to date.
+Use p in {5,10,20}, with 10 primary. Start each host with zero allowance.
+Unused credits accumulate until deployment ends. No borrowing between
+hosts or across future observations. At each otherwise eligible secondary
+notification consume one credit if available. Drop the request otherwise.
+No deferred emission. A primary alert never spends a credit.
+A host with no primary alerts cannot receive a secondary alert under this
+rule. The bound limits marginal volume, not the number of false positives.
+
+Use the same fixed fast, active, and ranking models fitted above. For the
+first control apply the 10% prefix constraint to the unchanged +10%
+schedule and its active ranker. Separately allow validation search over
+the same candidate schedules under each hard cap, keeping the F1 floor,
+using either onset or active ranking for the extra alarms. Prefer the onset
+ranker on equal objective, F1 and cost. Include no extra alarm as an option.
+No changes to primary alarm timing. Archive the count of primary alerts
+available at each added alert and reconstruct every prefix guarantee.
+Report actual volume, gains and losses, long and short events, and host
+intervals. Results remain exploratory because the test trade-off motivated
+the rule. Compare against the unconstrained schedule without choosing a new
+primary operating point based on this test.

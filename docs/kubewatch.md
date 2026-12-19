@@ -81,3 +81,21 @@ places variance at the centre, which would expose future evidence in this
 experiment. Do not use the centred residual. These controls use the same
 warmup, missing-value handling, calibration and suppression as the seven
 original rules. The main comparison and its thresholds are unchanged.
+
+## Observed results
+
+At nominal alpha .10 there are 142 control-plane, 401 node and 1,179 pod
+events. The control-plane data have one entity. The combined rule has the
+largest F1 there (.660, 103 matches on 170 alerts) and its top metric is
+flagged on 69.7% of all events, compared with 5.1% for uniform choice at
+the same times. It produces 13.09 unmatched alarms per observed entity-day.
+Moving variance reaches .492 F1 on nodes with a 90-second median delay,
+compared with .446 and 20 seconds for the combined rule. Last-36 reaches
+the largest all-event top-metric flag agreement on nodes (42.6%), with
+8.17 unmatched alerts per entity-day. At pod level a level threshold
+reaches .371 F1, while the latest standardized change has the largest
+metric agreement (37.5%). The combined rule obtains .362 F1 and 34.1%
+agreement. Compare all three budgets, delays and alarm costs in the
+[complete results](../results/kubewatch.json). A common nominal calibration
+budget did not equalize actual false-alarm costs across methods or levels.
+This does not identify a uniformly preferred detector.

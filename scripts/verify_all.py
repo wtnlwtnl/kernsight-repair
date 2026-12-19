@@ -52,7 +52,7 @@ def read(root, name):
 
 
 def units(root, name):
-    return pd.read_csv(root / "units" / (name + ".csv.gz"))
+    return pd.read_csv(root / "units" / (name + ".csv.gz"), dtype={"method": str}, low_memory=False)
 
 
 def consistency(t, name):
@@ -206,13 +206,69 @@ def external(root):
     print(f"Checked {t.event.nunique()} trace comparisons")
 
 
+def check_extra(root, base):
+    from kernsight.persistent import diagnostics
+
+    result = read(root, "persistent")
+    data = units(root, "persistent")
+    expected = {"base", "state", "retuned", "0.05", "0.1", "0.2", "common-rank"}
+    same(set(data.method), expected, "persistent strategies")
+    same(set(result["methods"]), expected, "persistent results")
+    a = read(root, "amtrace")
+    subset(result["methods"]["base"], a["methods"]["full"], "repeat onset")
+    durations = pd.cut(
+        base.length, [0, 1, 5, 15, float("inf")], labels=["one", "2-5", "6-15", "16+"]
+    )
+    same(result["validation"]["base"]["rule"], a["methods"]["full"]["selection"], "onset rule")
+    val = result["validation"]
+    for b in ["retuned", "0.05", "0.1", "0.2"]:
+        if val[b]["f1"] < val["base"]["f1"] or val[b]["alarms"] > val["base"]["alarms"] * (
+            1 + (0.1 if b == "retuned" else float(b))
+        ):
+            raise ValueError(f"Invalid validation budget at {b}")
+    shifts = {}
+    for name, t in data.groupby("method"):
+        t = t.reset_index(drop=True)
+        if not base[["host", "event"]].equals(t[["host", "event"]]) or not (
+            (t.duration == durations).all() and not (t.delay >= base.length).any()
+        ):
+            raise ValueError(f"Changed events in {name}")
+        t = t.join(base[["length", "root_metric", "label_benchmark_recommendation"]])
+        host_metrics(t, result["methods"][name], name)
+        shifts[name] = diagnostics(t, base, t.host, durations)
+        if name == "base" and not base[["right1", "right3", "delay", "detected"]].equals(
+            t[["right1", "right3", "delay", "detected"]]
+        ):
+            raise ValueError("Onset observations changed between repeated evaluations")
+        lost = (base.detected & (~t.detected | (t.delay > base.delay))).any()
+        changed = ((base.delay == 0) & (t.right1 != base.right1)).any()
+        if name not in ("state", "retuned") and (lost or changed):
+            raise ValueError("A fast alarm was lost")
+    same(shifts, result["detail"], "persistence by duration")
+    selected = data.query("method=='0.1'").reset_index(drop=True)
+    same_rank = data.query("method=='common-rank'").reset_index(drop=True)
+    if not selected[["detected", "delay"]].equals(same_rank[["detected", "delay"]]):
+        raise ValueError("Ranker control changed the alarm")
+    print(f"Checked {len(data)} host-method outcomes including all duration strata")
+
+
+def check_kube(root):
+    from kernsight.kubewatch import reduce_events
+
+    results = reduce_events(units(root, "kubewatch-events"), units(root, "kubewatch-series"))
+    same(results, read(root, "kubewatch")["results"], "KubeWatch")
+    print("Checked KubeWatch events, evaluation windows and false alarm rates")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results", type=Path, default=ROOT / "results")
     p.add_argument("--verbose", action="store_true", help="Also print the underlying study tables")
     args = p.parse_args()
     root = args.results.resolve(strict=True)
-    check_hosts(root)
+    base = check_hosts(root)
+    check_extra(root, base)
+    check_kube(root)
     external(root)
     steps = [
         ("study", "--results", root),
