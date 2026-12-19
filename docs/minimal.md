@@ -134,3 +134,26 @@ a job-level-only contract at 20%. All alternatives keep the primary monitor,
 margin and sample count unchanged in the headline comparison. For an
 independent execution of the joint method, use a separately fixed experiment
 with a physical dispatch switch and disjoint assessment requests.
+
+## Library interface
+
+Use `kernsight.restore.restore` with `kernsight.jobs.Job` for two or more
+private, side-effect-free callables. The default tests only the first alarm
+of the combined monitor. Freeze the previous and observed callable tuples
+and pass the exact observed object that served the last request. Work counts
+are held at the alarm values. The input factory accepts a token and an audit
+flag. It must return independent, equal inputs under the same token. The
+default executor runs each callable separately at the specified count.
+Pass a custom executor for dependent stages that returns stage durations in
+positive integer nanoseconds and the complete logical result. The comparator
+takes the installed and candidate results and must return a Python Boolean.
+
+A final preservation callback can veto a tentative binding. Only literal
+True passes. Without this callback the verdict covers only the compared
+requests and timings. Any exception in the audit causes a rollback and
+propagates. Switches are local to the private job, unsynchronized and not
+intended for concurrent routing. The library can exploit a known identity
+binding to check a single candidate. It abstains if the shortlist contains
+no changed slot. The mixed study has no identity bindings. Histories in
+the returned decision preserve each used request, checked output flag, arm
+order and timing. `prune=False` retains the full scheduled evidence.
