@@ -252,6 +252,53 @@ def check_extra(root, base):
     print(f"Checked {len(data)} host-method outcomes including all duration strata")
 
 
+def check_budget(root, base):
+    from kernsight.budget import CAPS, ledger_stats
+    from kernsight.persistent import diagnostics
+
+    doc = read(root, "budget")
+    data = units(root, "budget")
+    ledger = units(root, "budget-alarms")
+    expected = {"base", "clip", *map(str, CAPS)}
+    same(set(data.method), expected, "capped strategies")
+    same(set(doc["methods"]), expected, "capped methods")
+    same(ledger_stats(ledger), doc["cost"], "alert prefixes")
+    val = read(root, "persistent")["validation"]["base"]
+    same(set(doc["validation"]), set(map(str, CAPS)), "caps")
+    for key, entry in doc["validation"].items():
+        if (entry["alarms"] - val["alarms"]) * 100 > int(key) * val["alarms"] or entry["f1"] < val[
+            "f1"
+        ]:
+            raise ValueError(f"Invalid capped validation budget at {key}")
+    durations = pd.cut(
+        base.length, [0, 1, 5, 15, float("inf")], labels=["one", "2-5", "6-15", "16+"]
+    )
+    shifts = {}
+    for name, t in data.groupby("method"):
+        t = t.reset_index(drop=True)
+        if (
+            not base[["host", "event"]].equals(t[["host", "event"]])
+            or (t.delay >= base.length).any()
+        ):
+            raise ValueError(f"Changed units at {name}")
+        if (base.detected & (~t.detected | (t.delay > base.delay))).any() or (
+            (base.delay == 0) & (t.right1 != base.right1)
+        ).any():
+            raise ValueError("A primary alarm was lost")
+        if name == "base":
+            cols = ["detected", "delay", "right1", "right3"]
+            if not base[cols].equals(t[cols]):
+                raise ValueError("Base decisions changed")
+        stats = doc["methods"][name]
+        same(stats["alarms"], ledger.method.eq(name).sum(), name + " alarm totals")
+        host_metrics(
+            t.join(base[["length", "root_metric", "label_benchmark_recommendation"]]), stats, name
+        )
+        shifts[name] = diagnostics(t, base, t.host, durations)
+    same(shifts, doc["detail"], "capped strata")
+    print(f"Verified {len(ledger)} alarm prefixes and all duration groups")
+
+
 def check_kube(root):
     from kernsight.kubewatch import reduce_events
 
@@ -268,6 +315,7 @@ def main():
     root = args.results.resolve(strict=True)
     base = check_hosts(root)
     check_extra(root, base)
+    check_budget(root, base)
     check_kube(root)
     external(root)
     steps = [

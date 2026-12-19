@@ -88,3 +88,23 @@ Report actual volume, gains and losses, long and short events, and host
 intervals. Results remain exploratory because the test trade-off motivated
 the rule. Compare against the unconstrained schedule without choosing a new
 primary operating point based on this test.
+
+## Host-prefix results
+
+| Rule | Alarms | F1 | Correct at 1 | 1 minute | 16+ minutes |
+|---|---:|---:|---:|---:|---:|
+| Onset | 9,180 | .6101 | 4,633 | 1,621 | 495 |
+| Clip existing +10% schedule | 9,564 | .6163 | 4,787 | 1,625 | 558 |
+| Search under 5% cap | 9,512 | .6118 | 4,733 | 1,625 | 521 |
+| Search under 10% cap | 9,892 | .6129 | 4,832 | 1,636 | 531 |
+| Search under 20% cap | 10,487 | .6149 | 5,002 | 1,639 | 571 |
+
+The selected 10% rule spent 712 of 851 credits earned across hosts.
+It improved 206 event decisions, lost seven and reached 49.73% first-alert
+yield, up 2.05 percentage points (95% host bootstrap interval 1.73 to 2.38).
+For events of at least 16 minutes, the net gain was 36, compared to 63 with
+simple clipping. The cap constrains volume on prefixes including those with
+no events. Its cost includes lost opportunities when a host has earned no
+credits. Each alarm on the [ledger](../results/units/budget-alarms.csv.gz)
+preserves the original issue order within its policy. The [summary](../results/budget.json)
+includes validation choices and all duration groups.

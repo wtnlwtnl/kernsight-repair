@@ -1,0 +1,626 @@
+{
+  "validation": {
+    "5": {
+      "n": 9834,
+      "correct": 5000,
+      "f1": 0.6183565004088307,
+      "alarms": 9734,
+      "active_rank": false,
+      "rule": {
+        "threshold": 0.8318961191476354,
+        "consecutive": 2,
+        "gap": 0
+      }
+    },
+    "10": {
+      "n": 9834,
+      "correct": 5128,
+      "f1": 0.6204028459765507,
+      "alarms": 10124,
+      "active_rank": false,
+      "rule": {
+        "threshold": 0.6917647073389032,
+        "consecutive": 2,
+        "gap": 0
+      }
+    },
+    "20": {
+      "n": 9834,
+      "correct": 5319,
+      "f1": 0.6254991721048018,
+      "alarms": 10700,
+      "active_rank": false,
+      "rule": {
+        "threshold": 0.7404462644775717,
+        "consecutive": 2,
+        "gap": 0
+      }
+    }
+  },
+  "methods": {
+    "base": {
+      "events": 9716,
+      "alarms": 9180,
+      "matched": 5764,
+      "precision": 0.6278867102396514,
+      "recall": 0.593248250308769,
+      "f1": 0.6100762066045724,
+      "exact_rate": 0.5113215314944421,
+      "single_min_recall": 0.4802682486458602,
+      "within_one_rate": 0.550741045697818,
+      "yield1": 0.4768423219431865,
+      "hit1": 0.8037820957668286,
+      "yield3": 0.5858377933305887,
+      "hit3": 0.9875086745315753,
+      "primary_n": 9521,
+      "primary_yield1": 0.4796765045688478,
+      "macro_yield1": 0.33839454819306225
+    },
+    "clip": {
+      "events": 9716,
+      "alarms": 9564,
+      "matched": 5941,
+      "precision": 0.6211836051861146,
+      "recall": 0.6114656237134624,
+      "f1": 0.6162863070539419,
+      "exact_rate": 0.5122478386167147,
+      "single_min_recall": 0.481299974206861,
+      "within_one_rate": 0.5537258130918074,
+      "yield1": 0.4926924660354055,
+      "hit1": 0.8057566066318802,
+      "yield3": 0.6036434746809387,
+      "hit3": 0.9872075408180441,
+      "primary_n": 9521,
+      "primary_yield1": 0.49511605923747504,
+      "macro_yield1": 0.34663363538542086
+    },
+    "5": {
+      "events": 9716,
+      "alarms": 9512,
+      "matched": 5882,
+      "precision": 0.618376787216148,
+      "recall": 0.6053931659118978,
+      "f1": 0.6118161015186186,
+      "exact_rate": 0.5128653766982297,
+      "single_min_recall": 0.48181583698736136,
+      "within_one_rate": 0.5603128859613009,
+      "yield1": 0.48713462330177026,
+      "hit1": 0.8046582794967698,
+      "yield3": 0.5978797859201317,
+      "hit3": 0.9875892553553213,
+      "primary_n": 9521,
+      "primary_yield1": 0.489864510030459,
+      "macro_yield1": 0.3441880117142365
+    },
+    "10": {
+      "events": 9716,
+      "alarms": 9892,
+      "matched": 6009,
+      "precision": 0.6074605742013749,
+      "recall": 0.6184643886372992,
+      "f1": 0.6129130966952264,
+      "exact_rate": 0.5163647591601482,
+      "single_min_recall": 0.4849110136703637,
+      "within_one_rate": 0.5731782626595306,
+      "yield1": 0.4973240016467682,
+      "hit1": 0.8041271426194042,
+      "yield3": 0.6106422396047756,
+      "hit3": 0.9873523048760193,
+      "primary_n": 9521,
+      "primary_yield1": 0.5003676084444911,
+      "macro_yield1": 0.3529207018803183
+    },
+    "20": {
+      "events": 9716,
+      "alarms": 10487,
+      "matched": 6211,
+      "precision": 0.5922570801945266,
+      "recall": 0.6392548373816386,
+      "f1": 0.6148591793298026,
+      "exact_rate": 0.5191436805269658,
+      "single_min_recall": 0.48645860201186486,
+      "within_one_rate": 0.5921160971593248,
+      "yield1": 0.5148209139563606,
+      "hit1": 0.8053453550152955,
+      "yield3": 0.6312268423219431,
+      "hit3": 0.9874416358074384,
+      "primary_n": 9521,
+      "primary_yield1": 0.5179077827959248,
+      "macro_yield1": 0.3625518427885256
+    }
+  },
+  "detail": {
+    "base": {
+      "all": {
+        "events": 9716,
+        "hits": 5764,
+        "right1": 4633,
+        "earlier": 0,
+        "new_right": 0,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "one": {
+        "events": 3877,
+        "hits": 1862,
+        "right1": 1621,
+        "earlier": 0,
+        "new_right": 0,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "2-5": {
+        "events": 3590,
+        "hits": 2191,
+        "right1": 1750,
+        "earlier": 0,
+        "new_right": 0,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "6-15": {
+        "events": 1360,
+        "hits": 1020,
+        "right1": 767,
+        "earlier": 0,
+        "new_right": 0,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "16+": {
+        "events": 889,
+        "hits": 691,
+        "right1": 495,
+        "earlier": 0,
+        "new_right": 0,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "clip": {
+      "all": {
+        "events": 9716,
+        "hits": 5941,
+        "right1": 4787,
+        "earlier": 29,
+        "new_right": 158,
+        "lost_right": 4,
+        "paired": {
+          "delta": 0.01585014409221902,
+          "ci95": [
+            0.013426745019086717,
+            0.01846344936461628
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "one": {
+        "events": 3877,
+        "hits": 1866,
+        "right1": 1625,
+        "earlier": 0,
+        "new_right": 4,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0010317255610007739,
+          "ci95": [
+            0.0,
+            0.0023911528378649997
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "2-5": {
+        "events": 3590,
+        "hits": 2247,
+        "right1": 1789,
+        "earlier": 0,
+        "new_right": 39,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.010863509749303621,
+          "ci95": [
+            0.007842000838594806,
+            0.014306649217233158
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "6-15": {
+        "events": 1360,
+        "hits": 1077,
+        "right1": 815,
+        "earlier": 8,
+        "new_right": 50,
+        "lost_right": 2,
+        "paired": {
+          "delta": 0.03529411764705882,
+          "ci95": [
+            0.025765318225620414,
+            0.04542473395635814
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "16+": {
+        "events": 889,
+        "hits": 751,
+        "right1": 558,
+        "earlier": 21,
+        "new_right": 65,
+        "lost_right": 2,
+        "paired": {
+          "delta": 0.07086614173228346,
+          "ci95": [
+            0.05429755944931164,
+            0.0881704418773523
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "5": {
+      "all": {
+        "events": 9716,
+        "hits": 5882,
+        "right1": 4733,
+        "earlier": 14,
+        "new_right": 101,
+        "lost_right": 1,
+        "paired": {
+          "delta": 0.01029230135858378,
+          "ci95": [
+            0.008340068437350648,
+            0.012448688764322313
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "one": {
+        "events": 3877,
+        "hits": 1868,
+        "right1": 1625,
+        "earlier": 0,
+        "new_right": 4,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.0010317255610007739,
+          "ci95": [
+            0.00025188441374745526,
+            0.0021082740308463565
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "2-5": {
+        "events": 3590,
+        "hits": 2252,
+        "right1": 1797,
+        "earlier": 1,
+        "new_right": 47,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.01309192200557103,
+          "ci95": [
+            0.009586217915419174,
+            0.016745792793962364
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "6-15": {
+        "events": 1360,
+        "hits": 1046,
+        "right1": 790,
+        "earlier": 5,
+        "new_right": 24,
+        "lost_right": 1,
+        "paired": {
+          "delta": 0.016911764705882352,
+          "ci95": [
+            0.009803552445074415,
+            0.024793388429752067
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "16+": {
+        "events": 889,
+        "hits": 716,
+        "right1": 521,
+        "earlier": 8,
+        "new_right": 26,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.02924634420697413,
+          "ci95": [
+            0.01805869074492099,
+            0.042047848933526574
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "10": {
+      "all": {
+        "events": 9716,
+        "hits": 6009,
+        "right1": 4832,
+        "earlier": 31,
+        "new_right": 206,
+        "lost_right": 7,
+        "paired": {
+          "delta": 0.02048167970358172,
+          "ci95": [
+            0.017319495036349296,
+            0.02381441396940158
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "one": {
+        "events": 3877,
+        "hits": 1880,
+        "right1": 1636,
+        "earlier": 0,
+        "new_right": 15,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.003868970853752902,
+          "ci95": [
+            0.0021158283834771287,
+            0.005810922247760894
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "2-5": {
+        "events": 3590,
+        "hits": 2327,
+        "right1": 1853,
+        "earlier": 5,
+        "new_right": 104,
+        "lost_right": 1,
+        "paired": {
+          "delta": 0.028690807799442896,
+          "ci95": [
+            0.022605597223517144,
+            0.03516867840561802
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "6-15": {
+        "events": 1360,
+        "hits": 1074,
+        "right1": 812,
+        "earlier": 6,
+        "new_right": 47,
+        "lost_right": 2,
+        "paired": {
+          "delta": 0.03308823529411765,
+          "ci95": [
+            0.024175710339384374,
+            0.04269187303858599
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "16+": {
+        "events": 889,
+        "hits": 728,
+        "right1": 531,
+        "earlier": 20,
+        "new_right": 40,
+        "lost_right": 4,
+        "paired": {
+          "delta": 0.04049493813273341,
+          "ci95": [
+            0.027055545805545804,
+            0.05522931121445155
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    },
+    "20": {
+      "all": {
+        "events": 9716,
+        "hits": 6211,
+        "right1": 5002,
+        "earlier": 65,
+        "new_right": 382,
+        "lost_right": 13,
+        "paired": {
+          "delta": 0.03797859201317415,
+          "ci95": [
+            0.03292176888668117,
+            0.043441490561553525
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "one": {
+        "events": 3877,
+        "hits": 1886,
+        "right1": 1639,
+        "earlier": 0,
+        "new_right": 18,
+        "lost_right": 0,
+        "paired": {
+          "delta": 0.004642765024503482,
+          "ci95": [
+            0.0026350287592098193,
+            0.006865605768061485
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "2-5": {
+        "events": 3590,
+        "hits": 2435,
+        "right1": 1943,
+        "earlier": 8,
+        "new_right": 194,
+        "lost_right": 1,
+        "paired": {
+          "delta": 0.05376044568245125,
+          "ci95": [
+            0.04478001350707135,
+            0.0633826899232677
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "6-15": {
+        "events": 1360,
+        "hits": 1122,
+        "right1": 849,
+        "earlier": 20,
+        "new_right": 88,
+        "lost_right": 6,
+        "paired": {
+          "delta": 0.060294117647058824,
+          "ci95": [
+            0.04720303662282075,
+            0.07483612477294395
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      },
+      "16+": {
+        "events": 889,
+        "hits": 768,
+        "right1": 571,
+        "earlier": 37,
+        "new_right": 82,
+        "lost_right": 6,
+        "paired": {
+          "delta": 0.08548931383577053,
+          "ci95": [
+            0.06629447142184675,
+            0.1058698089655712
+          ],
+          "clusters": 154,
+          "replicates": 5000,
+          "seed": 782
+        }
+      }
+    }
+  },
+  "cost": {
+    "base": {
+      "primary": 9180,
+      "added": 0,
+      "earned": 0,
+      "hosts_adding": 0
+    },
+    "clip": {
+      "primary": 9180,
+      "added": 384,
+      "earned": 851,
+      "hosts_adding": 143
+    },
+    "5": {
+      "primary": 9180,
+      "added": 332,
+      "earned": 390,
+      "hosts_adding": 152
+    },
+    "10": {
+      "primary": 9180,
+      "added": 712,
+      "earned": 851,
+      "hosts_adding": 153
+    },
+    "20": {
+      "primary": 9180,
+      "added": 1307,
+      "earned": 1777,
+      "hosts_adding": 154
+    }
+  }
+}
