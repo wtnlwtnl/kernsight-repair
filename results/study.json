@@ -1,0 +1,363 @@
+{
+  "amtrace": {
+    "all": {
+      "correct": 4633,
+      "correct_at_start": 4058,
+      "detected": 5764,
+      "detected_at_start": 4968,
+      "n": 9716,
+      "overlap": 8141,
+      "upstream_correct": 2868,
+      "upstream_detected": 4079
+    },
+    "duration": {
+      "16+": {
+        "correct": 495,
+        "correct_at_start": 365,
+        "detected": 691,
+        "detected_at_start": 473,
+        "n": 889,
+        "overlap": 888,
+        "upstream_correct": 608,
+        "upstream_detected": 798
+      },
+      "2-5": {
+        "correct": 1750,
+        "correct_at_start": 1507,
+        "detected": 2191,
+        "detected_at_start": 1885,
+        "n": 3590,
+        "overlap": 3144,
+        "upstream_correct": 1001,
+        "upstream_detected": 1463
+      },
+      "6-15": {
+        "correct": 767,
+        "correct_at_start": 565,
+        "detected": 1020,
+        "detected_at_start": 748,
+        "n": 1360,
+        "overlap": 1314,
+        "upstream_correct": 513,
+        "upstream_detected": 739
+      },
+      "one": {
+        "correct": 1621,
+        "correct_at_start": 1621,
+        "detected": 1862,
+        "detected_at_start": 1862,
+        "n": 3877,
+        "overlap": 2795,
+        "upstream_correct": 746,
+        "upstream_detected": 1079
+      }
+    },
+    "label_benchmark_recommendation": {
+      "primary": {
+        "correct": 3278,
+        "correct_at_start": 2923,
+        "detected": 3813,
+        "detected_at_start": 3389,
+        "n": 6296,
+        "overlap": 5149,
+        "upstream_correct": 1967,
+        "upstream_detected": 2654
+      },
+      "primary_weighted": {
+        "correct": 1289,
+        "correct_at_start": 1080,
+        "detected": 1829,
+        "detected_at_start": 1482,
+        "n": 3225,
+        "overlap": 2806,
+        "upstream_correct": 852,
+        "upstream_detected": 1325
+      },
+      "weighted_only": {
+        "correct": 66,
+        "correct_at_start": 55,
+        "detected": 122,
+        "detected_at_start": 97,
+        "n": 195,
+        "overlap": 186,
+        "upstream_correct": 49,
+        "upstream_detected": 100
+      }
+    },
+    "root_metric": {
+      "cpi": {
+        "correct": 30,
+        "correct_at_start": 28,
+        "detected": 44,
+        "detected_at_start": 41,
+        "n": 179,
+        "overlap": 101,
+        "upstream_correct": 33,
+        "upstream_detected": 47
+      },
+      "freq_ratio": {
+        "correct": 1486,
+        "correct_at_start": 1233,
+        "detected": 1826,
+        "detected_at_start": 1446,
+        "n": 2910,
+        "overlap": 2750,
+        "upstream_correct": 1332,
+        "upstream_detected": 1627
+      },
+      "mem_bw_total_mibs": {
+        "correct": 5,
+        "correct_at_start": 5,
+        "detected": 8,
+        "detected_at_start": 8,
+        "n": 14,
+        "overlap": 14,
+        "upstream_correct": 1,
+        "upstream_detected": 2
+      },
+      "mem_latency_avg_ns": {
+        "correct": 707,
+        "correct_at_start": 645,
+        "detected": 1020,
+        "detected_at_start": 931,
+        "n": 1717,
+        "overlap": 1536,
+        "upstream_correct": 346,
+        "upstream_detected": 570
+      },
+      "mpki": {
+        "correct": 100,
+        "correct_at_start": 93,
+        "detected": 181,
+        "detected_at_start": 168,
+        "n": 334,
+        "overlap": 289,
+        "upstream_correct": 54,
+        "upstream_detected": 142
+      },
+      "socket_bw_skew": {
+        "correct": 29,
+        "correct_at_start": 29,
+        "detected": 84,
+        "detected_at_start": 76,
+        "n": 360,
+        "overlap": 172,
+        "upstream_correct": 12,
+        "upstream_detected": 58
+      },
+      "socket_latency_skew": {
+        "correct": 2276,
+        "correct_at_start": 2025,
+        "detected": 2601,
+        "detected_at_start": 2298,
+        "n": 4202,
+        "overlap": 3279,
+        "upstream_correct": 1090,
+        "upstream_detected": 1633
+      }
+    }
+  },
+  "pruning": {
+    "disagreements": 9,
+    "saved_fraction": 0.5790761017914297,
+    "scenario_resampled_ci95": [
+      0.42193267579584165,
+      0.6864884263783699
+    ],
+    "scenarios_with_probes": 13
+  },
+  "rcaeval_paired": {
+    "local/envelope minus local/relative": {
+      "ci95": [
+        0.053403215230886966,
+        0.13975981484273353
+      ],
+      "clusters": 192,
+      "delta": 0.09659863945578231,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "local/envelope minus local/scaled-peak": {
+      "ci95": [
+        0.4105160654616402,
+        0.5400291324128023
+      ],
+      "clusters": 192,
+      "delta": 0.47551020408163264,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "local/envelope minus source/envelope": {
+      "ci95": [
+        0.09188879162563374,
+        0.1937793850529048
+      ],
+      "clusters": 192,
+      "delta": 0.14285714285714285,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "peer minus bayes-map": {
+      "ci95": [
+        0.04666511318242344,
+        0.16829364871096042
+      ],
+      "clusters": 192,
+      "delta": 0.10612244897959183,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "peer minus multi": {
+      "ci95": [
+        -0.004021582669089732,
+        0.04264393112934588
+      ],
+      "clusters": 192,
+      "delta": 0.01904761904761905,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "source/envelope minus bayes-map": {
+      "ci95": [
+        0.16307204382983712,
+        0.2885958119356211
+      ],
+      "clusters": 192,
+      "delta": 0.22585034013605443,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "source/relative minus peer": {
+      "ci95": [
+        0.1050369341284901,
+        0.214483224928652
+      ],
+      "clusters": 192,
+      "delta": 0.15782312925170067,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "source/relative minus source/envelope": {
+      "ci95": [
+        0.005383580080753701,
+        0.07132682017421757
+      ],
+      "clusters": 192,
+      "delta": 0.0380952380952381,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "source/relative minus source/relative-one": {
+      "ci95": [
+        0.03835485261323389,
+        0.09864864864864865
+      ],
+      "clusters": 192,
+      "delta": 0.06802721088435375,
+      "replicates": 5000,
+      "seed": 782
+    }
+  },
+  "repair_sensitivity": {
+    "before-after": {
+      "admissions": 432,
+      "fixed": 303,
+      "identity": 317,
+      "identity_output": 317,
+      "median10": 308,
+      "median20": 308,
+      "median30": 308,
+      "non_single": 113
+    },
+    "blind": {
+      "admissions": 671,
+      "fixed": 152,
+      "identity": 159,
+      "identity_output": 159,
+      "median10": 155,
+      "median20": 155,
+      "median30": 155,
+      "non_single": 341
+    },
+    "health": {
+      "admissions": 542,
+      "fixed": 303,
+      "identity": 317,
+      "identity_output": 317,
+      "median10": 308,
+      "median20": 308,
+      "median30": 308,
+      "non_single": 223
+    },
+    "health+output": {
+      "admissions": 432,
+      "fixed": 303,
+      "identity": 317,
+      "identity_output": 317,
+      "median10": 308,
+      "median20": 308,
+      "median30": 308,
+      "non_single": 113
+    },
+    "median-arms": {
+      "admissions": 391,
+      "fixed": 305,
+      "identity": 319,
+      "identity_output": 319,
+      "median10": 310,
+      "median20": 310,
+      "median30": 310,
+      "non_single": 72
+    },
+    "median-pairs": {
+      "admissions": 373,
+      "fixed": 305,
+      "identity": 319,
+      "identity_output": 319,
+      "median10": 310,
+      "median20": 310,
+      "median30": 310,
+      "non_single": 54
+    },
+    "only-gain": {
+      "admissions": 437,
+      "fixed": 313,
+      "identity": 327,
+      "identity_output": 327,
+      "median10": 317,
+      "median20": 317,
+      "median30": 317,
+      "non_single": 110
+    },
+    "paired": {
+      "admissions": 478,
+      "fixed": 305,
+      "identity": 318,
+      "identity_output": 318,
+      "median10": 309,
+      "median20": 309,
+      "median30": 309,
+      "non_single": 160
+    },
+    "top1": {
+      "admissions": 202,
+      "fixed": 147,
+      "identity": 152,
+      "identity_output": 152,
+      "median10": 149,
+      "median20": 149,
+      "median30": 149,
+      "non_single": 50
+    },
+    "verified": {
+      "admissions": 370,
+      "fixed": 305,
+      "identity": 318,
+      "identity_output": 318,
+      "median10": 309,
+      "median20": 309,
+      "median30": 309,
+      "non_single": 52
+    }
+  }
+}
