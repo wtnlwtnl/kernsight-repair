@@ -86,3 +86,65 @@ def test_source_for_probe_is_constant(bt):
         data = k.request(files, i)
         assert len(data) == 32768 and data == k.request(files, i)
     assert set(k.source.TRAIN).isdisjoint(set(k.source.EDGES))
+
+
+def test_the_post_selection_check_can_miss_a_feasible_pair(bt):
+    import brotli_review as r
+
+    from kernsight.pilot import Block
+    from kernsight.resources import EncodingTarget
+
+    cases = []
+    for i in range(55):
+        values = {m: (130, 100) for m in range(8)}
+        values[1] = (60, 114)
+        values[3] = (65, 103)
+        values[7] = (56, 103)
+        cases.append(Block(i, tuple(range(8)), values, dict.fromkeys(range(8), True)))
+    goal = EncodingTarget(100)
+    shadow = cases[:29]
+    held = cases[29:49]
+    checks = cases[49:53]
+    stats = r.assess(held, checks, goal)
+    for name in r.POLICIES:
+        act = r.shadow(shadow, goal, name).check(checks)
+        assert act.held == {"post": 0, "time": 1, "code": 0, "full": 7}.get(name, 3)
+        row = r.record(stats, act)
+        assert row["size_lost"] == (name == "time")
+        assert row["excess"] == (name == "full")
+    checks[2] = Block(700, tuple(range(8)), values, {m: m != 3 for m in range(8)})
+    act = r.shadow(shadow, goal, "nested").check(checks)
+    assert act.confirmed == 3 and act.held == 0
+    assert r.record(r.assess(held, checks, goal), act)["edge_veto"]
+
+
+def test_historical_mask_algebra_and_all_predicates(bt):
+    import brotli_table as h
+    import numpy as np
+
+    data = np.asarray(
+        [
+            [
+                [100, 100, 0],
+                [78, 106, 0],
+                [80, 100, 0],
+                [79, 105, 0],
+                [80, 100, 0],
+                [79, 110, 0],
+                [80, 105, 0],
+                [75, 104, 0],
+            ]
+        ],
+        dtype=np.int64,
+    )
+    alarm, cv, fast, z, f, d = h.contrasts(data)[0]
+    assert alarm == cv == 1
+    assert (fast, z, f, d) == (170, 0, 136, 170)
+    assert h.first(f) == 3 and h.first(fast) == 1
+    s = h.summarize([((1, 1, fast, z, f, d), 1)])
+    assert s["slow.5.alternative"] == 1 and s["slow.5.wider"] == 1
+    for bits in range(0, 256, 2):
+        m = h.first(bits)
+        assert bool(m) == bool(bits & 126)
+        if m:
+            assert h.minimal(bits, m)
