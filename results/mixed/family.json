@@ -1,0 +1,3834 @@
+{
+  "fair": {
+    "simultaneous": {
+      "threshold": [
+        10,
+        11
+      ],
+      "per_action": 0.005859375,
+      "power": 0.3221225472,
+      "bound": 0.03515625,
+      "any_pass": 0.034645271543484346,
+      "any_singleton": 0.017475329339504242
+    },
+    "uncorrected": {
+      "threshold": [
+        9,
+        11
+      ],
+      "per_action": 0.03271484375,
+      "power": 0.6174015488,
+      "bound": 0.1962890625,
+      "any_pass": 0.18091845764085351,
+      "any_singleton": 0.09496876166667789
+    }
+  },
+  "job": {
+    "main": {
+      "simultaneous-joint": {
+        "trigger": 278,
+        "kept": 210,
+        "veto": 0,
+        "minimal": 210,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "simultaneous-levels": {
+        "trigger": 278,
+        "kept": 210,
+        "veto": 0,
+        "minimal": 210,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "simultaneous-pass": {
+        "trigger": 278,
+        "kept": 236,
+        "veto": 0,
+        "minimal": 219,
+        "overreach": 17,
+        "late": 0,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "split-joint": {
+        "trigger": 278,
+        "kept": 235,
+        "veto": 0,
+        "minimal": 234,
+        "overreach": 0,
+        "late": 1,
+        "invalid": 0,
+        "executions": 18572,
+        "plan": 19202,
+        "n": 336
+      },
+      "split-levels": {
+        "trigger": 278,
+        "kept": 235,
+        "veto": 0,
+        "minimal": 234,
+        "overreach": 0,
+        "late": 1,
+        "invalid": 0,
+        "executions": 18738,
+        "plan": 19254,
+        "n": 336
+      },
+      "split-pass": {
+        "trigger": 278,
+        "kept": 244,
+        "veto": 0,
+        "minimal": 238,
+        "overreach": 5,
+        "late": 1,
+        "invalid": 0,
+        "executions": 19002,
+        "plan": 19254,
+        "n": 336
+      },
+      "uncorrected-joint": {
+        "trigger": 278,
+        "kept": 230,
+        "veto": 0,
+        "minimal": 229,
+        "overreach": 0,
+        "late": 1,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "uncorrected-levels": {
+        "trigger": 278,
+        "kept": 231,
+        "veto": 0,
+        "minimal": 230,
+        "overreach": 0,
+        "late": 1,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "uncorrected-pass": {
+        "trigger": 278,
+        "kept": 254,
+        "veto": 0,
+        "minimal": 241,
+        "overreach": 12,
+        "late": 1,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      }
+    },
+    "paired": {
+      "simultaneous-levels": {
+        "minimal": [
+          209,
+          25,
+          1,
+          101
+        ],
+        "kept": [
+          209,
+          26,
+          1,
+          100
+        ],
+        "overreach": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "late": [
+          0,
+          1,
+          0,
+          335
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 1,
+        "unique_with_same": 0
+      },
+      "simultaneous-joint": {
+        "minimal": [
+          209,
+          25,
+          1,
+          101
+        ],
+        "kept": [
+          209,
+          26,
+          1,
+          100
+        ],
+        "overreach": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "late": [
+          0,
+          1,
+          0,
+          335
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 1,
+        "unique_with_same": 0
+      },
+      "simultaneous-pass": {
+        "minimal": [
+          214,
+          24,
+          5,
+          93
+        ],
+        "kept": [
+          228,
+          16,
+          8,
+          84
+        ],
+        "overreach": [
+          3,
+          2,
+          14,
+          317
+        ],
+        "late": [
+          0,
+          1,
+          0,
+          335
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 5,
+        "unique_with_same": 0
+      },
+      "uncorrected-levels": {
+        "minimal": [
+          227,
+          7,
+          3,
+          99
+        ],
+        "kept": [
+          228,
+          7,
+          3,
+          98
+        ],
+        "overreach": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "late": [
+          0,
+          1,
+          1,
+          334
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 2,
+        "unique_with_same": 1
+      },
+      "uncorrected-joint": {
+        "minimal": [
+          226,
+          8,
+          3,
+          99
+        ],
+        "kept": [
+          227,
+          8,
+          3,
+          98
+        ],
+        "overreach": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "late": [
+          0,
+          1,
+          1,
+          334
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 1,
+        "unique_despite_other": 1,
+        "unique_with_same": 1
+      },
+      "uncorrected-pass": {
+        "minimal": [
+          231,
+          7,
+          10,
+          88
+        ],
+        "kept": [
+          241,
+          3,
+          13,
+          79
+        ],
+        "overreach": [
+          5,
+          0,
+          7,
+          324
+        ],
+        "late": [
+          0,
+          1,
+          1,
+          334
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 1,
+        "unique_despite_other": 7,
+        "unique_with_same": 2
+      }
+    },
+    "strata": {
+      "double": {
+        "simultaneous-joint": {
+          "trigger": 140,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 105,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "simultaneous-levels": {
+          "trigger": 140,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 105,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "simultaneous-pass": {
+          "trigger": 140,
+          "kept": 130,
+          "veto": 0,
+          "minimal": 114,
+          "overreach": 16,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "split-joint": {
+          "trigger": 140,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 118,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 9538,
+          "plan": 10116,
+          "n": 168
+        },
+        "split-levels": {
+          "trigger": 140,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 118,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 9688,
+          "plan": 10116,
+          "n": 168
+        },
+        "split-pass": {
+          "trigger": 140,
+          "kept": 128,
+          "veto": 0,
+          "minimal": 122,
+          "overreach": 5,
+          "late": 1,
+          "invalid": 0,
+          "executions": 9940,
+          "plan": 10116,
+          "n": 168
+        },
+        "uncorrected-joint": {
+          "trigger": 140,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 114,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "uncorrected-levels": {
+          "trigger": 140,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 115,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "uncorrected-pass": {
+          "trigger": 140,
+          "kept": 138,
+          "veto": 0,
+          "minimal": 126,
+          "overreach": 11,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        }
+      },
+      "forward": {
+        "simultaneous-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        }
+      },
+      "single": {
+        "simultaneous-joint": {
+          "trigger": 138,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 105,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "simultaneous-levels": {
+          "trigger": 138,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 105,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "simultaneous-pass": {
+          "trigger": 138,
+          "kept": 106,
+          "veto": 0,
+          "minimal": 105,
+          "overreach": 1,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "split-joint": {
+          "trigger": 138,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 9034,
+          "plan": 9086,
+          "n": 168
+        },
+        "split-levels": {
+          "trigger": 138,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 9050,
+          "plan": 9138,
+          "n": 168
+        },
+        "split-pass": {
+          "trigger": 138,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 9062,
+          "plan": 9138,
+          "n": 168
+        },
+        "uncorrected-joint": {
+          "trigger": 138,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 115,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "uncorrected-levels": {
+          "trigger": 138,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 115,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "uncorrected-pass": {
+          "trigger": 138,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 115,
+          "overreach": 1,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        }
+      },
+      "triple": {
+        "simultaneous-joint": {
+          "trigger": 44,
+          "kept": 5,
+          "veto": 0,
+          "minimal": 5,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 44,
+          "kept": 5,
+          "veto": 0,
+          "minimal": 5,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 44,
+          "kept": 9,
+          "veto": 0,
+          "minimal": 7,
+          "overreach": 2,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 44,
+          "kept": 10,
+          "veto": 0,
+          "minimal": 9,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 1670,
+          "plan": 1912,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 44,
+          "kept": 10,
+          "veto": 0,
+          "minimal": 9,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 1722,
+          "plan": 1964,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 44,
+          "kept": 11,
+          "veto": 0,
+          "minimal": 10,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 1840,
+          "plan": 1964,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 44,
+          "kept": 11,
+          "veto": 0,
+          "minimal": 10,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 44,
+          "kept": 11,
+          "veto": 0,
+          "minimal": 10,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 44,
+          "kept": 13,
+          "veto": 0,
+          "minimal": 12,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        }
+      },
+      "unmetered": {
+        "simultaneous-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        }
+      },
+      "volume": {
+        "simultaneous-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        }
+      }
+    },
+    "omit": {
+      "235113e": {
+        "simultaneous-joint": {
+          "trigger": 178,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 146,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 178,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 146,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 178,
+          "kept": 159,
+          "veto": 0,
+          "minimal": 153,
+          "overreach": 6,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 178,
+          "kept": 158,
+          "veto": 0,
+          "minimal": 157,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12216,
+          "plan": 12630,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 178,
+          "kept": 158,
+          "veto": 0,
+          "minimal": 157,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12314,
+          "plan": 12682,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 178,
+          "kept": 163,
+          "veto": 0,
+          "minimal": 160,
+          "overreach": 2,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12508,
+          "plan": 12682,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 178,
+          "kept": 154,
+          "veto": 0,
+          "minimal": 154,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 178,
+          "kept": 155,
+          "veto": 0,
+          "minimal": 155,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 178,
+          "kept": 166,
+          "veto": 0,
+          "minimal": 163,
+          "overreach": 3,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        }
+      },
+      "2540554": {
+        "simultaneous-joint": {
+          "trigger": 171,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 171,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 171,
+          "kept": 135,
+          "veto": 0,
+          "minimal": 124,
+          "overreach": 11,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 171,
+          "kept": 136,
+          "veto": 0,
+          "minimal": 135,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11093,
+          "plan": 11547,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 171,
+          "kept": 136,
+          "veto": 0,
+          "minimal": 135,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11215,
+          "plan": 11599,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 171,
+          "kept": 142,
+          "veto": 0,
+          "minimal": 138,
+          "overreach": 3,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11379,
+          "plan": 11599,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 171,
+          "kept": 132,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 171,
+          "kept": 133,
+          "veto": 0,
+          "minimal": 132,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 171,
+          "kept": 150,
+          "veto": 0,
+          "minimal": 141,
+          "overreach": 8,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        }
+      },
+      "65bca65": {
+        "simultaneous-joint": {
+          "trigger": 178,
+          "kept": 126,
+          "veto": 0,
+          "minimal": 126,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 178,
+          "kept": 126,
+          "veto": 0,
+          "minimal": 126,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 178,
+          "kept": 144,
+          "veto": 0,
+          "minimal": 130,
+          "overreach": 14,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 178,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 145,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11712,
+          "plan": 12162,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 178,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 145,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11842,
+          "plan": 12214,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 178,
+          "kept": 152,
+          "veto": 0,
+          "minimal": 146,
+          "overreach": 5,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12030,
+          "plan": 12214,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 178,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 145,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 178,
+          "kept": 147,
+          "veto": 0,
+          "minimal": 146,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 178,
+          "kept": 161,
+          "veto": 0,
+          "minimal": 152,
+          "overreach": 8,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        }
+      },
+      "7ff7ec7": {
+        "simultaneous-joint": {
+          "trigger": 173,
+          "kept": 131,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 173,
+          "kept": 131,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 173,
+          "kept": 145,
+          "veto": 0,
+          "minimal": 137,
+          "overreach": 8,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 173,
+          "kept": 143,
+          "veto": 0,
+          "minimal": 143,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11379,
+          "plan": 11797,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 173,
+          "kept": 143,
+          "veto": 0,
+          "minimal": 143,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11471,
+          "plan": 11797,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 173,
+          "kept": 149,
+          "veto": 0,
+          "minimal": 147,
+          "overreach": 2,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11653,
+          "plan": 11797,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 173,
+          "kept": 142,
+          "veto": 0,
+          "minimal": 141,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 173,
+          "kept": 142,
+          "veto": 0,
+          "minimal": 141,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 173,
+          "kept": 156,
+          "veto": 0,
+          "minimal": 150,
+          "overreach": 5,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        }
+      },
+      "9a6c8f0": {
+        "simultaneous-joint": {
+          "trigger": 177,
+          "kept": 139,
+          "veto": 0,
+          "minimal": 139,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 177,
+          "kept": 139,
+          "veto": 0,
+          "minimal": 139,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 177,
+          "kept": 155,
+          "veto": 0,
+          "minimal": 145,
+          "overreach": 10,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 177,
+          "kept": 153,
+          "veto": 0,
+          "minimal": 152,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11961,
+          "plan": 12297,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 177,
+          "kept": 153,
+          "veto": 0,
+          "minimal": 152,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12063,
+          "plan": 12297,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 177,
+          "kept": 159,
+          "veto": 0,
+          "minimal": 154,
+          "overreach": 4,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12203,
+          "plan": 12297,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 177,
+          "kept": 150,
+          "veto": 0,
+          "minimal": 149,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 177,
+          "kept": 151,
+          "veto": 0,
+          "minimal": 150,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 177,
+          "kept": 165,
+          "veto": 0,
+          "minimal": 156,
+          "overreach": 8,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        }
+      },
+      "9d6d587": {
+        "simultaneous-joint": {
+          "trigger": 177,
+          "kept": 139,
+          "veto": 0,
+          "minimal": 139,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 177,
+          "kept": 139,
+          "veto": 0,
+          "minimal": 139,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 177,
+          "kept": 153,
+          "veto": 0,
+          "minimal": 145,
+          "overreach": 8,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 177,
+          "kept": 151,
+          "veto": 0,
+          "minimal": 151,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11833,
+          "plan": 12193,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 177,
+          "kept": 151,
+          "veto": 0,
+          "minimal": 151,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11929,
+          "plan": 12245,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 177,
+          "kept": 156,
+          "veto": 0,
+          "minimal": 153,
+          "overreach": 3,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12079,
+          "plan": 12245,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 177,
+          "kept": 146,
+          "veto": 0,
+          "minimal": 146,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 177,
+          "kept": 147,
+          "veto": 0,
+          "minimal": 147,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 177,
+          "kept": 161,
+          "veto": 0,
+          "minimal": 152,
+          "overreach": 9,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        }
+      },
+      "cedba62": {
+        "simultaneous-joint": {
+          "trigger": 168,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 119,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 168,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 119,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 168,
+          "kept": 137,
+          "veto": 0,
+          "minimal": 124,
+          "overreach": 13,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 168,
+          "kept": 135,
+          "veto": 0,
+          "minimal": 134,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10916,
+          "plan": 11328,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 168,
+          "kept": 135,
+          "veto": 0,
+          "minimal": 134,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11046,
+          "plan": 11380,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 168,
+          "kept": 142,
+          "veto": 0,
+          "minimal": 137,
+          "overreach": 4,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11226,
+          "plan": 11380,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 168,
+          "kept": 131,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 168,
+          "kept": 131,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 168,
+          "kept": 149,
+          "veto": 0,
+          "minimal": 139,
+          "overreach": 10,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        }
+      },
+      "d377cc9": {
+        "simultaneous-joint": {
+          "trigger": 168,
+          "kept": 134,
+          "veto": 0,
+          "minimal": 134,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 168,
+          "kept": 134,
+          "veto": 0,
+          "minimal": 134,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 168,
+          "kept": 152,
+          "veto": 0,
+          "minimal": 137,
+          "overreach": 15,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 168,
+          "kept": 153,
+          "veto": 0,
+          "minimal": 153,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11750,
+          "plan": 12056,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 168,
+          "kept": 153,
+          "veto": 0,
+          "minimal": 153,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11810,
+          "plan": 12056,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 168,
+          "kept": 157,
+          "veto": 0,
+          "minimal": 155,
+          "overreach": 2,
+          "late": 0,
+          "invalid": 0,
+          "executions": 11932,
+          "plan": 12056,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 168,
+          "kept": 149,
+          "veto": 0,
+          "minimal": 148,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 168,
+          "kept": 149,
+          "veto": 0,
+          "minimal": 148,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 168,
+          "kept": 162,
+          "veto": 0,
+          "minimal": 152,
+          "overreach": 9,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        }
+      }
+    }
+  },
+  "local": {
+    "main": {
+      "simultaneous-joint": {
+        "trigger": 278,
+        "kept": 148,
+        "veto": 0,
+        "minimal": 144,
+        "overreach": 2,
+        "late": 2,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "simultaneous-levels": {
+        "trigger": 278,
+        "kept": 149,
+        "veto": 0,
+        "minimal": 145,
+        "overreach": 2,
+        "late": 2,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "simultaneous-pass": {
+        "trigger": 278,
+        "kept": 169,
+        "veto": 0,
+        "minimal": 156,
+        "overreach": 10,
+        "late": 3,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "split-joint": {
+        "trigger": 278,
+        "kept": 189,
+        "veto": 0,
+        "minimal": 186,
+        "overreach": 1,
+        "late": 2,
+        "invalid": 0,
+        "executions": 16826,
+        "plan": 18110,
+        "n": 336
+      },
+      "split-levels": {
+        "trigger": 278,
+        "kept": 190,
+        "veto": 0,
+        "minimal": 187,
+        "overreach": 1,
+        "late": 2,
+        "invalid": 0,
+        "executions": 17060,
+        "plan": 18214,
+        "n": 336
+      },
+      "split-pass": {
+        "trigger": 278,
+        "kept": 210,
+        "veto": 0,
+        "minimal": 198,
+        "overreach": 8,
+        "late": 4,
+        "invalid": 0,
+        "executions": 17756,
+        "plan": 18214,
+        "n": 336
+      },
+      "uncorrected-joint": {
+        "trigger": 278,
+        "kept": 183,
+        "veto": 0,
+        "minimal": 178,
+        "overreach": 2,
+        "late": 3,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "uncorrected-levels": {
+        "trigger": 278,
+        "kept": 185,
+        "veto": 0,
+        "minimal": 180,
+        "overreach": 2,
+        "late": 3,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      },
+      "uncorrected-pass": {
+        "trigger": 278,
+        "kept": 201,
+        "veto": 0,
+        "minimal": 189,
+        "overreach": 8,
+        "late": 4,
+        "invalid": 0,
+        "executions": 21406,
+        "plan": 21406,
+        "n": 336
+      }
+    },
+    "paired": {
+      "simultaneous-levels": {
+        "minimal": [
+          141,
+          46,
+          4,
+          145
+        ],
+        "kept": [
+          143,
+          47,
+          6,
+          140
+        ],
+        "overreach": [
+          1,
+          0,
+          1,
+          334
+        ],
+        "late": [
+          1,
+          1,
+          1,
+          333
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 0,
+        "unique_with_same": 4
+      },
+      "simultaneous-joint": {
+        "minimal": [
+          140,
+          46,
+          4,
+          146
+        ],
+        "kept": [
+          142,
+          47,
+          6,
+          141
+        ],
+        "overreach": [
+          1,
+          0,
+          1,
+          334
+        ],
+        "late": [
+          1,
+          1,
+          1,
+          333
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 0,
+        "unique_with_same": 4
+      },
+      "simultaneous-pass": {
+        "minimal": [
+          154,
+          44,
+          2,
+          136
+        ],
+        "kept": [
+          166,
+          44,
+          3,
+          123
+        ],
+        "overreach": [
+          6,
+          2,
+          4,
+          324
+        ],
+        "late": [
+          3,
+          1,
+          0,
+          332
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 0,
+        "unique_despite_other": 1,
+        "unique_with_same": 1
+      },
+      "uncorrected-levels": {
+        "minimal": [
+          169,
+          18,
+          11,
+          138
+        ],
+        "kept": [
+          171,
+          19,
+          14,
+          132
+        ],
+        "overreach": [
+          1,
+          0,
+          1,
+          334
+        ],
+        "late": [
+          1,
+          1,
+          2,
+          332
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 2,
+        "unique_despite_other": 3,
+        "unique_with_same": 6
+      },
+      "uncorrected-joint": {
+        "minimal": [
+          167,
+          19,
+          11,
+          139
+        ],
+        "kept": [
+          169,
+          20,
+          14,
+          133
+        ],
+        "overreach": [
+          1,
+          0,
+          1,
+          334
+        ],
+        "late": [
+          1,
+          1,
+          2,
+          332
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 3,
+        "unique_despite_other": 2,
+        "unique_with_same": 6
+      },
+      "uncorrected-pass": {
+        "minimal": [
+          182,
+          16,
+          7,
+          131
+        ],
+        "kept": [
+          193,
+          17,
+          8,
+          118
+        ],
+        "overreach": [
+          5,
+          3,
+          3,
+          325
+        ],
+        "late": [
+          3,
+          1,
+          1,
+          331
+        ],
+        "invalid": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "veto": [
+          0,
+          0,
+          0,
+          336
+        ],
+        "unique_without_nominee": 2,
+        "unique_despite_other": 4,
+        "unique_with_same": 1
+      }
+    },
+    "strata": {
+      "double": {
+        "simultaneous-joint": {
+          "trigger": 140,
+          "kept": 65,
+          "veto": 0,
+          "minimal": 62,
+          "overreach": 2,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "simultaneous-levels": {
+          "trigger": 140,
+          "kept": 66,
+          "veto": 0,
+          "minimal": 63,
+          "overreach": 2,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "simultaneous-pass": {
+          "trigger": 140,
+          "kept": 81,
+          "veto": 0,
+          "minimal": 74,
+          "overreach": 6,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "split-joint": {
+          "trigger": 140,
+          "kept": 84,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 8166,
+          "plan": 9180,
+          "n": 168
+        },
+        "split-levels": {
+          "trigger": 140,
+          "kept": 85,
+          "veto": 0,
+          "minimal": 83,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 8298,
+          "plan": 9180,
+          "n": 168
+        },
+        "split-pass": {
+          "trigger": 140,
+          "kept": 101,
+          "veto": 0,
+          "minimal": 94,
+          "overreach": 5,
+          "late": 2,
+          "invalid": 0,
+          "executions": 8916,
+          "plan": 9180,
+          "n": 168
+        },
+        "uncorrected-joint": {
+          "trigger": 140,
+          "kept": 83,
+          "veto": 0,
+          "minimal": 79,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "uncorrected-levels": {
+          "trigger": 140,
+          "kept": 85,
+          "veto": 0,
+          "minimal": 81,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        },
+        "uncorrected-pass": {
+          "trigger": 140,
+          "kept": 99,
+          "veto": 0,
+          "minimal": 90,
+          "overreach": 7,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10780,
+          "plan": 10780,
+          "n": 168
+        }
+      },
+      "forward": {
+        "simultaneous-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        }
+      },
+      "single": {
+        "simultaneous-joint": {
+          "trigger": 138,
+          "kept": 83,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "simultaneous-levels": {
+          "trigger": 138,
+          "kept": 83,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "simultaneous-pass": {
+          "trigger": 138,
+          "kept": 88,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 4,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "split-joint": {
+          "trigger": 138,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 8660,
+          "plan": 8930,
+          "n": 168
+        },
+        "split-levels": {
+          "trigger": 138,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 8762,
+          "plan": 9034,
+          "n": 168
+        },
+        "split-pass": {
+          "trigger": 138,
+          "kept": 109,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 3,
+          "late": 2,
+          "invalid": 0,
+          "executions": 8840,
+          "plan": 9034,
+          "n": 168
+        },
+        "uncorrected-joint": {
+          "trigger": 138,
+          "kept": 100,
+          "veto": 0,
+          "minimal": 99,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "uncorrected-levels": {
+          "trigger": 138,
+          "kept": 100,
+          "veto": 0,
+          "minimal": 99,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        },
+        "uncorrected-pass": {
+          "trigger": 138,
+          "kept": 102,
+          "veto": 0,
+          "minimal": 99,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10626,
+          "plan": 10626,
+          "n": 168
+        }
+      },
+      "triple": {
+        "simultaneous-joint": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 960,
+          "plan": 976,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 960,
+          "plan": 976,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 44,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 968,
+          "plan": 976,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 44,
+          "kept": 1,
+          "veto": 0,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 44,
+          "kept": 1,
+          "veto": 0,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 44,
+          "kept": 1,
+          "veto": 0,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 3388,
+          "plan": 3388,
+          "n": 56
+        }
+      },
+      "unmetered": {
+        "simultaneous-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 504,
+          "plan": 504,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 24,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 1848,
+          "plan": 1848,
+          "n": 56
+        }
+      },
+      "volume": {
+        "simultaneous-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "simultaneous-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "split-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-joint": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-levels": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        },
+        "uncorrected-pass": {
+          "trigger": 0,
+          "kept": 0,
+          "veto": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 0,
+          "plan": 0,
+          "n": 56
+        }
+      }
+    },
+    "omit": {
+      "235113e": {
+        "simultaneous-joint": {
+          "trigger": 178,
+          "kept": 103,
+          "veto": 0,
+          "minimal": 101,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 178,
+          "kept": 103,
+          "veto": 0,
+          "minimal": 101,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 178,
+          "kept": 114,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 4,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 178,
+          "kept": 128,
+          "veto": 0,
+          "minimal": 127,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11092,
+          "plan": 11902,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 178,
+          "kept": 128,
+          "veto": 0,
+          "minimal": 127,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11200,
+          "plan": 11954,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 178,
+          "kept": 139,
+          "veto": 0,
+          "minimal": 134,
+          "overreach": 3,
+          "late": 2,
+          "invalid": 0,
+          "executions": 11638,
+          "plan": 11954,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 178,
+          "kept": 122,
+          "veto": 0,
+          "minimal": 120,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 178,
+          "kept": 123,
+          "veto": 0,
+          "minimal": 121,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 178,
+          "kept": 133,
+          "veto": 0,
+          "minimal": 128,
+          "overreach": 4,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        }
+      },
+      "2540554": {
+        "simultaneous-joint": {
+          "trigger": 171,
+          "kept": 89,
+          "veto": 0,
+          "minimal": 85,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 171,
+          "kept": 90,
+          "veto": 0,
+          "minimal": 86,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 171,
+          "kept": 103,
+          "veto": 0,
+          "minimal": 93,
+          "overreach": 7,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 171,
+          "kept": 113,
+          "veto": 0,
+          "minimal": 110,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10255,
+          "plan": 11131,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 171,
+          "kept": 114,
+          "veto": 0,
+          "minimal": 111,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10405,
+          "plan": 11183,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 171,
+          "kept": 128,
+          "veto": 0,
+          "minimal": 118,
+          "overreach": 6,
+          "late": 4,
+          "invalid": 0,
+          "executions": 10873,
+          "plan": 11183,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 171,
+          "kept": 108,
+          "veto": 0,
+          "minimal": 103,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 171,
+          "kept": 109,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 171,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 6,
+          "late": 4,
+          "invalid": 0,
+          "executions": 13167,
+          "plan": 13167,
+          "n": 210
+        }
+      },
+      "65bca65": {
+        "simultaneous-joint": {
+          "trigger": 178,
+          "kept": 88,
+          "veto": 0,
+          "minimal": 84,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 178,
+          "kept": 89,
+          "veto": 0,
+          "minimal": 85,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 178,
+          "kept": 99,
+          "veto": 0,
+          "minimal": 91,
+          "overreach": 5,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 178,
+          "kept": 112,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10486,
+          "plan": 11330,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 178,
+          "kept": 113,
+          "veto": 0,
+          "minimal": 110,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10638,
+          "plan": 11434,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 178,
+          "kept": 126,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 6,
+          "late": 4,
+          "invalid": 0,
+          "executions": 11090,
+          "plan": 11434,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 178,
+          "kept": 113,
+          "veto": 0,
+          "minimal": 108,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 178,
+          "kept": 114,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 178,
+          "kept": 124,
+          "veto": 0,
+          "minimal": 114,
+          "overreach": 6,
+          "late": 4,
+          "invalid": 0,
+          "executions": 13706,
+          "plan": 13706,
+          "n": 210
+        }
+      },
+      "7ff7ec7": {
+        "simultaneous-joint": {
+          "trigger": 173,
+          "kept": 90,
+          "veto": 0,
+          "minimal": 89,
+          "overreach": 1,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 173,
+          "kept": 91,
+          "veto": 0,
+          "minimal": 90,
+          "overreach": 1,
+          "late": 0,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 173,
+          "kept": 106,
+          "veto": 0,
+          "minimal": 97,
+          "overreach": 8,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 173,
+          "kept": 114,
+          "veto": 0,
+          "minimal": 112,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10301,
+          "plan": 11069,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 173,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 113,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10429,
+          "plan": 11069,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 173,
+          "kept": 128,
+          "veto": 0,
+          "minimal": 122,
+          "overreach": 4,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10821,
+          "plan": 11069,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 173,
+          "kept": 111,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 173,
+          "kept": 113,
+          "veto": 0,
+          "minimal": 111,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 173,
+          "kept": 125,
+          "veto": 0,
+          "minimal": 117,
+          "overreach": 6,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13321,
+          "plan": 13321,
+          "n": 210
+        }
+      },
+      "9a6c8f0": {
+        "simultaneous-joint": {
+          "trigger": 177,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 177,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 177,
+          "kept": 112,
+          "veto": 0,
+          "minimal": 108,
+          "overreach": 3,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 177,
+          "kept": 134,
+          "veto": 0,
+          "minimal": 133,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10989,
+          "plan": 11673,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 177,
+          "kept": 134,
+          "veto": 0,
+          "minimal": 133,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11089,
+          "plan": 11725,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 177,
+          "kept": 141,
+          "veto": 0,
+          "minimal": 137,
+          "overreach": 3,
+          "late": 1,
+          "invalid": 0,
+          "executions": 11481,
+          "plan": 11725,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 177,
+          "kept": 129,
+          "veto": 0,
+          "minimal": 128,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 177,
+          "kept": 130,
+          "veto": 0,
+          "minimal": 129,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 177,
+          "kept": 133,
+          "veto": 0,
+          "minimal": 131,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        }
+      },
+      "9d6d587": {
+        "simultaneous-joint": {
+          "trigger": 177,
+          "kept": 93,
+          "veto": 0,
+          "minimal": 89,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 177,
+          "kept": 94,
+          "veto": 0,
+          "minimal": 90,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 177,
+          "kept": 110,
+          "veto": 0,
+          "minimal": 98,
+          "overreach": 9,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 177,
+          "kept": 117,
+          "veto": 0,
+          "minimal": 114,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10621,
+          "plan": 11569,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 177,
+          "kept": 117,
+          "veto": 0,
+          "minimal": 114,
+          "overreach": 1,
+          "late": 2,
+          "invalid": 0,
+          "executions": 10821,
+          "plan": 11673,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 177,
+          "kept": 133,
+          "veto": 0,
+          "minimal": 121,
+          "overreach": 8,
+          "late": 4,
+          "invalid": 0,
+          "executions": 11363,
+          "plan": 11673,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 177,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 110,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 177,
+          "kept": 116,
+          "veto": 0,
+          "minimal": 111,
+          "overreach": 2,
+          "late": 3,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 177,
+          "kept": 130,
+          "veto": 0,
+          "minimal": 118,
+          "overreach": 8,
+          "late": 4,
+          "invalid": 0,
+          "executions": 13629,
+          "plan": 13629,
+          "n": 210
+        }
+      },
+      "cedba62": {
+        "simultaneous-joint": {
+          "trigger": 168,
+          "kept": 82,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 168,
+          "kept": 82,
+          "veto": 0,
+          "minimal": 82,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 168,
+          "kept": 97,
+          "veto": 0,
+          "minimal": 90,
+          "overreach": 7,
+          "late": 0,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 168,
+          "kept": 109,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 9874,
+          "plan": 10600,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 168,
+          "kept": 110,
+          "veto": 0,
+          "minimal": 110,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10068,
+          "plan": 10704,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 168,
+          "kept": 124,
+          "veto": 0,
+          "minimal": 119,
+          "overreach": 5,
+          "late": 0,
+          "invalid": 0,
+          "executions": 10488,
+          "plan": 10704,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 168,
+          "kept": 104,
+          "veto": 0,
+          "minimal": 103,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 168,
+          "kept": 105,
+          "veto": 0,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 168,
+          "kept": 117,
+          "veto": 0,
+          "minimal": 112,
+          "overreach": 4,
+          "late": 1,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        }
+      },
+      "d377cc9": {
+        "simultaneous-joint": {
+          "trigger": 168,
+          "kept": 90,
+          "veto": 0,
+          "minimal": 86,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-levels": {
+          "trigger": 168,
+          "kept": 91,
+          "veto": 0,
+          "minimal": 87,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "simultaneous-pass": {
+          "trigger": 168,
+          "kept": 104,
+          "veto": 0,
+          "minimal": 94,
+          "overreach": 7,
+          "late": 3,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "split-joint": {
+          "trigger": 168,
+          "kept": 118,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10512,
+          "plan": 11276,
+          "n": 210
+        },
+        "split-levels": {
+          "trigger": 168,
+          "kept": 119,
+          "veto": 0,
+          "minimal": 117,
+          "overreach": 1,
+          "late": 1,
+          "invalid": 0,
+          "executions": 10650,
+          "plan": 11328,
+          "n": 210
+        },
+        "split-pass": {
+          "trigger": 168,
+          "kept": 131,
+          "veto": 0,
+          "minimal": 123,
+          "overreach": 5,
+          "late": 3,
+          "invalid": 0,
+          "executions": 11026,
+          "plan": 11328,
+          "n": 210
+        },
+        "uncorrected-joint": {
+          "trigger": 168,
+          "kept": 113,
+          "veto": 0,
+          "minimal": 109,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-levels": {
+          "trigger": 168,
+          "kept": 115,
+          "veto": 0,
+          "minimal": 111,
+          "overreach": 2,
+          "late": 2,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        },
+        "uncorrected-pass": {
+          "trigger": 168,
+          "kept": 124,
+          "veto": 0,
+          "minimal": 116,
+          "overreach": 5,
+          "late": 3,
+          "invalid": 0,
+          "executions": 12936,
+          "plan": 12936,
+          "n": 210
+        }
+      }
+    }
+  }
+}

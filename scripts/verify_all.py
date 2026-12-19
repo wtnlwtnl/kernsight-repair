@@ -25,6 +25,8 @@ REPLAY = {
     "workloads": "workload_trial",
     "landscape": "landscape_trial",
     "brotli": "brotli_table",
+    "mixed": "mixed_releases",
+    "monitors": "calibrate_jobs",
 }
 
 
@@ -335,6 +337,9 @@ def main():
     external(root)
     steps = [
         ("study", "--results", root),
+        ("compare_sets", "--out", root / "mixed", "--verify"),
+        ("search_trial", "--out", root / "mixed", "--verify"),
+        ("monitor_study", "--out", root / "monitors", "--verify"),
         ("propagation_audit", "--root", root, "--verify"),
         ("clock_study", "--root", root, "--verify"),
         ("paired_study", "--root", root),
@@ -353,6 +358,11 @@ def main():
             "--verify",
         ),
         ("package_panel", "--out", root / "packages", "--verify"),
+    ]
+    steps += [
+        (script, "--root", root, "--source", source, "--verify")
+        for source in ("mixed",)
+        for script in ("pilot_study", "grade_study", "family_study")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:

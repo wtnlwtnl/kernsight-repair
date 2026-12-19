@@ -141,3 +141,79 @@ The default keeps the aggregate-only behavior for earlier protocols. The
 benchmark counts executions of the arms necessary for evidence. A production
 adapter may measure more. In particular respond always runs four configurations
 in its confirmation batch and any second screen.
+
+## Outcomes on this machine
+
+The archived [mixed experiment](../results/mixed/mixed.json) contains
+560 episodes, with [every order, output comparison and duration](../results/mixed/mixed.jsonl.gz).
+The eight-arm batches include 224,000 executions. The measurement
+process took 6,995 s and its peak process memory was 487 MiB.
+We restricted it to one CPU. Independent experiments ran on other cores
+of this VM at various points, including during timing. Use these results
+as observations on this host. A quiet rerun may change near-boundary
+comparisons.
+
+There were 318 of 336 primary deployments with a one- or two-slot action
+meeting the **paired median job** endpoint. Of these 185 had no eligible
+aggregate alert. At the combined trigger, the physically executed
+adaptive strategy delivered 106 job improvements among the 185, including
+104 with the exact reversed bindings. The aggregate and combined clocks
+each fired early on some episodes. Their paired outcomes are dependent.
+
+|Trigger|Early|Eligible|Top rank hits|Both slots cover the reversals|Adaptive actions kept|Exact with job benefit|
+|---|---:|---:|---:|---:|---:|---:|
+|Aggregate|33|133|133|132|111|109|
+|Combined|44|278|277|277|212|208|
+
+All 278 whole-release rollbacks restored at least one forward change
+with measured local harm. In 265, a nonempty strict subset met the
+job endpoint and was at least 5% faster by paired median. Requiring a
+total check first left 86 whole-release rollbacks. All 86 were still
+dominated under that same definition. This design *constructs* releases
+with improvements at risk. These frequencies cannot estimate the risk
+of deploying an arbitrary open-source revision. Across 168 controls the
+combined trigger generated 21 early and 24 post-switch alarms. The
+adaptive policy kept no changes.
+
+### The same majority endpoint for different policies
+
+The paired median endpoint above cannot be used to grade scope. Below,
+the denominator stays at 336 and the contract now requires more than
+half of 20 fresh blocks to meet both the relative time requirement and
+all three absolute limits. All checked outputs of a retained arm must
+match. There are 287 feasible opportunities in the bounded family.
+Minimal means no feasible strict subset. Excess means a feasible strict
+subset exists. Late means the retained action misses majority attainment.
+No retained action below had an output loss. Executions exclude the
+common trace and 20 assessment blocks. They measure required observations,
+including the pilot, then any required confirmation. Only the older
+adaptive action was physically installed during this experiment.
+
+|Method at combined trigger|Kept|Minimal|Excess|Late|Executions|
+|---|---:|---:|---:|---:|---:|
+|Whole release, checked|86|2|75|9|7,540|
+|First ranked, total check|186|103|0|83|9,600|
+|Adaptive member comparisons|212|198|4|10|18,640|
+|Scheduled phase check|216|202|4|10|13,680|
+|Two median checks|238|221|4|13|16,160|
+|Two 9/10 joint checks, pruned|117|116|1|0|11,092|
+|Simultaneous, corrected|149|145|2|2|21,406|
+|Simultaneous, uncorrected|185|180|2|3|21,406|
+|Single pilot, fixed nested|183|180|1|2|14,062|
+|Single pilot, sized pass only|210|198|8|4|17,756|
+|Single pilot, sized matched only|189|186|1|2|16,826|
+|Single pilot, sized nested|190|187|1|2|17,060|
+
+The simple median baseline gives the largest number of minimal outcomes
+in this table. It also keeps 17 nonminimal or late actions versus three
+for the sized nested policy. Choosing a method requires an explicit
+cost for these outcomes. The nested policy retains one more minimal
+action than matched-only. It costs 234 additional executions partly
+because it keeps collecting evidence for weaker timing claims after a
+matched claim becomes impossible.
+
+See [older controls](../results/mixed/sets.json),
+[split allocation](../results/mixed/pilot.json),
+[nested decisions](../results/mixed/grades.json), [search](search.md)
+and [simultaneous testing](family.md). The 336 deployments use eight
+code edits. Treat them as overlapping contrasts.

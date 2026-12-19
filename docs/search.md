@@ -64,3 +64,26 @@ the same 20 unused assessment blocks. Do not attach a statistical
 guarantee to the search algorithm. No study cases count as independent
 source repositories. The outcome of a filtered offline replay is
 conditional on the timings of the physical eight-arm experiment.
+
+## Mixed-release search results
+
+[Complete comparison](../results/mixed/search.json). Under the per-worker
+contract, the combined alarm allowed 278 trials. A pilot opportunity
+existed on 238. The entire release failed on 182 of the 278, including
+146 of the 238 pilot opportunities. A full-seeded ddmin search confirmed
+71 minimal actions and kept one late result. Allowing the fallback
+restored 187 minimal actions, including 116 on missed full starts, with
+one excessive and two late. Searching pairs as starting points and size
+first also returned 187 minimal outcomes. Under this contract, reversing
+the size-first order or using physical slot order likewise left 187.
+Search order by itself does not explain the gain over a full-seeded
+search. Seeding with the full set makes sense only if it already qualifies.
+
+At the same nested confirmation rule, the size-first and pair-first
+searches required 17,060 observations each with a complete pilot,
+versus 14,591 and 14,840 if their pilots could read cached queries
+sequentially. The full-seeded ddmin version needed only 10,934, or
+6,770 with memoized sequential queries, and abstained more often.
+The fastest majority rule with pass-only confirmation kept 199 minimal,
+11 excessive and four late actions. Its matched control using the nested
+rule kept 187 minimal, one excessive and two late.

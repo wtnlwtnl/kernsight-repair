@@ -71,3 +71,28 @@ out-of-budget releases. Include leave-one-change-out ranges for the primary
 contrasts. Do not equate an early valid alert on higher unmetered demand
 with a defect in the code. An all-forward release can change timing and
 therefore alarm, even when a restoration is unwarranted.
+
+## Results at the 95th-percentile cutoff
+
+[Calibration](../results/monitors/calibration.json) and [all comparisons](../results/monitors/monitors.json).
+These results hold the older two-stage 9/10 joint policy fixed. A timely
+alarm here is the first alert after the change during the recorded stream.
+A delay of one is the second changed observation.
+
+|Inputs and rule|Early / 336|Timely / 336|Median delay when timely|Minimal / 336|Control alarms after switch / 168|
+|---|---:|---:|---:|---:|---:|
+|Total, fixed contract|33|133|1|55|4|
+|All, fixed contract|44|278|1|116|24|
+|Total, calibrated CUSUM|1|108|3|33|2|
+|All, calibrated CUSUM|2|265|3|110|17|
+|All, calibrated contract|2|257|1|110|11|
+
+Only 2 of 336 primary cases stopped prematurely with the calibrated
+combined contract rule, compared with 44 for the fixed cutoff. That
+change lost 21 timely triggers. CUSUM recovered eight of these in
+aggregate at the cost of more delay. The ranking ablation also
+matters. On the fixed combined clock, projection, recent excess,
+adjusted excess, ratio and contrast each gave 116 minimal actions.
+Raw elapsed time gave 107. Choosing the top two slots can hide useful
+lower-ranked changes, but ranking more accurately did not distinguish
+most methods here.
