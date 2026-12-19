@@ -1,0 +1,1142 @@
+{
+  "source_sha256": "972241acbf3d8a68fee66b5f699bdfc0d7d7c517f6de6eee4d2bd4c590692718",
+  "observations": {
+    "26940": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_complex_erf_issue_26338": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_3940": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/stats/sampling/tests/test_sample_discrete_rv.py::test_sample_scipy": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "pass"
+          }
+        }
+      },
+      "head": {
+        "excluded": [
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_issue_26930"
+        ],
+        "tests": {
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_complex_erf_issue_26338": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_issue_26922": {
+            "seed": 274814,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_3940": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/stats/sampling/tests/test_sample_discrete_rv.py::test_sample_scipy": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "pass"
+          }
+        }
+      }
+    },
+    "14331": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_args.py::test_sympy__matrices__expressions__kronecker__KroneckerProduct": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "ModuleNotFoundError"
+          },
+          "sympy/core/tests/test_arit.py::test_Mod": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_Rational_gcd_lcm_cofactors": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_issue_14289": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/geometry/tests/test_ellipse.py::test_second_moment_of_area": {
+            "seed": 274818,
+            "base": "pass",
+            "head": "AttributeError"
+          },
+          "sympy/integrals/rubi/tests/test_utility_function.py::test_DerivativeDivides": {
+            "seed": 274819,
+            "base": "ModuleNotFoundError",
+            "head": "module:ImportError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct": {
+            "seed": 274820,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_combine_add": {
+            "seed": 274821,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_combine_mul": {
+            "seed": 274822,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_combine_pow": {
+            "seed": 274823,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_determinant": {
+            "seed": 274824,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_expand": {
+            "seed": 274825,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_explicit": {
+            "seed": 274826,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_extracts_commutative_part": {
+            "seed": 274827,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_identity": {
+            "seed": 274828,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_inverse": {
+            "seed": 274829,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_is_associative": {
+            "seed": 274830,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_is_bilinear": {
+            "seed": 274831,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_isnt_commutative": {
+            "seed": 274832,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_KroneckerProduct_trace": {
+            "seed": 274833,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_tensor_product_adjoint": {
+            "seed": 274834,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_tensor_product_conjugate": {
+            "seed": 274835,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/expressions/tests/test_kronecker.py::test_tensor_product_transpose": {
+            "seed": 274836,
+            "base": "pass",
+            "head": "module:ModuleNotFoundError"
+          },
+          "sympy/matrices/tests/test_matrices.py::test_exp": {
+            "seed": 274837,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/physics/mechanics/tests/test_functions.py::test_gravity": {
+            "seed": 274838,
+            "base": "pass",
+            "head": "module:ImportError"
+          },
+          "sympy/polys/tests/test_numberfields.py::test_AlgebraicNumber": {
+            "seed": 274839,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/pretty/tests/test_pretty.py::test_MatrixSymbol_printing": {
+            "seed": 274840,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_ccode.py::test_MatrixElement_printing": {
+            "seed": 274841,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_fcode.py::test_MatrixElement_printing": {
+            "seed": 274842,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_jscode.py::test_MatrixElement_printing": {
+            "seed": 274843,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_julia.py::test_MatrixElement_printing": {
+            "seed": 274844,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_latex.py::test_MatrixElement_printing": {
+            "seed": 274845,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_latex.py::test_MatrixSymbol_printing": {
+            "seed": 274846,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_latex.py::test_units": {
+            "seed": 274847,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_octave.py::test_MatrixElement_printing": {
+            "seed": 274848,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_rcode.py::test_MatrixElement_printing": {
+            "seed": 274849,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_str.py::test_MatrixElement_printing": {
+            "seed": 274850,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/printing/tests/test_str.py::test_MatrixSymbol_printing": {
+            "seed": 274851,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/stats/tests/test_continuous_rv.py::test_FiniteSet_prob": {
+            "seed": 274852,
+            "base": "pass",
+            "head": "AttributeError"
+          },
+          "sympy/stats/tests/test_continuous_rv.py::test_prob_neq": {
+            "seed": 274853,
+            "base": "pass",
+            "head": "AttributeError"
+          }
+        }
+      },
+      "head": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_arit.py::test_Mod": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_Rational_gcd_lcm_cofactors": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/matrices/tests/test_matrices.py::test_exp": {
+            "seed": 274816,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/polys/tests/test_numberfields.py::test_AlgebraicNumber": {
+            "seed": 274817,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_ccode.py::test_MatrixElement_printing": {
+            "seed": 274818,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_fcode.py::test_MatrixElement_printing": {
+            "seed": 274819,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_jscode.py::test_MatrixElement_printing": {
+            "seed": 274820,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_julia.py::test_MatrixElement_printing": {
+            "seed": 274821,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_latex.py::test_MatrixElement_printing": {
+            "seed": 274822,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_latex.py::test_units": {
+            "seed": 274823,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_octave.py::test_MatrixElement_printing": {
+            "seed": 274824,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_rcode.py::test_MatrixElement_printing": {
+            "seed": 274825,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/printing/tests/test_str.py::test_MatrixElement_printing": {
+            "seed": 274826,
+            "base": "AssertionError",
+            "head": "pass"
+          }
+        }
+      }
+    },
+    "26546": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_power.py::test_issue_14815": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "AssertionError"
+          }
+        }
+      },
+      "head": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_power.py::test_issue_14815": {
+            "seed": 274813,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_power.py::test_issue_26546": {
+            "seed": 274814,
+            "base": "AssertionError",
+            "head": "pass"
+          }
+        }
+      }
+    },
+    "26935": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_args.py::test_sympy__physics__control__lti__PIDController": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "ImportError",
+            "narrow": "pass"
+          },
+          "sympy/core/tests/test_args.py::test_sympy__printing__rust__TypeCast": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "ImportError",
+            "narrow": "pass"
+          },
+          "sympy/core/tests/test_args.py::test_sympy__printing__rust__float_ceiling": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "ImportError",
+            "narrow": "pass"
+          },
+          "sympy/core/tests/test_args.py::test_sympy__printing__rust__float_floor": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "ImportError",
+            "narrow": "pass"
+          },
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_complex_erf_issue_26338": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_3940": {
+            "seed": 274818,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "AssertionError"
+          },
+          "sympy/liealgebras/tests/test_type_E.py::test_type_E": {
+            "seed": 274819,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/physics/control/tests/test_lti.py::test_PIDController": {
+            "seed": 274820,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_PermutationOperator": {
+            "seed": 274821,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_Tensors": {
+            "seed": 274822,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_annihilate": {
+            "seed": 274823,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_annihilate_f": {
+            "seed": 274824,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_create": {
+            "seed": 274825,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_create_f": {
+            "seed": 274826,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_pycode.py::test_custom_Derivative_methods": {
+            "seed": 274827,
+            "base": "pass",
+            "head": "PrintMethodNotImplementedError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_Functions": {
+            "seed": 274828,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_ITE": {
+            "seed": 274829,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_Piecewise": {
+            "seed": 274830,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_Pow": {
+            "seed": 274831,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_basic_ops": {
+            "seed": 274832,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_boolean": {
+            "seed": 274833,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_constants_other": {
+            "seed": 274834,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_inline_function": {
+            "seed": 274835,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_sign": {
+            "seed": 274836,
+            "base": "pass",
+            "head": "module:ImportError",
+            "narrow": "pass"
+          },
+          "sympy/stats/sampling/tests/test_sample_discrete_rv.py::test_sample_scipy": {
+            "seed": 274837,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/utilities/tests/test_codegen_rust.py::test_piecewise_": {
+            "seed": 274838,
+            "base": "pass",
+            "head": "AssertionError",
+            "narrow": "pass"
+          },
+          "sympy/utilities/tests/test_lambdify.py::test_lambdify_Derivative_custom_printer": {
+            "seed": 274839,
+            "base": "pass",
+            "head": "PrintMethodNotImplementedError",
+            "narrow": "pass"
+          },
+          "sympy/utilities/tests/test_lambdify.py::test_lambdify_Derivative_zeta": {
+            "seed": 274840,
+            "base": "pass",
+            "head": "PrintMethodNotImplementedError",
+            "narrow": "pass"
+          },
+          "sympy/utilities/tests/test_lambdify.py::test_lambdify_derivative_and_functions_as_arguments": {
+            "seed": 274841,
+            "base": "pass",
+            "head": "PrintMethodNotImplementedError",
+            "narrow": "pass"
+          }
+        }
+      },
+      "head": {
+        "excluded": [
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_issue_26930"
+        ],
+        "tests": {
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_complex_erf_issue_26338": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/integrals/tests/test_heurisch.py::test_heurisch_issue_26922": {
+            "seed": 274814,
+            "base": "AssertionError",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_3940": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/liealgebras/tests/test_type_E.py::test_type_E": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_PermutationOperator": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_Tensors": {
+            "seed": 274818,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_annihilate": {
+            "seed": 274819,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_annihilate_f": {
+            "seed": 274820,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_create": {
+            "seed": 274821,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/physics/tests/test_secondquant.py::test_create_f": {
+            "seed": 274822,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/printing/tests/test_rust.py::test_Functions": {
+            "seed": 274823,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_ITE": {
+            "seed": 274824,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_Piecewise": {
+            "seed": 274825,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_Pow": {
+            "seed": 274826,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_basic_ops": {
+            "seed": 274827,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_boolean": {
+            "seed": 274828,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_constants_other": {
+            "seed": 274829,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_inline_function": {
+            "seed": 274830,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/printing/tests/test_rust.py::test_sign": {
+            "seed": 274831,
+            "base": "module:ImportError",
+            "head": "pass",
+            "narrow": "module:ImportError"
+          },
+          "sympy/stats/sampling/tests/test_sample_discrete_rv.py::test_sample_scipy": {
+            "seed": 274832,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/utilities/tests/test_codegen_rust.py::test_piecewise_": {
+            "seed": 274833,
+            "base": "AssertionError",
+            "head": "pass",
+            "narrow": "AssertionError"
+          }
+        }
+      }
+    },
+    "25614": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_basic.py::test__aresame": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_Float": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/core/tests/test_numbers.py::test_Float_eq": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/core/tests/test_numbers.py::test_accept_int": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/functions/elementary/tests/test_piecewise.py::test_piecewise1": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_20781": {
+            "seed": 274818,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_20782": {
+            "seed": 274819,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/physics/mechanics/tests/test_kane2.py::test_aux_dep": {
+            "seed": 274820,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_limits.py::test_frac": {
+            "seed": 274821,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/series/tests/test_limits.py::test_issue_5164": {
+            "seed": 274822,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/series/tests/test_series.py::test_issue_12791": {
+            "seed": 274823,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/sets/tests/test_sets.py::test_intersect1": {
+            "seed": 274824,
+            "base": "pass",
+            "head": "pass"
+          }
+        }
+      },
+      "head": {
+        "excluded": [],
+        "tests": {
+          "sympy/core/tests/test_basic.py::test__aresame": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_Float": {
+            "seed": 274814,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_Float_eq": {
+            "seed": 274815,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/core/tests/test_numbers.py::test_accept_int": {
+            "seed": 274816,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/functions/elementary/tests/test_piecewise.py::test_piecewise1": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_20781": {
+            "seed": 274818,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/integrals/tests/test_integrals.py::test_issue_20782": {
+            "seed": 274819,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/physics/mechanics/tests/test_kane2.py::test_aux_dep": {
+            "seed": 274820,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_limits.py::test_frac": {
+            "seed": 274821,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_limits.py::test_issue_5164": {
+            "seed": 274822,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_series.py::test_issue_12791": {
+            "seed": 274823,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/sets/tests/test_sets.py::test_intersect1": {
+            "seed": 274824,
+            "base": "pass",
+            "head": "pass"
+          },
+          "sympy/sets/tests/test_sets.py::test_intersection_interval_float": {
+            "seed": 274825,
+            "base": "TypeError",
+            "head": "pass"
+          }
+        }
+      }
+    },
+    "14278": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "pass",
+            "narrow": "pass"
+          },
+          "sympy/geometry/tests/test_ellipse.py::test_second_moment_of_area": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "AttributeError",
+            "narrow": "pass"
+          },
+          "sympy/integrals/rubi/tests/test_utility_function.py::test_DerivativeDivides": {
+            "seed": 274815,
+            "base": "ModuleNotFoundError",
+            "head": "module:ImportError",
+            "narrow": "ModuleNotFoundError"
+          },
+          "sympy/stats/tests/test_continuous_rv.py::test_FiniteSet_prob": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "AttributeError",
+            "narrow": "pass"
+          },
+          "sympy/stats/tests/test_continuous_rv.py::test_prob_neq": {
+            "seed": 274817,
+            "base": "pass",
+            "head": "AttributeError",
+            "narrow": "pass"
+          }
+        }
+      },
+      "head": {
+        "excluded": [],
+        "tests": {
+          "sympy/functions/elementary/tests/test_complexes.py::test_Abs": {
+            "seed": 274813,
+            "base": "AssertionError",
+            "head": "pass",
+            "narrow": "pass"
+          }
+        }
+      }
+    },
+    "26848": {
+      "base": {
+        "excluded": [],
+        "tests": {
+          "sympy/series/tests/test_aseries.py::test_simple": {
+            "seed": 274813,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/series/tests/test_gruntz.py::test_gruntz_I": {
+            "seed": 274814,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/series/tests/test_gruntz.py::test_rewrite1": {
+            "seed": 274815,
+            "base": "pass",
+            "head": "AssertionError"
+          },
+          "sympy/series/tests/test_gruntz.py::test_rewrite3": {
+            "seed": 274816,
+            "base": "pass",
+            "head": "AssertionError"
+          }
+        }
+      },
+      "head": {
+        "excluded": [],
+        "tests": {
+          "sympy/series/tests/test_aseries.py::test_simple": {
+            "seed": 274813,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_gruntz.py::test_gruntz_I": {
+            "seed": 274814,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_gruntz.py::test_rewrite1": {
+            "seed": 274815,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_gruntz.py::test_rewrite3": {
+            "seed": 274816,
+            "base": "AssertionError",
+            "head": "pass"
+          },
+          "sympy/series/tests/test_limits.py::test_issue_22982_15323": {
+            "seed": 274817,
+            "base": "AssertionError",
+            "head": "pass"
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "base": {
+      "cases": {
+        "26940": {
+          "tests": 3,
+          "excluded": 0,
+          "witnesses": 3,
+          "full_loss": 1,
+          "policy_loss": 1,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 3,
+          "head_pass": 2,
+          "policy_pass": 2,
+          "endpoint_pass": 3
+        },
+        "14331": {
+          "tests": 41,
+          "excluded": 0,
+          "witnesses": 40,
+          "full_loss": 37,
+          "policy_loss": 37,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 40,
+          "head_pass": 3,
+          "policy_pass": 3,
+          "endpoint_pass": 40
+        },
+        "26546": {
+          "tests": 1,
+          "excluded": 0,
+          "witnesses": 1,
+          "full_loss": 1,
+          "policy_loss": 1,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 1,
+          "head_pass": 0,
+          "policy_pass": 0,
+          "endpoint_pass": 1
+        },
+        "26935": {
+          "tests": 29,
+          "excluded": 0,
+          "witnesses": 29,
+          "full_loss": 26,
+          "policy_loss": 1,
+          "policy_only": 25,
+          "full_only": 0,
+          "base_pass": 29,
+          "head_pass": 3,
+          "policy_pass": 28,
+          "endpoint_pass": 29
+        },
+        "25614": {
+          "tests": 12,
+          "excluded": 0,
+          "witnesses": 12,
+          "full_loss": 7,
+          "policy_loss": 7,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 12,
+          "head_pass": 5,
+          "policy_pass": 5,
+          "endpoint_pass": 12
+        },
+        "14278": {
+          "tests": 5,
+          "excluded": 0,
+          "witnesses": 4,
+          "full_loss": 3,
+          "policy_loss": 0,
+          "policy_only": 3,
+          "full_only": 0,
+          "base_pass": 4,
+          "head_pass": 1,
+          "policy_pass": 4,
+          "endpoint_pass": 4
+        },
+        "26848": {
+          "tests": 4,
+          "excluded": 0,
+          "witnesses": 4,
+          "full_loss": 4,
+          "policy_loss": 4,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 4,
+          "head_pass": 0,
+          "policy_pass": 0,
+          "endpoint_pass": 4
+        }
+      },
+      "all": {
+        "tests": 95,
+        "excluded": 0,
+        "witnesses": 93,
+        "full_loss": 79,
+        "policy_loss": 51,
+        "policy_only": 28,
+        "full_only": 0,
+        "base_pass": 93,
+        "head_pass": 14,
+        "policy_pass": 42,
+        "endpoint_pass": 93
+      }
+    },
+    "head": {
+      "cases": {
+        "26940": {
+          "tests": 4,
+          "excluded": 1,
+          "witnesses": 3,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 3,
+          "head_pass": 4,
+          "policy_pass": 4,
+          "endpoint_pass": 4
+        },
+        "14331": {
+          "tests": 14,
+          "excluded": 0,
+          "witnesses": 3,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 3,
+          "head_pass": 14,
+          "policy_pass": 14,
+          "endpoint_pass": 14
+        },
+        "26546": {
+          "tests": 2,
+          "excluded": 0,
+          "witnesses": 0,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 0,
+          "head_pass": 2,
+          "policy_pass": 2,
+          "endpoint_pass": 2
+        },
+        "26935": {
+          "tests": 21,
+          "excluded": 1,
+          "witnesses": 10,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 10,
+          "head_pass": 21,
+          "policy_pass": 11,
+          "endpoint_pass": 21
+        },
+        "25614": {
+          "tests": 13,
+          "excluded": 0,
+          "witnesses": 8,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 8,
+          "head_pass": 13,
+          "policy_pass": 13,
+          "endpoint_pass": 13
+        },
+        "14278": {
+          "tests": 1,
+          "excluded": 0,
+          "witnesses": 0,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 0,
+          "head_pass": 1,
+          "policy_pass": 1,
+          "endpoint_pass": 1
+        },
+        "26848": {
+          "tests": 5,
+          "excluded": 0,
+          "witnesses": 0,
+          "full_loss": 0,
+          "policy_loss": 0,
+          "policy_only": 0,
+          "full_only": 0,
+          "base_pass": 0,
+          "head_pass": 5,
+          "policy_pass": 5,
+          "endpoint_pass": 5
+        }
+      },
+      "all": {
+        "tests": 60,
+        "excluded": 2,
+        "witnesses": 24,
+        "full_loss": 0,
+        "policy_loss": 0,
+        "policy_only": 0,
+        "full_only": 0,
+        "base_pass": 24,
+        "head_pass": 60,
+        "policy_pass": 50,
+        "endpoint_pass": 60
+      }
+    }
+  }
+}

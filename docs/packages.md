@@ -183,3 +183,40 @@ separate description of coverage of the other endpoint's requirements.
 A head test that already fails on base cannot be witness to a loss of
 currently passing behavior. This check is conditional on being retained
 and is not part of the pre-timing design.
+
+### Preservation results
+
+| Pair | Current witnesses | Lost by full | Lost by selected | Selection |
+|---|---:|---:|---:|---|
+| 26940 | 3 | 1 | 1 | full |
+| 14331 | 40 | 37 | 37 | full |
+| 26546 | 1 | 1 | 1 | full |
+| 26935 | 29 | 26 | 1 | one module |
+| 25614 | 12 | 7 | 7 | full |
+| 14278 | 4 | 3 | 0 | one module |
+| 26848 | 4 | 4 | 4 | full |
+| Total | 93 | 79 | 51 | |
+
+Of 95 test/release pairs from the currently installed code, 93 passed on that
+version (86 distinct test paths with names). Two raised ModuleNotFoundError.
+The narrower interventions preserved 28 more test/release pairs, 25 in 26935.
+Only 14278 preserved every observed current witness. The single-module option
+in 26935 still failed an assertion. Even in 14278 the evidence covers just
+four tests. Applying a post hoc veto would retain one of the seven, or one
+of the original 20 attempts. This check cannot validate general correctness.
+The experiment is conditional on selection and overrepresents changed behavior.
+
+On current witnesses the full and selected options fail 36 and 29 assertions,
+respectively. The remaining failures include 28 and 18 test-module import
+failures. These count as compatibility losses, not independent logic bugs.
+In the opposite direction we excluded two instances of the performance
+test. All 60 remaining tests from the earlier snapshot passed on that snapshot,
+but only 24 passed on base. None of those 24 were lost by either option.
+Do not pool the two directions. See the [per-test ledger](../results/packages/panel.json)
+for case, seed, direction and failure class.
+
+```bash
+python scripts/package_panel.py --data data/swe
+python scripts/package_panel.py --verify-source --data data/swe
+python scripts/package_panel.py --out results/packages --verify
+```

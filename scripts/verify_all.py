@@ -323,6 +323,7 @@ def main():
         ("paired_study", "--root", root),
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
+        ("package_panel", "--out", root / "packages", "--verify"),
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
