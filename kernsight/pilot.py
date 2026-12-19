@@ -11,8 +11,15 @@ import math
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import combinations
+from typing import Protocol
 
-from .minimal import Target
+
+class TimingTarget(Protocol):
+    @property
+    def limits(self) -> tuple[float, ...]: ...
+
+    def timely(self, control, arm) -> bool: ...
+
 
 PILOT = 3
 RULES = ("joint", "pass", "separate")
@@ -94,7 +101,7 @@ class Block:
             {k: self.valid[k] for k in keep},
         )
 
-    def witness(self, action: int, target: Target, rule: str):
+    def witness(self, action: int, target: TimingTarget, rule: str):
         """One conjunction for joint, or one coordinate per condition for separate."""
         _, first, *others = contrasts(action, rule)
         if not all(k in self.valid for k in (first, *others)):
@@ -114,7 +121,7 @@ class Block:
 class Nominee:
     mask: int
     tokens: frozenset[int]
-    target: Target
+    target: TimingTarget
     rule: str
     executions: int
     ranking: tuple[int, ...]
@@ -123,7 +130,9 @@ class Nominee:
     invalid: tuple[int, ...]
 
 
-def nominate(pilot: Sequence[Block], target: Target, rank: Sequence[int], *, width=2, rule="joint"):
+def nominate(
+    pilot: Sequence[Block], target: TimingTarget, rank: Sequence[int], *, width=2, rule="joint"
+):
     """Return the first qualifying set. No audit or label can enter this call."""
     if max(rank, default=-1) >= len(target.limits):
         raise ValueError("Ranked slot outside job")
