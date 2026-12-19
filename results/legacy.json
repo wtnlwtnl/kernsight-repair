@@ -1,0 +1,45 @@
+{
+  "events": 9716,
+  "alarms": 8165,
+  "overlap": {
+    "hit_events": 8141,
+    "hit_segments": 6677,
+    "p": 0.8177587262706675,
+    "r": 0.8378962536023055,
+    "f1": 0.8277050248057792
+  },
+  "overlap_one": {
+    "hit_events": 5653,
+    "hit_segments": 5653,
+    "p": 0.6923453766074709,
+    "r": 0.5818237958007411,
+    "f1": 0.6322912588781389
+  },
+  "strict": {
+    "hit_events": 4079,
+    "hit_segments": 4079,
+    "p": 0.4995713410900184,
+    "r": 0.41982297241663236,
+    "f1": 0.456238465410212
+  },
+  "rows_sent_to_ranking": 6677,
+  "reports": 6573,
+  "correct_reports": 4160,
+  "conditional_report_hit1": 0.6328921344895786,
+  "events_with_report_by_upstream_match": 5310,
+  "events_with_any_correct_report_by_upstream_match": 3688,
+  "strict_changed_assignments": 628,
+  "strict_correct": 2868,
+  "strict_yield1": 0.29518320296418277,
+  "correct_if_segment_finishes_within_event": 1965,
+  "paired_full_minus_legacy": {
+    "delta": 0.1816591189790037,
+    "ci95": [
+      0.16484306839839064,
+      0.19894380781505
+    ],
+    "clusters": 154,
+    "replicates": 5000,
+    "seed": 782
+  }
+}

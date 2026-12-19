@@ -116,7 +116,10 @@ def _amtrace_output_dir():
 
 AMTRACE_OUTPUT = _amtrace_output_dir()
 EVENTS_PATH = AMTRACE_OUTPUT / "amtrace_kernel_events_audited.csv"
-METRICS_PARTS = sorted(AMTRACE_OUTPUT.glob("amtrace_kernel_metrics_1min_audited.csv.gz.part-*"))
+METRICS_FILE = AMTRACE_OUTPUT / "amtrace_kernel_metrics_1min_audited.csv.gz"
+METRICS_PARTS = [METRICS_FILE] if METRICS_FILE.exists() else sorted(
+    AMTRACE_OUTPUT.glob("amtrace_kernel_metrics_1min_audited.csv.gz.part-*")
+)
 
 
 def _split_metrics(value):

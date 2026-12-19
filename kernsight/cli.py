@@ -1,4 +1,4 @@
-"""CLI for reproducible CPU runs."""
+"""Commands for the research branch of KernSight."""
 
 from __future__ import annotations
 
@@ -9,30 +9,56 @@ from threadpoolctl import threadpool_limits
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="kernsight")
+    parser = argparse.ArgumentParser(prog="kernsight", description=__doc__)
     commands = parser.add_subparsers(dest="task", required=True)
-    for task in ("amtrace", "rcaeval"):
-        p = commands.add_parser(task)
-        p.add_argument("--data", type=Path, default=Path("data") / task)
+    datasets = {
+        "amtrace": ("amtrace", "train a causal-prefix onset and root classifier"),
+        "rcaeval": ("rcaeval", "evaluate leave-one-system-out service localization"),
+        "shift": ("rcaeval", "explore domain shift with and without target calibration"),
+        "ablation": ("amtrace", "isolate the AMTrace history features"),
+        "audit": ("amtrace", "rescore original alarms and reports with one credit per event"),
+    }
+    for task, (dataset, help_text) in datasets.items():
+        p = commands.add_parser(task, help=help_text)
+        p.add_argument("--data", type=Path, default=Path("data") / dataset)
         p.add_argument("--out", type=Path, default=Path("runs") / task)
         p.add_argument("--threads", type=int, default=2)
-        p.add_argument("--save-models", action="store_true")
+        if task in ("amtrace", "rcaeval", "shift"):
+            p.add_argument("--save-models", action="store_true")
         if task == "amtrace":
-            p.add_argument(
-                "--legacy",
-                type=Path,
-                help="Optional runtime/models with finished first-stage outputs",
-            )
+            p.add_argument("--legacy", type=Path, help="runtime/models after the legacy detector")
+        if task == "audit":
+            p.add_argument("--legacy", type=Path, default=Path("runtime/models"))
+            p.add_argument("--new-cases", type=Path)
+    p = commands.add_parser("repair", help="run reversible local interventions and controls")
+    p.add_argument("--out", type=Path, default=Path("runs/repair"))
+    p.add_argument("--repeats", type=int, default=1, help="repetitions per scenario")
+    p.add_argument("--seed", type=int, default=50281)
+    p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task == "repair":
+        from . import replay
+
+        chosen = [s for s in replay.SCENARIOS if args.scenario in (None, s.name)]
+        if not chosen or args.repeats < 1:
+            parser.error("Requires a valid workload name and at least one repetition")
+        replay.run(args.out, args.repeats, args.seed, chosen)
+        return
     if args.threads < 1:
         parser.error("Expected at least one CPU thread")
-    from . import amtrace, rcaeval
+    from . import ablation, amtrace, audit, rcaeval, shift
 
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
             amtrace.run(args.data, args.out, args.legacy, args.save_models)
+        elif args.task == "audit":
+            audit.run(args.data, args.legacy, args.out, args.new_cases)
+        elif args.task == "ablation":
+            ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "shift":
+            shift.run(args.data, args.out, args.save_models)
 
 
 if __name__ == "__main__":

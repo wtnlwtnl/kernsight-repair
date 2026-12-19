@@ -220,7 +220,7 @@ def evaluate(st, values, threshold, inject, service):
     }
 
 
-def summarize(table):
+def summarize(table, reference="peer"):
     def compact(t):
         t = t[t.method == t.method.iloc[0]]
         n = len(t)
@@ -247,11 +247,11 @@ def summarize(table):
     stats = {}
     pivot = table.pivot(index=["case", "family"], columns="method", values="yield1")
     for name in sorted(overall):
-        if name != "peer":
+        if name != reference:
             stats[name] = paired_bootstrap(
-                pivot.peer, pivot[name], pivot.index.get_level_values("family")
+                pivot[reference], pivot[name], pivot.index.get_level_values("family")
             )
-    return dict(overall=overall, paired_peer_minus=stats, **bystrata)
+    return dict(overall=overall, **{f"paired_{reference}_minus": stats}, **bystrata)
 
 
 def get_index(path):
