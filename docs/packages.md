@@ -158,3 +158,28 @@ unseen second batch to rescue this case would violate the protocol. The
 published timing rows pass both margin counts for ten SymPy tasks, seven
 of which also pass locally. Task, machine, warm-up and pairing differences
 preclude a direct reproduction claim.
+
+## Follow-up on preservation
+
+After the 20 trials we know which seven options were retained. We have
+studied their profile evidence, but have not examined or run a panel of
+changed tests for these releases. We will check whether the smaller scopes
+have any demonstrable protection. File counts alone cannot establish that.
+
+Take all seven retained cases. For each, use the historical protocol's AST
+filter on the difference from the previous working snapshot (head) to the
+currently deployed one (base). Freeze every added or modified, synchronous,
+undecorated top-level zero-parameter test in a test_ module of a tests
+directory in base. Exclude the selected performance test itself. Report
+every exclusion. Measure a loss only when the test passes on base. Compare
+the retained and full options on the same witnesses with the same seed.
+Use 60 seconds per call. A test failure, module-load failure, exception or
+timeout is a nonpass. An empty panel means lack of evidence. If both options
+use the whole snapshot, use one set of observations for that option. Reuse
+the immutable source hashes. Never use these outcomes to change a decision.
+
+Also measure the reciprocal panel, using changed tests from head, as a
+separate description of coverage of the other endpoint's requirements.
+A head test that already fails on base cannot be witness to a loss of
+currently passing behavior. This check is conditional on being retained
+and is not part of the pre-timing design.
