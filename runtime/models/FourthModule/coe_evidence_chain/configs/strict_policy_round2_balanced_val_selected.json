@@ -1,0 +1,38 @@
+{
+  "name": "round2_balanced_val_selected_v1",
+  "selection_basis": "strict_no_event_graph_rerank",
+  "selected_on": "validation_strict_rerank_round2_baseline",
+  "leakage_guard": "Weights were selected on the validation split. Per-event scoring uses AERCA/PyRCA scores, HGB symptoms, root timing features, fixed domain templates, and train-split priors only; it does not use current-event graph edges or test labels for root selection.",
+  "weights": {
+    "root_score": 0.1603,
+    "aerca_root_score": 0.0078,
+    "pyrca_score": 0.1766,
+    "train_root_prior_score": 0.4269,
+    "symptom_alignment_score": 0.1926,
+    "domain_explanation_score": 0.0046,
+    "deviation_score_norm": 0.0288,
+    "relative_root_offset_norm": 0.0025,
+    "early_score_norm": 0.0
+  },
+  "rank_penalty": 0.02,
+  "switch_guard_delta": 0.01,
+  "protected_top1_roots": [
+    "freq_ratio",
+    "socket_latency_skew",
+    "mpki",
+    "mem_bw_total_mibs"
+  ],
+  "protected_switch_guard_delta": 0.12,
+  "mpki_symptom_min": 0.9,
+  "mpki_symptom_guard_delta": 0.05,
+  "validation_result": {
+    "selected_events_with_chain": 9710,
+    "aerca_top1_hit_at_1": 0.764573,
+    "previous_strict_hit_at_1": 0.773223,
+    "balanced_policy_hit_at_1": 0.776416,
+    "balanced_policy_rerank_improved_events": 186,
+    "balanced_policy_rerank_worsened_events": 71,
+    "balanced_policy_rerank_net_gain_events": 115,
+    "notes": "Policy chosen for balanced root_type behavior rather than maximum aggregate validation hit@1."
+  }
+}
