@@ -307,6 +307,15 @@ def check_kube(root):
     print("Checked KubeWatch events, evaluation windows and false alarm rates")
 
 
+def check_propagation(root):
+    from kernsight.propagation_study import rebuild
+
+    for d in ("propagation", "unmarked"):
+        path = root / d
+        same(rebuild(path / "evidence"), read(path, "propagation"), d)
+    print("Reconstructed held-out types and chronological first alarms for both cohorts")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results", type=Path, default=ROOT / "results")
@@ -317,9 +326,11 @@ def main():
     check_extra(root, base)
     check_budget(root, base)
     check_kube(root)
+    check_propagation(root)
     external(root)
     steps = [
         ("study", "--results", root),
+        ("propagation_audit", "--root", root, "--verify"),
         ("paired_study", "--root", root),
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),

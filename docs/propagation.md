@@ -175,3 +175,39 @@ trace-index files that are absent from every directory here. The reason for
 individual flags is unknown. Keep all cases, report a second result for
 test recordings without flags, and test refitting on the reduced set.
 Neither the flags nor archive positions are predictor inputs.
+
+## Observed first alarms
+
+Across the full recordings 38,123,012 of 49,043,175 matched remote edges
+were not nested in the caller's recorded time interval. This motivates
+avoiding a cross-host subtraction. No single explanation of clock offsets,
+instrumentation or concurrency can be identified from this statistic.
+Of 1,422 recordings 1,053 have two annotated services. All 2,475 service
+labels were on the frozen rosters.
+
+| Experiment at the nominal 10% early level | Cases | F first hit | D first hit | Difference |
+|---|---:|---:|---:|---:|
+| Held-out type IDs | 1,422 | 45.64% | 51.41% | +5.77 pp |
+| Later records | 427 | 45.55% | 52.46% | +6.91 pp |
+| Unmarked test records, original models | 1,339 | 46.00% | 51.61% | +5.60 pp |
+| Unmarked later records, original models | 414 | 45.77% | 51.93% | +6.16 pp |
+| Refit and repartition without markers | 1,339 | 45.41% | 52.35% | +6.95 pp |
+| Refit and repartition, later records | 402 | 47.51% | 51.74% | +4.23 pp |
+
+On held-out types, D gains on 188 and loses on 106 recordings against F.
+The paired type bootstrap interval is +0.88 to +9.68 points for the
+event-weighted difference. Twelve types improve, six decline and seven
+tie. Giving each type equal weight reduces the difference to about 2.2
+points. At D's common first alarm D minus F is +5.45 points. D1 is a
+useful counterexample. D1 scores about 70.3% at known event deadlines
+and only 23.3% on its own first alarms. D minus D1 becomes slightly
+negative under common alarms. This is evidence that timing matters.
+
+The [primary results](../results/propagation/propagation.json),
+[header checks](../results/propagation/headers.json),
+[same-model sensitivity](../results/propagation/audit.json) and
+[refit](../results/unmarked/propagation.json) include all denominators and
+tie-weighted credit. The [time-boundary analysis](clock.md) addresses the
+unusual concentration of alarms at the start of an injection. RCA here
+predicts annotated services in a laboratory benchmark. No training label
+or observed action establishes that reverting them changes a symptom.
