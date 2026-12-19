@@ -171,3 +171,78 @@ finite populations where independent workload draws can be modeled.
 The guarantees attach to a **single chosen protocol** and a fixed
 proposal. They do not correct selection between protocols, pilot
 strategies or publication of a selected subgroup.
+
+### Interpreting an absent range
+
+After calculating the first discovery summary (but before computing any
+replication summaries), we added an explicit check for changes supported by
+the held blocks. Restrict to proposals supported at the original point on
+11 of 20 per coordinate. Among these, classify separately a valid strict
+subset attaining the easier endpoint on at least 11 of 20, the nominee
+missing the harder endpoint on at least 11 of 20, and ties. Require the
+usual boundary check on an alternative called feasible. The range
+itself concerns observable matched votes. Independent boundary checks
+veto the nominee, and an additional flag marks an incompatible subset.
+Do not credit an invalid output as a timing miss.
+
+### Timing replays
+
+[Decision tables](../results/ranges/). The first mixed release study is
+exploratory. Columns show range statements and the number supported at
+the corresponding point by new requests. At the five-point range the
+job limit can vary from 1.45 to 1.55 times reference, and savings from
+15% to 25%. The alternative columns use the same observations with a
+separate allocation per reported level or per grid step, respectively.
+Controls received no range statement.
+
+|Pilot and fixed clock|Anchor|Auxiliary optional|Five points|Six-way / grid, five points|Complete / required calls|
+|---|---:|---:|---:|---:|---:|
+|Mixed, individual (336)|190 / 187|116 / 115|110 / 107|99 / 61|18,214 / 16,715|
+|Mixed, overall (336)|235 / 234|126 / 123|120 / 115|105 / 62|19,254 / 18,603|
+|Linked, overall (288)|45 / 42|17 / 15|15 / 14|11 / 3|6,992 / 6,205|
+|Brotli, joint (360)|12 / 12|11 / 11|2 / 2|1 / 0|5,188 / 4,591|
+
+For the 85 two-member mixed claims with individual limits, 83 had fresh
+evidence at the original point. Of these 83, a singleton satisfied the
+job-only target in 66, one had a tie and 16 still had fresh evidence
+across both specifications. The procedure supported this change of
+specification on 11 pairs, all supported on assessment. In the opposite
+direction, of 214 singleton claims under the job specification, 213 had
+fresh evidence. In 91 of these 213 the same action missed the individual
+target on a majority, and two tied. The range report covered two of the
+91 incorrectly relative to the new blocks. Evidence at the original point
+can therefore coexist with a wide change in what is sufficient.
+
+Checking the *exact returned endpoint* is stricter than checking one
+named point. Of the initial 190 individual-limit claims, 175 reached their
+returned endpoint again. The corresponding counts were 219/235, 41/45 and
+9/12 on the next three rows. This comparison covers random endpoints
+against a second finite sample. It is not a population coverage estimate.
+
+### Additional external calculation
+
+For the [ICSE 2023 measurements](workloads.md), use every original
+orientation of dimension two and three. The absolute cap and relative
+saving vary together as above. No auxiliary limit applies. Condition
+on one complete table as a finite population, drawing workloads
+independently and uniformly with replacement. Keep all within-request
+dependencies. Use the existing three-request pilot and horizon. Evaluate
+reported versus true endpoint probabilities including selection, and
+check both adjusted and unadjusted free ranges. Compare with measured
+cells only. This is an evaluation of a sampling model, not a proposed
+way to query an already known table. With access to the entire table
+one can read the truth directly.
+
+For each ordered list of thresholds, on any fixed realization the
+accepted thresholds form a consecutive subsequence. This also holds if
+one first removes all population-supported thresholds from the list.
+Thus the number of realizations accepting *any* unsupported threshold
+is the sum of the counts accepting each one, minus the sum accepting
+each consecutive pair of unsupported thresholds. A run of length a
+contributes a − (a − 1) = 1. Use only the breakpoints at which a vote
+changes. Obtain the count at two thresholds using the harder pass and
+easier miss comparisons. Each count uses [the exact intersection
+calculation](family.md). For the anchored range only the first false
+level is needed. Check the arithmetic by independent enumeration on
+small populations. This calculation was designed after seeing the
+initial experimental table above.

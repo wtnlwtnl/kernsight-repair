@@ -1,0 +1,650 @@
+{
+  "fixed/job/pilot": {
+    "main": {
+      "n": 288,
+      "active": 212,
+      "chosen": 110,
+      "control_veto": 37,
+      "cost": 6205,
+      "full": 6992,
+      "point_cost": 6308,
+      "returned": 45,
+      "uncertain_subset": 0,
+      "exact_supported": 41,
+      "exact_strong": 32,
+      "free": {
+        "point": {
+          "nonempty": 50,
+          "contains_anchor": 45,
+          "contained_on_held": 38,
+          "sum_grid_points": 238482
+        },
+        "two-sides": {
+          "nonempty": 49,
+          "contains_anchor": 45,
+          "contained_on_held": 38,
+          "sum_grid_points": 238396
+        },
+        "conditions": {
+          "nonempty": 49,
+          "contains_anchor": 45,
+          "contained_on_held": 38,
+          "sum_grid_points": 238396
+        }
+      },
+      "boxes": {
+        "0": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 0,
+            "both": 0,
+            "no_majority_reversal": 0,
+            "claimed_despite": 0,
+            "unclaimed_despite_support": 0
+          },
+          "claimed": 45,
+          "held": 42,
+          "strong": 41,
+          "matched": 45,
+          "held_matched": 42,
+          "correct_six": 41,
+          "correct_grid": 29,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 3,
+          "held_miss_subset": 0,
+          "held_possible": 42
+        },
+        "1": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 21,
+            "both": 0,
+            "no_majority_reversal": 2,
+            "claimed_despite": 1,
+            "unclaimed_despite_support": 4
+          },
+          "claimed": 17,
+          "held": 15,
+          "strong": 13,
+          "matched": 17,
+          "held_matched": 15,
+          "correct_six": 14,
+          "correct_grid": 5,
+          "lost_nominee": 28,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 2,
+          "held_miss_subset": 0,
+          "held_possible": 19
+        },
+        "101": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 22,
+            "both": 0,
+            "no_majority_reversal": 2,
+            "claimed_despite": 1,
+            "unclaimed_despite_support": 3
+          },
+          "claimed": 17,
+          "held": 15,
+          "strong": 13,
+          "matched": 17,
+          "held_matched": 15,
+          "correct_six": 14,
+          "correct_grid": 5,
+          "lost_nominee": 28,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 2,
+          "held_miss_subset": 0,
+          "held_possible": 18
+        },
+        "501": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 24,
+            "both": 0,
+            "no_majority_reversal": 2,
+            "claimed_despite": 1,
+            "unclaimed_despite_support": 2
+          },
+          "claimed": 15,
+          "held": 14,
+          "strong": 11,
+          "matched": 15,
+          "held_matched": 14,
+          "correct_six": 11,
+          "correct_grid": 3,
+          "lost_nominee": 30,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 1,
+          "held_miss_subset": 0,
+          "held_possible": 16
+        },
+        "1001": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 26,
+            "both": 0,
+            "no_majority_reversal": 2,
+            "claimed_despite": 1,
+            "unclaimed_despite_support": 5
+          },
+          "claimed": 10,
+          "held": 9,
+          "strong": 7,
+          "matched": 10,
+          "held_matched": 9,
+          "correct_six": 6,
+          "correct_grid": 2,
+          "lost_nominee": 35,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 1,
+          "held_miss_subset": 0,
+          "held_possible": 14
+        },
+        "2001": {
+          "switch": {
+            "attested_at_anchor": 42,
+            "proper_pass": 0,
+            "full_miss": 33,
+            "both": 0,
+            "no_majority_reversal": 0,
+            "claimed_despite": 1,
+            "unclaimed_despite_support": 4
+          },
+          "claimed": 6,
+          "held": 5,
+          "strong": 3,
+          "matched": 6,
+          "held_matched": 5,
+          "correct_six": 2,
+          "correct_grid": 0,
+          "lost_nominee": 39,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 1,
+          "held_miss_subset": 0,
+          "held_possible": 9
+        }
+      }
+    },
+    "controls": {
+      "n": 72,
+      "active": 4,
+      "chosen": 0,
+      "control_veto": 0,
+      "cost": 48,
+      "full": 48,
+      "point_cost": 48,
+      "returned": 0,
+      "uncertain_subset": 0,
+      "exact_supported": 0,
+      "exact_strong": 0,
+      "free": {
+        "point": {
+          "nonempty": 0,
+          "contains_anchor": 0,
+          "contained_on_held": 0,
+          "sum_grid_points": 0
+        },
+        "two-sides": {
+          "nonempty": 0,
+          "contains_anchor": 0,
+          "contained_on_held": 0,
+          "sum_grid_points": 0
+        },
+        "conditions": {
+          "nonempty": 0,
+          "contains_anchor": 0,
+          "contained_on_held": 0,
+          "sum_grid_points": 0
+        }
+      },
+      "boxes": {
+        "0": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        },
+        "1": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        },
+        "101": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        },
+        "501": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        },
+        "1001": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        },
+        "2001": {
+          "switch": {
+            "attested_at_anchor": 0
+          },
+          "claimed": 0,
+          "held": 0,
+          "strong": 0,
+          "matched": 0,
+          "held_matched": 0,
+          "correct_six": 0,
+          "correct_grid": 0,
+          "lost_nominee": 0,
+          "lost_subset": 0,
+          "lost_both": 0,
+          "held_miss_nominee": 0,
+          "held_miss_subset": 0,
+          "held_possible": 0
+        }
+      }
+    },
+    "by_size": {
+      "1": {
+        "n": 81,
+        "active": 81,
+        "chosen": 81,
+        "control_veto": 24,
+        "cost": 3412,
+        "full": 3564,
+        "point_cost": 3412,
+        "returned": 45,
+        "uncertain_subset": 0,
+        "exact_supported": 41,
+        "exact_strong": 32,
+        "free": {
+          "point": {
+            "nonempty": 49,
+            "contains_anchor": 45,
+            "contained_on_held": 38,
+            "sum_grid_points": 238396
+          },
+          "two-sides": {
+            "nonempty": 49,
+            "contains_anchor": 45,
+            "contained_on_held": 38,
+            "sum_grid_points": 238396
+          },
+          "conditions": {
+            "nonempty": 49,
+            "contains_anchor": 45,
+            "contained_on_held": 38,
+            "sum_grid_points": 238396
+          }
+        },
+        "boxes": {
+          "0": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 0,
+              "both": 0,
+              "no_majority_reversal": 0,
+              "claimed_despite": 0,
+              "unclaimed_despite_support": 0
+            },
+            "claimed": 45,
+            "held": 42,
+            "strong": 41,
+            "matched": 45,
+            "held_matched": 42,
+            "correct_six": 41,
+            "correct_grid": 29,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 3,
+            "held_miss_subset": 0,
+            "held_possible": 42
+          },
+          "1": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 21,
+              "both": 0,
+              "no_majority_reversal": 2,
+              "claimed_despite": 1,
+              "unclaimed_despite_support": 4
+            },
+            "claimed": 17,
+            "held": 15,
+            "strong": 13,
+            "matched": 17,
+            "held_matched": 15,
+            "correct_six": 14,
+            "correct_grid": 5,
+            "lost_nominee": 28,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 2,
+            "held_miss_subset": 0,
+            "held_possible": 19
+          },
+          "101": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 22,
+              "both": 0,
+              "no_majority_reversal": 2,
+              "claimed_despite": 1,
+              "unclaimed_despite_support": 3
+            },
+            "claimed": 17,
+            "held": 15,
+            "strong": 13,
+            "matched": 17,
+            "held_matched": 15,
+            "correct_six": 14,
+            "correct_grid": 5,
+            "lost_nominee": 28,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 2,
+            "held_miss_subset": 0,
+            "held_possible": 18
+          },
+          "501": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 24,
+              "both": 0,
+              "no_majority_reversal": 2,
+              "claimed_despite": 1,
+              "unclaimed_despite_support": 2
+            },
+            "claimed": 15,
+            "held": 14,
+            "strong": 11,
+            "matched": 15,
+            "held_matched": 14,
+            "correct_six": 11,
+            "correct_grid": 3,
+            "lost_nominee": 30,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 1,
+            "held_miss_subset": 0,
+            "held_possible": 16
+          },
+          "1001": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 26,
+              "both": 0,
+              "no_majority_reversal": 2,
+              "claimed_despite": 1,
+              "unclaimed_despite_support": 5
+            },
+            "claimed": 10,
+            "held": 9,
+            "strong": 7,
+            "matched": 10,
+            "held_matched": 9,
+            "correct_six": 6,
+            "correct_grid": 2,
+            "lost_nominee": 35,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 1,
+            "held_miss_subset": 0,
+            "held_possible": 14
+          },
+          "2001": {
+            "switch": {
+              "attested_at_anchor": 42,
+              "proper_pass": 0,
+              "full_miss": 33,
+              "both": 0,
+              "no_majority_reversal": 0,
+              "claimed_despite": 1,
+              "unclaimed_despite_support": 4
+            },
+            "claimed": 6,
+            "held": 5,
+            "strong": 3,
+            "matched": 6,
+            "held_matched": 5,
+            "correct_six": 2,
+            "correct_grid": 0,
+            "lost_nominee": 39,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 1,
+            "held_miss_subset": 0,
+            "held_possible": 9
+          }
+        }
+      },
+      "2": {
+        "n": 29,
+        "active": 29,
+        "chosen": 29,
+        "control_veto": 13,
+        "cost": 1569,
+        "full": 2204,
+        "point_cost": 1672,
+        "returned": 0,
+        "uncertain_subset": 0,
+        "exact_supported": 0,
+        "exact_strong": 0,
+        "free": {
+          "point": {
+            "nonempty": 1,
+            "contains_anchor": 0,
+            "contained_on_held": 0,
+            "sum_grid_points": 86
+          },
+          "two-sides": {
+            "nonempty": 0,
+            "contains_anchor": 0,
+            "contained_on_held": 0,
+            "sum_grid_points": 0
+          },
+          "conditions": {
+            "nonempty": 0,
+            "contains_anchor": 0,
+            "contained_on_held": 0,
+            "sum_grid_points": 0
+          }
+        },
+        "boxes": {
+          "0": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          },
+          "1": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          },
+          "101": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          },
+          "501": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          },
+          "1001": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          },
+          "2001": {
+            "switch": {
+              "attested_at_anchor": 0
+            },
+            "claimed": 0,
+            "held": 0,
+            "strong": 0,
+            "matched": 0,
+            "held_matched": 0,
+            "correct_six": 0,
+            "correct_grid": 0,
+            "lost_nominee": 0,
+            "lost_subset": 0,
+            "lost_both": 0,
+            "held_miss_nominee": 0,
+            "held_miss_subset": 0,
+            "held_possible": 0
+          }
+        }
+      }
+    }
+  }
+}

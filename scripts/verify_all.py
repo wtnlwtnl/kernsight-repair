@@ -376,6 +376,10 @@ def main():
         ("family_external", "--source", root, "--root", root, "--study", key, "--verify")
         for key in ("workloads", "landscape")
     ]
+    steps += [
+        ("range_study", "--root", root, "--source", source, "--verify")
+        for source in ("discovery", "pipelines", "brotli")
+    ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
         result = subprocess.run(
