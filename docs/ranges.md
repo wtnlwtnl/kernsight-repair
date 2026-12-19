@@ -84,6 +84,10 @@ This observation schedule presumes unexecuted alternatives do not
 affect timings of arms that remain. Filtered dense runs are a readout,
 not a measurement of the runtime after omission.
 
+[Optimality and extra cost](optimality.md) gives the converse under an
+ordinal observation model, compulsory measurements in an online trial
+and a tight price relative to checking only the starting target.
+
 ## Sequence used here
 
 At level zero require strictly greater than 20% time reduction and no

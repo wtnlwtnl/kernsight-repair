@@ -13,7 +13,7 @@ import grade_study as gs
 import pilot_study as ps
 import replication_study as rep
 
-from kernsight import forecast, grades, pilot, resources
+from kernsight import forecast, grades, optimality, pilot, resources
 from kernsight import ranges as rg
 from kernsight.monitor import Stream
 
@@ -44,9 +44,11 @@ def compare(pick, rows, available):
         or pick.tokens.intersection(r.token for r in rows)
     ):
         raise ValueError("Incomplete confirmation or overlap")
+    requested = []
     for row in rows:
         if not trial.needed:
             break
+        requested.append(tuple(trial.arms.index(a) for a in trial.needed[1:]))
         trial.add(row.restrict(trial.needed))
     outcome = trial.result()
     point = grades.decide(pick, rows, available)
@@ -59,6 +61,22 @@ def compare(pick, rows, available):
     geo = trial.geometry
     v, b, valid = levels(geo, pick.mask, rows)
     m = len(v[0])
+    veto = [not row.valid[pick.mask] for row in rows]
+    certificate = pick.executions + optimality.certificate(v, k, veto)
+    forced = optimality.compulsory(v, k, veto)
+    binary = [tuple(min(0, val) for val in ballot) for ballot in v]
+    minimal_point = optimality.compulsory(binary, k, veto, last=0)
+    binary_cost = pick.executions + sum(len(cell) + 1 for cell in minimal_point if cell)
+    if any(
+        not set(s) <= set(t) for s, t in zip(minimal_point, forced, strict=True)
+    ) or not 0 <= outcome.cost - binary_cost <= (m - 1) * (n - k):
+        raise ValueError("Range omitted information necessary for its anchor")
+    if (
+        tuple(requested + [()] * (n - len(requested))) != forced
+        or certificate > outcome.cost
+        or pick.executions + sum(len(cell) + 1 for cell in forced if cell) != outcome.cost
+    ):
+        raise ValueError("Scheduled arms differ from the mandatory observations")
 
     def score(required, matched=False):
         return rg.level(v, required, matched) if valid else -1
@@ -76,6 +94,8 @@ def compare(pick, rows, available):
         "cost": outcome.cost,
         "full": outcome.full_cost,
         "point_cost": point.executions,
+        "certificate": certificate,
+        "binary_cost": binary_cost,
         "valid": valid,
         "levels": summarize_votes(v, k),
         "scope": result,
@@ -288,6 +308,9 @@ def tally(rows):
         "control_veto": sum(not x["compatible"] and x["scope"] >= 0 for x in selected),
         "cost": sum(x["cost"] for x in rows),
         "full": sum(x["full"] for x in rows),
+        "binary_cost": sum(x.get("binary_cost", x["cost"]) for x in rows),
+        "richer_costs_more": sum(x["binary_cost"] < x["cost"] for x in selected),
+        "certificate": sum(x.get("certificate", x["cost"]) for x in rows),
         "point_cost": sum(x.get("point_cost", x["cost"]) for x in rows),
         "returned": len(actions),
         "uncertain_subset": sum(not x["guarded_subsets"] for x in actions),
@@ -384,10 +407,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=Path("runs"))
     cli.add_argument("--source", choices=SOURCES, required=True)
+    cli.add_argument("--out", type=Path)
     cli.add_argument("--verify", action="store_true")
     args = cli.parse_args()
     rows, doc = run(args.root, args.source)
-    out = args.root / "ranges"
+    out = args.out or args.root / "ranges"
     summary = out / (args.source + ".json")
     detail = out / (args.source + ".json.gz")
     if args.verify:
