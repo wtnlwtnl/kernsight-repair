@@ -181,3 +181,41 @@ The main comparisons are conservatism versus late acceptance under a
 higher target, and whether a limited forward fix can recover performance
 on the new engine. Report every stage, not only successes. A better
 aggregate under one engine does not license a database migration.
+
+## Reproduction
+
+Use the controller environment described in [the reproduction
+guide](reproduce.md), CPython 3.12, Linux x86-64 and uv. The database
+packages stay outside the controller. Build fresh environments.
+
+```sh
+mkdir -p runs/duck-env
+for version in 1.5.6 2.0.0 2.0.1
+do
+    uv venv "runs/duck-env/$version" --python "$VIRTUAL_ENV/bin/python"
+    python -c "import json; print('duckdb==$version --hash=sha256:' + json.load(open('manifests/duck.json'))['versions']['$version'])" > "runs/duck-env/$version.txt"
+    uv pip install --python "runs/duck-env/$version/bin/python" --only-binary :all: --require-hashes -r "runs/duck-env/$version.txt"
+done
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/duck_trial.py --preflight
+taskset -c 0 python scripts/duck_trial.py
+python scripts/duck_trial.py --verify-source
+python scripts/duck_study.py
+```
+
+Choose one available processor for the timed run. Resume a partial
+journal only under the same environment with `--resume`. The offline
+source check recomputes reference digests and checks the order,
+horizons, decisions, and binding state. The worker returns results to
+the controller during measurement. The archive retains digests, verdicts
+and timings, so checking it does not independently re-execute the SQL.
+
+Before scored execution, each of the two versions of each query was
+run **untimed** with seven inputs in all three engines. All 336
+outputs agreed with their Python references. The panel included in
+these checks exercises known boundaries, so the four panel inputs
+are regression checks rather than blind tests. The ordinary request
+tokens are distinct across stages and jobs. A finite input domain
+allows identical parameter values to recur. The common dense arm
+pool caps balanced comparisons at the available 59 post-pilot draws.
+This cap binds for the 95% singleton.
