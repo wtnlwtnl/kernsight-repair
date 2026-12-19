@@ -128,3 +128,66 @@ reconstruction rules, input identities, per-arm durations, functional
 outcomes and the observed live route. Keep third-party source code outside
 the evidence archive. Require a trusted, disposable environment to execute
 the pinned versions. This is a local evaluation without a production switch.
+
+## Compatibility log and execution
+
+All 26 endpoint operations passed functional preflight. No runtimes were
+returned by this mode. The 2013 code contains Python 2 tuple parameters.
+Following its [Python 3 build script](https://github.com/sympy/sympy/blob/5740e151276922287ef2cb0029c0d50ab631a45f/bin/use2to3),
+we use the CPython 3.12 standard lib2to3 on package Python files except the
+bundled mpmath and the dedicated Python 2.5 parser. Shared files receive the
+same conversion in both trees. We omit doctest text conversion. The converted
+sources, dependency versions and chosen Python can affect results.
+
+The first 4.x pytest check lacked pkg_resources. After supplying setuptools
+the installed attrs had removed convert. The 5.x and later archives also
+lacked their build-time version module. Use the [frozen packages](../manifests/report-env)
+including attrs 19.1 and setuptools 75.8.2 for the old pair of cases. Supply
+the same series metadata on both sides in memory in the child, without
+modifying application code. Disable third-party plugin auto-discovery and
+the pytest file cache. Neither pytest version is installed into its respective
+child environment. The xarray driver uses Dask with the synchronous scheduler
+and NumPy 1.23.5. The pendulum implementation uses the planar model described
+in [PyDy](https://github.com/pydy/pydy/blob/master/pydy/models.py). Its
+check reconstructs mass matrices from the weighted inner products of particle
+velocity Jacobians at two independently drawn sets of quarter turns. The
+derivative uses a 103-node [arithmetic graph](../manifests/diff-input.json)
+of the public input and checks three finite differences. These finite checks
+are incomplete mathematical oracles. The case called lu uses solve as in
+the linked comment. The programs in upstream threads are not executed.
+
+Review and run only on a disposable, trusted POSIX machine. Historical code
+runs with the same OS permissions as the operator. The isolated environment
+does not secure arbitrary code. Reading archived observations with --verify
+does not import downloaded packages. A full run can take hours. The journal
+supports --resume on the same setup after an interruption. The measurement
+timeout is 300 seconds, a separate profile gets 1,200 seconds and each
+additional behavior check gets 60 seconds. A failed or missing timing invalidates
+that comparison. Only a fully successful measured arm can be retained.
+
+Use the main CPython 3.12 environment to coordinate, with uv for small,
+version-specific children. Create the following virtual environments only
+in a fresh directory. The uv command can install the selected interpreters.
+
+```bash
+for pair in legacy:3.8.20 old:3.9.25 modern:3.10.22 array:3.10.22
+do
+    name=${pair%:*}
+    folder=runs/report-env/$name
+    uv venv --no-project --python "${pair#*:}" "$folder"
+    uv pip install --python "$folder/bin/python" -r "manifests/report-env/$name.txt"
+done
+python scripts/report_data.py --fetch --envs runs/report-env --review
+python scripts/report_calls.py
+python scripts/replay_reports.py
+python scripts/replay_reports.py --verify-source
+python scripts/replay_reports.py --out results/reports --verify
+```
+
+`--verify-source` checks the frozen checkout bytes, inventory, eligible tests,
+profile-derived proposal, complementary edit hashes and timing decisions. It
+does not re-time the program. Use the same source extraction toolchain. When
+a split cannot be made, the focus policy also has only the parent available.
+Assessment is always on independent process calls with new hash seeds. Many
+calls reuse the reported mathematical input. Distinct processes are not
+independent repository changes or necessarily independent noise samples.
