@@ -88,9 +88,8 @@ def propose(stages, current, previous, budget=2):
     return [a for s in stages for a in ACTIONS[s] if a in current - previous][:budget]
 
 
-def measure_pairs(service, batches, before, after, coins, *, committed=False):
+def iter_pairs(service, batches, before, after, coins, *, committed=False):
     """Draw order after batch generation. Neither arm mutates the shared database."""
-    results = []
     for q in batches:
         edited_first = bool(coins.getrandbits(1))
         sample = {}
@@ -99,8 +98,11 @@ def measure_pairs(service, batches, before, after, coins, *, committed=False):
             sample[edited] = service.measure(q, config)
         control, old = sample[False]
         treatment, new = sample[True]
-        results.append(Pair(control.elapsed, treatment.elapsed, old == new, edited_first))
-    return results
+        yield Pair(control.elapsed, treatment.elapsed, old == new, edited_first)
+
+
+def measure_pairs(service, batches, before, after, coins, *, committed=False):
+    return list(iter_pairs(service, batches, before, after, coins, committed=committed))
 
 
 DEFAULT_GATE = Gate()

@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import math
 import statistics
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,17 @@ class Evidence:
         return "verified"
 
 
+@lru_cache(maxsize=128)
+def required_wins(gate: Gate = Gate()) -> int:
+    """Smallest acceptable win count. A value of n+1 means rejection is certain."""
+    total = 0
+    for k in range(gate.samples, -1, -1):
+        total += math.comb(gate.samples, k)
+        if total / (1 << gate.samples) > gate.alpha / gate.budget:
+            return k + 1
+    raise ArithmeticError("Invalid probability threshold")
+
+
 def check(trials: Sequence[Pair], limit_ns: float, gate: Gate = Gate()) -> Evidence:
     if len(trials) != gate.samples or not math.isfinite(limit_ns) or limit_ns <= 0:
         raise ValueError("The fixed sample size and healthy limit must be specified before probing")
@@ -111,3 +123,45 @@ def choose(policy: str, evidence: Sequence[Evidence], gate: Gate = Gate()) -> in
         if policy in {"verified", "top1"} and e.accepted:
             return i
     return None
+
+
+@dataclass(frozen=True)
+class Screen:
+    count: int
+    reason: str
+    evidence: Evidence | None
+
+    @property
+    def accepted(self):
+        return self.evidence is not None and self.evidence.accepted
+
+
+def screen(trials: Iterable[Pair], limit_ns: float, gate: Gate = Gate()) -> Screen:
+    """Stop on impossibility only. A positive decision still requires every pair.
+
+    The input iterator is lazy, so omitted calls need not execute. The equivalence
+    guarantee concerns a fixed stream. Skipping a call on a stateful machine can
+    alter the timings of all remaining candidates.
+    """
+    if not math.isfinite(limit_ns) or limit_ns <= 0:
+        raise ValueError("A finite positive latency limit must be fixed up front")
+    need = required_wins(gate)
+    if need > gate.samples:
+        return Screen(0, "insufficient_budget", None)
+    observed = []
+    wins = 0
+    for p in trials:
+        observed.append(p)
+        remaining = gate.samples - len(observed)
+        if remaining == 0:
+            ev = check(observed, limit_ns, gate)
+            return Screen(gate.samples, ev.reason, ev)
+        if not p.same_result:
+            return Screen(len(observed), "output_changed", None)
+        wins += int(p.edited_ns < (1 - gate.gain) * p.control_ns)
+        if wins + remaining < need:
+            return Screen(len(observed), "unattributed_recovery", None)
+        # Optimistic lower bound on the final median, even for even sample counts.
+        if statistics.median([x.edited_ns for x in observed] + [0] * remaining) > limit_ns:
+            return Screen(len(observed), "still_slow", None)
+    raise ValueError("Trace ended without a decision")

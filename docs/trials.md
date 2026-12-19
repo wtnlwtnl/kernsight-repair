@@ -64,3 +64,33 @@ has no designated single-edit solution. Independent post-checks can still find
 a timing improvement there. Reporting it separately avoids calling a partial
 fix a completed repair. The historical measurement script exercised a warmed
 application instance, not a fresh OS process per trial.
+
+## Secondary analyses after seeing the initial traces
+
+We recompute choices on the fixed recordings. Require output checks and the
+health limit in all of the following additional policies except *only-gain*.
+*before-after* compares the edited median with the last two triggering
+requests. *median-arms* compares it with the untreated probe median.
+*median-pairs* compares the median within-pair reduction with the 20% margin.
+*only-gain* removes the absolute health criterion while retaining the paired
+test and output check. All share the same fresh, fixed audit criterion. Their
+choices use logged probes, so this compares decision rules on the same inputs.
+
+The rejection-only optimization can omit calls when a prior output differs,
+when even all remaining wins could not reach the required count, or when
+padding unseen times with zeros already yields an unhealthy median. For a
+fixed stream these conditions cannot change any acceptance. We count consumed
+pairs and sum recorded execution time in the retained prefixes, excluding audit,
+bookkeeping and batch generation. This is a replay estimate.
+
+For a separate prospective time experiment, fix the order of the candidate
+lists and the health limits from the 780 recorded episodes. Restrict the
+time comparison to alarms with actual probes. Generate new batches with seed
+81731 and run **both** the full and lazy procedure for each case, choosing
+the procedure order by coin flip. For each procedure separately warm the
+service, reuse the same inputs and order coins, and stop at the first eligible
+candidate. Include all verification logic and both executions, excluding
+preparation, detection and the deployment audit. No action is committed. New
+noisy executions need not select the same candidate. Disagreement is reported
+alongside time and execution count. This is a throughput check on the same
+cases, not a second set of repairable incidents.

@@ -117,3 +117,30 @@ def test_shift_invariance_and_calibration_family_isolation():
     train, cal = rcaeval.split_other(folds, "b")
     assert set(train.system) == set(cal.system) == {"a"}
     assert not set(train.family) & set(cal.family)
+
+
+def test_futility_matches_fixed_acceptance_for_all_binary_paths():
+    from itertools import product
+
+    from kernsight.verification import required_wins, screen
+
+    assert required_wins() == 9
+    for path in product((pair(), pair(b=80)), repeat=10):
+        early = screen(iter(path), 90)
+        assert early.accepted == check(path, 90).accepted
+        assert early.count == 10 or (
+            not early.accepted and path[: early.count].count(pair(b=80)) == 2
+        )
+    sampled = []
+
+    def source():
+        for i in range(10):
+            sampled.append(i)
+            yield pair(valid=i < 2)
+
+    assert screen(source(), 90).reason == "output_changed"
+    assert len(sampled) == 3
+    assert screen([pair(a=200, b=130)] * 10, 60).count == 5
+    assert screen([], 90, Gate(samples=3)).count == 0
+    with pytest.raises(ValueError):
+        screen([pair()], 90)
