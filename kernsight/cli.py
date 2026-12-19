@@ -40,6 +40,7 @@ def main(argv=None):
     )
     p.add_argument("--out", type=Path)
     datasets = {
+        "bayes": ("rcaeval", "compare an online Bayesian detector and a rolling mean scan"),
         "native": (
             "KernSight-Robust/output",
             "evaluate a Clean or Robust 15-second output directory",
@@ -116,7 +117,7 @@ def main(argv=None):
         return
     if args.threads < 1:
         parser.error("Expected at least one CPU thread")
-    from . import ablation, amtrace, audit, dejavu, native, nezha, rcaeval, shift
+    from . import ablation, amtrace, audit, bayes, dejavu, native, nezha, rcaeval, shift
 
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
@@ -127,6 +128,8 @@ def main(argv=None):
             ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "bayes":
+            bayes.run(args.data, args.out)
         elif args.task == "native":
             native.run(args.data, args.out)
         elif args.task == "dejavu":

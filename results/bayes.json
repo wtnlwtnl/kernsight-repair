@@ -1,0 +1,999 @@
+{
+  "overall": {
+    "bayes-map": {
+      "n": 735,
+      "early": 358,
+      "detected": 348,
+      "late_or_missed": 29,
+      "yield1": 0.32653061224489793,
+      "yield3": 0.4340136054421769,
+      "hit1": 0.6896551724137931,
+      "median_delay": 19.0,
+      "p90_delay": 45.50000000000006
+    },
+    "bayes-odds": {
+      "n": 735,
+      "early": 117,
+      "detected": 68,
+      "late_or_missed": 550,
+      "yield1": 0.055782312925170066,
+      "yield3": 0.08163265306122448,
+      "hit1": 0.6029411764705882,
+      "median_delay": 24.0,
+      "p90_delay": 62.00000000000004
+    },
+    "mean-scan": {
+      "n": 735,
+      "early": 67,
+      "detected": 84,
+      "late_or_missed": 584,
+      "yield1": 0.08707482993197278,
+      "yield3": 0.10748299319727891,
+      "hit1": 0.7619047619047619,
+      "median_delay": 29.0,
+      "p90_delay": 69.0
+    }
+  },
+  "paired_bayes-odds_minus": {
+    "bayes-map": {
+      "delta": -0.2707482993197279,
+      "ci95": [
+        -0.33564447513812157,
+        -0.21024240119597515
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "mean-scan": {
+      "delta": -0.031292517006802724,
+      "ci95": [
+        -0.07957643036023887,
+        0.014021153674235426
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    }
+  },
+  "system": {
+    "ob": {
+      "bayes-map": {
+        "n": 245,
+        "early": 101,
+        "detected": 128,
+        "late_or_missed": 16,
+        "yield1": 0.33877551020408164,
+        "yield3": 0.46530612244897956,
+        "hit1": 0.6484375,
+        "median_delay": 24.0,
+        "p90_delay": 49.0
+      },
+      "bayes-odds": {
+        "n": 245,
+        "early": 0,
+        "detected": 7,
+        "late_or_missed": 238,
+        "yield1": 0.012244897959183673,
+        "yield3": 0.02857142857142857,
+        "hit1": 0.42857142857142855,
+        "median_delay": 24.0,
+        "p90_delay": 50.00000000000002
+      },
+      "mean-scan": {
+        "n": 245,
+        "early": 7,
+        "detected": 26,
+        "late_or_missed": 212,
+        "yield1": 0.09387755102040816,
+        "yield3": 0.10612244897959183,
+        "hit1": 0.8846153846153846,
+        "median_delay": 34.0,
+        "p90_delay": 46.5
+      }
+    },
+    "ss": {
+      "bayes-map": {
+        "n": 245,
+        "early": 66,
+        "detected": 175,
+        "late_or_missed": 4,
+        "yield1": 0.5551020408163265,
+        "yield3": 0.7020408163265306,
+        "hit1": 0.7771428571428571,
+        "median_delay": 19.0,
+        "p90_delay": 41.99999999999997
+      },
+      "bayes-odds": {
+        "n": 245,
+        "early": 0,
+        "detected": 2,
+        "late_or_missed": 243,
+        "yield1": 0.0,
+        "yield3": 0.00816326530612245,
+        "hit1": 0.0,
+        "median_delay": 24.0,
+        "p90_delay": 24.0
+      },
+      "mean-scan": {
+        "n": 245,
+        "early": 37,
+        "detected": 46,
+        "late_or_missed": 162,
+        "yield1": 0.15918367346938775,
+        "yield3": 0.18775510204081633,
+        "hit1": 0.8478260869565217,
+        "median_delay": 24.0,
+        "p90_delay": 56.5
+      }
+    },
+    "tt": {
+      "bayes-map": {
+        "n": 245,
+        "early": 191,
+        "detected": 45,
+        "late_or_missed": 9,
+        "yield1": 0.08571428571428572,
+        "yield3": 0.1346938775510204,
+        "hit1": 0.4666666666666667,
+        "median_delay": 19.0,
+        "p90_delay": 50.000000000000014
+      },
+      "bayes-odds": {
+        "n": 245,
+        "early": 117,
+        "detected": 59,
+        "late_or_missed": 69,
+        "yield1": 0.15510204081632653,
+        "yield3": 0.20816326530612245,
+        "hit1": 0.6440677966101694,
+        "median_delay": 24.0,
+        "p90_delay": 61.00000000000003
+      },
+      "mean-scan": {
+        "n": 245,
+        "early": 23,
+        "detected": 12,
+        "late_or_missed": 210,
+        "yield1": 0.00816326530612245,
+        "yield3": 0.02857142857142857,
+        "hit1": 0.16666666666666666,
+        "median_delay": 69.0,
+        "p90_delay": 93.0
+      }
+    }
+  },
+  "suite": {
+    "RE1": {
+      "bayes-map": {
+        "n": 375,
+        "early": 141,
+        "detected": 211,
+        "late_or_missed": 23,
+        "yield1": 0.3973333333333333,
+        "yield3": 0.5066666666666667,
+        "hit1": 0.7061611374407583,
+        "median_delay": 19.0,
+        "p90_delay": 54.0
+      },
+      "bayes-odds": {
+        "n": 375,
+        "early": 34,
+        "detected": 42,
+        "late_or_missed": 299,
+        "yield1": 0.06133333333333333,
+        "yield3": 0.09333333333333334,
+        "hit1": 0.5476190476190477,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "mean-scan": {
+        "n": 375,
+        "early": 2,
+        "detected": 33,
+        "late_or_missed": 340,
+        "yield1": 0.07733333333333334,
+        "yield3": 0.088,
+        "hit1": 0.8787878787878788,
+        "median_delay": 19.0,
+        "p90_delay": 64.00000000000001
+      }
+    },
+    "RE2": {
+      "bayes-map": {
+        "n": 270,
+        "early": 152,
+        "detected": 112,
+        "late_or_missed": 6,
+        "yield1": 0.2740740740740741,
+        "yield3": 0.3888888888888889,
+        "hit1": 0.6607142857142857,
+        "median_delay": 19.0,
+        "p90_delay": 34.0
+      },
+      "bayes-odds": {
+        "n": 270,
+        "early": 58,
+        "detected": 22,
+        "late_or_missed": 190,
+        "yield1": 0.05555555555555555,
+        "yield3": 0.07777777777777778,
+        "hit1": 0.6818181818181818,
+        "median_delay": 24.0,
+        "p90_delay": 53.500000000000014
+      },
+      "mean-scan": {
+        "n": 270,
+        "early": 9,
+        "detected": 38,
+        "late_or_missed": 223,
+        "yield1": 0.11481481481481481,
+        "yield3": 0.14074074074074075,
+        "hit1": 0.8157894736842105,
+        "median_delay": 29.0,
+        "p90_delay": 49.0
+      }
+    },
+    "RE3": {
+      "bayes-map": {
+        "n": 90,
+        "early": 65,
+        "detected": 25,
+        "late_or_missed": 0,
+        "yield1": 0.18888888888888888,
+        "yield3": 0.26666666666666666,
+        "hit1": 0.68,
+        "median_delay": 29.0,
+        "p90_delay": 59.0
+      },
+      "bayes-odds": {
+        "n": 90,
+        "early": 25,
+        "detected": 4,
+        "late_or_missed": 61,
+        "yield1": 0.03333333333333333,
+        "yield3": 0.044444444444444446,
+        "hit1": 0.75,
+        "median_delay": 94.0,
+        "p90_delay": 102.5
+      },
+      "mean-scan": {
+        "n": 90,
+        "early": 56,
+        "detected": 13,
+        "late_or_missed": 21,
+        "yield1": 0.044444444444444446,
+        "yield3": 0.08888888888888889,
+        "hit1": 0.3076923076923077,
+        "median_delay": 64.0,
+        "p90_delay": 78.0
+      }
+    }
+  },
+  "dataset": {
+    "RE1-OB": {
+      "bayes-map": {
+        "n": 125,
+        "early": 62,
+        "detected": 50,
+        "late_or_missed": 13,
+        "yield1": 0.256,
+        "yield3": 0.336,
+        "hit1": 0.64,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "bayes-odds": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 125,
+        "early": 2,
+        "detected": 1,
+        "late_or_missed": 122,
+        "yield1": 0.0,
+        "yield3": 0.008,
+        "hit1": 0.0,
+        "median_delay": 44.0,
+        "p90_delay": 44.0
+      }
+    },
+    "RE1-SS": {
+      "bayes-map": {
+        "n": 125,
+        "early": 4,
+        "detected": 120,
+        "late_or_missed": 1,
+        "yield1": 0.8,
+        "yield3": 0.952,
+        "hit1": 0.8333333333333334,
+        "median_delay": 19.0,
+        "p90_delay": 39.0
+      },
+      "bayes-odds": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 125,
+        "early": 0,
+        "detected": 28,
+        "late_or_missed": 97,
+        "yield1": 0.224,
+        "yield3": 0.224,
+        "hit1": 1.0,
+        "median_delay": 19.0,
+        "p90_delay": 39.0
+      }
+    },
+    "RE1-TT": {
+      "bayes-map": {
+        "n": 125,
+        "early": 75,
+        "detected": 41,
+        "late_or_missed": 9,
+        "yield1": 0.136,
+        "yield3": 0.232,
+        "hit1": 0.4146341463414634,
+        "median_delay": 19.0,
+        "p90_delay": 54.0
+      },
+      "bayes-odds": {
+        "n": 125,
+        "early": 34,
+        "detected": 42,
+        "late_or_missed": 49,
+        "yield1": 0.184,
+        "yield3": 0.28,
+        "hit1": 0.5476190476190477,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "mean-scan": {
+        "n": 125,
+        "early": 0,
+        "detected": 4,
+        "late_or_missed": 121,
+        "yield1": 0.008,
+        "yield3": 0.032,
+        "hit1": 0.25,
+        "median_delay": 64.0,
+        "p90_delay": 91.0
+      }
+    },
+    "RE2-OB": {
+      "bayes-map": {
+        "n": 90,
+        "early": 28,
+        "detected": 59,
+        "late_or_missed": 3,
+        "yield1": 0.4444444444444444,
+        "yield3": 0.6,
+        "hit1": 0.6779661016949152,
+        "median_delay": 19.0,
+        "p90_delay": 29.0
+      },
+      "bayes-odds": {
+        "n": 90,
+        "early": 0,
+        "detected": 6,
+        "late_or_missed": 84,
+        "yield1": 0.03333333333333333,
+        "yield3": 0.06666666666666667,
+        "hit1": 0.5,
+        "median_delay": 21.5,
+        "p90_delay": 24.0
+      },
+      "mean-scan": {
+        "n": 90,
+        "early": 1,
+        "detected": 19,
+        "late_or_missed": 70,
+        "yield1": 0.2111111111111111,
+        "yield3": 0.2111111111111111,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 40.0
+      }
+    },
+    "RE2-SS": {
+      "bayes-map": {
+        "n": 90,
+        "early": 38,
+        "detected": 49,
+        "late_or_missed": 3,
+        "yield1": 0.3333333333333333,
+        "yield3": 0.5222222222222223,
+        "hit1": 0.6122448979591837,
+        "median_delay": 19.0,
+        "p90_delay": 39.0
+      },
+      "bayes-odds": {
+        "n": 90,
+        "early": 0,
+        "detected": 2,
+        "late_or_missed": 88,
+        "yield1": 0.0,
+        "yield3": 0.022222222222222223,
+        "hit1": 0.0,
+        "median_delay": 24.0,
+        "p90_delay": 24.0
+      },
+      "mean-scan": {
+        "n": 90,
+        "early": 7,
+        "detected": 18,
+        "late_or_missed": 65,
+        "yield1": 0.12222222222222222,
+        "yield3": 0.2,
+        "hit1": 0.6111111111111112,
+        "median_delay": 31.5,
+        "p90_delay": 70.5
+      }
+    },
+    "RE2-TT": {
+      "bayes-map": {
+        "n": 90,
+        "early": 86,
+        "detected": 4,
+        "late_or_missed": 0,
+        "yield1": 0.044444444444444446,
+        "yield3": 0.044444444444444446,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 34.5
+      },
+      "bayes-odds": {
+        "n": 90,
+        "early": 58,
+        "detected": 14,
+        "late_or_missed": 18,
+        "yield1": 0.13333333333333333,
+        "yield3": 0.14444444444444443,
+        "hit1": 0.8571428571428571,
+        "median_delay": 29.0,
+        "p90_delay": 57.50000000000001
+      },
+      "mean-scan": {
+        "n": 90,
+        "early": 1,
+        "detected": 1,
+        "late_or_missed": 88,
+        "yield1": 0.011111111111111112,
+        "yield3": 0.011111111111111112,
+        "hit1": 1.0,
+        "median_delay": 49.0,
+        "p90_delay": 49.0
+      }
+    },
+    "RE3-OB": {
+      "bayes-map": {
+        "n": 30,
+        "early": 11,
+        "detected": 19,
+        "late_or_missed": 0,
+        "yield1": 0.36666666666666664,
+        "yield3": 0.6,
+        "hit1": 0.5789473684210527,
+        "median_delay": 29.0,
+        "p90_delay": 50.99999999999999
+      },
+      "bayes-odds": {
+        "n": 30,
+        "early": 0,
+        "detected": 1,
+        "late_or_missed": 29,
+        "yield1": 0.0,
+        "yield3": 0.03333333333333333,
+        "hit1": 0.0,
+        "median_delay": 89.0,
+        "p90_delay": 89.0
+      },
+      "mean-scan": {
+        "n": 30,
+        "early": 4,
+        "detected": 6,
+        "late_or_missed": 20,
+        "yield1": 0.13333333333333333,
+        "yield3": 0.2,
+        "hit1": 0.6666666666666666,
+        "median_delay": 44.0,
+        "p90_delay": 51.5
+      }
+    },
+    "RE3-SS": {
+      "bayes-map": {
+        "n": 30,
+        "early": 24,
+        "detected": 6,
+        "late_or_missed": 0,
+        "yield1": 0.2,
+        "yield3": 0.2,
+        "hit1": 1.0,
+        "median_delay": 49.0,
+        "p90_delay": 64.0
+      },
+      "bayes-odds": {
+        "n": 30,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 30,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    },
+    "RE3-TT": {
+      "bayes-map": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "bayes-odds": {
+        "n": 30,
+        "early": 25,
+        "detected": 3,
+        "late_or_missed": 2,
+        "yield1": 0.1,
+        "yield3": 0.1,
+        "hit1": 1.0,
+        "median_delay": 99.0,
+        "p90_delay": 103.0
+      },
+      "mean-scan": {
+        "n": 30,
+        "early": 22,
+        "detected": 7,
+        "late_or_missed": 1,
+        "yield1": 0.0,
+        "yield3": 0.06666666666666667,
+        "hit1": 0.0,
+        "median_delay": 69.0,
+        "p90_delay": 95.00000000000001
+      }
+    }
+  },
+  "fault": {
+    "cpu": {
+      "bayes-map": {
+        "n": 120,
+        "early": 59,
+        "detected": 54,
+        "late_or_missed": 7,
+        "yield1": 0.35833333333333334,
+        "yield3": 0.44166666666666665,
+        "hit1": 0.7962962962962963,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "bayes-odds": {
+        "n": 120,
+        "early": 14,
+        "detected": 8,
+        "late_or_missed": 98,
+        "yield1": 0.05,
+        "yield3": 0.058333333333333334,
+        "hit1": 0.75,
+        "median_delay": 29.0,
+        "p90_delay": 68.49999999999999
+      },
+      "mean-scan": {
+        "n": 120,
+        "early": 6,
+        "detected": 2,
+        "late_or_missed": 112,
+        "yield1": 0.008333333333333333,
+        "yield3": 0.016666666666666666,
+        "hit1": 0.5,
+        "median_delay": 44.0,
+        "p90_delay": 44.0
+      }
+    },
+    "delay": {
+      "bayes-map": {
+        "n": 120,
+        "early": 45,
+        "detected": 75,
+        "late_or_missed": 0,
+        "yield1": 0.35,
+        "yield3": 0.525,
+        "hit1": 0.56,
+        "median_delay": 19.0,
+        "p90_delay": 24.0
+      },
+      "bayes-odds": {
+        "n": 120,
+        "early": 18,
+        "detected": 20,
+        "late_or_missed": 82,
+        "yield1": 0.08333333333333333,
+        "yield3": 0.16666666666666666,
+        "hit1": 0.5,
+        "median_delay": 24.0,
+        "p90_delay": 24.0
+      },
+      "mean-scan": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    },
+    "disk": {
+      "bayes-map": {
+        "n": 120,
+        "early": 55,
+        "detected": 54,
+        "late_or_missed": 11,
+        "yield1": 0.39166666666666666,
+        "yield3": 0.425,
+        "hit1": 0.8703703703703703,
+        "median_delay": 24.0,
+        "p90_delay": 64.0
+      },
+      "bayes-odds": {
+        "n": 120,
+        "early": 17,
+        "detected": 3,
+        "late_or_missed": 100,
+        "yield1": 0.0,
+        "yield3": 0.008333333333333333,
+        "hit1": 0.0,
+        "median_delay": 44.0,
+        "p90_delay": 88.0
+      },
+      "mean-scan": {
+        "n": 120,
+        "early": 2,
+        "detected": 25,
+        "late_or_missed": 93,
+        "yield1": 0.20833333333333334,
+        "yield3": 0.20833333333333334,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      }
+    },
+    "f1": {
+      "bayes-map": {
+        "n": 26,
+        "early": 19,
+        "detected": 7,
+        "late_or_missed": 0,
+        "yield1": 0.2692307692307692,
+        "yield3": 0.2692307692307692,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 43.0
+      },
+      "bayes-odds": {
+        "n": 26,
+        "early": 5,
+        "detected": 2,
+        "late_or_missed": 19,
+        "yield1": 0.038461538461538464,
+        "yield3": 0.07692307692307693,
+        "hit1": 0.5,
+        "median_delay": 94.0,
+        "p90_delay": 98.0
+      },
+      "mean-scan": {
+        "n": 26,
+        "early": 15,
+        "detected": 3,
+        "late_or_missed": 8,
+        "yield1": 0.0,
+        "yield3": 0.07692307692307693,
+        "hit1": 0.0,
+        "median_delay": 54.0,
+        "p90_delay": 62.0
+      }
+    },
+    "f2": {
+      "bayes-map": {
+        "n": 13,
+        "early": 7,
+        "detected": 6,
+        "late_or_missed": 0,
+        "yield1": 0.3076923076923077,
+        "yield3": 0.38461538461538464,
+        "hit1": 0.6666666666666666,
+        "median_delay": 41.5,
+        "p90_delay": 54.0
+      },
+      "bayes-odds": {
+        "n": 13,
+        "early": 7,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 13,
+        "early": 11,
+        "detected": 1,
+        "late_or_missed": 1,
+        "yield1": 0.0,
+        "yield3": 0.07692307692307693,
+        "hit1": 0.0,
+        "median_delay": 79.0,
+        "p90_delay": 79.0
+      }
+    },
+    "f3": {
+      "bayes-map": {
+        "n": 26,
+        "early": 20,
+        "detected": 6,
+        "late_or_missed": 0,
+        "yield1": 0.15384615384615385,
+        "yield3": 0.23076923076923078,
+        "hit1": 0.6666666666666666,
+        "median_delay": 34.0,
+        "p90_delay": 64.0
+      },
+      "bayes-odds": {
+        "n": 26,
+        "early": 8,
+        "detected": 2,
+        "late_or_missed": 16,
+        "yield1": 0.07692307692307693,
+        "yield3": 0.07692307692307693,
+        "hit1": 1.0,
+        "median_delay": 86.5,
+        "p90_delay": 100.5
+      },
+      "mean-scan": {
+        "n": 26,
+        "early": 18,
+        "detected": 3,
+        "late_or_missed": 5,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 69.0,
+        "p90_delay": 109.0
+      }
+    },
+    "f4": {
+      "bayes-map": {
+        "n": 19,
+        "early": 15,
+        "detected": 4,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.21052631578947367,
+        "hit1": 0.0,
+        "median_delay": 24.0,
+        "p90_delay": 52.00000000000001
+      },
+      "bayes-odds": {
+        "n": 19,
+        "early": 5,
+        "detected": 0,
+        "late_or_missed": 14,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 19,
+        "early": 12,
+        "detected": 3,
+        "late_or_missed": 4,
+        "yield1": 0.05263157894736842,
+        "yield3": 0.10526315789473684,
+        "hit1": 0.3333333333333333,
+        "median_delay": 64.0,
+        "p90_delay": 72.0
+      }
+    },
+    "f5": {
+      "bayes-map": {
+        "n": 6,
+        "early": 4,
+        "detected": 2,
+        "late_or_missed": 0,
+        "yield1": 0.3333333333333333,
+        "yield3": 0.3333333333333333,
+        "hit1": 1.0,
+        "median_delay": 26.5,
+        "p90_delay": 28.5
+      },
+      "bayes-odds": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "mean-scan": {
+        "n": 6,
+        "early": 0,
+        "detected": 3,
+        "late_or_missed": 3,
+        "yield1": 0.5,
+        "yield3": 0.5,
+        "hit1": 1.0,
+        "median_delay": 44.0,
+        "p90_delay": 48.0
+      }
+    },
+    "loss": {
+      "bayes-map": {
+        "n": 120,
+        "early": 49,
+        "detected": 61,
+        "late_or_missed": 10,
+        "yield1": 0.225,
+        "yield3": 0.425,
+        "hit1": 0.4426229508196721,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "bayes-odds": {
+        "n": 120,
+        "early": 22,
+        "detected": 11,
+        "late_or_missed": 87,
+        "yield1": 0.008333333333333333,
+        "yield3": 0.058333333333333334,
+        "hit1": 0.09090909090909091,
+        "median_delay": 24.0,
+        "p90_delay": 24.0
+      },
+      "mean-scan": {
+        "n": 120,
+        "early": 2,
+        "detected": 15,
+        "late_or_missed": 103,
+        "yield1": 0.041666666666666664,
+        "yield3": 0.125,
+        "hit1": 0.3333333333333333,
+        "median_delay": 49.0,
+        "p90_delay": 90.0
+      }
+    },
+    "mem": {
+      "bayes-map": {
+        "n": 120,
+        "early": 60,
+        "detected": 60,
+        "late_or_missed": 0,
+        "yield1": 0.425,
+        "yield3": 0.48333333333333334,
+        "hit1": 0.85,
+        "median_delay": 19.0,
+        "p90_delay": 35.000000000000014
+      },
+      "bayes-odds": {
+        "n": 120,
+        "early": 12,
+        "detected": 19,
+        "late_or_missed": 89,
+        "yield1": 0.15,
+        "yield3": 0.15,
+        "hit1": 0.9473684210526315,
+        "median_delay": 24.0,
+        "p90_delay": 37.999999999999986
+      },
+      "mean-scan": {
+        "n": 120,
+        "early": 1,
+        "detected": 28,
+        "late_or_missed": 91,
+        "yield1": 0.23333333333333334,
+        "yield3": 0.23333333333333334,
+        "hit1": 1.0,
+        "median_delay": 19.0,
+        "p90_delay": 35.5
+      }
+    },
+    "socket": {
+      "bayes-map": {
+        "n": 45,
+        "early": 25,
+        "detected": 19,
+        "late_or_missed": 1,
+        "yield1": 0.28888888888888886,
+        "yield3": 0.4222222222222222,
+        "hit1": 0.6842105263157895,
+        "median_delay": 19.0,
+        "p90_delay": 25.999999999999993
+      },
+      "bayes-odds": {
+        "n": 45,
+        "early": 9,
+        "detected": 3,
+        "late_or_missed": 33,
+        "yield1": 0.06666666666666667,
+        "yield3": 0.06666666666666667,
+        "hit1": 1.0,
+        "median_delay": 44.0,
+        "p90_delay": 56.0
+      },
+      "mean-scan": {
+        "n": 45,
+        "early": 0,
+        "detected": 1,
+        "late_or_missed": 44,
+        "yield1": 0.022222222222222223,
+        "yield3": 0.022222222222222223,
+        "hit1": 1.0,
+        "median_delay": 49.0,
+        "p90_delay": 49.0
+      }
+    }
+  },
+  "folds": {
+    "ob": {
+      "bayes-map": 0.5,
+      "bayes-odds": 138.10016523121936,
+      "mean-scan": 405.75272732071204
+    },
+    "ss": {
+      "bayes-map": 0.5,
+      "bayes-odds": 138.10016523121936,
+      "mean-scan": 246.40071604256244
+    },
+    "tt": {
+      "bayes-map": 0.5,
+      "bayes-odds": 34.84988683432111,
+      "mean-scan": 341.9408186008151
+    }
+  },
+  "states": 32,
+  "omitted_probability_mean": 7.461663274552463e-14,
+  "omitted_probability_p99": 3.552713678800501e-15,
+  "exact_prefix_mode_agreement": 1.0,
+  "exact_prefix_steps": 1320
+}
