@@ -45,6 +45,21 @@ def main(argv=None):
     )
     p.add_argument("--out", type=Path)
     p = commands.add_parser(
+        "scope", help="review two candidate restorations on matched four-arm trials"
+    )
+    p.add_argument("--csv", type=Path, required=True)
+    p.add_argument(
+        "--limits-ms",
+        type=float,
+        nargs=2,
+        required=True,
+        metavar=("FIRST", "SECOND"),
+        help="Two fixed upper bounds in ms, specify before measurement",
+    )
+    p.add_argument("--job-only", action="store_true", help="Use only the sum of the bounds")
+    p.add_argument("--checks", type=Path, help="Additional functional checks after confirmation")
+    p.add_argument("--out", type=Path)
+    p = commands.add_parser(
         "propose", help="preview an unverified Python restore from matched profiles"
     )
     p.add_argument("--previous", type=Path, required=True)
@@ -127,6 +142,27 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task == "scope":
+        import csv
+
+        from .operate import emit
+        from .scope import review
+
+        try:
+            if args.out and (args.out.is_symlink() or args.out.exists()):
+                raise FileExistsError("Choose a fresh output path")
+            emit(
+                review(
+                    args.csv,
+                    tuple(k * 1e6 for k in args.limits_ms),
+                    local=not args.job_only,
+                    checks=args.checks,
+                ),
+                args.out,
+            )
+        except (csv.Error, ValueError, OSError, OverflowError) as error:
+            parser.error(str(error))
+        return
     if args.task == "propose":
         from .operate import emit
         from .profiles import preview
