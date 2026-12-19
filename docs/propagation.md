@@ -145,3 +145,33 @@ in the first two positions (expected credit over ties), with all two-service
 records in the denominator. Treat this as coverage of annotations. Two
 endpoint labels need not imply two separate software defects. Record how
 many labelled services are absent from the warm candidate roster.
+
+## Archive audit and amendment before model fitting
+
+The downloaded snapshot matches the published MD5. Preparation stopped at
+the expected-count assertion. An independent GNU tar listing has 21,413
+entries in 1,422 distinct directories, each with all eight inputs. The
+SHA-256 set of the directory names exactly matches our extractor. We cannot
+reconcile this with 1,430 configurations reported in section 6.1.1 of the
+accepted paper. We make no claim about which eight, if any, are unavailable.
+All ten review-sample measurement arrays are already present. Do not append
+them. We corrected the expected archive count and rechecked each cached
+record against the same bytes and extractor before resuming.
+
+One recording has only 60 seconds before injection and 60 after. Its only
+12 CPU bins are exhausted during warm-up. For every method retain this
+recording in the held-out count with zero credit, including at known time.
+Do not train or calibrate on it. The general rule requires an opportunity for
+a two-bin decision strictly before onset, and coverage through the fixed
+120-second endpoint. Apply this rule to the evaluator and learning partitions
+only. Use no padding after the actual data to earn credit. With this amendment
+the main comparison includes all 1,422 recordings and 25 types.
+
+The archive also has 83 marker files called `.invalid` (one belongs to
+the short recording). The platform zip at the same DOI checks a larger file
+set than the one distributed in this tarball. For example, its validator in
+`src/rcabench_platform/v2/datasets/rcabench.py` expects `k8s.json` and two
+trace-index files that are absent from every directory here. The reason for
+individual flags is unknown. Keep all cases, report a second result for
+test recordings without flags, and test refitting on the reduced set.
+Neither the flags nor archive positions are predictor inputs.

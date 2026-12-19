@@ -148,3 +148,35 @@ def test_full_evidence_replay_with_random_controls(tmp_path):
     assert table["summary"]["common"]["uniform"]["yield1"] == 0.25
     assert table["summary"]["own"]["D"]["median_s"] == 20
     assert table["paired"]["own-D-minus-F"]["delta"] == 0.0
+
+
+def test_short_recording_stays_in_denominator_without_credit_or_training():
+    n = 125
+    meta = pd.DataFrame(
+        {
+            "type": np.arange(n) % 10,
+            "offset": 240,
+            "start": 600 * np.arange(n),
+            "end": 600 * np.arange(n) + 480,
+            "targets": 1,
+        }
+    )
+    meta.loc[0, ["offset", "end"]] = [60, 120]
+    held = 0
+    for key, (train, cal, test) in st.split(meta).items():
+        assert 0 not in train and 0 not in cal
+        held += int(0 in test and key.startswith("group"))
+    assert held == 1
+    # Even perfect synthetic scores after the last observed bin cannot earn credit.
+    m = len(st.METHODS)
+    _, out = st.observations(
+        meta.loc[[0]],
+        {
+            "reference": np.zeros((50, m)),
+            "paths": np.ones((1, m, len(st.CLOCK) - 1)),
+            "credit": np.ones((1, m + 1, len(st.CLOCK), 3)),
+        },
+        0.1,
+    )
+    assert len(out) == 3 * m + 2
+    assert not out[["timely", "early", "issued", "yield1", "yield3", "exact_pair"]].to_numpy().any()

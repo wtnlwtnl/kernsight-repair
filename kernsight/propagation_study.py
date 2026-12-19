@@ -85,6 +85,20 @@ def view(x, name):
     return np.ascontiguousarray(x[..., :n, :width]).reshape(-1, n * width)
 
 
+def observable(meta):
+    """Require a pre-incident two-bin decision and the full assessment window.
+
+    Only the evaluator or a training split can use this flag. Every test
+    recording stays in the denominator. An incomplete trial earns no credit.
+    """
+    if "offset" not in meta:
+        return np.ones(len(meta), dtype=bool)
+    ok = (meta.offset > CLOCK[1]) & (meta.offset + BUDGET <= CLOCK[-1])
+    if "end" in meta and "start" in meta:
+        ok &= meta.end - meta.start >= meta.offset + BUDGET
+    return ok.to_numpy()
+
+
 def split(meta):
     """One complete out-of-fold assignment per type and one purged time holdout."""
     ids = meta["type"].to_numpy()
@@ -106,7 +120,10 @@ def split(meta):
         np.flatnonzero(ix)
         for ix in ((time < v) & (end < v), (time >= v) & (time < h) & (end < h), time >= h)
     )
+    complete = observable(meta)
     for name, (train, cal, test) in result.items():
+        train, cal = train[complete[train]], cal[complete[cal]]
+        result[name] = (train, cal, test)
         if not min(len(train), len(cal), len(test)):
             raise ValueError("Empty partition in " + name)
         if len(np.unique(np.r_[train, cal, test])) != len(train) + len(cal) + len(test):
@@ -318,6 +335,10 @@ def observations(test, section, alpha):
     own = first(section["paths"], cutoff)
     origins = test.offset.to_numpy()
     aware = np.searchsorted(CLOCK, origins + BUDGET, side="right") - 1
+    # This validity check occurs after scoring, never in the model or its features.
+    complete = observable(test)
+    own[~complete, :] = -1
+    aware[~complete] = -1
     tags = ("own", "common", "known")
     keys = (*METHODS, "uniform")
     rows = []
@@ -432,8 +453,7 @@ def rebuild(out):
         or not meta.mapped.between(0, meta.targets).all()
         or (meta.targets < 1).any()
         or (meta.services < meta.mapped).any()
-        or (meta.offset <= CLOCK[1]).any()
-        or (meta.offset + BUDGET > CLOCK[-1]).any()
+        or (meta.offset < 0).any()
         or (reports < 0).any().any()
         or (reports.edge_matches > reports.servers).any()
         or (reports.non_nested_edges > reports.edge_matches).any()
@@ -458,6 +478,7 @@ def rebuild(out):
         "some_missing": int((meta.targets > meta.mapped).sum()),
         "no_match": int((meta.mapped == 0).sum()),
         "clock_mismatch": int(meta.clock_mismatch.sum()),
+        "incomplete": int((~observable(meta)).sum()),
         "min_offset": int(meta.offset.min()),
         "max_offset": int(meta.offset.max()),
         "duration_ends": int((meta.end - meta.start < meta.offset + BUDGET).sum()),
