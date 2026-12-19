@@ -30,3 +30,11 @@ The offline version requires no downloads.
 python scripts/workload_trial.py --out results/workloads --verify
 ```
 
+
+The [nested-claim extension](grades.json) uses the same source attribution,
+transformations and license. It adds variable horizons and the distributions
+of the strongest statement reached. Run the following offline check.
+
+```bash
+python scripts/grade_external.py --out results/workloads --verify
+```

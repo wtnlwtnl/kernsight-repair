@@ -153,3 +153,59 @@ def test_entire_two_workload_population_bound(model):
             output, _ = model.draws(ballots, 2, "levels", sized)
             assert output["overstated"] * 20 <= 2**20
             assert output["max_cost"] <= 80 * 2**20
+
+
+def test_grade_replay_independent_of_held_and_veto(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import grade_study as g
+
+    def make(i, hit=(3,)):
+        return g.ps.mi.Row(
+            i,
+            (0, 1, 2, 3),
+            {k: (60 if k in hit else 160,) * 2 for k in range(4)},
+            dict.fromkeys(range(4), True),
+        )
+
+    first = [make(i) for i in range(10)]
+    audit = [make(i) for i in range(10, 20)]
+    good = [make(i) for i in range(20, 40)]
+    failed = [make(i, ()) for i in range(20, 40)]
+
+    def decide(held, valid):
+        return list(
+            g.rows(
+                {"index": 0, "kind": "changed"},
+                (first, [], audit),
+                held,
+                Target((100, 100), (0, 1), local=False),
+                (0, 1),
+                True,
+                [True, True, True, valid],
+            )
+        )
+
+    a, b, c = decide(good, True), decide(failed, True), decide(good, False)
+    for u, v, z in zip(a, b, c, strict=True):
+        assert u["minimal"] and v["late"] and z["veto"]
+        assert u["claim"] == v["claim"] == z["claim"]
+        assert u["executions"] == v["executions"] == z["executions"]
+        assert u["selected_mask"] == v["selected_mask"] == z["selected_mask"] == 3
+    summary = g.summary(g.pd.DataFrame.from_records(a))
+    assert summary["sized-levels"]["full_cost"] == 76
+    assert summary["sized-levels"]["matched"] == 1
+    with pytest.raises(ValueError):
+        decide(good[:-1] + [make(15)], True)
+
+
+def test_three_slots_cost_and_agreement(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import grade_study as g
+
+    for action, extent in ((1, 26), (5, 13)):
+        batches = [[row(i, (action,)) for i in range(j, j + 10)] for j in (0, 10, 20)]
+        strategies = g.propose(batches, TARGET, (0, 1, 2), True)
+        assert all(x.claim and x.mask == action for x in strategies.values())
+        assert strategies["sized-levels"].horizon == extent
+        assert strategies["sized-levels"].full_cost == 73
+        assert strategies["sized-pass"].horizon == 26

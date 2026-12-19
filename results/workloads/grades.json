@@ -1,0 +1,3095 @@
+{
+  "credit": {
+    "credit": "M\u00fchlbauer, Sattler, Kaltenecker, Dorn, Apel and Siegmund, ICSE 2023",
+    "paper": "https://doi.org/10.1109/ICSE48619.2023.00176",
+    "source": "https://doi.org/10.5281/zenodo.7504284",
+    "repository": "AI-4-SE/workload_coverage_companion",
+    "commit": "78d3b69514aa7e1a34ef20d939952fadf70541b8",
+    "license": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Merged duplicate option vectors by median cost, inverted H2 throughput, derived complete contrasts and policy expectations."
+  },
+  "version": "6f1c5cc61a9ad6c152b380c9c32b56b08e6853048987700beb562e9647eb07f5",
+  "systems": {
+    "batik": {},
+    "dconvert": {
+      "2": {
+        "n": 37724,
+        "opportunity": 20,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9667368400900105,
+                "rejected": 0.0330201736939024,
+                "restore_only": 6.84863038899758e-05,
+                "minimal_only": 4.063397056211415e-06,
+                "matched": 0.00017043651514092375,
+                "overstated": 0.00022965441122705036,
+                "activated": 0.00017449991219713515,
+                "adequate": 5.034148313130805e-07,
+                "minimal": 5.034148313130805e-07,
+                "overreach": 0.0,
+                "late": 0.00017399649736582208,
+                "max_cost": 12.978444008038895
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5856289295663805,
+                "restore_only": 0.02419978410287582,
+                "minimal_only": 0.0009466662241705146,
+                "matched": 0.013067212699165744,
+                "overstated": 0.013067212699165744,
+                "activated": 0.01401387892333626,
+                "adequate": 0.0009495410548227322,
+                "minimal": 0.0009495410548227322,
+                "overreach": 0.0,
+                "late": 0.013064337868513527,
+                "max_cost": 32.89930555555556
+              },
+              "worst_overstatement": 0.027076721263172402
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9699960752954205,
+                "rejected": 0.029833494855009527,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.00017042984956993314,
+                "overstated": 0.00017042984956993314,
+                "activated": 0.00017042984956993314,
+                "adequate": 5.28086912396534e-10,
+                "minimal": 5.28086912396534e-10,
+                "overreach": 0.0,
+                "late": 0.00017042932148302072,
+                "max_cost": 12.808963777357572
+              },
+              "conditional": {
+                "no_nominee": 0.5367476851851852,
+                "rejected": 0.45018698086876713,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.01306533394604769,
+                "overstated": 0.01306533394604769,
+                "activated": 0.01306533394604769,
+                "adequate": 9.960775341623425e-07,
+                "minimal": 9.960775341623425e-07,
+                "overreach": 0.0,
+                "late": 0.013064337868513527,
+                "max_cost": 24.54861111111111
+              },
+              "worst_overstatement": 0.023071289134266152
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9667368400900105,
+                "rejected": 0.0330201736939024,
+                "restore_only": 0.00024298621608711095,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0002296528870882251,
+                "activated": 0.00024298621608711095,
+                "adequate": 1.3333328998885883e-05,
+                "minimal": 1.3333328998885883e-05,
+                "overreach": 0.0,
+                "late": 0.0002296528870882251,
+                "max_cost": 12.864842157659726
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5856289295663805,
+                "restore_only": 0.03821366302621208,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.013064337868513527,
+                "activated": 0.03821366302621208,
+                "adequate": 0.025149325157698552,
+                "minimal": 0.025149325157698552,
+                "overreach": 0.0,
+                "late": 0.013064337868513527,
+                "max_cost": 28.21990740740741
+              },
+              "worst_overstatement": 0.027076721263172402
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9667368400900105,
+                "rejected": 0.03307687220108489,
+                "restore_only": 5.55885918408819e-05,
+                "minimal_only": 3.9877760064593e-06,
+                "matched": 0.00012671134105728108,
+                "overstated": 0.00017339902142767194,
+                "activated": 0.00013069911706374036,
+                "adequate": 5.829800681768663e-07,
+                "minimal": 5.829800681768663e-07,
+                "overreach": 0.0,
+                "late": 0.00013011613699556352,
+                "max_cost": 13.204238779124793
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5889330041873893,
+                "restore_only": 0.023211886169462327,
+                "minimal_only": 0.0010987561495614125,
+                "matched": 0.01059894608617964,
+                "overstated": 0.01059894608617964,
+                "activated": 0.01169770223574105,
+                "adequate": 0.001099617004595205,
+                "minimal": 0.001099617004595205,
+                "overreach": 0.0,
+                "late": 0.010598085231145846,
+                "max_cost": 37.72222222222222
+              },
+              "worst_overstatement": 0.0225370725025098
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9699960752954205,
+                "rejected": 0.029877215026497938,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.00012670967808152335,
+                "overstated": 0.00012670967808152335,
+                "activated": 0.00012670967808152335,
+                "adequate": 1.5868023472457657e-10,
+                "minimal": 1.5868023472457657e-10,
+                "overreach": 0.0,
+                "late": 0.00012670951940128863,
+                "max_cost": 12.99564772597855
+              },
+              "conditional": {
+                "no_nominee": 0.5367476851851852,
+                "rejected": 0.45265393028101025,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.010598384533804584,
+                "overstated": 0.010598384533804584,
+                "activated": 0.010598384533804584,
+                "adequate": 2.9930265873749633e-07,
+                "minimal": 2.9930265873749633e-07,
+                "overreach": 0.0,
+                "late": 0.010598085231145846,
+                "max_cost": 27.444444444444443
+              },
+              "worst_overstatement": 0.019203186038072948
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9667368400900105,
+                "rejected": 0.03307687220108489,
+                "restore_only": 0.00018628770890462227,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00017339856503119553,
+                "activated": 0.00018628770890462227,
+                "adequate": 1.2889143873426747e-05,
+                "minimal": 1.2889143873426747e-05,
+                "overreach": 0.0,
+                "late": 0.00017339856503119553,
+                "max_cost": 13.064421117119664
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5889330041873893,
+                "restore_only": 0.034909588405203376,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.010598085231145846,
+                "activated": 0.034909588405203376,
+                "adequate": 0.02431150317405753,
+                "minimal": 0.02431150317405753,
+                "overreach": 0.0,
+                "late": 0.010598085231145846,
+                "max_cost": 31.962962962962962
+              },
+              "worst_overstatement": 0.0225370725025098
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 60088,
+        "opportunity": 115,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.942434834002722,
+                "rejected": 0.05707156876278641,
+                "restore_only": 0.0002140475993091479,
+                "minimal_only": 1.3139358397704974e-05,
+                "matched": 0.00026641027678480966,
+                "overstated": 0.00045304563015573424,
+                "activated": 0.00027954963518251463,
+                "adequate": 1.7364589080307766e-06,
+                "minimal": 1.7364589080307766e-06,
+                "overreach": 0.0,
+                "late": 0.00027781317627448385,
+                "max_cost": 22.81351841373393
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5898007916653872,
+                "restore_only": 0.021071628142670915,
+                "minimal_only": 0.0009133961376389479,
+                "matched": 0.012056776646895497,
+                "overstated": 0.012853411350359629,
+                "activated": 0.012970172784534445,
+                "adequate": 0.0009073073292674201,
+                "minimal": 0.0009073073292674201,
+                "overreach": 0.0,
+                "late": 0.012062865455267024,
+                "max_cost": 42.166606280193236
+              },
+              "worst_overstatement": 0.027076721263172402
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9517383763073418,
+                "rejected": 0.047995237016981496,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.00026638667567667864,
+                "overstated": 0.00026638667567667864,
+                "activated": 0.00026638667567667864,
+                "adequate": 1.9430235321312093e-09,
+                "minimal": 1.9430235321312093e-09,
+                "overreach": 0.0,
+                "late": 0.0002663847326531465,
+                "max_cost": 22.329734213893698
+              },
+              "conditional": {
+                "no_nominee": 0.5425221417069244,
+                "rejected": 0.44542305034066326,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.012054807952412422,
+                "overstated": 0.012054807952412422,
+                "activated": 0.012054807952412422,
+                "adequate": 1.0152382434669574e-06,
+                "minimal": 1.0152382434669574e-06,
+                "overreach": 0.0,
+                "late": 0.012053792714168954,
+                "max_cost": 33.515640096618355
+              },
+              "worst_overstatement": 0.023071289134266152
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.942434834002722,
+                "rejected": 0.05707156876278641,
+                "restore_only": 0.0004935972344916625,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0004530404229089718,
+                "activated": 0.0004935972344916625,
+                "adequate": 4.05568115826907e-05,
+                "minimal": 4.05568115826907e-05,
+                "overreach": 0.0,
+                "late": 0.0004530404229089718,
+                "max_cost": 22.49669431592923
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5898007916653872,
+                "restore_only": 0.03404180092720536,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.012850690541286064,
+                "activated": 0.03404180092720536,
+                "adequate": 0.021191110385919296,
+                "minimal": 0.021191110385919296,
+                "overreach": 0.0,
+                "late": 0.012850690541286064,
+                "max_cost": 37.219907407407405
+              },
+              "worst_overstatement": 0.027076721263172402
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.942434834002722,
+                "rejected": 0.05717918725433367,
+                "restore_only": 0.0002140475993091479,
+                "minimal_only": 1.3139358397704974e-05,
+                "matched": 0.0001587917852375417,
+                "overstated": 0.00034542713860846627,
+                "activated": 0.00017193114363524666,
+                "adequate": 1.7364589080307766e-06,
+                "minimal": 1.7364589080307766e-06,
+                "overreach": 0.0,
+                "late": 0.00017019468472721588,
+                "max_cost": 23.99338863185846
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5926961542298131,
+                "restore_only": 0.021071628142670915,
+                "minimal_only": 0.0009133961376389479,
+                "matched": 0.009161414082469576,
+                "overstated": 0.00995804878593371,
+                "activated": 0.010074810220108525,
+                "adequate": 0.0009073073292674201,
+                "minimal": 0.0009073073292674201,
+                "overreach": 0.0,
+                "late": 0.009167502890841105,
+                "max_cost": 53.43981481481482
+              },
+              "worst_overstatement": 0.022885106503964067
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9517383763073418,
+                "rejected": 0.04810285550852877,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.00015876818412941066,
+                "overstated": 0.00015876818412941066,
+                "activated": 0.00015876818412941066,
+                "adequate": 1.9430235321312093e-09,
+                "minimal": 1.9430235321312093e-09,
+                "overreach": 0.0,
+                "late": 0.00015876624110587853,
+                "max_cost": 23.509604432018225
+              },
+              "conditional": {
+                "no_nominee": 0.5425221417069244,
+                "rejected": 0.44831841290508917,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.009159445387986501,
+                "overstated": 0.009159445387986501,
+                "activated": 0.009159445387986501,
+                "adequate": 1.0152382434669574e-06,
+                "minimal": 1.0152382434669574e-06,
+                "overreach": 0.0,
+                "late": 0.009158430149743034,
+                "max_cost": 44.78884863123994
+              },
+              "worst_overstatement": 0.018879674375057817
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.942434834002722,
+                "rejected": 0.05721959589045604,
+                "restore_only": 0.00034557010682202346,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0002941380063972586,
+                "activated": 0.00034557010682202346,
+                "adequate": 5.1432100424764877e-05,
+                "minimal": 5.1432100424764877e-05,
+                "overreach": 0.0,
+                "late": 0.0002941380063972586,
+                "max_cost": 23.99338863185846
+              },
+              "conditional": {
+                "no_nominee": 0.3761574074074074,
+                "rejected": 0.5872347991683609,
+                "restore_only": 0.03660779342423171,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.009734297334464128,
+                "activated": 0.03660779342423171,
+                "adequate": 0.026873496089767582,
+                "minimal": 0.026873496089767582,
+                "overreach": 0.0,
+                "late": 0.009734297334464128,
+                "max_cost": 53.43981481481482
+              },
+              "worst_overstatement": 0.022157395620727476
+            }
+          }
+        }
+      }
+    },
+    "h2": {
+      "2": {
+        "n": 5544,
+        "opportunity": 15,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9814446079094516,
+                "rejected": 0.017356341596185796,
+                "restore_only": 0.00024124099488714176,
+                "minimal_only": 1.0482594601305952e-05,
+                "matched": 0.0009473269048740954,
+                "overstated": 0.00015212989363125762,
+                "activated": 0.0009578094994754014,
+                "adequate": 0.0008167955374464278,
+                "minimal": 0.0008167939285097491,
+                "overreach": 1.608936678612644e-09,
+                "late": 0.00014101396202897363,
+                "max_cost": 12.552401808261184
+              },
+              "conditional": {
+                "no_nominee": 0.1515625,
+                "rejected": 0.4560780502118708,
+                "restore_only": 0.08547366351709039,
+                "minimal_only": 0.0024394404730969654,
+                "matched": 0.30444634579794183,
+                "overstated": 0.005417595757846053,
+                "activated": 0.3068857862710388,
+                "adequate": 0.3018876306401997,
+                "minimal": 0.3018870359772033,
+                "overreach": 5.946629964152331e-07,
+                "late": 0.004998155630839089,
+                "max_cost": 37.97291666666667
+              },
+              "worst_overstatement": 0.029920578002929688
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9824697871572872,
+                "rejected": 0.016583041568149364,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.0009471712745634788,
+                "overstated": 0.00013701144226019874,
+                "activated": 0.0009471712745634788,
+                "adequate": 0.0008101740565160553,
+                "minimal": 0.0008101740536397106,
+                "overreach": 2.8763446650936245e-12,
+                "late": 0.00013699721804742365,
+                "max_cost": 12.499092487373737
+              },
+              "conditional": {
+                "no_nominee": 0.24609375,
+                "rejected": 0.4494677928600083,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.3044384571399917,
+                "overstated": 0.00500338312069933,
+                "activated": 0.3044384571399917,
+                "adequate": 0.299440331288334,
+                "minimal": 0.29944033022523703,
+                "overreach": 1.0630969882186037e-09,
+                "late": 0.004998125851657657,
+                "max_cost": 33.057291666666664
+              },
+              "worst_overstatement": 0.023090995848178864
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9814446079094516,
+                "rejected": 0.017356341596185796,
+                "restore_only": 0.0011990504943625432,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00015164519528168373,
+                "activated": 0.0011990504943625432,
+                "adequate": 0.0010474052990808594,
+                "minimal": 0.0010229790488046804,
+                "overreach": 2.442625027617908e-05,
+                "late": 0.00015164519528168373,
+                "max_cost": 12.482440194354258
+              },
+              "conditional": {
+                "no_nominee": 0.1515625,
+                "rejected": 0.4560780502118708,
+                "restore_only": 0.3923594497881292,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.005238451247843538,
+                "activated": 0.3923594497881292,
+                "adequate": 0.38712099854028564,
+                "minimal": 0.37809305643820984,
+                "overreach": 0.009027942102075788,
+                "late": 0.005238451247843538,
+                "max_cost": 34.059375
+              },
+              "worst_overstatement": 0.029920578002929688
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9814446079094516,
+                "rejected": 0.017325039811875526,
+                "restore_only": 0.00024355442117937452,
+                "minimal_only": 1.1637044655724492e-05,
+                "matched": 0.0009751608128377169,
+                "overstated": 0.0001226654672617248,
+                "activated": 0.0009867978574934415,
+                "adequate": 0.0008725131131402854,
+                "minimal": 0.0008725124178027536,
+                "overreach": 6.953375318211273e-10,
+                "late": 0.00011428474435315601,
+                "max_cost": 12.679879148629148
+              },
+              "conditional": {
+                "no_nominee": 0.1515625,
+                "rejected": 0.43461699103124724,
+                "restore_only": 0.08727929902774716,
+                "minimal_only": 0.00298859152519948,
+                "matched": 0.3235526184158061,
+                "overstated": 0.0044194634712134565,
+                "activated": 0.3265412099410056,
+                "adequate": 0.3224808466166495,
+                "minimal": 0.32248058961989773,
+                "overreach": 2.5699675176108865e-07,
+                "late": 0.004060363324356101,
+                "max_cost": 43.96666666666667
+              },
+              "worst_overstatement": 0.02490413188934326
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9824697871572872,
+                "rejected": 0.016555130216008036,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.0009750826267048077,
+                "overstated": 0.00011066625098456266,
+                "activated": 0.0009750826267048077,
+                "adequate": 0.0008644206722143637,
+                "minimal": 0.0008644206719628071,
+                "overreach": 2.515565467571468e-13,
+                "late": 0.00011066195449044395,
+                "max_cost": 12.614267676767676
+              },
+              "conditional": {
+                "no_nominee": 0.24609375,
+                "rejected": 0.43035601380142385,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.32355023619857615,
+                "overstated": 0.004061943732373606,
+                "activated": 0.32355023619857615,
+                "adequate": 0.3194898804504288,
+                "minimal": 0.3194898803574535,
+                "overreach": 9.297529968144148e-11,
+                "late": 0.004060355748147333,
+                "max_cost": 37.916666666666664
+              },
+              "worst_overstatement": 0.01920914027869003
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9814446079094516,
+                "rejected": 0.017325039811875526,
+                "restore_only": 0.001230352278672816,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00012223507066624979,
+                "activated": 0.001230352278672816,
+                "adequate": 0.0011081172080065662,
+                "minimal": 0.001083025366716608,
+                "overreach": 2.5091841289958105e-05,
+                "late": 0.00012223507066624979,
+                "max_cost": 12.593772546897547
+              },
+              "conditional": {
+                "no_nominee": 0.1515625,
+                "rejected": 0.43461699103124724,
+                "restore_only": 0.4138205089687527,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.004260388889525893,
+                "activated": 0.4138205089687527,
+                "adequate": 0.4095601200792269,
+                "minimal": 0.40028617553845836,
+                "overreach": 0.009273944540768516,
+                "late": 0.004260388889525893,
+                "max_cost": 39.15
+              },
+              "worst_overstatement": 0.02490413188934326
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 2120,
+        "opportunity": 0,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9921653891509434,
+                "rejected": 0.007820879960093704,
+                "restore_only": 2.886687259744559e-07,
+                "minimal_only": 3.0677285624150034e-07,
+                "matched": 1.3135447380684667e-05,
+                "overstated": 1.3730888962900624e-05,
+                "activated": 1.3442220236926169e-05,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 1.3442220236926169e-05,
+                "max_cost": 21.256541126179247
+              },
+              "conditional": null,
+              "worst_overstatement": 0.0230712890625
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9923533313679245,
+                "rejected": 0.007633540181052173,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 1.3128451023299407e-05,
+                "overstated": 1.3128451023299407e-05,
+                "activated": 1.3128451023299407e-05,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 1.3128451023299407e-05,
+                "max_cost": 21.246768130896225
+              },
+              "conditional": null,
+              "worst_overstatement": 0.0230712890625
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9921653891509434,
+                "rejected": 0.007820879960093704,
+                "restore_only": 1.3730888962900624e-05,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 1.3730888962900624e-05,
+                "activated": 1.3730888962900624e-05,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 1.3730888962900624e-05,
+                "max_cost": 21.203699882075473
+              },
+              "conditional": null,
+              "worst_overstatement": 0.0230712890625
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.9921653891509434,
+                "rejected": 0.007823328314373374,
+                "restore_only": 2.886687259744559e-07,
+                "minimal_only": 3.0677285624150034e-07,
+                "matched": 1.0687093101014446e-05,
+                "overstated": 1.1282534683230401e-05,
+                "activated": 1.0993865957255946e-05,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 1.0993865957255946e-05,
+                "max_cost": 21.407399764150945
+              },
+              "conditional": null,
+              "worst_overstatement": 0.01887967437505722
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.9923533313679245,
+                "rejected": 0.007635988535331843,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 1.0680096743629185e-05,
+                "overstated": 1.0680096743629185e-05,
+                "activated": 1.0680096743629185e-05,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 1.0680096743629185e-05,
+                "max_cost": 21.397626768867923
+              },
+              "conditional": null,
+              "worst_overstatement": 0.01887967437505722
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.9921653891509434,
+                "rejected": 0.007825073965898691,
+                "restore_only": 9.536883157913095e-06,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 9.536883157913095e-06,
+                "activated": 9.536883157913095e-06,
+                "adequate": 0.0,
+                "minimal": 0.0,
+                "overreach": 0.0,
+                "late": 9.536883157913095e-06,
+                "max_cost": 21.407399764150945
+              },
+              "conditional": null,
+              "worst_overstatement": 0.01887967437505722
+            }
+          }
+        }
+      }
+    },
+    "jump3r": {
+      "2": {
+        "n": 292,
+        "opportunity": 117,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.6030568239472349,
+                "rejected": 0.10027633694915507,
+                "restore_only": 0.007669329544160198,
+                "minimal_only": 3.5222126246287786e-05,
+                "matched": 0.2889622874332035,
+                "overstated": 0.0009326895065397201,
+                "activated": 0.2889975095594498,
+                "adequate": 0.2881068429718005,
+                "minimal": 0.2881021115422259,
+                "overreach": 4.731429574593152e-06,
+                "late": 0.0008906665876493234,
+                "max_cost": 24.434424150177573
+              },
+              "conditional": {
+                "no_nominee": 0.07059195948084837,
+                "rejected": 0.19042197679010853,
+                "restore_only": 0.019140548947818612,
+                "minimal_only": 8.790479370868405e-05,
+                "matched": 0.7197576099875158,
+                "overstated": 0.0009145108884915851,
+                "activated": 0.7198455147812245,
+                "adequate": 0.7190358816048354,
+                "minimal": 0.7190240732506835,
+                "overreach": 1.1808354151976072e-05,
+                "late": 0.0008096331763890568,
+                "max_cost": 41.016460905349795
+              },
+              "worst_overstatement": 0.03358640907593842
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.6055301877219685,
+                "rejected": 0.10550847082651205,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.2889613414515194,
+                "overstated": 0.0008965213986093027,
+                "activated": 0.2889613414515194,
+                "adequate": 0.28807067486387006,
+                "minimal": 0.2880662844891805,
+                "overreach": 4.390374689590059e-06,
+                "late": 0.0008906665876493234,
+                "max_cost": 24.305809233891427
+              },
+              "conditional": {
+                "no_nominee": 0.07676479898702121,
+                "rejected": 0.20347995193701654,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7197552490759622,
+                "overstated": 0.0008242451832293469,
+                "activated": 0.7197552490759622,
+                "adequate": 0.7189456158995732,
+                "minimal": 0.7189346587251342,
+                "overreach": 1.0957174438976898e-05,
+                "late": 0.0008096331763890568,
+                "max_cost": 40.69547325102881
+              },
+              "worst_overstatement": 0.023498476071703325
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.6030568239472349,
+                "rejected": 0.10027633694915507,
+                "restore_only": 0.29666683910361,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0008906665876493234,
+                "activated": 0.29666683910361,
+                "adequate": 0.2957761725159607,
+                "minimal": 0.29204466234102855,
+                "overreach": 0.0037315101749321546,
+                "late": 0.0008906665876493234,
+                "max_cost": 22.320522577371893
+              },
+              "conditional": {
+                "no_nominee": 0.07059195948084837,
+                "rejected": 0.19042197679010853,
+                "restore_only": 0.7389860637290431,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0008096331763890568,
+                "activated": 0.7389860637290431,
+                "adequate": 0.738176430552654,
+                "minimal": 0.7288636017400029,
+                "overreach": 0.009312828812651188,
+                "late": 0.0008096331763890568,
+                "max_cost": 36.16460905349794
+              },
+              "worst_overstatement": 0.0230712890625
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.6030568239472349,
+                "rejected": 0.09267580093424549,
+                "restore_only": 0.007639511632884363,
+                "minimal_only": 3.390816387350415e-05,
+                "matched": 0.29659395532176175,
+                "overstated": 0.0007709393597722414,
+                "activated": 0.29662786348563525,
+                "adequate": 0.29589410029674207,
+                "minimal": 0.295891804203049,
+                "overreach": 2.296093693048242e-06,
+                "late": 0.0007337631888931776,
+                "max_cost": 27.3039066463724
+              },
+              "conditional": {
+                "no_nominee": 0.07059195948084837,
+                "rejected": 0.17120460824326245,
+                "restore_only": 0.01906613159660029,
+                "minimal_only": 8.462550300054026e-05,
+                "matched": 0.7390526751762884,
+                "overstated": 0.0007593361942290936,
+                "activated": 0.7391373006792888,
+                "adequate": 0.7384707460397323,
+                "minimal": 0.7384650156178659,
+                "overreach": 5.730421866410998e-06,
+                "late": 0.0006665546395565585,
+                "max_cost": 47.712567268122825
+              },
+              "worst_overstatement": 0.029097265331159874
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.6055301877219685,
+                "rejected": 0.09787631009264236,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.2965935021853891,
+                "overstated": 0.0007365780595261005,
+                "activated": 0.2965935021853891,
+                "adequate": 0.2958597389964959,
+                "minimal": 0.29585762795237847,
+                "overreach": 2.111044117475147e-06,
+                "late": 0.0007337631888931776,
+                "max_cost": 27.145611364789445
+              },
+              "conditional": {
+                "no_nominee": 0.07676479898702121,
+                "rejected": 0.18418365674114182,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.739051544271837,
+                "overstated": 0.0006735797867771867,
+                "activated": 0.739051544271837,
+                "adequate": 0.7383849896322804,
+                "minimal": 0.7383797210435428,
+                "overreach": 5.268588737630281e-06,
+                "late": 0.0006665546395565585,
+                "max_cost": 47.31750553972776
+              },
+              "worst_overstatement": 0.019408639805052245
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.6030568239472349,
+                "rejected": 0.09267580093424549,
+                "restore_only": 0.3042673751185196,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0007337631888931776,
+                "activated": 0.3042673751185196,
+                "adequate": 0.3035336119296264,
+                "minimal": 0.2997454222531325,
+                "overreach": 0.0037881896764939437,
+                "late": 0.0007337631888931776,
+                "max_cost": 24.702181633688483
+              },
+              "conditional": {
+                "no_nominee": 0.07059195948084837,
+                "rejected": 0.17120460824326245,
+                "restore_only": 0.7582034322758892,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0006665546395565585,
+                "activated": 0.7582034322758892,
+                "adequate": 0.7575368776363326,
+                "minimal": 0.7480825922898691,
+                "overreach": 0.009454285346463517,
+                "late": 0.0006665546395565585,
+                "max_cost": 41.74105729661285
+              },
+              "worst_overstatement": 0.01920318603515625
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 8,
+        "opportunity": 4,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.0872419875324686,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.3849802346897536,
+                "overstated": 5.339837615041573e-05,
+                "activated": 0.3849802346897536,
+                "adequate": 0.3849268363136032,
+                "minimal": 0.3849268363136032,
+                "overreach": 0.0,
+                "late": 5.339837615041573e-05,
+                "max_cost": 33.27777777777778
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.1744839750649372,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7699604693795072,
+                "overstated": 0.00010679675230083147,
+                "activated": 0.7699604693795072,
+                "adequate": 0.7698536726272064,
+                "minimal": 0.7698536726272064,
+                "overreach": 0.0,
+                "late": 0.00010679675230083147,
+                "max_cost": 45.55555555555556
+              },
+              "worst_overstatement": 0.00042718700920332586
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.0872419875324686,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.3849802346897536,
+                "overstated": 5.339837615041573e-05,
+                "activated": 0.3849802346897536,
+                "adequate": 0.3849268363136032,
+                "minimal": 0.3849268363136032,
+                "overreach": 0.0,
+                "late": 5.339837615041573e-05,
+                "max_cost": 33.27777777777778
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.1744839750649372,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7699604693795072,
+                "overstated": 0.00010679675230083147,
+                "activated": 0.7699604693795072,
+                "adequate": 0.7698536726272064,
+                "minimal": 0.7698536726272064,
+                "overreach": 0.0,
+                "late": 0.00010679675230083147,
+                "max_cost": 45.55555555555556
+              },
+              "worst_overstatement": 0.00042718700920332586
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.0872419875324686,
+                "restore_only": 0.3849802346897536,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 5.339837615041573e-05,
+                "activated": 0.3849802346897536,
+                "adequate": 0.3849268363136032,
+                "minimal": 0.3849268363136032,
+                "overreach": 0.0,
+                "late": 5.339837615041573e-05,
+                "max_cost": 33.27777777777778
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.1744839750649372,
+                "restore_only": 0.7699604693795072,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00010679675230083147,
+                "activated": 0.7699604693795072,
+                "adequate": 0.7698536726272064,
+                "minimal": 0.7698536726272064,
+                "overreach": 0.0,
+                "late": 0.00010679675230083147,
+                "max_cost": 45.55555555555556
+              },
+              "worst_overstatement": 0.00042718700920332586
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.03953462960414685,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.4326875926180754,
+                "overstated": 6.3905608669932406e-06,
+                "activated": 0.4326875926180754,
+                "adequate": 0.4326812020572084,
+                "minimal": 0.4326812020572084,
+                "overreach": 0.0,
+                "late": 6.3905608669932406e-06,
+                "max_cost": 45.55555555555556
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.0790692592082937,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.8653751852361508,
+                "overstated": 1.2781121733986481e-05,
+                "activated": 0.8653751852361508,
+                "adequate": 0.8653624041144168,
+                "minimal": 0.8653624041144168,
+                "overreach": 0.0,
+                "late": 1.2781121733986481e-05,
+                "max_cost": 70.11111111111111
+              },
+              "worst_overstatement": 5.1124486935945924e-05
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.03953462960414685,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.4326875926180754,
+                "overstated": 6.3905608669932406e-06,
+                "activated": 0.4326875926180754,
+                "adequate": 0.4326812020572084,
+                "minimal": 0.4326812020572084,
+                "overreach": 0.0,
+                "late": 6.3905608669932406e-06,
+                "max_cost": 45.55555555555556
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.0790692592082937,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.8653751852361508,
+                "overstated": 1.2781121733986481e-05,
+                "activated": 0.8653751852361508,
+                "adequate": 0.8653624041144168,
+                "minimal": 0.8653624041144168,
+                "overreach": 0.0,
+                "late": 1.2781121733986481e-05,
+                "max_cost": 70.11111111111111
+              },
+              "worst_overstatement": 5.1124486935945924e-05
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.5277777777777778,
+                "rejected": 0.03953462960414685,
+                "restore_only": 0.4326875926180754,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 6.3905608669932406e-06,
+                "activated": 0.4326875926180754,
+                "adequate": 0.4326812020572084,
+                "minimal": 0.4326812020572084,
+                "overreach": 0.0,
+                "late": 6.3905608669932406e-06,
+                "max_cost": 45.55555555555556
+              },
+              "conditional": {
+                "no_nominee": 0.05555555555555555,
+                "rejected": 0.0790692592082937,
+                "restore_only": 0.8653751852361508,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 1.2781121733986481e-05,
+                "activated": 0.8653751852361508,
+                "adequate": 0.8653624041144168,
+                "minimal": 0.8653624041144168,
+                "overreach": 0.0,
+                "late": 1.2781121733986481e-05,
+                "max_cost": 70.11111111111111
+              },
+              "worst_overstatement": 5.1124486935945924e-05
+            }
+          }
+        }
+      }
+    },
+    "kanzi": {
+      "2": {
+        "n": 220,
+        "opportunity": 89,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.6025876044394562,
+                "rejected": 0.12386369311208767,
+                "restore_only": 0.03261795271719647,
+                "minimal_only": 0.002226217058756144,
+                "matched": 0.23870453267250344,
+                "overstated": 0.0008366112941042871,
+                "activated": 0.24093074973125958,
+                "adequate": 0.24025248251366887,
+                "minimal": 0.2402485714854818,
+                "overreach": 3.911028187082139e-06,
+                "late": 0.0006782672175907124,
+                "max_cost": 24.21293178700586
+              },
+              "conditional": {
+                "no_nominee": 0.09831845994975416,
+                "rejected": 0.2263848395422622,
+                "restore_only": 0.08062483888746907,
+                "minimal_only": 0.005498658860783869,
+                "matched": 0.5891732027597307,
+                "overstated": 0.0011769246208219954,
+                "activated": 0.5946718616205146,
+                "adequate": 0.5938825410450241,
+                "minimal": 0.5938728733348988,
+                "overreach": 9.667710125371579e-06,
+                "late": 0.0007893205754904062,
+                "max_cost": 39.84938579861593
+              },
+              "worst_overstatement": 0.017157339949944287
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.6097331338072078,
+                "rejected": 0.15178577671324023,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.2384810894795519,
+                "overstated": 0.0007870686250950685,
+                "activated": 0.2384810894795519,
+                "adequate": 0.23780462027051805,
+                "minimal": 0.23780071222086127,
+                "overreach": 3.908049656790434e-06,
+                "late": 0.0006764692090338469,
+                "max_cost": 23.841364259882777
+              },
+              "conditional": {
+                "no_nominee": 0.11311477936529955,
+                "rejected": 0.2982642544466935,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.588620966188007,
+                "overstated": 0.0010627123904732012,
+                "activated": 0.588620966188007,
+                "adequate": 0.5878316456125166,
+                "minimal": 0.5878219852650504,
+                "overreach": 9.660347466223544e-06,
+                "late": 0.0007893205754904062,
+                "max_cost": 39.079977189007565
+              },
+              "worst_overstatement": 0.01473156021660572
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.6025876044394562,
+                "rejected": 0.12386369311208767,
+                "restore_only": 0.273548702448456,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0006798078394019624,
+                "activated": 0.273548702448456,
+                "adequate": 0.27286889460905406,
+                "minimal": 0.2695405903867353,
+                "overreach": 0.0033283042223187956,
+                "late": 0.0006798078394019624,
+                "max_cost": 22.332722284574135
+              },
+              "conditional": {
+                "no_nominee": 0.09831845994975416,
+                "rejected": 0.2263848395422622,
+                "restore_only": 0.6752967005079836,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0007893205754904062,
+                "activated": 0.6752967005079836,
+                "adequate": 0.6745073799324932,
+                "minimal": 0.6662801110683344,
+                "overreach": 0.00822726886415882,
+                "late": 0.0007893205754904062,
+                "max_cost": 35.44372004130639
+              },
+              "worst_overstatement": 0.008052318657645248
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.6025876044394562,
+                "rejected": 0.12003011946352252,
+                "restore_only": 0.03149249295830576,
+                "minimal_only": 0.002483546026112821,
+                "matched": 0.24340623711260262,
+                "overstated": 0.0005981511256480953,
+                "activated": 0.24588978313871543,
+                "adequate": 0.24540368461731513,
+                "minimal": 0.2454018099652199,
+                "overreach": 1.8746520952088781e-06,
+                "late": 0.00048609852140031774,
+                "max_cost": 27.03130066093029
+              },
+              "conditional": {
+                "no_nominee": 0.09831845994975416,
+                "rejected": 0.2166548243640995,
+                "restore_only": 0.07784507523932342,
+                "minimal_only": 0.006136675365986783,
+                "matched": 0.6010449650808362,
+                "overstated": 0.0008412382288195985,
+                "activated": 0.6071816404468229,
+                "adequate": 0.6066158496158351,
+                "minimal": 0.6066112156443638,
+                "overreach": 4.633971471302844e-06,
+                "late": 0.0005657908309878195,
+                "max_cost": 46.27616713675806
+              },
+              "worst_overstatement": 0.01240389432517497
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.6097331338072078,
+                "rejected": 0.14708401339623808,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.24318285279655405,
+                "overstated": 0.0005636435283327645,
+                "activated": 0.24318285279655405,
+                "adequate": 0.24269774566068408,
+                "minimal": 0.2426958718394869,
+                "overreach": 1.8738211971591936e-06,
+                "late": 0.000485107135869975,
+                "max_cost": 26.57398678139419
+              },
+              "conditional": {
+                "no_nominee": 0.11311477936529955,
+                "rejected": 0.2863924180582014,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.600492802576499,
+                "overstated": 0.0007599257337048272,
+                "activated": 0.600492802576499,
+                "adequate": 0.5999270117455112,
+                "minimal": 0.5999223798279452,
+                "overreach": 4.63191756601149e-06,
+                "late": 0.0005657908309878195,
+                "max_cost": 45.32920269416316
+              },
+              "worst_overstatement": 0.010650177327459152
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.6025876044394562,
+                "rejected": 0.12003011946352252,
+                "restore_only": 0.2773822760970212,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00048672013288887563,
+                "activated": 0.2773822760970212,
+                "adequate": 0.2768955559641323,
+                "minimal": 0.27355805640002784,
+                "overreach": 0.0033374995641044835,
+                "late": 0.00048672013288887563,
+                "max_cost": 24.7171966579374
+              },
+              "conditional": {
+                "no_nominee": 0.09831845994975416,
+                "rejected": 0.2166548243640995,
+                "restore_only": 0.6850267156861464,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0005657908309878195,
+                "activated": 0.6850267156861464,
+                "adequate": 0.6844609248551585,
+                "minimal": 0.6762109259326531,
+                "overreach": 0.008249998922505466,
+                "late": 0.0005657908309878195,
+                "max_cost": 40.853809281607866
+              },
+              "worst_overstatement": 0.005731714648154133
+            }
+          }
+        }
+      }
+    },
+    "lrzip": {
+      "2": {
+        "n": 744,
+        "opportunity": 398,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.4867255446087284,
+                "rejected": 0.10376462103236167,
+                "restore_only": 0.01789144098112482,
+                "minimal_only": 0.0038904439973499066,
+                "matched": 0.3877279493804352,
+                "overstated": 0.00030118468473110246,
+                "activated": 0.3916183933777851,
+                "adequate": 0.39145256006646795,
+                "minimal": 0.39140188774407203,
+                "overreach": 5.067232239592122e-05,
+                "late": 0.00016583331131713887,
+                "max_cost": 27.771743971495834
+              },
+              "conditional": {
+                "no_nominee": 0.06726051742554374,
+                "rejected": 0.1674145981647908,
+                "restore_only": 0.033429153465779675,
+                "minimal_only": 0.00726959834511844,
+                "matched": 0.7246261325987674,
+                "overstated": 0.00037203175240661275,
+                "activated": 0.7318957309438858,
+                "adequate": 0.7317605645463622,
+                "minimal": 0.731665840406004,
+                "overreach": 9.47241403582045e-05,
+                "late": 0.0001351663975236131,
+                "max_cost": 40.65270137670601
+              },
+              "worst_overstatement": 0.02444098505831919
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.49231234185423917,
+                "rejected": 0.12050468313269608,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.38718297501306476,
+                "overstated": 0.0002368362733843618,
+                "activated": 0.38718297501306476,
+                "adequate": 0.3870187559377868,
+                "minimal": 0.386995973688093,
+                "overreach": 2.2782249693770698e-05,
+                "late": 0.00016421907527796022,
+                "max_cost": 27.481230514729273
+              },
+              "conditional": {
+                "no_nominee": 0.07727188514259967,
+                "rejected": 0.19912070213490715,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7236074127224932,
+                "overstated": 0.00027091216389465083,
+                "activated": 0.7236074127224932,
+                "adequate": 0.7234722472806869,
+                "minimal": 0.7234296593566363,
+                "overreach": 4.258792405066683e-05,
+                "late": 0.0001351654418063022,
+                "max_cost": 40.13211025541911
+              },
+              "worst_overstatement": 0.02199688655248727
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.4867255446087284,
+                "rejected": 0.10376462103236167,
+                "restore_only": 0.4095098343589099,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0001807124981901289,
+                "activated": 0.4095098343589099,
+                "adequate": 0.4093291218607198,
+                "minimal": 0.40444389535485537,
+                "overreach": 0.004885226505864416,
+                "late": 0.0001807124981901289,
+                "max_cost": 25.34513584017306
+              },
+              "conditional": {
+                "no_nominee": 0.06726051742554374,
+                "rejected": 0.1674145981647908,
+                "restore_only": 0.7653248844096655,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00014682746399836063,
+                "activated": 0.7653248844096655,
+                "adequate": 0.7651780569456671,
+                "minimal": 0.7560458747336994,
+                "overreach": 0.009132182211967653,
+                "late": 0.00014682746399836063,
+                "max_cost": 36.25122654693586
+              },
+              "worst_overstatement": 0.010998443276243636
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.4867255446087284,
+                "rejected": 0.0964339146750168,
+                "restore_only": 0.017136742216344775,
+                "minimal_only": 0.004199302341236515,
+                "matched": 0.3955044961586735,
+                "overstated": 0.000220999521370649,
+                "activated": 0.39970379849991,
+                "adequate": 0.39958399789012705,
+                "minimal": 0.3995451113542527,
+                "overreach": 3.8886535874365525e-05,
+                "late": 0.00011980060978292993,
+                "max_cost": 31.41137719568718
+              },
+              "conditional": {
+                "no_nominee": 0.06726051742554374,
+                "rejected": 0.15366030259054517,
+                "restore_only": 0.032022547906002764,
+                "minimal_only": 0.007847385270818857,
+                "matched": 0.7392092468070894,
+                "overstated": 0.00027280146885133593,
+                "activated": 0.7470566320779083,
+                "adequate": 0.7469610412820465,
+                "minimal": 0.7468883488632262,
+                "overreach": 7.269241882042198e-05,
+                "late": 9.55907958617622e-05,
+                "max_cost": 47.26486323286894
+              },
+              "worst_overstatement": 0.018523686897118728
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.49231234185423917,
+                "rejected": 0.11274880868082636,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.39493884946493446,
+                "overstated": 0.0001710731432118797,
+                "activated": 0.39493884946493446,
+                "adequate": 0.39482042583628824,
+                "minimal": 0.39480456176474404,
+                "overreach": 1.5864071544173227e-05,
+                "late": 0.00011842362864623209,
+                "max_cost": 31.053822171974492
+              },
+              "conditional": {
+                "no_nominee": 0.07727188514259967,
+                "rejected": 0.18457625094718394,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7381518639102164,
+                "overstated": 0.00019401068568972865,
+                "activated": 0.7381518639102164,
+                "adequate": 0.7380562734226092,
+                "minimal": 0.7380266179722854,
+                "overreach": 2.965545032378111e-05,
+                "late": 9.559048760721147e-05,
+                "max_cost": 46.62413569897736
+              },
+              "worst_overstatement": 0.016671318207406853
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.4867255446087284,
+                "rejected": 0.0964339146750168,
+                "restore_only": 0.41684054071625476,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00013082762595944901,
+                "activated": 0.41684054071625476,
+                "adequate": 0.4167097130902953,
+                "minimal": 0.4117738251008187,
+                "overreach": 0.0049358879894766,
+                "late": 0.00013082762595944901,
+                "max_cost": 28.42478257252069
+              },
+              "conditional": {
+                "no_nominee": 0.06726051742554374,
+                "rejected": 0.15366030259054517,
+                "restore_only": 0.7790791799839111,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0001042389306957259,
+                "activated": 0.7790791799839111,
+                "adequate": 0.7789749410532154,
+                "minimal": 0.7697480549623344,
+                "overreach": 0.009226886090880881,
+                "late": 0.0001042389306957259,
+                "max_cost": 41.8476634423826
+              },
+              "worst_overstatement": 0.008335659103703427
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 352,
+        "opportunity": 225,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.37852236520875576,
+                "rejected": 0.12248276409457334,
+                "restore_only": 0.02626941924141543,
+                "minimal_only": 0.007286673973268174,
+                "matched": 0.4654387774819873,
+                "overstated": 0.0005252280459256409,
+                "activated": 0.47272545145525546,
+                "adequate": 0.4724574999088505,
+                "minimal": 0.4722795967158213,
+                "overreach": 0.00017790319302916452,
+                "late": 0.0002679515464049947,
+                "max_cost": 40.40761161915008
+              },
+              "conditional": {
+                "no_nominee": 0.04289687958327012,
+                "rejected": 0.17654494371317228,
+                "restore_only": 0.04109442445171255,
+                "minimal_only": 0.011396240095482853,
+                "matched": 0.7280675121563622,
+                "overstated": 0.0007301135343916514,
+                "activated": 0.739463752251845,
+                "adequate": 0.7391335109685128,
+                "minimal": 0.7388551913065293,
+                "overreach": 0.00027831966198340404,
+                "late": 0.00033024128333227436,
+                "max_cost": 50.80854700854701
+              },
+              "worst_overstatement": 0.02444098505831919
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.38794895932469897,
+                "rejected": 0.14736048711109537,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.4646905535642057,
+                "overstated": 0.000362136943036865,
+                "activated": 0.4646905535642057,
+                "adequate": 0.4644248746829471,
+                "minimal": 0.4643881710836578,
+                "overreach": 3.6703599289240924e-05,
+                "late": 0.0002656788812586131,
+                "max_cost": 39.917428725121034
+              },
+              "conditional": {
+                "no_nominee": 0.05740150710564912,
+                "rejected": 0.21570133739675365,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7268971554975973,
+                "overstated": 0.0004811437169242735,
+                "activated": 0.7268971554975973,
+                "adequate": 0.7265669150595438,
+                "minimal": 0.7265094943175446,
+                "overreach": 5.742074199916802e-05,
+                "late": 0.00033024043805340825,
+                "max_cost": 50.0543063773833
+              },
+              "worst_overstatement": 0.02199688655248727
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.37852236520875576,
+                "rejected": 0.12248276409457334,
+                "restore_only": 0.4989948706966709,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0002757861277636876,
+                "activated": 0.4989948706966709,
+                "adequate": 0.49871908456890723,
+                "minimal": 0.48399177472029065,
+                "overreach": 0.014727309848616593,
+                "late": 0.0002757861277636876,
+                "max_cost": 37.15841850457235
+              },
+              "conditional": {
+                "no_nominee": 0.04289687958327012,
+                "rejected": 0.17654494371317228,
+                "restore_only": 0.7805581767035576,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0003398755113116177,
+                "activated": 0.7805581767035576,
+                "adequate": 0.780218301192246,
+                "minimal": 0.7571782431179658,
+                "overreach": 0.02304005807428018,
+                "late": 0.0003398755113116177,
+                "max_cost": 45.88468113083498
+              },
+              "worst_overstatement": 0.010998443276243636
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.37852236520875576,
+                "rejected": 0.09812370180480019,
+                "restore_only": 0.02626941924141543,
+                "minimal_only": 0.007286673973268174,
+                "matched": 0.48979783977176045,
+                "overstated": 0.00041348210793820894,
+                "activated": 0.49708451374502866,
+                "adequate": 0.4969283081366111,
+                "minimal": 0.4967504049435819,
+                "overreach": 0.00017790319302916452,
+                "late": 0.0001562056084175627,
+                "max_cost": 53.3168370091447
+              },
+              "conditional": {
+                "no_nominee": 0.04289687958327012,
+                "rejected": 0.13842145427721828,
+                "restore_only": 0.04109442445171255,
+                "minimal_only": 0.011396240095482853,
+                "matched": 0.7661910015923162,
+                "overstated": 0.000570382987360216,
+                "activated": 0.777587241687799,
+                "adequate": 0.7774167309514982,
+                "minimal": 0.7771384112895148,
+                "overreach": 0.00027831966198340404,
+                "late": 0.00017051073630083892,
+                "max_cost": 70.76936226166995
+              },
+              "worst_overstatement": 0.020067146392984663
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.38794895932469897,
+                "rejected": 0.12300142482132222,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.4890496158539788,
+                "overstated": 0.000250391005049433,
+                "activated": 0.4890496158539788,
+                "adequate": 0.4888956829107076,
+                "minimal": 0.48885897931141836,
+                "overreach": 3.6703599289240924e-05,
+                "late": 0.0001539329432711811,
+                "max_cost": 52.82665411511565
+              },
+              "conditional": {
+                "no_nominee": 0.05740150710564912,
+                "rejected": 0.17757784796079965,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.7650206449335513,
+                "overstated": 0.000321413169892838,
+                "activated": 0.7650206449335513,
+                "adequate": 0.7648501350425293,
+                "minimal": 0.7647927143005301,
+                "overreach": 5.742074199916802e-05,
+                "late": 0.00017050989102197281,
+                "max_cost": 70.01512163050624
+              },
+              "worst_overstatement": 0.017623047887152743
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.37852236520875576,
+                "rejected": 0.09139143566401346,
+                "restore_only": 0.5300861991272308,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00014574263486447339,
+                "activated": 0.5300861991272308,
+                "adequate": 0.5299404564923663,
+                "minimal": 0.5146560359933567,
+                "overreach": 0.01528442049900953,
+                "late": 0.00014574263486447339,
+                "max_cost": 53.3168370091447
+              },
+              "conditional": {
+                "no_nominee": 0.04289687958327012,
+                "rejected": 0.1278645348973229,
+                "restore_only": 0.829238585519407,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00017618247357165754,
+                "activated": 0.829238585519407,
+                "adequate": 0.8290624030458353,
+                "minimal": 0.8051507763096071,
+                "overreach": 0.02391162673622824,
+                "late": 0.00017618247357165754,
+                "max_cost": 70.76936226166995
+              },
+              "worst_overstatement": 0.006624604610909106
+            }
+          }
+        }
+      }
+    },
+    "x264": {
+      "2": {
+        "n": 5312,
+        "opportunity": 1020,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8006627848843936,
+                "rejected": 0.06976828239614888,
+                "restore_only": 0.0017162420479077663,
+                "minimal_only": 0.0003534789009299735,
+                "matched": 0.12749921177061985,
+                "overstated": 0.0003317097730270178,
+                "activated": 0.1278526906715498,
+                "adequate": 0.1275480827971774,
+                "minimal": 0.12754406969219875,
+                "overreach": 4.01310497864273e-06,
+                "late": 0.00030460787437242275,
+                "max_cost": 17.840333039978844
+              },
+              "conditional": {
+                "no_nominee": 0.10085935608811426,
+                "rejected": 0.2257253737674874,
+                "restore_only": 0.00889032315750918,
+                "minimal_only": 0.001809712682178656,
+                "matched": 0.6627152343047105,
+                "overstated": 0.0003680855449482173,
+                "activated": 0.6645249469868891,
+                "adequate": 0.6642504076653003,
+                "minimal": 0.6642295080440782,
+                "overreach": 2.089962122210802e-05,
+                "late": 0.00027453932158888564,
+                "max_cost": 38.26315393098255
+              },
+              "worst_overstatement": 0.011747492431449971
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8026599711603616,
+                "rejected": 0.06987352603522269,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.12746650280441568,
+                "overstated": 0.00030948796646070866,
+                "activated": 0.12746650280441568,
+                "adequate": 0.12716811369070513,
+                "minimal": 0.12716617694822444,
+                "overreach": 1.9367424807121052e-06,
+                "late": 0.00029838911371055636,
+                "max_cost": 17.736479353628507
+              },
+              "conditional": {
+                "no_nominee": 0.10766965222302913,
+                "rejected": 0.22978422335175078,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.6625461244252201,
+                "overstated": 0.0003323373475565027,
+                "activated": 0.6625461244252201,
+                "adequate": 0.6622715881617899,
+                "minimal": 0.6622615019107531,
+                "overreach": 1.0086251036806573e-05,
+                "late": 0.0002745362634302195,
+                "max_cost": 37.90901853196697
+              },
+              "worst_overstatement": 0.010132684094466306
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8006627848843936,
+                "rejected": 0.06976828239614888,
+                "restore_only": 0.12956893271945757,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0003147448579197148,
+                "activated": 0.12956893271945757,
+                "adequate": 0.12925418786153786,
+                "minimal": 0.12821615053343713,
+                "overreach": 0.0010380373281007288,
+                "late": 0.0003147448579197148,
+                "max_cost": 17.182767593005767
+              },
+              "conditional": {
+                "no_nominee": 0.10085935608811426,
+                "rejected": 0.2257253737674874,
+                "restore_only": 0.6734152701443984,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00027973492823253745,
+                "activated": 0.6734152701443984,
+                "adequate": 0.6731355352161658,
+                "minimal": 0.667729599640802,
+                "overreach": 0.005405935575363795,
+                "late": 0.00027973492823253745,
+                "max_cost": 35.37765674170903
+              },
+              "worst_overstatement": 0.010132684094466306
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8006627848843936,
+                "rejected": 0.06771679361803526,
+                "restore_only": 0.0017088716415312325,
+                "minimal_only": 0.00040907908773189105,
+                "matched": 0.12950247076830806,
+                "overstated": 0.00023550841474584533,
+                "activated": 0.12991154985603995,
+                "adequate": 0.12969492994930204,
+                "minimal": 0.1296919757519293,
+                "overreach": 2.954197372721172e-06,
+                "late": 0.0002166199067379158,
+                "max_cost": 19.188102203050885
+              },
+              "conditional": {
+                "no_nominee": 0.10085935608811426,
+                "rejected": 0.2146460578246627,
+                "restore_only": 0.00886793834041137,
+                "minimal_only": 0.0021048765930533698,
+                "matched": 0.6735217711537583,
+                "overstated": 0.0002625681499992737,
+                "activated": 0.6756266477468117,
+                "adequate": 0.675430850873228,
+                "minimal": 0.6754154658767143,
+                "overreach": 1.5384996513622417e-05,
+                "late": 0.00019579687358377136,
+                "max_cost": 44.323881761209286
+              },
+              "worst_overstatement": 0.008389466425903148
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8026599711603616,
+                "rejected": 0.0678694527147325,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.1294705761249059,
+                "overstated": 0.00021938777359533181,
+                "activated": 0.1294705761249059,
+                "adequate": 0.12925897339891396,
+                "minimal": 0.12925769387561217,
+                "overreach": 1.2795233018016567e-06,
+                "late": 0.00021160272599192253,
+                "max_cost": 19.06028228138893
+              },
+              "conditional": {
+                "no_nominee": 0.10766965222302913,
+                "rejected": 0.21897409437954685,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.673356253397424,
+                "overstated": 0.00023633916001061938,
+                "activated": 0.673356253397424,
+                "adequate": 0.673160457544148,
+                "minimal": 0.6731537939875017,
+                "overreach": 6.66355664624549e-06,
+                "late": 0.0001957958532760016,
+                "max_cost": 43.88802280857473
+              },
+              "worst_overstatement": 0.007325422042542116
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8006627848843936,
+                "rejected": 0.06771679361803526,
+                "restore_only": 0.1316204214975712,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00022339831857114394,
+                "activated": 0.1316204214975712,
+                "adequate": 0.13139702317900004,
+                "minimal": 0.13033251793811187,
+                "overreach": 0.0010645052408881864,
+                "late": 0.00022339831857114394,
+                "max_cost": 18.378790883699406
+              },
+              "conditional": {
+                "no_nominee": 0.10085935608811426,
+                "rejected": 0.2146460578246627,
+                "restore_only": 0.684494586087223,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00019950066874435823,
+                "activated": 0.684494586087223,
+                "adequate": 0.6842950854184787,
+                "minimal": 0.6787513091051472,
+                "overreach": 0.005543776313331418,
+                "late": 0.00019950066874435823,
+                "max_cost": 40.77250060518034
+              },
+              "worst_overstatement": 0.007325422042542116
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 1784,
+        "opportunity": 481,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.7221553267268265,
+                "rejected": 0.09461842083632435,
+                "restore_only": 0.0022469976117562504,
+                "minimal_only": 0.0006525385464213023,
+                "matched": 0.1803267162786716,
+                "overstated": 0.00047316602004047467,
+                "activated": 0.18097925482509292,
+                "adequate": 0.18057007218786078,
+                "minimal": 0.1805658507045972,
+                "overreach": 4.221483263560037e-06,
+                "late": 0.0004091826372321463,
+                "max_cost": 29.511330712875306
+              },
+              "conditional": {
+                "no_nominee": 0.08497386275164052,
+                "rejected": 0.23661863220209634,
+                "restore_only": 0.008243331548925687,
+                "minimal_only": 0.0023713975031019775,
+                "matched": 0.6677927759942355,
+                "overstated": 0.0005873259036712109,
+                "activated": 0.6701641734973375,
+                "adequate": 0.6697235109836666,
+                "minimal": 0.6697078537567597,
+                "overreach": 1.5657226906842216e-05,
+                "late": 0.0004406625136708721,
+                "max_cost": 48.85748711674638
+              },
+              "worst_overstatement": 0.011325700283982176
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.7256523464171696,
+                "rejected": 0.09391403779520048,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.18043361578762998,
+                "overstated": 0.000417969520730749,
+                "activated": 0.18043361578762998,
+                "adequate": 0.18004035610132027,
+                "minimal": 0.18003939221194398,
+                "overreach": 9.638893762996923e-07,
+                "late": 0.00039325968630971687,
+                "max_cost": 29.329485688977467
+              },
+              "conditional": {
+                "no_nominee": 0.0918354251687585,
+                "rejected": 0.23997351347012635,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.6681910613611152,
+                "overstated": 0.0005238826913682804,
+                "activated": 0.6681910613611152,
+                "adequate": 0.6677588259558324,
+                "minimal": 0.6677552509482496,
+                "overreach": 3.575007582783058e-06,
+                "late": 0.0004322354052827889,
+                "max_cost": 48.50068587105624
+              },
+              "worst_overstatement": 0.010132684094466306
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.7221553267268265,
+                "rejected": 0.09461842083632435,
+                "restore_only": 0.18322625243684917,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00043680583566095,
+                "activated": 0.18322625243684917,
+                "adequate": 0.18278944660118823,
+                "minimal": 0.18113071230251057,
+                "overreach": 0.0016587342986776577,
+                "late": 0.00043680583566095,
+                "max_cost": 28.223961505102512
+              },
+              "conditional": {
+                "no_nominee": 0.08497386275164052,
+                "rejected": 0.23661863220209634,
+                "restore_only": 0.6784075050462631,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0004524681720016226,
+                "activated": 0.6784075050462631,
+                "adequate": 0.6779550368742615,
+                "minimal": 0.6718028913673156,
+                "overreach": 0.006152145506945824,
+                "late": 0.0004524681720016226,
+                "max_cost": 44.79067956845735
+              },
+              "worst_overstatement": 0.010132684094466306
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.7221553267268265,
+                "rejected": 0.08350244187060606,
+                "restore_only": 0.0022469976117562504,
+                "minimal_only": 0.0006525385464213023,
+                "matched": 0.19144269524438992,
+                "overstated": 0.0002991730989483647,
+                "activated": 0.1920952337908112,
+                "adequate": 0.19186004407467117,
+                "minimal": 0.19185582259140763,
+                "overreach": 4.221483263560037e-06,
+                "late": 0.00023518971614003634,
+                "max_cost": 35.447923010205024
+              },
+              "conditional": {
+                "no_nominee": 0.08497386275164052,
+                "rejected": 0.19494279597902248,
+                "restore_only": 0.008243331548925687,
+                "minimal_only": 0.0023713975031019775,
+                "matched": 0.7094686122173094,
+                "overstated": 0.000389337082941016,
+                "activated": 0.7118400097204113,
+                "adequate": 0.7115973360274707,
+                "minimal": 0.7115816788005638,
+                "overreach": 1.5657226906842216e-05,
+                "late": 0.0002426736929406772,
+                "max_cost": 68.5813591369147
+              },
+              "worst_overstatement": 0.011320357687408031
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.7256523464171696,
+                "rejected": 0.08279805882948219,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.1915495947533483,
+                "overstated": 0.00024397659963863909,
+                "activated": 0.1915495947533483,
+                "adequate": 0.19133032798813068,
+                "minimal": 0.19132936409875437,
+                "overreach": 9.638893762996923e-07,
+                "late": 0.00021926676521760691,
+                "max_cost": 35.26607798630718
+              },
+              "conditional": {
+                "no_nominee": 0.0918354251687585,
+                "rejected": 0.19829767724705247,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.709866897584189,
+                "overstated": 0.0003258938706380854,
+                "activated": 0.709866897584189,
+                "adequate": 0.7096326509996365,
+                "minimal": 0.7096290759920536,
+                "overreach": 3.575007582783058e-06,
+                "late": 0.00023424658455259396,
+                "max_cost": 68.22455789122456
+              },
+              "worst_overstatement": 0.010132684094466306
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.7221553267268265,
+                "rejected": 0.07834349329063227,
+                "restore_only": 0.19950117998254124,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0002164026753358643,
+                "activated": 0.19950117998254124,
+                "adequate": 0.1992847773072054,
+                "minimal": 0.1974735320767741,
+                "overreach": 0.0018112452304312955,
+                "late": 0.0002164026753358643,
+                "max_cost": 35.447923010205024
+              },
+              "conditional": {
+                "no_nominee": 0.08497386275164052,
+                "rejected": 0.17566406698714862,
+                "restore_only": 0.7393620702612108,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00022684631930980562,
+                "activated": 0.7393620702612108,
+                "adequate": 0.739135223941901,
+                "minimal": 0.7324174245841267,
+                "overreach": 0.006717799357774285,
+                "late": 0.00022684631930980562,
+                "max_cost": 68.5813591369147
+              },
+              "worst_overstatement": 0.005202830881913
+            }
+          }
+        }
+      }
+    },
+    "xz": {
+      "2": {
+        "n": 164,
+        "opportunity": 31,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8014337733272644,
+                "rejected": 0.11198823975741014,
+                "restore_only": 0.0037792074164870117,
+                "minimal_only": 1.991059373146141e-05,
+                "matched": 0.08277886890510694,
+                "overstated": 0.0006084039884229515,
+                "activated": 0.08279877949883839,
+                "adequate": 0.08222996373305855,
+                "minimal": 0.08222987902257513,
+                "overreach": 8.471048341184338e-08,
+                "late": 0.0005688157657798499,
+                "max_cost": 17.585870977052966
+              },
+              "conditional": {
+                "no_nominee": 0.18238947538432174,
+                "rejected": 0.36173227916210643,
+                "restore_only": 0.01978490192080546,
+                "minimal_only": 0.00010231560261835144,
+                "matched": 0.43599102793014805,
+                "overstated": 0.0010714196467330357,
+                "activated": 0.43609334353276635,
+                "adequate": 0.4350230339426323,
+                "minimal": 0.4350225857968491,
+                "overreach": 4.4814578321104244e-07,
+                "late": 0.001070309590134069,
+                "max_cost": 34.78526436342813
+              },
+              "worst_overstatement": 0.01136641132299506
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8133569057584067,
+                "rejected": 0.10386430191530026,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.08277879232629304,
+                "overstated": 0.0005682950191110716,
+                "activated": 0.08277879232629304,
+                "adequate": 0.08221054827489778,
+                "minimal": 0.08221054774772159,
+                "overreach": 5.271761872795983e-10,
+                "late": 0.0005682440513952598,
+                "max_cost": 16.96586809063357
+              },
+              "conditional": {
+                "no_nominee": 0.2272306811340978,
+                "rejected": 0.3367786893698573,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.4359906294960449,
+                "overstated": 0.0010705792257919126,
+                "activated": 0.4359906294960449,
+                "adequate": 0.43492031990591085,
+                "minimal": 0.43492031711697876,
+                "overreach": 2.7889320875436816e-09,
+                "late": 0.001070309590134069,
+                "max_cost": 32.453521664439776
+              },
+              "worst_overstatement": 0.011006629292754146
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8014337733272644,
+                "rejected": 0.11198823975741014,
+                "restore_only": 0.08657798691532541,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0006081941606511956,
+                "activated": 0.08657798691532541,
+                "adequate": 0.08596979275467422,
+                "minimal": 0.08327078818645588,
+                "overreach": 0.002699004568218332,
+                "late": 0.0006081941606511956,
+                "max_cost": 17.162721893491124
+              },
+              "conditional": {
+                "no_nominee": 0.18238947538432174,
+                "rejected": 0.36173227916210643,
+                "restore_only": 0.4558782454535718,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.001070309590134069,
+                "activated": 0.4558782454535718,
+                "adequate": 0.45480793586343776,
+                "minimal": 0.4405293310509279,
+                "overreach": 0.014278604812509884,
+                "late": 0.001070309590134069,
+                "max_cost": 33.25787364000764
+              },
+              "worst_overstatement": 0.01136641132299506
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8014337733272644,
+                "rejected": 0.1089349606432824,
+                "restore_only": 0.003920455305535306,
+                "minimal_only": 1.9769554631208738e-05,
+                "matched": 0.08569104116928664,
+                "overstated": 0.00045286477657343683,
+                "activated": 0.08571081072391785,
+                "adequate": 0.08528650196571144,
+                "minimal": 0.08528646637985351,
+                "overreach": 3.558585793394877e-08,
+                "late": 0.0004243087582064021,
+                "max_cost": 18.87491812560365
+              },
+              "conditional": {
+                "no_nominee": 0.18238947538432174,
+                "rejected": 0.34501845424315075,
+                "restore_only": 0.020589763612815507,
+                "minimal_only": 0.00010244900411061916,
+                "matched": 0.4518998577556014,
+                "overstated": 0.0008095605185831775,
+                "activated": 0.452002306759712,
+                "adequate": 0.4511931071734412,
+                "minimal": 0.4511929189127734,
+                "overreach": 1.8826066777959992e-07,
+                "late": 0.0008091995862707809,
+                "max_cost": 40.043402293450015
+              },
+              "worst_overstatement": 0.008554422381150605
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8133569057584067,
+                "rejected": 0.10095207272553253,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.08569102151606077,
+                "overstated": 0.00042391769867575457,
+                "activated": 0.08569102151606077,
+                "adequate": 0.08526711711393281,
+                "minimal": 0.0852671170464385,
+                "overreach": 6.749431054451844e-11,
+                "late": 0.0004239044021279613,
+                "max_cost": 18.111837650010546
+              },
+              "conditional": {
+                "no_nominee": 0.2272306811340978,
+                "rejected": 0.3208695642252772,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.451899754640625,
+                "overstated": 0.0008092699292978162,
+                "activated": 0.451899754640625,
+                "adequate": 0.45109055505435425,
+                "minimal": 0.45109055469728754,
+                "overreach": 3.570666751387427e-10,
+                "late": 0.0008091995862707809,
+                "max_cost": 37.17356512546434
+              },
+              "worst_overstatement": 0.00833781760724838
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8014337733272644,
+                "rejected": 0.1089349606432824,
+                "restore_only": 0.08963126602945316,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00045279655156316677,
+                "activated": 0.08963126602945316,
+                "adequate": 0.08917846947788999,
+                "minimal": 0.0863548732253388,
+                "overreach": 0.002823596252551194,
+                "late": 0.00045279655156316677,
+                "max_cost": 18.35411925352754
+              },
+              "conditional": {
+                "no_nominee": 0.18238947538432174,
+                "rejected": 0.34501845424315075,
+                "restore_only": 0.4725920703725275,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0008091995862707809,
+                "activated": 0.4725920703725275,
+                "adequate": 0.47178287078625675,
+                "minimal": 0.4568451357727601,
+                "overreach": 0.01493773501349664,
+                "late": 0.0008091995862707809,
+                "max_cost": 38.1635367877017
+              },
+              "worst_overstatement": 0.008554422381150605
+            }
+          }
+        }
+      }
+    },
+    "z3": {
+      "2": {
+        "n": 8156,
+        "opportunity": 798,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8122326439976023,
+                "rejected": 0.17380602818498805,
+                "restore_only": 0.0022691674493604394,
+                "minimal_only": 0.00040655888336983334,
+                "matched": 0.011285601484679365,
+                "overstated": 0.001881768098850053,
+                "activated": 0.011692160368049199,
+                "adequate": 0.009960647454080838,
+                "minimal": 0.009960584908715984,
+                "overreach": 6.254536485370131e-08,
+                "late": 0.0017315129139683604,
+                "max_cost": 17.4106415068207
+              },
+              "conditional": {
+                "no_nominee": 0.3081314397103871,
+                "rejected": 0.5656981121319831,
+                "restore_only": 0.02190791037969879,
+                "minimal_only": 0.004114766209600065,
+                "matched": 0.10014777156833095,
+                "overstated": 0.002710687425083466,
+                "activated": 0.10426253777793101,
+                "adequate": 0.1018033090670217,
+                "minimal": 0.10180266981890672,
+                "overreach": 6.39248114970912e-07,
+                "late": 0.002459228710909316,
+                "max_cost": 32.99403311519539
+              },
+              "worst_overstatement": 0.03118917903462516
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8272526871832597,
+                "rejected": 0.161475860089229,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.011271452727511224,
+                "overstated": 0.0017394429438734869,
+                "activated": 0.011271452727511224,
+                "adequate": 0.009543916509140915,
+                "minimal": 0.00954391637760336,
+                "overreach": 1.3153755465613803e-10,
+                "late": 0.0017275362183703097,
+                "max_cost": 16.62959926116651
+              },
+              "conditional": {
+                "no_nominee": 0.38425925925925924,
+                "rejected": 0.5157374255776231,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.10000331516311761,
+                "overstated": 0.002580919429597087,
+                "activated": 0.10000331516311761,
+                "adequate": 0.0975440890332748,
+                "minimal": 0.09754408768888848,
+                "overreach": 1.3443863355582227e-09,
+                "late": 0.002459226129842812,
+                "max_cost": 29.03538649865404
+              },
+              "worst_overstatement": 0.023380236810227405
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8122326439976023,
+                "rejected": 0.17380602818498805,
+                "restore_only": 0.013961327817409637,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0018609673332115365,
+                "activated": 0.013961327817409637,
+                "adequate": 0.012100360484198101,
+                "minimal": 0.011909364843208857,
+                "overreach": 0.00019099564098924406,
+                "late": 0.0018609673332115365,
+                "max_cost": 16.88195125606234
+              },
+              "conditional": {
+                "no_nominee": 0.3081314397103871,
+                "rejected": 0.5656981121319831,
+                "restore_only": 0.1261704481576298,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0024980921311639932,
+                "activated": 0.1261704481576298,
+                "adequate": 0.12367235602646581,
+                "minimal": 0.12172027526467599,
+                "overreach": 0.0019520807617898178,
+                "late": 0.0024980921311639932,
+                "max_cost": 29.988582567529935
+              },
+              "worst_overstatement": 0.03118917903462516
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.8122326439976023,
+                "rejected": 0.1739412444643013,
+                "restore_only": 0.0022430804782846005,
+                "minimal_only": 0.00048663872767573956,
+                "matched": 0.011096392332136065,
+                "overstated": 0.0014651989248401758,
+                "activated": 0.011583031059811804,
+                "adequate": 0.010233826833371174,
+                "minimal": 0.010233783965677293,
+                "overreach": 4.286769388025182e-08,
+                "late": 0.0013492042264406307,
+                "max_cost": 18.659251085317784
+              },
+              "conditional": {
+                "no_nominee": 0.3081314397103871,
+                "rejected": 0.563388649737113,
+                "restore_only": 0.02193271972842565,
+                "minimal_only": 0.0049367305892802985,
+                "matched": 0.101610460234794,
+                "overstated": 0.002144568104232031,
+                "activated": 0.10654719082407431,
+                "adequate": 0.10459535294859058,
+                "minimal": 0.10459491481712281,
+                "overreach": 4.3813146777861386e-07,
+                "late": 0.001951837875483714,
+                "max_cost": 37.8388099879328
+              },
+              "worst_overstatement": 0.025959894389388977
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.8272526871832597,
+                "rejected": 0.16166300904656591,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.01108430377017432,
+                "overstated": 0.001354632050395212,
+                "activated": 0.01108430377017432,
+                "adequate": 0.009738722446355978,
+                "minimal": 0.009738722426860224,
+                "overreach": 1.9495754177039494e-11,
+                "late": 0.001345581323818343,
+                "max_cost": 17.697968321435706
+              },
+              "conditional": {
+                "no_nominee": 0.38425925925925924,
+                "rejected": 0.5142537905440847,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.10148695019665607,
+                "overstated": 0.0020443404892395234,
+                "activated": 0.10148695019665607,
+                "adequate": 0.09953511312340771,
+                "minimal": 0.09953511292415036,
+                "overreach": 1.9925735722798763e-10,
+                "late": 0.0019518370732483662,
+                "max_cost": 32.96662953680497
+              },
+              "worst_overstatement": 0.01935177313659889
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.8122326439976023,
+                "rejected": 0.1739412444643013,
+                "restore_only": 0.013826111538096405,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.0014492547747164566,
+                "activated": 0.013826111538096405,
+                "adequate": 0.012376856763379948,
+                "minimal": 0.012176802569994427,
+                "overreach": 0.00020005419338552005,
+                "late": 0.0014492547747164566,
+                "max_cost": 18.008555392076726
+              },
+              "conditional": {
+                "no_nominee": 0.3081314397103871,
+                "rejected": 0.563388649737113,
+                "restore_only": 0.12847991055249997,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.001981610098706902,
+                "activated": 0.12847991055249997,
+                "adequate": 0.12649830045379304,
+                "minimal": 0.12445363629182275,
+                "overreach": 0.0020446641619703025,
+                "late": 0.001981610098706902,
+                "max_cost": 34.13979392926761
+              },
+              "worst_overstatement": 0.025959894389388977
+            }
+          }
+        }
+      },
+      "3": {
+        "n": 5376,
+        "opportunity": 845,
+        "analysis": {
+          "fixed": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.7123308669532628,
+                "rejected": 0.2671180819423123,
+                "restore_only": 0.005761901212827169,
+                "minimal_only": 0.0011039012346204804,
+                "matched": 0.013685248656977267,
+                "overstated": 0.0029496700131858107,
+                "activated": 0.014789149891597747,
+                "adequate": 0.01223946474879095,
+                "minimal": 0.012239330465020194,
+                "overreach": 1.3428377075489003e-07,
+                "late": 0.0025496851428067967,
+                "max_cost": 29.953425116429674
+              },
+              "conditional": {
+                "no_nominee": 0.27954881656804736,
+                "rejected": 0.6037281026397648,
+                "restore_only": 0.03458923412419957,
+                "minimal_only": 0.006947040112795493,
+                "matched": 0.07518680655519278,
+                "overstated": 0.004740802985677272,
+                "activated": 0.08213384666798827,
+                "adequate": 0.0778690680349114,
+                "minimal": 0.07786821370408115,
+                "overreach": 8.543308302701643e-07,
+                "late": 0.004264778633076853,
+                "max_cost": 44.97275641025641
+              },
+              "worst_overstatement": 0.03460693359375
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.7541099158123897,
+                "rejected": 0.23224734944679404,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.013642734740816202,
+                "overstated": 0.002570491700712059,
+                "activated": 0.013642734740816202,
+                "adequate": 0.011105824157841483,
+                "minimal": 0.011105823918095002,
+                "overreach": 2.3974648268446786e-10,
+                "late": 0.0025369105829747183,
+                "max_cost": 27.78091457575507
+              },
+              "conditional": {
+                "no_nominee": 0.41108645627876395,
+                "rejected": 0.5139967049486242,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.07491683877261185,
+                "overstated": 0.004473787194387148,
+                "activated": 0.07491683877261185,
+                "adequate": 0.07065669902077612,
+                "minimal": 0.07065669749547779,
+                "overreach": 1.5252983324398808e-09,
+                "late": 0.004260139751835736,
+                "max_cost": 38.132799145299145
+              },
+              "worst_overstatement": 0.03460693359375
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.7123308669532628,
+                "rejected": 0.2671180819423123,
+                "restore_only": 0.020551051104424914,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.002894812924580717,
+                "activated": 0.020551051104424914,
+                "adequate": 0.017656238179844196,
+                "minimal": 0.017165584649074413,
+                "overreach": 0.0004906535307697845,
+                "late": 0.002894812924580717,
+                "max_cost": 28.479397459215168
+              },
+              "conditional": {
+                "no_nominee": 0.27954881656804736,
+                "rejected": 0.6037281026397648,
+                "restore_only": 0.11672308079218784,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.004391795046812204,
+                "activated": 0.11672308079218784,
+                "adequate": 0.11233128574537563,
+                "minimal": 0.109209684110561,
+                "overreach": 0.003121601634814629,
+                "late": 0.004391795046812204,
+                "max_cost": 39.73173076923077
+              },
+              "worst_overstatement": 0.03460693359375
+            }
+          },
+          "sized": {
+            "levels": {
+              "all": {
+                "no_nominee": 0.7123308669532628,
+                "rejected": 0.26393636826235595,
+                "restore_only": 0.005761901212827169,
+                "minimal_only": 0.0011039012346204804,
+                "matched": 0.016866962336933643,
+                "overstated": 0.002144109170117413,
+                "activated": 0.017970863571554124,
+                "adequate": 0.016226739271815723,
+                "minimal": 0.01622660498804497,
+                "overreach": 1.3428377075489003e-07,
+                "late": 0.0017441242997383991,
+                "max_cost": 35.958794918430335
+              },
+              "conditional": {
+                "no_nominee": 0.27954881656804736,
+                "rejected": 0.57950057376901,
+                "restore_only": 0.03458923412419957,
+                "minimal_only": 0.006947040112795493,
+                "matched": 0.09941433542594766,
+                "overstated": 0.0036007722874603285,
+                "activated": 0.10636137553874314,
+                "adequate": 0.10323662760388323,
+                "minimal": 0.10323577327305297,
+                "overreach": 8.543308302701643e-07,
+                "late": 0.0031247479348599097,
+                "max_cost": 58.46346153846154
+              },
+              "worst_overstatement": 0.03076171903897493
+            },
+            "joint": {
+              "all": {
+                "no_nominee": 0.7541099158123897,
+                "rejected": 0.22906563576683764,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.01682444842077258,
+                "overstated": 0.0017649308576436614,
+                "activated": 0.01682444842077258,
+                "adequate": 0.015093098680866258,
+                "minimal": 0.015093098441119777,
+                "overreach": 2.3974648268446786e-10,
+                "late": 0.0017313497399063208,
+                "max_cost": 33.786284377755734
+              },
+              "conditional": {
+                "no_nominee": 0.41108645627876395,
+                "rejected": 0.4897691760778693,
+                "restore_only": 0.0,
+                "minimal_only": 0.0,
+                "matched": 0.09914436764336673,
+                "overstated": 0.0033337564961702037,
+                "activated": 0.09914436764336673,
+                "adequate": 0.09602425858974795,
+                "minimal": 0.09602425706444961,
+                "overreach": 1.5252983324398808e-09,
+                "late": 0.003120109053618792,
+                "max_cost": 51.623504273504274
+              },
+              "worst_overstatement": 0.02831951156258583
+            },
+            "pass": {
+              "all": {
+                "no_nominee": 0.7123308669532628,
+                "rejected": 0.2614770926736812,
+                "restore_only": 0.026192040373056003,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.001967316964477139,
+                "activated": 0.026192040373056003,
+                "adequate": 0.024224723408578862,
+                "minimal": 0.023534479758077754,
+                "overreach": 0.0006902436505011105,
+                "late": 0.001967316964477139,
+                "max_cost": 35.958794918430335
+              },
+              "conditional": {
+                "no_nominee": 0.27954881656804736,
+                "rejected": 0.5631258733354337,
+                "restore_only": 0.15732531009651893,
+                "minimal_only": 0.0,
+                "matched": 0.0,
+                "overstated": 0.00320446625685033,
+                "activated": 0.15732531009651893,
+                "adequate": 0.1541208438396686,
+                "minimal": 0.1497294238809775,
+                "overreach": 0.00439141995869109,
+                "late": 0.00320446625685033,
+                "max_cost": 58.46346153846154
+              },
+              "worst_overstatement": 0.02831951156258583
+            }
+          }
+        }
+      }
+    }
+  },
+  "macro": {
+    "2": {
+      "fixed": {
+        "levels": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7568600779005178,
+            "rejected": 0.09173046459027996,
+            "restore_only": 0.008281633431876727,
+            "minimal_only": 0.0008682971940051405,
+            "matched": 0.14225952688332041,
+            "overstated": 0.00065926895631668,
+            "activated": 0.14312782407732555,
+            "adequate": 0.14254598481106648,
+            "minimal": 0.14253805021732632,
+            "overreach": 7.934593740147924e-06,
+            "late": 0.0005818392662590755,
+            "max_cost": 19.348348906103983
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.1694088894307971,
+            "rejected": 0.3473855199171237,
+            "restore_only": 0.03668139054738088,
+            "minimal_only": 0.0027836328989094433,
+            "matched": 0.44374056720578886,
+            "overstated": 0.0031373085419370886,
+            "activated": 0.4465242001046983,
+            "adequate": 0.4435741136957748,
+            "minimal": 0.4435567659604308,
+            "overreach": 1.7347735344032168e-05,
+            "late": 0.0029500864089234955,
+            "max_cost": 37.3041527140625
+          }
+        },
+        "joint": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7629138862422689,
+            "rejected": 0.0949286443919199,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.14215746936581117,
+            "overstated": 0.0006056366897955165,
+            "activated": 0.14215746936581117,
+            "adequate": 0.14157835051644022,
+            "minimal": 0.14157422325667635,
+            "overreach": 4.1272597638687374e-06,
+            "late": 0.0005791188493709626,
+            "max_cost": 19.03355087233292
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.22114406141206147,
+            "rejected": 0.335352502568328,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.44350343601961056,
+            "overstated": 0.003026302850911215,
+            "activated": 0.44350343601961056,
+            "adequate": 0.44055335415745256,
+            "minimal": 0.44054419204577655,
+            "overreach": 9.162111676010646e-06,
+            "late": 0.0029500818621580062,
+            "max_cost": 34.61392377103675
+          }
+        },
+        "pass": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7568600779005178,
+            "rejected": 0.09173046459027996,
+            "restore_only": 0.1514094575092023,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.0006145489199242214,
+            "activated": 0.1514094575092023,
+            "adequate": 0.15079490858927805,
+            "minimal": 0.14880772050294058,
+            "overreach": 0.0019871880863374814,
+            "late": 0.0006145489199242214,
+            "max_cost": 18.321637974586537
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.1694088894307971,
+            "rejected": 0.3473855199171237,
+            "restore_only": 0.4832055906520792,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.002987088372720686,
+            "activated": 0.4832055906520792,
+            "adequate": 0.4802185022793585,
+            "minimal": 0.4730513968867939,
+            "overreach": 0.007167105392564618,
+            "late": 0.002987088372720686,
+            "max_cost": 33.59536887479928
+          }
+        }
+      },
+      "sized": {
+        "levels": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7568600779005178,
+            "rejected": 0.08876684322642052,
+            "restore_only": 0.008055037155738286,
+            "minimal_only": 0.0009559835902404829,
+            "matched": 0.14536205812708294,
+            "overstated": 0.0005049658264549801,
+            "activated": 0.14631804171732343,
+            "adequate": 0.14587126720572216,
+            "minimal": 0.14586550587723157,
+            "overreach": 5.76132849058623e-06,
+            "late": 0.00044677451160126167,
+            "max_cost": 21.044121730589517
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.1694088894307971,
+            "rejected": 0.33601536152768374,
+            "restore_only": 0.03635192020259856,
+            "minimal_only": 0.00316251125012642,
+            "matched": 0.4550613175887942,
+            "overstated": 0.002513560277763451,
+            "activated": 0.4582238288389206,
+            "adequate": 0.4558559264442648,
+            "minimal": 0.4558435107945699,
+            "overreach": 1.2415649694884692e-05,
+            "late": 0.002367902394655794,
+            "max_cost": 43.143572571153854
+          }
+        },
+        "joint": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7629138862422689,
+            "rejected": 0.09182825148738047,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.14525786227035062,
+            "overstated": 0.00046332602285039114,
+            "activated": 0.14525786227035062,
+            "adequate": 0.1448133930354457,
+            "minimal": 0.14481075196702042,
+            "overreach": 2.6410684252788116e-06,
+            "late": 0.000444469234904918,
+            "max_cost": 20.65667799671744
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.22114406141206147,
+            "rejected": 0.32403246487223375,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.45482347371570475,
+            "overstated": 0.0024222242563622367,
+            "activated": 0.45482347371570475,
+            "adequate": 0.45245557253442475,
+            "minimal": 0.45244979501410315,
+            "overreach": 5.777520321625052e-06,
+            "late": 0.0023679011812799897,
+            "max_cost": 39.83252156435293
+          }
+        },
+        "pass": {
+          "all": {
+            "systems": 8,
+            "no_nominee": 0.7568600779005178,
+            "rejected": 0.08876684322642052,
+            "restore_only": 0.15437307887306173,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.00047154927853621436,
+            "activated": 0.15437307887306173,
+            "adequate": 0.1539015295945255,
+            "minimal": 0.1518796764997518,
+            "overreach": 0.002021853094773736,
+            "late": 0.00047154927853621436,
+            "max_cost": 19.78047750718343
+          },
+          "conditional": {
+            "systems": 8,
+            "no_nominee": 0.1694088894307971,
+            "rejected": 0.33601536152768374,
+            "restore_only": 0.49457574904151913,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.0023981711094542353,
+            "activated": 0.49457574904151913,
+            "adequate": 0.49217757793206496,
+            "minimal": 0.4848361666333878,
+            "overreach": 0.0073414112986770926,
+            "late": 0.0023981711094542353,
+            "max_cost": 38.57891553821449
+          }
+        }
+      }
+    },
+    "3": {
+      "fixed": {
+        "levels": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7125644266367147,
+            "rejected": 0.10605895052142644,
+            "restore_only": 0.005748775722338995,
+            "minimal_only": 0.001509426647593984,
+            "matched": 0.1741184204719259,
+            "overstated": 0.0007447064957368294,
+            "activated": 0.17562784711951987,
+            "adequate": 0.17503260160300224,
+            "minimal": 0.17500222510965832,
+            "overreach": 3.0376493343913243e-05,
+            "late": 0.0005952455165176273,
+            "max_cost": 29.53670079435767
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.1678265043731842,
+            "rejected": 0.3562352890570716,
+            "restore_only": 0.020999723653501744,
+            "minimal_only": 0.0043256147698038545,
+            "matched": 0.45061286814643864,
+            "overstated": 0.003803690105280119,
+            "activated": 0.4549384829162425,
+            "adequate": 0.4514974139887129,
+            "minimal": 0.4514384477447688,
+            "overreach": 5.8966243944103284e-05,
+            "late": 0.003441068927529571,
+            "max_cost": 46.47219047425972
+          }
+        },
+        "joint": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7232634511678837,
+            "rejected": 0.10273210651393204,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.17400444231818424,
+            "overstated": 0.0006139186112216777,
+            "activated": 0.17400444231818424,
+            "adequate": 0.17341631553312262,
+            "minimal": 0.17341003757838724,
+            "overreach": 6.277954735337217e-06,
+            "late": 0.0005881267850616517,
+            "max_cost": 28.980351518736878
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.2316802171631303,
+            "rejected": 0.3179157162442209,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.4504040665926488,
+            "overstated": 0.003528083661478591,
+            "activated": 0.4504040665926488,
+            "adequate": 0.4469674255803205,
+            "minimal": 0.4469552261253444,
+            "overreach": 1.2199454976056704e-05,
+            "late": 0.003436641012328344,
+            "max_cost": 43.15179740918252
+          }
+        },
+        "pass": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7125644266367147,
+            "rejected": 0.10605895052142644,
+            "restore_only": 0.18137662284185885,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.0006879290960046073,
+            "activated": 0.18137662284185885,
+            "adequate": 0.18068869374585425,
+            "minimal": 0.17787591079951026,
+            "overreach": 0.002812782946344006,
+            "late": 0.0006879290960046073,
+            "max_cost": 28.47332490744542
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.1678265043731842,
+            "rejected": 0.3562352890570716,
+            "restore_only": 0.4759382065697443,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.0036283252047424677,
+            "activated": 0.4759382065697443,
+            "adequate": 0.4723098813650018,
+            "minimal": 0.46584712032179365,
+            "overreach": 0.006462761043208127,
+            "late": 0.0036283252047424677,
+            "max_cost": 42.636510886297216
+          }
+        }
+      },
+      "sized": {
+        "levels": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7125644266367147,
+            "rejected": 0.09168327618510269,
+            "restore_only": 0.005748775722338995,
+            "minimal_only": 0.001509426647593984,
+            "matched": 0.18849409480824966,
+            "overstated": 0.0005366441018604462,
+            "activated": 0.19000352145584365,
+            "adequate": 0.18961633833320238,
+            "minimal": 0.1895859618398585,
+            "overreach": 3.0376493343913243e-05,
+            "late": 0.0003871831226412439,
+            "max_cost": 35.94664981489084
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.1678265043731842,
+            "rejected": 0.3169260474926715,
+            "restore_only": 0.020999723653501744,
+            "minimal_only": 0.0043256147698038545,
+            "matched": 0.4899221097108387,
+            "overstated": 0.0029062644530858514,
+            "activated": 0.4942477244806425,
+            "adequate": 0.4917040812053073,
+            "minimal": 0.4916451149613631,
+            "overreach": 5.8966243944103284e-05,
+            "late": 0.0025436432753353035,
+            "max_cost": 64.27302177259443
+          }
+        },
+        "joint": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7232634511678837,
+            "rejected": 0.08835643217760825,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.18838011665450802,
+            "overstated": 0.0004058562173452944,
+            "activated": 0.18838011665450802,
+            "adequate": 0.18800005226332275,
+            "minimal": 0.1879937743085874,
+            "overreach": 6.277954735337217e-06,
+            "late": 0.00038006439118526826,
+            "max_cost": 35.390300539270044
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.2316802171631303,
+            "rejected": 0.27860647467982086,
+            "restore_only": 0.0,
+            "minimal_only": 0.0,
+            "matched": 0.48971330815704883,
+            "overstated": 0.002630658009284323,
+            "activated": 0.48971330815704883,
+            "adequate": 0.48717409279691476,
+            "minimal": 0.4871618933419387,
+            "overreach": 1.2199454976056704e-05,
+            "late": 0.002539215360134076,
+            "max_cost": 60.95262870751723
+          }
+        },
+        "pass": {
+          "all": {
+            "systems": 6,
+            "no_nominee": 0.7125644266367147,
+            "rejected": 0.08929855351480476,
+            "restore_only": 0.19813701984848056,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.00043992128751660695,
+            "activated": 0.19813701984848056,
+            "adequate": 0.19769709856096396,
+            "minimal": 0.19473278033097363,
+            "overreach": 0.0029643182299903224,
+            "late": 0.00043992128751660695,
+            "max_cost": 35.94664981489084
+          },
+          "conditional": {
+            "systems": 5,
+            "no_nominee": 0.1678265043731842,
+            "rejected": 0.30659170671931196,
+            "restore_only": 0.5255817889075038,
+            "minimal_only": 0.0,
+            "matched": 0.0,
+            "overstated": 0.0026709147011859816,
+            "activated": 0.5255817889075038,
+            "adequate": 0.5229108742063179,
+            "minimal": 0.5159067049957791,
+            "overreach": 0.007004169210538723,
+            "late": 0.0026709147011859816,
+            "max_cost": 64.27302177259443
+          }
+        }
+      }
+    }
+  }
+}

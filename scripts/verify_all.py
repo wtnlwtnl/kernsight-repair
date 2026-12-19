@@ -339,6 +339,7 @@ def main():
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
         ("forms_trial", "--out", root / "forms", "--django", root / "django", "--verify"),
+        ("grade_external", "--source", root / "workloads", "--out", root / "workloads", "--verify"),
         (
             "isolated_trial",
             "--out",

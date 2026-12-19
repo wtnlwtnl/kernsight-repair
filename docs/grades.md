@@ -156,3 +156,44 @@ from excess scope and repeat the equal-system macro summaries. Verify
 the overstatement bound for every orientation. No output guarantees are
 attached to those tables.
 
+
+## External results
+
+[Exact calculations for all complete squares and cubes](../results/workloads/grades.json),
+under the same [data terms](../results/workloads/README.md). The table
+averages over systems with at least one eligible timing opportunity,
+conditioning within each system on that opportunity. There are eight such
+systems for squares and five for cubes. Each rate is a percentage.
+Planned executions are expected upper costs before pruning, including
+the possibility of no nominee.
+
+|d|Rule|Minimal|Excess|Late|Average planned executions|
+|---|---|---:|---:|---:|---:|
+|2|Fixed, nested claims|44.356|0.00173|0.295|37.30|
+|2|Sized, nested claims|45.584|0.00124|0.237|43.14|
+|2|Sized, matched only|45.245|0.00058|0.237|39.83|
+|2|Sized, pass only|48.484|0.73414|0.240|38.58|
+|3|Fixed, nested claims|45.144|0.00590|0.344|46.47|
+|3|Sized, nested claims|49.165|0.00590|0.254|64.27|
+|3|Sized, matched only|48.716|0.00122|0.254|60.95|
+|3|Sized, pass only|51.591|0.70042|0.267|64.27|
+
+On cubes the 4.02 point gain of the sized over fixed policy is due to
+additional singleton observations. The pair horizon and pilot are
+identical. Allow a restoration-only claim and use all available paired draws. The expected proportion
+of minimal outcomes increases again. This also admits more excessive
+actions. Whether that trade is desirable depends on what it costs to
+lose a useful change. Under the nested rule and size-dependent design,
+2.10% of the same cube comparisons receive evidence of restoration
+alone and 0.43% meet the marginal conditions without reaching matched
+necessity. The corresponding rates on squares are 3.64% and 0.32%.
+
+Across all orientations of both dimensions the largest computed chance
+of overstating a nested claim in either horizon design was 0.03461.
+This calculation checks the sampling law on these finite tables.
+It is not an estimate of a bound on a live system.
+
+The external script reconstructs each original fixed decision rate and
+requires equality to the earlier separate, joint and pass estimates.
+The testing code compares the dynamic program to independent enumeration
+and checks dense versus pruned decisions on 1,500 generated sequences.
