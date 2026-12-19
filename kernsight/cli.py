@@ -11,6 +11,34 @@ from threadpoolctl import threadpool_limits
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="kernsight", description=__doc__)
     commands = parser.add_subparsers(dest="task", required=True)
+    p = commands.add_parser(
+        "diagnose", help="review a timestamped file without changing the system"
+    )
+    p.add_argument("--csv", type=Path, required=True)
+    p.add_argument("--profile", choices=["generic", "amtrace", "services"], default="generic")
+    p.add_argument(
+        "--trusted-model",
+        type=Path,
+        help="Pickles can execute code. Supply only your own locally trained output.",
+    )
+    p.add_argument("--method", choices=["relative", "relative-one", "envelope"], default="relative")
+    p.add_argument("--fields", help="Explicit comma-separated raw columns for generic mode")
+    p.add_argument("--step", type=float, default=1.0)
+    p.add_argument("--warm", type=int, default=36)
+    p.add_argument("--threshold", type=float, default=3.0)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--threads", type=int, default=2)
+    p = commands.add_parser(
+        "verify", help="review externally measured paired timings, with an optional audit"
+    )
+    p.add_argument("--csv", type=Path, required=True)
+    p.add_argument(
+        "--limit-ms",
+        type=float,
+        required=True,
+        help="Predeclared healthy median latency in milliseconds",
+    )
+    p.add_argument("--out", type=Path)
     datasets = {
         "native": (
             "KernSight-Robust/output",
@@ -57,6 +85,22 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task in ("diagnose", "verify"):
+        from . import operate
+
+        if getattr(args, "threads", 1) < 1:
+            parser.error("Expected a positive thread limit")
+        with threadpool_limits(limits=getattr(args, "threads", 1)):
+            try:
+                result = (
+                    operate.diagnose(args)
+                    if args.task == "diagnose"
+                    else operate.review(args.csv, args.limit_ms * 1e6)
+                )
+                operate.emit(result, args.out)
+            except (ValueError, KeyError, FileNotFoundError) as err:
+                parser.error(str(err))
+        return
     if args.task == "traces":
         from . import traces
 
