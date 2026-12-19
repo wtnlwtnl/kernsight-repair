@@ -62,6 +62,11 @@ def main(argv=None):
     p = commands.add_parser(
         "propose", help="preview an unverified Python restore from matched profiles"
     )
+    p.add_argument(
+        "--loop-cache",
+        action="store_true",
+        help="Instead preview a loop-local computation cache for manual purity review",
+    )
     p.add_argument("--previous", type=Path, required=True)
     p.add_argument("--current", type=Path, required=True)
     p.add_argument("--before", type=Path, required=True, help="JSON profile from previous")
@@ -168,7 +173,12 @@ def main(argv=None):
         from .profiles import preview
 
         try:
-            emit(preview(args.previous, args.current, args.before, args.after), None)
+            emit(
+                preview(
+                    args.previous, args.current, args.before, args.after, loop_cache=args.loop_cache
+                ),
+                None,
+            )
         except (KeyError, ValueError, TypeError, OSError, OverflowError, SyntaxError) as error:
             parser.error(str(error))
         return

@@ -94,7 +94,7 @@ def read(root: Path, profile: Path):
     return data
 
 
-def preview(previous, current, before, after):
+def preview(previous, current, before, after, *, loop_cache=False):
     a, b = read(previous, before), read(current, after)
     if a["request"] != b["request"]:
         raise ValueError("Use the same request on both versions")
@@ -111,7 +111,24 @@ def preview(previous, current, before, after):
         "candidate": None,
     }
     if ranked:
-        patch = propose(previous, current, ranked[0])
+        if loop_cache:
+            from . import loopcache
+
+            path = ranked[0].path
+            result["requires_review"] = [
+                "pure computation with no changes to inputs or hidden state",
+                "hashable immutable keys and reusable immutable results",
+                "no reliance on object identity or lifetime beyond the request",
+            ]
+            try:
+                patch = loopcache.propose(
+                    resolve(current, path).read_bytes(), path, ranked[0].symbol
+                )
+            except (TypeError, ValueError) as error:
+                result["reason"] = str(error)
+                patch = None
+        else:
+            patch = propose(previous, current, ranked[0])
         if patch:
             result.update(
                 status="replay_required",
