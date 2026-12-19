@@ -343,6 +343,7 @@ def main():
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),
         ("forecast_study", "--root", root, "--verify"),
+        ("replication_study", "--root", root, "--source", "discovery", "--verify"),
         ("power_study", "--root", root, "--verify"),
         ("brotli_review", "--out", root / "brotli", "--verify"),
         ("family_study", "--root", root, "--source", "brotli", "--verify"),
