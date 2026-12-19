@@ -76,7 +76,7 @@ def fetch(dataset: str, dest: Path, jobs: int = 4, verify: bool = False) -> None
             return
         if verify:
             raise FileNotFoundError(target)
-        tmp = target.with_name(name + f".{os.getpid()}.download")
+        tmp = target.with_name(target.name + f".{os.getpid()}.download")
         for attempt in range(4):
             try:
                 with requests.get(uri(dataset, name), timeout=(15, 150), stream=True) as r:
