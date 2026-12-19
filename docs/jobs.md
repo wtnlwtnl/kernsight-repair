@@ -54,3 +54,56 @@ Apply the first passing dispatch table to the local job and repeat on ten
 fresh pairs. Undo a failed audit or exception. Count only a retained edit
 matching the affected worker set exactly. Tabulate retained partial and
 superfluous edits separately. A matching label alone never certifies benefit.
+
+## Follow-up after reviewing the 320 deployment traces
+
+The first jobs test kept five sets containing an extra worker. In 17 double
+regressions the first edit passed the total-only check despite leaving one
+regressed worker. These are observed shortcomings. The following design is a
+new, post-hoc study on the same eight changes. New random inputs do not make
+the revisions independent of the development process.
+
+**Fresh prospective run.** Keep the same 8 templates, 5 conditions and alarm
+policy. Use seed 340071 with 12 repetitions per cell (480 episodes).
+Every comparison block uses newly generated equal inputs. Randomize the
+order of the enabled arms independently per block. The first screen has two
+arms (unchanged, top worker restored). If a strategy needs a second screen,
+use a fresh 2 by 2 factorial block on the top two workers. Measure all four
+configurations in every block, permitting matched policy comparisons. Each
+test still uses exactly ten blocks. Audit independently, with fresh inputs
+and the same four arms. Execute the selected configuration through the live
+dispatch table during audit. Change only the local table and restore it on
+failure. The remaining strategies are evaluated from the same block records.
+
+**Necessity condition.** Compare each chosen set S against no edit on total
+time, using the original health, output and paired win requirements. Check the
+per-worker health limits for every worker. In addition for each worker i in S,
+compare its own time with and without restoring i, with S minus i otherwise
+fixed. Require nine wins out of ten beyond 20% and agreement of the returned
+values for *each* of these comparisons. Singletons reuse the total time arms.
+The local comparison tests a prespecified time effect of removing one edit
+at a time. It cannot prove global minimality in the presence of substitutes,
+functional omissions or interactions outside the measured workload.
+
+Test the following policies, crediting only the exact intended worker set
+with independent audit benefit. The first probe is always the top projected
+worker. For all policies retry the runner-up alone if the top worker has no
+credible signal (inconsistent outputs or within-worker median reduction at
+most 20%). Otherwise use the following rule if another probe is needed.
+
+1. **total** applies only the total gate and proposes both on fallback.
+2. **phase** also requires the per-worker health limits and proposes both.
+3. **necessary** adds the leave-one-out screens to phase and proposes both.
+4. **adaptive** uses the same screens as necessary. Propose both only if
+   the untreated median of the runner-up exceeded its health limit in probe
+   one. Otherwise independently recheck the same first action once.
+   This is the physically applied strategy.
+
+Do not select the best subset after inspecting all four arms. Commit to a
+second candidate based solely on probe one. Use a family correction over
+two candidate tests, including any recheck. For a null candidate whose
+effect is missing globally or for at least one specified member, the
+conjunction is contained in the rejection of a fixed true null. This gives
+the same intersection-union bound as a single comparison. The pre-specified
+conditional win-probability assumption must hold for that true null given
+all past evidence. A new material request set is needed for every recheck.
