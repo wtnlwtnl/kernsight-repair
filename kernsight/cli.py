@@ -88,6 +88,12 @@ def main(argv=None):
     p.add_argument("--data", type=Path, default=Path("data/nezha"))
     p.add_argument("--calls", type=Path, default=Path("data/nezha-traces"))
     p.add_argument("--out", type=Path, default=Path("runs/traces"))
+    p = commands.add_parser(
+        "demo", help="exercise detection, diagnosis, reversible local repair and audit"
+    )
+    p.add_argument("--out", type=Path, default=Path("runs/demo"))
+    p.add_argument("--seed", type=int, default=7331)
+    p.add_argument("--case", choices=("all", "single", "double", "audit", "volume"), default="all")
     p = commands.add_parser("repair", help="run reversible local interventions and controls")
     p.add_argument("--out", type=Path, default=Path("runs/repair"))
     p.add_argument("--repeats", type=int, default=1, help="repetitions per scenario")
@@ -114,6 +120,11 @@ def main(argv=None):
         from . import traces
 
         traces.run(args.data, args.calls, args.out)
+        return
+    if args.task == "demo":
+        from . import demo
+
+        demo.run(args.out, args.case, args.seed)
         return
     if args.task == "repair":
         from . import replay

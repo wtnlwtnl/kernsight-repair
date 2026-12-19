@@ -17,7 +17,8 @@ from replay_functions import equal, load, manifest
 from replay_jobs import KEYS, KINDS, execute, open_job, prepare
 from threadpoolctl import threadpool_limits
 
-from kernsight.jobs import GATE, Observation, detect
+from kernsight.controller import measure_blocks
+from kernsight.jobs import Observation, detect
 from kernsight.subsets import POLICIES, Block, certify, edits, request_second
 
 
@@ -32,19 +33,14 @@ def compare(keys, left, right):
 
 
 def measure(keys, counts, arms, rng):
-    blocks = []
-    for _ in range(GATE.samples):
-        seed = rng.getrandbits(60)
-        data = [prepare(keys, seed) for _ in arms]
-        order = list(range(len(arms)))
-        rng.shuffle(order)
-        executions = [None] * len(arms)
-        for code in order:
-            executions[code] = execute(arms[code], counts, data[code])
-        elapsed, values = zip(*executions)
-        same = (True, *(compare(keys, values[0], v) for v in values[1:]))
-        blocks.append(Block(seed, tuple(order), elapsed, same))
-    return blocks
+    return measure_blocks(
+        counts,
+        arms,
+        lambda token: prepare(keys, token),
+        lambda ref, other: compare(keys, ref, other),
+        rng,
+        execute,
+    )
 
 
 def propose_first(alarm, blocks):

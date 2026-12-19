@@ -1,6 +1,6 @@
 # 拿自己的数据试跑
 
-请先在仓库根目录执行 `python -m pip install -e .`。这里的两条命令只读输入并输出 JSON，绝不修改生产系统。能在本地应用实例中真正改动配置并复核、撤销的是 `python -m kernsight repair`。
+请先在仓库根目录执行 `python -m pip install -e .`。这里的两条命令只读输入并输出 JSON，绝不修改生产系统。第 3 节的 `demo` 和独立的 `repair` 命令能够在本地应用实例中实际切换绑定并复核、撤销。
 
 ## 1. 无标签检测与根因候选
 
@@ -45,3 +45,41 @@ python -m kernsight verify --csv examples/rollback.csv --limit-ms 0.2947178088
 | same_result、edited_first | 0 或 1，分别表示功能一致、先运行改动版本 |
 
 `abstain` 表示没有候选通过，`independent_audit_required` 表示仍缺独立复核，`rollback` 表示独立检查失败，`confirmed` 只说明在已提供样本上通过。`order_warning` 提示有一批运行顺序全相同。工具无法检验请求是否真的匹配、状态是否隔离、是否有挑选样本或是否遗漏了重要输出语义。更多假设见[干预协议](trials.md)。
+
+## 3. 从首告警到实际回退
+
+```bash
+python run_kernsight_rca.py --research demo
+python -m kernsight demo --case double --out runs/double
+```
+
+运行后读 `runs/demo/report.md` 和 `runs/demo/evidence.json`。也可以先看[一次完整实测](../examples/demo/report.md)。只需要本地 CPU 和依赖，无需数据集、模型、网络或数据库服务。四个示例分别是单组件回归、双组件回归、独立复核时才出现不兼容输入、只增加请求量。进程里真实执行 SQLite 查询、JSON 渲染和编解码。每个阶段有两个 Python 实现。程序切换执行函数，在复核时通过当前绑定调用，失败即恢复。报告中的 diff 仅展示留下的配置差异，不自动写到磁盘上的服务配置。
+
+同一随机种子固定输入与顺序，不能固定机器耗时。示例中的一次双组件修复通过初筛，复核时数据库耗时比上限高约 4 微秒，控制器撤回了回退。这个现象能说明固定上限对短调用的敏感性。它不计入论文 480 次实验。需要检查计时范围、重复请求和独立正常样本，不要反复调整阈值直到通过。
+
+### 接入可复放的串行程序
+
+[controller.respond](../kernsight/controller.py) 接收当前绑定、上一个版本、截止首告警的耗时和工作量、重建输入函数及结果比较函数。每个组件使用一个接收本组件输入的 Python callable。示意见 [demo.py](../kernsight/demo.py)。
+
+```python
+from kernsight.controller import respond, timed_call
+from kernsight.jobs import Job, Observation, detect
+
+# previous 和 deployed 为长度相同且顺序固定的 callable 元组。
+job = Job(previous)
+records = []
+for version, counts, payload in isolated_workload:
+    job.live = version
+    ns, _ = timed_call(job.live, counts, payload)
+    records.append(Observation(ns, counts))
+    if detect(records) is not None:
+        decision = respond(job, previous, job.live, records,
+                           replay_input, same_result, seed=7331)
+        break
+```
+
+- 流开始的 16 次请求用于正常基线。输入计数为每个组件的正整数调用次数。各组件不得有共享可变状态或不可逆副作用。
+- `replay_input(seed, is_audit)` 负责为每个执行分支重新生成互相独立但内容一致的输入。应先确定初筛与复核的输入分布，不能根据结果更换测试请求。控制器只切换进程内绑定，不负责回滚数据库写入、缓存或外部 RPC。
+- `same_result(control, candidate)` 必须返回 Python 布尔值，每端为按组件排列的列表，每个组件对应其全部调用结果。应验证业务语义，包括缺失值、精度、顺序、类型与异常处理。不要仅判断程序能否返回。
+- 首次用 10 个两臂对照块，后续至多一次重试。第二次测试和独立复核各用 10 个四臂对照块。最坏共 100 次任务执行，计时成本与服务时长成正比。每个候选在收集下一批证据前确定。实现和保留的复合实验共用 `measure_blocks`、`certify` 和 `request_second`。
+- 自定义输入只能在可信、隔离、单线程的本地副本中执行。功能判据不完备或无可比对照时，请停在诊断阶段。
