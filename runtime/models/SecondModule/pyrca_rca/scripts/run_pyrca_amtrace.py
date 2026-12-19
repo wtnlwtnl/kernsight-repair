@@ -697,9 +697,14 @@ def main():
     metrics_df = _read_metrics_subset(selected, selected_candidates, args.normal_before_seconds, args.chunksize)
     graph_edges = _read_graph_edges(selected["event_id"].astype(str).tolist()) if args.use_domain_graph else pd.DataFrame(columns=["event_id", "src_metric", "dst_metric", "edge_confidence_v2"])
 
+    # Keep row order and the same per-event filters, but avoid scanning the full split
+    # once per candidate. The no-data case is handled by the existing skip logic.
+    by_node = {str(node): group for node, group in metrics_df.groupby("node_id", sort=False)}
+    empty = metrics_df.iloc[:0]
     rows = []
     for event in selected.itertuples(index=False):
-        result = _rank_metrics_for_event(event, metrics_df, graph_edges, available_features, args)
+        subset = by_node.get(str(event.node_id), empty)
+        result = _rank_metrics_for_event(event, subset, graph_edges, available_features, args)
         top_metrics = result["top_metrics"]
         rank = _rank_of_true(event.root_metric, top_metrics)
         rows.append(
