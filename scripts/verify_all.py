@@ -28,6 +28,7 @@ REPLAY = {
     "mixed": "mixed_releases",
     "monitors": "calibrate_jobs",
     "pipelines": "linked_jobs",
+    "processes": "process_trial",
 }
 
 

@@ -109,3 +109,53 @@ separately from the work done by one controller on a trigger. No individual
 procedure can inspect other procedures' outputs. The main claim must remain
 conditional on the measured outcome, including ties or a disadvantage to
 the proposed ranking.
+
+## What survived actual dispatch
+
+[Episode records](../results/processes/processes.jsonl.gz) and
+[recomputed results](../results/processes/processes.json). The complete
+collection took 448 seconds on a set of three cores. Other studies
+ran on distinct CPU IDs on the same host. We measured 11,501 prefix
+calls, 10,729 transaction calls across 295 distinct experiments and
+1,722 assessment calls.
+
+Three quarters of the 128 long-input changes did not
+produce a confirmed action under the exclusive rule. The primary
+comparison below includes the entire denominator across both regimes.
+Of 256 changes, 6 consumed the opportunity early and 93 issued a timely
+alarm. On the 64 shams there were two early and two timely alarms and
+zero retained actions under every method.
+
+|Ranker|Chain minimal / 128|Tree minimal / 128|Kept / 256|Excess|Late|Strong minimal|Decision calls|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Inclusive|11|15|31|1|4|23|3,341|
+|Relative|12|13|27|0|2|22|3,269|
+|CPU|16|14|32|1|1|23|3,487|
+|Subtract sum|16|15|32|0|1|24|3,547|
+|Subtract union|16|14|31|0|1|23|3,477|
+
+Excluding the union of waits changed 90 shortlists relative to inclusive
+time. There were 22 shared minimal outcomes, eight unique to exclusion
+and four unique to inclusion. On chains the corresponding numbers were
+10, six and one. On trees they were 12, two and three. The CPU clock
+tied exclusion overall. The sum ranked one more case successfully, even
+though it double counts overlapping intervals. These data cannot
+establish a superiority of the exclusive clock. The count of strong
+outcomes tied at 23 for the two primary rankers. All minimal outcomes
+were in the long regime. In the short/long mixture the only retained
+action came from inclusive time and was late. The variable workload
+is therefore a serious limitation. No outcomes were measured on
+unselected branches where every method abstained.
+
+The decision-call column covers the 256 changed deployments, excluding
+separate output guards and the common trace. It counts the calls each
+controller needed. Identical shortlists shared individual transactions.
+Use a trusted POSIX machine with the experiment dependencies installed.
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c 0-2 python scripts/process_trial.py
+python scripts/process_trial.py --out results/processes --verify
+```
+
+Adjust the CPU IDs to the machine. The second command requires no
+affinity or benchmark execution.
