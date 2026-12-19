@@ -1,4 +1,5 @@
 """Download the exact public snapshots used in the paper. No credentials required."""
+
 from __future__ import annotations
 
 import argparse
@@ -115,5 +116,5 @@ if __name__ == "__main__":
     parser.add_argument("--jobs", default=4, choices=range(1, 9), type=int)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    for ds in (["amtrace", "rcaeval"] if args.dataset == "both" else [args.dataset]):
+    for ds in ["amtrace", "rcaeval"] if args.dataset == "both" else [args.dataset]:
         fetch(ds, args.data / ds, args.jobs, args.verify_only)

@@ -1,0 +1,2541 @@
+{
+  "overall": {
+    "cusum": {
+      "n": 735,
+      "early": 55,
+      "detected": 28,
+      "late_or_missed": 652,
+      "yield1": 0.005442176870748299,
+      "yield3": 0.012244897959183673,
+      "hit1": 0.14285714285714285,
+      "median_delay": 56.5,
+      "p90_delay": 114.0
+    },
+    "iqr": {
+      "n": 735,
+      "early": 107,
+      "detected": 67,
+      "late_or_missed": 561,
+      "yield1": 0.08843537414965986,
+      "yield3": 0.08979591836734693,
+      "hit1": 0.9701492537313433,
+      "median_delay": 29.0,
+      "p90_delay": 57.999999999999986
+    },
+    "multi": {
+      "n": 735,
+      "early": 194,
+      "detected": 335,
+      "late_or_missed": 206,
+      "yield1": 0.41360544217687073,
+      "yield3": 0.44081632653061226,
+      "hit1": 0.9074626865671642,
+      "median_delay": 29.0,
+      "p90_delay": 44.0
+    },
+    "one": {
+      "n": 735,
+      "early": 267,
+      "detected": 243,
+      "late_or_missed": 225,
+      "yield1": 0.2979591836734694,
+      "yield3": 0.3224489795918367,
+      "hit1": 0.9012345679012346,
+      "median_delay": 29.0,
+      "p90_delay": 48.00000000000006
+    },
+    "peak": {
+      "n": 735,
+      "early": 0,
+      "detected": 0,
+      "late_or_missed": 735,
+      "yield1": 0.0,
+      "yield3": 0.0,
+      "hit1": null,
+      "median_delay": null,
+      "p90_delay": null
+    },
+    "peer": {
+      "n": 735,
+      "early": 194,
+      "detected": 347,
+      "late_or_missed": 194,
+      "yield1": 0.4326530612244898,
+      "yield3": 0.46122448979591835,
+      "hit1": 0.9164265129682997,
+      "median_delay": 24.0,
+      "p90_delay": 46.00000000000017
+    },
+    "static": {
+      "n": 735,
+      "early": 436,
+      "detected": 154,
+      "late_or_missed": 145,
+      "yield1": 0.17006802721088435,
+      "yield3": 0.1945578231292517,
+      "hit1": 0.8116883116883117,
+      "median_delay": 39.0,
+      "p90_delay": 59.0
+    }
+  },
+  "paired_peer_minus": {
+    "cusum": {
+      "delta": 0.4272108843537415,
+      "ci95": [
+        0.36572123460246364,
+        0.4891403938083313
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "iqr": {
+      "delta": 0.3442176870748299,
+      "ci95": [
+        0.2793512932528951,
+        0.4075586384439359
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "multi": {
+      "delta": 0.01904761904761905,
+      "ci95": [
+        -0.0027973989544817033,
+        0.041210528818717874
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "one": {
+      "delta": 0.1346938775510204,
+      "ci95": [
+        0.09239130434782608,
+        0.1788625733747685
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "peak": {
+      "delta": 0.4326530612244898,
+      "ci95": [
+        0.3710301438684631,
+        0.4945945945945946
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    },
+    "static": {
+      "delta": 0.26258503401360545,
+      "ci95": [
+        0.20954844006568143,
+        0.3164898152448405
+      ],
+      "clusters": 192,
+      "replicates": 5000,
+      "seed": 782
+    }
+  },
+  "system": {
+    "ob": {
+      "cusum": {
+        "n": 245,
+        "early": 18,
+        "detected": 4,
+        "late_or_missed": 223,
+        "yield1": 0.004081632653061225,
+        "yield3": 0.004081632653061225,
+        "hit1": 0.25,
+        "median_delay": 34.0,
+        "p90_delay": 99.00000000000001
+      },
+      "iqr": {
+        "n": 245,
+        "early": 25,
+        "detected": 29,
+        "late_or_missed": 191,
+        "yield1": 0.11020408163265306,
+        "yield3": 0.11428571428571428,
+        "hit1": 0.9310344827586207,
+        "median_delay": 24.0,
+        "p90_delay": 57.999999999999986
+      },
+      "multi": {
+        "n": 245,
+        "early": 1,
+        "detected": 124,
+        "late_or_missed": 120,
+        "yield1": 0.44081632653061226,
+        "yield3": 0.49387755102040815,
+        "hit1": 0.8709677419354839,
+        "median_delay": 29.0,
+        "p90_delay": 49.0
+      },
+      "one": {
+        "n": 245,
+        "early": 30,
+        "detected": 106,
+        "late_or_missed": 109,
+        "yield1": 0.34285714285714286,
+        "yield3": 0.40816326530612246,
+        "hit1": 0.7924528301886793,
+        "median_delay": 29.0,
+        "p90_delay": 49.0
+      },
+      "peak": {
+        "n": 245,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 245,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 245,
+        "early": 6,
+        "detected": 128,
+        "late_or_missed": 111,
+        "yield1": 0.46938775510204084,
+        "yield3": 0.5183673469387755,
+        "hit1": 0.8984375,
+        "median_delay": 29.0,
+        "p90_delay": 54.0
+      },
+      "static": {
+        "n": 245,
+        "early": 164,
+        "detected": 10,
+        "late_or_missed": 71,
+        "yield1": 0.036734693877551024,
+        "yield3": 0.036734693877551024,
+        "hit1": 0.9,
+        "median_delay": 39.0,
+        "p90_delay": 45.0
+      }
+    },
+    "ss": {
+      "cusum": {
+        "n": 245,
+        "early": 6,
+        "detected": 10,
+        "late_or_missed": 229,
+        "yield1": 0.012244897959183673,
+        "yield3": 0.024489795918367346,
+        "hit1": 0.3,
+        "median_delay": 26.5,
+        "p90_delay": 82.99999999999999
+      },
+      "iqr": {
+        "n": 245,
+        "early": 81,
+        "detected": 31,
+        "late_or_missed": 133,
+        "yield1": 0.12653061224489795,
+        "yield3": 0.12653061224489795,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 245,
+        "early": 1,
+        "detected": 166,
+        "late_or_missed": 78,
+        "yield1": 0.6693877551020408,
+        "yield3": 0.6775510204081633,
+        "hit1": 0.9879518072289156,
+        "median_delay": 24.0,
+        "p90_delay": 39.0
+      },
+      "one": {
+        "n": 245,
+        "early": 1,
+        "detected": 129,
+        "late_or_missed": 115,
+        "yield1": 0.5224489795918368,
+        "yield3": 0.5265306122448979,
+        "hit1": 0.9922480620155039,
+        "median_delay": 29.0,
+        "p90_delay": 46.00000000000003
+      },
+      "peak": {
+        "n": 245,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 245,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 245,
+        "early": 1,
+        "detected": 169,
+        "late_or_missed": 75,
+        "yield1": 0.6857142857142857,
+        "yield3": 0.689795918367347,
+        "hit1": 0.9940828402366864,
+        "median_delay": 24.0,
+        "p90_delay": 35.000000000000085
+      },
+      "static": {
+        "n": 245,
+        "early": 27,
+        "detected": 144,
+        "late_or_missed": 74,
+        "yield1": 0.47346938775510206,
+        "yield3": 0.5469387755102041,
+        "hit1": 0.8055555555555556,
+        "median_delay": 39.0,
+        "p90_delay": 59.0
+      }
+    },
+    "tt": {
+      "cusum": {
+        "n": 245,
+        "early": 31,
+        "detected": 14,
+        "late_or_missed": 200,
+        "yield1": 0.0,
+        "yield3": 0.00816326530612245,
+        "hit1": 0.0,
+        "median_delay": 64.0,
+        "p90_delay": 114.0
+      },
+      "iqr": {
+        "n": 245,
+        "early": 1,
+        "detected": 7,
+        "late_or_missed": 237,
+        "yield1": 0.02857142857142857,
+        "yield3": 0.02857142857142857,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 42.00000000000001
+      },
+      "multi": {
+        "n": 245,
+        "early": 192,
+        "detected": 45,
+        "late_or_missed": 8,
+        "yield1": 0.1306122448979592,
+        "yield3": 0.1510204081632653,
+        "hit1": 0.7111111111111111,
+        "median_delay": 24.0,
+        "p90_delay": 67.0
+      },
+      "one": {
+        "n": 245,
+        "early": 236,
+        "detected": 8,
+        "late_or_missed": 1,
+        "yield1": 0.02857142857142857,
+        "yield3": 0.0326530612244898,
+        "hit1": 0.875,
+        "median_delay": 16.5,
+        "p90_delay": 35.5
+      },
+      "peak": {
+        "n": 245,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 245,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 245,
+        "early": 187,
+        "detected": 50,
+        "late_or_missed": 8,
+        "yield1": 0.14285714285714285,
+        "yield3": 0.17551020408163265,
+        "hit1": 0.7,
+        "median_delay": 24.0,
+        "p90_delay": 59.50000000000001
+      },
+      "static": {
+        "n": 245,
+        "early": 245,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    }
+  },
+  "suite": {
+    "RE1": {
+      "cusum": {
+        "n": 375,
+        "early": 2,
+        "detected": 2,
+        "late_or_missed": 371,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 89.0,
+        "p90_delay": 109.0
+      },
+      "iqr": {
+        "n": 375,
+        "early": 1,
+        "detected": 27,
+        "late_or_missed": 347,
+        "yield1": 0.072,
+        "yield3": 0.072,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 375,
+        "early": 86,
+        "detected": 154,
+        "late_or_missed": 135,
+        "yield1": 0.35733333333333334,
+        "yield3": 0.38666666666666666,
+        "hit1": 0.8701298701298701,
+        "median_delay": 29.0,
+        "p90_delay": 49.0
+      },
+      "one": {
+        "n": 375,
+        "early": 133,
+        "detected": 90,
+        "late_or_missed": 152,
+        "yield1": 0.21066666666666667,
+        "yield3": 0.232,
+        "hit1": 0.8777777777777778,
+        "median_delay": 29.0,
+        "p90_delay": 54.50000000000004
+      },
+      "peak": {
+        "n": 375,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 375,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 375,
+        "early": 85,
+        "detected": 159,
+        "late_or_missed": 131,
+        "yield1": 0.38133333333333336,
+        "yield3": 0.408,
+        "hit1": 0.89937106918239,
+        "median_delay": 29.0,
+        "p90_delay": 50.000000000000085
+      },
+      "static": {
+        "n": 375,
+        "early": 200,
+        "detected": 61,
+        "late_or_missed": 114,
+        "yield1": 0.136,
+        "yield3": 0.16266666666666665,
+        "hit1": 0.8360655737704918,
+        "median_delay": 44.0,
+        "p90_delay": 64.0
+      }
+    },
+    "RE2": {
+      "cusum": {
+        "n": 270,
+        "early": 10,
+        "detected": 17,
+        "late_or_missed": 243,
+        "yield1": 0.0,
+        "yield3": 0.014814814814814815,
+        "hit1": 0.0,
+        "median_delay": 69.0,
+        "p90_delay": 116.0
+      },
+      "iqr": {
+        "n": 270,
+        "early": 69,
+        "detected": 38,
+        "late_or_missed": 163,
+        "yield1": 0.13333333333333333,
+        "yield3": 0.13703703703703704,
+        "hit1": 0.9473684210526315,
+        "median_delay": 24.0,
+        "p90_delay": 54.0
+      },
+      "multi": {
+        "n": 270,
+        "early": 78,
+        "detected": 140,
+        "late_or_missed": 52,
+        "yield1": 0.4777777777777778,
+        "yield3": 0.5111111111111111,
+        "hit1": 0.9214285714285714,
+        "median_delay": 24.0,
+        "p90_delay": 39.50000000000004
+      },
+      "one": {
+        "n": 270,
+        "early": 103,
+        "detected": 124,
+        "late_or_missed": 43,
+        "yield1": 0.4111111111111111,
+        "yield3": 0.44814814814814813,
+        "hit1": 0.8951612903225806,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "peak": {
+        "n": 270,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 270,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 270,
+        "early": 79,
+        "detected": 147,
+        "late_or_missed": 44,
+        "yield1": 0.4962962962962963,
+        "yield3": 0.5370370370370371,
+        "hit1": 0.9115646258503401,
+        "median_delay": 24.0,
+        "p90_delay": 39.0
+      },
+      "static": {
+        "n": 270,
+        "early": 195,
+        "detected": 70,
+        "late_or_missed": 5,
+        "yield1": 0.18888888888888888,
+        "yield3": 0.21851851851851853,
+        "hit1": 0.7285714285714285,
+        "median_delay": 34.0,
+        "p90_delay": 54.0
+      }
+    },
+    "RE3": {
+      "cusum": {
+        "n": 90,
+        "early": 43,
+        "detected": 9,
+        "late_or_missed": 38,
+        "yield1": 0.044444444444444446,
+        "yield3": 0.05555555555555555,
+        "hit1": 0.4444444444444444,
+        "median_delay": 19.0,
+        "p90_delay": 57.0
+      },
+      "iqr": {
+        "n": 90,
+        "early": 37,
+        "detected": 2,
+        "late_or_missed": 51,
+        "yield1": 0.022222222222222223,
+        "yield3": 0.022222222222222223,
+        "hit1": 1.0,
+        "median_delay": 41.5,
+        "p90_delay": 47.5
+      },
+      "multi": {
+        "n": 90,
+        "early": 30,
+        "detected": 41,
+        "late_or_missed": 19,
+        "yield1": 0.45555555555555555,
+        "yield3": 0.45555555555555555,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "one": {
+        "n": 90,
+        "early": 31,
+        "detected": 29,
+        "late_or_missed": 30,
+        "yield1": 0.32222222222222224,
+        "yield3": 0.32222222222222224,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "peak": {
+        "n": 90,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 90,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 90,
+        "early": 30,
+        "detected": 41,
+        "late_or_missed": 19,
+        "yield1": 0.45555555555555555,
+        "yield3": 0.45555555555555555,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 44.0
+      },
+      "static": {
+        "n": 90,
+        "early": 41,
+        "detected": 23,
+        "late_or_missed": 26,
+        "yield1": 0.25555555555555554,
+        "yield3": 0.25555555555555554,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 44.0
+      }
+    }
+  },
+  "dataset": {
+    "RE1-OB": {
+      "cusum": {
+        "n": 125,
+        "early": 2,
+        "detected": 2,
+        "late_or_missed": 121,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 89.0,
+        "p90_delay": 109.0
+      },
+      "iqr": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 125,
+        "early": 0,
+        "detected": 46,
+        "late_or_missed": 79,
+        "yield1": 0.272,
+        "yield3": 0.344,
+        "hit1": 0.7391304347826086,
+        "median_delay": 39.0,
+        "p90_delay": 49.0
+      },
+      "one": {
+        "n": 125,
+        "early": 8,
+        "detected": 43,
+        "late_or_missed": 74,
+        "yield1": 0.256,
+        "yield3": 0.32,
+        "hit1": 0.7441860465116279,
+        "median_delay": 34.0,
+        "p90_delay": 49.0
+      },
+      "peak": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 125,
+        "early": 1,
+        "detected": 45,
+        "late_or_missed": 79,
+        "yield1": 0.312,
+        "yield3": 0.36,
+        "hit1": 0.8666666666666667,
+        "median_delay": 39.0,
+        "p90_delay": 59.0
+      },
+      "static": {
+        "n": 125,
+        "early": 75,
+        "detected": 0,
+        "late_or_missed": 50,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    },
+    "RE1-SS": {
+      "cusum": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "iqr": {
+        "n": 125,
+        "early": 0,
+        "detected": 21,
+        "late_or_missed": 104,
+        "yield1": 0.168,
+        "yield3": 0.168,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 125,
+        "early": 0,
+        "detected": 74,
+        "late_or_missed": 51,
+        "yield1": 0.592,
+        "yield3": 0.592,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 39.0
+      },
+      "one": {
+        "n": 125,
+        "early": 0,
+        "detected": 47,
+        "late_or_missed": 78,
+        "yield1": 0.376,
+        "yield3": 0.376,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "peak": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 125,
+        "early": 0,
+        "detected": 77,
+        "late_or_missed": 48,
+        "yield1": 0.616,
+        "yield3": 0.616,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 39.0
+      },
+      "static": {
+        "n": 125,
+        "early": 0,
+        "detected": 61,
+        "late_or_missed": 64,
+        "yield1": 0.408,
+        "yield3": 0.488,
+        "hit1": 0.8360655737704918,
+        "median_delay": 44.0,
+        "p90_delay": 64.0
+      }
+    },
+    "RE1-TT": {
+      "cusum": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "iqr": {
+        "n": 125,
+        "early": 1,
+        "detected": 6,
+        "late_or_missed": 118,
+        "yield1": 0.048,
+        "yield3": 0.048,
+        "hit1": 1.0,
+        "median_delay": 31.5,
+        "p90_delay": 44.0
+      },
+      "multi": {
+        "n": 125,
+        "early": 86,
+        "detected": 34,
+        "late_or_missed": 5,
+        "yield1": 0.208,
+        "yield3": 0.224,
+        "hit1": 0.7647058823529411,
+        "median_delay": 24.0,
+        "p90_delay": 67.5
+      },
+      "one": {
+        "n": 125,
+        "early": 125,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peak": {
+        "n": 125,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 125,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 125,
+        "early": 84,
+        "detected": 37,
+        "late_or_missed": 4,
+        "yield1": 0.216,
+        "yield3": 0.248,
+        "hit1": 0.7297297297297297,
+        "median_delay": 24.0,
+        "p90_delay": 51.99999999999997
+      },
+      "static": {
+        "n": 125,
+        "early": 125,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    },
+    "RE2-OB": {
+      "cusum": {
+        "n": 90,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 90,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "iqr": {
+        "n": 90,
+        "early": 8,
+        "detected": 29,
+        "late_or_missed": 53,
+        "yield1": 0.3,
+        "yield3": 0.3111111111111111,
+        "hit1": 0.9310344827586207,
+        "median_delay": 24.0,
+        "p90_delay": 57.999999999999986
+      },
+      "multi": {
+        "n": 90,
+        "early": 1,
+        "detected": 67,
+        "late_or_missed": 22,
+        "yield1": 0.7,
+        "yield3": 0.7444444444444445,
+        "hit1": 0.9402985074626866,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "one": {
+        "n": 90,
+        "early": 22,
+        "detected": 58,
+        "late_or_missed": 10,
+        "yield1": 0.5222222222222223,
+        "yield3": 0.6111111111111112,
+        "hit1": 0.8103448275862069,
+        "median_delay": 29.0,
+        "p90_delay": 44.0
+      },
+      "peak": {
+        "n": 90,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 90,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 90,
+        "early": 5,
+        "detected": 72,
+        "late_or_missed": 13,
+        "yield1": 0.7222222222222222,
+        "yield3": 0.7888888888888889,
+        "hit1": 0.9027777777777778,
+        "median_delay": 24.0,
+        "p90_delay": 48.49999999999999
+      },
+      "static": {
+        "n": 90,
+        "early": 89,
+        "detected": 1,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 19.0,
+        "p90_delay": 19.0
+      }
+    },
+    "RE2-SS": {
+      "cusum": {
+        "n": 90,
+        "early": 4,
+        "detected": 4,
+        "late_or_missed": 82,
+        "yield1": 0.0,
+        "yield3": 0.022222222222222223,
+        "hit1": 0.0,
+        "median_delay": 66.5,
+        "p90_delay": 107.0
+      },
+      "iqr": {
+        "n": 90,
+        "early": 61,
+        "detected": 8,
+        "late_or_missed": 21,
+        "yield1": 0.08888888888888889,
+        "yield3": 0.08888888888888889,
+        "hit1": 1.0,
+        "median_delay": 21.5,
+        "p90_delay": 39.0
+      },
+      "multi": {
+        "n": 90,
+        "early": 1,
+        "detected": 62,
+        "late_or_missed": 27,
+        "yield1": 0.6666666666666666,
+        "yield3": 0.6888888888888889,
+        "hit1": 0.967741935483871,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "one": {
+        "n": 90,
+        "early": 0,
+        "detected": 58,
+        "late_or_missed": 32,
+        "yield1": 0.6333333333333333,
+        "yield3": 0.6444444444444445,
+        "hit1": 0.9827586206896551,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "peak": {
+        "n": 90,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 90,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 90,
+        "early": 1,
+        "detected": 62,
+        "late_or_missed": 27,
+        "yield1": 0.6777777777777778,
+        "yield3": 0.6888888888888889,
+        "hit1": 0.9838709677419355,
+        "median_delay": 24.0,
+        "p90_delay": 29.0
+      },
+      "static": {
+        "n": 90,
+        "early": 16,
+        "detected": 69,
+        "late_or_missed": 5,
+        "yield1": 0.5666666666666667,
+        "yield3": 0.6555555555555556,
+        "hit1": 0.7391304347826086,
+        "median_delay": 34.0,
+        "p90_delay": 54.0
+      }
+    },
+    "RE2-TT": {
+      "cusum": {
+        "n": 90,
+        "early": 6,
+        "detected": 13,
+        "late_or_missed": 71,
+        "yield1": 0.0,
+        "yield3": 0.022222222222222223,
+        "hit1": 0.0,
+        "median_delay": 69.0,
+        "p90_delay": 114.0
+      },
+      "iqr": {
+        "n": 90,
+        "early": 0,
+        "detected": 1,
+        "late_or_missed": 89,
+        "yield1": 0.011111111111111112,
+        "yield3": 0.011111111111111112,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 29.0
+      },
+      "multi": {
+        "n": 90,
+        "early": 76,
+        "detected": 11,
+        "late_or_missed": 3,
+        "yield1": 0.06666666666666667,
+        "yield3": 0.1,
+        "hit1": 0.5454545454545454,
+        "median_delay": 24.0,
+        "p90_delay": 59.0
+      },
+      "one": {
+        "n": 90,
+        "early": 81,
+        "detected": 8,
+        "late_or_missed": 1,
+        "yield1": 0.07777777777777778,
+        "yield3": 0.08888888888888889,
+        "hit1": 0.875,
+        "median_delay": 16.5,
+        "p90_delay": 35.5
+      },
+      "peak": {
+        "n": 90,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 90,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 90,
+        "early": 73,
+        "detected": 13,
+        "late_or_missed": 4,
+        "yield1": 0.08888888888888889,
+        "yield3": 0.13333333333333333,
+        "hit1": 0.6153846153846154,
+        "median_delay": 19.0,
+        "p90_delay": 55.000000000000014
+      },
+      "static": {
+        "n": 90,
+        "early": 90,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    },
+    "RE3-OB": {
+      "cusum": {
+        "n": 30,
+        "early": 16,
+        "detected": 2,
+        "late_or_missed": 12,
+        "yield1": 0.03333333333333333,
+        "yield3": 0.03333333333333333,
+        "hit1": 0.5,
+        "median_delay": 4.0,
+        "p90_delay": 4.0
+      },
+      "iqr": {
+        "n": 30,
+        "early": 17,
+        "detected": 0,
+        "late_or_missed": 13,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 30,
+        "early": 0,
+        "detected": 11,
+        "late_or_missed": 19,
+        "yield1": 0.36666666666666664,
+        "yield3": 0.36666666666666664,
+        "hit1": 1.0,
+        "median_delay": 39.0,
+        "p90_delay": 44.0
+      },
+      "one": {
+        "n": 30,
+        "early": 0,
+        "detected": 5,
+        "late_or_missed": 25,
+        "yield1": 0.16666666666666666,
+        "yield3": 0.16666666666666666,
+        "hit1": 1.0,
+        "median_delay": 39.0,
+        "p90_delay": 39.0
+      },
+      "peak": {
+        "n": 30,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 30,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 30,
+        "early": 0,
+        "detected": 11,
+        "late_or_missed": 19,
+        "yield1": 0.36666666666666664,
+        "yield3": 0.36666666666666664,
+        "hit1": 1.0,
+        "median_delay": 39.0,
+        "p90_delay": 49.0
+      },
+      "static": {
+        "n": 30,
+        "early": 0,
+        "detected": 9,
+        "late_or_missed": 21,
+        "yield1": 0.3,
+        "yield3": 0.3,
+        "hit1": 1.0,
+        "median_delay": 39.0,
+        "p90_delay": 46.0
+      }
+    },
+    "RE3-SS": {
+      "cusum": {
+        "n": 30,
+        "early": 2,
+        "detected": 6,
+        "late_or_missed": 22,
+        "yield1": 0.1,
+        "yield3": 0.13333333333333333,
+        "hit1": 0.5,
+        "median_delay": 21.5,
+        "p90_delay": 49.0
+      },
+      "iqr": {
+        "n": 30,
+        "early": 20,
+        "detected": 2,
+        "late_or_missed": 8,
+        "yield1": 0.06666666666666667,
+        "yield3": 0.06666666666666667,
+        "hit1": 1.0,
+        "median_delay": 41.5,
+        "p90_delay": 47.5
+      },
+      "multi": {
+        "n": 30,
+        "early": 0,
+        "detected": 30,
+        "late_or_missed": 0,
+        "yield1": 1.0,
+        "yield3": 1.0,
+        "hit1": 1.0,
+        "median_delay": 31.5,
+        "p90_delay": 34.0
+      },
+      "one": {
+        "n": 30,
+        "early": 1,
+        "detected": 24,
+        "late_or_missed": 5,
+        "yield1": 0.8,
+        "yield3": 0.8,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 34.0
+      },
+      "peak": {
+        "n": 30,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 30,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 30,
+        "early": 0,
+        "detected": 30,
+        "late_or_missed": 0,
+        "yield1": 1.0,
+        "yield3": 1.0,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "static": {
+        "n": 30,
+        "early": 11,
+        "detected": 14,
+        "late_or_missed": 5,
+        "yield1": 0.4666666666666667,
+        "yield3": 0.4666666666666667,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      }
+    },
+    "RE3-TT": {
+      "cusum": {
+        "n": 30,
+        "early": 25,
+        "detected": 1,
+        "late_or_missed": 4,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 54.0,
+        "p90_delay": 54.0
+      },
+      "iqr": {
+        "n": 30,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 30,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "one": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peak": {
+        "n": 30,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 30,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "static": {
+        "n": 30,
+        "early": 30,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      }
+    }
+  },
+  "fault": {
+    "cpu": {
+      "cusum": {
+        "n": 120,
+        "early": 7,
+        "detected": 3,
+        "late_or_missed": 110,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 104.0,
+        "p90_delay": 112.0
+      },
+      "iqr": {
+        "n": 120,
+        "early": 12,
+        "detected": 2,
+        "late_or_missed": 106,
+        "yield1": 0.016666666666666666,
+        "yield3": 0.016666666666666666,
+        "hit1": 1.0,
+        "median_delay": 26.5,
+        "p90_delay": 28.5
+      },
+      "multi": {
+        "n": 120,
+        "early": 35,
+        "detected": 59,
+        "late_or_missed": 26,
+        "yield1": 0.49166666666666664,
+        "yield3": 0.49166666666666664,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 39.0
+      },
+      "one": {
+        "n": 120,
+        "early": 43,
+        "detected": 41,
+        "late_or_missed": 36,
+        "yield1": 0.3333333333333333,
+        "yield3": 0.3416666666666667,
+        "hit1": 0.975609756097561,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "peak": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 120,
+        "early": 34,
+        "detected": 60,
+        "late_or_missed": 26,
+        "yield1": 0.5,
+        "yield3": 0.5,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "static": {
+        "n": 120,
+        "early": 56,
+        "detected": 28,
+        "late_or_missed": 36,
+        "yield1": 0.23333333333333334,
+        "yield3": 0.23333333333333334,
+        "hit1": 1.0,
+        "median_delay": 51.5,
+        "p90_delay": 64.0
+      }
+    },
+    "delay": {
+      "cusum": {
+        "n": 120,
+        "early": 0,
+        "detected": 2,
+        "late_or_missed": 118,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 89.0,
+        "p90_delay": 113.0
+      },
+      "iqr": {
+        "n": 120,
+        "early": 12,
+        "detected": 9,
+        "late_or_missed": 99,
+        "yield1": 0.075,
+        "yield3": 0.075,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 65.0
+      },
+      "multi": {
+        "n": 120,
+        "early": 22,
+        "detected": 37,
+        "late_or_missed": 61,
+        "yield1": 0.16666666666666666,
+        "yield3": 0.275,
+        "hit1": 0.5405405405405406,
+        "median_delay": 39.0,
+        "p90_delay": 55.99999999999999
+      },
+      "one": {
+        "n": 120,
+        "early": 42,
+        "detected": 28,
+        "late_or_missed": 50,
+        "yield1": 0.16666666666666666,
+        "yield3": 0.225,
+        "hit1": 0.7142857142857143,
+        "median_delay": 39.0,
+        "p90_delay": 49.0
+      },
+      "peak": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 120,
+        "early": 24,
+        "detected": 41,
+        "late_or_missed": 55,
+        "yield1": 0.20833333333333334,
+        "yield3": 0.325,
+        "hit1": 0.6097560975609756,
+        "median_delay": 34.0,
+        "p90_delay": 64.0
+      },
+      "static": {
+        "n": 120,
+        "early": 84,
+        "detected": 20,
+        "late_or_missed": 16,
+        "yield1": 0.008333333333333333,
+        "yield3": 0.11666666666666667,
+        "hit1": 0.05,
+        "median_delay": 39.0,
+        "p90_delay": 51.500000000000036
+      }
+    },
+    "disk": {
+      "cusum": {
+        "n": 120,
+        "early": 2,
+        "detected": 4,
+        "late_or_missed": 114,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 34.0,
+        "p90_delay": 62.00000000000001
+      },
+      "iqr": {
+        "n": 120,
+        "early": 16,
+        "detected": 15,
+        "late_or_missed": 89,
+        "yield1": 0.125,
+        "yield3": 0.125,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 32.0
+      },
+      "multi": {
+        "n": 120,
+        "early": 34,
+        "detected": 85,
+        "late_or_missed": 1,
+        "yield1": 0.7,
+        "yield3": 0.7,
+        "hit1": 0.9882352941176471,
+        "median_delay": 24.0,
+        "p90_delay": 42.00000000000004
+      },
+      "one": {
+        "n": 120,
+        "early": 54,
+        "detected": 50,
+        "late_or_missed": 16,
+        "yield1": 0.39166666666666666,
+        "yield3": 0.4166666666666667,
+        "hit1": 0.94,
+        "median_delay": 26.5,
+        "p90_delay": 44.0
+      },
+      "peak": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 120,
+        "early": 36,
+        "detected": 84,
+        "late_or_missed": 0,
+        "yield1": 0.6916666666666667,
+        "yield3": 0.6916666666666667,
+        "hit1": 0.9880952380952381,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "static": {
+        "n": 120,
+        "early": 83,
+        "detected": 23,
+        "late_or_missed": 14,
+        "yield1": 0.19166666666666668,
+        "yield3": 0.19166666666666668,
+        "hit1": 1.0,
+        "median_delay": 44.0,
+        "p90_delay": 67.0
+      }
+    },
+    "f1": {
+      "cusum": {
+        "n": 26,
+        "early": 10,
+        "detected": 3,
+        "late_or_missed": 13,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 14.0,
+        "p90_delay": 22.0
+      },
+      "iqr": {
+        "n": 26,
+        "early": 14,
+        "detected": 0,
+        "late_or_missed": 12,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 26,
+        "early": 7,
+        "detected": 14,
+        "late_or_missed": 5,
+        "yield1": 0.5384615384615384,
+        "yield3": 0.5384615384615384,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 37.50000000000001
+      },
+      "one": {
+        "n": 26,
+        "early": 7,
+        "detected": 9,
+        "late_or_missed": 10,
+        "yield1": 0.34615384615384615,
+        "yield3": 0.34615384615384615,
+        "hit1": 1.0,
+        "median_delay": 29.0,
+        "p90_delay": 34.0
+      },
+      "peak": {
+        "n": 26,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 26,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 26,
+        "early": 7,
+        "detected": 14,
+        "late_or_missed": 5,
+        "yield1": 0.5384615384615384,
+        "yield3": 0.5384615384615384,
+        "hit1": 1.0,
+        "median_delay": 31.5,
+        "p90_delay": 44.0
+      },
+      "static": {
+        "n": 26,
+        "early": 11,
+        "detected": 6,
+        "late_or_missed": 9,
+        "yield1": 0.23076923076923078,
+        "yield3": 0.23076923076923078,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      }
+    },
+    "f2": {
+      "cusum": {
+        "n": 13,
+        "early": 5,
+        "detected": 3,
+        "late_or_missed": 5,
+        "yield1": 0.15384615384615385,
+        "yield3": 0.15384615384615385,
+        "hit1": 0.6666666666666666,
+        "median_delay": 19.0,
+        "p90_delay": 47.0
+      },
+      "iqr": {
+        "n": 13,
+        "early": 6,
+        "detected": 0,
+        "late_or_missed": 7,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 13,
+        "early": 7,
+        "detected": 4,
+        "late_or_missed": 2,
+        "yield1": 0.3076923076923077,
+        "yield3": 0.3076923076923077,
+        "hit1": 1.0,
+        "median_delay": 36.5,
+        "p90_delay": 49.5
+      },
+      "one": {
+        "n": 13,
+        "early": 7,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peak": {
+        "n": 13,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 13,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 13,
+        "early": 7,
+        "detected": 4,
+        "late_or_missed": 2,
+        "yield1": 0.3076923076923077,
+        "yield3": 0.3076923076923077,
+        "hit1": 1.0,
+        "median_delay": 41.5,
+        "p90_delay": 47.5
+      },
+      "static": {
+        "n": 13,
+        "early": 7,
+        "detected": 3,
+        "late_or_missed": 3,
+        "yield1": 0.23076923076923078,
+        "yield3": 0.23076923076923078,
+        "hit1": 1.0,
+        "median_delay": 44.0,
+        "p90_delay": 52.0
+      }
+    },
+    "f3": {
+      "cusum": {
+        "n": 26,
+        "early": 11,
+        "detected": 2,
+        "late_or_missed": 13,
+        "yield1": 0.038461538461538464,
+        "yield3": 0.07692307692307693,
+        "hit1": 0.5,
+        "median_delay": 49.0,
+        "p90_delay": 65.0
+      },
+      "iqr": {
+        "n": 26,
+        "early": 11,
+        "detected": 1,
+        "late_or_missed": 14,
+        "yield1": 0.038461538461538464,
+        "yield3": 0.038461538461538464,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 34.0
+      },
+      "multi": {
+        "n": 26,
+        "early": 10,
+        "detected": 12,
+        "late_or_missed": 4,
+        "yield1": 0.46153846153846156,
+        "yield3": 0.46153846153846156,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "one": {
+        "n": 26,
+        "early": 10,
+        "detected": 11,
+        "late_or_missed": 5,
+        "yield1": 0.4230769230769231,
+        "yield3": 0.4230769230769231,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "peak": {
+        "n": 26,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 26,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 26,
+        "early": 10,
+        "detected": 12,
+        "late_or_missed": 4,
+        "yield1": 0.46153846153846156,
+        "yield3": 0.46153846153846156,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "static": {
+        "n": 26,
+        "early": 14,
+        "detected": 5,
+        "late_or_missed": 7,
+        "yield1": 0.19230769230769232,
+        "yield3": 0.19230769230769232,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 37.0
+      }
+    },
+    "f4": {
+      "cusum": {
+        "n": 19,
+        "early": 11,
+        "detected": 1,
+        "late_or_missed": 7,
+        "yield1": 0.05263157894736842,
+        "yield3": 0.05263157894736842,
+        "hit1": 1.0,
+        "median_delay": 4.0,
+        "p90_delay": 4.0
+      },
+      "iqr": {
+        "n": 19,
+        "early": 6,
+        "detected": 1,
+        "late_or_missed": 12,
+        "yield1": 0.05263157894736842,
+        "yield3": 0.05263157894736842,
+        "hit1": 1.0,
+        "median_delay": 49.0,
+        "p90_delay": 49.0
+      },
+      "multi": {
+        "n": 19,
+        "early": 6,
+        "detected": 11,
+        "late_or_missed": 2,
+        "yield1": 0.5789473684210527,
+        "yield3": 0.5789473684210527,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 34.0
+      },
+      "one": {
+        "n": 19,
+        "early": 7,
+        "detected": 9,
+        "late_or_missed": 3,
+        "yield1": 0.47368421052631576,
+        "yield3": 0.47368421052631576,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 35.0
+      },
+      "peak": {
+        "n": 19,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 19,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 19,
+        "early": 6,
+        "detected": 11,
+        "late_or_missed": 2,
+        "yield1": 0.5789473684210527,
+        "yield3": 0.5789473684210527,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 39.0
+      },
+      "static": {
+        "n": 19,
+        "early": 9,
+        "detected": 7,
+        "late_or_missed": 3,
+        "yield1": 0.3684210526315789,
+        "yield3": 0.3684210526315789,
+        "hit1": 1.0,
+        "median_delay": 34.0,
+        "p90_delay": 41.0
+      }
+    },
+    "f5": {
+      "cusum": {
+        "n": 6,
+        "early": 6,
+        "detected": 0,
+        "late_or_missed": 0,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "iqr": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "multi": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "one": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peak": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 6,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 6,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "static": {
+        "n": 6,
+        "early": 0,
+        "detected": 2,
+        "late_or_missed": 4,
+        "yield1": 0.3333333333333333,
+        "yield3": 0.3333333333333333,
+        "hit1": 1.0,
+        "median_delay": 39.0,
+        "p90_delay": 43.0
+      }
+    },
+    "loss": {
+      "cusum": {
+        "n": 120,
+        "early": 1,
+        "detected": 2,
+        "late_or_missed": 117,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": 0.0,
+        "median_delay": 86.5,
+        "p90_delay": 108.5
+      },
+      "iqr": {
+        "n": 120,
+        "early": 10,
+        "detected": 6,
+        "late_or_missed": 104,
+        "yield1": 0.041666666666666664,
+        "yield3": 0.05,
+        "hit1": 0.8333333333333334,
+        "median_delay": 51.5,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 120,
+        "early": 29,
+        "detected": 19,
+        "late_or_missed": 72,
+        "yield1": 0.06666666666666667,
+        "yield3": 0.125,
+        "hit1": 0.42105263157894735,
+        "median_delay": 54.0,
+        "p90_delay": 85.0
+      },
+      "one": {
+        "n": 120,
+        "early": 41,
+        "detected": 15,
+        "late_or_missed": 64,
+        "yield1": 0.03333333333333333,
+        "yield3": 0.08333333333333333,
+        "hit1": 0.26666666666666666,
+        "median_delay": 34.0,
+        "p90_delay": 44.0
+      },
+      "peak": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 120,
+        "early": 27,
+        "detected": 25,
+        "late_or_missed": 68,
+        "yield1": 0.125,
+        "yield3": 0.18333333333333332,
+        "hit1": 0.6,
+        "median_delay": 39.0,
+        "p90_delay": 75.00000000000001
+      },
+      "static": {
+        "n": 120,
+        "early": 81,
+        "detected": 11,
+        "late_or_missed": 28,
+        "yield1": 0.016666666666666666,
+        "yield3": 0.05,
+        "hit1": 0.18181818181818182,
+        "median_delay": 49.0,
+        "p90_delay": 59.0
+      }
+    },
+    "mem": {
+      "cusum": {
+        "n": 120,
+        "early": 1,
+        "detected": 4,
+        "late_or_missed": 115,
+        "yield1": 0.0,
+        "yield3": 0.016666666666666666,
+        "hit1": 0.0,
+        "median_delay": 66.5,
+        "p90_delay": 76.0
+      },
+      "iqr": {
+        "n": 120,
+        "early": 11,
+        "detected": 31,
+        "late_or_missed": 78,
+        "yield1": 0.25,
+        "yield3": 0.25,
+        "hit1": 0.967741935483871,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 120,
+        "early": 30,
+        "detected": 64,
+        "late_or_missed": 26,
+        "yield1": 0.5166666666666667,
+        "yield3": 0.5166666666666667,
+        "hit1": 0.96875,
+        "median_delay": 24.0,
+        "p90_delay": 29.0
+      },
+      "one": {
+        "n": 120,
+        "early": 41,
+        "detected": 52,
+        "late_or_missed": 27,
+        "yield1": 0.425,
+        "yield3": 0.43333333333333335,
+        "hit1": 0.9807692307692307,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "peak": {
+        "n": 120,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 120,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 120,
+        "early": 31,
+        "detected": 63,
+        "late_or_missed": 26,
+        "yield1": 0.5083333333333333,
+        "yield3": 0.5083333333333333,
+        "hit1": 0.9682539682539683,
+        "median_delay": 24.0,
+        "p90_delay": 29.0
+      },
+      "static": {
+        "n": 120,
+        "early": 56,
+        "detected": 39,
+        "late_or_missed": 25,
+        "yield1": 0.325,
+        "yield3": 0.325,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 39.0
+      }
+    },
+    "socket": {
+      "cusum": {
+        "n": 45,
+        "early": 1,
+        "detected": 4,
+        "late_or_missed": 40,
+        "yield1": 0.0,
+        "yield3": 0.044444444444444446,
+        "hit1": 0.0,
+        "median_delay": 76.5,
+        "p90_delay": 117.5
+      },
+      "iqr": {
+        "n": 45,
+        "early": 9,
+        "detected": 2,
+        "late_or_missed": 34,
+        "yield1": 0.044444444444444446,
+        "yield3": 0.044444444444444446,
+        "hit1": 1.0,
+        "median_delay": 19.0,
+        "p90_delay": 23.0
+      },
+      "multi": {
+        "n": 45,
+        "early": 14,
+        "detected": 30,
+        "late_or_missed": 1,
+        "yield1": 0.6666666666666666,
+        "yield3": 0.6666666666666666,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 29.0
+      },
+      "one": {
+        "n": 45,
+        "early": 15,
+        "detected": 28,
+        "late_or_missed": 2,
+        "yield1": 0.6222222222222222,
+        "yield3": 0.6222222222222222,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 34.0
+      },
+      "peak": {
+        "n": 45,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 45,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 45,
+        "early": 12,
+        "detected": 33,
+        "late_or_missed": 0,
+        "yield1": 0.7333333333333333,
+        "yield3": 0.7333333333333333,
+        "hit1": 1.0,
+        "median_delay": 24.0,
+        "p90_delay": 29.0
+      },
+      "static": {
+        "n": 45,
+        "early": 35,
+        "detected": 10,
+        "late_or_missed": 0,
+        "yield1": 0.2,
+        "yield3": 0.2222222222222222,
+        "hit1": 0.9,
+        "median_delay": 39.0,
+        "p90_delay": 39.5
+      }
+    }
+  },
+  "folds": {
+    "ob": {
+      "train": 369,
+      "cal": 121,
+      "test": 245,
+      "n_train_family": 95,
+      "n_cal_family": 32,
+      "thresholds": {
+        "0.05": {
+          "static": 0.9074754750613219,
+          "one": 0.9650465624469404,
+          "multi": 0.9560590905725629,
+          "peer": 0.9638918837216578,
+          "iqr": 161999.15840356163,
+          "cusum": 5504.0,
+          "peak": 10000.0
+        },
+        "0.1": {
+          "static": 0.8139689411649577,
+          "one": 0.9440758595026771,
+          "multi": 0.9397416811038152,
+          "peer": 0.9454878324615568,
+          "iqr": 31999.127754161666,
+          "cusum": 4900.499999999999,
+          "peak": 10000.0
+        },
+        "0.2": {
+          "static": 0.7722609826059511,
+          "one": 0.9162178896700198,
+          "multi": 0.8994219691179155,
+          "peer": 0.9170340318425635,
+          "iqr": 1196.64,
+          "cusum": 3168.0,
+          "peak": 10000.0
+        }
+      }
+    },
+    "ss": {
+      "train": 369,
+      "cal": 121,
+      "test": 245,
+      "n_train_family": 96,
+      "n_cal_family": 32,
+      "thresholds": {
+        "0.05": {
+          "static": 0.8155931500805322,
+          "one": 0.9515106233563925,
+          "multi": 0.9603605594479139,
+          "peer": 0.9744218753383582,
+          "iqr": 30688.54424215179,
+          "cusum": 6138.0,
+          "peak": 10000.0
+        },
+        "0.1": {
+          "static": 0.7605555329245796,
+          "one": 0.9420575832028644,
+          "multi": 0.9363683898409414,
+          "peer": 0.9411764209993345,
+          "iqr": 22721.384733416904,
+          "cusum": 4999.5,
+          "peak": 10000.0
+        },
+        "0.2": {
+          "static": 0.6661031087330644,
+          "one": 0.9051828509225532,
+          "multi": 0.9117022634955448,
+          "peer": 0.9028088324172283,
+          "iqr": 1196.64,
+          "cusum": 2757.0,
+          "peak": 10000.0
+        }
+      }
+    },
+    "tt": {
+      "train": 370,
+      "cal": 120,
+      "test": 245,
+      "n_train_family": 97,
+      "n_cal_family": 32,
+      "thresholds": {
+        "0.05": {
+          "static": 0.7667648694750396,
+          "one": 0.840172263052683,
+          "multi": 0.8672632292853967,
+          "peer": 0.8837022762165583,
+          "iqr": 161999.15840356163,
+          "cusum": 4999.5,
+          "peak": 10000.0
+        },
+        "0.1": {
+          "static": 0.6646168309886942,
+          "one": 0.7508910746353653,
+          "multi": 0.7656059625946725,
+          "peer": 0.7982254166810212,
+          "iqr": 33797.122312154796,
+          "cusum": 4423.684390298086,
+          "peak": 10000.0
+        },
+        "0.2": {
+          "static": 0.4500242450266568,
+          "one": 0.6174526406549243,
+          "multi": 0.6206573866086844,
+          "peer": 0.6478915822791242,
+          "iqr": 29257.83947236838,
+          "cusum": 1705.589286886696,
+          "peak": 10000.0
+        }
+      }
+    }
+  },
+  "window": {
+    "known": {
+      "baro-score": {
+        "n": 735,
+        "top1": 0.7755102040816326,
+        "top3": 0.9591836734693877
+      },
+      "multi": {
+        "n": 735,
+        "top1": 0.7863945578231293,
+        "top3": 0.9414965986394558
+      },
+      "n-sigma": {
+        "n": 735,
+        "top1": 0.7986394557823129,
+        "top3": 0.9700680272108844
+      },
+      "one": {
+        "n": 735,
+        "top1": 0.7428571428571429,
+        "top3": 0.9238095238095239
+      },
+      "peer": {
+        "n": 735,
+        "top1": 0.819047619047619,
+        "top3": 0.9496598639455782
+      },
+      "static": {
+        "n": 735,
+        "top1": 0.4816326530612245,
+        "top3": 0.7619047619047619
+      }
+    },
+    "shared": {
+      "baro-score": {
+        "n": 347,
+        "top1": 0.7723342939481268,
+        "top3": 0.9740634005763689
+      },
+      "multi": {
+        "n": 347,
+        "top1": 0.9193083573487032,
+        "top3": 0.9827089337175793
+      },
+      "n-sigma": {
+        "n": 347,
+        "top1": 0.8242074927953891,
+        "top3": 0.9567723342939481
+      },
+      "one": {
+        "n": 347,
+        "top1": 0.9048991354466859,
+        "top3": 0.9711815561959655
+      },
+      "peer": {
+        "n": 347,
+        "top1": 0.9164265129682997,
+        "top3": 0.9769452449567724
+      },
+      "static": {
+        "n": 347,
+        "top1": 0.3804034582132565,
+        "top3": 0.7406340057636888
+      }
+    }
+  },
+  "sensitivity": {
+    "0.05": {
+      "cusum": {
+        "n": 735,
+        "early": 28,
+        "detected": 30,
+        "late_or_missed": 677,
+        "yield1": 0.010884353741496598,
+        "yield3": 0.014965986394557823,
+        "hit1": 0.26666666666666666,
+        "median_delay": 59.0,
+        "p90_delay": 109.5
+      },
+      "iqr": {
+        "n": 735,
+        "early": 59,
+        "detected": 55,
+        "late_or_missed": 621,
+        "yield1": 0.06938775510204082,
+        "yield3": 0.07346938775510205,
+        "hit1": 0.9272727272727272,
+        "median_delay": 29.0,
+        "p90_delay": 64.0
+      },
+      "multi": {
+        "n": 735,
+        "early": 166,
+        "detected": 318,
+        "late_or_missed": 251,
+        "yield1": 0.4013605442176871,
+        "yield3": 0.4231292517006803,
+        "hit1": 0.9276729559748428,
+        "median_delay": 29.0,
+        "p90_delay": 45.50000000000006
+      },
+      "one": {
+        "n": 735,
+        "early": 239,
+        "detected": 236,
+        "late_or_missed": 260,
+        "yield1": 0.2857142857142857,
+        "yield3": 0.31700680272108844,
+        "hit1": 0.8898305084745762,
+        "median_delay": 29.0,
+        "p90_delay": 54.0
+      },
+      "peak": {
+        "n": 735,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 735,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 735,
+        "early": 162,
+        "detected": 302,
+        "late_or_missed": 271,
+        "yield1": 0.38639455782312926,
+        "yield3": 0.40272108843537413,
+        "hit1": 0.9403973509933775,
+        "median_delay": 29.0,
+        "p90_delay": 49.0
+      },
+      "static": {
+        "n": 735,
+        "early": 429,
+        "detected": 145,
+        "late_or_missed": 161,
+        "yield1": 0.15782312925170067,
+        "yield3": 0.18231292517006803,
+        "hit1": 0.8,
+        "median_delay": 39.0,
+        "p90_delay": 64.0
+      }
+    },
+    "0.2": {
+      "cusum": {
+        "n": 735,
+        "early": 142,
+        "detected": 37,
+        "late_or_missed": 556,
+        "yield1": 0.004081632653061225,
+        "yield3": 0.02040816326530612,
+        "hit1": 0.08108108108108109,
+        "median_delay": 64.0,
+        "p90_delay": 116.0
+      },
+      "iqr": {
+        "n": 735,
+        "early": 185,
+        "detected": 168,
+        "late_or_missed": 382,
+        "yield1": 0.20816326530612245,
+        "yield3": 0.22857142857142856,
+        "hit1": 0.9107142857142857,
+        "median_delay": 29.0,
+        "p90_delay": 54.0
+      },
+      "multi": {
+        "n": 735,
+        "early": 228,
+        "detected": 333,
+        "late_or_missed": 174,
+        "yield1": 0.3986394557823129,
+        "yield3": 0.4448979591836735,
+        "hit1": 0.8798798798798799,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "one": {
+        "n": 735,
+        "early": 302,
+        "detected": 251,
+        "late_or_missed": 182,
+        "yield1": 0.3034013605442177,
+        "yield3": 0.3360544217687075,
+        "hit1": 0.8884462151394422,
+        "median_delay": 24.0,
+        "p90_delay": 39.0
+      },
+      "peak": {
+        "n": 735,
+        "early": 0,
+        "detected": 0,
+        "late_or_missed": 735,
+        "yield1": 0.0,
+        "yield3": 0.0,
+        "hit1": null,
+        "median_delay": null,
+        "p90_delay": null
+      },
+      "peer": {
+        "n": 735,
+        "early": 235,
+        "detected": 346,
+        "late_or_missed": 154,
+        "yield1": 0.4122448979591837,
+        "yield3": 0.45850340136054424,
+        "hit1": 0.8757225433526011,
+        "median_delay": 24.0,
+        "p90_delay": 44.0
+      },
+      "static": {
+        "n": 735,
+        "early": 453,
+        "detected": 143,
+        "late_or_missed": 139,
+        "yield1": 0.15510204081632653,
+        "yield3": 0.18095238095238095,
+        "hit1": 0.7972027972027972,
+        "median_delay": 39.0,
+        "p90_delay": 57.999999999999986
+      }
+    }
+  }
+}

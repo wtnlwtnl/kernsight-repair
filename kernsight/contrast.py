@@ -3,10 +3,11 @@
 Rows correspond to the time a decision can be issued. No full-stream
 standardization, backward filling, or boundary labels are used.
 """
+
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -22,7 +23,10 @@ class Contrasts:
 
 
 def contrast(
-    values: ArrayLike, *, history: int = 36, horizons: Sequence[int] = (1, 3, 6),
+    values: ArrayLike,
+    *,
+    history: int = 36,
+    horizons: Sequence[int] = (1, 3, 6),
     floor: float = 0.005,
 ) -> Contrasts:
     """Compare each trailing interval with its own disjoint, preceding history.
@@ -41,11 +45,12 @@ def contrast(
         x = pd.DataFrame(x).replace([np.inf, -np.inf], np.nan).ffill().to_numpy()
     finite = np.isfinite(x)
     x = np.where(finite, x, 0.0)
+
     # Prefix arrays keep the cost independent of history length.
     def prefix(a):
         return np.vstack([np.zeros((1, a.shape[1])), np.cumsum(a, axis=0, dtype=np.float64)])
 
-    sums, squares, counts = prefix(x), prefix(x*x), prefix(finite)
+    sums, squares, counts = prefix(x), prefix(x * x), prefix(finite)
     right = np.arange(len(x)) + 1
     shifts = []
     for h in horizons:
@@ -61,8 +66,12 @@ def contrast(
         shifts.append(np.where((n0 >= 2) & (n1 == h), np.clip(z, -1e4, 1e4), 0))
     z = np.stack(shifts, axis=2)
     stable = np.maximum(0, z.min(axis=-1)) + np.minimum(0, z.max(axis=-1))
-    return Contrasts(z.astype('f'), stable.astype('f'), np.abs(z).max(axis=-1).astype('f'),
-                     (z[...,0] - z[...,-1]).astype('f'))
+    return Contrasts(
+        z.astype("f"),
+        stable.astype("f"),
+        np.abs(z).max(axis=-1).astype("f"),
+        (z[..., 0] - z[..., -1]).astype("f"),
+    )
 
 
 def log_signed(x: NDArray) -> NDArray:
@@ -76,7 +85,9 @@ def consecutive(scores: ArrayLike, width: int) -> NDArray:
         raise ValueError("Expected a vector and a positive width")
     if len(y) < width:
         return np.full(y.shape, -np.inf)
-    return np.r_[np.full(width-1, -np.inf), np.lib.stride_tricks.sliding_window_view(y, width).min(1)]
+    return np.r_[
+        np.full(width - 1, -np.inf), np.lib.stride_tricks.sliding_window_view(y, width).min(1)
+    ]
 
 
 def prefix_threshold(maxima: ArrayLike, alpha: float) -> float:
@@ -88,22 +99,24 @@ def prefix_threshold(maxima: ArrayLike, alpha: float) -> float:
     scores = np.asarray(maxima, dtype=float)
     if not 0 < alpha < 1 or scores.ndim != 1 or not np.isfinite(scores).all():
         raise ValueError("Invalid calibration scores or alpha")
-    rank = int(np.ceil((len(scores)+1)*(1-alpha)))
+    rank = int(np.ceil((len(scores) + 1) * (1 - alpha)))
     if rank > len(scores):
-        return float('inf')
-    return float(np.partition(scores, rank-1)[rank-1])
+        return float("inf")
+    return float(np.partition(scores, rank - 1)[rank - 1])
 
 
 def signed_cusum(values: ArrayLike, warm: int, drift: float = 0.5) -> NDArray:
     """Two-sided Page CUSUM with fixed reference location and scale."""
-    x=np.asarray(values, dtype=float)
-    if x.ndim!=2 or not 2 <= warm <= len(x) or not np.isfinite(x).all():
+    x = np.asarray(values, dtype=float)
+    if x.ndim != 2 or not 2 <= warm <= len(x) or not np.isfinite(x).all():
         raise ValueError("Invalid CUSUM input")
-    mean=x[:warm].mean(0)
-    scale=np.maximum(x[:warm].std(0)+0.005*np.abs(mean),1e-8)
-    z=np.clip((x-mean)/scale,-50,50)
-    out=np.zeros_like(z)
-    for side in (-1,1):
-        cumul=np.cumsum(side*z[warm:]-drift,axis=0)
-        out[warm:]=np.maximum(out[warm:],cumul-np.minimum(0,np.minimum.accumulate(cumul,axis=0)))
+    mean = x[:warm].mean(0)
+    scale = np.maximum(x[:warm].std(0) + 0.005 * np.abs(mean), 1e-8)
+    z = np.clip((x - mean) / scale, -50, 50)
+    out = np.zeros_like(z)
+    for side in (-1, 1):
+        cumul = np.cumsum(side * z[warm:] - drift, axis=0)
+        out[warm:] = np.maximum(
+            out[warm:], cumul - np.minimum(0, np.minimum.accumulate(cumul, axis=0))
+        )
     return out
