@@ -57,3 +57,37 @@ request. The ranker is blind to the switch location. Report the number
 of early alerts, timely alerts, held minimal actions, excessive, late
 and invalid actions and required observations. Do not replace the
 original detector with a winner from this replay.
+
+## Results and interpretation
+
+[Complete comparisons](../results/monitors/forecast.json). The table
+holds the first trigger fixed and gives the direct methods their saved
+budget. Each cell contains the number of minimal actions, excessive
+actions and misses on the 20-request assessment, then executions.
+Controls had no retained actions.
+
+|Nomination|Mixed, per stage (336)|Mixed, job (336)|Linked, job (288)|
+|---|---|---|---|
+|Pilot|187 / 1 / 2 · 17,060|234 / 0 / 1 · 18,738|42 / 0 / 3 · 6,308|
+|First|113 / 0 / 2 · 11,062|217 / 0 / 1 · 14,950|38 / 0 / 5 · 4,636|
+|Threshold|199 / 1 / 3 · 15,964|145 / 1 / 0 · 15,024|34 / 0 / 5 · 4,540|
+|Substitute|186 / 1 / 3 · 14,808|220 / 1 / 1 · 14,980|32 / 0 / 4 · 4,462|
+|Hybrid|197 / 1 / 3 · 16,118|229 / 1 / 1 · 16,085|35 / 0 / 4 · 4,880|
+
+In the mixed jobs, threshold gains 21 minimal actions over the pilot
+and loses nine at the local contract. On the job contract it gains
+five and loses 94. Repeating with the exact same confirmation blocks
+as the pilot still yields 196 local and 144 job-level minimal outcomes.
+Leaving out one of the eight historical edits at a time preserves the
+two directions, an increase of 5–12 or a decrease of 51–59. At the
+95th-percentile CUSUM trigger the local comparison is 186 versus 179
+and the job comparison 143 versus 234. The hybrid matches 234 there,
+including six different successes in either direction.
+
+The first alarm can be an efficient selector if the rule used to
+choose workers is close to the contract. A threshold on individual
+health tends to include unnecessary work when only total latency
+matters. It is also unreliable if a repair can shift time to another
+stage. Linked jobs favor testing, but first alone recovered 38 versus
+42 and omitting a workload family could overturn that difference.
+These comparisons motivate a new experiment with unseen requests.

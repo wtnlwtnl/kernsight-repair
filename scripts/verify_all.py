@@ -341,6 +341,7 @@ def main():
         ("compare_sets", "--out", root / "mixed", "--verify"),
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),
+        ("forecast_study", "--root", root, "--verify"),
         ("propagation_audit", "--root", root, "--verify"),
         ("clock_study", "--root", root, "--verify"),
         ("paired_study", "--root", root),
