@@ -172,3 +172,59 @@ For an offline decision check use
 the main environment. If interrupted, `--resume` keeps completed intervals
 and reruns only incomplete ones. Record interruptions and environment
 changes with any timings.
+
+## Observed outcomes
+
+[Jump-level decisions](../results/django/django.json) and [raw matched
+observations](../results/django/django.json.gz) are archived with the code.
+The original sources and endpoint measurements have been checked separately
+against the pinned archives. The run completed all 45 exposures in 436 s on
+one pinned CPU. It shared a host with other work on different cores. There
+were 8,516 observations, including warmup, monitoring and the curves. The
+109,601,213 inner calls are repeated invocations inside observations.
+
+| Unit | Total | Timely first alarm | Code only meets the target on more than half the 20 unused blocks | Count only | Neither |
+|---|---:|---:|---:|---:|---:|
+| Published jump | 45 | 15 | 7 | 2 | 36 |
+| Distinct interval and timing method | 36 | 11 | 3 | 2 | 31 |
+
+The last three columns give the empirical minimal explanations, even if
+the detector did not fire. Every repeated exposure agreed on that label in
+this run. For alarm counts, a grouped case is positive if any exposure had
+a timely alarm. Three other exposures had a premature alarm. The detector
+and 20% restoration margin are deliberately insensitive to many publicly
+reported small changes. Do not call the 36 exposures without a qualifying
+restoration false alerts.
+
+* The joint procedure nominated nine choices and confirmed six. All six
+  met the strong assessment criterion. Five were code restorations.
+  Four of those were the two form rendering methods in 78380 on multiple
+  platforms. Their old markup differed on two of the 23 checks, which
+  vetoed all four. A markup difference need not be a defect. We checked
+  the exact string because a substitution changes observable output.
+* The remaining code choice was SelectDateWidget at 85099. The median
+  time per method invocation on unused blocks fell from 641 to 331 µs.
+  The code-only action met both conditions on 18/20 and the count-only
+  action on 0/20. It passed the 23 probes. The probes use a date widget
+  with a simple configuration and cannot show that all the new choice
+  formats are supported by the previous library.
+* The invalid form case in 98569 was the only confirmed change to the
+  measurement. At one call per sample neither version regained the old
+  target by changing code. The old count on installed code met it on
+  20/20. In a separate curve the installed median fell from 19.29 µs
+  at one invocation to 0.104 µs at 16,384. Corresponding previous-version
+  medians were 19.13 and 0.103 µs. The valid form case had a similar
+  curve but only 14/20 later count-only hits. The original decision
+  rejected that nomination in confirmation. The two curves use separate
+  randomized runs, not pooled points from the factorial sample.
+* Treating the previous release and measurement as one bundle confirmed
+  six actions, four with avoidable scope under the 20-block comparison.
+  The code-only policy confirmed the same five code choices as the joint
+  policy and cost 232 instead of 340 timing observations. The extra
+  contrast supports a measurement explanation, without a gain in the
+  number of code candidates. Neither policy resolved all incidents.
+
+The sharp fitted jump is an example of harmful ambiguity. A much cheaper
+per-call number under repeated access to one object does not make a fresh
+validation faster. Compare repeated access with repeated access and fresh
+calls with fresh calls before attributing such a slowdown to the library.

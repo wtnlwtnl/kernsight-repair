@@ -21,6 +21,7 @@ REPLAY = {
     "published": "published_timings",
     "packages": "replay_packages",
     "history": "replay_history",
+    "django": "django_trial",
 }
 
 

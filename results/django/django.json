@@ -1,0 +1,5071 @@
+{
+  "summary": {
+    "jumps": 45,
+    "intervals": 15,
+    "tests": 23,
+    "unique": 36,
+    "executed": 45,
+    "number_changed": 34,
+    "driver_changed": 0,
+    "observations": 8516,
+    "calls": 109601213,
+    "early": 3,
+    "eligible": 15,
+    "eligible_unique": 11,
+    "agreement": 343,
+    "panels_passed": 14,
+    "assessment": {
+      "none": 36,
+      "code": 7,
+      "count": 2
+    },
+    "assessment_unique": {
+      "none": 31,
+      "code": 3,
+      "count": 2
+    },
+    "code_at_old": 7,
+    "methods": {
+      "joint": {
+        "nominee": {
+          "none": 36,
+          "count": 3,
+          "code": 6
+        },
+        "confirmed": {
+          "none": 39,
+          "code": 5,
+          "count": 1
+        },
+        "retained": {
+          "none": 43,
+          "code": 1,
+          "count": 1
+        },
+        "veto": 4,
+        "minimal": 6,
+        "strong_minimal": 6,
+        "excess": 0,
+        "late": 0,
+        "executions": 340,
+        "code_candidates": 1
+      },
+      "code": {
+        "nominee": {
+          "none": 39,
+          "code": 6
+        },
+        "confirmed": {
+          "none": 40,
+          "code": 5
+        },
+        "retained": {
+          "none": 44,
+          "code": 1
+        },
+        "veto": 4,
+        "minimal": 5,
+        "strong_minimal": 5,
+        "excess": 0,
+        "late": 0,
+        "executions": 232,
+        "code_candidates": 1
+      },
+      "bundle": {
+        "nominee": {
+          "none": 37,
+          "code": 3,
+          "both": 5
+        },
+        "confirmed": {
+          "none": 39,
+          "code": 2,
+          "both": 4
+        },
+        "retained": {
+          "none": 43,
+          "both": 2
+        },
+        "veto": 4,
+        "minimal": 2,
+        "strong_minimal": 2,
+        "excess": 4,
+        "late": 0,
+        "executions": 268,
+        "code_candidates": 0
+      }
+    }
+  },
+  "groups": [
+    {
+      "revision_hi": 75096,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_validate",
+      "jumps": [
+        0
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 78093,
+      "test": "form_benchmarks.form_clean.benchmark.FormClean.time_form_clean",
+      "jumps": [
+        1
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 78380,
+      "test": "form_benchmarks.form_clean.benchmark.FormClean.time_form_clean",
+      "jumps": [
+        2
+      ],
+      "eligible": 1,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 78380,
+      "test": "form_benchmarks.form_render.benchmark.FormRender.time_large_form_render",
+      "jumps": [
+        3,
+        4,
+        5
+      ],
+      "eligible": 3,
+      "evidence": [
+        "code"
+      ],
+      "confirmed": [
+        "code",
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 78380,
+      "test": "form_benchmarks.form_render.benchmark.FormRender.time_small_form_render",
+      "jumps": [
+        6,
+        7,
+        8
+      ],
+      "eligible": 2,
+      "evidence": [
+        "code"
+      ],
+      "confirmed": [
+        "code",
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 78380,
+      "test": "form_benchmarks.select_date_widget.benchmark.DateWidget.time_selectdatewidget",
+      "jumps": [
+        9,
+        10
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 79582,
+      "test": "template_benchmarks.template_compilation.benchmark.TemplateCompile.time_template_compile",
+      "jumps": [
+        11
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80620,
+      "test": "query_benchmarks.query_exists.benchmark.QueryExists.time_query_exists",
+      "jumps": [
+        12
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80620,
+      "test": "query_benchmarks.query_get.benchmark.QueryGet.time_query_get",
+      "jumps": [
+        13
+      ],
+      "eligible": 1,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "model_benchmarks.model_delete.benchmark.ModelDelete.time_delete",
+      "jumps": [
+        14,
+        15,
+        16
+      ],
+      "eligible": 2,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "model_benchmarks.model_save_existing.benchmark.SaveExisting.time_save_existing",
+      "jumps": [
+        17
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "model_benchmarks.model_save_new.benchmark.SaveNew.time_save_new",
+      "jumps": [
+        18,
+        19
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_aggregate.benchmark.QueryAggr.time_aggregate",
+      "jumps": [
+        20
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_count.benchmark.QueryCount.time_query_count",
+      "jumps": [
+        21
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_exists.benchmark.QueryExists.time_query_exists",
+      "jumps": [
+        22
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_filter.benchmark.QueryFilter.time_query_filter",
+      "jumps": [
+        23,
+        24
+      ],
+      "eligible": 1,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_get_or_create.benchmark.QueryGetOrCreate.time_query_get_or_create",
+      "jumps": [
+        25
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_order_by.benchmark.QueryOrderBy.time_query_order_by",
+      "jumps": [
+        26
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 80761,
+      "test": "query_benchmarks.query_values.benchmark.QueryValues.time_query_values",
+      "jumps": [
+        27
+      ],
+      "eligible": 1,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 81630,
+      "test": "query_benchmarks.query_delete.benchmark.QueryDelete.time_query_delete",
+      "jumps": [
+        28
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 81788,
+      "test": "query_benchmarks.query_none.benchmark.QueryNone.time_query_none",
+      "jumps": [
+        29
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 82403,
+      "test": "query_benchmarks.query_count.benchmark.QueryCount.time_query_count",
+      "jumps": [
+        30
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 85099,
+      "test": "form_benchmarks.select_date_widget.benchmark.DateWidget.time_selectdatewidget",
+      "jumps": [
+        31
+      ],
+      "eligible": 1,
+      "evidence": [
+        "code"
+      ],
+      "confirmed": [
+        "code"
+      ]
+    },
+    {
+      "revision_hi": 88177,
+      "test": "query_benchmarks.query_none.benchmark.QueryNone.time_query_none",
+      "jumps": [
+        32
+      ],
+      "eligible": 1,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "data_struct_benchmarks.multi_value_dict.benchmark.MultiValueDictBench.time_multi_value_dict",
+      "jumps": [
+        33
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "form_benchmarks.form_clean.benchmark.FormClean.time_form_clean",
+      "jumps": [
+        34
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_invalid",
+      "jumps": [
+        35
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_validate",
+      "jumps": [
+        36
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "query_benchmarks.query_none.benchmark.QueryNone.time_query_none",
+      "jumps": [
+        37
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 89949,
+      "test": "url_benchmarks.url_resolve.benchmark.UrlResolve.time_resolve",
+      "jumps": [
+        38
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 97834,
+      "test": "query_benchmarks.query_none.benchmark.QueryNone.time_query_none",
+      "jumps": [
+        39
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 98320,
+      "test": "form_benchmarks.form_create.benchmark.FormCreate.time_form_create",
+      "jumps": [
+        40
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 98320,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_invalid",
+      "jumps": [
+        41
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 98320,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_validate",
+      "jumps": [
+        42
+      ],
+      "eligible": 0,
+      "evidence": [
+        "none"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    },
+    {
+      "revision_hi": 98569,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_invalid",
+      "jumps": [
+        43
+      ],
+      "eligible": 1,
+      "evidence": [
+        "count"
+      ],
+      "confirmed": [
+        "count"
+      ]
+    },
+    {
+      "revision_hi": 98569,
+      "test": "form_benchmarks.form_validate.benchmark.FormValidate.time_form_validate",
+      "jumps": [
+        44
+      ],
+      "eligible": 1,
+      "evidence": [
+        "count"
+      ],
+      "confirmed": [
+        "none"
+      ]
+    }
+  ],
+  "panels": {
+    "80620": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "81788": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "78093": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "81630": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "85099": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "75096": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "82403": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "88177": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "97834": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "80761": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "79582": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "78380": {
+      "compatible": false,
+      "different": [
+        "form_benchmarks.form_render.benchmark.FormRender.time_large_form_render",
+        "form_benchmarks.form_render.benchmark.FormRender.time_small_form_render"
+      ],
+      "missing": [],
+      "agree": 21
+    },
+    "98320": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "98569": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    },
+    "89949": {
+      "compatible": true,
+      "different": [],
+      "missing": [],
+      "agree": 23
+    }
+  },
+  "records": [
+    {
+      "index": 0,
+      "revision_hi": 75096,
+      "method": "time_form_validate",
+      "number_before": 35588,
+      "number_after": 34147,
+      "ratio_asv": 1.1313396951369727,
+      "ratio_raw": 1.0669792789556716,
+      "alarm": 17,
+      "early": true,
+      "eligible": false,
+      "reference_ns": 121.82938069012026,
+      "observed_ratio": 1.2260677291732833,
+      "assessment": {
+        "current_ns": 139.56315342489825,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 156.59886666471434,
+            "median_ratio": 1.1509103298364884,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 141.5008148814207,
+            "median_ratio": 1.0170988808246229,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 156.09378161177926,
+            "median_ratio": 1.1377434022386121,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 156.09378161177926,
+          "median_ratio": 1.1224721264820277
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 193,
+      "calls": 6738794,
+      "switch": 25,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 1,
+      "revision_hi": 78093,
+      "method": "time_form_clean",
+      "number_before": 281,
+      "number_after": 247,
+      "ratio_asv": 1.1307289842826516,
+      "ratio_raw": 1.098187394113139,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 22777.076512455515,
+      "observed_ratio": 1.1075064482273296,
+      "assessment": {
+        "current_ns": 15713.785425101214,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 14182.973684210527,
+            "median_ratio": 0.8988115899917363,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 15880.311387900356,
+            "median_ratio": 1.0083941333766646,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 14468.5,
+            "median_ratio": 0.912517912325165,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 14468.5,
+          "median_ratio": 0.8909967006364934
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 49768,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 2,
+      "revision_hi": 78380,
+      "method": "time_form_clean",
+      "number_before": 247,
+      "number_after": 210,
+      "ratio_asv": 1.1613441686340227,
+      "ratio_raw": 1.1504400485988562,
+      "alarm": 24,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 24874.05870445344,
+      "observed_ratio": 1.2740353847724541,
+      "assessment": {
+        "current_ns": 20380.561904761904,
+        "cells": {
+          "code": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 16809.740476190476,
+            "median_ratio": 0.8358509635275502,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 25571.888663967613,
+            "median_ratio": 1.0045334566408628,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 4,
+            "majority": false,
+            "median_ns": 17710.71052631579,
+            "median_ratio": 0.8250225892657193,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 6,
+          "majority": false,
+          "median_ns": 17710.71052631579,
+          "median_ratio": 0.8182234198711895
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 2,
+          "confirmed": 0,
+          "executions": 20,
+          "complete_cost": 38,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 191,
+      "calls": 43847,
+      "switch": 23,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 3,
+      "revision_hi": 78380,
+      "method": "time_large_form_render",
+      "number_before": 1,
+      "number_after": 1,
+      "ratio_asv": 1.6659795883214004,
+      "ratio_raw": 1.6288877911036688,
+      "alarm": 28,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 10998884.0,
+      "observed_ratio": 1.6436023872967476,
+      "assessment": {
+        "current_ns": 19020796.5,
+        "cells": {
+          "code": {
+            "hits": 20,
+            "majority": true,
+            "median_ns": 11795089.0,
+            "median_ratio": 0.612017064345888,
+            "joint": 20,
+            "minimal": true,
+            "strong_minimal": true
+          }
+        },
+        "code_at_old_number": {
+          "hits": 20,
+          "majority": true,
+          "median_ns": 11795089.0,
+          "median_ratio": 0.612017064345888
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 117,
+      "calls": 117,
+      "switch": 27,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 4,
+      "revision_hi": 78380,
+      "method": "time_large_form_render",
+      "number_before": 1,
+      "number_after": 1,
+      "ratio_asv": 1.4517916378654903,
+      "ratio_raw": 1.5916742455157218,
+      "alarm": 29,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 7861296.0,
+      "observed_ratio": 1.7972366770059287,
+      "assessment": {
+        "current_ns": 13359867.0,
+        "cells": {
+          "code": {
+            "hits": 18,
+            "majority": true,
+            "median_ns": 8009082.5,
+            "median_ratio": 0.5762011094227022,
+            "joint": 18,
+            "minimal": true,
+            "strong_minimal": true
+          }
+        },
+        "code_at_old_number": {
+          "hits": 18,
+          "majority": true,
+          "median_ns": 8009082.5,
+          "median_ratio": 0.5762011094227022
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 0,
+          "executions": 18,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 0,
+          "executions": 18,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 1,
+          "confirmed": 0,
+          "executions": 18,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 118,
+      "calls": 118,
+      "switch": 28,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 5,
+      "revision_hi": 78380,
+      "method": "time_large_form_render",
+      "number_before": 1,
+      "number_after": 1,
+      "ratio_asv": 1.5995480984979011,
+      "ratio_raw": 1.588759512562053,
+      "alarm": 25,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 12327728.0,
+      "observed_ratio": 1.7774443920242238,
+      "assessment": {
+        "current_ns": 22913118.5,
+        "cells": {
+          "code": {
+            "hits": 20,
+            "majority": true,
+            "median_ns": 14386429.0,
+            "median_ratio": 0.6303589412635882,
+            "joint": 20,
+            "minimal": true,
+            "strong_minimal": true
+          }
+        },
+        "code_at_old_number": {
+          "hits": 20,
+          "majority": true,
+          "median_ns": 14386429.0,
+          "median_ratio": 0.6303589412635882
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 115,
+      "calls": 115,
+      "switch": 25,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 6,
+      "revision_hi": 78380,
+      "method": "time_small_form_render",
+      "number_before": 3,
+      "number_after": 2,
+      "ratio_asv": 1.9636153834523702,
+      "ratio_raw": 1.9132386265748729,
+      "alarm": 24,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 1203664.3333333333,
+      "observed_ratio": 1.8611901906206962,
+      "assessment": {
+        "current_ns": 2344528.0,
+        "cells": {
+          "code": {
+            "hits": 20,
+            "majority": true,
+            "median_ns": 1250515.75,
+            "median_ratio": 0.5542280482020594,
+            "joint": 20,
+            "minimal": true,
+            "strong_minimal": true
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 2313563.8333333335,
+            "median_ratio": 0.9724482056388767,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 19,
+            "majority": true,
+            "median_ns": 1263911.6666666667,
+            "median_ratio": 0.5466615970227333,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 19,
+          "majority": true,
+          "median_ns": 1263911.6666666667,
+          "median_ratio": 0.5538361667047271
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 38,
+          "complete_cost": 38,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 3,
+          "confirmed": 3,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": true
+        }
+      },
+      "failed": null,
+      "observations": 191,
+      "calls": 483,
+      "switch": 23,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 7,
+      "revision_hi": 78380,
+      "method": "time_small_form_render",
+      "number_before": 5,
+      "number_after": 3,
+      "ratio_asv": 1.69268022191478,
+      "ratio_raw": 1.8698272197472015,
+      "alarm": 31,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 1138595.6,
+      "observed_ratio": 1.966455576208679,
+      "assessment": {
+        "current_ns": 2183403.8333333335,
+        "cells": {
+          "code": {
+            "hits": 18,
+            "majority": true,
+            "median_ns": 1225122.5,
+            "median_ratio": 0.5523701900158008,
+            "joint": 18,
+            "minimal": true,
+            "strong_minimal": true
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 2137421.8,
+            "median_ratio": 1.001815810048959,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 19,
+            "majority": true,
+            "median_ns": 1190095.9,
+            "median_ratio": 0.5363718610096504,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 20,
+          "majority": true,
+          "median_ns": 1190095.9,
+          "median_ratio": 0.5568913475720277
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 38,
+          "complete_cost": 38,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 3,
+          "confirmed": 3,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": true,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": true
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 760,
+      "switch": 20,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 8,
+      "revision_hi": 78380,
+      "method": "time_small_form_render",
+      "number_before": 5,
+      "number_after": 3,
+      "ratio_asv": 1.8343290563428871,
+      "ratio_raw": 1.859289856990218,
+      "alarm": 18,
+      "early": true,
+      "eligible": false,
+      "reference_ns": 851619.9,
+      "observed_ratio": 2.5253183178708403,
+      "assessment": {
+        "current_ns": 2032028.0,
+        "cells": {
+          "code": {
+            "hits": 17,
+            "majority": true,
+            "median_ns": 1024755.5,
+            "median_ratio": 0.5352392284107843,
+            "joint": 17,
+            "minimal": true,
+            "strong_minimal": true
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 2078375.8,
+            "median_ratio": 0.9994528352750042,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 15,
+            "majority": true,
+            "median_ns": 1212918.3,
+            "median_ratio": 0.533454652318442,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 16,
+          "majority": true,
+          "median_ns": 1212918.3,
+          "median_ratio": 0.5455900420470926
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 190,
+      "calls": 770,
+      "switch": 22,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 9,
+      "revision_hi": 78380,
+      "method": "time_selectdatewidget",
+      "number_before": 11,
+      "number_after": 9,
+      "ratio_asv": 1.1463633386549885,
+      "ratio_raw": 1.1718594884540658,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 270651.8181818182,
+      "observed_ratio": 1.1069663099147475,
+      "assessment": {
+        "current_ns": 527782.7777777778,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 492224.1666666667,
+            "median_ratio": 0.9282947108751798,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 534407.7727272727,
+            "median_ratio": 1.0072341849328486,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 495700.7272727273,
+            "median_ratio": 0.933267624777455,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 495700.7272727273,
+          "median_ratio": 0.9267927841850321
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 195,
+      "calls": 1965,
+      "switch": 27,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 10,
+      "revision_hi": 78380,
+      "method": "time_selectdatewidget",
+      "number_before": 15,
+      "number_after": 13,
+      "ratio_asv": 1.1765736365866102,
+      "ratio_raw": 1.1465547559588694,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 417829.8333333333,
+      "observed_ratio": 0.6931571363842236,
+      "assessment": {
+        "current_ns": 457556.26923076925,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 428923.53846153844,
+            "median_ratio": 0.9302856024787791,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 460839.9666666667,
+            "median_ratio": 1.0087248662783543,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 425366.9,
+            "median_ratio": 0.9288647709579556,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 425366.9,
+          "median_ratio": 0.9128249233602572
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 192,
+      "calls": 2700,
+      "switch": 24,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 11,
+      "revision_hi": 79582,
+      "method": "time_template_compile",
+      "number_before": 45,
+      "number_after": 40,
+      "ratio_asv": 1.069124659091116,
+      "ratio_raw": 1.0864278558160108,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 140341.07777777777,
+      "observed_ratio": 1.171572162644706,
+      "assessment": {
+        "current_ns": 172430.025,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 150062.1625,
+            "median_ratio": 0.8741264003173354,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 171200.82222222222,
+            "median_ratio": 0.9988972706036797,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 151834.85555555555,
+            "median_ratio": 0.881989585739496,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 151834.85555555555,
+          "median_ratio": 0.8957132550704305
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 189,
+      "calls": 8055,
+      "switch": 21,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 12,
+      "revision_hi": 80620,
+      "method": "time_query_exists",
+      "number_before": 5,
+      "number_after": 4,
+      "ratio_asv": 1.2568428068707118,
+      "ratio_raw": 1.4890730111588748,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 1300869.2,
+      "observed_ratio": 0.9680712903341858,
+      "assessment": {
+        "current_ns": 1120269.875,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 1190320.25,
+            "median_ratio": 1.028020417869341,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 6,
+            "majority": false,
+            "median_ns": 1095195.5,
+            "median_ratio": 0.9335482060897501,
+            "joint": 6,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 1102922.1,
+            "median_ratio": 0.9348474898916641,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 3,
+          "majority": false,
+          "median_ns": 1102922.1,
+          "median_ratio": 1.0104661960271195
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 196,
+      "calls": 890,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 13,
+      "revision_hi": 80620,
+      "method": "time_query_get",
+      "number_before": 3,
+      "number_after": 2,
+      "ratio_asv": 1.2214722005773695,
+      "ratio_raw": 1.437994798655242,
+      "alarm": 29,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 1844755.0,
+      "observed_ratio": 1.1986484655143907,
+      "assessment": {
+        "current_ns": 2841910.25,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 2725112.0,
+            "median_ratio": 0.9808579784818159,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 2704897.3333333335,
+            "median_ratio": 0.9435566618665661,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 2639695.5,
+            "median_ratio": 0.9397179157538773,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 2639695.5,
+          "median_ratio": 0.9795706174706178
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 12,
+          "complete_cost": 12,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 190,
+      "calls": 480,
+      "switch": 22,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 14,
+      "revision_hi": 80761,
+      "method": "time_delete",
+      "number_before": 5,
+      "number_after": 4,
+      "ratio_asv": 1.1689355810909199,
+      "ratio_raw": 1.191711211246327,
+      "alarm": 36,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 795685.1,
+      "observed_ratio": 1.0890706009198865,
+      "assessment": {
+        "current_ns": 1373423.875,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1426360.75,
+            "median_ratio": 1.057975685749884,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1315796.5,
+            "median_ratio": 0.9729006117298227,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1369858.5,
+            "median_ratio": 1.0273097243315588,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 1369858.5,
+          "median_ratio": 1.0198707950400325
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 12,
+          "complete_cost": 12,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 193,
+      "calls": 875,
+      "switch": 25,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 15,
+      "revision_hi": 80761,
+      "method": "time_delete",
+      "number_before": 5,
+      "number_after": 4,
+      "ratio_asv": 1.171571953032159,
+      "ratio_raw": 1.193326424904576,
+      "alarm": 20,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 1015321.6,
+      "observed_ratio": 1.1576732190076524,
+      "assessment": {
+        "current_ns": 1187841.25,
+        "cells": {
+          "code": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 1120482.125,
+            "median_ratio": 0.9593047694814729,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 1037446.4,
+            "median_ratio": 0.8909452007143381,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1133866.9,
+            "median_ratio": 0.9725827867626471,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 1133866.9,
+          "median_ratio": 1.074782548198147
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 12,
+          "complete_cost": 12,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 850,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 16,
+      "revision_hi": 80761,
+      "method": "time_delete",
+      "number_before": 5,
+      "number_after": 4,
+      "ratio_asv": 1.194436721675513,
+      "ratio_raw": 1.1975218257381577,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 916917.2,
+      "observed_ratio": 1.0366957070932905,
+      "assessment": {
+        "current_ns": 904950.375,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 964725.625,
+            "median_ratio": 0.9874077242877832,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 5,
+            "majority": false,
+            "median_ns": 847136.1,
+            "median_ratio": 0.9568877993100111,
+            "joint": 5,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 880361.1,
+            "median_ratio": 0.9651815395692226,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 880361.1,
+          "median_ratio": 1.0191913924824192
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 193,
+      "calls": 875,
+      "switch": 25,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 17,
+      "revision_hi": 80761,
+      "method": "time_save_existing",
+      "number_before": 2,
+      "number_after": 2,
+      "ratio_asv": 1.1917997904736537,
+      "ratio_raw": 1.1897080499845474,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 3251199.0,
+      "observed_ratio": 1.0176109644472702,
+      "assessment": {
+        "current_ns": 3498101.5,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 3496061.0,
+            "median_ratio": 1.0300637776399928,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 3496061.0,
+          "median_ratio": 1.0300637776399928
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 114,
+      "calls": 228,
+      "switch": 24,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 18,
+      "revision_hi": 80761,
+      "method": "time_save_new",
+      "number_before": 2,
+      "number_after": 2,
+      "ratio_asv": 1.193376881271941,
+      "ratio_raw": 1.199928640313324,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 3742053.0,
+      "observed_ratio": 0.7812822266280034,
+      "assessment": {
+        "current_ns": 3753390.25,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 4010722.5,
+            "median_ratio": 0.9810082636737152,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 4010722.5,
+          "median_ratio": 0.9810082636737152
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 117,
+      "calls": 234,
+      "switch": 27,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 19,
+      "revision_hi": 80761,
+      "method": "time_save_new",
+      "number_before": 2,
+      "number_after": 2,
+      "ratio_asv": 1.2116886371828828,
+      "ratio_raw": 1.1993658582544986,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 2558192.5,
+      "observed_ratio": 1.0490897381647393,
+      "assessment": {
+        "current_ns": 3259145.5,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 3233577.0,
+            "median_ratio": 0.9857369344901044,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 3233577.0,
+          "median_ratio": 0.9857369344901044
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 118,
+      "calls": 236,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 20,
+      "revision_hi": 80761,
+      "method": "time_aggregate",
+      "number_before": 12,
+      "number_after": 11,
+      "ratio_asv": 1.1458646311441252,
+      "ratio_raw": 1.1487592268937201,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 454662.2916666667,
+      "observed_ratio": 1.2688255589636148,
+      "assessment": {
+        "current_ns": 340230.45454545453,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 330545.4090909091,
+            "median_ratio": 0.9855116922648248,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 349011.375,
+            "median_ratio": 1.0533041743988472,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 325443.2083333333,
+            "median_ratio": 0.9673234616460538,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 3,
+          "majority": false,
+          "median_ns": 325443.2083333333,
+          "median_ratio": 0.9378929109437031
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 2166,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 21,
+      "revision_hi": 80761,
+      "method": "time_query_count",
+      "number_before": 8,
+      "number_after": 8,
+      "ratio_asv": 1.1197266112523723,
+      "ratio_raw": 1.122714651679958,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 530746.125,
+      "observed_ratio": 1.2357868133281238,
+      "assessment": {
+        "current_ns": 552861.3125,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 549304.75,
+            "median_ratio": 0.973959175961336,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 549304.75,
+          "median_ratio": 0.973959175961336
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 112,
+      "calls": 896,
+      "switch": 22,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 22,
+      "revision_hi": 80761,
+      "method": "time_query_exists",
+      "number_before": 5,
+      "number_after": 4,
+      "ratio_asv": 1.2357132662143324,
+      "ratio_raw": 1.2392797814161531,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 939110.4,
+      "observed_ratio": 1.0014368385229255,
+      "assessment": {
+        "current_ns": 1048468.375,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1147548.75,
+            "median_ratio": 1.1203764488605028,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 1106901.7,
+            "median_ratio": 0.9859862592823996,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 1051855.6,
+            "median_ratio": 1.0012768690366038,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 1051855.6,
+          "median_ratio": 0.9833539178537218
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 196,
+      "calls": 890,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 23,
+      "revision_hi": 80761,
+      "method": "time_query_filter",
+      "number_before": 6,
+      "number_after": 5,
+      "ratio_asv": 1.2097606570349984,
+      "ratio_raw": 1.2189292552515985,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 953285.0,
+      "observed_ratio": 1.3289977289058361,
+      "assessment": {
+        "current_ns": 1312533.3,
+        "cells": {
+          "code": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 1167534.3,
+            "median_ratio": 0.9522672871898068,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 5,
+            "majority": false,
+            "median_ns": 1081850.6666666667,
+            "median_ratio": 0.9531714923318252,
+            "joint": 5,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 4,
+            "majority": false,
+            "median_ns": 1119498.0833333333,
+            "median_ratio": 0.9826506809754311,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 1119498.0833333333,
+          "median_ratio": 1.0163735665389466
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 189,
+      "calls": 1044,
+      "switch": 21,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 24,
+      "revision_hi": 80761,
+      "method": "time_query_filter",
+      "number_before": 6,
+      "number_after": 5,
+      "ratio_asv": 1.2345687981939302,
+      "ratio_raw": 1.2238654587840492,
+      "alarm": 28,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 839934.9166666666,
+      "observed_ratio": 1.3491623904590226,
+      "assessment": {
+        "current_ns": 942377.1,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 918676.5,
+            "median_ratio": 1.034251937268034,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 900068.9166666666,
+            "median_ratio": 0.9459730244362217,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 861261.25,
+            "median_ratio": 0.9558657581982329,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 4,
+          "majority": false,
+          "median_ns": 861261.25,
+          "median_ratio": 1.0109981068559037
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 12,
+          "complete_cost": 12,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 189,
+      "calls": 1044,
+      "switch": 21,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 25,
+      "revision_hi": 80761,
+      "method": "time_query_get_or_create",
+      "number_before": 8,
+      "number_after": 7,
+      "ratio_asv": 1.2127038040438762,
+      "ratio_raw": 1.2192945854412207,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 696760.875,
+      "observed_ratio": 0.9708838159761154,
+      "assessment": {
+        "current_ns": 633486.1428571428,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 669265.8571428572,
+            "median_ratio": 1.0419950619247982,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 606743.125,
+            "median_ratio": 0.9842751151895808,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 599298.1875,
+            "median_ratio": 0.9716393247956352,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 599298.1875,
+          "median_ratio": 0.979907303777602
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 194,
+      "calls": 1462,
+      "switch": 26,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 26,
+      "revision_hi": 80761,
+      "method": "time_query_order_by",
+      "number_before": 8,
+      "number_after": 7,
+      "ratio_asv": 1.144188507424104,
+      "ratio_raw": 1.1462940014019658,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 500382.125,
+      "observed_ratio": 1.028820723761865,
+      "assessment": {
+        "current_ns": 855027.0,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 874459.3571428572,
+            "median_ratio": 1.0135884801905657,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 834476.0625,
+            "median_ratio": 0.969094111818759,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 869901.25,
+            "median_ratio": 0.9974957680331964,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 869901.25,
+          "median_ratio": 1.0259821614556222
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 192,
+      "calls": 1446,
+      "switch": 24,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 27,
+      "revision_hi": 80761,
+      "method": "time_query_values",
+      "number_before": 6,
+      "number_after": 6,
+      "ratio_asv": 1.067412035991089,
+      "ratio_raw": 1.0705806337094381,
+      "alarm": 32,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 789883.0833333334,
+      "observed_ratio": 1.6293439841360489,
+      "assessment": {
+        "current_ns": 767282.4166666666,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 758633.5833333334,
+            "median_ratio": 1.013575595972692,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 758633.5833333334,
+          "median_ratio": 1.013575595972692
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 116,
+      "calls": 696,
+      "switch": 26,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 28,
+      "revision_hi": 81630,
+      "method": "time_query_delete",
+      "number_before": 88,
+      "number_after": 97,
+      "ratio_asv": 1.0649441838879885,
+      "ratio_raw": 1.0671683665818124,
+      "alarm": 18,
+      "early": true,
+      "eligible": false,
+      "reference_ns": 52687.03977272727,
+      "observed_ratio": 1.2103027294056738,
+      "assessment": {
+        "current_ns": 69594.77835051547,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 70758.06185567011,
+            "median_ratio": 1.0326670875455997,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 70676.35227272728,
+            "median_ratio": 1.0063078936384224,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 71091.01704545454,
+            "median_ratio": 1.028096494372769,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 71091.01704545454,
+          "median_ratio": 1.0208885039142985
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 17354,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 29,
+      "revision_hi": 81788,
+      "method": "time_query_none",
+      "number_before": 14,
+      "number_after": 13,
+      "ratio_asv": 1.0806164883776435,
+      "ratio_raw": 1.074013637463958,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 403167.28571428574,
+      "observed_ratio": 0.5734796422274254,
+      "assessment": {
+        "current_ns": 240483.65384615384,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 256258.61538461538,
+            "median_ratio": 1.0419573125206456,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 243401.25,
+            "median_ratio": 1.0162427037928086,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 238734.5,
+            "median_ratio": 0.9913180047654169,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 238734.5,
+          "median_ratio": 0.998246155068777
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 2542,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 30,
+      "revision_hi": 82403,
+      "method": "time_query_count",
+      "number_before": 9,
+      "number_after": 5,
+      "ratio_asv": 1.1609877116353204,
+      "ratio_raw": 2.0399507463216473,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 472560.5,
+      "observed_ratio": 1.1348430518420394,
+      "assessment": {
+        "current_ns": 782872.2,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 679189.7,
+            "median_ratio": 0.989387196583998,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 664618.8888888889,
+            "median_ratio": 0.8998400382000543,
+            "joint": 3,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 3,
+            "majority": false,
+            "median_ns": 626425.7222222222,
+            "median_ratio": 0.8748812366461686,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 3,
+          "majority": false,
+          "median_ns": 626425.7222222222,
+          "median_ratio": 0.9833485231353232
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 195,
+      "calls": 1395,
+      "switch": 27,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 31,
+      "revision_hi": 85099,
+      "method": "time_selectdatewidget",
+      "number_before": 11,
+      "number_after": 7,
+      "ratio_asv": 1.8199100837472644,
+      "ratio_raw": 1.5610540215852755,
+      "alarm": 24,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 324758.13636363635,
+      "observed_ratio": 2.048376920982534,
+      "assessment": {
+        "current_ns": 640846.9285714285,
+        "cells": {
+          "code": {
+            "hits": 18,
+            "majority": true,
+            "median_ns": 331066.5714285714,
+            "median_ratio": 0.5237315460595529,
+            "joint": 18,
+            "minimal": true,
+            "strong_minimal": true
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 626672.1363636364,
+            "median_ratio": 1.0177580761332026,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 19,
+            "majority": true,
+            "median_ns": 324215.45454545453,
+            "median_ratio": 0.5039906782800524,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 19,
+          "majority": true,
+          "median_ns": 324215.45454545453,
+          "median_ratio": 0.4958357782949825
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 38,
+          "complete_cost": 38,
+          "veto": false,
+          "retained": 1,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 1,
+          "confirmed": 1,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 1,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 3,
+          "confirmed": 3,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 3,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": true
+        }
+      },
+      "failed": null,
+      "observations": 191,
+      "calls": 1741,
+      "switch": 23,
+      "curve": [],
+      "supported": "code"
+    },
+    {
+      "index": 32,
+      "revision_hi": 88177,
+      "method": "time_query_none",
+      "number_before": 16,
+      "number_after": 16,
+      "ratio_asv": 1.0508514463925132,
+      "ratio_raw": 1.0303204517174942,
+      "alarm": 37,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 229209.8125,
+      "observed_ratio": 1.158705029262218,
+      "assessment": {
+        "current_ns": 245670.53125,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 235987.21875,
+            "median_ratio": 0.9561768842851568,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 235987.21875,
+          "median_ratio": 0.9561768842851568
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 118,
+      "calls": 1888,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 33,
+      "revision_hi": 89949,
+      "method": "time_multi_value_dict",
+      "number_before": 1,
+      "number_after": 1,
+      "ratio_asv": 1.0769673525222991,
+      "ratio_raw": 1.1216842917858805,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 191889452.5,
+      "observed_ratio": 0.9647880125146534,
+      "assessment": {
+        "current_ns": 252609294.5,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 252970149.5,
+            "median_ratio": 0.9817682591273971,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 252970149.5,
+          "median_ratio": 0.9817682591273971
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 115,
+      "calls": 115,
+      "switch": 25,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 34,
+      "revision_hi": 89949,
+      "method": "time_form_clean",
+      "number_before": 451,
+      "number_after": 419,
+      "ratio_asv": 1.055142163187771,
+      "ratio_raw": 1.0480031086940689,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 29469.39689578714,
+      "observed_ratio": 1.062197665362259,
+      "assessment": {
+        "current_ns": 24676.266109785203,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 26939.315035799522,
+            "median_ratio": 1.009069831821243,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 25744.921286031044,
+            "median_ratio": 1.0074158851440442,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 28643.553215077605,
+            "median_ratio": 0.9973763774409128,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 28643.553215077605,
+          "median_ratio": 0.9945896871816331
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 191,
+      "calls": 83261,
+      "switch": 23,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 35,
+      "revision_hi": 89949,
+      "method": "time_form_invalid",
+      "number_before": 80044,
+      "number_after": 68520,
+      "ratio_asv": 1.1298632576105991,
+      "ratio_raw": 1.1369983365613994,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 146.0611226325521,
+      "observed_ratio": 0.9895542572582234,
+      "assessment": {
+        "current_ns": 104.2236646234676,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 120.00561879743141,
+            "median_ratio": 0.9863096594027987,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 4,
+            "majority": false,
+            "median_ns": 108.82505247114088,
+            "median_ratio": 0.9960377606662489,
+            "joint": 4,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 137.5124056768777,
+            "median_ratio": 0.9994928947071834,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 137.5124056768777,
+          "median_ratio": 1.0182081762656092
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 195,
+      "calls": 14571420,
+      "switch": 27,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 36,
+      "revision_hi": 89949,
+      "method": "time_form_validate",
+      "number_before": 81017,
+      "number_after": 69747,
+      "ratio_asv": 1.0849775436771298,
+      "ratio_raw": 1.1413480771006412,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 103.55226680820074,
+      "observed_ratio": 0.9975619175203473,
+      "assessment": {
+        "current_ns": 142.08243365306035,
+        "cells": {
+          "code": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 143.25500738383013,
+            "median_ratio": 0.9868859614957071,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 144.17397583223274,
+            "median_ratio": 0.9954296350954516,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 142.77339941000037,
+            "median_ratio": 0.992680726965415,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 142.77339941000037,
+          "median_ratio": 0.9986465244291091
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 196,
+      "calls": 14865032,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 37,
+      "revision_hi": 89949,
+      "method": "time_query_none",
+      "number_before": 18,
+      "number_after": 17,
+      "ratio_asv": 1.0533900050553464,
+      "ratio_raw": 1.040670190968651,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 379899.80555555556,
+      "observed_ratio": 0.7837713625566762,
+      "assessment": {
+        "current_ns": 317815.0588235294,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 328835.17647058825,
+            "median_ratio": 1.0126653988465337,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 312489.97222222225,
+            "median_ratio": 1.0267925884934077,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 329172.3611111111,
+            "median_ratio": 1.0274716407137632,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 329172.3611111111,
+          "median_ratio": 1.0518748807244873
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 196,
+      "calls": 3438,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 38,
+      "revision_hi": 89949,
+      "method": "time_resolve",
+      "number_before": 2,
+      "number_after": 2,
+      "ratio_asv": 1.055083501257765,
+      "ratio_raw": 1.0529652284083457,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 5318807.0,
+      "observed_ratio": 1.0525448187911313,
+      "assessment": {
+        "current_ns": 5291721.5,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 5173165.25,
+            "median_ratio": 1.0003341520954214,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 5173165.25,
+          "median_ratio": 1.0003341520954214
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 116,
+      "calls": 232,
+      "switch": 26,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 39,
+      "revision_hi": 97834,
+      "method": "time_query_none",
+      "number_before": 40,
+      "number_after": 20,
+      "ratio_asv": 1.69967951617177,
+      "ratio_raw": 1.9955077925813265,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 324952.0125,
+      "observed_ratio": 1.1340442921552918,
+      "assessment": {
+        "current_ns": 296651.0,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 296174.75,
+            "median_ratio": 0.9829313491858329,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 283607.425,
+            "median_ratio": 0.9597946128671373,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 287834.825,
+            "median_ratio": 0.9850435557815069,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 287834.825,
+          "median_ratio": 1.0360448914990936
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 5720,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 40,
+      "revision_hi": 98320,
+      "method": "time_form_create",
+      "number_before": 180,
+      "number_after": 85,
+      "ratio_asv": 2.133445025250687,
+      "ratio_raw": 2.183914677119284,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 112452.3,
+      "observed_ratio": 1.023507797371445,
+      "assessment": {
+        "current_ns": 82557.98235294118,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 80785.01764705882,
+            "median_ratio": 0.9880017993124395,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 78611.08888888889,
+            "median_ratio": 0.9841179545060474,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 77418.65,
+            "median_ratio": 0.9679115952369274,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 77418.65,
+          "median_ratio": 0.9814047149901666
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 188,
+      "calls": 25290,
+      "switch": 20,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 41,
+      "revision_hi": 98320,
+      "method": "time_form_invalid",
+      "number_before": 186643,
+      "number_after": 89288,
+      "ratio_asv": 1.5908005347034402,
+      "ratio_raw": 2.064990059159541,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 104.89696640109729,
+      "observed_ratio": 1.3888196648025404,
+      "assessment": {
+        "current_ns": 146.09379759878146,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 147.21124339216917,
+            "median_ratio": 1.0048437712029594,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 145.6645360393907,
+            "median_ratio": 0.9933369194293609,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 2,
+            "majority": false,
+            "median_ns": 145.8059530761936,
+            "median_ratio": 0.9926529157331416,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 1,
+          "majority": false,
+          "median_ns": 145.8059530761936,
+          "median_ratio": 1.0030919233373867
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 196,
+      "calls": 27820078,
+      "switch": 28,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 42,
+      "revision_hi": 98320,
+      "method": "time_form_validate",
+      "number_before": 186148,
+      "number_after": 83237,
+      "ratio_asv": 2.0577689346413353,
+      "ratio_raw": 2.074620674245349,
+      "alarm": null,
+      "early": false,
+      "eligible": false,
+      "reference_ns": 143.00600597374134,
+      "observed_ratio": 1.0034161341956753,
+      "assessment": {
+        "current_ns": 139.19278686161203,
+        "cells": {
+          "code": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 141.88140490406911,
+            "median_ratio": 1.031072379488697,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 142.94761426391904,
+            "median_ratio": 1.00572587062519,
+            "joint": 1,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 1,
+            "majority": false,
+            "median_ns": 142.34427713432322,
+            "median_ratio": 1.0292862038131236,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 2,
+          "majority": false,
+          "median_ns": 142.34427713432322,
+          "median_ratio": 1.012942245624286
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 0,
+          "complete_cost": 0,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 194,
+      "calls": 26850722,
+      "switch": 26,
+      "curve": [],
+      "supported": "none"
+    },
+    {
+      "index": 43,
+      "revision_hi": 98569,
+      "method": "time_form_invalid",
+      "number_before": 77799,
+      "number_after": 1,
+      "ratio_asv": 130.3076064675296,
+      "ratio_raw": 94.08392461094144,
+      "alarm": 27,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 103.01467885191326,
+      "observed_ratio": 174.02374302181352,
+      "assessment": {
+        "current_ns": 45999.0,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 50636.5,
+            "median_ratio": 1.0927778186187398,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 20,
+            "majority": true,
+            "median_ns": 102.26688003701847,
+            "median_ratio": 0.0021952463896610618,
+            "joint": 20,
+            "minimal": true,
+            "strong_minimal": true
+          },
+          "both": {
+            "hits": 20,
+            "majority": true,
+            "median_ns": 102.94728081337806,
+            "median_ratio": 0.002424031713256369,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 102.94728081337806,
+          "median_ratio": 1.0071336838181848
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 2,
+          "confirmed": 2,
+          "executions": 38,
+          "complete_cost": 38,
+          "veto": false,
+          "retained": 2,
+          "minimal": true,
+          "strong_minimal": true,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 3,
+          "confirmed": 3,
+          "executions": 32,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 3,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": true
+        }
+      },
+      "failed": null,
+      "observations": 554,
+      "calls": 8801546,
+      "switch": 26,
+      "curve": [
+        {
+          "number": 1,
+          "old": {
+            "median_ns": 19134.0,
+            "q25": 17957.0,
+            "q75": 25317.75
+          },
+          "new": {
+            "median_ns": 19294.0,
+            "q25": 17551.5,
+            "q75": 22551.75
+          }
+        },
+        {
+          "number": 2,
+          "old": {
+            "median_ns": 9574.5,
+            "q25": 8173.625,
+            "q75": 11105.375
+          },
+          "new": {
+            "median_ns": 10433.25,
+            "q25": 9286.5,
+            "q75": 12290.0
+          }
+        },
+        {
+          "number": 4,
+          "old": {
+            "median_ns": 5157.875,
+            "q25": 4293.375,
+            "q75": 6951.125
+          },
+          "new": {
+            "median_ns": 5077.5,
+            "q25": 4463.5625,
+            "q75": 6509.3125
+          }
+        },
+        {
+          "number": 8,
+          "old": {
+            "median_ns": 2998.9375,
+            "q25": 2519.65625,
+            "q75": 3165.375
+          },
+          "new": {
+            "median_ns": 2547.5625,
+            "q25": 2395.5,
+            "q75": 2716.0
+          }
+        },
+        {
+          "number": 16,
+          "old": {
+            "median_ns": 1347.0,
+            "q25": 1241.546875,
+            "q75": 1521.5
+          },
+          "new": {
+            "median_ns": 1400.875,
+            "q25": 1250.3125,
+            "q75": 1542.15625
+          }
+        },
+        {
+          "number": 64,
+          "old": {
+            "median_ns": 418.7578125,
+            "q25": 376.0703125,
+            "q75": 491.21875
+          },
+          "new": {
+            "median_ns": 426.65625,
+            "q25": 395.3984375,
+            "q75": 469.5234375
+          }
+        },
+        {
+          "number": 256,
+          "old": {
+            "median_ns": 162.86328125,
+            "q25": 158.958984375,
+            "q75": 179.4599609375
+          },
+          "new": {
+            "median_ns": 163.861328125,
+            "q25": 155.8203125,
+            "q75": 176.41796875
+          }
+        },
+        {
+          "number": 1024,
+          "old": {
+            "median_ns": 109.30517578125,
+            "q25": 107.32470703125,
+            "q75": 114.92138671875
+          },
+          "new": {
+            "median_ns": 111.671875,
+            "q25": 108.37109375,
+            "q75": 116.408447265625
+          }
+        },
+        {
+          "number": 16384,
+          "old": {
+            "median_ns": 102.87673950195312,
+            "q25": 98.70417785644531,
+            "q75": 106.91888427734375
+          },
+          "new": {
+            "median_ns": 103.84344482421875,
+            "q25": 100.4444580078125,
+            "q75": 107.47456359863281
+          }
+        }
+      ],
+      "supported": "count"
+    },
+    {
+      "index": 44,
+      "revision_hi": 98569,
+      "method": "time_form_validate",
+      "number_before": 85497,
+      "number_after": 1,
+      "ratio_asv": 75.66707077694335,
+      "ratio_raw": 56.66008426673731,
+      "alarm": 28,
+      "early": false,
+      "eligible": true,
+      "reference_ns": 95.63418599483023,
+      "observed_ratio": 144.72335238727484,
+      "assessment": {
+        "current_ns": 37221.0,
+        "cells": {
+          "code": {
+            "hits": 0,
+            "majority": false,
+            "median_ns": 33951.0,
+            "median_ratio": 0.9905387060921829,
+            "joint": 0,
+            "minimal": false,
+            "strong_minimal": false
+          },
+          "count": {
+            "hits": 14,
+            "majority": true,
+            "median_ns": 138.34487759804438,
+            "median_ratio": 0.003239946072549847,
+            "joint": 14,
+            "minimal": true,
+            "strong_minimal": false
+          },
+          "both": {
+            "hits": 12,
+            "majority": true,
+            "median_ns": 138.22727698047885,
+            "median_ratio": 0.003439104290452602,
+            "joint": 2,
+            "minimal": false,
+            "strong_minimal": false
+          }
+        },
+        "code_at_old_number": {
+          "hits": 0,
+          "majority": false,
+          "median_ns": 138.22727698047885,
+          "median_ratio": 1.0372250371466945
+        }
+      },
+      "methods": {
+        "joint": {
+          "nominee": 2,
+          "confirmed": 0,
+          "executions": 26,
+          "complete_cost": 38,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "code": {
+          "nominee": 0,
+          "confirmed": 0,
+          "executions": 6,
+          "complete_cost": 6,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        },
+        "bundle": {
+          "nominee": 3,
+          "confirmed": 0,
+          "executions": 16,
+          "complete_cost": 32,
+          "veto": false,
+          "retained": 0,
+          "minimal": false,
+          "strong_minimal": false,
+          "late": false,
+          "excess": false
+        }
+      },
+      "failed": null,
+      "observations": 555,
+      "calls": 9687635,
+      "switch": 27,
+      "curve": [
+        {
+          "number": 1,
+          "old": {
+            "median_ns": 11667.5,
+            "q25": 9992.5,
+            "q75": 14837.5
+          },
+          "new": {
+            "median_ns": 11252.0,
+            "q25": 9477.25,
+            "q75": 13866.0
+          }
+        },
+        {
+          "number": 2,
+          "old": {
+            "median_ns": 5861.5,
+            "q25": 4989.125,
+            "q75": 8020.75
+          },
+          "new": {
+            "median_ns": 6755.0,
+            "q25": 6015.25,
+            "q75": 7958.5
+          }
+        },
+        {
+          "number": 4,
+          "old": {
+            "median_ns": 2699.0,
+            "q25": 2392.9375,
+            "q75": 4294.0
+          },
+          "new": {
+            "median_ns": 3276.125,
+            "q25": 2569.4375,
+            "q75": 4539.5
+          }
+        },
+        {
+          "number": 8,
+          "old": {
+            "median_ns": 1543.625,
+            "q25": 1415.875,
+            "q75": 1766.78125
+          },
+          "new": {
+            "median_ns": 1525.5,
+            "q25": 1370.75,
+            "q75": 1673.125
+          }
+        },
+        {
+          "number": 16,
+          "old": {
+            "median_ns": 835.9375,
+            "q25": 710.78125,
+            "q75": 1049.5
+          },
+          "new": {
+            "median_ns": 830.59375,
+            "q25": 676.65625,
+            "q75": 1105.859375
+          }
+        },
+        {
+          "number": 64,
+          "old": {
+            "median_ns": 274.78125,
+            "q25": 254.09765625,
+            "q75": 313.328125
+          },
+          "new": {
+            "median_ns": 295.28125,
+            "q25": 255.15625,
+            "q75": 325.56640625
+          }
+        },
+        {
+          "number": 256,
+          "old": {
+            "median_ns": 133.248046875,
+            "q25": 125.36328125,
+            "q75": 148.66015625
+          },
+          "new": {
+            "median_ns": 130.548828125,
+            "q25": 124.66015625,
+            "q75": 143.9365234375
+          }
+        },
+        {
+          "number": 1024,
+          "old": {
+            "median_ns": 104.45458984375,
+            "q25": 102.64453125,
+            "q75": 115.786865234375
+          },
+          "new": {
+            "median_ns": 100.35595703125,
+            "q25": 98.546630859375,
+            "q75": 116.324462890625
+          }
+        },
+        {
+          "number": 16384,
+          "old": {
+            "median_ns": 97.25912475585938,
+            "q25": 96.5908203125,
+            "q75": 103.41598510742188
+          },
+          "new": {
+            "median_ns": 98.08065795898438,
+            "q25": 93.19203186035156,
+            "q75": 122.82096862792969
+          }
+        }
+      ],
+      "supported": "count"
+    }
+  ]
+}
