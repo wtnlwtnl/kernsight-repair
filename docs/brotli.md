@@ -166,3 +166,37 @@ timing. Report incompatibility, excessive cost or failed checks
 explicitly. Do not replace inconvenient releases or samples. All
 sources, logged requests and digests are for reproduction. No local
 changes go to the upstream repositories.
+
+## Historical results
+
+[Outcome counts and derived histograms](../results/brotli/historical.json)
+from the 2,160 measured configurations. Of the 304,920 derived changes,
+142,803 exceed the 25% slowdown cutoff. All survive the deviation check.
+In fact a change this large has a difference exceeding 20% of the slower
+time, so coefficients under 10% make this sensitivity redundant.
+
+|Size condition|Full passes|Code alone|Time then veto|Joint choice|Additional choices|No feasible action of any width|
+|---|---:|---:|---:|---:|---:|---:|
+|None|142,803|117|142,755|142,755|0|0|
+|No increase|26,590|69|4,736|25,912|21,176|115,783|
+|At most 5%|44,732|117|39,053|53,337|14,284|88,526|
+|At most 10%|66,620|117|70,760|79,068|8,308|63,340|
+
+The two search columns allow at most two reversible settings. Of 14,284
+additional choices at 5%, 14,112 require a **larger** set than the first
+time-only option. Enlarging a set is useful if the original candidate
+misses an explicit objective. Under the composite objective 43,792 of
+44,732 effective full reversals have a qualifying strict subset. Of
+53,337 ordered choices under that same objective, 51,968 retain the
+upgraded library. Every interval contains alternatives to a vetoed choice,
+from 1,021 to 2,262. The 264 changes also sampled for the new execution
+study include 119 historical slowdowns. Their historical joint choice
+counts are 44 at 5% versus 33 with a veto. These aggregate measurements
+cannot establish a probability across inputs or predict the new workload.
+
+The audit file contains counts grouped by slowdown, deviation check and
+four bit masks of successful actions. The low-order bit corresponds to
+the untouched release and is always zero. The last bit is the full reversal.
+An additional index stores these six indicators for each sampled transition.
+No source tables are distributed. The underlying study and its GNU GPL v2
+repository are linked above.

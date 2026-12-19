@@ -24,6 +24,7 @@ REPLAY = {
     "django": "django_trial",
     "workloads": "workload_trial",
     "landscape": "landscape_trial",
+    "brotli": "brotli_table",
 }
 
 
