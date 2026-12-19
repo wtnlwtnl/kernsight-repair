@@ -59,6 +59,20 @@ def main(argv=None):
     p.add_argument("--job-only", action="store_true", help="Use only the sum of the bounds")
     p.add_argument("--checks", type=Path, help="Additional functional checks after confirmation")
     p.add_argument("--out", type=Path)
+    from .templates import TEMPLATES
+
+    p = commands.add_parser("preview", help="render an inert, version-checked historical patch")
+    p.add_argument("template", choices=tuple(TEMPLATES))
+    p.add_argument("--source", type=Path, required=True, help="Root of the source checkout")
+    p = commands.add_parser("range", help="review an alarm and request the next matched executions")
+    p.add_argument("--history", type=Path, required=True)
+    p.add_argument("--slots", type=int, choices=(2, 3), default=3)
+    p.add_argument("--job-only", action="store_true", help="Start without individual stage limits")
+    p.add_argument(
+        "--pin", help="Check the first reported plan_sha256 against this history and target"
+    )
+    p.add_argument("--blocks", type=Path, help="Accumulated complete blocks, pilot first")
+    p.add_argument("--checks", type=Path, help="Functional checks on the confirmed candidate")
     p = commands.add_parser(
         "propose", help="preview an unverified Python restore from matched profiles"
     )
@@ -147,6 +161,28 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task in ("preview", "range"):
+        import csv
+        import json
+
+        from . import inspection, templates
+
+        try:
+            if args.task == "preview":
+                report = templates.preview(args.source, args.template)
+            else:
+                report = inspection.review(
+                    args.history,
+                    d=args.slots,
+                    local=not args.job_only,
+                    blocks=args.blocks,
+                    checks=args.checks,
+                    pin=args.pin,
+                )
+            print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
+        except (csv.Error, ValueError, OSError, OverflowError, SyntaxError) as err:
+            parser.error(str(err))
+        return
     if args.task == "scope":
         import csv
 
