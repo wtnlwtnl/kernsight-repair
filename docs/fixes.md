@@ -129,3 +129,54 @@ count missing subset evidence as a miss. A resource limit cannot secure
 untrusted code. Use only trusted pinned sources in a disposable environment.
 Timings describe CPU experiments with finite examples. A local recommendation
 is subject to code review. No patch is applied to the upstream project.
+
+## Results on the two frozen examples
+
+[Decisions, original checks and later tests](../results/fixes/fixes.json).
+The two trials took 7,840 s together on one pinned core, with an individual
+process peak of 133 MiB. Other experiments used different CPU IDs. In this
+fresh comparison, every original audit and variant request met the
+workload-specific mathematical checks. Time in the next table is the
+audit median. Hits require both timed conditions. Current passes are tests
+on the new, slower version, checked separately for each program.
+
+|Issue|Implementation|Seconds|Audit hits|Variant hits|Current passes|Later PR test|
+|---|---|---:|---:|---:|---:|---|
+|14240|Installed|131.225|0/13|0/20|39/39|180 s timeout|
+|14240|Local reuse|1.219|13/13|19/20|39/39|180 s timeout|
+|14240|Backport|1.325|11/13|13/20|39/39|Pass|
+|14240|Both|0.260|13/13|20/20|39/39|Pass|
+|19534|Installed|60.305|0/13|0/20|22/22|Assertion failed|
+|19534|Local witness|0.334|4/13|6/20|22/22|Assertion failed|
+|19534|Backport|0.261|13/13|17/20|22/22|Pass|
+|19534|Caller expansion|0.065|13/13|20/20|22/22¹|Assertion failed¹|
+
+¹ The workaround applies to the original example and its variants at the
+call site only. Its test sessions therefore exercise the unmodified
+library. Both unmodified PR heads passed the respective new tests.
+
+On 14240 the fixed choice was local reuse. It passed both the timing
+and current-behavior checks. The later test still timed out. Transplanting
+the upstream edit alone, without the helper, raised TypeError in that test.
+Combining local reuse and a complete backport was fastest, but each
+singleton by itself met the stated timing goal on a majority of variants.
+Only one of twenty variant requests supported needing the pair on the
+same input. One must distinguish sufficiency for an observed target
+from addressing the issue behind it.
+
+On 19534 the procedure nominated the backport. Its complete expression
+and order term differed from the installed result on 13/13 audit and
+20/20 variant requests, so the declared guard vetoed it. That guard
+protected a particular representation, including behavior the later
+regression test rejects. The local edit preserved that representation,
+and the arithmetic oracle found no error in the 60 accepted nonzero
+witnesses on 120 generated inputs or unexpected use on 16 excluded inputs.
+It did not meet the prespecified speed goal and failed the later test.
+These two outcomes demonstrate opposing limitations of historical
+behavior checks. This sample cannot assign prevalence to either one.
+
+~~~bash
+python scripts/fix_trial.py --out results/fixes --verify
+# Optional, in a disposable environment with the historical sources
+python scripts/fix_trial.py --data data/fixes --source data/history --fetch --out results/fixes --verify-source
+~~~
