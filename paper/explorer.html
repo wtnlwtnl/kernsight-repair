@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KernSight · 回退范围实验</title>
+<style>
+:root{--fg:#172e3a;--muted:#536878;--bg:#f3f5f6;--line:#d9e1e4;--teal:#007763;--sea:#adf3d7;--ink:#112c39;--blue:#286bb5;--soft:#e6f4ef;--rust:#92461b;--body:Inter,"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;--code:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);font:15px/1.65 var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button{background:transparent;border:0;border-radius:7px;transition:background .15s ease}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #e19f3e;outline-offset:3px}button:hover{background:#edf2f3}a{color:#135f91;text-underline-offset:3px}small,.fine,.hint{color:var(--muted);font-size:13px}h1,h2,h3,p{margin:0}h1{line-height:1.24;font-size:clamp(28px,3.3vw,46px);font-weight:740;letter-spacing:-.035em;text-wrap:balance}h2{font-size:19px;line-height:1.45;letter-spacing:-.01em}b,strong{font-weight:700}svg{display:block}main,.wrap{max-width:1220px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);background:#fff}.wrap,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.wrap{height:62px}.brand{display:flex;gap:10px;align-items:center;font-size:19px;font-family:Arial,sans-serif;letter-spacing:-.04em}.brand span{font:12px var(--code);font-weight:500;padding-left:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line)}
+#lang,#reset{border:1px solid var(--line);font-size:13px;font-weight:600;padding:5px 14px;color:#334b5a}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;align-items:end;gap:35px;padding:32px 0 25px}.intro p{font-size:15px;color:var(--muted);line-height:1.8;max-width:620px}.eyebrow{font:600 12px var(--code);letter-spacing:.105em;color:var(--teal);margin-bottom:10px}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.cases button{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:600;font-size:14px;line-height:1.35}.cases button strong{font:600 15px var(--code);color:#687e88}.cases button small{display:block;margin-top:4px;font:12px var(--code);color:#647a86}.cases button[aria-pressed="true"]{background:#e5f5ee;border-color:#178574;box-shadow:inset 0 0 0 1px #178574;color:#075748}.cases button[aria-pressed="true"] strong,.cases button[aria-pressed="true"] small{color:#166858}.cases button:hover{border-color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.09fr 1fr;gap:16px}.viewer,.audit,.matrix,.inspect{border-radius:14px;overflow:hidden;background:white;border:1px solid var(--line)}
+.viewer{position:relative;background:var(--ink);border-color:var(--ink);color:#f8fbfc;display:flex;flex-direction:column;justify-content:space-between}.viewer .row{padding:19px 21px 0}.viewer h2{font-size:16px;font-weight:600}.viewer .hint{color:#bad0d8}.viewer button{font-size:12px;border:1px solid #ffffff3a;padding:4px 10px;color:#e2eef5;white-space:nowrap}.viewer button:hover{background:#35515e}
+#scene{width:100%;max-height:410px;min-height:275px;flex-grow:1;cursor:grab;touch-action:none;overflow:visible;background:radial-gradient(ellipse,#2644515a,#102e3800 80%)}#scene g[data-m]{cursor:pointer}#scene g[data-m]:hover rect.base{stroke:#f1c76b;stroke-width:3}#scene.dragging{cursor:grabbing}#scene text{font-family:var(--body);font-size:16px;pointer-events:none;user-select:none}
+.signs{display:flex;gap:17px;align-items:center;flex-wrap:wrap;border-top:1px solid #ffffff24;padding:11px 21px;font-size:12px;color:#cee0e6}.signs span{display:flex;align-items:center;gap:7px}.signs i{width:11px;height:11px;border-radius:3px;background:var(--sea)}.signs span:nth-child(2) i{background:#294859;border:1px solid #94aeb9}.signs span:nth-child(3) i{background:transparent;border:2px solid #f3c575}.opts{padding:10px 21px 17px;display:grid;gap:3px;font:12.5px/1.55 var(--code)}.opts div{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline}.opts code{font:inherit;overflow-wrap:anywhere}.opts .state{color:#d3e2ea;font-size:12px}
+.audit{display:flex;flex-direction:column;padding:20px 23px}.audit #metadata{font:12px var(--code);color:var(--muted)}.filters{margin:15px 0 14px;padding:13px 14px;background:#f6f8f9;border-radius:9px;font-size:13px}.filters label{font-weight:500}.filters input[type=range]{width:100%;margin:8px 0;accent-color:var(--teal)}.filters input[type=checkbox]{margin:0 8px 0 0;accent-color:var(--teal);width:15px;height:15px}.filters output{font:700 18px var(--code);color:var(--teal)}.check{display:flex;align-items:center}
+.barHead{display:grid;grid-template-columns:44px 1fr 56px;font-size:12px;color:var(--muted);gap:12px;padding:0 9px;margin-bottom:5px}.barHead span:nth-child(2){text-align:center}.right{text-align:right}
+#bars{display:grid;gap:3px}.bar{display:grid;align-items:center;grid-template-columns:44px 1fr 56px;gap:12px;text-align:left;padding:5px 9px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}.bar[aria-pressed=true]{background:#fff4d9;box-shadow:inset 3px 0 #d48a15}.bar b{font:600 14px var(--code)}.bar .right{font-size:13px}.rail{height:10px;background:#e6ebed;border-radius:3px;position:relative}.rail:after{position:absolute;content:"";top:-3px;bottom:-3px;left:50%;border-left:1px dashed #305364}.fill{background:#99acb7;position:absolute;left:0;top:0;height:100%;border-radius:3px}.pass .fill{background:var(--teal)}.pass .right{color:var(--teal);font-weight:700}
+.explain{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.explain p{font-size:14px;color:var(--muted);line-height:1.65}.explain h3{font-size:16px;line-height:1.4;margin:0 0 5px}
+.inspect{padding:21px 23px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}.inspect article{border-right:1px solid var(--line);padding-right:19px}.inspect article:last-child{border:none;padding:0}.inspect h3{font-weight:600;font-size:14px}.inspect .status{font:600 25px var(--body);margin:4px 0 5px;line-height:1.3}.inspect p{font-size:13px;color:var(--muted)}.yes{color:var(--teal)}.no{color:var(--rust)}
+.matrix{margin:16px 0;padding:20px 23px 24px}.matrix .row{margin-bottom:5px}.matrix button,.matrix select{font-size:13px;padding:5px 12px;border-radius:7px;background:white;border:1px solid var(--line);font-weight:500}.matrix button:hover{border-color:#498ca3}.matrix button[aria-pressed=true]{background:#e2f3ed;color:#115748;border-color:#338b73}
+.scroller{margin-top:13px;overflow-x:auto;min-height:250px}table{border-spacing:4px;border-collapse:separate;width:100%;min-width:600px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}th{text-align:left;font-weight:600}tbody th{font:12px var(--code);font-weight:500}td,thead th:not(:first-child){text-align:center}thead th span{display:block;font:11px var(--code);color:#597482;font-weight:400}.matrix th button{font:600 14px var(--code);border:0;background:transparent;min-width:50px;padding:5px 7px}td{border-radius:4px;color:#496672;background:#eff3f5;min-width:54px;height:27px}td.good{background:#cdeee1;color:#095544;font-weight:600}td.sel{box-shadow:inset 0 0 0 1.6px #c58212}tr:hover td{filter:brightness(.96)}.matrix .smallprint{font-size:12px;line-height:1.8;color:var(--muted);margin-top:14px}.matrix label{font-size:13px;color:var(--muted)}.selectbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+footer{color:#506672;display:flex;flex-direction:column;gap:5px;font-size:12.5px;padding:8px 2px 34px;line-height:1.65}
+@media(max-width:940px){.intro{display:block;padding:25px 0 20px}.intro p{margin-top:12px;max-width:100%}.hero{grid-template-columns:1fr 1fr}.bar{padding:5px 8px}.audit{padding:17px}.viewer .row{align-items:flex-start;gap:5px}.cases button{padding:12px;font-size:13px}.cases button small{font-size:11px}.opts{font-size:11px}.inspect{gap:18px}.inspect .status{font-size:21px}}
+@media(max-width:760px){main,.wrap{padding:0 15px}.wrap{height:55px}.brand span{display:none}.hero{grid-template-columns:1fr}.cases{display:grid;grid-template-columns:1fr;gap:6px}.cases button{padding:10px 12px}.cases button strong{font-size:13px}.cases button .copy{flex:1}.cases button small{float:right;font-size:11px;margin:2px 0 0 4px}.intro h1{font-size:30px}.intro p{font-size:14px}.inspect{grid-template-columns:1fr;gap:12px;padding:17px}.inspect article{border:0;border-bottom:1px solid var(--line);padding:0 0 10px}.inspect .status{font-size:22px}.matrix .row{align-items:flex-start;flex-direction:column;gap:10px}.matrix{padding:16px}.opts{font-size:12px}.viewer .row,.opts,.signs{padding-left:15px;padding-right:15px}.signs{gap:10px}#scene{min-height:225px;max-height:365px}.viewer h2{font-size:15px}.viewer .hint{font-size:12px}.matrix .fine{margin-top:10px}.selectbar{gap:5px}th:first-child{position:sticky;left:0;background:white;z-index:1;padding-right:7px}.cases button .copy{display:flex;align-items:center;justify-content:space-between;gap:7px}.cases button small{white-space:nowrap}.filters{margin-top:12px}.bar{min-height:35px}}
+@media print{.viewer,td,.rail,.fill,.cases button{print-color-adjust:exact}.matrix{break-before:page}.hero{grid-template-columns:1fr 1fr}header,#lang,#reset,.viewer button,.intro .eyebrow{display:none}main{padding:0}.cases{grid-template-columns:repeat(3,1fr)}.inspect,.matrix,.hero{break-inside:avoid}.inspect{display:grid;grid-template-columns:repeat(3,1fr)}body{font-size:12px;background:#fff}.intro{padding-top:0}.intro h1{font-size:22px}.viewer,.matrix,.audit,.inspect{border-radius:5px}.opts{font-size:10px}.matrix th{position:static}.scroller{overflow:visible}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path fill="none" stroke="#0a6e60" stroke-width="2.3" d="M16 3 29 10 29 23 16 30 3 23 3 10Z M3 10 16 17 29 10 M16 17V30"/><path fill="#0a6e60" d="M16 3 29 10 16 17 3 10Z"/></svg><b>KernSight</b><span>Research figures / 01</span></div><button id="lang">English</button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">LRZIP &nbsp; / &nbsp; ICSE 2023 &nbsp; / &nbsp; 13 WORKLOADS</div><h1 data-i="title"></h1></div><p data-i="intro"></p></section>
+<nav class="cases" id="tabs" aria-label="Cases"></nav>
+<section class="hero">
+<div class="viewer">
+<div class="row"><div><h2 data-i="space"></h2><div class="hint" data-i="hint"></div></div><button id="home" data-i="home"></button></div>
+<svg id="scene" tabindex="0" role="group" aria-label="3D" viewBox="0 0 530 400"></svg>
+<div class="signs"><span><i></i><span data-i="pass"></span></span><span><i></i><span data-i="miss"></span></span><span><i></i><span data-i="current"></span></span></div>
+<div class="opts" id="opts"></div>
+</div>
+<div class="audit">
+<div class="row"><h2 data-i="right"></h2><button id="reset" data-i="reset"></button></div>
+<div class="filters"><div class="row"><label for="margin" data-i="margin"></label><output id="value" for="margin"></output></div><input id="margin" type="range" min="5" max="50" step="1" value="20"><label class="check"><input id="cap" type="checkbox" checked><span data-i="cap"></span></label></div>
+<div class="barHead"><span data-i="arm"></span><span data-i="major"></span><span class="right" data-i="votes"></span></div>
+<div id="bars"></div>
+<div class="explain" aria-live="polite"><h3 id="take"></h3><p id="why"></p></div>
+</div>
+</section>
+<section class="inspect" id="facts" aria-live="polite"></section>
+<section class="matrix">
+<div class="row"><h2 data-i="matrix"></h2><div class="selectbar"><select aria-label="Values" id="view"><option value="time" data-i="time"></option><option value="gain" data-i="gain"></option><option value="flag" data-i="flag"></option></select><button id="save" data-i="save"></button></div></div>
+<p class="fine" data-i="description"></p>
+<div class="scroller"><table id="table"></table></div>
+<p class="smallprint" id="footnote"></p>
+</section>
+<footer><p id="credit"></p><p data-i="limits"></p></footer>
+</main>
+<script>
+const samples=[{"ids":[3,40,9,141,10,53,142,154],"times":[[723,7,741,1437,3535,173,30,2265,2523,1372,412,755,444],[737,6,739,1439,3652,172,29,2303,2521,1371,412,750,443],[481,5,510,953,3464,170,26,1454,1521,847,269,484,338],[678,297,667,1078,3644,397,314,1402,1337,936,517,679,554],[7881,24,8218,10403,5901,858,112,16308,28928,11411,4128,6578,2522],[488,5,505,1197,3739,220,28,1990,2479,1354,406,744,391],[678,295,667,1154,3756,396,315,1496,1494,1003,537,703,564],[350,4,337,822,3457,103,21,1162,1072,658,231,345,261]],"options":["nice","multithreading","unlimitedWindowSize"],"initial":[0,0,0],"select":2,"codec":"bzip2","work":["ambivert.wav.tar","artificl.tar","deepfield.tar","enwik8.tar","fannie_mae_500k.tar","large.tar","misc.tar","silesia.tar","uiq-32.bin","uiq2-16.bin","uiq2-4.bin","uiq2-8.bin","vmlinux-5.10.tar"]},{"ids":[55,164,57,156,147,159,46,146],"times":[[453,4,462,920,3626,226,26,1323,1497,869,281,502,315],[738,6,740,1358,3649,172,28,2271,2455,1365,399,733,444],[358,4,338,824,3458,104,22,1133,1078,633,231,382,261],[677,295,665,1077,3660,400,313,1516,1465,901,543,698,567],[681,297,670,1074,3760,396,314,1464,1469,1010,537,703,558],[681,297,668,1154,3760,398,315,1526,1492,1003,529,715,565],[340,3,331,721,3448,99,20,1132,1026,608,222,382,267],[676,297,668,1158,3760,398,313,1495,1491,912,531,671,564]],"options":["nice","multithreading","disableLzoCompressibilityTesting"],"initial":[0,1,1],"select":6,"codec":"lzo","work":["ambivert.wav.tar","artificl.tar","deepfield.tar","enwik8.tar","fannie_mae_500k.tar","large.tar","misc.tar","silesia.tar","uiq-32.bin","uiq2-16.bin","uiq2-4.bin","uiq2-8.bin","vmlinux-5.10.tar"]},{"ids":[8,7,151,50,152,51,58,153],"times":[[8586,24,7657,8743,5905,857,111,16334,31498,15855,4171,8493,2518],[7145,25,8360,10378,5901,846,114,16376,31374,11307,3319,6502,2511],[677,295,681,1135,3653,399,313,1495,1492,1002,530,715,563],[351,4,338,793,3448,101,21,1090,1016,620,216,372,260],[687,295,669,1154,3760,397,315,1495,1468,1004,537,715,563],[2748,22,2931,6024,4809,820,111,9995,16287,8153,1803,4479,1356],[2753,21,2891,6051,4704,826,111,9988,17900,8762,1937,4425,1364],[8155,315,8651,10699,6198,1145,403,16712,22999,11634,4005,8407,2811]],"options":["nice","multithreading","unlimitedWindowSize"],"initial":[1,0,0],"select":7,"codec":"zpaq","work":["ambivert.wav.tar","artificl.tar","deepfield.tar","enwik8.tar","fannie_mae_500k.tar","large.tar","misc.tar","silesia.tar","uiq-32.bin","uiq2-16.bin","uiq2-4.bin","uiq2-8.bin","vmlinux-5.10.tar"]}];
+const $=id=>document.getElementById(id);
+const messages={
+title:["要撤回哪几项，才足够？","How much should we roll back?"],
+intro:["三个设置，八种组合。用已发表的 lrzip 耗时数据，逐个检查哪些组合能在多数负载上达标。切换例子或调整门槛，观察结论何时改变。","Three settings give eight combinations. Check which ones meet a timing target on a majority of the published lrzip workloads. Change the example or the threshold to see when the conclusion changes."],
+space:["三项设置的全部组合","All combinations of three switches"],
+hint:["拖动旋转，选顶点或条形查看达标数。","Drag to rotate. Pick a vertex or bar. Numbers count hits."],
+home:["复位视角","Reset view"],pass:["多数达标","Majority hit"],miss:["未过半","Below majority"],current:["已选择","Selected"],
+right:["哪些方案达标？","Which sets qualify?"],reset:["恢复条件","Reset filters"],
+margin:["相对当前配置，耗时降幅须大于","Time reduction must exceed"],
+cap:["耗时还须不超过参考配置的 1.5 倍","Also require time ≤ 1.5 × the reference time"],
+arm:["组合","Set"],major:["虚线为半数门槛","Dashed line at one half"],votes:["达标","Hits"],
+matrix:["逐负载检查","Check every workload"],time:["原始耗时","Recorded time"],gain:["相对降幅","Reduction"],flag:["是否达标","Target hit"],save:["下载 CSV","Save CSV"],
+description:["绿色格子满足当前条件。点选列标题切换组合。列中的编号来自原始数据。","Green cells meet the current target. Select a column to inspect the corresponding set. IDs come from the source data."],
+limits:["这些配置来自公开观测。当前与参考方向由分析指定。时间以原表 time 列计，未检查压缩质量或功能等价性。","The analysis assigns the installed and reference roles to measured settings. Durations retain the source time units. Output quality and functional equivalence have not been tested."],
+cases:[["逐项删减会漏掉什么","多数达标能否同时成立","全部回退也可能失败"],["A missed subset","Separate or matched?","When full rollback fails"]],
+scene:["三维配置图。方向键旋转，也可以用条形选择。","Configuration cube. Rotate with arrow keys or use the bars to select."],
+};
+const names=["∅","A","B","AB","C","AC","BC","ABC"],order=[0,1,2,4,3,5,6,7],colors=["#f9cf7b","#8fbcff","#ccaceb"];
+let english=0,active=0,choice=samples[0].select,angle=-.59,tilt=.41,drag=null,flags=[],totals=[];
+const txt=(zh,en)=>english?en:zh, t=k=>messages[k][english],data=()=>samples[active],q=i=>totals[i]>=7,join=a=>a.map(i=>names[i]).join(txt("、",", ")),proper=m=>order.filter(k=>k!==0&&k!==m&&(m&k)===k);
+function choose(i){choice=+i;render()}
+function language(){
+  document.documentElement.lang=english?"en":"zh-Hans";document.title="KernSight · "+t("title");
+  $("lang").textContent=txt("English","简体中文");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  $("scene").setAttribute("aria-label",t("scene"));
+  $("credit").innerHTML=txt("数据与改编依据","Data adapted from")+" · Mühlbauer, Sattler, Kaltenecker, Dorn, Apel &amp; Siegmund. <a href='https://doi.org/10.1109/ICSE48619.2023.00176'>ICSE 2023</a> · <a href='https://doi.org/10.5281/zenodo.7504284'>Zenodo</a> · <a href='https://creativecommons.org/licenses/by-sa/4.0/'>CC BY-SA 4.0</a>. "+txt("选取 3 组配置并重排、计算耗时降幅与达标数。改编数据沿用同一许可。","Three sets of measurements are reordered and converted into reductions and hit counts. Adapted data retain the same license.");
+  render();
+}
+function calc(){
+  const d=data(),g=Number($("margin").value);
+  flags=d.times.map(a=>a.map((v,i)=>100*v<(100-g)*d.times[0][i]&&(!$("cap").checked||2*v<=3*d.times[7][i])));
+  totals=flags.map(row=>row.filter(Boolean).length);
+}
+function position(m){
+ const a=m&1?1:-1,b=m&2?1:-1,c=m&4?1:-1;
+ const x=a*Math.cos(angle)+c*Math.sin(angle),z=c*Math.cos(angle)-a*Math.sin(angle);
+ const y=-b*Math.cos(tilt)+z*Math.sin(tilt),depth=z*Math.cos(tilt)+b*Math.sin(tilt);
+ return {x:265+119*x,y:200+111*y,z:depth,m};
+}
+function scene(){
+ const points=names.map((_,i)=>position(i));
+ const sorted=[...points].sort((a,b)=>a.z-b.z);
+ let svg='<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#b8cedc" opacity=".13"/></pattern></defs><rect width="530" height="400" fill="url(#grid)"/>';
+ for(let a of sorted)for(let k=0;k<3;k++){
+  if(a.m & (1<<k))continue;
+  let b=points[a.m+(1<<k)],focus=[a.m,b.m].includes(choice);
+  svg+='<line x1="'+a.x+'" x2="'+b.x+'" y1="'+a.y+'" y2="'+b.y+'" stroke="'+colors[k]+'" stroke-width="'+(focus?3:1.65)+'" opacity="'+(focus?1:Math.min(.85,.50+(a.z+b.z)*.085))+'"/>';
+ }
+ for(let p of sorted){
+  const i=p.m,selected=choice===i,bg=q(i)?"#adf3d7":"#264757",fg=q(i)?"#064f42":"#f2fafc";
+  const stroke=q(i)?"#adf3d7":"#8faab6",w=names[i].length>2?82:74;
+  svg+='<g data-m="'+i+'" transform="translate('+p.x+' '+p.y+')"><title>'+names[i]+' · ID '+data().ids[i]+' · '+totals[i]+'/13</title>';
+  if(selected)svg+='<rect x="'+(-w/2-4)+'" y="-22" width="'+(w+8)+'" height="44" rx="13" fill="#112c39" stroke="#ffd071" stroke-width="2.8"/>';
+  svg+='<rect class="base" x="'+(-w/2)+'" width="'+w+'" height="36" y="-18" rx="9" fill="'+bg+'" stroke="'+stroke+'" stroke-width="1.15"/>';
+  svg+='<text x="-12" y="5.6" font-weight="600" text-anchor="middle" fill="'+fg+'">'+names[i]+'</text><text x="'+(w/2-9)+'" y="5.6" text-anchor="end" font-weight="750" fill="'+fg+'">'+totals[i]+'</text></g>';
+ }
+ $("scene").innerHTML=svg;
+}
+function explain(){
+ const d=data(),nc=names[choice],all=proper(choice),ok=all.filter(q),one=all.filter(k=>names[k].length===nc.length-1&&q(k));
+ const joint=flags[choice].filter((flag,i)=>flag&&all.every(k=>!flags[k][i])).length;
+ const best=order.filter(i=>q(i)&&proper(i).every(u=>!q(u)));
+ let title="",reason="";
+ if(active===0&&q(7)&&![3,5,6].some(q)&&[1,2,4].some(q)){
+  title=txt("逐项删除会停在 ABC","Single deletions stop at ABC");
+  reason=txt("AB、AC、BC 都不过半，但 "+join([1,2,4].filter(q))+" 单独就能达标。只试删一项，会把 ABC 当成必要范围。","AB, AC and BC all miss, yet "+join([1,2,4].filter(q))+" works alone. Testing only single deletions would stop too soon.");
+ }else if(active===1&&q(6)&&!q(2)&&!q(4)){
+  const n=flags[6].filter((f,i)=>f&&!flags[2][i]&&!flags[4][i]).length;
+  title=txt("一起检查时，只有 "+n+" 个负载支持 BC",n+" workloads witness BC jointly");
+  reason=txt("BC 达标 "+totals[6]+" 次。B 或 C 也能达标的那些负载，无法证明同时改两项才有用。","BC meets the target "+totals[6]+" times. A workload on which B or C also works cannot show that both are needed.");
+ }else if(!q(7)&&best.length){
+  title=txt("全部回退未过半","Full rollback misses the majority");
+  reason=txt("仍有更小的达标方案 "+join(best)+"。要求 ABC 先通过，会把这些机会全部漏掉。",join(best)+(best.length===1?" still meets":" still meet")+" the target. Requiring ABC to succeed first would lose these options.");
+ }else if(best.length){
+  title=txt("没有更小达标子集的方案","Qualifying sets with no qualifying subset");
+  reason=txt(join(best)+"。共 "+best.length+" 个。达到多数后，再逐一核对所有严格子集。",join(best)+". Each meets the majority target and every proper subset misses.");
+ }else{
+  title=txt("当前条件下没有达标组合","No qualifying combination");
+  reason=txt("所有组合的达标数都不超过 6。可以改变上方门槛检查敏感性。","Every combination has six or fewer hits. Adjust the filters to check sensitivity.");
+ }
+ $("take").textContent=title;$("why").textContent=reason;
+ let f1=txt(nc+" 达标的负载",nc+" · Target hits");
+ let f2=txt("是否存在更小的达标子集？","Does a proper subset qualify?");
+ let f3=txt("同一负载上的必要性","Matched necessity");
+ let note1=txt("配置编号 "+d.ids[choice]+"。需至少 7 个负载满足条件。","Configuration "+d.ids[choice]+". At least seven workloads must qualify.");
+ let note2=ok.length?txt("其中，直接少退一项就达标的有 "+one.length+" 个。",one.length+" qualify after a single deletion."):txt("检查了 "+all.length+" 个非空严格子集。","Checked "+all.length+" nonempty proper subsets.");
+ if(!all.length)note2=txt("这个组合没有非空严格子集。","This set has no nonempty proper subsets.");
+ let note3=txt("所选方案达标，并且所有更小非空子集都不达标。","The set hits and all nonempty proper subsets miss on that same workload.");
+ let box=(h,n,flag,detail)=>'<article><h3>'+h+'</h3><div class="status '+(flag?"yes":"no")+'">'+n+'</div><p>'+detail+'</p></article>';
+ $("facts").innerHTML=box(f1,totals[choice]+" / 13",q(choice),note1)+box(f2,ok.length?join(ok):txt("没有","None"),!ok.length,note2)+box(f3,joint+" / 13",joint>6,note3);
+}
+function matrix(){
+ const mode=$("view").value,d=data();
+ let table='<thead><tr><th>'+txt("负载 / 配置","Workload / set")+'</th>'+order.map(i=>'<th scope="col"><button data-m="'+i+'" aria-pressed="'+(choice===i)+'">'+names[i]+'<span>ID '+d.ids[i]+'</span></button></th>').join("")+'</tr></thead><tbody>';
+ d.work.forEach((w,j)=>{
+  table+='<tr><th scope="row">'+w+'</th>';
+  order.forEach(i=>{
+   const raw=d.times[i][j],t=(raw/100).toFixed(2),gain=((1-raw/d.times[0][j])*100).toFixed(1)+"%",f=flags[i][j];
+   const label=mode==="time"?t:mode==="gain"?gain:(f?"✓":"—");
+   table+='<td class="'+(f?"good":"")+(choice===i?" sel":"")+'" title="'+t+' · '+gain+' · '+(f?txt("达标","Hit"):txt("未达标","Miss"))+'">'+label+'</td>';
+  });table+='</tr>';
+ });
+ $("table").innerHTML=table+"</tbody>";
+ $("footnote").textContent=txt("∅ 是当前配置。ABC 是参考配置。降幅按同一负载的当前耗时计算。每个负载一票，13 个负载中至少 7 个达标才算过半。显示值经过四舍五入，计算用原始精度。","∅ is installed. ABC is the reference. Reductions compare the same workload with ∅. Each workload contributes one vote. A majority requires at least seven hits. Rounding affects display only.");
+}
+function render(){
+ const d=data();calc();
+ $("tabs").innerHTML=samples.map((e,i)=>'<button data-c="'+i+'" aria-pressed="'+(i===active)+'"><strong>0'+(i+1)+'</strong><span class="copy">'+t("cases")[i]+'<small>'+e.codec+' · '+e.ids[0]+' → '+e.ids[7]+'</small></span></button>').join("");
+ $("opts").innerHTML=d.options.map((o,i)=>'<div><b style="color:'+colors[i]+'">'+"ABC"[i]+'</b><code>'+o+'</code><span class="state">'+d.initial[i]+' → '+(1-d.initial[i])+'</span></div>').join("");
+ $("value").textContent=$("margin").value+"%";
+ $("bars").innerHTML=order.map(i=>'<button class="bar '+(q(i)?"pass":"")+'" aria-pressed="'+(choice===i)+'" data-m="'+i+'"><b>'+names[i]+'</b><span class="rail"><i style="width:'+totals[i]/13*100+'%" class="fill"></i></span><span class="right">'+totals[i]+' / 13</span></button>').join("");
+ scene();explain();matrix();
+}
+function reset(){ $("margin").value=20;$("cap").checked=true;choice=data().select;render() }
+function home(){angle=-.59;tilt=.41;scene()}
+$("lang").onclick=()=>{english=1-english;language()};
+$("cap").onchange=render;$("margin").oninput=render;$("reset").onclick=reset;$("view").onchange=matrix;$("home").onclick=home;
+$("tabs").onclick=e=>{const el=e.target.closest("[data-c]");if(el){active=Number(el.dataset.c);reset();if(!e.detail)$("tabs").children[active].focus()}};
+for(let k of ["table","bars"]) $(k).onclick=e=>{const el=e.target.closest("[data-m]");if(el){choose(el.dataset.m);if(!e.detail)$(k).querySelector('[data-m="'+choice+'"]').focus()}};
+const el=$("scene");
+function rotate(a,b){angle=a;tilt=Math.max(-.53,Math.min(.53,b));scene()}
+el.onpointerdown=e=>{
+ if(e.button!==0)return;
+ drag={startX:e.clientX,startY:e.clientY,angle,tilt,hit:e.target.closest("[data-m]")?.dataset.m,moved:false,id:e.pointerId};el.setPointerCapture(e.pointerId);
+};
+el.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const x=e.clientX-drag.startX,y=e.clientY-drag.startY;
+ if(Math.abs(x)+Math.abs(y)>5){drag.moved=true;el.classList.add("dragging")}
+ if(drag.moved)rotate(drag.angle+x/140,drag.tilt+y/170)
+};
+el.onpointerup=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&drag.hit!==undefined)choose(drag.hit);el.classList.remove("dragging");drag=null};
+el.onpointercancel=()=>{drag=null;el.classList.remove("dragging")};
+el.onkeydown=e=>{
+ if(e.key.startsWith("Arrow")){e.preventDefault();rotate(angle+.14*((e.key==="ArrowRight")-(e.key==="ArrowLeft")),tilt+.06*((e.key==="ArrowDown")-(e.key==="ArrowUp")))}
+ if(e.key==="Home"){e.preventDefault();home()}
+};
+$("save").onclick=()=>{
+ let d=data(),rows=["source_workload,source_id,mask,restored,time,strict_percent,reference_cap,hit"];
+ d.work.forEach((w,j)=>order.forEach(i=>rows.push([w,d.ids[i],i,names[i],(d.times[i][j]/100).toFixed(2),$("margin").value,$("cap").checked?"1.5":"off",+flags[i][j]].join(","))));
+ let a=document.createElement("a");a.download="lrzip-"+d.ids[0]+"-"+d.ids[7]+".csv";a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+language();
+</script>
+</body></html>

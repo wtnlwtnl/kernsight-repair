@@ -177,7 +177,9 @@ setting is 3 and the reference is 154.
 |Target hits / 13 workloads|0|0|9|0|4|3|2|12|
 
 All three two-option choices miss the majority target, yet B alone passes.
-The complete table has a direct counterexample to a one-deletion claim.
+The complete table shows that one-deletion minimality does not imply
+inclusion minimality. The ddmin search checks additional candidates
+and finds B on this example in the original column order.
 The settings may encode different costs on another machine. This example
 makes no statement about the causal mechanism inside lrzip.
 

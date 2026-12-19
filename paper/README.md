@@ -22,3 +22,11 @@ python paper/build.py
 - 投稿前由作者独立复查数据、实验和论证，核对当届投稿要求、署名、参赛或项目协议、原创性和相关工作引用。
 - [开放科学要求](https://conf.researchr.org/attending/icsme-2027/open-science-policy)允许解释无法公开的原因。原项目未找到覆盖整个运行时代码的许可证，见 [来源说明](../UPSTREAM.md)。当前只在指定的私有仓库保存。公开前应核验各来源许可，另行准备去身份的独立复现实验包。
 - 本文的受限修复是候选回退、试运行、功能检查和独立复核。没有将生产修复、无条件安全或录用概率作为实验结果。
+
+## 交互实验
+
+[配置组合实验](explorer.html) 随附英文和中文。GitHub 代码页只显示源文件，使用 Download raw file 下载为 HTML 文件，在本地浏览器打开即可，无需服务器。点击图中顶点或条形，调整相对降幅和绝对上限，逐格检查原始耗时。右下表可横向滚动，支持导出当前条件下的 104 个读数。
+
+![三个开关与八个组合的联动图](explorer-preview.png)
+
+数据来自 [ICSE 2023 的公开测量表](https://doi.org/10.5281/zenodo.7504284)，改编数据仍适用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。三个例子分别演示逐项删减遗漏的更小集合、边际条件和联合条件的差异、整版回退失败时可行的局部回退。数据处理、样本量与局限见[工作负载研究](../docs/workloads.md)。在根目录运行 `python paper/cubes.py --verify` 可核对全部示例和网页，去掉 `--verify` 重新生成。
