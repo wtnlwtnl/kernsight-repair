@@ -28,6 +28,7 @@ def contrast(
     history: int = 36,
     horizons: Sequence[int] = (1, 3, 6),
     floor: float = 0.005,
+    absolute_floor: float = 0.0,
 ) -> Contrasts:
     """Compare each trailing interval with its own disjoint, preceding history.
 
@@ -39,7 +40,14 @@ def contrast(
     x = np.asarray(values, dtype=np.float64)
     if x.ndim != 2 or len(x) == 0 or x.shape[1] == 0:
         raise ValueError("Expected a nonempty time x channel matrix")
-    if history < 2 or not horizons or any(h < 1 for h in horizons) or not (0 <= floor < 1):
+    if (
+        history < 2
+        or not horizons
+        or any(h < 1 for h in horizons)
+        or not (0 <= floor < 1)
+        or not np.isfinite(absolute_floor)
+        or absolute_floor < 0
+    ):
         raise ValueError("Invalid history, horizon or scale floor")
     if not np.isfinite(x).all():
         x = pd.DataFrame(x).replace([np.inf, -np.inf], np.nan).ffill().to_numpy()
@@ -61,7 +69,7 @@ def contrast(
         new = (sums[right] - sums[split]) / np.maximum(n1, 1)
         var = (squares[split] - squares[left]) / np.maximum(n0, 1) - mean**2
         sd = np.sqrt(np.maximum(var, 0))
-        scale = sd + floor * np.abs(mean)
+        scale = sd + floor * np.abs(mean) + absolute_floor
         z = np.divide(new - mean, np.maximum(scale, 1e-8))
         shifts.append(np.where((n0 >= 2) & (n1 == h), np.clip(z, -1e4, 1e4), 0))
     z = np.stack(shifts, axis=2)

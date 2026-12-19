@@ -40,6 +40,7 @@ def main(argv=None):
     )
     p.add_argument("--out", type=Path)
     datasets = {
+        "kubewatch": ("kubewatch", "calibrate from unlabelled histories on KubeWatch"),
         "bayes": ("rcaeval", "compare an online Bayesian detector and a rolling mean scan"),
         "native": (
             "KernSight-Robust/output",
@@ -149,6 +150,10 @@ def main(argv=None):
             ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "kubewatch":
+            from . import kubewatch
+
+            kubewatch.run(args.data, args.out)
         elif args.task == "bayes":
             bayes.run(args.data, args.out)
         elif args.task == "native":
