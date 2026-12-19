@@ -38,3 +38,8 @@ of the strongest statement reached. Run the following offline check.
 ```bash
 python scripts/grade_external.py --out results/workloads --verify
 ```
+
+[Simultaneous selection probabilities](family.json) derive from the
+same data under the same license. Reconstruct them using
+`python scripts/family_external.py --study workloads --root results --verify`.
+See [the exact sampling calculation](../../docs/family.md).

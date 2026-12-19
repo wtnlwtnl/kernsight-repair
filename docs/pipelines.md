@@ -81,3 +81,50 @@ when both singletons meet it. Use output and majority timing feasibility
 on the 20 requests, with and without the independent boundary veto. Do
 not use either for decision making. No independent-project interpretation
 of repetitions or causal interpretation of individual alarm scores.
+
+## Results
+
+[Complete records](../results/pipelines/pipelines.jsonl.gz),
+[original policies](../results/pipelines/pipelines.json),
+[split designs](../results/pipelines/pilot.json),
+[nested policies](../results/pipelines/grades.json) and
+[matched comparisons](../results/pipelines/family.json).
+
+Of 288 changes, 212 had an eligible first alert and 35 a premature
+alert. An assessment based on ordinary requests alone found a timing
+opportunity in 122. Adding the boundary request reduced that to 78.
+Of these 78, 22 never had an eligible alert. In 40 the pair failed while
+some singleton qualified. In 15 both singletons qualified. Only three
+needed the pair. The corresponding counts before the behavior check
+were 45, 42 and 26. These categories overlap. On the 72 shams,
+there were 15 premature and four post-switch alerts, no opportunities
+and no retained actions under the sized nested rule.
+
+The physical 9/10 joint screen and audit with the job objective retained
+39 actions after 28 vetoes. Of these, 37 were minimal and two late.
+Imposing stage limits during that decision yielded 14 minimal and one
+late action against the same **job** objective. Screening on component
+health can reject reasonable stage tradeoffs.
+
+The sized nested replay nominated 110, confirmed 82 and lost 37 to
+the separate behavior panel. All 45 retained actions were singletons.
+The simultaneous control confirmed 83 and lost 38. The two methods kept
+actions in exactly the same 45 episodes, including the same 42 with a
+minimal outcome and the same three late. The split design required
+6,308 execution observations versus 15,264. This comparison concerns
+observation counts on recorded complete blocks. The median policy
+retained 45 minimal, one excessive and seven late actions.
+
+|Family / 48|Eligible trigger|Opportunity|Nested confirmation|Vetoes|Minimal|Late|
+|---|---:|---:|---:|---:|---:|---:|
+|Compressed access|17|21|14|0|14|0|
+|Adjacency|42|5|17|14|3|0|
+|JSON summaries|36|6|3|0|3|0|
+|Order totals|30|17|7|0|6|1|
+|Range counts|41|21|25|15|10|0|
+|Token counts|46|8|16|8|6|2|
+
+Boundary cases are constructed to challenge reuse. The veto rate must
+not be interpreted as the prevalence of behavioral regression in software.
+The absence of retained pairs also limits this benchmark's ability to
+discriminate between stronger necessity statements.

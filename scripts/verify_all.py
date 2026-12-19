@@ -27,6 +27,7 @@ REPLAY = {
     "brotli": "brotli_table",
     "mixed": "mixed_releases",
     "monitors": "calibrate_jobs",
+    "pipelines": "linked_jobs",
 }
 
 
@@ -361,8 +362,12 @@ def main():
     ]
     steps += [
         (script, "--root", root, "--source", source, "--verify")
-        for source in ("mixed",)
+        for source in ("mixed", "pipelines")
         for script in ("pilot_study", "grade_study", "family_study")
+    ]
+    steps += [
+        ("family_external", "--source", root, "--root", root, "--study", key, "--verify")
+        for key in ("workloads", "landscape")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:

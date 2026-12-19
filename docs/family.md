@@ -78,3 +78,77 @@ For the existing external workload populations an additional comparison
 can compute probabilities by integrating over all uniformly drawn ballots
 under both designs. It is exploratory. Results from either finite model
 should not be mixed with measured durations on this host.
+
+## External calculation
+
+For each fixed workload mix, encode each elementary condition by a set
+of workload IDs where it succeeds. A candidate passes if each required
+condition reaches k successes among n draws. To count when a candidate
+is first, take the intersection of its conditions and use inclusion and
+exclusion to subtract earlier candidates. Skip inconsistent intersections
+where two disjoint sets of workload IDs would both require a majority.
+Delete a redundant condition if its success set contains another required
+set. Include the same-request condition as an additional constraint to
+count the strongest level among selections. Compare each result with
+the full finite population. All numerators are counts of ordered samples
+and the denominator is the number of named workloads raised to n.
+
+To count an intersection of u remaining conditions, make a histogram
+of the failure vectors across workloads. Let c be the count for zero
+failures. For j draws with at least one failure each, accumulate a tuple
+of u failure counts, retaining only tuples whose largest component is
+at most n−k. Extend each state by each nonzero vector, multiplying by
+its frequency. No valid tuple contains more than u(n−k) nonzero draws.
+Multiply each surviving j-step total by the number of choices of j
+positions and by c raised to n−j. Sum from zero to min(n, u(n−k)).
+The [implementation](../kernsight/family_exact.py) preserves all
+within-request correlations. [Tests](../tests/test_simultaneous.py)
+include independent enumeration and 2,410 small workload histograms.
+
+[First collection](../results/workloads/family.json) and
+[second collection](../results/landscape/family.json). Each entry gives
+the percentage of orientations with an available singleton or pair
+where the returned set qualifies and has no qualifying strict subset.
+The first row averages per system equally among those with opportunities.
+The comparison is descriptive and conditions on the same population
+for both methods. The two additional rows check the SQLite direction
+and Apache data exclusion.
+
+|Population|2 simultaneous|2 split|3 simultaneous|3 split|
+|---|---:|---:|---:|---:|
+|ICSE 2023 macro|46.19|45.58|36.33|49.16|
+|LLVM|14.75|14.48|4.72|14.85|
+|SQLite|12.16|10.80|3.80|10.03|
+|Apache|16.05|15.47|4.63|13.29|
+|SQLite reversed|9.37|8.71|2.97|8.86|
+|Apache seven|15.81|15.13|5.70|14.26|
+
+The direction reverses between two and three switches. With two, the
+simultaneous test can reach every candidate on 18 requests, avoiding a
+poor nomination at the cost of measuring all four arms. With three, each
+of six hypotheses gets only 11 draws and needs 10 successes. The split
+strategy loses most opportunities on the second collection even though it
+retains more than the simultaneous control on cubes. The split design also
+allows more excess than simultaneous testing on these cubes. For example,
+the first collection gives 0.00590% versus 0.00085% excess at d=3. The
+maximum calculated overstatement probability for a corrected simultaneous
+nested decision is 0.02247 in the first collection and 0.03083 in the
+second, including sensitivity views.
+
+### Measured mixed release outcomes
+
+In [the paired results](../results/mixed/family.json), 141 of 336 main
+cases meet the per-component target minimally under both nested designs.
+The split rule adds 46, and misses four recovered by the simultaneous
+rule. Those four splits nominated the same action but could not confirm
+it. Across the eight omissions, removing all triples containing one
+historical edit leaves a net difference of 23 to 30 among the remaining
+210 cases. For the job-only contract, 209 are shared, 25 unique to split
+and one unique to simultaneous, for 234 and 210 minimal outcomes.
+These are descriptive application-level results under shared timings.
+
+On the independent fair null, the uncorrected per-action choice at
+d=3 is 9 of 11. The chance of selecting at least one passing action
+is 18.09%. Even requiring subset checks gives a lower bound of 9.50%
+from the three singletons. The corresponding corrected probabilities
+are 3.46% and a lower bound of 1.75%.
