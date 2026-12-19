@@ -108,7 +108,16 @@ def host_profile(frame, model):
     if len(frame) == 0 or frame.node_id.isna().any() or frame.node_id.nunique() != 1:
         raise ValueError("Give one host per AMTrace inference file")
     ts = ordered(frame, "t_window")
-    detector, ranker, choice, fields = local_model(model)
+    load = local_model(model)
+    if isinstance(load, dict):
+        detector, ranker, choice, fields = (
+            load["fast"],
+            load["rank"],
+            load["policy"],
+            load["features"],
+        )
+    else:
+        detector, ranker, choice, fields = load
     if fields != amtrace.RAW:
         raise ValueError("Model columns do not match this profile")
     raw = frame[fields].to_numpy(np.float32)
@@ -119,7 +128,17 @@ def host_profile(frame, model):
         ]
     )
     pred = detector.predict_proba(features)[:, 1]
-    ind = np.flatnonzero(pred >= choice["threshold"])
+    kind = "onset"
+    if isinstance(load, dict) and load["rule"]:
+        from .persistent import Schedule, emit
+
+        state = load["state"].predict_proba(features)[:, 1]
+        ind, extra = emit(ts, pred, state, choice, Schedule(**load["rule"]))
+        if len(extra) and extra[0]:
+            pred, ranker, choice = state, load["active_rank"], load["rule"]
+            kind = "persistent"
+    else:
+        ind = np.flatnonzero(pred >= choice["threshold"])
     if not len(ind):
         return {"status": "no_alarm", "alarm": None, "candidates": []}
     i = int(ind[0])
@@ -127,6 +146,7 @@ def host_profile(frame, model):
     return {
         "status": "investigate",
         "alarm": float(ts[i]),
+        "evidence": kind,
         "score": float(pred[i]),
         "threshold": float(choice["threshold"]),
         "replay": "required",

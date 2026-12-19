@@ -48,6 +48,7 @@ def main(argv=None):
         "dejavu": ("dejavu", "evaluate chronological root-node monitoring on four DejaVu datasets"),
         "amtrace": ("amtrace", "train a causal-prefix onset and root classifier"),
         "rcaeval": ("rcaeval", "evaluate leave-one-system-out service localization"),
+        "persistent": ("amtrace", "add a validation-budgeted alarm on sustained evidence"),
         "shift": ("rcaeval", "explore domain shift with and without target calibration"),
         "ablation": ("amtrace", "isolate the AMTrace history features"),
         "audit": ("amtrace", "rescore original alarms and reports with one credit per event"),
@@ -57,8 +58,15 @@ def main(argv=None):
         p.add_argument("--data", type=Path, default=Path("data") / dataset)
         p.add_argument("--out", type=Path, default=Path("runs") / task)
         p.add_argument("--threads", type=int, default=2)
-        if task in ("amtrace", "rcaeval", "shift"):
+        if task in ("amtrace", "rcaeval", "shift", "persistent"):
             p.add_argument("--save-models", action="store_true")
+        if task == "persistent":
+            p.add_argument(
+                "--onset-model",
+                type=Path,
+                default=Path("runs/amtrace/amtrace.joblib"),
+                help="Use your own trusted output from amtrace --save-models. Pickles can execute code.",
+            )
         if task == "amtrace":
             p.add_argument("--legacy", type=Path, help="runtime/models after the legacy detector")
         if task == "audit":
@@ -117,11 +125,13 @@ def main(argv=None):
         return
     if args.threads < 1:
         parser.error("Expected at least one CPU thread")
-    from . import ablation, amtrace, audit, bayes, dejavu, native, nezha, rcaeval, shift
+    from . import ablation, amtrace, audit, bayes, dejavu, native, nezha, persistent, rcaeval, shift
 
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
             amtrace.run(args.data, args.out, args.legacy, args.save_models)
+        elif args.task == "persistent":
+            persistent.run(args.data, args.out, args.onset_model, args.save_models)
         elif args.task == "audit":
             audit.run(args.data, args.legacy, args.out, args.new_cases)
         elif args.task == "ablation":
