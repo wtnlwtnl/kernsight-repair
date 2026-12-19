@@ -43,3 +43,10 @@ python scripts/grade_external.py --out results/workloads --verify
 same data under the same license. Reconstruct them using
 `python scripts/family_external.py --study workloads --root results --verify`.
 See [the exact sampling calculation](../../docs/family.md).
+
+[Target-range probabilities](ranges.json) derive from the same data,
+transformation and license. The file stores the integer risk numerators,
+denominators, orientation and source IDs for all seven cases exceeding
+5% when the point threshold is reused without correction. See
+[the range study](../../docs/ranges.md). To rebuild the calculations,
+run `python scripts/range_external.py --out results/workloads --verify`.

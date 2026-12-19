@@ -246,3 +246,25 @@ calculation](family.md). For the anchored range only the first false
 level is needed. Check the arithmetic by independent enumeration on
 small populations. This calculation was designed after seeing the
 initial experimental table above.
+
+[Exact results and anomalous cells](../results/workloads/ranges.json).
+In 127,884 orientations with two or three switches (4,158 with an available
+singleton or pair at 20%), the largest model probability of overstating
+any part of an anchored range was 3.841%. This integrates over pilot
+selection. Conditional on a particular nominee the largest probability
+was 4.615%. The free-interval rule with two tails for pairs had maximum
+unconditional probability 3.841% as well.
+
+Reusing the one-point cutoff for the entire free interval exceeded
+5% on four jump3r settings and three Z3 settings. Its worst probability
+was 7.663% on jump3r, falling to 2.127% on the very same orientation
+after accounting for the two endpoints. That example includes repeated
+option vectors. The three Z3 examples have unique vectors. The maximum
+over the tested orientations is a stress statistic. It is neither an
+average error rate nor a bound for data beyond this sampling model.
+
+~~~bash
+python scripts/range_external.py --out results/workloads --verify
+python scripts/range_study.py --source discovery --root results --verify
+pytest tests/test_ranges.py tests/test_range_exact.py
+~~~

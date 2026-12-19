@@ -345,6 +345,7 @@ def main():
         ("forecast_study", "--root", root, "--verify"),
         ("replication_study", "--root", root, "--source", "discovery", "--verify"),
         ("power_study", "--root", root, "--verify"),
+        ("range_external", "--source", root / "workloads", "--out", root / "workloads", "--verify"),
         ("brotli_review", "--out", root / "brotli", "--verify"),
         ("family_study", "--root", root, "--source", "brotli", "--verify"),
         ("propagation_audit", "--root", root, "--verify"),
