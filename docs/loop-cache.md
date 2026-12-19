@@ -86,3 +86,23 @@ or timeout. Do not replace censored times by numeric values.
 Preserve outcomes even on a rejected patch. A patch that restores the target
 and loses no observed behavior is a candidate for code review. It has not
 been reviewed by the upstream project.
+
+## Reproduction
+
+With the original history data and dependencies ready, use these commands.
+The third one checks sources as well as replaying the decisions. For an
+interrupted measurement append `--resume` on the same machine. Separate
+Python processes isolate module state, not host files or permissions.
+Use a trusted, disposable system.
+
+```bash
+python scripts/loop_trial.py --preflight
+python scripts/loop_trial.py
+python scripts/loop_trial.py --verify-source
+```
+
+The pilot case and health limit come from the [three-case run](../results/history).
+To use your own independently recreated history add
+`--history runs/history`. The script checks for the recorded motivating
+failure. If that failure does not recur the premise has changed and the
+case follow-up should be reported as inapplicable to that fresh run.
