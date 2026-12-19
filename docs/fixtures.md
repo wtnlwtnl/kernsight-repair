@@ -129,3 +129,59 @@ entered these changes. Use the two planned session seeds for the scored
 runs. Observe each module twice on **every** arm, so rechecks of losses
 require no extra selection. A collection workload only lists tests.
 It must not execute even the intentionally failing example in the issue.
+
+## Results
+
+[Archived measurements and summary](../results/fixtures/). Rebuilding
+the source trees matched all recorded hashes. Across 1,527 scheduled
+invocations, the two test sessions on each reference agreed on its
+pass set. In 2019 there were 285 such passes among 295 collected tests.
+The six-line transplant lost the same four passes in both runs, all
+in testing/test_unittest.py. Four of six new lifecycle probes showed
+the wrong calls **even though pytest reported success**. On the class
+probe only the test ran. The installed version ran class setup, the
+test, then teardown. The parent lost one installed pass and the
+plain-class ordering probe. The complementary edit lost 28 passes.
+
+Change C preserved all 285 installed passes and the six lifecycle
+probes, with a visible change to fixture names. On the original case,
+its median duration fell from 3.183 to 1.269 seconds, meeting the
+relative margin on all 13 blocks but the 0.954-second ceiling on just
+four. It was rejected. On the 20 additional requests it met both
+targets 9 times. For 250, 500, 1,000 and 1,500 classes the counts were
+3, 5, 1 and 0 out of 5. A large relative gain alone would give a
+different decision.
+
+### 2020, the same three edits under different loads
+
+Each cell below counts matched hits over 20 new requests. The target
+includes the workload-specific ceiling. The columns denote production
+edits, with zero for installed. The timing nominee is frozen before
+examining the independent tests.
+
+|Classes|Ceiling (s)|0|A|B|AB|C|AC|BC|ABC|Nominee|Retained|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+|unittest|1.558|0|0|20|19|20|20|20|20|B|None|
+|Plain xunit|1.988|0|20|19|19|0|18|20|20|A|A|
+|Mixed|1.468|0|5|16|20|1|12|17|17|B|None|
+
+Every combination without B preserved all 329 stable installed test
+passes. Every combination with B lost exactly nine in both sessions.
+All nine are in test functions changed by PR 7931. In the **updated**
+test modules the direction reverses. With B, all 200 stable passes of
+AB in those modules were preserved. Without B, nine were lost.
+All arms preserved the six public probes. Only arms including C changed
+the names in the plugin probe. The measured result for A on plain xunit
+was 1.440 seconds versus 2.288 for installed on the reserved batch.
+The other two workloads each have a timing-confirmed change that would
+be rejected by a strict requirement to retain every historical pass.
+Both survive when only edited test functions are excluded. That
+secondary observation does not reinstate B in either trial.
+
+These checks illustrate why the caller, public behavior and the choice
+of test revision all matter. See [the alternative lookup](fixture-index.md)
+for an attempt to preserve the historical private interface.
+
+~~~bash
+python scripts/fixture_study.py --out results/fixtures --reports results/reports --verify
+~~~
