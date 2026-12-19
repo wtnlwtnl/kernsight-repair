@@ -134,3 +134,107 @@ could be due to a file construction or measurement issue. We cannot infer
 the reason. Keep all eight files in the primary Apache analysis and
 repeat the same proposals omitting the entire 250_250 file as a
 sensitivity check. No inferred replacement measurements or labels.
+
+## Observed coverage
+
+The three ZIPs contained 73,161,974 rows. The source check reproduced
+every comparison bit and every aggregate after a second load. Compression
+and reduction can run on one CPU. Our separate single-threaded runs
+used 122 s and 101 s, respectively, with process peaks of 789 and 481 MiB.
+Download time is excluded. The second load used the same archived bytes.
+
+|System|Rows|Usable cells|Complete configurations|Complete proposals / 16,384|
+|---|---:|---:|---:|---:|
+|LLVM|12,582,912|12,582,852|1,048,516|16,335|
+|SQLite|17,694,720|17,694,720|1,769,472|16,384|
+|Apache|42,884,342|38,494,394|1,213,947|1,191|
+
+LLVM had 60 unavailable timing entries. Apache had two unrecognized
+option vectors in addition to the 4,389,946 concurrency conflicts. The
+seven-file sensitivity covered 3,436,748 configurations and 3,834 complete
+proposals. No orientation was duplicated within a dimension and system.
+The 33,910 complete primary proposals and their sensitivity views are
+reused across margins. None are new production failures.
+
+### Search with a perfect predicate
+
+Any counts orientations with a qualifying nonempty subset, including
+the full set. Start counts qualifying full reversals. Excess and wider
+count *returned* ddmin results with a feasible strict subset or with
+more members than the smallest feasible alternative, respectively.
+Cost is mean unique queries on successful starts only. The last column
+uses increasing cardinality on those same starts.
+
+|System|d|Any|Start|Excess|Wider|ddmin cost|Size cost|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|LLVM|2|259|205|0|0|3.0|2.4|
+|LLVM|3|475|302|0|3|4.6|4.2|
+|LLVM|6|1,337|569|35|65|9.1|12.6|
+|LLVM|8|1,990|678|77|148|13.3|23.0|
+|SQLite|2|444|238|0|0|2.9|2.6|
+|SQLite|3|823|269|0|4|5.6|5.1|
+|SQLite|6|2,256|382|76|134|11.8|15.5|
+|SQLite|8|3,075|425|97|199|15.6|23.2|
+|Apache|2|71|44|0|0|2.8|2.4|
+|Apache|3|87|42|0|0|5.6|4.9|
+|Apache|6|55|11|2|5|9.5|8.0|
+|Apache|8|13|2|0|0|7.0|16.5|
+
+Every ddmin return satisfied one-deletion minimality. For LLVM at
+d=8, reversing priority still left 77 excessive returns. Iterative
+deletion gave 164 in normal order. Moving the gain margin to 10%
+or 30% gave 89/1,046 and 62/432 excessive ddmin returns, respectively.
+For SQLite at d=8 the corresponding numbers were 89 with reversed
+priority, 249 with deletion, and 94/919 and 54/129 on the two additional
+margins. Reversing the interpretation of the SQLite cost yielded
+143/424 at 20%. The Apache result at d=8 has only two successful starts
+and the seven-file sensitivity has 14. Neither supports a stable estimate.
+
+### Limited pilot and nested claims
+
+The conditioning event is now the existence of a qualifying **singleton
+or pair**. It is narrower than Any. Values are exact probabilities under
+the stated sampling model rounded to percentages. The first two numeric
+columns after the count give minimal retention with fixed and sized
+confirmation. E is excessive scope and L is insufficient speed at the
+sized horizon. The last three columns give the same sized outcomes for
+pass-only confirmation. All proposals in a row use the same conditioning
+event.
+
+|System|d|Eligible opportunities|Fixed M|Sized M|E|L|Pass M|Pass E|Pass L|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|LLVM|2|259|13.84|14.48|0.0012|0.31|16.78|2.16|0.32|
+|LLVM|3|419|10.88|14.85|0.0012|0.36|17.35|2.03|0.40|
+|SQLite|2|444|10.46|10.80|0.0011|0.43|13.29|0.63|0.46|
+|SQLite|3|691|7.33|10.03|0.0005|0.59|12.69|0.54|0.68|
+|Apache|2|71|14.75|15.47|0.0007|0.42|18.90|0.74|0.43|
+|Apache|3|70|9.93|13.29|0.0008|0.58|17.79|1.22|0.64|
+|SQLite reversed|3|654|6.54|8.86|0.0008|0.48|12.18|0.41|0.57|
+|Apache seven files|3|526|11.14|14.26|0.0055|0.10|17.22|1.64|0.11|
+
+The sized rule recovers more than the fixed variant on every row but
+misses most opportunities in this collection. A strict requirement for
+matched necessity gives 14.69%, 9.86% and 12.67% minimal retention on
+the primary cubes. Pass-only accepts more minimal and more excessive
+actions. Across both nested designs, both dimensions, and all five views,
+the maximum calculated chance of an overstated level is 4.241%. This
+probability concerns a single trigger, irrespective of whether the
+procedure returns an action. It cannot be read as the error fraction
+among accepted actions.
+
+[Derived indicators](../results/landscape/claims.npz) index rows by
+the true entries in the per-stratum validity vector. Axes are margin,
+retained proposal and mask. Bit j corresponds to the jth workload listed
+in the [audit](../results/landscape/landscape.json). The audit includes
+per-file exclusions, unrounded unconditional and conditional outcomes,
+query traces of counterexamples, all priorities and both sensitivities.
+No CSV inputs are included in the repository.
+
+```bash
+# Offline, checked-in outcomes only
+python scripts/landscape_trial.py --out results/landscape --verify
+
+# Optional independent source check, with access to the authors' ZIPs
+python scripts/landscape_data.py --fetch --data data/landscape
+python scripts/landscape_trial.py --out results/landscape --verify-source
+```
