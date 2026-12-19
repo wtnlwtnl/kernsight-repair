@@ -60,7 +60,7 @@ def measure(keys, control, after, counts, rng):
     return ids, traces
 
 
-def episode(index, kind, functions, seed):
+def open_job(index, kind, functions, seed):
     rng = random.Random(seed)
     change = rng.randint(20, 28)
     original = [KEYS[(index + i) % len(KEYS)] for i in (0, 2, 5)]
@@ -102,6 +102,13 @@ def episode(index, kind, functions, seed):
         "status": "abstain",
         "kept": [],
     }
+    return info, job, previous, counts, alarm, rng
+
+
+def episode(index, kind, functions, seed):
+    info, job, previous, counts, alarm, rng = open_job(index, kind, functions, seed)
+    active = job.live
+    keys = info["keys"]
     if not alarm or job.live is previous:
         return info
     order = alarm.order["projection"]
