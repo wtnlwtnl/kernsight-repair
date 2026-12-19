@@ -1,0 +1,110 @@
+"""Render IEEE conference draft from the archived results. Re-run in a project environment."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import requests
+
+HERE = Path(__file__).resolve().parent
+WORK = HERE / "build"
+DEPS = {
+    "IEEEtran.cls": (
+        "IEEEtran.cls",
+        "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    ),
+    "IEEEtran.bst": (
+        "bibtex/IEEEtran.bst",
+        "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+    ),
+}
+MIRRORS = ("https://mirrors.mit.edu/CTAN/", "https://ctan.math.illinois.edu/")
+
+
+def install():
+    WORK.mkdir(exist_ok=True)
+    for name, (relative, digest) in DEPS.items():
+        file = WORK / name
+        if file.exists():
+            if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Unexpected template bytes: {file}")
+            continue
+        for host in MIRRORS:
+            try:
+                r = requests.get(host + "macros/latex/contrib/IEEEtran/" + relative, timeout=40)
+                r.raise_for_status()
+                if hashlib.sha256(r.content).hexdigest() == digest:
+                    file.write_bytes(r.content)
+                    break
+            except requests.RequestException:
+                continue
+        if not file.exists():
+            raise RuntimeError(f"Missing the pinned CTAN file {relative}")
+    for name in ("main.tex", "refs.bib"):
+        shutil.copyfile(HERE / name, WORK / name)
+
+
+def cmd(parts, env):
+    r = subprocess.run(
+        parts, cwd=WORK, env=env, text=True, errors="replace", capture_output=True, check=False
+    )
+    if r.returncode:
+        raise RuntimeError((r.stdout + r.stderr)[-2100:])
+    return r.stdout
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--skip-figures", action="store_true")
+    cli.add_argument(
+        "--proof",
+        action="store_true",
+        help="Create a private draft inside build/ and print warnings",
+    )
+    args = cli.parse_args()
+    install()
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1797638400", FORCE_SOURCE_DATE="1", TZ="UTC")
+    if not args.skip_figures:
+        os.environ.update({key: env[key] for key in ("SOURCE_DATE_EPOCH", "TZ")})
+        from figures import make
+
+        make(WORK)
+    from tables import make as render_tables
+
+    render_tables(WORK)
+    tex = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "main.tex"]
+    cmd(tex, env)
+    cmd(["bibtex", "main"], env)
+    cmd(tex, env)
+    cmd(tex, env)
+    log = (WORK / "main.log").read_text(errors="replace")
+    warnings = [
+        s
+        for s in log.splitlines()
+        if "Overfull " in s or "undefined" in s.lower() or "LaTeX Warning:" in s
+    ]
+    info = cmd(["pdfinfo", "main.pdf"], env)
+    pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
+    text = cmd(["pdftotext", "-layout", "main.pdf", "-"], env)
+    bodies = text.split("\f")[:pages]
+    print("Page count", pages, "words per page", [len(x.split()) for x in bodies])
+    print("\n".join(warnings))
+    if args.proof:
+        return
+    if any("undefined" in w.lower() or "Overfull" in w for w in warnings):
+        raise RuntimeError("Unresolved references or content overflow")
+    if pages > 12 or "REFERENCES" not in " ".join(bodies[:11]).upper().replace(
+        "R EFERENCES", "REFERENCES"
+    ):
+        raise RuntimeError("Check page limits")
+    shutil.copyfile(WORK / "main.pdf", HERE / "main.pdf")
+
+
+if __name__ == "__main__":
+    main()
