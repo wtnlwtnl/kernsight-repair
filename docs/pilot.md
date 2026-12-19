@@ -112,3 +112,23 @@ budget comparison and any later exploratory analyses. The direct evaluation
 against published systems has to match access to the workload and decision
 space. An offline detector or generative code patcher is not an equivalent
 baseline for this trial.
+
+### Uncertain outcomes in the external assessment
+
+Before seeing any mixed or pipeline timings, add a stricter sensitivity
+check to **every** policy in this allocation experiment. On 20 unused
+requests, label an output-valid arm strongly timely with at least 17
+target hits and strongly late with at most three. A strong minimal outcome
+requires a strongly timely arm and strongly late proper nonempty subsets.
+A strongly timely smaller arm establishes excess scope for a strongly
+timely retained action. Any unclassified retained action stays unresolved
+except for an actual failed output check, which takes priority. Never credit
+a corrupted smaller version as a timing miss. Use the same extra behavioral
+checks as for the primary assessment.
+
+The descriptive cutoffs are deliberately separated. Under independent
+identically distributed requests the binomial tail through three at one half
+is 1351/1048576. A union bound for both directions over seven actions is
+less than 0.019 for one release. This calculation concerns timing events
+under the stated model. It is not a claim of independence of CPU timings,
+observational tests, deployments, or behavior checks.
