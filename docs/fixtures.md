@@ -113,3 +113,19 @@ driver and isolated interpreter. Keep a record of environment and test
 harness compatibility changes. Use a temporary working directory and a
 timeout. Historical programs must only be run on a disposable, trusted
 machine. No dependency, test or application source is redistributed.
+
+## Driver checks before scored runs
+
+All variants used for new timings passed an eight-class collection
+smoke check on each applicable workload. A development run of the
+test modules on the unchanged snapshots with hash seed 91915 exposed
+configuration issues. An inner pytest session could inherit the outer
+configuration. Constraining the root directory and separating child
+temporary directories resolved this problem. Suppressing warnings
+interfered with three tests which expect a warning. The final module
+driver permits those warnings. The development recheck on the installed
+arms found 285 early and 329 later passes. No candidate's module scores
+entered these changes. Use the two planned session seeds for the scored
+runs. Observe each module twice on **every** arm, so rechecks of losses
+require no extra selection. A collection workload only lists tests.
+It must not execute even the intentionally failing example in the issue.
