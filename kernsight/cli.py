@@ -39,6 +39,13 @@ def main(argv=None):
         help="Predeclared healthy median latency in milliseconds",
     )
     p.add_argument("--out", type=Path)
+    p = commands.add_parser(
+        "propose", help="preview an unverified Python restore from matched profiles"
+    )
+    p.add_argument("--previous", type=Path, required=True)
+    p.add_argument("--current", type=Path, required=True)
+    p.add_argument("--before", type=Path, required=True, help="JSON profile from previous")
+    p.add_argument("--after", type=Path, required=True, help="JSON profile from current")
     p = commands.add_parser("propagation", help="evaluate held-out types with completed spans")
     p.add_argument("--data", type=Path, default=Path("runs/propagation-input"))
     p.add_argument("--out", type=Path, default=Path("runs/propagation"))
@@ -107,6 +114,15 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
+    if args.task == "propose":
+        from .operate import emit
+        from .profiles import preview
+
+        try:
+            emit(preview(args.previous, args.current, args.before, args.after), None)
+        except (KeyError, ValueError, TypeError, OSError, OverflowError, SyntaxError) as error:
+            parser.error(str(error))
+        return
     if args.task in ("diagnose", "verify"):
         from . import operate
 

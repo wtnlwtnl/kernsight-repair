@@ -83,3 +83,33 @@ for version, counts, payload in isolated_workload:
 - `same_result(control, candidate)` 必须返回 Python 布尔值，每端为按组件排列的列表，每个组件对应其全部调用结果。应验证业务语义，包括缺失值、精度、顺序、类型与异常处理。不要仅判断程序能否返回。
 - 首次用 10 个两臂对照块，后续至多一次重试。第二次测试和独立复核各用 10 个四臂对照块。最坏共 100 次任务执行，计时成本与服务时长成正比。每个候选在收集下一批证据前确定。实现和保留的复合实验共用 `measure_blocks`、`certify` 和 `request_second`。
 - 自定义输入只能在可信、隔离、单线程的本地副本中执行。功能判据不完备或无可比对照时，请停在诊断阶段。
+
+## 4. 从两个版本生成函数回退候选
+
+```bash
+python examples/preview/capture_example.py
+python -m kernsight propose \
+  --previous examples/preview/previous --before runs/preview/previous.json \
+  --current examples/preview/current --after runs/preview/current.json
+python examples/preview/incident.py
+```
+
+前两条命令展示剖析和静态预览。第一条命令只加载仓库自带的示范模块。第二条命令读取两棵源码树和两份 JSON，在当前版本中按累计时间增量排列**实际修改过的函数**。只预览首位候选。新旧签名和装饰器语法相同时，只替换函数。若不兼容，尝试恢复整个模块，范围见 `scope`。返回 `abstain` 表示没有可构造的候选。`replay_required` 表示需要独立的功能和性能检查。`propose` 不导入被分析的代码，不执行补丁，也不写文件。它还会检查文件校验和、对应请求标记、相对路径和 Python 语法。预览中的 diff 用于审阅，精确字节以重新生成的候选和哈希为准。
+
+对自己的 Python 项目，在各自独立的、已加载对应版本的可信测试进程里执行类似代码。这里的 `operation` 是你已写好的零参数可复放请求。传入两个版本的生产文件变更并集，分别导出 `before.json` 和 `after.json`。同一个请求标记不能保证两边数据相同，需自行保证状态、请求数据、依赖和时钟一致。没有真正加载到这棵源码树的函数会缺席，异步跟踪和多线程调用也可能不全。
+
+```python
+import json
+from pathlib import Path
+from kernsight.profiles import capture
+
+result, record = capture(
+    Path.cwd(), ["catalog/orders.py", "catalog/format.py"],
+    "same-catalog-request-001", operation,
+)
+Path("before.json").write_text(json.dumps(record), encoding="utf8")
+```
+
+第三条命令演示源码层面的完整流程。它仅使用这一对[教学代码](../examples/preview)。新版本查找每个商品时会重复线性扫描，旧版本先建索引。若首告警发生在发布之后，程序在临时副本中恢复 `positions` 函数，保留 `describe` 的改动，用未开启剖析的请求初筛。若通过，会真正切换进程内函数绑定，随后在复核中加入包含重复编号的目录。新版返回首次出现的位置，旧版字典保留最后一次出现的位置。功能不一致时撤销切换。
+
+[一次初筛记录](../examples/preview/sample.json)的候选在十对请求中都更快，中位降幅 98.9%，但候选用时中位数 216 微秒仍超过事先定的 161 微秒上限，程序在初筛时放弃。记录保留了当时的原始结果。现在示范程序会在决策后额外显示同一个重复编号反例，便于在不同机器上复查。独立的[单元测试](../tests/test_profiles.py)用确定性时钟验证触发撤销的路径。两者均未并入论文的历史项目数据。

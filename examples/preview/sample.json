@@ -1,0 +1,154 @@
+{
+  "status": "abstain",
+  "trace_ns": [
+    118969,
+    112139,
+    112309,
+    109274,
+    105979,
+    161923,
+    107301,
+    105167,
+    104938,
+    104026,
+    277797,
+    110486,
+    107050,
+    102985,
+    106950,
+    103735,
+    108123,
+    103936,
+    106349,
+    104597,
+    10762117,
+    11081697
+  ],
+  "monitor": {
+    "alarm": 21,
+    "ratio": 1.25,
+    "limit_ns": 160763.25
+  },
+  "proposal": {
+    "request": "758599734500560583",
+    "changed_files": [
+      "orders.py"
+    ],
+    "status": "replay_required",
+    "applied": false,
+    "ranking": [
+      {
+        "path": "orders.py",
+        "symbol": "positions",
+        "start": 1,
+        "previous_seconds": 0.00014400600000000002,
+        "current_seconds": 0.011513254,
+        "compatible": true,
+        "increase": 0.011369248
+      }
+    ],
+    "candidate": {
+      "scope": "function",
+      "path": "orders.py",
+      "symbol": "positions",
+      "current_sha256": "f7539d3d7345fa41d3122133f49964b597ab326ef7d32aa4dc744c5427dddf18",
+      "proposed_sha256": "9f89af328067433139a749df8450cdf08282f39f3fc5e8b84d4bdc5a8cf5ce81",
+      "diff": "--- a/orders.py\n+++ b/orders.py\n@@ -1,5 +1,6 @@\n def positions(wanted, products):\n-    return [products.index(p) for p in wanted]\n+    index = {p: i for i, p in enumerate(products)}\n+    return [index[p] for p in wanted]\n \n \n def describe(n):\n"
+    }
+  },
+  "screen": {
+    "trials": [
+      {
+        "seed": 180969279195191286,
+        "duplicate": false,
+        "control_ns": 21967060,
+        "edited_ns": 370045,
+        "same_result": true,
+        "edited_first": false
+      },
+      {
+        "seed": 1116781146019705582,
+        "duplicate": false,
+        "control_ns": 19516620,
+        "edited_ns": 364657,
+        "same_result": true,
+        "edited_first": true
+      },
+      {
+        "seed": 591772913517754230,
+        "duplicate": false,
+        "control_ns": 19432865,
+        "edited_ns": 187181,
+        "same_result": true,
+        "edited_first": false
+      },
+      {
+        "seed": 133265361197351901,
+        "duplicate": false,
+        "control_ns": 18376869,
+        "edited_ns": 173660,
+        "same_result": true,
+        "edited_first": true
+      },
+      {
+        "seed": 504504865022541623,
+        "duplicate": false,
+        "control_ns": 19088247,
+        "edited_ns": 199870,
+        "same_result": true,
+        "edited_first": false
+      },
+      {
+        "seed": 338212629497166579,
+        "duplicate": false,
+        "control_ns": 19508969,
+        "edited_ns": 322324,
+        "same_result": true,
+        "edited_first": false
+      },
+      {
+        "seed": 1069823884956163663,
+        "duplicate": false,
+        "control_ns": 19276590,
+        "edited_ns": 232549,
+        "same_result": true,
+        "edited_first": false
+      },
+      {
+        "seed": 460923654425247038,
+        "duplicate": false,
+        "control_ns": 19776180,
+        "edited_ns": 162214,
+        "same_result": true,
+        "edited_first": true
+      },
+      {
+        "seed": 667483692141229760,
+        "duplicate": false,
+        "control_ns": 19663892,
+        "edited_ns": 197296,
+        "same_result": true,
+        "edited_first": true
+      },
+      {
+        "seed": 365645574195801570,
+        "duplicate": false,
+        "control_ns": 19647717,
+        "edited_ns": 249114,
+        "same_result": true,
+        "edited_first": false
+      }
+    ],
+    "result": {
+      "wins": 10,
+      "p": 0.0009765625,
+      "median_gain": 0.9887326775738522,
+      "median_control_ns": 19512794.5,
+      "median_edited_ns": 216209.5,
+      "valid": true,
+      "healthy": false,
+      "improvement": true
+    },
+    "reason": "still_slow"
+  }
+}
