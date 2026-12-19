@@ -200,3 +200,77 @@ the untouched release and is always zero. The last bit is the full reversal.
 An additional index stores these six indicators for each sampled transition.
 No source tables are distributed. The underlying study and its GNU GPL v2
 repository are linked above.
+
+## Fresh native results
+
+[All 420 traces and timed comparisons](../results/brotli/native.json.gz),
+[decision records by policy and stratum](../results/brotli/review.json) and
+[calibrated simultaneous comparison](../results/brotli/family.json).
+The experiment took 1,715 s on one CPU and peaked at 193 MiB.
+The 199,060 invocations include monitoring and evaluation.
+No decoder discrepancy was recorded. Among 360 changed deployments
+the trigger came too soon in 23, after deployment in 148, and never
+in 189. Of 181 with a timing opportunity on the assessment, 59 had
+a qualifying time-and-bytes option of size at most two. Only 28 of
+these 59 had an eligible alert. The 60 shams had two eligible alerts,
+no opportunities and no retained action.
+
+|Policy over all 360|Kept|Minimal|Excess|Time only|Missed time|Executions|
+|---|---:|---:|---:|---:|---:|---:|
+|Physical split trial|12|11|0|1|0|4,462|
+|Shadow, split|12|12|0|0|0|4,622|
+|Shadow, corrected simultaneous|8|8|0|0|0|11,396|
+|Shadow, reversed ordering|14|14|0|0|0|4,636|
+|Shadow, pass only|14|13|1|0|0|4,694|
+|Shadow, time pilot then joint test|11|11|0|0|0|6,418|
+|Shadow, time throughout|107|19|0|87|1|9,690|
+|Shadow, whole release|19|0|19|0|0|3,798|
+|Shadow, code only|0|0|0|0|0|2,698|
+
+The last two failure columns concern the held assessment. A time-only
+success missed the composite majority. Executions count timed decision
+calls only. Functional probes cost eight additional calls per confirmed
+live action. All live decisions kept the library upgrade. Three of the
+11 minimal cases were in the four newer intervals, where there were
+14 opportunities among 96 changes. Leaving out one interval at a time
+left 9–11 live minimal results. These are small absolute counts.
+
+A majority contract tolerates occasional poor outputs. **Eleven of
+the twelve** retained live actions exceeded the byte allowance on at
+least one held request, 36 of 240 requests in total. Changing only
+assessment to zero tolerance for byte growth left three minimal outcomes.
+A ten percent allowance gave 11 minimal and one excessive outcome.
+No evaluation supports using this rule for a hard storage limit.
+
+Independent live and dense nominations differed 27 times. They retained
+the same action in seven deployments and each acted alone in five.
+For the 264 transitions overlapping the historical study, only 32 of
+65 historical opportunities also had a current opportunity. Taking
+the historical recommendation directly on an eligible alert gave 42
+actions, 13 minimal, 22 time only and seven missing the time target.
+The available workload, timer and environment all changed. Agreement
+between two recommendations does not isolate any one of those causes.
+
+## Reproduction
+
+Begin with no previous runs/brotli directory. Review the pinned sources
+before compiling. The native measurement creates the folder. The
+historical reconstruction then writes the table beside that measurement.
+
+```bash
+python scripts/brotli_data.py --fetch
+python scripts/brotli_data.py --build
+python scripts/brotli_trial.py --local-build runs/brotli-build
+python scripts/brotli_table.py
+python scripts/brotli_review.py
+python scripts/family_study.py --source brotli
+```
+
+The archived copy is checkable without any downloaded library, encoder
+or input file. Use the following commands.
+
+```bash
+python scripts/brotli_table.py --out results/brotli --verify
+python scripts/brotli_review.py --out results/brotli --verify
+python scripts/family_study.py --root results --source brotli --verify
+```
