@@ -339,6 +339,16 @@ def main():
         ("response_windows", "--results", root),
         ("check_evidence", "--results", root),
         ("forms_trial", "--out", root / "forms", "--django", root / "django", "--verify"),
+        (
+            "isolated_trial",
+            "--out",
+            root / "isolated",
+            "--forms",
+            root / "forms",
+            "--django",
+            root / "django",
+            "--verify",
+        ),
         ("package_panel", "--out", root / "packages", "--verify"),
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]

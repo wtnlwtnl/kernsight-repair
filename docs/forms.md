@@ -155,3 +155,22 @@ identifiers that change status simply from isolation. Keep setup errors
 alongside the sets of passes. Independently count observations meeting
 each timing constraint on its own in the three original sessions.
 Neither check can reinstate any action or replace the primary comparison.
+
+[Separate test runs](../results/isolated/isolated.json) explain the
+failure. Both repetitions of the earlier package stopped on five
+fields.E005 checks in model_fields. They concerned two fields in
+Choiceful and one each in Whiz, WhizDelayed and WhizIter. Running
+forms_tests alone removes that setup dependency and gives **14 errors
+among 984 stable passes**, spanning three modules. All 14 affected
+test methods were added or modified. The list setter still loses 35
+witnesses in forms_tests. The two reference pass sets are identical to
+the original combined run. Thus the concern survives even after isolating
+the suite that stopped at startup. No checks were disabled.
+
+On identical held requests in these three timing sessions, L improved
+time by over 20% on 54/60 observations. Only 32 of those also met the
+absolute bound. For P the two counts were 56 and 38. For LP they were
+54 and 31. The measured speed advantage and the ability to meet a
+deadline lead to different conclusions. These are repeated measurements
+of one method. One invocation of this ASV method makes seven get_context
+calls. Each timing sample invokes that method seven times.
