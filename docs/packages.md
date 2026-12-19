@@ -1,0 +1,85 @@
+# Full-package follow-up with SWE-Perf
+
+[He et al., ICML 2026](https://proceedings.mlr.press/v306/he26y.html)
+published [140 tasks and 20 timing records per task](https://huggingface.co/datasets/SWE-Perf/SWE-Perf/tree/6298f128c550e92ac25af17653cf092224046516).
+After the function-level experiments we selected **all 20 SymPy tasks**.
+This is a pure Python project whose historical releases need no native
+compilation. Use the first efficiency test in dataset order for each task,
+without timing-based exclusion. We have inspected the metadata, some published
+durations, the test sources and the list of touched files. No timings from
+new executions have been observed when recording this design. Treat this
+extension as exploratory. It is neither an official replay of SWE-Perf nor
+a claim about natural production incidents.
+
+## Distinguish the release from the intended edit
+
+The provided base and head commits often differ outside the benchmark's
+patch. For five tasks the patch targets multiple Python production files in
+the package. For 13 of 20 tasks the endpoint revisions also differ in Python
+production files *outside* the patch. These extra files make useful alternative
+suspects. The first efficiency test has the same function AST at both endpoints
+in 19 of 20 cases. Freeze the base test module and call the same test for both,
+including 25205. Two PRs share the same test name and both stay in the analysis.
+
+Each request uses a fresh Python process importing the complete package at the
+selected revision. The controller times the execution of the selected test body,
+excluding imports, interpreter startup and test selection. Module-level state
+is initialized from scratch. No reuse of caches between invocations. For matched
+calls use the same Python hash seed and randomized arm order. A functional pass
+means that the same upstream assertions execute successfully. There is no
+elementwise comparison of intermediate states. Release rollback can undo useful
+changes outside this test.
+
+For each pair use the head release as the previous working snapshot and change
+the package to base without changing the test. This reverses a published
+optimization. Arm the monitor after 16 reference calls. Place the switch at a
+uniform index in [18, 22] and stop at the first alarm or after 12 changed calls.
+Use the job detector's one-worker special case with a stable workload count.
+The alarm needs two consecutive calls exceeding the median reference by a
+factor larger than max(1.25, 1 + 4 scaled MAD of reference ratios). A deployment
+is observable, its association with a fault is hidden. The evaluation counts an
+alarm before deployment as a failure. The upper health limit for verification is
+1.5 times the median of the 16 reference calls.
+
+## Interventions
+
+Profile the frozen test separately once on each release using cProfile.
+Measure targeted requests outside the profiler. Group by relative package
+path and function name, ignoring line-number drift. For the proposed score use
+the maximum positive difference in cumulative function seconds in each module
+between the current and previous release. Compare with the largest current
+cumulative time, the difference of total self times, and static file churn
+(added and removed lines). Break ties by ascending path. Restrict candidates
+to differing production .py files under sympy, excluding tests and benchmarks.
+Omit the labelled patch and test edits from the decision inputs. Evaluate
+agreement with *any* file named by the published implementation patch.
+This target is an imperfect localization proxy. In addition to the full sample,
+report the cases with a choice among two or more changed files, random top-1
+expectation conditional on the sizes, the number of ties, and actual benefits.
+
+First restore the highest-ranked differing module in an isolated copy of base.
+If the only changed module is selected, test the full earlier release once
+instead. Fallback to the full earlier release on a failed screen. Fix this order
+before interventions. Use the established gate and ten fresh pairs per screen
+and per independent confirmation. No second attempt after a failed confirmation.
+Only a timely alarm permits a local change. Route the confirmation requests to
+the selected checkout through the live local binding. On an exception, failed
+assertion, missing result or failed confirmation, revert the binding.
+Execute the full-package alternative also for comparison, even when skipped
+by the policy. Score every version pair including undetected changes. Run
+the same diagnostic for non-alerting pairs, separately. Run a negative
+control with ten fresh unchanged base/base pairs per compatible pair. Use seed
+650103 and shuffled case order. Clock or dependency failures remain in the
+denominator. Report errors explicitly. Test or runtime incompatibilities can
+be diagnosed before the timed run. Any harness changes must be documented.
+
+## Archival sensitivity
+
+For all 140 preselected tasks inspect the published measurements. Use the first
+listed test. Pair timings by supplied index only and count how many clear the
+20% margin on nine of the first ten and on nine of the remaining ten rows.
+Also use the sum over all listed tests within each row as a sensitivity check.
+Report incomplete cases. These records were selected using timing evidence.
+Their chronological order, pairing and input isolation are not guaranteed.
+They provide a descriptive reference only. Do not infer statistical significance,
+randomized validation, functional equivalence or a real repair from this split.
