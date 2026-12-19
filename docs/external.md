@@ -60,3 +60,31 @@ untrained baselines. Use the validation F1 rule above for every method.
 Report case counts, strict F1, conditional and all-event root yield. A small
 cohort with one timestamp cut is an external stress check. These figures
 cannot be interpreted as a reproduction of the original authors' classifier.
+
+## A follow-up diagnostic with known incident timing
+
+The previous runs showed that the transferred model's top service was wrong
+on many delay faults. Even with known windows, the true pod's server P90 was
+never above the prior six-sample maximum in the 12 Train Ticket network
+episodes with an armed monitor. This motivates a different sensor. The next
+experiment is exploratory. We have inspected the trace schema and its clock
+coverage, not the results of this trace method.
+
+Nezha includes 303 selected minute files, three per injection. **Their very
+availability reveals incident timing.** Never feed the files or their presence
+to a detector. Use exact text injection times here. Compare ranks on the same
+partially covered window from 60 seconds before to 120 seconds after the start.
+Tabulate all 101 events and the previously designated later days separately.
+Use all candidate pods and uniform tie credit. No search over individual names.
+
+For every cross-pod edge with a single child at the caller span, measure
+the nonnegative difference between its elapsed time and the child's elapsed
+time. Compare the median residual after injection with the median beforehand.
+Require three samples in each period and weight support up to 20 calls per
+side. Fit a nonnegative constant extra cost on the incident edges of each
+possible single faulty endpoint. Use the square root of the reduction in
+weighted squared error for ranking. The remaining edges have zero predicted
+shift. A leaf with only one observed edge can be ambiguous. Contrast inbound
+and outbound residual-only assignment, and the unadjusted span time shift of
+individual operations. This held-window diagnostic can test localization,
+never detection, repair benefit, causal identifiability or deployment safety.

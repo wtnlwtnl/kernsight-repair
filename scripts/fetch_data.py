@@ -28,7 +28,7 @@ def uri(dataset: str, name: str) -> str:
     if dataset == "amtrace":
         path = quote(AM_PREFIX + name, safe="")
         return f"https://gitlab.eduxiji.net/api/v4/projects/39499/repository/files/{path}/raw?ref={AM_SHA}"
-    if dataset == "nezha":
+    if dataset in ("nezha", "nezha-traces"):
         return f"https://raw.githubusercontent.com/IntelligentDDS/Nezha/{NEZHA_SHA}/{quote(name)}"
     if dataset == "dejavu":
         return f"https://zenodo.org/api/records/6955909/files/{name}/content"
@@ -122,7 +122,8 @@ def fetch(dataset: str, dest: Path, jobs: int = 4, verify: bool = False) -> None
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "dataset", choices=["amtrace", "rcaeval", "both", "nezha", "dejavu", "external"]
+        "dataset",
+        choices=["amtrace", "rcaeval", "both", "nezha", "dejavu", "external", "nezha-traces"],
     )
     parser.add_argument("--data", default=ROOT / "data", type=Path)
     parser.add_argument("--jobs", default=4, choices=range(1, 9), type=int)
