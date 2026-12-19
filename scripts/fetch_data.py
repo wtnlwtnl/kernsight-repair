@@ -20,6 +20,7 @@ AM_SHA = "6bb6977b0ef8549be3994e09fd8c1a9cffb7437a"
 RCA_SHA = "8b6c06a7a15bcecdbf70b611a13b789c5925dc17"
 AM_METRICS = "amtrace_kernel_metrics_1min_audited.csv.gz"
 AM_PREFIX = "OS-dataset/v_2审计增强数据集/output/"
+NEZHA_SHA = "d8140101fdb4e7dfb60d3ef9f64706f382b68470"
 RCA_BASE = "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/" + RCA_SHA
 
 
@@ -27,6 +28,10 @@ def uri(dataset: str, name: str) -> str:
     if dataset == "amtrace":
         path = quote(AM_PREFIX + name, safe="")
         return f"https://gitlab.eduxiji.net/api/v4/projects/39499/repository/files/{path}/raw?ref={AM_SHA}"
+    if dataset == "nezha":
+        return f"https://raw.githubusercontent.com/IntelligentDDS/Nezha/{NEZHA_SHA}/{quote(name)}"
+    if dataset == "dejavu":
+        return f"https://zenodo.org/api/records/6955909/files/{name}/content"
     if name == "cases.parquet":
         return RCA_BASE + "/" + name
     return f"{RCA_BASE}/{name.removesuffix('.parquet')}/metrics.parquet"
@@ -52,12 +57,17 @@ def fetch(dataset: str, dest: Path, jobs: int = 4, verify: bool = False) -> None
     manifest = json.loads((ROOT / "manifests" / (dataset + ".json")).read_text())
     dest.mkdir(parents=True, exist_ok=True)
     for name in manifest:
-        if not re.fullmatch("[a-zA-Z0-9_.-]+", name) or name in (".", ".."):
+        if any(
+            not re.fullmatch("[a-zA-Z0-9_.-]+", part) or part in (".", "..")
+            for part in name.split("/")
+        ):
             raise ValueError(f"Invalid manifest entry: {name}")
 
     def download(name: str) -> None:
         target = dest / name
         expected = manifest[name]
+        if not verify:
+            target.parent.mkdir(exist_ok=True, parents=True)
         if target.exists():
             if digest(target) != expected:
                 raise ValueError(f"Corrupt local file: {target}. Move it aside and retry.")
@@ -111,10 +121,13 @@ def fetch(dataset: str, dest: Path, jobs: int = 4, verify: bool = False) -> None
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=["amtrace", "rcaeval", "both"])
+    parser.add_argument(
+        "dataset", choices=["amtrace", "rcaeval", "both", "nezha", "dejavu", "external"]
+    )
     parser.add_argument("--data", default=ROOT / "data", type=Path)
     parser.add_argument("--jobs", default=4, choices=range(1, 9), type=int)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
-    for ds in ["amtrace", "rcaeval"] if args.dataset == "both" else [args.dataset]:
+    bundles = {"both": ["amtrace", "rcaeval"], "external": ["nezha", "dejavu"]}
+    for ds in bundles.get(args.dataset, [args.dataset]):
         fetch(ds, args.data / ds, args.jobs, args.verify_only)
