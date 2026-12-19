@@ -1,0 +1,130 @@
+# Natural performance changes with software behavior at risk
+
+## Why these cases
+
+This exploratory extension uses **reported slowdowns in the original
+direction**. It follows our reverse-optimization experiments, a functional
+audit, and the design of a [smaller historical sample](history.md). It precedes
+all new executions on the pairs below. We reviewed issue threads, commit
+descriptions, edited paths and some diff fragments, including added behavior
+tests. We know that maintainers suspected slowdowns. This is a purposeful
+case series and cannot estimate prevalence.
+
+We searched public issue discussions with “performance” and “bisect” in
+several Python projects. We selected 13 CPU workloads with a linked change,
+a concrete example, or enough details to exercise the affected path in
+isolation. We included examples that require smaller, analogous inputs. The
+set is frozen in the [manifest](../manifests/reports.json) with anchor links,
+both commits and checksums. A bisect in a discussion is a hypothesis. No case
+requires that this machine reproduce the report. Older or alternative
+attributions exist in some threads. Use the named change against its first
+parent, including for merge commits. The controller sees the two snapshots
+and observed profiles, never the discussion, fix or a file label.
+
+| Project and issue | Operation | Selection and adaptation |
+|---|---|---|
+| SymPy 11030 | Finite symbolic summation | Same benchmark as 14240 on an earlier 2013 change. Count the shared workload explicitly. |
+| SymPy 14673 | First solve of a symmetric 3 by 3 matrix | The comment bisects this exact cold call to PR 14286. The issue title mentions LUsolve. Use the snippet's solve call. |
+| SymPy 14674 | Equations for a spring with damping | Use the one-particle repro. Issue 15416 cites the same change. |
+| SymPy 14675 | Solve a general symbolic 3 by 3 system | First call in the comment, change identified there. |
+| SymPy 19199a | Square the mass matrix of a pendulum on a cart | Nine links as reported. Build the model using the mechanics API without a simulator. |
+| SymPy 19199b | Invert that type of matrix | Two links, a different change from the same PR. |
+| SymPy 20234 | Bareiss determinant for the (4,5) ASV input | Four by four submatrix, first five eligible symbolic positions per [benchmark](https://github.com/sympy/sympy_benchmarks/blob/3a6f8897c0837c628a0cdb8a20663638b5de53ed/benchmarks/solve.py). |
+| SymPy 21521 | Differentiate the reported expression | Use the bisection to c8d0c541 in the thread. Keep construction outside the timer. |
+| pytest 4824 | Collect dynamically created unittest classes | Reproducer from the last comment. Use 1,000 classes with three methods each. The [bisection](https://github.com/pytest-dev/pytest/issues/4824#issuecomment-537824835) is earlier in the thread. |
+| pytest 6492 | Fixture setup with many implicit dependencies | Controlled analogue of the autouse interaction. Use 16 autouse function fixtures and 200 tests. No Django application. |
+| pytest 9478 | Repeated path lookup during test runs | Model the reported plugin lookup path with 400 parametrized tests under nested directories. No external project's code. |
+| pytest 12608 | Process skipped tests from a session fixture | 200 parametrizations in the same call pattern, down from 1,000. |
+| xarray 7516 | Dataset.where with a one-dimensional lazy mask | Preserve 10,000 elements and chunks of 10. Replace uninitialized data by deterministic values and the distributed client by a local synchronous scheduler. |
+
+The workloads use CPU only. Numeric checks may vary by the request seed.
+The number of issues, commits, distinct workloads and projects are different
+denominators. The two pendulum operations have related code. The repeated
+sum workload is not a new independent project. No original reporter's timing
+is a measurement in this study.
+
+## Procedure
+
+Freeze compatibility fixes during an endpoint preflight, before collecting
+timings. Include failed attempts in the census. Use isolated processes and
+environment-specific, pinned Python dependencies. Require a functional check
+of the target operation for each process. Time the requested operation only,
+including collection and execution for pytest, and the where call for xarray.
+Resolve lazy results for correctness outside the timed region. Start with
+16 reference calls. Use a fixed seed of 713421, shuffled case order, and a
+random switch between calls indexed 18 and 22. Use the [same release
+alarm](packages.md), two successive slow calls, a window of 12 changed calls
+and a health limit at 1.5 times the reference median. Record premature,
+absent and timely decisions. A timeout or failed reference call does not
+receive a made-up duration.
+
+At a timely alarm profile the installed version and its parent separately,
+with one matched workload. Use excess cumulative time intersected with
+changed definitions as in the historical experiment. The following creates
+a two-switch action family from actual code. Keep the first-ranked changed
+definition when a two-way syntax-checked transplant is possible. Otherwise
+use that file. With no such profile hit, take the changed, mutually available
+production file with the largest positive increase in cumulative time at
+one function, breaking ties by path. Fall back to the prior release if the
+split cannot be constructed. Use only differing production Python files,
+never changes in tests to rank code.
+
+* A restores the selected definition or module in the installed checkout.
+* B uses the previous checkout but transplants the newly installed version
+  of A into it. It reverses the rest of the changes, which can be numerous.
+* AB is the previous checkout. If only one unit changes or either constructed
+  arm is an identity at the level of executable Python syntax, collapse to
+  a two-arm comparison against the previous checkout. Never take credit
+  for isolating one component on these cases.
+
+The unit of selection is a bundle. An intervention such as B may be broad
+even when inclusion-minimal among the available actions. Also report numbers
+of changed production files and edited lines. These are descriptive scope
+measures. We do not claim each reverted line is necessary.
+
+Use the same [matched test](minimal.md) at job level only, with a strict 20%
+reduction and the fixed absolute bound. Use a first batch of ten requests.
+Give the A singleton priority, then B, then AB. A single-switch release has
+just the one nonempty action. All its output checks must pass. A two-switch
+pair requires both smaller, output-valid arms to miss on the same request.
+Allow no fallback after a failed confirmation. If admitted, route a private
+dispatch binding to the candidate and confirm on ten new requests. A failed
+candidate evaluation is a veto. A failed installed arm invalidates comparison
+on that request. Keep any timeout in the record. Fresh processes and hash
+seeds address some cache effects but do not create independent workloads.
+
+For timely cases record a complete first and second batch, then another
+20 matched blocks **only for assessment**, including alternatives skipped
+by the decision. Run the configurations in uniform random order. The
+larger observation budget permits simultaneous comparison to always
+checking the whole parent, applying the highest-ranked change alone,
+smallest passing and reducing from the parent. The non-selected policies
+use the same observations and never change live bindings. Require the
+same mathematical or application-specific checks on every arm. Assessment
+requires all output checks, and meeting both timing conditions on more
+than 10 requests. Use the same independent definition of minimality over
+the materialized family. Report the absolute and relative latency changes.
+
+## Functionality outside the timed operation
+
+For SymPy use the historical panel of changed, ordinary, argument-free,
+undecorated module-level tests from the installed revision. Audit their
+sources first. Report the eligible, excluded and passing counts. Use the
+same tests for every arm and treat import failures as incompatibilities.
+For pytest, where changed tests use framework fixtures or are absent, use
+separate, hand-written behavior checks on initialization order, fixture
+teardown under parametrization, path-dependent configuration, and skip
+reason propagation, respectively. For xarray use the mixed-dimension
+requirement from PR 6690. These focused checks are motivated by the
+changes and are not a held-out general test suite. No timing is accepted
+as a substitute for passing them. Count only passes on the installed version
+as witnesses. For a deployable result require at least one and zero losses
+on them. Apply this veto only after the proposed action and timing audit,
+with no reselection. Report the performance-only decision as well. The
+20-block reference is descriptive and cannot undo or rescue an action.
+
+No aggregate test treats the cases as independent. Publish failures,
+reconstruction rules, input identities, per-arm durations, functional
+outcomes and the observed live route. Keep third-party source code outside
+the evidence archive. Require a trusted, disposable environment to execute
+the pinned versions. This is a local evaluation without a production switch.
