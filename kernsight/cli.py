@@ -30,6 +30,16 @@ def main(argv=None):
         if task == "audit":
             p.add_argument("--legacy", type=Path, default=Path("runtime/models"))
             p.add_argument("--new-cases", type=Path)
+    p = commands.add_parser("nezha", help="test RCAEval transfer on subsequent days of Nezha")
+    p.add_argument("--data", type=Path, default=Path("data/nezha"))
+    p.add_argument("--out", type=Path, default=Path("runs/nezha"))
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument(
+        "--models",
+        type=Path,
+        default=Path("runs/shift"),
+        help="Only trusted local output from shift --save-models. Pickles can execute code.",
+    )
     p = commands.add_parser("repair", help="run reversible local interventions and controls")
     p.add_argument("--out", type=Path, default=Path("runs/repair"))
     p.add_argument("--repeats", type=int, default=1, help="repetitions per scenario")
@@ -46,7 +56,7 @@ def main(argv=None):
         return
     if args.threads < 1:
         parser.error("Expected at least one CPU thread")
-    from . import ablation, amtrace, audit, rcaeval, shift
+    from . import ablation, amtrace, audit, nezha, rcaeval, shift
 
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
@@ -57,6 +67,8 @@ def main(argv=None):
             ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "nezha":
+            nezha.run(args.data, args.out, args.models)
         elif args.task == "shift":
             shift.run(args.data, args.out, args.save_models)
 
