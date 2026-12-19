@@ -87,3 +87,39 @@ The experiment uses only temporary, process-local copies. No historical
 revision is written over a developer's tree. Source-level diffs must be
 regenerated from matching snapshots. Executing a pinned historic project
 still requires a trusted, isolated environment.
+
+## Replay
+
+Use a POSIX filesystem with hard links, the research environment, at least
+0.5 GiB free for temporary files and one CPU thread. While the isolated
+packages run, avoid other timing-sensitive jobs. Only run the historical code
+on a trusted, disposable machine. The worker's environment is minimal. It is
+not a sandbox. Older imports receive the same collections.abc compatibility
+aliases in both versions. There is no application-code edit for compatibility.
+
+```bash
+python scripts/replay_history.py --fetch --check-only
+python scripts/replay_history.py --preflight
+python scripts/replay_history.py
+python scripts/replay_history.py --verify
+python scripts/replay_history.py --verify-source
+```
+
+The --preflight invocation checks mathematical outputs and suppresses timing
+reports. The main script writes one record per completed invocation to a local
+journal. --resume reuses every logged request only in its original order with
+the same source version and seeds. A completed case produces a gzip ledger.
+--verify replays these ledgers without external data or execution of historical
+code. --verify-source also rechecks the definition list, test panel, recorded
+profile ranking, selected source, edit bytes and changed scope. A profile is
+never used for timed evidence. Stored logs exclude source, issue descriptions
+and full stdout. Use --out results/history to check archived outcomes once
+present. Do not mix local trials into the archived results.
+
+The coefficient input is a [list of arithmetic operations](../manifests/series-input.json)
+derived from the numeric expression in the linked report. Each entry refers
+only to earlier rows. No report string is evaluated. The symbolic sum uses
+the separate pinned upstream benchmark. The test panel has 39, 1 and 22
+eligible tests respectively. Three decorated tests from 14240 are excluded.
+The single modified test in 19200 is test_inverse. Passing this panel is
+particularly weak evidence about changes in matrix-solver semantics.
