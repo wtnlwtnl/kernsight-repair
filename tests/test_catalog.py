@@ -143,3 +143,24 @@ def test_live_record_never_depends_on_dense_or_held_rows(study, monkeypatch):
     no_change["final"][0] = 1
     with pytest.raises(ValueError):
         study.parse(no_change, unchanged)
+
+
+def test_full_catalog_readout_all_policies(study, monkeypatch):
+    analyze = importlib.import_module("catalog_study")
+    monkeypatch.setattr(db, "Request", MockRequest)
+    store = MockStore()
+    guards = dict.fromkeys(study.FULL, True)
+    spec = next(s for s in study.schedule() if s["old"] == 255 and not s["sham"])
+    doc = study.episode(spec, store)
+    evidence = study.parse(doc, spec)
+    rows = list(analyze.outcomes(spec, doc, guards, evidence))
+    assert {r["method"] for r in rows} == set(analyze.METHODS)
+    assert all(r["minimal"] and r["arm"] == 1 and r["cost"] <= 80 for r in rows)
+    assert all(r["changed_assessment"] is False for r in rows)
+    summary = analyze.summarize(rows)
+    assert summary["trace"]["held_calls"] == 3800 and summary["trace"]["covered_plan"] == 1
+    assert summary["decisions"]["live"]["positive"] == 1
+    # Keep all votes at 20, but invalidate the nominee on a later held request.
+    evidence[-1][-1].valid[1] = False
+    other = list(analyze.outcomes(spec, doc, guards, evidence))
+    assert all(r["invalid"] and r["arm"] == 1 and r["minimal20"] for r in other)

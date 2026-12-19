@@ -158,3 +158,28 @@ Prepare all database states in RAM. Stop and report an invalid installed
 answer, unrecognized source, mismatched transcript or unexpected query
 failure. For interrupted trials retain the journal, resume between
 complete episodes, and document re-executed work.
+
+### Replay
+
+The [offline verifier](../scripts/catalog_study.py) never opens an example
+database. It checks disjoint tickets, recorded plans and orders, alternate
+actions, every actual prefix and the final binding. Ranker comparisons use
+the same shadow timings. For each assessment candidate the independent
+oracle supplies the output verdict. In addition to the post-trial veto,
+all four special requests must pass to classify an action as feasible.
+The positive timing range uses ordinary matched requests. Count observed
+edge failures separately.
+
+~~~bash
+# Archived measurements
+python scripts/catalog_study.py --out results/catalog --verify
+
+# New measurements. Full source validation needs the SQLite library above.
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 python scripts/catalog_trial.py --fetch
+python scripts/catalog_study.py --decisions runs/catalog-decisions.csv
+python scripts/catalog_trial.py --verify-source
+~~~
+
+Choose an available CPU for the optional timing step. SQLite builds must
+support in-memory deserialization. For an offline readout, versions of
+the database library need not match the measurement host.
