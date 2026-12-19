@@ -83,3 +83,34 @@ Report incomplete cases. These records were selected using timing evidence.
 Their chronological order, pairing and input isolation are not guaranteed.
 They provide a descriptive reference only. Do not infer statistical significance,
 randomized validation, functional equivalence or a real repair from this split.
+
+### Preflight and runtime
+
+The 1.1-era revisions need aliases from collections.abc for older Python APIs.
+The harness supplies these aliases to both arms in the child interpreter. The
+first smoke check missed MutableSet. Both 1.1 pairs passed a second check with
+that alias. At 25205 the frozen test calls an unavailable System.add_actuators
+on head. The timed study includes this compatibility failure. There are no
+changes to the test or the released code to make that case work. The observer
+sees the package switch and never the labelled file set. All confirmed actions
+are private routing decisions between temporary package trees.
+
+Run only on trusted source in an isolated Python 3.12 environment. A fresh
+interpreter protects against warmed Python caches. It does not secure execution
+of untrusted programs. The downloader accepts only frozen file hashes and
+extracts regular package files into a temporary working directory. The reference
+test is imported from the base snapshot without running pytest collection hooks.
+The subprocess uses a restricted environment and a 120 s timeout per invocation.
+
+```bash
+python scripts/published_timings.py --fetch
+python scripts/replay_packages.py --fetch --check-only
+python scripts/replay_packages.py --preflight
+python scripts/replay_packages.py
+python scripts/replay_packages.py --verify
+```
+
+To resume an interrupted run on the same machine use --resume. Each completed
+episode has a separate gzip log. Do not mix output directories across machines
+or use the option to discard unfavourable cases. Run the archived data check
+from a fresh clone with --verify --out results/packages.
