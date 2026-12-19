@@ -125,3 +125,50 @@ will measure each version on a fresh form with 1, 2, 4, 8, 16, 64, 256,
 20 additional blocks. Show time per invocation against repetitions, including
 both versions. These observations serve only to inspect the mechanism.
 No setting from this curve can enter the policy above.
+
+### Compatibility checks and frozen execution details
+
+The preliminary check compared the two runs of each probe **within** an
+endpoint. It found two setup errors. The dictionary driver may update
+lists from its own input. Keep this post-state in the fingerprint and
+run the supplemental dictionary assertions on a fresh copy. Preparing
+database migrations twice caused a duplicate content-type error on the
+left side of 88177. Use one normal driver setup after restoring an empty
+database, then take an in-memory SQLite snapshot for repeated calls.
+The controller never edits a Django package or the official timing driver.
+Form deprecation warnings are allowed. For database methods, all instance
+attributes are checked to be integers before restoring them by value.
+
+Process the intervals in randomized order, shuffle exposures within each
+interval and randomize the cell order in every block. Use a common Python
+hash seed within each comparison, a separate process per version and
+exposure, and a separate pair of processes for the 23 probes (repeated
+after resetting inputs). Curves use the two processes from the timing
+comparison after the held-out assessments. Summaries label minimality
+before the functional veto to distinguish timing claims from code
+candidates. The count-only explanation never receives repair credit.
+The private bindings select already running interpreters. Code is never
+deployed to users. The repetition counts change across 34 of the 45
+exposures and the archived identifier of each timing method agrees across
+its two endpoints. That identifier cannot catch every setup change.
+
+To reproduce in a trusted, disposable environment on Linux, prepare the
+main environment and run the following in the repository root. Allow
+space for approximately 314 MiB of verified archives plus unpacking of
+both packages in one interval. The source check below does not start the
+Django interpreters. It does require the downloaded files.
+
+```bash
+python -m venv runs/django-env
+runs/django-env/bin/python -m pip install -r requirements/django.txt
+python scripts/django_trial.py --fetch --check-only
+python scripts/django_trial.py --preflight
+python scripts/django_trial.py
+python scripts/django_trial.py --verify-source
+```
+
+For an offline decision check use
+`python scripts/django_trial.py --out results/django --verify` with
+the main environment. If interrupted, `--resume` keeps completed intervals
+and reruns only incomplete ones. Record interruptions and environment
+changes with any timings.
