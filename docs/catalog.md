@@ -132,3 +132,29 @@ databases. Keep the actual version, isolated CPU and wall and peak
 process memory in the archive. Other studies on this host can contend
 for shared resources. Reconstruct every decision offline from observations.
 Keep commercially sensitive data and live services out of the experiment.
+
+### Implementation choices and preflight
+
+[SQL, oracle and ranking](../kernsight/catalog.py) and
+[trial recorder](../scripts/catalog_trial.py). The eight key domains
+have 204, 59, 412, 1,984, 3,503, 347, 25 and 5 distinct values in query
+order. A development preflight with seed 20261222057 and the four edge
+values matched the independent implementation on every workload and
+binding. Every plan referenced only present named indexes. These checks
+preceded scored calls. Use CPython 3.12.14 linked against SQLite 3.53.1
+in this study. The data file is 1,007,616 bytes. The indexed preflight
+used about 542 MiB peak RSS for 256 simultaneous connections on Linux.
+No contact details, customer names, employee records or SQL dumps are
+included in the evidence.
+
+Use the same four deterministic edge queries from the preflight as an
+extra application condition for every shadow policy and for assessment.
+The live controller also runs them separately after timing. The first
+ranked singleton gets up to 29 fresh blocks without a pilot. The
+simultaneous arms use their respective corrected thresholds unchanged
+along the ordered path. Static plan scores break ties by schema order.
+Count a named index each time it disappears from an alarm query's plan.
+Prepare all database states in RAM. Stop and report an invalid installed
+answer, unrecognized source, mismatched transcript or unexpected query
+failure. For interrupted trials retain the journal, resume between
+complete episodes, and document re-executed work.
