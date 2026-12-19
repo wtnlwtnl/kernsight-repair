@@ -104,7 +104,7 @@ def raw_profile(frame, fields, step=1, warm=36, threshold=3.0):
     }
 
 
-def host_profile(frame, model):
+def host_profile(frame, model, *, all_alarms=False):
     if len(frame) == 0 or frame.node_id.isna().any() or frame.node_id.nunique() != 1:
         raise ValueError("Give one host per AMTrace inference file")
     ts = ordered(frame, "t_window")
@@ -128,32 +128,60 @@ def host_profile(frame, model):
         ]
     )
     pred = detector.predict_proba(features)[:, 1]
-    kind = "onset"
+    primary = amtrace.triggers(ts, pred, choice["threshold"], choice["gap"])
+    extra = np.empty(0, dtype=int)
+    state = None
     if isinstance(load, dict) and load["rule"]:
-        from .persistent import Schedule, emit
+        from .persistent import Schedule, extra_times
 
         state = load["state"].predict_proba(features)[:, 1]
-        ind, extra = emit(ts, pred, state, choice, Schedule(**load["rule"]))
-        if len(extra) and extra[0]:
-            pred, ranker, choice = state, load["active_rank"], load["rule"]
-            kind = "persistent"
-    else:
-        ind = np.flatnonzero(pred >= choice["threshold"])
-    if not len(ind):
-        return {"status": "no_alarm", "alarm": None, "candidates": []}
-    i = int(ind[0])
-    p = ranker.predict_proba(features[i : i + 1])[0]
-    return {
-        "status": "investigate",
-        "alarm": float(ts[i]),
-        "evidence": kind,
-        "score": float(pred[i]),
-        "threshold": float(choice["threshold"]),
-        "replay": "required",
-        "candidates": [
-            {"metric": str(ranker.classes_[k]), "score": float(p[k])} for k in np.argsort(-p)[:3]
-        ],
-    }
+        extra = extra_times(ts, state, primary, Schedule(**load["rule"]))
+        if "percent" in load:
+            from .budget import Allowance
+
+            account = Allowance(np.zeros(len(ts), int), primary)
+            extra = account.admit(extra, load["percent"])
+    issued = np.sort(np.r_[primary, extra])
+    alert_list = []
+    if not all_alarms:
+        issued = issued[:1]
+    extra_set = set(extra)
+    for is_extra in (False, True):
+        rows = np.array([i for i in issued if (i in extra_set) == is_extra], dtype=int)
+        if not len(rows):
+            continue
+        candidate = ranker
+        prob, rule = pred, choice
+        if is_extra:
+            prob, rule = state, load["rule"]
+            if load.get("extra_rank", "active") == "active":
+                candidate = load["active_rank"]
+        scores = candidate.predict_proba(features[rows])
+        for i, weights in zip(rows, scores, strict=True):
+            alert_list.append(
+                {
+                    "status": "investigate",
+                    "alarm": float(ts[i]),
+                    "evidence": "persistent" if is_extra else "onset",
+                    "score": float(prob[i]),
+                    "threshold": float(rule["threshold"]),
+                    "replay": "required",
+                    "candidates": [
+                        {"metric": str(candidate.classes_[k]), "score": float(weights[k])}
+                        for k in np.argsort(-weights)[:3]
+                    ],
+                }
+            )
+    alert_list.sort(key=lambda record: record["alarm"])
+    first = alert_list[0] if alert_list else {"status": "no_alarm", "alarm": None, "candidates": []}
+    if all_alarms:
+        return {
+            **first,
+            "notifications": alert_list,
+            "primary_count": len(primary),
+            "extra_count": len(extra),
+        }
+    return first
 
 
 def services_profile(frame, model, method="relative"):
@@ -187,7 +215,7 @@ def services_profile(frame, model, method="relative"):
 def diagnose(args):
     if args.profile == "amtrace":
         frame = pd.read_csv(args.csv, usecols=amtrace.ID + amtrace.RAW, dtype={"node_id": str})
-        result = host_profile(frame, args.trusted_model)
+        result = host_profile(frame, args.trusted_model, all_alarms=args.all_alarms)
     else:
         frame = pd.read_csv(args.csv)
         if args.profile == "services":

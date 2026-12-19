@@ -25,6 +25,11 @@ def main(argv=None):
     p.add_argument("--fields", help="Explicit comma-separated raw columns for generic mode")
     p.add_argument("--step", type=float, default=1.0)
     p.add_argument("--warm", type=int, default=36)
+    p.add_argument(
+        "--all-alarms",
+        action="store_true",
+        help="For one AMTrace host, report the whole notification sequence",
+    )
     p.add_argument("--threshold", type=float, default=3.0)
     p.add_argument("--out", type=Path)
     p.add_argument("--threads", type=int, default=2)
@@ -62,6 +67,7 @@ def main(argv=None):
         "dejavu": ("dejavu", "evaluate chronological root-node monitoring on four DejaVu datasets"),
         "amtrace": ("amtrace", "train a causal-prefix onset and root classifier"),
         "rcaeval": ("rcaeval", "evaluate leave-one-system-out service localization"),
+        "budget": ("amtrace", "enforce a per-host prefix cap on additional alarms"),
         "persistent": ("amtrace", "add a validation-budgeted alarm on sustained evidence"),
         "shift": ("rcaeval", "explore domain shift with and without target calibration"),
         "ablation": ("amtrace", "isolate the AMTrace history features"),
@@ -72,8 +78,15 @@ def main(argv=None):
         p.add_argument("--data", type=Path, default=Path("data") / dataset)
         p.add_argument("--out", type=Path, default=Path("runs") / task)
         p.add_argument("--threads", type=int, default=2)
-        if task in ("amtrace", "rcaeval", "shift", "persistent"):
+        if task in ("amtrace", "rcaeval", "shift", "persistent", "budget"):
             p.add_argument("--save-models", action="store_true")
+        if task == "budget":
+            p.add_argument(
+                "--model",
+                type=Path,
+                default=Path("runs/persistent/persistent.joblib"),
+                help="Only use your own trusted persistent --save-models output",
+            )
         if task == "persistent":
             p.add_argument(
                 "--onset-model",
@@ -123,6 +136,8 @@ def main(argv=None):
         except (KeyError, ValueError, TypeError, OSError, OverflowError, SyntaxError) as error:
             parser.error(str(error))
         return
+    if args.task == "diagnose" and args.all_alarms and args.profile != "amtrace":
+        parser.error("--all-alarms currently requires --profile amtrace")
     if args.task in ("diagnose", "verify"):
         from . import operate
 
@@ -164,6 +179,10 @@ def main(argv=None):
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
             amtrace.run(args.data, args.out, args.legacy, args.save_models)
+        elif args.task == "budget":
+            from . import budget
+
+            budget.run(args.data, args.out, args.model, args.save_models)
         elif args.task == "persistent":
             persistent.run(args.data, args.out, args.onset_model, args.save_models)
         elif args.task == "audit":
