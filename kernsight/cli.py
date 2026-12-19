@@ -12,6 +12,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="kernsight", description=__doc__)
     commands = parser.add_subparsers(dest="task", required=True)
     datasets = {
+        "native": (
+            "KernSight-Robust/output",
+            "evaluate a Clean or Robust 15-second output directory",
+        ),
         "dejavu": ("dejavu", "evaluate chronological root-node monitoring on four DejaVu datasets"),
         "amtrace": ("amtrace", "train a causal-prefix onset and root classifier"),
         "rcaeval": ("rcaeval", "evaluate leave-one-system-out service localization"),
@@ -68,7 +72,7 @@ def main(argv=None):
         return
     if args.threads < 1:
         parser.error("Expected at least one CPU thread")
-    from . import ablation, amtrace, audit, dejavu, nezha, rcaeval, shift
+    from . import ablation, amtrace, audit, dejavu, native, nezha, rcaeval, shift
 
     with threadpool_limits(limits=args.threads):
         if args.task == "amtrace":
@@ -79,6 +83,8 @@ def main(argv=None):
             ablation.run(args.data, args.out)
         elif args.task == "rcaeval":
             rcaeval.run(args.data, args.out, args.save_models)
+        elif args.task == "native":
+            native.run(args.data, args.out)
         elif args.task == "dejavu":
             dejavu.run(args.data, args.out)
         elif args.task == "nezha":

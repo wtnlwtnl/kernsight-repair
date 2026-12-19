@@ -132,18 +132,15 @@ class Bundle:
     label_split: np.ndarray
 
 
-def make(times, values, graph, fault):
-    if np.any(np.diff(times) <= 0):
-        raise ValueError("Repeated timestamp")
-    segments = np.cumsum(np.r_[True, np.diff(times) != 60])
+def matrix(values, graph, segments):
     breaks = np.flatnonzero(np.diff(segments) != 0) + 1
-    result = np.empty((len(times), len(graph), 20), np.float32)
+    result = np.empty((len(segments), len(graph), 20), np.float32)
     for i, sensors in enumerate(graph.values()):
         if not sensors:
             raise ValueError("Empty candidate requires an explicit missingness policy")
         # Chunk the wide database nodes to bound scratch memory, using exactly
         # HISTORY+max(WIDTHS) context rows from the same contiguous stretch.
-        for part in np.split(np.arange(len(times)), breaks):
+        for part in np.split(np.arange(len(segments)), breaks):
             block = values[int(part[0]) : int(part[-1]) + 1][:, sensors]
             if not np.isfinite(block).all():
                 block = pd.DataFrame(block).replace([np.inf, -np.inf], np.nan).ffill().to_numpy()
@@ -152,6 +149,14 @@ def make(times, values, graph, fault):
                 pad = max(int(part[0]), start - HISTORY - max(WIDTHS))
                 raw = block[pad - int(part[0]) : stop - int(part[0])]
                 result[start:stop, i, :] = features(raw)[start - pad :]
+    return result
+
+
+def make(times, values, graph, fault):
+    if np.any(np.diff(times) <= 0):
+        raise ValueError("Repeated timestamp")
+    segments = np.cumsum(np.r_[True, np.diff(times) != 60])
+    result = matrix(values, graph, segments)
     starts = fault.timestamp.to_numpy(np.int64)
     labels = continuous.Labels(
         starts, starts + 120, tuple(tuple(s.split(";")) for s in fault.root_cause_node)
