@@ -1,0 +1,179 @@
+{
+  "seed": 314159,
+  "units": [
+    {
+      "issue": "14240",
+      "switch": 18,
+      "calls": 179,
+      "early": false,
+      "timely": true,
+      "screen": {
+        "narrow": {
+          "accepted": true,
+          "reason": "verified",
+          "pairs": 10,
+          "wins": 10,
+          "p": 0.0009765625,
+          "median_gain": 0.9916420217863421,
+          "median_control_ns": 116915277454.0,
+          "median_edited_ns": 964654317.5,
+          "valid": true,
+          "healthy": true,
+          "improvement": true
+        }
+      },
+      "audit": {
+        "accepted": true,
+        "reason": "verified",
+        "pairs": 10,
+        "wins": 10,
+        "p": 0.0009765625,
+        "median_gain": 0.9914340902148886,
+        "median_control_ns": 111712211234.5,
+        "median_edited_ns": 948015043.5,
+        "valid": true,
+        "healthy": true,
+        "improvement": true
+      },
+      "candidate": "narrow",
+      "decision": "rolled_back",
+      "panel": {
+        "all": 39,
+        "witnesses": 39,
+        "losses": {
+          "before": 32,
+          "after": 0,
+          "narrow": 32
+        }
+      },
+      "warm_ns": 1010085705.0,
+      "observed_ns": 127397705337.0,
+      "at": 19,
+      "target": {
+        "path": "sympy/functions/elementary/piecewise.py",
+        "symbol": "Piecewise.eval",
+        "start": 155,
+        "previous_seconds": 0.23835682900000002,
+        "current_seconds": 331.471686621,
+        "compatible": false
+      },
+      "scope": "module"
+    },
+    {
+      "issue": "19200",
+      "switch": 18,
+      "calls": 65,
+      "early": false,
+      "timely": true,
+      "screen": {
+        "narrow": {
+          "accepted": true,
+          "reason": "verified",
+          "pairs": 10,
+          "wins": 10,
+          "p": 0.0009765625,
+          "median_gain": 0.9164414114420545,
+          "median_control_ns": 1128263136.0,
+          "median_edited_ns": 91630654.5,
+          "valid": true,
+          "healthy": true,
+          "improvement": true
+        }
+      },
+      "audit": {
+        "accepted": true,
+        "reason": "verified",
+        "pairs": 10,
+        "wins": 10,
+        "p": 0.0009765625,
+        "median_gain": 0.8998417423923344,
+        "median_control_ns": 1084422476.0,
+        "median_edited_ns": 102420287.5,
+        "valid": true,
+        "healthy": true,
+        "improvement": true
+      },
+      "candidate": "narrow",
+      "decision": "rolled_back",
+      "panel": {
+        "all": 1,
+        "witnesses": 0,
+        "losses": {
+          "before": 0,
+          "after": 0,
+          "narrow": 0
+        }
+      },
+      "warm_ns": 99057863.0,
+      "observed_ns": 1115316389.0,
+      "at": 19,
+      "target": {
+        "path": "sympy/matrices/solvers.py",
+        "symbol": "_cholesky_solve",
+        "start": 239,
+        "previous_seconds": 0.18870656200000002,
+        "current_seconds": 3.514855208,
+        "compatible": true
+      },
+      "scope": "function"
+    },
+    {
+      "issue": "19534",
+      "switch": 21,
+      "calls": 131,
+      "early": false,
+      "timely": true,
+      "screen": {
+        "narrow": {
+          "accepted": true,
+          "reason": "verified",
+          "pairs": 10,
+          "wins": 10,
+          "p": 0.0009765625,
+          "median_gain": 0.9948926008459,
+          "median_control_ns": 52414424457.5,
+          "median_edited_ns": 252604393.5,
+          "valid": true,
+          "healthy": true,
+          "improvement": true
+        }
+      },
+      "audit": {
+        "accepted": true,
+        "reason": "verified",
+        "pairs": 10,
+        "wins": 10,
+        "p": 0.0009765625,
+        "median_gain": 0.9943589216238262,
+        "median_control_ns": 44320653082.5,
+        "median_edited_ns": 237286937.0,
+        "valid": true,
+        "healthy": true,
+        "improvement": true
+      },
+      "candidate": "narrow",
+      "decision": "rolled_back",
+      "panel": {
+        "all": 22,
+        "witnesses": 22,
+        "losses": {
+          "before": 16,
+          "after": 0,
+          "narrow": 3
+        }
+      },
+      "warm_ns": 214488489.5,
+      "observed_ns": 28257448226.5,
+      "at": 22,
+      "target": {
+        "path": "sympy/core/mul.py",
+        "symbol": "Mul._eval_nseries",
+        "start": 1768,
+        "previous_seconds": 0.645833567,
+        "current_seconds": 65.96083437200001,
+        "compatible": true
+      },
+      "scope": "function"
+    }
+  ]
+}

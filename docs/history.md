@@ -123,3 +123,36 @@ the separate pinned upstream benchmark. The test panel has 39, 1 and 22
 eligible tests respectively. Three decorated tests from 14240 are excluded.
 The single modified test in 19200 is test_inverse. Passing this panel is
 particularly weak evidence about changes in matrix-solver semantics.
+
+## Results
+
+The first alarms were at the second changed request on all three histories.
+Every narrow candidate passed its ten paired screen calls and ten fresh
+confirmation calls. The controller nevertheless restored the installed
+binding for all three. This is a purposeful series of reported regressions,
+not an estimate of the frequency of these outcomes.
+
+| Issue | Proposed scope | Median paired gain in audit | Current witnesses | Losses with parent | Losses with proposal |
+|---|---|---:|---:|---:|---:|
+| 14240 | Piecewise module | 99.14% | 39 | 32 | 32 |
+| 19200 | _cholesky_solve function | 89.98% | 0 | unavailable | unavailable |
+| 19534 | Mul._eval_nseries function | 99.44% | 22 | 16 | 3 |
+
+For 14240, 27 losses on each alternative arise from a shared test-module
+import. In the remaining five tests the parent fails five assertions.
+The proposed module fails three assertions and raises two other exceptions.
+These are observed cases, not 32 distinct defects. A [follow-up](loop-cache.md)
+tests a finer intervention at this site. For 19200, the only changed
+test fails on the installed version with a TypeError. A zero loss count
+on an empty panel is not evidence of preserving behavior. For 19534, the
+parent has fourteen assertion failures, one unmet exception expectation and
+one timeout. The proposal has two assertion failures and one ValueError.
+Counting the one timeout as unknown still leaves substantial behavior loss.
+
+The [archived calls](../results/history) include seeds, measurement order,
+recorded profiles, the eligibility panel and individual failure categories.
+Source reconstruction on the original archives passed for all three cases.
+The [resource record](../results/extra-cpu.jsonl) includes setup, profiling
+and functional calls. This experiment took about 79 minutes on one pinned
+core. Other work, including a telemetry pass, ran on different cores, so
+host contention and request-to-request variance remain possible.
