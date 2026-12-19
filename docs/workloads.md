@@ -118,3 +118,109 @@ expectations can be fractional. They describe an explicitly specified
 sampling model over an external table and do not add a single observed
 trigger, functional test, or independent trial to any other experiment.
 
+
+## Observed comparison structure
+
+[Archived tables and attribution](../results/workloads/README.md).
+The source contains 248,700 costs for 25,258 configuration IDs. There are
+17,556 distinct option vectors. The table below counts an oriented
+comparison for each installed corner on each complete face. One face with
+three dimensions contributes eight orientations.
+
+|System|Oriented comparisons|Single or pair available|Minimal pair instances|Joint majority pairs|One-deletion minimal full sets, d ≥ 3|Of these, unnecessarily large|
+|---|---:|---:|---:|---:|---:|---:|
+|Batik|0|0|0|0|0|0|
+|dconvert|199,348|880|880|0|338|103|
+|H2|7,728|15|6|0|0|0|
+|jump3r|300|121|25|22|0|0|
+|kanzi|220|89|22|15|0|0|
+|lrzip|1,144|654|169|146|20|12|
+|x264|7,096|1,501|258|219|34|10|
+|xz|164|31|4|0|0|0|
+|Z3|14,684|1,897|970|27|42|1|
+|Total|230,684|5,188|2,334|429|434|126|
+
+Among the 2,334 minimal pairs, 639 had a singleton at exactly one half.
+Another 1,266 lacked a joint majority despite strict majorities on each
+condition considered separately. This is a substantial cost of asking
+for joint evidence in a heterogeneous workload population. A majority
+of workloads can benefit from a pair, a different majority can reject A
+and a third can reject B. Only 429 pairs met the stronger property.
+A user interested solely in marginal majorities should prefer the
+separate conditions when the extra evidence is affordable.
+
+Of the 126 failures of the immediate deletion criterion, 103 came from
+dconvert, which contributed most of the larger cubes. Excluding that
+project leaves 23/96. Excluding comparisons with any duplicate vector
+across all projects leaves 13/65. Among 3,913 individual workload cases
+with an immediately minimal full set at d ≥ 3, 1,567 had a qualifying
+smaller set. See the table and denominator check below.
+
+|Rule|All oriented comparisons|Immediate full minima, d ≥ 3|Overlarge among these|Joint / minimal pairs|
+|---|---:|---:|---:|---:|
+|20%|230,684|434|126|429 / 2,334|
+|Unique configurations only|27,144|65|13|208 / 1,200|
+|10%|230,684|1,418|543|657 / 23,713|
+|30%|230,684|78|12|708 / 916|
+|No reference cap|230,684|398|121|368 / 2,053|
+
+### One checkable counterexample
+
+In lrzip the first recorded 3D counterexample concerns nice (A),
+multithreading (B) and unlimitedWindowSize (C). All other settings are
+the same. Each vertex has a single configuration ID. The installed
+setting is 3 and the reference is 154.
+
+|Restored|None|A|B|C|AB|AC|BC|ABC|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Source ID|3|40|9|10|141|53|142|154|
+|Target hits / 13 workloads|0|0|9|0|4|3|2|12|
+
+All three two-option choices miss the majority target, yet B alone passes.
+The complete table has a direct counterexample to a one-deletion claim.
+The settings may encode different costs on another machine. This example
+makes no statement about the causal mechanism inside lrzip.
+
+### Exact decision distributions
+
+These are percentages of oriented contrasts **with at least one timing
+opportunity of size one or two**, averaged equally across the eligible
+systems. For each contrast, the distribution integrates over all workload
+draws. Low joint support is a property of an action's true workload
+frequency in this table. It overlaps the other outcome columns.
+
+|d / systems|Rule|Minimal %|Excess %|Insufficient %|Abstain %|Low joint support, accepted %|Mean executions|
+|---|---|---:|---:|---:|---:|---:|---:|
+|2 / 8|Pass|47.305|0.71671|0.299|51.679|3.026|30.36|
+|2 / 8|Separate|44.356|0.00173|0.295|55.348|0.450|32.52|
+|2 / 8|Joint|44.054|0.00092|0.295|55.650|0.303|30.83|
+|3 / 5|Pass|46.585|0.64628|0.363|52.406|2.381|39.03|
+|3 / 5|Separate|45.144|0.00590|0.344|54.506|0.518|41.33|
+|3 / 5|Joint|44.696|0.00122|0.344|54.960|0.353|39.26|
+
+Reversing priority takes 3D minimal decisions from 44.70% to 45.75%
+for joint, and from 46.58% to 47.72% for pass. Unconditional summaries,
+per-system denominators and removal of all duplicate-vector contrasts
+are in [the full results](../results/workloads/workloads.json).
+Differences here cannot establish the best operating point. At equal
+weight for one missed minimal decision and one excessive action,
+the reduction in excess does not offset all forgone minimal decisions.
+
+### Arithmetic checks
+
+For each oriented contrast compare integer ranks to exact rational
+cutoffs for each named workload. Pack hit flags into bits. Count the
+conjunction by masking out every singleton hit for the pair. For cost,
+a surviving prefix of length t has n raised to 13 minus t completions.
+Sum these counts for t from 0 to 12. Multiply by the number of arms
+per block. All paths reaching a rejection contribute the measurement
+that caused it. Divide policy totals only after integrating over the
+three pilot and thirteen confirmation draws. An outcome for a given
+orientation uses denominator n raised to 16. [Tests](../tests/test_finite.py)
+compare against explicit enumerations, the public pilot code and
+independent subset searches through dimension seven.
+
+The workload denominator for one-deletion checks is obtained by summing
+the number of eligible workload cells over dimensions 3 through 7.
+The 5,304 cells at dimension 2 cannot have a nonempty proper subset
+smaller than an immediate predecessor.

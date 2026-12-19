@@ -22,6 +22,7 @@ REPLAY = {
     "packages": "replay_packages",
     "history": "replay_history",
     "django": "django_trial",
+    "workloads": "workload_trial",
 }
 
 
