@@ -78,6 +78,7 @@ def respond(
     compare: Callable[[Batch, Batch], bool],
     *,
     seed: int,
+    monitor_components: bool = False,
 ):
     """Run at the first alarm on a private serial job.
 
@@ -91,7 +92,7 @@ def respond(
         raise ValueError("Expected aligned callable bindings")
     if not records or any(len(x.calls) != len(observed) for x in records):
         raise ValueError("Require a trace for the same worker layout")
-    alarm = detect(records)
+    alarm = detect(records, monitor_components=monitor_components)
     result = {
         "alarm": asdict(alarm) if alarm else None,
         "seed": seed,

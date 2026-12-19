@@ -118,3 +118,26 @@ depend on co-runners, order, memory reuse, cache warming and the imputed
 counts. All requests are executed in isolated input copies within the same
 interpreter. This setup cannot make the conditional win assumptions true
 by design.
+
+## Running and checking
+
+Use the research environment and review the pinned function sources first.
+Run timing experiments by themselves. To replay saved data use only the last
+command. The fresh run creates a compressed file for each deployment under
+runs/mixed/progress and then joins them in scheduled order. A failed run may
+resume on the same machine with the same code by adding --resume. Do not use
+this to repeat completed releases. Raw durations, arm orders, request seeds,
+output comparisons and actual decisions are retained.
+
+```bash
+python scripts/replay_functions.py --fetch --check-only
+python scripts/mixed_releases.py
+python scripts/mixed_releases.py --verify --out results/mixed
+```
+
+The combined monitor is available via the optional monitor_components=True
+keyword in both kernsight.jobs.detect and kernsight.controller.respond.
+The default keeps the aggregate-only behavior for earlier protocols. The
+benchmark counts executions of the arms necessary for evidence. A production
+adapter may measure more. In particular respond always runs four configurations
+in its confirmation batch and any second screen.

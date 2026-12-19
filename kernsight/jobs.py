@@ -42,7 +42,12 @@ class Alarm:
     threshold: float
 
 
-def detect(records: Sequence[Observation]) -> Alarm | None:
+def detect(records: Sequence[Observation], *, monitor_components: bool = False) -> Alarm | None:
+    """Stop on persistent aggregate excess and optionally on the same worker twice.
+
+    The optional condition detects local regressions hidden by new efficiencies.
+    The scalar threshold in the alarm always describes the aggregate monitor.
+    """
     if len(records) < WARM + 2:
         return None
     x = np.asarray([v.durations for v in records], float)
@@ -56,7 +61,15 @@ def detect(records: Sequence[Observation]) -> Alarm | None:
     threshold = max(1.25, 1.0 + 4 * 1.4826 * np.median(np.abs(warm - np.median(warm))))
     high = ratio > threshold
     high[:WARM] = False
-    alarms = np.flatnonzero(high[1:] & high[:-1]) + 1
+    trigger = high[1:] & high[:-1]
+    if monitor_components:
+        ratios = x / expected
+        history = ratios[:WARM]
+        mad = np.median(np.abs(history - np.median(history, axis=0)), axis=0)
+        above = ratios > np.maximum(1.5, 1.0 + 4 * 1.4826 * mad)
+        above[:WARM] = False
+        trigger |= (above[1:] & above[:-1]).any(axis=1)
+    alarms = np.flatnonzero(trigger) + 1
     if not alarms.size:
         return None
     i = int(alarms[0])
