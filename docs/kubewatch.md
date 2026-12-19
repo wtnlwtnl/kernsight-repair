@@ -68,3 +68,16 @@ observed entity-day. Baselines keep the same suppression and calibration
 rules. Treat differences descriptively because of overlapping windows, few
 time periods and shared events. No ranking against a published KubeWatch
 leaderboard is intended.
+
+### Added controls before running KubeWatch
+
+After reading the definitions in [When Foundation Models are One-Liners,
+ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/cf70320e93c08b39b1b29a348097a376-Abstract-Conference.html),
+include two additional controls on the supplied preprocessed channels.
+Use the population variance of the last 36 readings including the current one,
+and squared error of the current reading against the preceding 36 (Last-36).
+Assign both scores to the time the last input becomes available. The paper
+places variance at the centre, which would expose future evidence in this
+experiment. Do not use the centred residual. These controls use the same
+warmup, missing-value handling, calibration and suppression as the seven
+original rules. The main comparison and its thresholds are unchanged.

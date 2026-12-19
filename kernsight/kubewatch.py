@@ -14,7 +14,17 @@ from .contrast import contrast, prefix_threshold
 from .metrics import first_hits
 
 LABELS = ("controlplane", "node", "pod")
-METHODS = ("level", "cusum", "latest", "multi", "persistence", "sustained", "combined")
+METHODS = (
+    "level",
+    "cusum",
+    "latest",
+    "multi",
+    "persistence",
+    "sustained",
+    "variance",
+    "last",
+    "combined",
+)
 WARM = 36
 STEP = 10
 BLOCK = 180
@@ -69,6 +79,10 @@ def features(raw):
     sustained = np.zeros_like(long)
     recent = np.lib.stride_tricks.sliding_window_view(long, 3, axis=0)
     sustained[2:] = np.maximum(0, recent.min(2)) - np.minimum(0, recent.max(2))
+    # Last-w and a right-aligned Var-w. No centred window at prediction time.
+    rolling = pd.DataFrame(x).rolling(WARM, min_periods=1)
+    variance = rolling.var(ddof=0).to_numpy()
+    prior = rolling.mean().shift(1, fill_value=0).to_numpy()
     views = (
         abs(scaled),
         page,
@@ -76,6 +90,8 @@ def features(raw):
         short.magnitude,
         abs(short.persistence),
         sustained,
+        variance,
+        (x - prior) ** 2,
     )
     for tag, v in zip(METHODS[:-1], views, strict=True):
         scores[tag][active] = v[active]

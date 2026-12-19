@@ -114,3 +114,15 @@ def test_archive_summary_and_coverage(tmp_path, positive):
     if positive:
         with pytest.raises(ValueError, match="Mismatched"):
             kw.reduce_events(events.iloc[1:], series)
+
+
+def test_simple_controls_use_right_boundary_and_separate_forecast():
+    y = np.arange(42.0)[:, None]
+    h = kw.features(y)
+    assert h["variance"][36, 0] == pytest.approx(np.var(y[1:37]))
+    assert h["last"][36, 0] == pytest.approx((y[36, 0] - y[:36].mean()) ** 2)
+    pulse = np.zeros_like(y)
+    pulse[38] = 8
+    before = kw.features(pulse)
+    assert before["variance"][37, 0] == before["last"][37, 0] == 0.0
+    assert before["last"][38, 0] == 64.0
