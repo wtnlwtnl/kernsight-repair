@@ -7,8 +7,10 @@ import gzip
 
 import numpy as np
 import pandas as pd
-import torch
-from torch.utils.data import Dataset
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import torch
 
 
 DATASET_PROTOCOL = "amtrace_v2_audited"
@@ -187,7 +189,8 @@ class AmtraceNormalizer:
         }
 
 
-class AmtraceWindowDataset(Dataset[torch.Tensor]):
+class AmtraceWindowDataset:
+    """Map-style dataset. Only materializing tensors needs PyTorch."""
     def __init__(self, values: np.ndarray, starts: np.ndarray, context_length: int) -> None:
         self.values = np.asarray(values, dtype=np.float32)
         self.starts = np.asarray(starts, dtype=np.int64)
@@ -197,6 +200,8 @@ class AmtraceWindowDataset(Dataset[torch.Tensor]):
         return int(len(self.starts))
 
     def __getitem__(self, index: int) -> torch.Tensor:
+        import torch
+
         start = int(self.starts[index])
         window = self.values[start : start + self.context_length].T
         return torch.from_numpy(np.ascontiguousarray(window, dtype=np.float32))
