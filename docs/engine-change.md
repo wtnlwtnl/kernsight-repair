@@ -166,3 +166,56 @@ comparison, initial and final bindings, preflight checks and version
 identifiers. Resume after a restart from the last fully written
 episode with the exact program and environment. This is a fixed
 research protocol saved in version control before measurement.
+
+## Untimed preflight and implementation
+
+The four fixed probe sizes are 1, 7, 33 and 65. Their seeds, the three
+additional preflight seeds, group cardinalities and dimension gaps are
+in [the generator](../kernsight/engine_inputs.py) and
+[runner](../scripts/engine_runtime.py). The independent oracle compares
+keys, integer and binary-fraction aggregates, ranks and joins exactly
+after reordering. On G3, G4, G6 and G9 it requires exact keys and
+uses absolute and relative tolerances of 2e-10 on the value columns.
+A missing / undefined numeric value must correspond to another
+missing value at the same position. Sample standard deviation needs
+two observations, correlation also requires positive variance.
+The output includes all ties up to the top-two limit.
+
+On each of the three versions, 15 questions × 7 seeds × 2 policies
+gave 210 matches. A repeat with G8's explode explicitly setting
+empty_as_null to false gave 210 again on each. This avoids depending
+on a changing API default, although no generated group is empty.
+These are compatibility runs only. The test suite separately checks
+the vectorized oracle against Python grouping and statistics on
+small, degenerate and ordinary inputs. A simulated worker exercises
+the branch, fallback, no-alarm and corruption paths.
+
+On Linux x86-64, CPython 3.12, from the installed project root, with
+the hash-checked environments described below, use a free CPU number
+in place of 0 if needed.
+
+~~~bash
+mkdir -p runs/polars-env
+for v in 1.44.2 2.0.0 2.2.0
+do
+    dir=runs/polars-env/$v
+    python -m venv "$dir"
+    python -c "import json;print('\n'.join(k+' --hash=sha256:'+v['sha256'] for k,v in json.load(open('manifests/polars.json')).items() if k.startswith('numpy==') or k.endswith('==$v')))" > "$dir.txt"
+    "$dir/bin/python" -m pip install --only-binary :all: --require-hashes -r "$dir.txt"
+done
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+taskset -c 0 python scripts/engine_trial.py --preflight
+taskset -c 0 python scripts/engine_trial.py
+~~~
+
+The worker performs the materializations sequentially, holding all
+outputs in each block until its last timing, then compares every
+result. No process startup, input generation, planning expression
+construction or result validation is timed. Optimization inside
+collect is timed. Each episode generates fresh inputs, with independent
+input tokens across phases. The four fixed probes are reused.
+For offline verification use the archived trials, without Polars.
+
+~~~bash
+python scripts/engine_trial.py --out results/engine --verify
+~~~
