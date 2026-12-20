@@ -136,3 +136,96 @@ from an infeasible width.
    lacks a reading for a required state. This is a diagnostic
    of imputation on the pilot, never evidence of a successful
    rollback.
+
+## First replay
+
+We computed full plan output for 4,480 schema–query combinations
+in SQLite 3.53.1. This covered 256 schema settings shared by
+the two Chinook modes and 64 Sakila settings. Across 26,880
+preparations including the five checks per combination, the
+recorded plan never varied with the sampled parameter. Total
+elapsed time including loading the databases, private index
+construction and archiving was 3.96 s in this run (peak process
+memory 421 MiB). The solver encountered 210 distinct constraint
+systems. CPU cost of the offline replay includes decoding,
+comparisons, alternative policies, assessment and enumeration.
+
+### Does a plan predict a version?
+
+There were 157, 170 and 861 eligible alarms for direct reports,
+joined reports and Sakila respectively. At three candidates the
+one-stage assumption disagreed with plan inspection for **0,
+170 and 719** of them. All three estimates were available for
+every omitted pilot version on the wider schedules. Entries are
+median absolute natural log ratios on those exact same cells,
+shown as plan grouping / own-stage grouping. Named indexes
+alone yielded the same values to three decimals as full plans.
+No estimates here enter confirmation.
+
+|Widest prefix|Depth|Direct|Joined|Sakila|
+|---|---:|---:|---:|---:|
+|4|3|.057 / .057 (785)|none|.029 / .189 (4,305)|
+|4|1|.066 / .066 (785)|.055 / .228 (850)|.032 / .216 (4,305)|
+|5|3|.058 / .058 (3,140)|none|—|
+|5|1|.059 / .059 (3,140)|.048 / .222 (3,400)|—|
+
+At depth three the minimum pilot cost on direct queries was
+23 executions for four candidates and 28 for five. For joined
+reports it was **30–33** for four and **31–34** for five,
+so every one of those settings required a reduction to three
+before any screening execution. On Sakila the optimum ranged from
+22 to 28 with four candidates, making all 861 eligible. At
+depth one every requested width fit on every sample.
+Depth three preserves three readings wherever possible within
+the full menu. It cannot guarantee recovery on rare classes.
+
+### Does that change the decision?
+
+Each entry is the number of complete decisions with assessment
+support followed by the number issued without that support.
+All use the original denominator including missed opportunities.
+
+|Grouping and width|Direct / 256|Joined / 256|Sakila / 960|
+|---|---:|---:|---:|
+|Original, 3|1 / 0|6 / 1|37 / 2|
+|Own stage, 3|1 / 0|0 / 0|15 / 0|
+|Full plan, 3|1 / 0|5 / 1|41 / 3|
+|Full plan, up to 4, depth 3|2 / 0|5 / 1|42 / 3|
+|Full plan, up to 4, depth 1|1 / 0|4 / 1|42 / 3|
+|Full plan, up to 5, depth 3|2 / 0|5 / 1|—|
+
+The index-set control reproduced the **same supported cases** as
+the three-way full plans. Retaining own times for rare states
+instead gave 1, 6 and 41 supported cases. Returning to raw on
+any plan disagreement gave 1, 6 and 37. For the job-only target,
+the raw, own-stage and plan counts were 78/83/83, 103/20/106 and
+558/298/564 respectively. In the 719 nonlocal Sakila cases they
+were 467/207/473. They were 91 under every grouping among the
+other 142. A plan can fix a bad assumption without creating many
+new opportunities over unpooled timings.
+
+Against raw, up to four at depth three gained seven and lost two
+on Sakila. The count supported at 500 bp rose from 31 to 36.
+Scheduled calls across eligible releases increased from 24,529 to
+31,024 and unsupported issues from two to three. No supported
+local rule used the fourth-ranked edit. Direct reports gave one
+supported rule using an additional edit and joined reports gave
+none. These are different workloads, not independent replications
+of one algorithmic effect.
+
+## Further matched comparison specified after the first replay
+
+We have seen those gains, losses and edit ranks. We have not
+evaluated the following restriction. For each adaptive schedule
+at both depths and maximum widths, keep **every physical pilot
+call, timing estimate and rank position identical**. Remove
+fourth and fifth candidates from the eligible action list only,
+before nomination. Repeat the same confirmation and assessment
+on the corresponding measured arms. Include job-only results
+separately. Compare the original adaptive decisions with this
+restriction, then compare the restricted decisions with the
+three-candidate plan method. Charge the entire pilot even when
+some measured versions can no longer be selected. This separates
+choice of action from choice of observations. It does not
+separate the effect of more calls from the effect of measuring
+different versions.
