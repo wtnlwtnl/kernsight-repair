@@ -162,3 +162,19 @@ the prior procedure. Assessment is later evidence and is never
 used to infer the true fraction of false timing claims at earlier
 histories. Related settings and already measured interventions
 cannot be counted as additional independent defects.
+
+## Follow-up after seeing all Monte Carlo and order results
+
+Several methods never returned a two-candidate repair in any of
+200,000 draws. A simulated zero is ambiguous. With M = 4,096 and
+n = 16 even a perfect vote costs M/65536 = 0.0625 if a single
+report suffices. The Bonferroni table is empty. The filled
+table, however, accepts five such reports together. The measured
+order panels also showed large differences between allocations.
+Keep the original comparison unchanged. Compute deterministic
+enclosures of the five operating characteristics under the same
+independent-trial illustration for all 24 cells. Use only the
+archived integer laws and exact rational bounds. Make no choice
+of thresholds from this follow-up. Treat spread and fill as
+distinct even when their simulation outputs are identical.
+
