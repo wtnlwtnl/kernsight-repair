@@ -272,3 +272,52 @@ python scripts/range_external.py --out results/workloads --verify
 python scripts/range_study.py --source discovery --root results --verify
 pytest tests/test_ranges.py tests/test_range_exact.py
 ~~~
+
+### Replication and cost
+
+Following the [two new workload profiles](replication.md), the same
+comparison gave the results below. At each level a cell counts reports
+and those with strict support in the 20-request assessment. All rows
+have 336 releases. No control received a range report under the pilot.
+
+|Profile|Anchor|Optional limits|Five points|Ten points|Twenty points|Exact endpoint supported|
+|---|---:|---:|---:|---:|---:|---:|
+|Repeat, stages|212 / 210|130 / 129|124 / 123|115 / 115|96 / 95|204 / 212|
+|One call, stages|186 / 184|106 / 104|100 / 97|93 / 88|71 / 67|175 / 186|
+|Repeat, job|262 / 258|136 / 136|129 / 128|120 / 120|98 / 97|253 / 262|
+|One call, job|216 / 213|110 / 107|102 / 99|95 / 90|72 / 68|200 / 216|
+
+* Of 98 two-edit reports with stage limits on the repeated profile,
+  96 received strict independent support. In 78 of the 96, removing
+  the stage limits made a singleton feasible. The range rule covered
+  this change of contract for 16 pairs, 15 supported on assessment.
+  With one call these four numbers were 93 of 93, 73, and 13 of 13.
+* Starting at the job target produced 230 supported singletons out
+  of 233 and 194 of 197. Respectively 104 and 94 of these supported
+  actions missed the individual-stage goal on a majority. A further
+  two and four had ties. This is a change of requirement with a fixed
+  action. The separate comparison of which actions a fresh invocation
+  would propose appears in the replication reports.
+* Among the stage-limit pairs, at five points the rule issued 14
+  reports with 14 supported on the repeated profile and nine with
+  eight supported at one call. The corresponding job-only singletons
+  gave 113 with 112 and 93 with 91. The additional losses from the
+  optional step to five points were smaller than the loss of reports
+  on making the stage criterion optional.
+
+The [cost proof](optimality.md) was established after the discovery
+readout. The same cell-necessity test applied to every fresh profile.
+All totals include pilot executions. The comparator in the last column
+can see the array before choosing its evidence and cannot be implemented
+as an online policy.
+
+|Pilot and fixed clock|Dense|Anchor only|Range|Releases paying extra|Hindsight certificate|
+|---|---:|---:|---:|---:|---:|
+|Initial, stages|18,214|16,701|16,715|5|15,718|
+|Repeat, stages|19,912|18,335|18,358|9|17,204|
+|One call, stages|18,538|16,892|16,910|7|15,815|
+|Initial, job|19,254|18,598|18,603|3|18,242|
+|Repeat, job|20,692|20,234|20,242|5|19,865|
+|One call, job|19,578|18,544|18,551|4|17,789|
+|Linked|6,992|6,194|6,205|4|5,764|
+|Brotli|5,188|4,588|4,591|2|4,108|

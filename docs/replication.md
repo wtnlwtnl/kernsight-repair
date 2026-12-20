@@ -94,3 +94,58 @@ the winning action when the goal changes. Do not combine the two
 profiles into a larger number of independent projects. Use one pinned
 core and one BLAS thread. Log concurrent studies and timing costs.
 Keep the first dataset regardless of whether these observations agree.
+
+## Results on the new measurements
+
+[All decisions by policy and profile](../results/replication/).
+[First measurements](../results/mixed/policies-discovery.json).
+All columns count releases out of 336. The fixed combined detector
+registered 292 timely and 33 premature first alarms on the new original
+profile. Respective numbers with one call were 286 and 39. A new
+release lost its chance on an early or missing alarm. No pilot action
+was retained on any of the 112 controls per new profile.
+
+For this prespecified comparison count a decision as empirically
+minimal if the output agrees on the 20 assessment requests, more than
+ten requests hit and no proper subset qualifies. A tied subset does
+not qualify. The [stricter range assessment](ranges.md) requires
+eleven actual valid misses by each subset, which gives slightly
+different counts. Entries give **minimal / excessive / late**.
+No retained action in these rows had incompatible output.
+
+|Rule|Original repetitions, stages|Original repetitions, job|One call, stages|One call, job|
+|---|---:|---:|---:|---:|
+|Threshold|218 / 0 / 3|161 / 2 / 2|186 / 1 / 5|132 / 2 / 1|
+|Threshold, same test rows as pilot|212 / 0 / 2|159 / 2 / 2|184 / 0 / 3|129 / 1 / 1|
+|Pilot|211 / 0 / 1|258 / 1 / 3|184 / 0 / 2|213 / 0 / 3|
+|Pilot, restoration test only|223 / 5 / 1|261 / 3 / 3|193 / 2 / 3|220 / 8 / 3|
+|Pilot, joint witnesses|208 / 0 / 1|255 / 1 / 3|179 / 0 / 2|213 / 0 / 3|
+|Simultaneous top two|216 / 0 / 1|251 / 0 / 2|187 / 0 / 4|213 / 3 / 2|
+|Simultaneous top three|190 / 0 / 0|238 / 0 / 0|142 / 0 / 1|188 / 0 / 0|
+|Median|238 / 2 / 9|263 / 4 / 5|212 / 2 / 12|234 / 7 / 7|
+
+Under stage limits the direct threshold rule succeeded where the pilot
+did not on 15 versus 8 reverse disagreements, then 14 versus 12.
+Under the job limit the same comparisons were 4 versus 101 and 7
+versus 88. Reversing the advantage cost little when every stage
+mattered. Using identical test rows reduced the direct advantage
+under stage limits to one and zero. Omitting every release involving
+one specified edit in turn left a threshold minus pilot difference
+of 0 to 8 and 0 to 2 under stage constraints, compared to −65 to −55
+and −58 to −45 with the overall goal. This comparison does not
+identify a uniformly superior proposal rule.
+
+The stronger 17-vote threshold favored direct threshold over pilot
+by two under stage limits in the first replication. It favored the
+pilot by five in the second. Exact top-two and pilot comparisons,
+controls and cases classified as unresolved at this stricter
+threshold are in the files above. Counts of minimal actions describe
+a particular finite assessment batch. The three runs use the same
+eight edits. They do not provide observations on additional projects.
+
+~~~bash
+for source in discovery original one
+do
+    python scripts/replication_study.py --source "$source" --root results --verify
+done
+~~~

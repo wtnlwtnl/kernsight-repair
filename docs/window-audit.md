@@ -111,3 +111,37 @@ the expected last selected position n(N+1)/(n+1) as the confirmation
 horizon without early stopping. The number of executions is bounded by
 the same ceiling as the pilot procedure. A cheap study can still take
 longer in wall time when the target covers future workload changes.
+
+## Two mixtures of the same routines
+
+[Exact calculations and per-release evidence](../results/horizons/).
+The first column is the initial workload. Each row starts from all
+336 reversal comparisons. The starting trial nominated on 265
+releases under original counts and 241 with one call.
+
+|Window|Overstated by prefix|Expected, random binomial|Expected, random finite|Correct at five points, prefix / random finite|
+|---|---:|---:|---:|---:|
+|Original only|0|0.246|0.515|122 / 125.47|
+|Original then one call|32|0.903|0.903|116 / 97.52|
+|One call only|3|0.320|0.632|102 / 100.48|
+|One call then original|5|0.868|0.868|100 / 99.66|
+
+The gap was directional. After switching from original counts to
+one call the prefix included unsupported levels in 32 of 265 nominated
+windows. Eight even included an unsupported anchor. After the
+reverse switch the prefix had five overstatements, none at the anchor.
+The largest exact error probability on any switched window for either
+randomized method was 3.50% after rounding. For 94 requests the two
+random methods have identical cutoffs. The large change there comes
+from sampling across the window. For 47, the finite cutoff for a
+singleton is 17 of 26 in place of 18, increasing both coverage and risk.
+
+The prefix made more correct five-point reports in the original-to-one
+case. Uniform subsampling can also postpone a response. For 13 draws
+from 94 the expected last request is 88.21 and for 26 it is 91.48
+before early stopping. These are retrospective stress tests on
+recombined observations, without a prospective service guarantee.
+
+~~~bash
+python scripts/window_study.py --source mixed --root results --verify
+~~~

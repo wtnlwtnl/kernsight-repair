@@ -343,7 +343,7 @@ def main():
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),
         ("forecast_study", "--root", root, "--verify"),
-        ("replication_study", "--root", root, "--source", "discovery", "--verify"),
+        ("window_study", "--root", root, "--source", "mixed", "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("range_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),
@@ -381,8 +381,12 @@ def main():
         for key in ("workloads", "landscape")
     ]
     steps += [
+        ("replication_study", "--root", root, "--source", source, "--verify")
+        for source in ("discovery", "original", "one")
+    ]
+    steps += [
         ("range_study", "--root", root, "--source", source, "--verify")
-        for source in ("discovery", "pipelines", "brotli")
+        for source in ("discovery", "original", "one", "pipelines", "brotli")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
