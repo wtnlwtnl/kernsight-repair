@@ -123,3 +123,49 @@ environments, code versions and invocations. Use the historical records
 as selection information only. Do not label a package a false positive
 simply because its earlier report was stable.
 
+
+## Implementation choices before the first candidate run
+
+We ran exploratory compatibility checks on parent and installation.
+The first sandbox copied each source tree after interpreter startup
+but missed negative import caches. We now invalidate those caches
+after copying. The tag replaces an incomplete test distribution for
+pyelectro (missing Gran_0.dat) and colcon-argcomplete (missing
+spell_check.words). Test version pins are unchanged. Discover the
+two nonstandard *_tests.py files in missingno explicitly. For dbfread
+copy the old [pytest] options from setup.cfg into pytest.ini in the
+disposable tree. Preserve the tests even if they fail. Use matching
+binary distributions for yarl and uAMQP. The other packages run from
+source, including the dotenv entry point. The dependencies, discovery
+paths and explicit plugins are in the manifest. No hidden test selection.
+
+One **final qualification** for the frozen configuration runs both
+versions on every package, in the recorded order. No prior positive
+result is carried forward. This step is the sole inclusion test.
+Use the same seed 94782022 for Python hashing throughout to keep test
+order comparable. Except for elapsed time and diagnostics, the
+experiment checks the same ordered and unordered item digests, setup,
+call and teardown reports (including skips and expected failures)
+and collection errors against qualification at every launch.
+The project order uses a permutation of the 32 names with that seed.
+A separate deterministic stream per project, indexed by its name,
+supplies each random order of variants.
+
+Each session has the same 90-second ceiling as qualification.
+Keep timeouts and runner failures as such. An incomplete time panel
+or invalid control prevents a decision. Record an incorrect alternative
+with observed times as invalid. Treat collection and test-loop timing
+on any completed call as observed, including the time around pytest.main
+and the elapsed launch time. Never replace a missing duration with its
+timeout. The three- and sixteen-round pilot and confirmation schedules
+run only after a timely alarm. Keep all assessment rounds for eligible
+workloads, including additional diagnostic bindings.
+The word "independent" for this assessment concerns disjoint sessions.
+They use the same inputs and operating system and can be autocorrelated.
+
+All timing conclusions are descriptive for these repetitions. The
+broad public table cannot establish which projects would have met
+these particular thresholds. Library setup, optional features, network
+isolation, actual package versions, hash order and platform all differ
+from the Fedora measurements. No comparison here establishes the
+statistical false alarm rate on unchanged installations.
