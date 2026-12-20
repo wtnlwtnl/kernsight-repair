@@ -139,3 +139,32 @@ the operation from the number of complete patches. Do not add
 these controlled workloads to the number of independently
 reported regressions or use population error claims on repeated
 runs of one file.
+
+## Source and input checks
+
+The [manifest](../manifests/language.json) fixes 23 objects, including
+the six upstream trees, three Debian development packages and all
+14 source distributions. Use CPython 3.12.14 and zlib on the driver
+side. The prepared archive includes digests of the generated gzip
+bytes, which may differ across compressor versions.
+
+~~~sh
+python scripts/language_data.py --fetch
+python -m pytest tests/test_language_data.py
+~~~
+
+Both release-note-excluded fix diffs name exactly one runtime file.
+In the ctypes case the insertion transforms the parent of the fix
+to the repaired C source byte for byte. Its earlier introducing
+commit also changes a Windows build file. All eight tarfile modules
+are different. Replacing all three methods produces the exact
+upstream module. No other library file changes in that pair.
+
+All 14 distributions passed the input checks. A separate interpreter
+in seekable mode read 33,078 regular file entries and 624,175,425 bytes
+of contents in 673,280,000 bytes of uncompressed tar streams.
+An entry means one path at a position in the stream. We do not
+deduplicate paths or contents across packages. The workload manifest
+uses the raw distribution filename as the single member name in the
+whole and chunked transport trials. Original package code is never run.
+
