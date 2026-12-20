@@ -308,3 +308,75 @@ repetitions in alternating order. Use medians, reporting the
 assumed incremental cost per pair query that would balance a
 slower procedure with fewer requests. This last linear cost
 model excludes concurrency and batching.
+
+## Results
+
+**Recovering a certified region.** Each tuple counts the regions
+the decoder reconstructs for all errors through 0, 1, 2 and 3
+per field at the nominal limits. The denominator is the number
+of complete pairs with support on the indicated panel. The
+[archived](../results/counters/archive.json) and
+[controlled](../results/counters/sql.json) results give all widths.
+
+|Panel|Pairs|Separate|Linked|Pairs format|
+|---|---:|---|---|---|
+|Original archive, confirmation|269|269,269,269,267|269,269,269,269|269,269,269,269|
+|Original archive, later|256|256,253,250,239|256,253,250,239|256,253,250,239|
+|SQL wall, confirmation|56|56,56,56,56|56,56,56,56|56,56,56,56|
+|SQL wall, later|55|55,55,53,52|55,55,54,52|55,55,54,52|
+|SQL thread, confirmation|58|58,58,58,58|58,58,58,58|58,58,58,58|
+|SQL thread, later|57|57,56,54,53|57,56,55,53|57,56,55,53|
+
+With complete confirmation at five points or at the exact
+endpoints all three formats tolerated three counts of error in
+every case observed. In later panels all regions were recovered
+without error at every studied width. This does not alter the
+sharp adversarial bounds. Two clocks refer to one SQL experiment.
+
+**Checking an unapproved proposal.** On the 699 pair proposals,
+eight were eliminated by repeated labels and 312 by guards or
+insufficient hits. The job or individual stage counts decided
+94 and 260 more. Of the remaining 25, the marginal lower bound
+confirmed 24 and the upper bound rejected one. The procedure
+reproduced 269 approvals and 430 rejections **without a single
+paired-stage miss query**. It still needed the guard bits and
+joint hits on the full nominated sets. On new SQL measurements,
+102 wall-clock pair proposals yielded 56 approvals. Eight
+proposals reached the crossing step. All eight passed by the
+lower bound. The thread-clock results were 58/105 with eight
+lower-bound passes. Every nominal, five-point and endpoint
+decision checked against enumeration agreed. None needed an
+extra pair query, including on later panels.
+
+**Width.** Direct queries per arm and the range for the basis
+procedure over the twelve [constructed cases](../results/counters/scale.json)
+at each width are below. CPU times are medians across cases of
+the within-case median, in milliseconds. They exclude initial
+counter construction. The realized costs depend on this Python
+implementation and on repeated column profiles.
+
+|Stages|Direct|Basis|Direct ms|Basis ms|Basis faster|
+|---:|---:|---:|---:|---:|---:|
+|16|64|29–65|0.041|0.417|0/12|
+|64|1,024|125–531|0.613|1.819|0/12|
+|256|16,384|509–2,259|10.198|7.335|8/12|
+|1,024|262,144|2,045–9,171|164.509|28.326|12/12|
+
+In this constructed family the bounds alone leave the answer open.
+Checking the rank algorithm even where direct enumeration was
+cheaper explains the 65 versus 64 case. The implementation of
+the combined verifier uses the direct check when its a priori
+query cost is at least as good. In these studies the basis
+method was unnecessary for the real decisions. Its advantage
+is a worst-case statement in a restricted observation model.
+
+~~~sh
+python scripts/counter_study.py --out results/counters --verify
+python scripts/counter_study.py --out results/counters --sql --verify
+python scripts/counter_scale.py --out results/counters --verify
+~~~
+
+For a fresh cost measurement use a new output directory on a
+pinned CPU, without the verify flag. Replay recomputes every
+constructed case and validates the stored medians without
+requiring clocks to repeat.
