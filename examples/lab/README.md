@@ -40,6 +40,24 @@ python -I -S kernsight-lab.zip receipt local.json --protect all --explain
 它的误报上界要求未变更的读数可交换，负载漂移、时间相关等都可能破坏这个条件。
 过早报警会中断这次实验。比较时请保留每次运行的记录。
 
+## 保留旧版本一起测
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector paired --prune --protect returns --save paired.json
+python -I -S kernsight-lab.zip receipt paired.json --protect returns --explain
+~~~
+
+每个监控请求再跑一次旧版，随机决定先后次序。若同一请求下，新版的相对耗时
+既超过设定门槛又比旧版高，记一票。连续八票才报警。
+`monitoring_executions` 列出参考期、新版和额外旧版的执行数。
+`decision_executions` 单列报警后的开销。实际次序取决于随机抽签，
+同一个种子也可能不同。重读文件会原样核对，不重新抽签。
+
+这种方法要求变更前先后次序的随机分配不改变两个执行位置的耗时分布，
+还要求确认阶段的新请求独立同分布。长时间的间歇性问题可能漏报。
+配对模式支持 `--prune`，不支持 `--ordered`。
+若要对比多次实测，请给每次另取新的文件名，保留全部结果。
+
 ## English
 
 Run the ZIP directly with CPython 3.10 or later. The first set of
@@ -59,3 +77,13 @@ under no change for its false-alarm bound. Workload drift and temporal
 dependence can invalidate the bound. The default is still `two`.
 An early signal stops the experiment. Do not retry until a desired
 answer appears. Keep all attempts if comparing detectors.
+
+`--detector paired` reruns the old snapshot once per monitored
+request. A fresh coin chooses execution order. Eight consecutive
+positive votes trigger a report test whose cutoff depends on the alarm
+position. It is compatible with `--prune` only or a dense test,
+and cannot be combined with `--ordered`. Before the change,
+assignment must leave the joint distribution of physical slot
+times unchanged given prior history. Confirmation still needs
+independent identically distributed rows. Intermittent changes
+can be missed. Replaying the receipt uses the saved order.

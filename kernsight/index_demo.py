@@ -98,7 +98,7 @@ class Shop:
         rng = random.Random(ticket)
         return self.query(edits, rng.randrange(64), rng.randrange(32))
 
-    def history(self, seed):
+    def history(self, seed, *, paired=False):
         for edits in self.copies:
             if not all(self.checks(edits).values()):
                 raise ValueError("Schema check failed")
@@ -106,7 +106,16 @@ class Shop:
         for i in range(36):
             if i == 24:
                 self.live = NONE
-            result = self.execute(source.getrandbits(50), self.live)
+            ticket = source.getrandbits(50)
+            if paired and i >= experiment.WARM:
+                import secrets
+
+                live = secrets.randbits(1)
+                order = (self.live, None) if live == 0 else (None, self.live)
+                a, b = (self.execute(ticket, mask) for mask in order)
+                yield experiment.Pair(ticket, live, a, b)
+                continue
+            result = self.execute(ticket, self.live)
             if not result.correct:
                 raise ValueError("Pre-intervention mismatch")
             yield result.durations_ns
@@ -118,7 +127,7 @@ def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0, de
         shop = Shop(stack)
         receipt = experiment.run(
             LAYOUT,
-            shop.history(seed),
+            shop.history(seed, paired=detector == "paired"),
             shop.execute,
             shop.checks,
             seed=seed,
@@ -131,7 +140,9 @@ def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0, de
         initial = shop.live
         outcome = "no_recommendation"
         try:
-            if initial != NONE:
+            if receipt["status"] == "monitor_rejected":
+                outcome = "invalid_monitor"
+            elif initial != NONE:
                 # An early alarm consumes this demonstration. It cannot modify the old snapshot.
                 outcome = "interrupted_before_change"
             elif edits:

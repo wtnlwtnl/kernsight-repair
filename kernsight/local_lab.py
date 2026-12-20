@@ -12,9 +12,9 @@ def register(commands, *, bundled=False):
     p.add_argument("--seed", type=int, default=4409)
     p.add_argument(
         "--detector",
-        choices=("two", "three", "rank"),
+        choices=("two", "three", "rank", "paired"),
         default="two",
-        help="Two or three high readings, or a rank signal in at most 24 monitored rows",
+        help="Two/three highs, a short rank test, or matched old/live tests (paired)",
     )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
@@ -122,6 +122,11 @@ def execute(args, parser):
                 "replayed": True,
                 "executed": False,
             }
+        if "monitoring" in data:
+            summary["monitoring_executions"] = data["monitoring"]
+            if "pilot" in data:
+                summary["required_votes"] = data["pilot"]["votes"]
+                summary["confirmation_requests"] = data["pilot"]["requests"]
         if "detector" in data:
             summary["detector"] = data["detector"]
         if data.get("sequence"):

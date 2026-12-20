@@ -10,7 +10,8 @@ from __future__ import annotations
 import json
 import random
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import islice
 from math import fsum
 from statistics import median
 
@@ -27,6 +28,16 @@ Edits = frozenset[str]
 class Measurement:
     durations_ns: tuple[int, ...]
     correct: bool
+
+
+@dataclass(frozen=True)
+class Pair:
+    """Two executions of the same input in physical order, with the live slot labeled."""
+
+    ticket: int
+    live: int
+    first: Measurement
+    second: Measurement
 
 
 def _names(values):
@@ -132,6 +143,10 @@ def _onset(layout, history, *, detector="two"):
         recent = current
     else:
         return prefix, None
+    return _rank(layout, prefix, base, reference)
+
+
+def _rank(layout, prefix, base, reference):
     rows = prefix[-2:]
     needed = [max(0.20 * total, total - 1.50 * reference) for total in map(sum, rows)]
     w = [
@@ -151,9 +166,68 @@ def _onset(layout, history, *, detector="two"):
     }
 
 
+def _pairs(layout, history, used):
+    from . import shadow
+
+    items = iter(history)
+    prefix = [_durations(row, layout) for row in islice(items, WARM)]
+    ref = shadow.Reference.from_times(prefix)
+    witness = []
+    consecutive = 0
+    for entry in items:
+        if len(witness) >= shadow.HORIZON:
+            raise ValueError("Paired monitoring stops after 24 requests")
+        if (
+            not isinstance(entry, Pair)
+            or type(entry.ticket) is not int
+            or entry.ticket < 0
+            or type(entry.live) is not int
+            or entry.live not in (0, 1)
+            or entry.ticket in used
+        ):
+            raise ValueError("Expected a fresh ticket and two ordered slots")
+        used.add(entry.ticket)
+        slots = []
+        for shot in (entry.first, entry.second):
+            if not isinstance(shot, Measurement) or type(shot.correct) is not bool:
+                raise ValueError("Need both durations and output checks")
+            slots.append([_durations(shot.durations_ns, layout), shot.correct])
+        current, other = slots[entry.live][0], slots[1 - entry.live][0]
+        prefix.append(current)
+        vote = ref.vote(current, other)
+        witness.append([entry.ticket, entry.live, *slots, vote])
+        if not all(ok for _, ok in slots):
+            return prefix, None, witness, False
+        consecutive = consecutive + 1 if vote else 0
+        if consecutive == shadow.RUN:
+            base = tuple(b / 2 for b in ref.twice)
+            _, onset = _rank(layout, prefix, base, fsum(base))
+            return prefix, onset, witness, True
+    return prefix, None, witness, True
+
+
+def _replay_history(data):
+    if data.get("detector") != "paired":
+        yield from data["history_ns"]
+        return
+    yield from data["history_ns"][:WARM]
+    for ticket, live, a, b, _ in data["pairs"]:
+        yield Pair(ticket, live, Measurement(*a), Measurement(*b))
+
+
+def _design(plan, detector, onset):
+    if detector != "paired" or plan is None:
+        return plan
+    from .shadow import designs
+
+    t = onset["position"] - WARM
+    test = designs("coupled", t)[plan.rule.default.bit_count() - 1]
+    return replace(plan, design=test)
+
+
 def run(
     layout: Layout,
-    history: Iterable[tuple[int, ...]],
+    history: Iterable[tuple[int, ...] | Pair],
     execute: Callable[[int, Edits], Measurement],
     validate: Callable[[Edits], Mapping[str, bool]],
     *,
@@ -169,17 +243,25 @@ def run(
     outcomes for the current binding and each proposed action. An exception
     aborts the trial. Never interpret missing observations as confirmations.
     The rank option accepts at most 24 post-warm observations. Use a fixed
-    horizon. No stream can be restarted to extend an error bound.
+    horizon. The paired option requires 16 warm vectors followed by at most
+    24 Pair objects. The caller supplies independent fair order, fresh matching
+    inputs and the invariance and confirmation conditions in docs/shadow.md.
+    No stream can be restarted to extend an error bound.
     """
     if type(seed) is not int or seed < 0 or type(prune) is not bool:
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
     if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
         raise ValueError("Ordered answers require at most eight stages and no pruning")
     schema = ORDERED_VERSION if ordered else VERSION
-    prefix, onset = _onset(layout, history, detector=detector)
+    used = set()
+    if detector == "paired":
+        if ordered:
+            raise ValueError("Paired monitoring uses the coupled confirmation rule")
+        prefix, onset, pairs, valid_prefix = _pairs(layout, history, used)
+    else:
+        prefix, onset = _onset(layout, history, detector=detector)
     request_rng = random.Random(f"{schema}/input/{seed}")
     order_rng = random.Random(f"{schema}/order/{seed}")
-    used = set()
     result = {
         "schema": schema,
         "stages": list(layout.stages),
@@ -196,6 +278,11 @@ def run(
     }
     if detector != "two":
         result["detector"] = detector
+    if detector == "paired":
+        result["pairs"] = pairs
+        result["monitoring"] = {"reference": WARM, "live": len(pairs), "old": len(pairs)}
+        if not valid_prefix:
+            return {**result, "status": "monitor_rejected"}
     if onset is None:
         return {**result, "status": "no_alarm"}
 
@@ -236,7 +323,7 @@ def run(
         plan = sequence.base if sequence else None
     else:
         sequence = None
-        plan = deadlines.plan(probe, target, rank)
+        plan = _design(deadlines.plan(probe, target, rank), detector, onset)
     if plan is None:
         return {**result, "status": "no_nominee"}
     result["pilot"] = {
@@ -340,7 +427,7 @@ def replay(receipt):
 
         output = run(
             layout,
-            receipt["history_ns"],
+            _replay_history(receipt),
             call,
             validate,
             seed=receipt["seed"],

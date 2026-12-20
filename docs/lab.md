@@ -1,6 +1,6 @@
 # 从首告警到试修，四个查询、两处改动
 
-这个示例在内存数据库里运行，不需要下载数据或模型。它演示同一份修复证据怎样回答不同的值班问题。论文的数据库试验另有固定协议和独立评估，教学示例没有计入结果。
+这个示例在内存数据库里运行，不需要下载数据或模型。它演示同一份修复证据怎样回答不同的值班问题。论文的数据库试验另有固定协议和独立评估，教学示例单独计数，不能并入真实缺陷或带独立评估的试验。
 
 ## 只下载一个 ZIP
 
@@ -12,7 +12,7 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save my-lab.json
 python -I -S kernsight-lab.zip receipt my-lab.json --protect none
 ~~~
 
-这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查两次实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查五种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
 
 ## 先查一份保存的记录
 
@@ -108,3 +108,30 @@ kernsight lab --ordered --protect returns --save runs/my-ordered.json
 `partial` 表示仅有部分选择通过。结果中的 `covered_stage_sets` 是可以提问的全部集合，里面的空列表代表只要求总目标。若 `includes_all_stages` 为假，不能把方案推广到全阶段。还没有通过完整确认时，不能声称允许数值变化。证据不足会返回空建议。这个模式最多接受八个阶段。
 
 `--ordered` 要在新实验开始前决定。旧记录维持原来的含义。不要对同一批正式测量尝试多种排序再挑结果最好的一种。用新的 API 时，传入 `ex.run(..., ordered=True)`，回放接口不变。
+
+## 首次报警与新旧配对
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector paired --prune --protect returns --save paired.json
+python -I -S kernsight-lab.zip receipt paired.json --protect returns --explain
+~~~
+
+默认用同一通道连续两次超阈值。可选 three 和 rank，详见[首次报警实验](rank-alarm.md)。
+如果保留了可执行的旧版本，paired 会把每个监控输入再交给旧版执行一次，独立随机决定顺序。
+它在连续八次达到[配对判据](shadow.md)时停止。计数从 16 次参考请求之后算起。
+前 16 个监控请求内触发时，单项需要 28 次确认中的 19 票，双项需要 13 次中的
+10 票。再晚的 8 个监控请求分别需要 29 次中的 20 票、14 次中的 11 票。
+这个模式支持按证据剪枝，不能和按顺序返回部分答案的 ordered 联用。
+一次监控已经给出结果后，不可用后面的观测重新试到满意为止。
+
+在程序里将 detector 设为 paired。前 16 项仍传旧版的时长向量，后面最多 24 项
+传入 `ex.Pair(ticket, live, first, second)`。ticket 是非负、未复用的输入编号。
+first 和 second 是按实际顺序获得的两个 `ex.Measurement`，各自包含正整数纳秒向量
+和明确的正确性标志。live 为 0 或 1，指示哪个位置运行当前版本。任一执行的结果错误就中止这次实验。
+回放检查所有决定、投票和执行数能否从已保存记录重建，无法证明原始数据或抽签真实。
+
+这个设计额外约束了过早报警。它要求变更前两个时间位置的联合分布不受本次抽签
+影响，并要求筛选后新采集的确认请求独立同分布。如果一个版本总是绑定到更热的缓存，
+两个条件都值得怀疑。在每次独立有八成机会观察到异常的简单例子里，连续八票的要求会
+漏掉许多变化。详见[精确计算](shadow.md)和[测试用例](../tests/test_shadow.py)。
+

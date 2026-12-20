@@ -305,7 +305,9 @@ def receipt(data, protected, *, radius_bp=0, groups=None, explain=False):
     probe, fresh = blocks[: pilot.PILOT], blocks[pilot.PILOT :]
     rank = tuple(data["alarm"]["order"])
     target = minimal.Target(tuple(data["alarm"]["limits_ns"]), rank[:2])
-    plan = dd.plan(probe, target, rank)
+    plan = experiment._design(
+        dd.plan(probe, target, rank), data.get("detector", "two"), data["alarm"]
+    )
     if not plan or len(fresh) != plan.design.n:
         raise ValueError("Incomplete fresh panel")
     # Absent checks cannot promote any arm. A failed timing claim already

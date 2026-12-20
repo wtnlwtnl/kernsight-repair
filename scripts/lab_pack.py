@@ -30,6 +30,7 @@ MODULES = (
     "ranges",
     "rank_alarm",
     "resources",
+    "shadow",
     "verification",
 )
 
@@ -87,14 +88,30 @@ def check(src, *, live=False):
         if list(Path(tmp).iterdir()):
             raise ValueError("Reading a sample wrote files")
         if live:
-            for mode in ("--ordered", "--prune"):
-                path = mode[2:] + ".json"
-                first = invoke("lab", mode, "--save", path, "--protect", "returns")
+            for mode, detector in (
+                ("--ordered", "two"),
+                ("--prune", "two"),
+                ("--prune", "three"),
+                ("--prune", "rank"),
+                ("--prune", "paired"),
+            ):
+                path = mode[2:] + detector + ".json"
+                first = invoke(
+                    "lab", mode, "--detector", detector, "--save", path, "--protect", "returns"
+                )
                 replay = invoke("receipt", path, "--protect", "returns")
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
-                print(mode, replay["status"], replay["decision_executions"])
+                if detector == "paired":
+                    for field in (
+                        "monitoring_executions",
+                        "required_votes",
+                        "confirmation_requests",
+                    ):
+                        if first.get(field) != replay.get(field):
+                            raise ValueError(f"Disagreement for {field}")
+                print(mode, detector, replay["status"], replay["decision_executions"])
     print("Validated included actions for both records under isolated Python.")
 
 

@@ -15,6 +15,11 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save local.json
 python -I -S kernsight-lab.zip receipt local.json --protect all
 ~~~
 
+运行第三条命令时可以加 `--detector three` 或 `--detector rank`，另选一个保存文件名。
+[120 轮实测](docs/rank-alarm.md)比较这两种方法与默认规则。如果能保留旧版本，
+`--detector paired` 会随机安排每一对新旧版本的执行顺序。
+它[按首次报警的时间决定需要多少确认票](docs/shadow.md)。额外的监控会增加开销，短暂的变化可能漏报。
+
 ## 按图查数
 
 下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、15 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。
