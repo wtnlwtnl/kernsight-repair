@@ -145,3 +145,25 @@ def test_no_assessment_selection(trial, guard, kind, needed):
         assert plan.confirm(rows, dict.fromkeys(range(16), True)).level >= 1
     assert synthetic(trial, guard, kind, True)[1][1] == 17
     assert synthetic(trial, guard, kind)[0] == log
+
+
+@pytest.mark.parametrize("kind", ["single", "pair", "none"])
+def test_explicit_assessment(trial, guard, kind):
+    study = import_module("proj_study")
+    _, data = synthetic(trial, guard, kind)
+    checks = dict.fromkeys(range(16), True)
+    result = study.evaluate_decision(data, checks)
+    comparison = study.alternatives(study.panels(data, checks))
+    assert result["timely"]
+    if kind == "none":
+        assert comparison["omitted_at_anchor"] == [2]
+        assert result["cost"] == 21 and "mask" not in result
+    else:
+        assert result["pipeline_supported"]
+        assert result["methods"]["fixed"]["supported"] == (kind == "single")
+        assert comparison["anchor"] == [result["mask"]]
+        assert comparison["job"] == [8]
+        early = study.evaluate_decision(synthetic(trial, guard, kind, True)[1], checks)
+        assert not early["pipeline_supported"] and early["methods"]["boundary"]["supported"]
+        checks[result["mask"]] = False
+        assert not study.evaluate_decision(data, checks)["pipeline_supported"]
