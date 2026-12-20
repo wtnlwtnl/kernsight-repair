@@ -243,3 +243,41 @@ ones. The particular calculation uses the distribution of the
 unfinished run at that transition to set the later repair test.
 It does not solve general online multiple testing.
 
+
+## Exact checks and conventions
+
+The program enumerates every feasible integer design. The largest
+joint risk bound is 52291/1048576. Applying the full 5% limit
+independently after the same alarm has an upper envelope of
+67919/1048576. The equal-weight mean power of one vote condition
+is 0.8402 for the two-part rule, compared with 0.8245 using
+the optimal constant cap, 0.7939 spending by the prefix alone
+and 0.6966 using the full alarm horizon at every stop.
+
+A long run can miss an intermittent change. Conditional on surviving
+eight initial fair bits, with independent votes of probability 0.8
+thereafter, the chance of a signal in 12 more observations is 0.353.
+For probabilities 0.9 and 0.95 it is 0.652 and 0.830.
+These are analytic illustrations, separate from real runs.
+An experiment where the first slot always costs twice as much
+as the reference and the second always equals it attains the fair
+null law. Conversely, if a warmer cache always follows the label
+Y and makes X appear twice as slow, the chart crosses at eight
+with certainty even if the programs are identical. This violates
+the assumption on assigning slots.
+
+Reorientation holds both physical slot times fixed on every null
+pair. Mark a pair eligible if one assignment would vote one and
+ineligible if neither would. In the counting recursion advance a
+fair step on eligible pairs. Reset the run to zero otherwise.
+This integrates out all possible reorientations, with no sampling
+error. The null part of sham includes its full monitored trace.
+For performance comparisons the nominal switch still determines
+when a proposal is possible, including on sham. Count any sham
+signal as a null alarm regardless of when it arrives. Use only
+output comparisons available to a method at its first alarm.
+Preserve and count mismatches anywhere else as diagnostics.
+Common preparation and the 16 reference inputs are shown
+separately from post-warm monitored calls. Durations of these
+calls and decision calls sum the instrumented stages only.
+
