@@ -160,3 +160,24 @@ def test_upstream_harness_and_origin(mod):
         "status": "new-failure",
         "new_failures": ["test_b (api.B)"],
     }
+
+
+def test_tar_suite_uses_synthetic_accounts_and_leaves_isolation_intact(mod, tmp_path):
+    tests = importlib.import_module("language_tests")
+    before = ["bwrap", "--unshare-all", "--cap-drop", "ALL", "--", "/build/python"]
+    after = tests.accounts(before, tmp_path)
+    assert after[:4] == before[:4]
+    assert after[-2:] == before[-2:]
+    assert after[4:10] == [
+        "--ro-bind",
+        tmp_path / "passwd",
+        "/etc/passwd",
+        "--ro-bind",
+        tmp_path / "group",
+        "/etc/group",
+    ]
+    for f in ("passwd", "group"):
+        entries = (tmp_path / f).read_text().splitlines()
+        assert len(entries) == 2
+        assert entries[0].startswith("root:x:0:")
+        assert entries[1].startswith("runner:x:")

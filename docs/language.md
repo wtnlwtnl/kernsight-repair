@@ -258,3 +258,13 @@ original checks. All eight variants use this one interpreter.
 This is a host compatibility edit outside the measured module.
 Keep the library hashes, test suites, comparison and speed
 requirements unchanged. Re-run both full suite panels.
+
+A single import check on the rebuilt parent then reached
+NumericOwnerTest, which calls getpwuid(0) and getgrgid(0) during
+collection. This gave a KeyError in an empty namespace. Provide
+read-only synthetic passwd and group entries for root and the
+test user only inside the tarfile test namespace. No host accounts,
+additional capabilities or edits to the tests. The diagnostic rerun
+then completed with 445 passes and eight skips. Discard this probe
+and use a new full panel on every mask. No account mounts are used
+in the timing harness.

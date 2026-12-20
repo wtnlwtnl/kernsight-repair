@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import re
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -32,6 +34,34 @@ def measure(cache, name, arm):
     cmd, env = trial.child_command(
         cache, {"mode": "ctypes" if name == "test_ctypes" else "package"}, arm
     )
+    if name == "test_tarfile":
+        with tempfile.TemporaryDirectory() as root:
+            return run_suite(accounts(cmd, Path(root)), env, name)
+    return run_suite(cmd, env, name)
+
+
+def accounts(cmd, root):
+    """NumericOwnerTest looks up UID/GID 0 while importing test_tarfile."""
+    passwd = root / "passwd"
+    group = root / "group"
+    passwd.write_text(
+        f"root:x:0:0:root:/tmp:/bin/sh\nrunner:x:{os.getuid()}:{os.getgid()}:runner:/tmp:/bin/sh\n"
+    )
+    group.write_text(f"root:x:0:\nrunner:x:{os.getgid()}:\n")
+    insert = cmd.index("--")
+    return [
+        *cmd[:insert],
+        "--ro-bind",
+        passwd,
+        "/etc/passwd",
+        "--ro-bind",
+        group,
+        "/etc/group",
+        *cmd[insert:],
+    ]
+
+
+def run_suite(cmd, env, name):
     start = time.monotonic()
     try:
         proc = subprocess.run(
