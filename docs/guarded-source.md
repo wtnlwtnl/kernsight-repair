@@ -198,3 +198,25 @@ as the total. All comparisons use matched integers.
   Report per-stage medians, paired ratios, discrepancies and
   the complete upstream and generated test results separately.
 
+
+## Feature coverage check after the default Tcl run
+
+The two builds and the original separate Tcl panel are complete.
+The fresh timings have not started. Default compilation covered
+all 16 LEFT JOIN test files and 25 of 29 MIN/MAX files.
+Both default versions reported zero errors in each of the four
+other files but no named pass. In whereJ.test the script requires
+STAT4. In wherelfault.test, wherelimit.test and wherelimit2.test
+the bodies require UPDATE_DELETE_LIMIT. These requirements also
+appear in test conditionals in the introducing tree.
+
+As a separate compatibility check, build MIN/MAX again on both
+sides, passing
+`OPTS=-DSQLITE_ENABLE_STAT4 -DSQLITE_ENABLE_UPDATE_DELETE_LIMIT`
+to the original Makefile. This supplies the options both to
+the SQL grammar generator and to the C compiler. Run the exact
+same 29 files on both builds. Record the change in coverage on all
+files and compare the new builds only with each other. Do not
+merge the two configurations or change the original timing or
+behavior verdicts on the strength of this post hoc comparison.
+
