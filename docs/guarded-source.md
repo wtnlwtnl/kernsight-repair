@@ -220,3 +220,143 @@ files and compare the new builds only with each other. Do not
 merge the two configurations or change the original timing or
 behavior verdicts on the strength of this post hoc comparison.
 
+
+## Results
+
+### Finite behavior checks
+
+All four builds succeeded. Each original binary and amalgamation
+matched the earlier study. The [MIN/MAX guard](../results/guarded/minmax-b8ba2f.diff)
+adds a loop over the levels of the chosen query plan. The
+[LEFT JOIN guard](../results/guarded/leftjoin-view-198b3e.diff) changes
+one condition. These patches apply only to the pinned trees.
+
+Both A counterexamples reproduced on the timing binaries.
+On the three probes of each example G agreed with the independent
+answer. Across 4,964 [query executions](../results/guarded/queries.json),
+the small reproductions still count separately from the directed
+tests. Every build agreed on the published queries. Rows below
+count differences **from the computed expected answer**. The
+directed totals for MIN/MAX and LEFT JOIN are 320 and 216.
+
+|Case and version|Old panel of 132|Three probes|New directed panel|Total differences|
+|---|---:|---:|---:|---:|
+|MIN/MAX, installed|8|0|0|8/457|
+|MIN/MAX, A|29|3|19|51/457|
+|MIN/MAX, G|8|0|0|8/457|
+|MIN/MAX, Fixed|8|0|0|8/457|
+|LEFT JOIN, installed|0|0|0|0/353|
+|LEFT JOIN, A|8|3|42|53/353|
+|LEFT JOIN, G|0|0|0|0/353|
+|LEFT JOIN, Fixed|0|0|0|0/353|
+
+Neither G introduced a new answer difference. All eight MIN/MAX
+exceptions occur on earlier outer-join probes in the installed
+version as well. B, AB and H also have the same eight differences.
+Successful checks cannot eliminate the possibility of a wrong
+answer on another input.
+
+On the [default Tcl runs](../results/guarded/tests.json), both
+LEFT JOIN versions passed 3,050 named checks with identical names
+and order in 16 files. Both MIN/MAX versions passed 6,111 named
+checks, with exact coverage on 25 of 29 files. In the [separate
+option build](../results/guarded/options.json), 28 of 29 files
+have matching complete passes. Of 7,103 named passes on each side,
+992 occur in the four files not exercised by default. In
+wherelimit2.test, cases 4.2 through 4.5 failed identically on both
+versions, including an expected query rejection that did not occur.
+We retain the lack of a passing comparator.
+
+### Timing results and limits
+
+All 576 processes completed and returned the expected rows and
+digests. These are [matched observations](../results/guarded/study.json)
+on 36 newly constructed data sets per case.
+
+|Case|Required condition|Confirmation, need 12/16|Assessment, need 11/20|
+|---|---|---:|---:|
+|MIN/MAX|B misses recovery|16|20|
+|MIN/MAX|AB recovers|10|17|
+|MIN/MAX|AB loses the P limit|16|19|
+|MIN/MAX|G meets retention|11|12|
+|MIN/MAX|All four in the same request, diagnostic|6|10|
+|LEFT JOIN|G meets retention|13|17|
+
+**Only LEFT JOIN passed the original test.** On MIN/MAX,
+G met the relative saving and total cap 16 times each,
+the Q and P limits 13 times each, and the complete conjunction
+only 11 times. The apparent large speedup is insufficient.
+No statement about the necessity of AB passed the timing test.
+
+These medians are from assessment. Ratios use the installed
+time divided by the alternative, paired per request before
+taking medians. The two timings in an operation include all
+prescribed repetitions. Absolute job medians need not have
+the reported ratios.
+
+|Case, version|Median job ms|Job ratio|Q ratio|P ratio|
+|---|---:|---:|---:|---:|
+|MIN/MAX, installed|325.955|1|1|1|
+|MIN/MAX, B|319.782|0.98|0.98|0.878|
+|MIN/MAX, AB|35.400|9.77|523.72|0.020|
+|MIN/MAX, G|1.371|235.84|500.15|0.858|
+|LEFT JOIN, installed|1,622.789|1|1|1|
+|LEFT JOIN, G|9.121|192.75|403.41|1.031|
+
+Using virtual-machine steps every condition passed on all
+requests. For example, the MIN/MAX median P count was 5,120
+on C and G but 2,513,240 on AB. The median Q count changed
+from 20,577,280 on C to 2,000 on G and AB. For LEFT JOIN,
+the median Q count fell from 293,341,635 to 380,070. P used
+380,070 in both versions. Bytecode steps omit other work and
+noise. They cannot override elapsed times.
+
+### Comparison to the later repairs
+
+After locking both G changes and completing the measurements we
+inspected the corresponding code in the archive's later revisions.
+The [upstream MIN/MAX change](https://github.com/sqlite/sqlite/blob/41d01407ea19c94411bae520d1f7db56388f2c69/src/where.c#L113-L126)
+uses a separate routine, searching from the inner loop for an
+IN loop's next-key label. Our change leaves the installing
+version's path in place if a loop has either IN flag. The
+[upstream LEFT JOIN guard](https://github.com/sqlite/sqlite/blob/80511f32f7e71062026edd471913ef0455563964/src/select.c#L3865-L3868)
+can skip a null check for more columns of the substituted
+cursor. We make no claim of novelty for the engine changes
+themselves. The [layout check](key-layout.md) explores a
+specific consequence of this difference.
+
+### Reproduction
+
+First follow [DBRegress](dbregress.md) through building the
+original binaries. Set the pinned data and build paths with
+`--data` and `--original` if they differ from the defaults.
+Use a clean work area with bubblewrap, GCC and one assigned
+logical CPU. The TCL commands rebuild old releases from source.
+Keep the original permissions and digest checks.
+
+~~~sh
+taskset -c 0 python scripts/guarded_build.py
+taskset -c 0 python scripts/guarded_tests.py
+taskset -c 0 python scripts/guarded_queries.py
+taskset -c 0 python scripts/guarded_trial.py
+python scripts/guarded_study.py
+taskset -c 0 python scripts/guarded_options.py
+~~~
+
+The archive supports recomputing verdicts without building or
+executing SQLite. It includes the exact two source files to let
+the reader regenerate the patch independently of benchmark access.
+
+~~~sh
+for panel in build tests queries options study
+do
+    python scripts/guarded_${panel}.py --out results/guarded --verify
+done
+python -m pytest tests/test_guarded_source.py tests/test_retention.py
+~~~
+
+Elapsed time for the four default builds, Tcl tests, query panel,
+timed trial, study and extra option panel was about 425, 21, 73,
+108, 1 and 163 seconds respectively. Rebuilding the original
+history is additional work. These are shared-machine costs.
+

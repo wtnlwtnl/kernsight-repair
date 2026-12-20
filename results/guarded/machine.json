@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "binaries": {
+      "leftjoin-view-198b3e": {
+        "base": "4b1c1c4c8ac416f9b60fa5433f35c9bac1caf6fb7c9f3b5eb9030334a59940a0",
+        "candidate": "8026df4c1df36b98d2409e1a4e9b34a3e4118503600b7dc929685e94491da13f",
+        "guard": "ec814b879dc9e68f6f9e8884249d74478d2e32728fed1d33304ea4291180e09f"
+      },
+      "minmax-b8ba2f": {
+        "2": "409839564045de2dceb9b40356de33f670804a438e8a1f0b90981198aa765c75",
+        "3": "b46127d4c98b8a822b77cf18c33104ca14ad79d511527b1c46c9c6bb61a3e92d",
+        "base": "8e11924acf6626ae907770989fe38913c59b110c351a51bdc5fe0d7764d4b37d",
+        "candidate": "a20dcb110bc616d3d02b908384d3b73db0463cf02e0e89cd50c3ebb994cdcba7",
+        "guard": "25e9938746b1c414c667213492092af081f63e170ef853cfe0e61647390fff56"
+      }
+    },
+    "seed": 19208724,
+    "sources": {
+      "build.json": "f965a4c29c9675c4b43c9e0736ff62b13b120bb2e081642d5f07d593e66054a1",
+      "dbregress_build.py": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+      "dbregress_trial.py": "a0fee04637f318feae790e4c1dd34be2c180969dab6dd7b17d83563c4bb2b92a",
+      "guarded_trial.py": "924f0dc5df4e7ccd61e227f8bf67f25825e8122a101199744c10c24e3c7a1c1f",
+      "retention.py": "3c2ea7103c24a7694735c9698883a274953729e61c432fbaafe97d7d5912007f",
+      "sql_checks.py": "18bcab22dec990c9be28fb4dc1f3224544cbdda9ec60ef2b4c3dc21fdd363659"
+    }
+  },
+  "machine": {
+    "affinity": [
+      4
+    ],
+    "kernel": "6.18.64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "python": "3.12.14"
+  }
+}

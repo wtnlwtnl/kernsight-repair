@@ -1,0 +1,1456 @@
+{
+  "leftjoin-view-198b3e": {
+    "all_checks_supported": true,
+    "integrity": {
+      "A_excluded": true,
+      "all_query_exceptions": {},
+      "directed_pass": true,
+      "finite_pass": true,
+      "guard_example_correct": true,
+      "new_query_mismatches": 0,
+      "suite_preserved": true
+    },
+    "launches": {
+      "valid": 216
+    },
+    "time": {
+      "assess": {
+        "conjunction": true,
+        "joint": 17,
+        "required": 11,
+        "scheduled": 20,
+        "support": {
+          "G_retains": 17
+        },
+        "valid": 20,
+        "versions": {
+          "base": {
+            "installed_over_arm": [
+              195.35605673367036,
+              423.4087125198299,
+              0.9727262363230962
+            ],
+            "median": [
+              9296769.0,
+              4044817.0,
+              4654638.5
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 19,
+              "retention": 19,
+              "saving": 20
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              1622789440.0,
+              1618669280.0,
+              4253048.5
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 20,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              192.74937925242128,
+              403.4105147822112,
+              1.0312916568930857
+            ],
+            "median": [
+              9120530.5,
+              4283433.5,
+              4444904.5
+            ],
+            "votes": {
+              "job": 17,
+              "recovery": 17,
+              "recovery_stage": 17,
+              "retained_stage": 19,
+              "retention": 17,
+              "saving": 20
+            }
+          }
+        },
+        "votes": [
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          }
+        ]
+      },
+      "confirm": {
+        "conjunction": true,
+        "joint": 13,
+        "required": 12,
+        "scheduled": 16,
+        "support": {
+          "G_retains": 13
+        },
+        "valid": 16,
+        "versions": {
+          "base": {
+            "installed_over_arm": [
+              168.29739828763064,
+              335.19011835972935,
+              1.0129015698422585
+            ],
+            "median": [
+              8790563.5,
+              4664153.0,
+              4250305.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 16,
+              "retention": 16,
+              "saving": 16
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              1533720111.5,
+              1530385195.5,
+              4427854.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 16,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              186.403514950957,
+              352.4068770339886,
+              1.0281847268030597
+            ],
+            "median": [
+              8669821.0,
+              4642748.0,
+              3884452.0
+            ],
+            "votes": {
+              "job": 14,
+              "recovery": 14,
+              "recovery_stage": 14,
+              "retained_stage": 15,
+              "retention": 13,
+              "saving": 16
+            }
+          }
+        },
+        "votes": [
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": false
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          }
+        ]
+      }
+    },
+    "timing_supported": true,
+    "vm_steps": {
+      "assess": {
+        "conjunction": true,
+        "joint": 20,
+        "required": 11,
+        "scheduled": 20,
+        "support": {
+          "G_retains": 20
+        },
+        "valid": 20,
+        "versions": {
+          "base": {
+            "installed_over_arm": [
+              385.6823763340253,
+              770.3647526680506,
+              1.0
+            ],
+            "median": [
+              760140.0,
+              380070.0,
+              380070.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 20,
+              "retention": 20,
+              "saving": 20
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              293721705.0,
+              293341635.0,
+              380070.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 20,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              385.6823763340253,
+              770.3647526680506,
+              1.0
+            ],
+            "median": [
+              760140.0,
+              380070.0,
+              380070.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 20,
+              "retention": 20,
+              "saving": 20
+            }
+          }
+        },
+        "votes": [
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          }
+        ]
+      },
+      "confirm": {
+        "conjunction": true,
+        "joint": 16,
+        "required": 12,
+        "scheduled": 16,
+        "support": {
+          "G_retains": 16
+        },
+        "valid": 16,
+        "versions": {
+          "base": {
+            "installed_over_arm": [
+              365.43535160577323,
+              729.8707032115465,
+              1.0
+            ],
+            "median": [
+              720720.0,
+              360360.0,
+              360360.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 16,
+              "retention": 16,
+              "saving": 16
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              263405355.0,
+              263044995.0,
+              360360.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 16,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              365.43535160577323,
+              729.8707032115465,
+              1.0
+            ],
+            "median": [
+              720720.0,
+              360360.0,
+              360360.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 16,
+              "retention": 16,
+              "saving": 16
+            }
+          }
+        },
+        "votes": [
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          },
+          {
+            "G_retains": true
+          }
+        ]
+      }
+    }
+  },
+  "minmax-b8ba2f": {
+    "all_checks_supported": false,
+    "integrity": {
+      "A_excluded": true,
+      "all_query_exceptions": {
+        "different": 8
+      },
+      "directed_pass": true,
+      "finite_pass": false,
+      "guard_example_correct": true,
+      "new_query_mismatches": 0,
+      "suite_preserved": false
+    },
+    "launches": {
+      "valid": 360
+    },
+    "time": {
+      "assess": {
+        "conjunction": true,
+        "joint": 10,
+        "required": 11,
+        "scheduled": 20,
+        "support": {
+          "AB_loses_P": 19,
+          "AB_recovers": 17,
+          "B_misses_recovery": 20,
+          "G_retains": 12
+        },
+        "valid": 20,
+        "versions": {
+          "2": {
+            "installed_over_arm": [
+              0.9794642208216011,
+              0.9785535297114304,
+              0.8777062237816069
+            ],
+            "median": [
+              319781604.0,
+              318995253.5,
+              724308.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 18,
+              "retention": 0,
+              "saving": 1
+            }
+          },
+          "3": {
+            "installed_over_arm": [
+              9.767300757967833,
+              523.7187730394842,
+              0.019618756126015373
+            ],
+            "median": [
+              35399533.5,
+              645279.5,
+              34848846.0
+            ],
+            "votes": {
+              "job": 19,
+              "recovery": 17,
+              "recovery_stage": 18,
+              "retained_stage": 1,
+              "retention": 1,
+              "saving": 20
+            }
+          },
+          "base": {
+            "installed_over_arm": [
+              8.90105505526095,
+              511.7191146332204,
+              0.017133975545210657
+            ],
+            "median": [
+              41266757.5,
+              661749.0,
+              39006487.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 1,
+              "retention": 1,
+              "saving": 20
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              325954695.0,
+              325062971.5,
+              669365.5
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 20,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              235.83569061789575,
+              500.1538050314199,
+              0.8580372314394301
+            ],
+            "median": [
+              1371165.0,
+              656211.5,
+              708419.5
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 17,
+              "recovery_stage": 17,
+              "retained_stage": 14,
+              "retention": 12,
+              "saving": 20
+            }
+          }
+        },
+        "votes": [
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": false,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          }
+        ]
+      },
+      "confirm": {
+        "conjunction": false,
+        "joint": 6,
+        "required": 12,
+        "scheduled": 16,
+        "support": {
+          "AB_loses_P": 16,
+          "AB_recovers": 10,
+          "B_misses_recovery": 16,
+          "G_retains": 11
+        },
+        "valid": 16,
+        "versions": {
+          "2": {
+            "installed_over_arm": [
+              1.011983988276055,
+              1.0117845232226828,
+              0.9629394609359612
+            ],
+            "median": [
+              380291844.5,
+              379652785.5,
+              700643.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 11,
+              "retention": 0,
+              "saving": 2
+            }
+          },
+          "3": {
+            "installed_over_arm": [
+              9.40253172310165,
+              561.7875796940723,
+              0.015944007505112403
+            ],
+            "median": [
+              39582276.5,
+              659020.0,
+              38859426.0
+            ],
+            "votes": {
+              "job": 11,
+              "recovery": 10,
+              "recovery_stage": 14,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 16
+            }
+          },
+          "base": {
+            "installed_over_arm": [
+              10.098072041059801,
+              555.8775186826185,
+              0.017757825810831816
+            ],
+            "median": [
+              38711138.0,
+              660793.0,
+              37696811.5
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 16
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              386187160.5,
+              385442838.0,
+              683637.5
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 16,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              268.1274542457736,
+              554.5247376265979,
+              0.9692720586612009
+            ],
+            "median": [
+              1352466.5,
+              653392.0,
+              699736.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 13,
+              "recovery_stage": 13,
+              "retained_stage": 13,
+              "retention": 11,
+              "saving": 16
+            }
+          }
+        },
+        "votes": [
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": false
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": false,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": false
+          }
+        ]
+      }
+    },
+    "timing_supported": false,
+    "vm_steps": {
+      "assess": {
+        "conjunction": true,
+        "joint": 20,
+        "required": 11,
+        "scheduled": 20,
+        "support": {
+          "AB_loses_P": 20,
+          "AB_recovers": 20,
+          "B_misses_recovery": 20,
+          "G_retains": 20
+        },
+        "valid": 20,
+        "versions": {
+          "2": {
+            "installed_over_arm": [
+              1.0512662804641972,
+              1.0512798512516885,
+              1.0
+            ],
+            "median": [
+              19578680.0,
+              19573560.0,
+              5120.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 20,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "3": {
+            "installed_over_arm": [
+              8.181785608061832,
+              8298.34,
+              0.002036821261488916
+            ],
+            "median": [
+              2515840.0,
+              2000.0,
+              2513240.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 20
+            }
+          },
+          "base": {
+            "installed_over_arm": [
+              8.181785608061832,
+              8298.34,
+              0.002036821261488916
+            ],
+            "median": [
+              2515840.0,
+              2000.0,
+              2513240.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 20
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              20582400.0,
+              20577280.0,
+              5120.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 20,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              2696.828431372549,
+              8298.34,
+              1.0
+            ],
+            "median": [
+              7280.0,
+              2000.0,
+              5120.0
+            ],
+            "votes": {
+              "job": 20,
+              "recovery": 20,
+              "recovery_stage": 20,
+              "retained_stage": 20,
+              "retention": 20,
+              "saving": 20
+            }
+          }
+        },
+        "votes": [
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          }
+        ]
+      },
+      "confirm": {
+        "conjunction": true,
+        "joint": 16,
+        "required": 12,
+        "scheduled": 16,
+        "support": {
+          "AB_loses_P": 16,
+          "AB_recovers": 16,
+          "B_misses_recovery": 16,
+          "G_retains": 16
+        },
+        "valid": 16,
+        "versions": {
+          "2": {
+            "installed_over_arm": [
+              1.0512679118625305,
+              1.051279676049069,
+              1.0
+            ],
+            "median": [
+              22411480.0,
+              22406520.0,
+              4960.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 16,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "3": {
+            "installed_over_arm": [
+              8.183991070902989,
+              9250.687272727273,
+              0.0017387647315887655
+            ],
+            "median": [
+              2878560.0,
+              2280.0,
+              2876280.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 16
+            }
+          },
+          "base": {
+            "installed_over_arm": [
+              8.183991070902989,
+              9250.687272727273,
+              0.0017387647315887655
+            ],
+            "median": [
+              2878560.0,
+              2280.0,
+              2876280.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 0,
+              "retention": 0,
+              "saving": 16
+            }
+          },
+          "candidate": {
+            "installed_over_arm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "median": [
+              23560480.0,
+              23555520.0,
+              4960.0
+            ],
+            "votes": {
+              "job": 0,
+              "recovery": 0,
+              "recovery_stage": 0,
+              "retained_stage": 16,
+              "retention": 0,
+              "saving": 0
+            }
+          },
+          "guard": {
+            "installed_over_arm": [
+              3169.090216937839,
+              9250.687272727273,
+              1.0
+            ],
+            "median": [
+              7400.0,
+              2280.0,
+              4960.0
+            ],
+            "votes": {
+              "job": 16,
+              "recovery": 16,
+              "recovery_stage": 16,
+              "retained_stage": 16,
+              "retention": 16,
+              "saving": 16
+            }
+          }
+        },
+        "votes": [
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          },
+          {
+            "AB_loses_P": true,
+            "AB_recovers": true,
+            "B_misses_recovery": true,
+            "G_retains": true
+          }
+        ]
+      }
+    }
+  }
+}

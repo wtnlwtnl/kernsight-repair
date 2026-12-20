@@ -1,0 +1,21 @@
+--- a/src/where.c
++++ b/src/where.c
+@@ -95,6 +95,18 @@
+ */
+ int sqlite3WhereOrderByLimitOptLabel(WhereInfo *pWInfo){
+   WhereLevel *pInner;
++  if( (pWInfo->wctrlFlags & (WHERE_ORDERBY_MIN|WHERE_ORDERBY_MAX))!=0
++   && pWInfo->nOBSat>0 && pWInfo->nLevel>0
++  ){
++    int level;
++    for(level=0; level<pWInfo->nLevel; level++){
++      WhereLoop *loop = pWInfo->a[level].pWLoop;
++      if( !loop || (loop->wsFlags & (WHERE_COLUMN_IN|WHERE_IN_ABLE))!=0 ){
++        break;
++      }
++    }
++    if( level==pWInfo->nLevel ) return pWInfo->iBreak;
++  }
+   if( !pWInfo->bOrderedInnerLoop ){
+     /* The ORDER BY LIMIT optimization does not apply.  Jump to the 
+     ** continuation of the inner-most loop. */

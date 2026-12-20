@@ -1,0 +1,192 @@
+{
+  "leftjoin-view-198b3e": {
+    "candidate": {
+      "after": "842d31bd2644c5a95fc9600a258dea3fe8e18f3e1ec847fc5d02013ccaac78ef",
+      "arm": "candidate",
+      "artifacts": {
+        "runner": "8026df4c1df36b98d2409e1a4e9b34a3e4118503600b7dc929685e94491da13f",
+        "sqlite3.c": "2e4a0cefce274da0e29e536cb75dcc6d2655ebce1f49c0c1d30057d31ba61753",
+        "sqlite3.h": "9da16fbcbe2803a4dcc66a19660c477f90dbb6cefbb004769633b6225e4afd0b",
+        "testfixture": "11de92fcc093b915764be2af04c71ce54e56c543fcd249476596e9ab55e33e21"
+      },
+      "before": "842d31bd2644c5a95fc9600a258dea3fe8e18f3e1ec847fc5d02013ccaac78ef",
+      "inventory": {
+        "test/join.test": "048492ec6e3202625e07de7cacdd4d163bc670cf3226ed45018fc6526a4f87d0",
+        "test/join2.test": "e144b222e60496fc7783e0ab8f8ade73e3c38408dfe891988d967585eeded38e",
+        "test/join3.test": "47b91953dc9c5d945d9da837c266b2094f618a7c04fd0a5c8910830f2a5f675f",
+        "test/join4.test": "b42da4c5781ee48e836e30760ad324892b43fdb64a3c750d20c99a57f799b454",
+        "test/join5.test": "7c29c05f81b4a368adf70d59f2b996976b6ea8854e2428163d4116c7355b8e26",
+        "test/join6.test": "57d41b57d697d0e4b48679e14b4071e319cf84e947e3d8653266cd0bd80acc0d",
+        "test/join7.test": "eb4e181510864674447b34e593101a16f2ed2dc747516618b9ee2da356821e2c",
+        "test/join8.test": "8e662f0ad075b5b6d1c71b71c915461d35858fef6144761c50d763e81c9d0f21",
+        "test/join9.test": "7f87c444b0509a1da0ccef5d9c8bdf3e3b2417a34fba9c0023ed4510d896c4d8",
+        "test/joinA.test": "373ea496f43779730f7d697dbbe3128048b70fa5b36d30ac4986f9f564295cd6",
+        "test/joinB.test": "4c49cffce1977deddddcba3f19a84559264ef628de84b080c5767965ffc4abcb",
+        "test/joinC.test": "6455c81627f0f9dc62abed9779492e8371314e973d93103d948e7522008d77a0",
+        "test/joinD.test": "ce62359ac29c1d3331ce6c2f6cca12a6c9f6e2a3e08e5e263be38508cc255142",
+        "test/joinE.test": "6dd59755994275d856e3895a4ef248320daf7aeafe528201142839fa7b08ca1a",
+        "test/joinF.test": "d8fcbe57b43e5328ed8775931ecaa3b1ff20d35566e699fd896427ad0cbf5e40",
+        "test/joinH.test": "ff39103158785861cf861a124b232dd0bada7603ad70ac6ed942c0e7332e860b"
+      },
+      "name": "leftjoin-view-198b3e",
+      "patch": "5a5ba50f6e95647bdfd8bdfc8ddf3db990bb4e5d8f077fb67616a7efaf4a1f04",
+      "seconds": 107.33292741999321,
+      "source": {
+        "build.json": "a73e8d798caf9b54f1ad3bde133e5450641eb14a3f8c3978b207d2a32af8683f",
+        "dbregress_build.py": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+        "dbregress_data.py": "ee742df3a8172bed101c087393a6526db9f11afea504a40f981eda094aad7a38",
+        "guarded_build.py": "3d70f4e10d52d862dda70651ca3c87ed2d4f949c52d104471d7c49e9b310d75a",
+        "sources.json": "613392491751949e66530bdc66b8208fbdb659d690acf06312be06f1eed49976",
+        "sql_guards.py": "f38a1e74cff544dab2402a8296102031f7fe1722be0f2b5150a8e0bb69d0bb0a"
+      }
+    },
+    "guard": {
+      "after": "f4f9d990883b7c23c5a621e6e0b9a4d5705b43fa70954333df0f42f4dfc306d7",
+      "arm": "guard",
+      "artifacts": {
+        "runner": "ec814b879dc9e68f6f9e8884249d74478d2e32728fed1d33304ea4291180e09f",
+        "sqlite3.c": "6bb76d3eb620532287f30630b15d922456bdc80f73fe73168b95fac8265948b1",
+        "sqlite3.h": "3e24c120a784735443df648f36373c781a9fa699463f27246d287dc652f4756d",
+        "testfixture": "07a87e92be8bc60daa74c8498a2b3a994c690878ca4977e11d0c03b3179a050c"
+      },
+      "before": "842d31bd2644c5a95fc9600a258dea3fe8e18f3e1ec847fc5d02013ccaac78ef",
+      "inventory": {
+        "test/join.test": "048492ec6e3202625e07de7cacdd4d163bc670cf3226ed45018fc6526a4f87d0",
+        "test/join2.test": "e144b222e60496fc7783e0ab8f8ade73e3c38408dfe891988d967585eeded38e",
+        "test/join3.test": "47b91953dc9c5d945d9da837c266b2094f618a7c04fd0a5c8910830f2a5f675f",
+        "test/join4.test": "b42da4c5781ee48e836e30760ad324892b43fdb64a3c750d20c99a57f799b454",
+        "test/join5.test": "7c29c05f81b4a368adf70d59f2b996976b6ea8854e2428163d4116c7355b8e26",
+        "test/join6.test": "57d41b57d697d0e4b48679e14b4071e319cf84e947e3d8653266cd0bd80acc0d",
+        "test/join7.test": "eb4e181510864674447b34e593101a16f2ed2dc747516618b9ee2da356821e2c",
+        "test/join8.test": "8e662f0ad075b5b6d1c71b71c915461d35858fef6144761c50d763e81c9d0f21",
+        "test/join9.test": "7f87c444b0509a1da0ccef5d9c8bdf3e3b2417a34fba9c0023ed4510d896c4d8",
+        "test/joinA.test": "373ea496f43779730f7d697dbbe3128048b70fa5b36d30ac4986f9f564295cd6",
+        "test/joinB.test": "4c49cffce1977deddddcba3f19a84559264ef628de84b080c5767965ffc4abcb",
+        "test/joinC.test": "6455c81627f0f9dc62abed9779492e8371314e973d93103d948e7522008d77a0",
+        "test/joinD.test": "ce62359ac29c1d3331ce6c2f6cca12a6c9f6e2a3e08e5e263be38508cc255142",
+        "test/joinE.test": "6dd59755994275d856e3895a4ef248320daf7aeafe528201142839fa7b08ca1a",
+        "test/joinF.test": "d8fcbe57b43e5328ed8775931ecaa3b1ff20d35566e699fd896427ad0cbf5e40",
+        "test/joinH.test": "ff39103158785861cf861a124b232dd0bada7603ad70ac6ed942c0e7332e860b"
+      },
+      "name": "leftjoin-view-198b3e",
+      "patch": "5a5ba50f6e95647bdfd8bdfc8ddf3db990bb4e5d8f077fb67616a7efaf4a1f04",
+      "seconds": 112.04089073499199,
+      "source": {
+        "build.json": "a73e8d798caf9b54f1ad3bde133e5450641eb14a3f8c3978b207d2a32af8683f",
+        "dbregress_build.py": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+        "dbregress_data.py": "ee742df3a8172bed101c087393a6526db9f11afea504a40f981eda094aad7a38",
+        "guarded_build.py": "3d70f4e10d52d862dda70651ca3c87ed2d4f949c52d104471d7c49e9b310d75a",
+        "sources.json": "613392491751949e66530bdc66b8208fbdb659d690acf06312be06f1eed49976",
+        "sql_guards.py": "f38a1e74cff544dab2402a8296102031f7fe1722be0f2b5150a8e0bb69d0bb0a"
+      }
+    }
+  },
+  "minmax-b8ba2f": {
+    "candidate": {
+      "after": "cd956edf87720de4b91661711789ecfcae3842b0bb73608da085488452f26598",
+      "arm": "candidate",
+      "artifacts": {
+        "runner": "a20dcb110bc616d3d02b908384d3b73db0463cf02e0e89cd50c3ebb994cdcba7",
+        "sqlite3.c": "5ca6fc76f4e250d1235177f0a2f609aa03218fddb8bf9e5bceed29800f94dd98",
+        "sqlite3.h": "7d885d82b70265ee2cd47fb0c3cb300cccfcd2e6e0fc16b10865a4c72d56d4d1",
+        "testfixture": "e9aef1a977adee56bb2fbcb7a3d36f14f834c48679eba144d15d9f15f027ca71"
+      },
+      "before": "cd956edf87720de4b91661711789ecfcae3842b0bb73608da085488452f26598",
+      "inventory": {
+        "test/minmax.test": "69ef9b7954fd64ca21c05a0c55110e76b462fb56751b42cbd6251fc0f58f3292",
+        "test/minmax2.test": "563d15938752dfc80179ee6887379573926ddc36e761525ee76316e3c23b2ea7",
+        "test/minmax3.test": "7b9833be5429237c5da87a9b5a063598b49fafcfe5925ee33804dabe52afe3f6",
+        "test/minmax4.test": "61568b869874544779d92c082509c89631808837c35215e7dbeb7ba770939f99",
+        "test/where.test": "8ef2be708d97d95bb731508f962473704c91c4f6b6ca0079ccb57f27060563e2",
+        "test/where2.test": "2ac657e313cb4a9cf793a6029d1d226a6c3754c840019bb3770b972ee34b414f",
+        "test/where3.test": "be1e155a6fc44ab7e4eb59452dc5d5841c1889a82b5647a8b43c27a1912a4dc5",
+        "test/where4.test": "72f439e4baf32ce26bcfd37a8359b4a036e4868d9caeeb2c5d3684362d2b27d1",
+        "test/where5.test": "637a56b1515655217a2ac2f112b8021f1c9050f1d30bfd868b956adb72994833",
+        "test/where6.test": "810be0073f68a6ade03a24817241ff8924c453fe7790917ce419fa5911ea5d6d",
+        "test/where7.test": "95205e84885287f4cdf7a05e433b0874496cc12aff864c4c196403804d014297",
+        "test/where8.test": "526fee81ce72dc5d4fdce2d9e6c620b703a12602ad70a7a2ceb22f3aabb9c728",
+        "test/where9.test": "4089479878e8b4cd36d115be0d5df98114f100c8a4cf4202898d379272c5ecfe",
+        "test/whereA.test": "766cb0175659dea443a33170398fab05f49a473d4528a9c365616e281d6805d3",
+        "test/whereB.test": "f04a8822d9b84d0d1a8ec093e1a91d48764b0a44398fefadf76171a19e0dbfb5",
+        "test/whereC.test": "c94b36f02b2d96bbace2a70aff87365e2de9d256b9ef80d642df4c3256c2bf89",
+        "test/whereD.test": "bbaba5d9fda7b7591abfccfec6909b811f5ed792f0e74a7d47029075576c1887",
+        "test/whereE.test": "345a3ffa68fc8db465ada2696f2120544b7748cbe03550d21531312b08553101",
+        "test/whereF.test": "05a122df8bc381d25de9505744c90096a85eda49f434df7c86008fc069ba5a15",
+        "test/whereG.test": "4960c0456fb73adcd557b58eefb1c7ea5ab3aa76c9b60986c5dfe11d0fb996b7",
+        "test/whereH.test": "6735e0bfeb58071726ff1c0d2a442eb94a16959bf8feee3043ef3d7c356af418",
+        "test/whereI.test": "47e9c59a80cc0c4a682d9997136e3631a982924b7a01a8169067dc63afc6614b",
+        "test/whereJ.test": "076e4eed45c543edb175fbff2c8c34e92b0b4f3356f4ae38592fd746d992f51a",
+        "test/whereK.test": "f8bda7eaf78ca0f9df083e71e431cbbb3e545a9064498b6119b75201536bb9e2",
+        "test/whereL.test": "6a5e574476602f29cb733058d539a69b86cd66ae7efe0bbf2b34e89bb2b75d11",
+        "test/wherefault.test": "e732cec9fea813592480e0687840ef7934f817625a2c68931bdad98a44f898cc",
+        "test/wherelfault.test": "69ac9698e75709a2ca288031088adcfeac15d4d256f917627d47a75f702d6c9e",
+        "test/wherelimit.test": "e753c696f7d118733a1cedc43948923c45cc837eaa8b06d234c7bafd727ac393",
+        "test/wherelimit2.test": "a742248bae08c0153bb5fbe29cf4ff15b0d4361f57bbe424ed81a51bc063ce51"
+      },
+      "name": "minmax-b8ba2f",
+      "patch": "5cf86ca843cdcd3d9dc9c8dbd89a3f1be195da64486ffe3a36c1950b1a29d74f",
+      "seconds": 99.35996719700051,
+      "source": {
+        "build.json": "a73e8d798caf9b54f1ad3bde133e5450641eb14a3f8c3978b207d2a32af8683f",
+        "dbregress_build.py": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+        "dbregress_data.py": "ee742df3a8172bed101c087393a6526db9f11afea504a40f981eda094aad7a38",
+        "guarded_build.py": "3d70f4e10d52d862dda70651ca3c87ed2d4f949c52d104471d7c49e9b310d75a",
+        "sources.json": "613392491751949e66530bdc66b8208fbdb659d690acf06312be06f1eed49976",
+        "sql_guards.py": "f38a1e74cff544dab2402a8296102031f7fe1722be0f2b5150a8e0bb69d0bb0a"
+      }
+    },
+    "guard": {
+      "after": "6cbe921f264540a4c4a86bb3d3e8f495231c5b79da7d6312bf6043b0fe4c2bae",
+      "arm": "guard",
+      "artifacts": {
+        "runner": "25e9938746b1c414c667213492092af081f63e170ef853cfe0e61647390fff56",
+        "sqlite3.c": "f03078f26ce4668db37a7b5077bdb33cad281e76cd0c71c203085d71932d0e1f",
+        "sqlite3.h": "54c4afd57ebb431b7342a485495fcd3c9218cb827fe6b24d3370e18777f327a5",
+        "testfixture": "c008c165c1142386837a78fc67380efcb091a75a71325a829627f95e9829969b"
+      },
+      "before": "cd956edf87720de4b91661711789ecfcae3842b0bb73608da085488452f26598",
+      "inventory": {
+        "test/minmax.test": "69ef9b7954fd64ca21c05a0c55110e76b462fb56751b42cbd6251fc0f58f3292",
+        "test/minmax2.test": "563d15938752dfc80179ee6887379573926ddc36e761525ee76316e3c23b2ea7",
+        "test/minmax3.test": "7b9833be5429237c5da87a9b5a063598b49fafcfe5925ee33804dabe52afe3f6",
+        "test/minmax4.test": "61568b869874544779d92c082509c89631808837c35215e7dbeb7ba770939f99",
+        "test/where.test": "8ef2be708d97d95bb731508f962473704c91c4f6b6ca0079ccb57f27060563e2",
+        "test/where2.test": "2ac657e313cb4a9cf793a6029d1d226a6c3754c840019bb3770b972ee34b414f",
+        "test/where3.test": "be1e155a6fc44ab7e4eb59452dc5d5841c1889a82b5647a8b43c27a1912a4dc5",
+        "test/where4.test": "72f439e4baf32ce26bcfd37a8359b4a036e4868d9caeeb2c5d3684362d2b27d1",
+        "test/where5.test": "637a56b1515655217a2ac2f112b8021f1c9050f1d30bfd868b956adb72994833",
+        "test/where6.test": "810be0073f68a6ade03a24817241ff8924c453fe7790917ce419fa5911ea5d6d",
+        "test/where7.test": "95205e84885287f4cdf7a05e433b0874496cc12aff864c4c196403804d014297",
+        "test/where8.test": "526fee81ce72dc5d4fdce2d9e6c620b703a12602ad70a7a2ceb22f3aabb9c728",
+        "test/where9.test": "4089479878e8b4cd36d115be0d5df98114f100c8a4cf4202898d379272c5ecfe",
+        "test/whereA.test": "766cb0175659dea443a33170398fab05f49a473d4528a9c365616e281d6805d3",
+        "test/whereB.test": "f04a8822d9b84d0d1a8ec093e1a91d48764b0a44398fefadf76171a19e0dbfb5",
+        "test/whereC.test": "c94b36f02b2d96bbace2a70aff87365e2de9d256b9ef80d642df4c3256c2bf89",
+        "test/whereD.test": "bbaba5d9fda7b7591abfccfec6909b811f5ed792f0e74a7d47029075576c1887",
+        "test/whereE.test": "345a3ffa68fc8db465ada2696f2120544b7748cbe03550d21531312b08553101",
+        "test/whereF.test": "05a122df8bc381d25de9505744c90096a85eda49f434df7c86008fc069ba5a15",
+        "test/whereG.test": "4960c0456fb73adcd557b58eefb1c7ea5ab3aa76c9b60986c5dfe11d0fb996b7",
+        "test/whereH.test": "6735e0bfeb58071726ff1c0d2a442eb94a16959bf8feee3043ef3d7c356af418",
+        "test/whereI.test": "47e9c59a80cc0c4a682d9997136e3631a982924b7a01a8169067dc63afc6614b",
+        "test/whereJ.test": "076e4eed45c543edb175fbff2c8c34e92b0b4f3356f4ae38592fd746d992f51a",
+        "test/whereK.test": "f8bda7eaf78ca0f9df083e71e431cbbb3e545a9064498b6119b75201536bb9e2",
+        "test/whereL.test": "6a5e574476602f29cb733058d539a69b86cd66ae7efe0bbf2b34e89bb2b75d11",
+        "test/wherefault.test": "e732cec9fea813592480e0687840ef7934f817625a2c68931bdad98a44f898cc",
+        "test/wherelfault.test": "69ac9698e75709a2ca288031088adcfeac15d4d256f917627d47a75f702d6c9e",
+        "test/wherelimit.test": "e753c696f7d118733a1cedc43948923c45cc837eaa8b06d234c7bafd727ac393",
+        "test/wherelimit2.test": "a742248bae08c0153bb5fbe29cf4ff15b0d4361f57bbe424ed81a51bc063ce51"
+      },
+      "name": "minmax-b8ba2f",
+      "patch": "5cf86ca843cdcd3d9dc9c8dbd89a3f1be195da64486ffe3a36c1950b1a29d74f",
+      "seconds": 98.55553452699678,
+      "source": {
+        "build.json": "a73e8d798caf9b54f1ad3bde133e5450641eb14a3f8c3978b207d2a32af8683f",
+        "dbregress_build.py": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+        "dbregress_data.py": "ee742df3a8172bed101c087393a6526db9f11afea504a40f981eda094aad7a38",
+        "guarded_build.py": "3d70f4e10d52d862dda70651ca3c87ed2d4f949c52d104471d7c49e9b310d75a",
+        "sources.json": "613392491751949e66530bdc66b8208fbdb659d690acf06312be06f1eed49976",
+        "sql_guards.py": "f38a1e74cff544dab2402a8296102031f7fe1722be0f2b5150a8e0bb69d0bb0a"
+      }
+    }
+  }
+}

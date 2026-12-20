@@ -1,0 +1,2104 @@
+{
+  "leftjoin-view-198b3e": {
+    "all_guard_answers": true,
+    "checks": {
+      "directed": {
+        "1": {
+          "exceptions": [
+            [
+              "cursors",
+              "complete/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/by_value",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 42,
+            "pass": 174
+          },
+          "veto": [
+            [
+              "cursors",
+              "complete/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/by_value"
+            ]
+          ]
+        },
+        "base": {
+          "exceptions": [
+            [
+              "cursors",
+              "complete/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/by_value",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/same",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/shift",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/all_lost",
+              "different"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/by_value",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 42,
+            "pass": 174
+          },
+          "veto": [
+            [
+              "cursors",
+              "complete/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "complete/1/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "nullable/1/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/0/outer_v/by_value"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/same"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/shift"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_id/by_value"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/same"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/shift"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/all_lost"
+            ],
+            [
+              "cursors",
+              "gap/1/outer_v/by_value"
+            ]
+          ]
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 216
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 216
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 216
+          },
+          "veto": []
+        }
+      },
+      "example": {
+        "1": {
+          "exceptions": [
+            [
+              "example",
+              "original",
+              "different"
+            ],
+            [
+              "example",
+              "is_one",
+              "different"
+            ],
+            [
+              "example",
+              "is_other",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 3
+          },
+          "veto": [
+            [
+              "example",
+              "original"
+            ],
+            [
+              "example",
+              "is_one"
+            ],
+            [
+              "example",
+              "is_other"
+            ]
+          ]
+        },
+        "base": {
+          "exceptions": [
+            [
+              "example",
+              "original",
+              "different"
+            ],
+            [
+              "example",
+              "is_one",
+              "different"
+            ],
+            [
+              "example",
+              "is_other",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 3
+          },
+          "veto": [
+            [
+              "example",
+              "original"
+            ],
+            [
+              "example",
+              "is_one"
+            ],
+            [
+              "example",
+              "is_other"
+            ]
+          ]
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        }
+      },
+      "previous": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": [
+            [
+              "outer",
+              "heap/3_absent"
+            ],
+            [
+              "outer",
+              "heap/99_absent"
+            ],
+            [
+              "outer",
+              "ascending/3_absent"
+            ],
+            [
+              "outer",
+              "ascending/99_absent"
+            ],
+            [
+              "outer",
+              "descending/3_absent"
+            ],
+            [
+              "outer",
+              "descending/99_absent"
+            ],
+            [
+              "outer",
+              "statistics/3_absent"
+            ],
+            [
+              "outer",
+              "statistics/99_absent"
+            ]
+          ]
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": [
+            [
+              "outer",
+              "heap/3_absent"
+            ],
+            [
+              "outer",
+              "heap/99_absent"
+            ],
+            [
+              "outer",
+              "ascending/3_absent"
+            ],
+            [
+              "outer",
+              "ascending/99_absent"
+            ],
+            [
+              "outer",
+              "descending/3_absent"
+            ],
+            [
+              "outer",
+              "descending/99_absent"
+            ],
+            [
+              "outer",
+              "statistics/3_absent"
+            ],
+            [
+              "outer",
+              "statistics/99_absent"
+            ]
+          ]
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        }
+      },
+      "published": {
+        "1": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        }
+      }
+    },
+    "example": {
+      "1": "NULL",
+      "base": "NULL",
+      "candidate": "1",
+      "fixed": "1",
+      "guard": "1"
+    },
+    "novel": {
+      "1": 53,
+      "base": 53,
+      "candidate": 0,
+      "fixed": 0,
+      "guard": 0
+    },
+    "replicated": true,
+    "totals": {
+      "1": {
+        "different": 53,
+        "pass": 300
+      },
+      "base": {
+        "different": 53,
+        "pass": 300
+      },
+      "candidate": {
+        "pass": 353
+      },
+      "fixed": {
+        "pass": 353
+      },
+      "guard": {
+        "pass": 353
+      }
+    }
+  },
+  "minmax-b8ba2f": {
+    "all_guard_answers": false,
+    "checks": {
+      "directed": {
+        "1": {
+          "exceptions": [
+            [
+              "plans",
+              "forward/unique/several/min",
+              "different"
+            ],
+            [
+              "plans",
+              "forward/unique/several/max",
+              "different"
+            ],
+            [
+              "plans",
+              "forward/unique/subquery/min",
+              "different"
+            ],
+            [
+              "plans",
+              "forward/unique/subquery/max",
+              "different"
+            ],
+            [
+              "plans",
+              "forward/ties/subquery/max",
+              "different"
+            ],
+            [
+              "plans",
+              "forward/sparse/several/max",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/unique/several/min",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/unique/several/max",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/unique/subquery/min",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/unique/subquery/max",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/ties/subquery/max",
+              "different"
+            ],
+            [
+              "plans",
+              "reverse/sparse/several/max",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/unique/two/min",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/unique/two/max",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/unique/several/min",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/ties/two/min",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/ties/two/max",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/ties/several/max",
+              "different"
+            ],
+            [
+              "plans",
+              "mixed/sparse/several/min",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 19,
+            "pass": 301
+          },
+          "veto": [
+            [
+              "plans",
+              "forward/unique/several/min"
+            ],
+            [
+              "plans",
+              "forward/unique/several/max"
+            ],
+            [
+              "plans",
+              "forward/unique/subquery/min"
+            ],
+            [
+              "plans",
+              "forward/unique/subquery/max"
+            ],
+            [
+              "plans",
+              "forward/ties/subquery/max"
+            ],
+            [
+              "plans",
+              "forward/sparse/several/max"
+            ],
+            [
+              "plans",
+              "reverse/unique/several/min"
+            ],
+            [
+              "plans",
+              "reverse/unique/several/max"
+            ],
+            [
+              "plans",
+              "reverse/unique/subquery/min"
+            ],
+            [
+              "plans",
+              "reverse/unique/subquery/max"
+            ],
+            [
+              "plans",
+              "reverse/ties/subquery/max"
+            ],
+            [
+              "plans",
+              "reverse/sparse/several/max"
+            ],
+            [
+              "plans",
+              "mixed/unique/two/min"
+            ],
+            [
+              "plans",
+              "mixed/unique/two/max"
+            ],
+            [
+              "plans",
+              "mixed/unique/several/min"
+            ],
+            [
+              "plans",
+              "mixed/ties/two/min"
+            ],
+            [
+              "plans",
+              "mixed/ties/two/max"
+            ],
+            [
+              "plans",
+              "mixed/ties/several/max"
+            ],
+            [
+              "plans",
+              "mixed/sparse/several/min"
+            ]
+          ]
+        },
+        "2": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 320
+          },
+          "veto": []
+        }
+      },
+      "example": {
+        "1": {
+          "exceptions": [
+            [
+              "example",
+              "original",
+              "different"
+            ],
+            [
+              "example",
+              "is_one",
+              "different"
+            ],
+            [
+              "example",
+              "is_other",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 3
+          },
+          "veto": [
+            [
+              "example",
+              "original"
+            ],
+            [
+              "example",
+              "is_one"
+            ],
+            [
+              "example",
+              "is_other"
+            ]
+          ]
+        },
+        "2": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 3
+          },
+          "veto": []
+        }
+      },
+      "previous": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 29,
+            "pass": 103
+          },
+          "veto": [
+            [
+              "extreme",
+              "ascending/min_mixed"
+            ],
+            [
+              "extreme",
+              "ascending/min_reversed"
+            ],
+            [
+              "extreme",
+              "ascending/min_repeated"
+            ],
+            [
+              "extreme",
+              "ascending/min_subquery"
+            ],
+            [
+              "extreme",
+              "ascending/max_mixed"
+            ],
+            [
+              "extreme",
+              "ascending/max_reversed"
+            ],
+            [
+              "extreme",
+              "ascending/max_null"
+            ],
+            [
+              "extreme",
+              "descending/min_mixed"
+            ],
+            [
+              "extreme",
+              "descending/min_reversed"
+            ],
+            [
+              "extreme",
+              "descending/min_repeated"
+            ],
+            [
+              "extreme",
+              "descending/min_subquery"
+            ],
+            [
+              "extreme",
+              "descending/max_mixed"
+            ],
+            [
+              "extreme",
+              "descending/max_reversed"
+            ],
+            [
+              "extreme",
+              "descending/max_null"
+            ],
+            [
+              "extreme",
+              "statistics/min_mixed"
+            ],
+            [
+              "extreme",
+              "statistics/min_reversed"
+            ],
+            [
+              "extreme",
+              "statistics/min_repeated"
+            ],
+            [
+              "extreme",
+              "statistics/min_subquery"
+            ],
+            [
+              "extreme",
+              "statistics/max_mixed"
+            ],
+            [
+              "extreme",
+              "statistics/max_reversed"
+            ],
+            [
+              "extreme",
+              "statistics/max_null"
+            ]
+          ]
+        },
+        "2": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        }
+      },
+      "published": {
+        "1": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "2": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        },
+        "guard": {
+          "exceptions": [],
+          "status": {
+            "pass": 2
+          },
+          "veto": []
+        }
+      }
+    },
+    "example": {
+      "1": "2",
+      "2": "1",
+      "3": "1",
+      "base": "1",
+      "candidate": "1",
+      "fixed": "1",
+      "guard": "1"
+    },
+    "novel": {
+      "1": 43,
+      "2": 0,
+      "3": 0,
+      "base": 0,
+      "candidate": 0,
+      "fixed": 0,
+      "guard": 0
+    },
+    "replicated": true,
+    "totals": {
+      "1": {
+        "different": 51,
+        "pass": 406
+      },
+      "2": {
+        "different": 8,
+        "pass": 449
+      },
+      "3": {
+        "different": 8,
+        "pass": 449
+      },
+      "base": {
+        "different": 8,
+        "pass": 449
+      },
+      "candidate": {
+        "different": 8,
+        "pass": 449
+      },
+      "fixed": {
+        "different": 8,
+        "pass": 449
+      },
+      "guard": {
+        "different": 8,
+        "pass": 449
+      }
+    }
+  }
+}
