@@ -31,7 +31,8 @@ We propose a rule that a maintainer can query after benchmarking.
 It states when each rollback suffices and when each smaller one
 falls short. For two edits, when each claim requires more than
 two thirds of the same requests, every minimal set of deadlines
-forcing both edits has size at most two. Past benchmarking orders can affect later times.
+forcing both edits has size at most two. Past version orders
+can affect later times.
 In a paired experiment requiring 11 of 13 votes, choosing
 among 715 margins after measurement raises worst-case error
 from 1.29\% for one margin to 13.34\%. We randomize version order
@@ -86,15 +87,17 @@ An experiment can then establish that AC works. Evidence that
 A and C individually fall short. A noisy comparison with no
 clear winner is poor evidence for discarding another change.
 
-How often do local limits change? In a GitHub Actions
-archive~\cite{workflowhistory,workflowchanges}, 867 of
-1,086,665 matched jobs changed step limits at fixed job
-timeouts, in 102 of 6,699 repositories. One project accounted
-for 480 pairs. Matching to GHARuns~\cite{gharuns} gave 244
-successful timings in 1,495 candidates. In 71 jobs a step
-came closer to its timeout proportionally than the job did
-(Supplement S46). Timeouts can interrupt work. We evaluate
-deadlines on completed runs.
+Why would the limits differ? In GitHub Actions
+histories~\cite{workflowhistory,workflowchanges}, 867 of
+1,086,665 matched job pairs changed step timeouts at fixed
+job limits, in 102 of 6,699 projects. One contributed 480.
+Among 195 accessible commit descriptions, curl reported a
+slowdown from four to ten minutes after a runner update
+\cite{curlbudget}. In flox a separate timeout left time
+for diagnostics after a hang~\cite{floxbudget} (Supplement S69).
+In 71 of 244 matched successful runs~\cite{gharuns}, a step
+consumed more of its own allowance proportionally than the
+job did (S46). We study completed runs.
 
 Could undoing a real optimization leave a test too slow but
 the suite within budget? Apply limits of 1.5 times optimized
@@ -543,7 +546,10 @@ alarm to stop sooner, except that crossings at 14--15 wait
 until 16 and those at 22--23 wait until 24. If live votes are
 conditionally no more likely than reverse votes before the
 change, backward induction on both windows recovers the
-same bound.
+same bound. Alternatively stop immediately and price the
+decision at the earliest band the delayed procedure could
+reach. It suffices to check whether one more positive would
+trigger the binary detector (S71).
 \section{Evaluation design}
 \label{sec:design}
 A trial is one job crossing one release. Include early alarms,
@@ -1021,6 +1027,13 @@ the additional opposite-order assertion at nominal limits.
 All held on both panels. These are later reassessments. We
 cannot observe the missing orders at the original histories.
 
+In pytest issue 9478~\cite{pathissue}, the procedure issued
+three repairs across 32 downstream packages. Only one held
+in both later orders. On node-semver, avoiding repeated path
+preparation saved over 20\% on all 40 runs. The job passed
+12 and 13 times out of 20. Requiring timely test execution
+cut those counts to ten and nine (S70).
+
 \paragraph{After choosing the limits}
 Fig.~\ref{fig:selection} illustrates the risk of searching
 without adjustment. Applying the calibrated search to the
@@ -1036,126 +1049,98 @@ at the new endpoint on DIV2K. The bound protects timing
 claims about the experiment, not transfer to larger inputs.
 \section{Related work}
 \paragraph{Detection and localization}
-Change-point detection locates regressions in build
-histories~\cite{chgci,hunter}. Sequential tests can monitor
-deployment effects under repeated inspection~\cite{rapidtest}.
-BARO~\cite{baro} couples online detection and diagnosis.
-DiagConfig~\cite{diagconfig} relates performance violations
-to options through static propagation. Liao et
-al.~\cite{inferr} combine local measurements and architectural
-models to anticipate system-level regressions.
-Our contribution begins when a maintainer can act on such
-hypotheses. For the same candidate edits, different performance
-obligations can call for different repairs. We measure the
-downstream consequence of a first alarm or a particular ranking.
+Build histories reveal change points~\cite{chgci,hunter}.
+Sequential tests monitor deployments~\cite{rapidtest}.
+BARO~\cite{baro} combines online detection and diagnosis.
+DiagConfig~\cite{diagconfig} traces violations to options.
+Liao et al.~\cite{inferr} predict system regressions from
+local changes. We follow an alarm and a ranking through to
+the choice of which changes to keep.
 
-\paragraph{Repair and configuration tuning}
-Developers both explain and repair performance problems
-in configurable systems~\cite{episodes}. Prior work locates
-inefficient code~\cite{holmes}, verifies loop repairs with
-invariants~\cite{looprepair}, optimizes interacting functions
-\cite{peacerepair} and checks recovery after intervention~\cite{reme}.
-GSO~\cite{gso}, SWE-Perf~\cite{sweperf} and
-PerfBench~\cite{perfbench} test speed alongside behavior.
-PerfR~\cite{perfr} checks each rewrite against both the current
-version and a baseline. We ask when a successful repair has
-unnecessary parts. Chen and Li~\cite{aspire}
-study when performance aspirations should enter the search.
-CoTune~\cite{cotune} co-evolves an auxiliary requirement to
-guide tuning. Our pilot uses the starting target, then fixes
-a mapping whose validity a maintainer can query at decision
-time. Dubslaff et al.~\cite{cfgcause} characterize causes
-by partial configurations, considering other completions.
-Our unedited settings stay at one installation.
+\paragraph{Repair and tuning}
+Developers explain and repair configuration performance
+problems~\cite{episodes}. Techniques locate inefficient
+code~\cite{holmes}, verify loop repairs~\cite{looprepair},
+optimize interacting functions~\cite{peacerepair} and check
+recovery~\cite{reme}. GSO~\cite{gso}, SWE-Perf~\cite{sweperf}
+and PerfBench~\cite{perfbench} test speed alongside behavior.
+PerfR~\cite{perfr} checks rewrites against both current and
+baseline versions. We ask which parts of a successful repair
+are necessary. Performance aspirations~\cite{aspire} and
+evolving auxiliary requirements~\cite{cotune} can guide
+search. We let maintainers choose requirements after testing.
+Dubslaff et al.~\cite{cfgcause} consider causes across
+configuration completions. We hold other settings fixed.
 
-\paragraph{Smaller tests and explanations}
-Dependencies between changes~\cite{c2d2}, reduction
-weights~\cite{wdd} and probabilistic ordering~\cite{ddbetter}
-affect how quickly a failing example can be reduced. Valle
-et al.~\cite{valle} consider preserving a failure under flaky
-executions. We require positive evidence against \emph{every}
-nonempty proper subset. For a pair this is exactly the two single
-deletions. For larger actions even a perfect single-deletion
-oracle~\cite{ddmin} can miss a smaller repair. In complete
-configurations of~\cite{bectl} with at least three switches,
-434 full reversals met the timing goal with every immediate
-deletion failing. In 126 a still smaller change met the goal.
-These overlapping comparisons illustrate interactions also
-observed in configuration landscapes~\cite{issta25}.
+\paragraph{Reduction}
+Dependencies~\cite{c2d2}, weights~\cite{wdd}, probabilistic
+ordering~\cite{ddbetter} and flaky outcomes~\cite{valle}
+affect test reduction. We need evidence against every smaller
+subset. Deleting one edit at a time~\cite{ddmin} suffices for
+pairs. For larger sets, in complete configurations
+of~\cite{bectl}, 434 reversals met the goal while failing
+after any single deletion. In 126, a still smaller change
+worked. These overlapping cases illustrate
+interactions~\cite{issta25}.
 
 \paragraph{Coverage and risk}
-Krupke et al.~\cite{lowcan} minimize configuration samples
-for interaction coverage. Our coverage ranges over requirements
-on already selected configurations. The pilot region is a
-union of downward closed sets. In frequent itemset
-terms~\cite{charm,borders}, a violation in Proposition~\ref{res:intersections} is an
-uncovered set with enough supporting transactions. Our bound uses the gap between
-hit and miss cutoffs across alternative repairs. Learn then test~\cite{ltt},
-Pareto testing~\cite{pareto} and quantile risk
-control~\cite{qltt} separate search and validation. The
-distributional argument uses established tests. The execution
-bound asks which measurements are compulsory for this answer
-on a given table, following instance optimality~\cite{middleware}
-with a different access model.
+Krupke et al.~\cite{lowcan} cover configuration interactions.
+We cover requirements on fixed configurations. In frequent
+itemset terms~\cite{charm,borders}, a violation in
+Proposition~\ref{res:intersections} is an uncovered set with
+enough supporting transactions. Our structural bound uses the
+gap between hit and miss cutoffs. Distributional validation
+follows work separating search and testing~\cite{ltt,pareto,qltt}.
+We bound execution cost per table in the spirit of instance
+optimality~\cite{middleware} under different access constraints.
 
 \paragraph{Measurement}
-Prior work studies uncertainty~\cite{robust}, replay~\cite{imperf},
-replication~\cite{kalibera13}, pairing~\cite{duetfull} and test
-quality~\cite{smelly}. Grouping can reduce
-overhead~\cite{batchbench}. We measure changes in decisions
-under grouping at equal work. Design-based time-series
-experiments~\cite{timeorders,designtime} allow carryover.
-We use their treatment of realized histories and count false
-majorities with a common assignment bit per request. Uniform
-quantile estimation~\cite{howquantile} assumes a fixed sampling
-law. Adaptive threshold splits~\cite{robustsample,advsplit}
-explain why sequential selection can fail. Our finite example
-identifies exactly how many thresholds suffice to attain the
-entire error tail for paired votes.
+Uncertainty~\cite{robust}, replay~\cite{imperf}, replication
+\cite{kalibera13}, pairing~\cite{duetfull} and test quality
+\cite{smelly} matter for performance experiments. Grouping can
+reduce overhead~\cite{batchbench}. We measure its effect on
+decisions at equal work. We adopt realized histories from
+time-series experiments~\cite{timeorders,designtime} and count
+false majorities under one assignment bit per request.
+Uniform quantile estimation~\cite{howquantile} assumes fixed
+sampling laws. Adaptive splits~\cite{robustsample,advsplit}
+expose selection risks. Our finite construction gives the
+exact number of thresholds needed to attain the full error
+tail for paired votes.
 
 \section{Limitations and reproducibility}
 \paragraph{Selection}
-Shared edits, plans and inputs limit diversity. Restoring
-baseline saves over 20\% only after a slowdown above 25\%.
-This excludes smaller regressions of practical interest
-\cite{fbdetect}. On the same 336 releases per run, requiring
-only $1/21$ savings added 17--26 supported rules on balance.
+Trials reuse edits, plans and inputs. Restoring baseline
+saves over 20\% only after a slowdown above 25\%, excluding
+practical regressions~\cite{fbdetect}. Requiring $1/21$
+savings added 17--26 supported rules per run of 336.
 Tightening only the limits to 1.1 times reference lost 74--78
-(S45). Repository histories favor active projects.
-A timeout can guard against hangs. Its presence does not
-establish demand for our rules or numerical ranges.
+(S45). Histories favor active projects. A timeout edit
+does not establish demand for rollback rules.
 
 \paragraph{Evidence}
-Execution history can invalidate iid assumptions.
-The order guarantee instead relies on concealed randomization
-and the pre-change vote bound. An exposed order or systematic
-slot differences tied to version labels can break them. A finite
-assessment can disagree by chance. The crossover tests
-concern sharp assignment nulls on fixed jobs. Other comparisons
-are descriptive. Choosing among procedures after inspecting
-confirmation data voids the guarantee.
+Execution history can violate independence. The order test
+requires concealed draws and the pre-change vote bound.
+Order leakage or systematic slot differences tied to version
+labels can invalidate it. Choosing procedures after confirmation
+voids the guarantee. Reassessment can disagree by chance.
+Crossover tests concern sharp assignment nulls on fixed jobs.
+Other comparisons are descriptive.
 
-\paragraph{Deployment}
-We need executable subsets, a reference, replayable inputs
-and output checks. Suites can miss behavior changes. Call
-counts omit differences in duration, builds, review and state
-migration. We study no concurrent production traffic.
+\paragraph{Deployment and artifact}
+We need executable subsets, replayable inputs and a reference.
+Tests can miss behavior changes. Call counts omit duration,
+builds, review and migration. We study no production traffic.
+We provide CPU scripts, input generators or identifiers,
+execution orders, measurements and vetoes.
 
-\paragraph{Artifact}
-We supply CPU scripts, input generators or tickets, orders,
-measurements and vetoes to reconstruct decisions and figures.
-Separate protocols document historical builds and interruptions.
 \section{Conclusion}
-A job can recover while a stage remains slow. The decision
-to roll back that stage depends on whose deadlines apply.
-For two edits we can check the alternatives in one experiment
-and report exactly which deadlines call for the second edit.
-A single switch often suffices.
-If earlier executions can influence later ones, randomizing
-the next comparison still supports decisions about the
-measured states. New workloads and untested behavior require
-fresh evidence.\label{end:body}
-\IEEEtriggeratref{61}
+Total recovery can hide a slow stage. For two edits one
+experiment can tell maintainers which deadlines require both.
+A single switch often suffices. Randomizing order protects
+claims about the measured states under carryover. New loads
+and untested behavior require fresh evidence.\label{end:body}
+\IEEEtriggeratref{66}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

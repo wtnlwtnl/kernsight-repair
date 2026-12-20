@@ -50,6 +50,9 @@ python scripts/priority_study.py --cohort serial-images --out results/priority -
 - [S51、S52、S58](guarded-source.md)检查 SQL 对结果有何影响。[S53](self-study.md)检查原项目加速后的三个相关步骤。[S54 至 S57](cppperf.md)覆盖下游包、解释器和 C++ 测试。
 - [S59 至 S63](serial.md)从首条告警算起。核心反例与独立 C++ 检查器见[停止时点](neutral-proof.md)。新输入的两组结果见[图像实测](serial-images.md)。
 - [S64 至 S68](order-range.md)讨论如何在同一份计时上选择时限。可复算 [715 个半径的反例](order-range-proof.md)与[优先阈值的分支枚举](priority.md)。论文图 9 的互动版保存在[离线图册](../paper/figures.zip)。
+- [S69](timeout-rationale.md)从匹配的工作流和提交标识重算词项与语境检查。原始提交说明不随仓库分发。对单条记录可以使用 Node.js 和本地 Git 历史验证。
+- [S70](serial-packages.md)从 3,368 次进程运行分别复算提速、总时间、测试收集和执行时限。仅复核时无需安装历史软件包。
+- [S71](immediate.md)独立复核立即告警的 4,096 组参数中哪些满足这一组上界条件。
 
 ## 原版基线和 AMTrace
 

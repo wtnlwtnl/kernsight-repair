@@ -3706,4 +3706,165 @@ when the claim changes.
 and \path{results/priority/}. No confirmation data are needed to
 choose the preferred target in a new application.}
 
+\pg{Why change a step timeout?}
+The workflow study in S35 finds edits that leave the job limit
+unchanged. Some guard against indefinite waits. Others accommodate
+a test that has slowed down. Do developers describe these problems
+in the corresponding commits?
+
+\panel{rationale}{Three public revisions. Open circles and filled
+diamonds show old and new step limits in minutes. Dashes denote
+no literal limit. Vertical bars show the unchanged job limit.
+Every marker is a setting in a workflow file. Distances are not
+observed durations or time reserved for cleanup.}
+
+\key{Method.} From 867 matched job pairs in 102 projects take
+each of 196 distinct hashes once, including shared revisions only
+once. The GitHub commit endpoint returned 195 descriptions. One
+returned 404. Freeze an English keyword screen before applying it.
+Require a timeout and at least one of stall, performance or
+instability in the same record. Of 119 mentioning a timeout,
+26 in 20 projects pass the screen. Just eight pass on titles alone.
+Restricting the census to jobs with a positive schema check gives
+23 hits among 172 accessible revisions.
+
+The match count depends on the unit and edit. Counting every job
+pair gives 61 hits among 866 available pairs. Counting each revision
+once, the screen finds 13 of 56 additions, 11 of 111 increases,
+one of 14 decreases, none of eight removals and one of six readable
+revisions with more than one kind of edit.
+
+We reviewed all 26 matches and ten nonmatches in hash order,
+using relevant passages for long messages. One reading identified
+a technical reason in 23 of 26 and one of ten. Among the 26,
+12 concerned stalls, eight longer runs, four intermittent failures
+and three other reasons, with overlap. Faster iOS builds and new
+Windows timeouts in the same description illustrate a false match.
+
+\key{Examples chosen after screening.}
+\href{https://github.com/curl/curl/commit/c33174d42fc8a4a0625b46f1d09f5e79eb2abbf1}{curl}
+reported a change from about four to ten minutes after a Windows
+runner update. In
+\href{https://github.com/flox/flox/commit/7ae8ea1bcdfadbd6898c64517194e3311d6412bf}{flox}
+the integration tests normally took under ten minutes. A separate
+limit was intended to catch hangs in time to gather diagnostics.
+In one
+\href{https://github.com/cocotb/cocotb/commit/eb1e9236ece3d95a3852ee2ae5b7712bd74b780f}{cocotb}
+job definition a Windows build could hang and some Linux tests
+narrowly missed their limit. Conditional steps may run on different
+platforms. This evidence motivates separate limits. It does not
+tell us how often maintainers would roll back code. A guard
+against a hang can interrupt an execution before we can even
+obtain the timings required by the proposed procedure.
+
+\source{\path{docs/timeout-rationale.md} and
+\path{scripts/timeout_framing.py}. Revision identifiers,
+message digests, indicators and all 36 contextual notes are in
+\path{results/timeout-framing/}.}
+
+\pg{When the saving survives but a limit fails}
+Return to all 32 packages in S44 for the same pytest issue.
+Use 16 pre-release sessions and 24 matched pairs per eligible
+package. Install the changed version after four to twelve pairs.
+Randomize the order in each comparison. Keep all seven earlier
+exclusions. Of 25 eligible packages, one, niaclass, had a test
+failure on the parent in pair 20. Discard its monitoring panel.
+The trial ran 3,368 sessions in 9,055 seconds.
+
+\panel{package-limits}{The three recommendations all used P, which
+avoids repeated preparation of paths. For each order of the installed
+version and P, count successes out of 20. Apply the conditions
+cumulatively. A square falls short of the 11 required successes.
+The two orders are measured in separate runs.}
+
+\key{From alarm to action.} Collect the entire monitoring panel,
+then a shared pilot on valid sessions and fresh confirmation and
+assessment on every nomination, even after silence. Charge each
+method for its first signal. Among 16 packages with large reported
+slowdowns, S61 gave 11 timely alarms, eight nominations and three
+reports. Among 16 with small reported changes, the counts were
+one, one and zero. Neither group had early alarms. Neither of
+the two proposed pairs passed confirmation.
+
+At a cutoff of 19 of 26, tomli-w, node-semver and pathvalidate
+passed all conditions 25, 23 and 22 times. All three reached the
+higher cutoff of 22 as well. Only tomli-w held in both later
+orders. With an ordinary cutoff of 18 after eight consecutive
+positive votes we would also retain tinycss2. That comparison
+lacks the serial guarantee.
+
+\key{What failed?} P always saved over 20\% on node-semver and
+pathvalidate in assessment. On node-semver the job still passed
+a majority in both orders. Execution met its own deadline only
+ten and nine times. On pathvalidate the job already failed.
+From confirmation to assessment the fraction of cgroup periods
+with throttling rose from 44 to 59\% and from 20 to 79\% in the
+two cases. The counters include concurrent work. They cannot
+identify a cause. Neither order assertion guarantees transfer
+to a new load.
+
+\source{\path{docs/serial-packages.md} and
+\path{scripts/serial_package_audit.py}. See
+\path{results/serial-packages/} for signatures, orientations,
+condition counts, stage clocks and group counters.}
+
+\pg{An earlier alarm at the same error limit}
+S62 can wait for two more observations after a crossing. Instead
+stop immediately and use a more demanding confirmation when
+needed. Keep the conditional sign assumption in S62. Denote the
+actual stop by $t$. Use $t$ to decide if the alarm was early.
+Choose a separate index $u$ to set the confirmation requirements
+of S61, S65 or S67, fixing that procedure before the experiment.
+
+\key{How close is a second alarm?}
+If the binary detector has crossed, put $d=0$. Otherwise append
+hypothetical positive votes to its current window and let $d$
+be the number needed for the first crossing. The informative
+crossing ends in a positive, hence $d\le7$. This calculation
+reads no future observation. Form the ranking with the last
+two live inputs for a binary crossing and the last two positive
+inputs otherwise.
+
+Outside $t=14,15,22,23$ set $u=t$. At those four positions
+keep $u=t$ if $d\le c_t$ and otherwise take $u=16,16,24,24$
+respectively. For example, in native mixture 65, $t=15$ and
+$d=1$. With $c_{15}=0$ stop at 15 but use $u=16$. The inputs
+for ranking are 14 and 15. No comparison at 16 is charged.
+
+\key{A maximal choice.} Take $c=(1,0,1,0)$. Apply S62's
+recursion without a pending state. At a crossing charge one
+when $t\le m$, otherwise the conditional bound at $u$. For all
+25 prefix lengths and each of the three procedures this gives
+the same upper bounds as S62, with maximum $104019/2097152$.
+
+\tab{7pt}\begin{tabular}{lrrrr}
+\toprule
+Cutoffs $c$ & $(2,0,0,0)$ & $(0,1,0,0)$ & $(0,0,2,0)$ & $(0,0,0,1)$\\
+\midrule
+Worst $m$ for S67 & 8 & 8 & 16 & 16\\
+Upper bound (\%) & 5.12362 & 5.31042 & 5.00732 & 5.08171\\
+\bottomrule
+\end{tabular}\fin
+
+Increasing any cutoff changes neither the stop nor its early
+status. It can only raise the bound. Of the $8^4$ vectors, all
+but the four at or below $(1,0,1,0)$ dominate a column of this
+table. This establishes maximality for the joint upper-bound
+criterion. An excessive bound does not exhibit an attainable
+failure probability.
+
+\key{Historical comparisons.}
+Of 120 native mixtures both signed procedures detected 115
+changes in time. Immediate notification advanced nine by one
+pair and changed the ranking inputs on all nine. The cost
+fell from 5,786 to 5,768 calls. Both gave one early alarm in
+20 unchanged runs. Among the 336 GSO mixtures ten alarms advanced
+and one more fit within the recorded horizon of $m+12$.
+The missing continuation prevents a full 24-pair comparison.
+A changed alarm needs fresh repair evidence.
+
+\source{\path{docs/immediate.md}, \path{scripts/immediate_proof.py}
+and \path{scripts/immediate_check.cpp}. Independent recursions
+agreed on seven profiles of 25 bounds.}
+
 \end{document}

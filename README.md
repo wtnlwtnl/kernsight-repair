@@ -9,6 +9,7 @@
 | 你关心的问题 | 先看这里 |
 |---|---|
 | 只看总耗时会错过什么 | [347 个 C++ 历史提交](docs/cppperf.md)和[总耗时与局部时限的分歧](docs/headroom.md) |
+| 为什么要分开验收 | [195 个提交说明](docs/timeout-rationale.md)与[25 个下游包的分阶段复测](docs/serial-packages.md) |
 | 一次告警后怎样定位并排除更小的修复 | [实例](docs/lab.md)、[最小性的证据](docs/structure.md)和[三阶段实测](docs/serial-images.md) |
 | 先后执行会改变耗时怎么办 | [单次发布的随机顺序试验](docs/serial.md)和[快慢请求交替的检测](docs/neutral.md) |
 | 测量后再选择时限可靠吗 | [错误路径的精确计数](docs/order-range-proof.md)和[允许保留一个优先选择的方案](docs/priority.md) |

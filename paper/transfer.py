@@ -1761,6 +1761,111 @@ def quiet(out):
     p.save(out, "quiet")
 
 
+def rationale(out):
+    """Each mark represents a literal timeout, never an observed duration."""
+    cases = [
+        ("curl", "c33174d4", ["Windows tests"]),
+        ("flox", "7ae8ea1b", ["Integration test", "Integration test"]),
+        ("cocotb", "eb1e9236", ["Windows build", "Windows tests", "Linux tests"]),
+    ]
+    data = {}
+    with gzip.open(DATA / "workflow-history/transitions.jsonl.gz", "rt") as f:
+        for r in map(json.loads, f):
+            if r["strict"]:
+                data.setdefault(r["commit"][:8], []).append(r)
+    p = Plate(513, 165)
+    p.text(1, 9, "Project", 9.0, bold=True)
+    p.text(69, 9, "Step", 9.0, bold=True)
+    p.mid(190, 9, "Before", 9.0, bold=True)
+    p.mid(233, 9, "After", 9.0, bold=True)
+
+    def anchor(t):
+        return 271 + 1.9 * t
+
+    for t in (0, 30, 60, 90, 120):
+        x = anchor(t)
+        p.mid(x, 10, f"{t}m" if t == 120 else t, 8.2, GRAY)
+        p.line(x, 20, x, 161, LINE, 0.6, ":")
+    p.line(0, 19, 512, 19, NAVY, 0.8)
+    i = 0
+    for repo, key, labels in cases:
+        if i:
+            p.line(0, 21 + 23.7 * i, 511, 21 + 23.7 * i, LINE, 0.63)
+        p.text(1, 33 + 23.7 * i, repo, 9.5, bold=True)
+        rows = [
+            (o["outer"], v)
+            for o in sorted(data[key], key=lambda s: s["outer"])
+            for v in o["strict"]
+        ]
+        for label, (job, (_, kind, old, new, _)) in zip(labels, rows, strict=True):
+            y = 33 + 23.7 * i
+            p.text(69, y, label, 8.9)
+            p.mid(190, y, "—" if old is None else old, 9, GRAY)
+            p.mid(233, y, "—" if new is None else new, 9.3, TEAL if new else GRAY, bold=True)
+            p.line(anchor(0), y, anchor(job), y, LINE, 2)
+            p.line(anchor(job), y - 6, anchor(job), y + 6, NAVY, 1.9)
+            if job != 120:
+                p.text(anchor(job) + 6, y, job, 8.2, NAVY, bold=True)
+            if old is not None:
+                p.dot(anchor(old), y - 2.7, WHITE, 6.5, "o", STEEL, lw=1.3)
+            if new is not None:
+                p.dot(anchor(new), y + 2.7 if old is not None else y, TEAL, 6.6, "D")
+            assert kind in ("add", "remove", "increase")
+            i += 1
+    assert i == 6
+    p.save(out, "rationale")
+
+
+def package_limits(out):
+    """Nested filters are displayed as counts, separately for each orientation."""
+    stats = read("serial-packages/audit")
+    ordered = ["tomli-w", "node-semver", "pathvalidate"]
+    assert {k for k, r in stats.items() if r["confirmation"] and r["confirmation"]["pass"]} == set(
+        ordered
+    )
+    p = Plate(513, 155)
+    p.text(1, 9, "Package", 9.2, bold=True)
+    p.mid(107, 9, "Control", 9.2, bold=True)
+    headings = [
+        (145, "Saving", "saving"),
+        (271, "+ Job limit", "job"),
+        (397, "+ Both stages", "both"),
+    ]
+    for x, heading, _ in headings:
+        p.mid(x + 51, 9, heading, 9.3, bold=True)
+        for i in (0, 11, 20):
+            p.mid(x + i * 4.5, 25, i, 8.1, NAVY if i == 11 else GRAY, bold=i == 11)
+            p.line(
+                x + i * 4.5,
+                33,
+                x + i * 4.5,
+                151,
+                NAVY if i == 11 else LINE,
+                0.85 if i == 11 else 0.55,
+                ls="--" if i == 11 else "-",
+            )
+    p.line(0, 17, 511, 17, NAVY, 0.85)
+    for i, name in enumerate(ordered):
+        y = 45 + i * 39.8
+        p.text(1, y + 8.7, name, 9, bold=True)
+        if i:
+            p.line(0, y - 11, 511, y - 11, LINE, 0.6)
+        rows = stats[name]["assessment"]
+        for j, order in enumerate(["First", "Last"]):
+            line_y = y + j * 17.4
+            p.mid(107, line_y, order, 8.6, GRAY)
+            row = rows[j]
+            assert row["n"] == 20 and row["cutoff"] == 11 and stats[name]["choices"] == [1] * 4
+            for x, _, k in headings:
+                n = row["arms"]["1"]["counts"][k]
+                color = TEAL if n >= 11 else RUST
+                xx = x + 4.5 * n
+                p.line(x, line_y, xx, line_y, color, 2.0)
+                p.dot(xx, line_y, color, 6, "o" if n >= 11 else "s")
+                p.mid(x + 105, line_y, n, 8.5, color, bold=True)
+    p.save(out, "package-limits")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -1791,6 +1896,8 @@ def make(out, *, plots=True):
         offerings(out)
         masking(out)
         quiet(out)
+        rationale(out)
+        package_limits(out)
 
 
 if __name__ == "__main__":
