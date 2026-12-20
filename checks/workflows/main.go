@@ -25,6 +25,7 @@ const (
 )
 
 type totals struct {
+	detail    io.Writer
 	Go        string
 	SHA256    map[string]string
 	Files     int
@@ -156,6 +157,10 @@ func link(rd io.Reader, files map[token]workflow, t *totals) {
 			continue
 		}
 		t.Paired++
+		var eligible map[token]int
+		if t.detail != nil {
+			eligible = make(map[token]int)
+		}
 		for k, a := range left {
 			b, ok := right[k]
 			if !ok || a.outer != b.outer {
@@ -163,6 +168,9 @@ func link(rd io.Reader, files map[token]workflow, t *totals) {
 			}
 			repo := strings.Clone(row[0])
 			t.Eligible[repo]++
+			if eligible != nil {
+				eligible[k] = a.outer
+			}
 			if diff := changes(a, b); len(diff) > 0 {
 				id := hex.EncodeToString(linkID[:]) + "." + hex.EncodeToString(k[:])
 				if t.Edits[repo] == nil {
@@ -171,15 +179,25 @@ func link(rd io.Reader, files map[token]workflow, t *totals) {
 				t.Edits[repo][id] = result{a.outer, diff}
 			}
 		}
+		if eligible != nil {
+			emitPair(t.detail, linkID, eligible)
+		}
 	}
 }
 func main() {
-	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: workflows INPUT_DIRECTORY OUTPUT.json")
+	if len(os.Args) != 3 && len(os.Args) != 4 {
+		fmt.Fprintln(os.Stderr, "usage: workflows INPUT_DIRECTORY OUTPUT.json [DETAIL]")
 		os.Exit(2)
 	}
 	dir := os.Args[1]
 	t := &totals{Go: runtime.Version(), SHA256: map[string]string{}, Eligible: map[string]int{}, Edits: map[string]map[string]result{}}
+	if len(os.Args) == 4 {
+		f, err := os.OpenFile(os.Args[3], os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		check(err)
+		writer := bufio.NewWriter(f)
+		t.detail = writer
+		defer func() { check(writer.Flush()); check(f.Close()) }()
+	}
 	var files map[token]workflow
 	compressed(dir, archive, t, func(r io.Reader) { files = index(r, t) })
 	compressed(dir, metadata, t, func(r io.Reader) { link(r, files, t) })
