@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("balance_study", "--root", root, "--out", root / "balance", "--verify"),
         ("batch_intervals", "--out", root / "batch", "--verify"),
         ("batch_images", "--out", root / "batch", "--results", root, "--verify"),
         ("neutral_images_study", "--out", root / "neutral-images", "--verify"),

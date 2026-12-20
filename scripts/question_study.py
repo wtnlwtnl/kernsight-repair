@@ -98,7 +98,7 @@ def audit(source, c):
     return out
 
 
-def native(root):
+def native(root, evaluate=audit):
     for spec, d in imaging_trial.stream(root / "imaging", 0):
         if spec["group"] != "mixed":
             continue
@@ -108,10 +108,10 @@ def native(root):
         limits = tuple(map(float, 1.5 * chart.expected[0]))
         rank = chart.rank(t) if active else ()
         case = ps.Case(spec, "mixed", active, limits, rank, decision, guards, held)
-        yield audit(spec["mode"], case)
+        yield evaluate(spec["mode"], case)
 
 
-def actual(root):
+def actual(root, evaluate=audit):
     for rec in physical_trial.stream(root / "physical"):
         spec, d = rec["case"], rec["decision"]
         if spec["group"] != "mixed":
@@ -138,7 +138,7 @@ def actual(root):
             guard,
             groups["held"],
         )
-        out = audit("required", case)
+        out = evaluate("required", case)
         if d.get("mask"):
             before = d["reports"]["required"]["level"] >= 1
             after = before and rec["held"]["required"] >= 1
@@ -147,14 +147,14 @@ def actual(root):
         yield out
 
 
-def roster(root):
+def roster(root, evaluate=audit):
     for source in prior.SOURCES:
         labels = prior.NAMES.get(source, ("standard",))
         for c in ps.recordings(root, source):
             if c.group in labels:
-                yield audit(source, c)
-    yield from native(root)
-    yield from actual(root)
+                yield evaluate(source, c)
+    yield from native(root, evaluate)
+    yield from actual(root, evaluate)
 
 
 def summarize(records):
