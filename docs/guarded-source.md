@@ -78,3 +78,36 @@ The counterexample must be reproduced before a new claim.
 The generic alarm, nomination and timing study is already
 closed. This is a new, preselected contrast after localization.
 It does not earn another opportunity within the original budget.
+
+## Fixed query inputs
+
+[Independent answer generators](../kernsight/sql_boundaries.py)
+provide 320 integer MIN/MAX checks and 216 null-extension checks.
+We cross-checked these expectations on SQLite 3.53.1 embedded
+in the local Python runtime, before using either historical test
+driver on them. All 536 checks agreed. The first panel crosses
+five storage layouts, four collections of key/value pairs, eight
+query forms and two aggregates. The other uses three tables, two
+filters, nine expressions and four join conditions. Count rows,
+count non-null projections and sum with a sentinel outside the
+range of real values. This includes both local rowids and rowids
+from the outer query. Do not treat a large number of queries
+over a handful of templates as independent failures.
+
+Run the 132 earlier checks, three small example probes, the two
+published workloads and the directed panel on every binding of
+each case, adding G to those already measured. The later Fixed
+binary is a reference after freezing the guards. A total of
+457 checks on seven bindings and 353 on five require 4,964
+isolated executions. Compare the typed checksums and counts to
+an independently generated ordered row sequence. The published
+LEFT JOIN query has no explicit order. We check its observed
+ascending primary-key sequence as a regression constraint, even
+though SQL need not guarantee this order.
+
+Record all Tcl script outcomes, also when the Candidate fails
+a test or no counts are available. Compare each guard only to
+its own unmodified, introducing revision. On the originally
+changed join2.test use the full file. The new panel deliberately
+broadens this coverage.
+

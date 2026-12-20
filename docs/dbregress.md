@@ -401,4 +401,3 @@ for elapsed times and the initial failed source audit. The build,
 timing sweep and first full Tcl run took 2,910, 2,826 and 1,900
 seconds respectively on the shared machine. Process resource
 counters can omit sandboxed descendants.
-
