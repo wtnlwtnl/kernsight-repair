@@ -1,0 +1,134 @@
+{
+  "protocol": "stage-rule-v1",
+  "plan_sha256": "a483d28bc43308ebf02617f52fcb3052ec5264120d2aca5cba349f4d68e95370",
+  "alarm": {
+    "request": 27,
+    "position": 27,
+    "ranking": [
+      "A",
+      "C",
+      "B"
+    ],
+    "calls": [
+      1,
+      2,
+      1
+    ],
+    "expected_ns": [
+      4246798.5,
+      7557094.0,
+      1006898.0
+    ],
+    "limits_ns": [
+      6370197.75,
+      11335641.0,
+      1510347.0
+    ],
+    "trigger_ns": [
+      16264132,
+      346342,
+      2066485
+    ]
+  },
+  "modified_software": false,
+  "requested": {
+    "stages": "ABC",
+    "radius_basis_points": 0
+  },
+  "observed_executions": 73,
+  "next_arms": [],
+  "check_arms": [],
+  "review_candidate": "AC",
+  "frozen_pilot": {
+    "all_stages": "AC",
+    "first_matching_subset_of": [
+      {
+        "stages": "AB",
+        "action": "A"
+      }
+    ],
+    "requests": 13,
+    "votes_per_condition": 10
+  },
+  "timing_level": 927,
+  "checks": {
+    "A": {
+      "count": 6,
+      "lost": []
+    },
+    "AC": {
+      "count": 6,
+      "lost": []
+    }
+  },
+  "certificate": {
+    "applicability": {
+      "any_subset_of_local_limits": true,
+      "radius_basis_points": 926,
+      "strict_savings_percent": [
+        10.74,
+        29.26
+      ],
+      "time_ceiling_multiple": [
+        1.4074,
+        1.5926
+      ]
+    },
+    "conditions_at_extremes": {
+      "none": {
+        "action": "A",
+        "valid_hits": 12,
+        "proper_subset_valid_misses": {}
+      },
+      "A": {
+        "action": "A",
+        "valid_hits": 11,
+        "proper_subset_valid_misses": {}
+      },
+      "B": {
+        "action": "A",
+        "valid_hits": 12,
+        "proper_subset_valid_misses": {}
+      },
+      "AB": {
+        "action": "A",
+        "valid_hits": 11,
+        "proper_subset_valid_misses": {}
+      },
+      "C": {
+        "action": "AC",
+        "valid_hits": 13,
+        "proper_subset_valid_misses": {
+          "C": 10,
+          "A": 13
+        }
+      },
+      "AC": {
+        "action": "AC",
+        "valid_hits": 12,
+        "proper_subset_valid_misses": {
+          "C": 13,
+          "A": 13
+        }
+      },
+      "BC": {
+        "action": "AC",
+        "valid_hits": 13,
+        "proper_subset_valid_misses": {
+          "C": 10,
+          "A": 13
+        }
+      },
+      "ABC": {
+        "action": "AC",
+        "valid_hits": 12,
+        "proper_subset_valid_misses": {
+          "C": 13,
+          "A": 13
+        }
+      }
+    },
+    "decisive_stage": "C"
+  },
+  "status": "review_candidate"
+}

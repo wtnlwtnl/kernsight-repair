@@ -64,6 +64,16 @@ def main(argv=None):
     p = commands.add_parser("preview", help="render an inert, version-checked historical patch")
     p.add_argument("template", choices=tuple(TEMPLATES))
     p.add_argument("--source", type=Path, required=True, help="Root of the source checkout")
+    p = commands.add_parser("deadlines", help="check a repair for each subset of stage deadlines")
+    p.add_argument("--history", type=Path, required=True)
+    p.add_argument("--slots", type=int, choices=(2, 3), default=3)
+    p.add_argument("--blocks", type=Path, help="Complete pilot and confirmation requests so far")
+    p.add_argument("--pin", help="Require the same history through the first alarm")
+    p.add_argument(
+        "--checks", type=Path, help="Same functional checks on every requested alternative"
+    )
+    p.add_argument("--protect", default="all", help="all, none, or the protected stage letters")
+    p.add_argument("--radius-bp", type=int, default=0, help="Common tolerance in basis points")
     p = commands.add_parser("range", help="review an alarm and request the next matched executions")
     p.add_argument("--history", type=Path, required=True)
     p.add_argument("--slots", type=int, choices=(2, 3), default=3)
@@ -161,7 +171,7 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=50281)
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
-    if args.task in ("preview", "range"):
+    if args.task in ("preview", "range", "deadlines"):
         import csv
         import json
 
@@ -170,6 +180,18 @@ def main(argv=None):
         try:
             if args.task == "preview":
                 report = templates.preview(args.source, args.template)
+            elif args.task == "deadlines":
+                from . import deadline_review
+
+                report = deadline_review.review(
+                    args.history,
+                    d=args.slots,
+                    blocks=args.blocks,
+                    checks=args.checks,
+                    pin=args.pin,
+                    protect=args.protect,
+                    radius_bp=args.radius_bp,
+                )
             else:
                 report = inspection.review(
                     args.history,

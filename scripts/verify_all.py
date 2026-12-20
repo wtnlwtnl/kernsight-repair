@@ -352,6 +352,7 @@ def main():
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
         ("range_example", "--root", root, "--verify"),
+        ("deadline_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),
         ("range_external", "--source", root / "workloads", "--out", root / "workloads", "--verify"),
         ("brotli_review", "--out", root / "brotli", "--verify"),
