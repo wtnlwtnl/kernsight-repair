@@ -192,3 +192,32 @@ transport encodings and both read granularities against a separate
 reader. The arithmetic example checks all seven arguments before
 and after the timed calls.
 
+
+### Count physical executions once
+
+There are 35 paired jobs on two upstream issues. Each of the 34
+tar jobs has eight physical modules. ABC serves as the reference and
+the full action. Use each such launch once, even when two labels
+refer to it. The ctypes job has five distinct builds. For that issue
+also compare the later upstream fix with its own parent in the same
+assessment block. Those two builds are not used to choose a repair
+or set deadlines at the introducing change.
+
+A complete plan has 447 calls per tar job and 210 in the arithmetic
+job, including warmups. For every stage order use a separate seeded
+permutation of the bindings. If a timeout censors a binding its
+remaining slots stay in the record. Never substitute elapsed time
+at the limit. Each stage carries its observed result count and
+digest. A mismatch removes the execution from both sides of the
+vote. Independent reanalysis checks every entry against the
+planned order, source files and expected values before scoring.
+
+~~~sh
+taskset -c 0 python scripts/language_trial.py
+python scripts/language_study.py
+python -m pytest tests/test_language_data.py tests/test_language_trial.py
+~~~
+
+To continue after external interruption, keep the previous runtime
+and CPU affinity, and add `--resume` only to the trial command.
+
