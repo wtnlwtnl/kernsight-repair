@@ -175,3 +175,48 @@ singletons supported on both assessment orders. Check whether the
 first predicted edit gives the larger median saving over the
 40 trials when considering singletons only. A timing difference
 between these two actions is not an independent root-cause label.
+## Data and reproduction
+
+The pinned [registry file](https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.14.21.21.01/public_postgresql.tar)
+is 715,342,848 bytes. The manifest records its checksum as well
+as each archive's checksum, size, name, release, platform, project
+rank and cumulative downloads. The parser checks that checksum,
+reads the compressed SQL as text and projects the counts and
+package identifiers. It reads 2,060,295 version rows and ranks
+199,887 indexed projects. No registry dump, descriptions, gem
+contents or per-member file names are redistributed.
+
+All selected packages passed preflight. The top 100 had a combined
+size of 17,324,544 bytes. Their 330 outer files contained payloads
+with 7,735 regular inner entries. The 60 additional files totaled
+231,492,096 bytes. They contained 186 outer and 44,991 inner
+entries. Some unrelated project names can distribute the same
+dependency. The two largest inner files were both associated
+with rdkafka packages. Inputs are workloads, not independent defects.
+
+To check the registry selection and preflight, download
+`public_postgresql.tar` to the working directory for the optional
+first command. Then use the checksum-pinned files. A Python
+environment as in [the language trial](language.md) is required
+for the actual measurement and upstream test gates. The toy tests
+and archived replay need no C build.
+
+~~~sh
+python -I -S scripts/gem_registry.py public_postgresql.tar --verify
+python scripts/gem_data.py --fetch
+python -m pytest tests/test_gems.py tests/test_live_serial.py
+OMP_NUM_THREADS=1 taskset -c 2 python scripts/sandbox_series.py scripts/gem_trial.py
+python scripts/gem_study.py
+~~~
+
+The controller commits the bit and template before the first
+process in the block. A resume replays the journal before any
+new timings. A block interrupted after assignment is censored.
+A partially written journal line is rejected. The evidence records
+the bits used. The replay cannot verify their physical randomness.
+For a quick replay without the original packages use the archived
+language study as well as the new study.
+
+~~~sh
+python scripts/gem_study.py --out results/gems --language results/language --verify
+~~~

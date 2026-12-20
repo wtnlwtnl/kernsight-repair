@@ -108,12 +108,28 @@ def test_episode_and_corruption(trial):
     assert case.alarm == 14 and case.results["rule"].nominal.level == 2
     assert all(v["version"] == "7" for r in records[:22] for v in r["values"])
     assert len(records) == 16 + 14 + 3 + 13 + 40
+    audit = import_module("gem_study")
+    inputs = {"stages": [{"squared": 10}, {"squared": 5}]}
+    report = audit.audit(0, (spec, False, 6), case, records, inputs)
+    group = audit.summarize([report])
+    assert group["cases"] == group["difference_needed"] == 1
+    assert group["comparisons"]["fixed"]["gain"] == [spec["name"]]
+    assert group["methods"]["rule"]["held_five"] == 1
+    assert group["methods"]["rule"]["conditional_held"] == [spec["name"]]
+    assert group["methods"]["switch"]["held"] == 1
+    assert group["job"]["redundant"] and not group["all"]["redundant"]
+    assert group["calls"]["confirm"] == 52
+    assert group["rank"]["projection"]["job"] == 1
+    assert group["rank"]["source"]["job"] == 0
     it = iter(records)
     assert check(lambda k, f: next(it))[0].results == case.results
     records[-1]["values"][-1]["metrics"]["stages"][0]["digest"] = "bad"
     it = iter(records)
     bad, _ = check(lambda k, f: next(it))
     assert bad.results == case.results and bad.failure == "assess/output"
+    partial = audit.audit(0, (spec, False, 6), bad, records, inputs)
+    partial_main = partial["methods"]["rule"]
+    assert partial_main["issued"] and not partial_main["held"]
     it = iter(records)
     records[0]["key"][0] = 3
     with pytest.raises(ValueError):
