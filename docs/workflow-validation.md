@@ -69,3 +69,33 @@ the differences cancel. A supplementary audit therefore compares
 the actual set of file pairs and a separate digest of **every**
 eligible job set at each link, ordered by job-key digest and including
 the fixed outer limit. The original extractions remain unchanged.
+
+## Link and job identity check
+
+In the second full comparison the 455,374 common file links agreed
+on every per-link set of eligible job identities and fixed outer
+limits, covering 1,086,665 job pairs. The one additional link in
+Go had no eligible jobs. Python recorded a scanner error on both
+versions, at lines 131 and 132 respectively, both in column 1.
+The [difference record](../results/workflow-pairs/study.json)
+contains the hashed file and link identifiers without source text.
+There were no offsets cancelling between projects or links. As in
+the first comparison, jobs and files are identified by digests.
+Equality depends on those identifiers as well as the shared
+semantic definition of an isolated edit.
+
+The audit computes a SHA-256 digest per link after sorting
+job-key digests and encoding each limit as four big-endian bytes.
+The scratch comparison index is about 58 MiB. To reconstruct
+it, build the checker above and then use the two full archives.
+
+~~~sh
+GOMAXPROCS=1 python scripts/workflow_support.py --data data/workflows
+python scripts/workflow_pairs.py --data data/workflows --out results/workflow-pairs --verify
+~~~
+
+For an offline check of aggregate accounting only, run
+`python scripts/workflow_pairs.py --out results/workflow-pairs --verify`.
+That command does not repeat the individual identity audit.
+Attribution and modification notes are in
+[the source record](../results/workflow-history/NOTICE.md).

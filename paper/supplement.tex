@@ -1918,7 +1918,12 @@ limit of 15 appeared within 60, 20 disappeared within 60, 3 became
 6 within 7 and 30 became 15 within 60. The last case includes
 six decreases in the file. All four pairs matched the archived
 lines. \texttt{examples.json} records the exact revisions and positions.
-% CHECK-RESULT
+
+\key{Independent parse.} A Go implementation recovered the same
+867 edits. Across 455,374 shared file links, sorted digests
+matched on all 1,086,665 eligible job identities and fixed limits.
+One additional link parsed by Go contributed no eligible jobs.
+Shared selection criteria can preserve errors.
 \source{\path{docs/workflow-history.md} and \path{results/workflow-history/}.
 The ledger distinguishes jobs, files, commits and repositories.}
 
