@@ -365,6 +365,7 @@ def main():
         ),
         ("duck_study", "--out", root / "duck", "--verify"),
         ("grouping_study", "--out", root / "grouping", "--catalog", root / "catalog", "--verify"),
+        ("schedule_study", "--out", root / "schedule", "--paths", root / "paths", "--verify"),
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),
         ("support_study", "--root", root, "--verify"),
         ("structure_study", "--root", root, "--out", root / "structure", "--verify"),
