@@ -268,3 +268,27 @@ and all 25 joint bounds. The [range test](../kernsight/order_range.py)
 needs only sorted observed scores. The large trees in
 [the supporting calculations](../kernsight/range_game.py) are
 needed to derive the scheme, never at decision time.
+### Independent check of every pair computation
+
+The optional [C++17 enumeration](../scripts/order_tree_check.cpp)
+uses both observed and opposite failure counts in every column.
+It retains all columns until the horizon, including ones that
+can never become false. For each state through row 12 it tries
+every pair of labeled failure vectors, including assignments
+that differ by exchanging the faces. At the leaves it evaluates
+the inequalities directly. It memoizes permutations of the same
+state, merges counters above the extension's budget, and rejects
+a branch when even the nominal visible threshold has become
+impossible. It shares no code with either Python recursion.
+
+The three deployed games have 1,043,162 distinct states and
+177,506,624 vector pairs evaluated in total. The six final counts
+match the table exactly. This checks the counting implementation.
+The reduction from false extensions to a necessary terminal
+condition still requires the argument above. A standard-library
+Python driver with a C++17 compiler can repeat this check without
+any package install or access to the experiments.
+
+~~~sh
+python -I -S scripts/order_tree_check.py --out results/order-range --verify
+~~~
