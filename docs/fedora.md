@@ -1,0 +1,125 @@
+# Follow the public package list behind pytest issue 9478
+
+## Motivation and access
+
+A private workload motivated [the issue](https://github.com/pytest-dev/pytest/issues/9478).
+Contributors then measured Fedora packages on pytest 6 and 7 and
+[reported 933 comparisons](https://github.com/pytest-dev/pytest/issues/9478#issuecomment-1006625473).
+A contributor identified [node-semver](https://github.com/pytest-dev/pytest/issues/9478#issuecomment-1007049029)
+as a reproducer. The discussion describes a removed cache, its
+replacement missing empty hits and the later repair. These are
+public leads. The private workload is unavailable.
+
+We have read that table, the discussion and the fix. We have run
+the [first](path-cache.md) and [second](refresh.md) protocols on
+three constructed layouts and know their timing and test results.
+The [third trial](live-path.md) has begun its preflight and test
+panels. We have not run its timings or any transfer measurements on
+these packages in this study. Its edits P and V and the decision
+procedure are fixed. Do not use the outcome of any constructed
+layout to choose an action here.
+
+## Freeze the sample
+
+The [table](../results/fedora/timings.tsv) transcribes only the
+reported package names and numerical facts, once per package, from
+the longer comparison. Omit the duplicate highlighted entries and
+the total and average. Some builds involve several commands. The
+report does not identify every version, option or dependency. The
+data select workloads. Do not count them as fresh measurements.
+
+Use **all 16** highlighted changes strictly over 100 percent.
+Eleven other entries equal 100 percent at the printed precision.
+In ascending order of reported change, pair each of the 16 to a
+different package from among the 285 names beginning with python-
+with reported absolute change at most 5 percent. Minimize absolute
+difference in old duration, exactly in hundredths of a second, then
+package name in ascending character order. Selection is deterministic.
+Do not replace failures. [Script](../scripts/fedora_select.py) and
+[identifiers](../results/fedora/selection.json) are fixed before
+retrieving source distributions. We inspected the resulting list.
+The near group is a contrast, not a known no-change sample.
+
+## Transfer and checks
+
+Use the latest stable PyPI version available before 6 January 2022
+UTC for each mapped distribution. Document discrepancies in package
+or distribution names, versions and archive availability. Prefer the
+published source distribution with tests. If tests are missing try the
+corresponding upstream tag. Do not choose a different version based
+on performance, test count, errors or skips. Preserve source hashes.
+Use the original full test directories with no rewriting, individual
+test selection or replacement inputs. Suppress packaging-specific
+runner flags and optional plugin autoloading uniformly. Record paths,
+options, plugin selection and any missing test requirements per package.
+Use Python 3.10.22 as in the 614f539 study. Dependencies can be pinned
+for compatibility. The historical Fedora builds used Python 3.10.1.
+This is a timing transfer to these tests and exact source edits,
+not reproduction of their build system or package versions.
+
+Run in a disposable Linux namespace, separate processes and test
+trees, no network or system services, one CPU and no administrative
+changes. Use upstream Python distributions or prebuilt wheels,
+including optional accelerators where available. Do not execute
+untrusted build recipes to make an infeasible package appear viable.
+If full tests require system integration or a native build that is
+not available, record that as an exclusion. Try resolving missing
+dependencies and problems with the harness before formal timing.
+Record configuration failures. No editing tests or removing failures
+to include an otherwise incompatible package.
+
+Reserve up to 90 seconds per preflight on both the parent of 614f539
+and the deployed revision. Require exit 0, no collection errors,
+at least one passing test, stable identities, order and verdicts across
+the two releases. Preserve the actual counts including skips. Use one
+fixed hash seed per project to reduce unrelated changes in order. No
+timing data from preflight enter the experiment. For every subsequent
+invocation compare this signature including the sequence of setup,
+call and teardown outcomes. Count failures. No confirmation without
+complete fresh control observations. Also require the separate
+[global checks](live-path.md) on the same installed trees and
+candidate edits, including directory-link changes. A speedup with a
+failed output guard cannot justify the candidate.
+
+## A decision on every eligible project
+
+* Two stages are collection and running the tests, including setup
+  and teardown. Use summed time for the overall constraint. Also
+  report wall time including process launch. No fabricated slowdown.
+  Rank P then V, since the issue and earlier profile already implicate
+  path resolution and repeated traversal. Keep the ranking identical
+  across projects. There is no blind localization claim.
+* Preselect one package order and randomized within-block orders from
+  seed 94782022. Use the first 16 reference launches to set ceilings,
+  21 reference in total, then up to 12 installed. Stop at the first
+  two-high alarm. A premature alarm or silence yields no decision.
+  Use the same 1.5 multipliers and strict 20 percent saving. The pilot
+  on three invocations per binding freezes the nominee and the stage
+  map. Test its required contrasts once in 16 new matched invocations
+  with at least 12 votes on each. The installed version and all three
+  alternatives are available in the record at confirmation. The rule
+  is evaluated on the prescribed subset only.
+* Keep 20 additional inputs per binding with 11 votes for assessment,
+  including the full alternatives even on a missed alarm or rejection.
+  Include static D as a fifth assessment binding, the implementation of
+  the [upstream cache-hit idea](https://github.com/pytest-dev/pytest/pull/9484)
+  at the older revision without any directory shortcut. Report D's
+  timing and package outputs alongside its different live-file
+  semantics. It cannot serve as a live-file candidate. These are three
+  different tasks, replaying installed behavior, repairing for a fixed
+  test tree and repairing for changing files.
+* Primary outcome is the count among **all 16** high-change packages
+  with a returned and independently supported two-stage decision under
+  the live requirements. Report each barrier including unavailable
+  projects. Show the corresponding count on the other 16. Secondary
+  analyses cover complete assignments, job-only support, cost, changes
+  in timing, the node-semver example and transfer across test layouts.
+  No test of prevalence, paired population effect or success in Fedora.
+  These projects share a single regression and edits. Reported short
+  runs can have particularly unstable relative changes.
+
+The earlier release comparison and the campaign here concern different
+environments, code versions and invocations. Use the historical records
+as selection information only. Do not label a package a false positive
+simply because its earlier report was stable.
+
