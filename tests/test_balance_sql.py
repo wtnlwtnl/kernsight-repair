@@ -61,3 +61,81 @@ def test_use_wall_calibration_after_warmups():
     records[0][2].reverse()
     with pytest.raises(ValueError):
         data.slot_cost(records)
+
+
+def synthetic(spec):
+    # Hand-computed timings for testing the algebra, never persisted as observations.
+    old = [2000, 2000, 6000]
+    inflations = [
+        45 + spec["bonus"] // 2 + spec["skew"],
+        45 + spec["bonus"] // 2 - spec["skew"],
+        -spec["bonus"],
+    ]
+
+    def cost(a):
+        return [
+            old[j] + (0 if a == -1 or spec["control"] or a & (1 << p) else inflations[j] * 100)
+            for p, j in enumerate(spec["positions"])
+        ]
+
+    return {
+        "spec": spec,
+        "log": [
+            [tag, t, arms, [[[v, 2 * v] for v in cost(a)] for a in arms]]
+            for tag, t, arms in data.calendar(spec)
+        ],
+    }
+
+
+def test_ideal_profile_and_control(monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import balance_sql_study as analysis
+
+    chosen = [s for s in data.design(costs()) if s["pair"] in (0, 3, 9)]
+    for spec in chosen:
+        item = synthetic(spec)
+        data.check_record(spec, item)
+        a = analysis.measure(item, 0)
+        b = analysis.measure(item, 1)
+        limits = a.pop("limits")
+        assert tuple(2 * x for x in limits) == b.pop("limits")
+        assert a == b
+        if spec["control"]:
+            assert a["silent"] and not a["alternatives"]
+            continue
+        assert a["timely"] and a["exact"] and a["delay"] == 1
+        w = a["alternatives"]["boundary"]
+        assert w["supported"]
+        assert w["crossing_map"] == (not spec["skew"])
+        assert a["known"]["supported"] == (not spec["skew"])
+        assert a["known"]["kept_five"] == (not spec["skew"] and bool(spec["bonus"]))
+        if w["crossing_map"]:
+            assert w["kept_five"] == bool(spec["bonus"])
+            assert w["best"]["loss"] == 2
+            assert not a["alternatives"]["switch"]["issued"]
+            assert a["alternatives"]["restricted"]["supported"]
+            assert a["alternatives"]["open"]["supported"]
+
+
+def test_changes_to_last_block_do_not_change_alarm_or_pilot(monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import balance_sql_study as analysis
+
+    spec = next(
+        s for s in data.design(costs()) if s["bonus"] and not s["control"] and not s["skew"]
+    )
+    item = synthetic(spec)
+    before = analysis.measure(item, 0)
+    for tag, _, order, entries in item["log"]:
+        if tag == "held":
+            for arm in range(1, 7):
+                entries[order.index(arm)] = entries[order.index(0)]
+    after = analysis.measure(item, 0)
+    assert before["first"] == after["first"] and before["rank"] == after["rank"]
+    old, new = (d["alternatives"]["boundary"] for d in (before, after))
+    assert old["choices"] == new["choices"] and old["radius"] == new["radius"]
+    assert old["kept_five"] and not new["supported"]
