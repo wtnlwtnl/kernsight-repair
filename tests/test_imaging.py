@@ -110,3 +110,32 @@ def test_cases_and_abi(trial):
         assert len(p) == 4 * w * h and set(p[3::4]) == {255}
     with pytest.raises(ValueError):
         trial.rt.edge(1)
+
+
+def test_analysis_support_and_range(trial, sample):
+    study = import_module("imaging_study")
+    s, doc = sample
+    n = 0
+    for phase, _, item in doc["log"]:
+        if phase == "monitor":
+            if n >= s["change"]:
+                item[2][0] = [1000, 440, 200]
+            n += 1
+        if phase in ("decision", "held"):
+            for j, key in enumerate(item[1]):
+                item[2][j] = [200 if key & 1 else 1000, 200 if key & 2 else 440, 200]
+    row = study.examine(s, trial.parse(s, doc))
+    summary = study.summarize([row])
+    normal = summary["regular"]
+    assert normal["executions"] == 73
+    assert normal["claims"]["constant"] == [0, 0]
+    assert normal["claims"]["all"] == [1, 1] and normal["shape"]["min_force"] == {"1": 1}
+    assert normal["policies"]["fixed"]["budget"]["boundary_only"] == 1
+    assert study.supported(row, "boundary") and not study.supported(row, "fixed")
+    assert row["possible"] and row["possible_anchor"] and row["possible_job"]
+    last = doc["log"][-1][2]
+    last[3][last[1].index(1)][0] = 1
+    strict = study.examine(s, trial.parse(s, doc))
+    unit = study.examine(s, trial.parse(s, doc, 1))
+    assert not study.supported(strict, "boundary") and study.supported(unit, "boundary")
+    assert row["regular"]["decision"]["mask"] == strict["regular"]["decision"]["mask"] == 3
