@@ -136,3 +136,66 @@ def test_all_28_unordered_pairs_and_28_controls(trial):
     assert Counter(v["m"] for v in rows) == dict.fromkeys((0, 4, 8, 12, 24), 28)
     for q in rows:
         assert q["e"] not in q["columns"] and all(0 < x <= 4096 for x in q["calls"])
+
+
+def test_primary_test_for_all_possible_gain_counts(trial):
+    from fractions import Fraction
+
+    study = import_module("retained_study")
+    for n in range(113):
+        assert study.mixture(n, 0) == Fraction(2 ** (n + 1) - 1, n + 1)
+        assert study.mixture(0, n) == Fraction(1, n + 1)
+        assert study.mixture(10, n) > 0
+    assert study.mixture(7, 0) > 20 and study.mixture(6, 0) < 20
+    assert study.mixture(1, 1) == Fraction(2, 3)
+    with pytest.raises(ValueError):
+        study.mixture(1, -1)
+
+
+@pytest.mark.parametrize("mode", ["cross", "solo", "quiet"])
+def test_full_assessment_and_exhaustive_table(trial, monkeypatch, mode):
+    study = import_module("retained_study")
+    s = sample(8)
+    record = synthesize(trial, monkeypatch, s, 1, mode)
+    periods = [
+        study.period(r, d) for r, d in zip(trial.replay(s, record), record["periods"], strict=True)
+    ]
+    expected = mode == "cross"
+    assert periods[0]["methods"]["pool/rule"].get("endpoint", False) == expected
+    assert periods[0]["wall"]["five"] == periods[0]["thread"]["five"] == expected
+    assert not periods[1]["methods"]["pool/rule"].get("endpoint")
+    assert not periods[1]["wall"]["five"]
+    if expected:
+        assert periods[0]["methods"]["raw/rule"]["supported"]
+        assert not periods[0]["methods"]["pool/fixed"]["supported"]
+        assert periods[1]["methods"]["pool/fixed"]["supported"]
+        sham = sample(24)
+        r = synthesize(trial, monkeypatch, sham, None)
+        sh = study.period(trial.replay(sham, r)[0], r["periods"][0])
+        rows = [
+            {
+                "spec": x,
+                "results": [sh] if x["m"] == 24 else (periods if x["pair"] % 2 else periods[::-1]),
+            }
+            for x in trial.roster(ROOT / "results")
+        ]
+        report = study.aggregate(rows)
+        assert report["primary"]["gains"] == 112 and report["primary"]["losses"] == 0
+        assert report["primary"]["order"]["treatment_first"]["n"] == 56
+        assert report["treatment"]["methods"]["pool/rule"]["pairs_with_three"] == 28
+        assert report["sham"]["early"] == 0
+        with pytest.raises(ValueError):
+            study.aggregate(rows[1:])
+
+
+def test_full_crossing_must_ignore_the_third_stage(trial):
+    study = import_module("retained_study")
+    for a, b in permutations((1, 2, 4), 2):
+        c = 7 ^ a ^ b
+        for i, j in ((a, b), (b, a)):
+            expected = trial.deadlines.Rule(3, i | j, ((i | c, i), (j | c, j)))
+            assert study.correct_map(expected, a, b)
+            wrong = trial.deadlines.Rule(3, i | j, ((i, i), (j | c, j)))
+            assert not study.correct_map(wrong, a, b)
+            fixed = trial.deadlines.Rule(3, i | j)
+            assert not study.correct_map(fixed, a, b)

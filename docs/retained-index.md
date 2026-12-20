@@ -142,3 +142,114 @@ was an eligible alarm. Check the necessary timing bound from
 orders. Use both wall and thread time with clock-specific old
 medians. Report totals both before and after conditioning on
 alarm eligibility. These diagnostics never issue a decision.
+
+## Results at the fixed stopping point
+
+The [summary](../results/retained-index/study.json) covers all 112
+paired comparisons and all 28 sham periods. **The primary test did
+not reach its prespecified cutoff.** There were six treatment-only
+successes, no control-only successes, no common successes and 106
+double failures. The exact mixture is
+$L=\int_0^1(1+\lambda)^6\,d\lambda=127/7=18.143$, below 20.
+The corresponding bound is $7/127=0.05512$. We keep the planned
+test, number of periods and five-point radius. This result does
+not establish an effect at 5%. It also does not establish equivalence.
+
+Four gains were in the 59 treatment-first pairs and two in the 53
+control-first pairs. The four onset groups (0, 4, 8, 12) supplied
+2, 2, 1, 1 gains out of 28 each. Only **five distinct index pairs**
+contributed. None succeeded in three or more windows. The collected
+periods do not constitute 112 different code changes.
+
+### Where did the opportunities go?
+
+There were timely alarms in all 112 periods on each side with
+median delay eight matched requests, no early alarms and no alarms
+in 28 shams. In every changed period the first two ranks covered
+the intended stages. For this particular mechanism failures thus
+came after detection and ranking.
+
+|Deployment and procedure|Proposed|Reached confirmation|Issued|Held nominal|Held through 500 bp|Held issued endpoint|Primary shape at 500 bp|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Control, pooled Fixed|70|70|13|9|3|8|0|
+|Control, pooled Switch|70|70|13|9|3|8|0|
+|Control, pooled rule|70|70|16|11|3|10|0|
+|Control, raw rule|69|69|11|6|3|5|0|
+|Treatment, pooled Fixed|80|80|0|0|0|0|0|
+|Treatment, pooled Switch|80|80|0|0|0|0|0|
+|Treatment, pooled rule|80|80|14|14|6|12|6|
+|Treatment, raw rule|76|76|12|12|5|10|5|
+
+Each row has denominator 112. Held requires issuance and later
+support in both orders at the specified width. The issued endpoint
+can be smaller or larger than 500 bp. The last column additionally
+requires the two-deadline crossing, which neither simpler strategy
+can express. Compare strategies on **any** supported rule, not
+only this structural endpoint. Pooled Fixed and Switch each tied
+the pooled rule's three five-point successes on control periods.
+For the pooled rule, any supported answer at five points had six
+treatment-only and three control-only successes. At nominal limits
+there were two common successes, 12 gains and nine losses.
+
+On treatment, 69 pooled proposals had the crossing shape. Only 14
+were issued. All 14 held at nominal limits. Eight were issued for
+less than 500 bp. On control the corresponding counts were 15
+proposed crossings, three issued, two held at nominal limits and
+zero held through 500 bp. Examples from the [period audit](../results/retained-index/audit.jsonl.gz)
+illustrate why a binary score is insufficient.
+
+* Window index 3, index pair 1, treatment first. The alarm arrived
+  at position 16 after eight pre-change requests. The confirmation
+  radius was 1,010 bp and assessment allowed 1,162 and 1,202 bp.
+  Control had no proposal.
+* Window index 13, treatment. The confirmed 842 bp fell to 573
+  and 833 bp. This counts for the primary endpoint but fails
+  at the exact limit originally reported.
+* Window index 100, treatment. Assessment reached 1,037 and
+  1,014 bp, but the issued radius was zero. Later timings cannot
+  retroactively qualify a report.
+
+### Mechanism and cost
+
+Fix the A-first crossing in advance and check only the two held
+orders, bypassing the procedure. All changed periods were eligible
+so the conditional counts equal the unconditional ones. Columns
+count periods with support out of 112 or rows satisfying both
+single-edit job tests out of 7,168 (32 requests by two orders
+by 112 periods). W/R is the median of order-specific medians.
+
+|Clock and condition|Median W/R|Nominal periods|500 bp periods|Nominal rows|500 bp rows|500 bp rows with W below R|
+|---|---:|---:|---:|---:|---:|---:|
+|Wall, control|1.016|16|11|1,375|931|911|
+|Wall, treatment|0.710|71|55|4,485|3,882|3,840|
+|Thread, control|1.016|16|11|1,391|947|930|
+|Thread, treatment|0.711|74|56|4,516|3,905|3,870|
+
+Every assessed crossing passed the necessary balance check.
+The wall-clock increase from 11 to 55 periods describes what
+the preset rule could cover on the assessment panels. **It is
+not a count of recommendations.** Both clocks measure the same
+executions. The procedure also has to find a rule and earn its
+radius on a small sample under randomized order. The table
+does not isolate a unique reason for lost opportunities.
+
+There were 89,806 actual calls. Warmup, reference and monitoring
+used 756, 4,032 and 7,554. Pilot and shared confirmations used
+4,704 and 8,632. Independent guards and two-order assessment used
+6,272 and 57,856. As a single policy the pooled rule would charge
+5,992 control and 6,512 treatment calls after timely signals,
+excluding guards and assessment. Each number equals 112 pilots
+of 21 plus 52 times the number that reached confirmation. The
+single-CPU trial took about 848 seconds on the measurement host.
+
+The [protocol](https://github.com/wtnlwtnl/kernsight-repair/commit/09e8289)
+preceded these measurements. See the [trial](../scripts/retained_trial.py)
+for the assignment and the [audit](../scripts/retained_study.py)
+for replay from the stored integer clocks, comparison with explicit
+enumeration and two exact evaluations of the mixture. From the
+repository root use the research environment and run
+
+~~~sh
+python scripts/retained_study.py --out results/retained-index --verify
+python -m pytest -q tests/test_retained_index.py
+~~~

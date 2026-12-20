@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("retained_study", "--root", root, "--out", root / "retained-index", "--verify"),
         (
             "priority_study",
             "--cohort",
