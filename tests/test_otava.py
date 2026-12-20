@@ -51,3 +51,20 @@ def test_detector_data_are_independent_of_metadata(trial):
         trial.readings({"ns": 1, "points": [[17, 1, 16, 0.04]] * 2}, (20, 3))
     with pytest.raises(ValueError):
         trial.readings({"ns": 1, "points": [[17, 1, 16, float("nan")]]}, (20, 3))
+
+
+def test_posterior_uses_current_prefix_and_all_states(trial, monkeypatch):
+    study = import_module("otava_study")
+    seen = []
+
+    def inspect(data, states):
+        seen.append(len(data))
+        assert states == len(data) + 1 and np.max(data[:, 0]) == 0 and data[:, 1].max() == 1
+        assert data[:, 1].min() == 0
+        return SimpleNamespace(
+            discarded=np.zeros(1), mode=np.array([2, 3 if len(data) < 18 else 5])
+        )
+
+    monkeypatch.setattr(study.bayes, "bayesian", inspect)
+    assert study.posterior(np.column_stack((np.ones(30), np.arange(30)))) == 17
+    assert seen == [17, 18]
