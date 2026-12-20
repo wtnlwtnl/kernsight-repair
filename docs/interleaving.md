@@ -125,3 +125,83 @@ a repair.
   deployment later tasks may be unknowable at confirmation time.
   It cannot be used to see assessment data, repair a bad pilot or
   give a guarantee under arbitrary temporal dependence.
+
+## Results
+
+The 65 cases completed. There were 32 one-edit nominations and
+33 two-edit nominations. The four periods contain 57,044 voting
+rows and 7,276 separate probes. The 192,000 calls include
+21,680 on probes. The 784 behavioral guards are additional.
+No outputs were invalid in this experiment.
+
+For the primary comparison the mean maximum vote gap declined
+by 2.9095 percentage points. It was smaller in 38 cases, the same
+in one and larger in 26. The median paired change was 0.8462 points.
+The signed sum was 4,917 scaled units. The absolute tail contains
+918,634,224,483,785,720 of 36,893,488,147,419,103,232 assignments,
+giving p = 0.0248996. This is a result for one sharp null and one
+fixed roster. Changes go both ways.
+
+|Labels|Order|Mean gap (pp)|Both checks|Short only|Long only|Neither|
+|---|---|---:|---:|---:|---:|---:|
+|Original|Historical first|9.28|52|0|3|10|
+|Original|Mixed|6.37|52|0|2|11|
+|Original|Repeat|6.04|50|0|5|10|
+|Reference|Random first|9.30|52|0|2|11|
+|Reference|Mixed|6.80|51|0|3|11|
+|Reference|Repeat|6.02|50|0|5|10|
+
+The same 48 rules passed both checks in Historical first and
+Mixed. Four passed only in each. Repeating the identical mixed
+schedule changed the maximum gap by 5.21 points in absolute value
+on average, compared with 6.86 in the primary comparison. A smaller
+gap need not bring more confirmed, supported rules.
+
+### Case 27
+
+These are the blur measurements on the selected version with
+the original labels, in physical order. The limit was 1.85308425 ms.
+The probe photo was the same on every call.
+
+|Period|Original short|Other|Probe|Probe minimum to maximum (ms)|
+|---|---:|---:|---:|---:|
+|Random first|5/26|31/200|5/29|1.230–2.240|
+|Historical first|1/26|37/200|3/29|1.241–2.296|
+|Repeat|7/26|38/200|1/29|1.515–3.795|
+|Mixed|5/26|48/200|5/29|1.315–2.341|
+
+The earlier result of 26/26 versus 98/200 did not recur. The
+short and long groups cover the same photos as in the earlier
+measurements. Which photos belong to a group is insufficient to
+explain the change. The fixed-photo observations also vary within
+a period. Across the 260 periods the median ratio of the 90th to
+the 10th percentile of **total** probe times on the nominated
+action was 1.438. It exceeded 1.5 in 86 periods. Across periods
+the median ratio of the largest to smallest period median was
+1.068 among 65 cases, exceeding 1.5 only twice.
+
+### Reproduction
+
+To check randomized assignments, voting masks and the signed
+convolution on archived timings, without recompiling the kernels:
+
+~~~sh
+python scripts/interleave_study.py --out results/interleaving --physical results/physical --verify
+~~~
+
+For a new run use the [physical experiment](physical.md) data
+directory with the BSDS500 release and two historical builds.
+The schedule requires its original case records. Keep fresh
+measurements in a separate directory.
+
+~~~sh
+taskset -c 2 python scripts/interleave_trial.py --base data/imaging
+python scripts/interleave_study.py
+~~~
+
+The timing process took 879.5 s on one logical CPU and reached
+508 MiB of peak process memory on this machine. Other work was
+running on different CPUs. Processing times can change under a
+shared CPU quota or a different workload. A complete row includes
+work outside the kernel clocks.
+

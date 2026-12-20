@@ -383,6 +383,14 @@ def main():
         ("imaging_study", "--out", root / "imaging", "--verify"),
         ("physical_study", "--out", root / "physical", "--imaging", root / "imaging", "--verify"),
         (
+            "interleave_study",
+            "--out",
+            root / "interleaving",
+            "--physical",
+            root / "physical",
+            "--verify",
+        ),
+        (
             "redraw_study",
             "--root",
             root,
