@@ -74,3 +74,46 @@ better result per trajectory. A signal on a small transient can
 consume the only chance to act. The experiments contain neither a
 calibrated model of production noise nor power to estimate a
 population of small effects.
+
+## Primary replay
+
+We rechecked the first signal, ranking, selected action, labels,
+cost, issued and held verdicts on every original routine trajectory.
+The [summary](../results/scale/routines.json) keeps 1,400 trajectories
+including controls. In the table each column counts supported
+complete decisions among the same 336 mixed releases per run.
+The factors in the first two columns are slowdown percentages.
+
+|Alarm|Recovery|Discovery|Repeat|One call|
+|---:|---:|---:|---:|---:|
+|25|25|156|179|152|
+|5|25|147|167|143|
+|25|5|89|112|86|
+|5|5|85|109|79|
+
+At the smaller scale for both components, the numbers of gains and
+losses relative to the original settings were 18 and 89, 27 and 97,
+and 18 and 91. Early alarms rose from 44, 33 and 39 to 69, 53 and
+59. Changing the recovery target had more effect here. The two
+sham groups of 56 had no supported decisions in any setting. At
+the new alarm threshold they had 19 and 20 signals in total,
+compared with 11 and 13 originally. The cost of false starts remains.
+
+~~~sh
+python scripts/scale_study.py --panel routines --out results/scale --verify
+python -m pytest tests/test_scales.py tests/test_scale_study.py
+~~~
+
+## Additional decomposition
+
+After seeing the first four routine results, we suspect the tighter
+absolute limits account for much of the decrease. Run a further
+paired diagnostic on the same records, keeping the original first
+alarm and ranking fixed. Cross the two maximum ratios (1.50 and 1.10)
+with both required savings (strictly over 1/5 and strictly over 1/21).
+The two diagonals must reproduce the preceding decisions. Separate
+a loss of pilot nominees from failure to confirm and disagreement
+during assessment. Keep every case. Apply the same grid to the SQL
+and CPython records, whose builds are still running and which have
+no timing results yet. Do not choose the best requirement per case.
+A gain does not establish that users accept a smaller saving.
