@@ -1,0 +1,249 @@
+{
+  "retrieved_utc": "2026-12-20",
+  "queries": [
+    "\"performance regression threshold\" is:public committer-date:2025-01-01..2026-10-31",
+    "\"benchmark threshold\" is:public committer-date:2025-01-01..2026-10-31",
+    "\"alert-threshold\" benchmark is:public committer-date:2025-01-01..2026-10-31",
+    "\"regressions_thresholds\" is:public committer-date:2025-01-01..2026-10-31"
+  ],
+  "order": "best-match",
+  "hits": [
+    {
+      "id": "A1",
+      "url": "https://github.com/MDTechLabs/GasGuard/commit/30358c44c2e22b5578a620ae86d65028cd07f5cd",
+      "code": "Scope",
+      "comment": "New rule-duration comparison with a 50% default tolerance. Same patch as A4 at the merge."
+    },
+    {
+      "id": "A2",
+      "url": "https://github.com/CodeMasked/GasGuard/commit/30358c44c2e22b5578a620ae86d65028cd07f5cd",
+      "same_as": "A1"
+    },
+    {
+      "id": "A3",
+      "url": "https://github.com/yildirimarda/simpleetl/commit/013caf25c37e126b2e83a63841011d310609ceb9",
+      "code": "Scope",
+      "comment": "New timing ceilings by operation and input size, including 0.050 s for 1,000 rows."
+    },
+    {
+      "id": "A4",
+      "url": "https://github.com/MDTechLabs/GasGuard/commit/11723f026cf037cb05852ff753fa9aa76b055476",
+      "code": "Scope",
+      "comment": "Rule-duration threshold with a 50% default. Also seen at the merge A1."
+    },
+    {
+      "id": "A5",
+      "url": "https://github.com/CodeMasked/GasGuard/commit/11723f026cf037cb05852ff753fa9aa76b055476",
+      "same_as": "A4"
+    },
+    {
+      "id": "A6",
+      "url": "https://github.com/narumij/swift-ac-collections/commit/dc4d011dd7a77cc1aa2e39082f095d2ce7b00484",
+      "code": "Other",
+      "comment": "Printed warning corrected from 15% to 20%. The comparison was already at 20%."
+    },
+    {
+      "id": "A7",
+      "url": "https://github.com/bighnaraj2008-ai/evaluation-results-warehouse/commit/443b352ad888d44570f66173c14a23d018e145b0",
+      "code": "Scope",
+      "comment": "The regression query adds a screen on a candidate's average latency increase."
+    },
+    {
+      "id": "A8",
+      "url": "https://github.com/JosephXpanakaL/bharatopt/commit/2129bc34a942a80c576151db11e9607db69bb6f6",
+      "code": "Other",
+      "comment": "Benchmarking guide adds a claim about investigation at 5%, without a check in the diff."
+    },
+    {
+      "id": "A9",
+      "url": "https://github.com/JissxAbrahm/Bharatopt/commit/2129bc34a942a80c576151db11e9607db69bb6f6",
+      "same_as": "A8"
+    },
+    {
+      "id": "A10",
+      "url": "https://github.com/narumij/swift-ac-collections/commit/e4d4233f18b516ae52fb98657dbe16bacbde5093",
+      "code": "Scope",
+      "comment": "Adds a further 30% failure check alongside an existing 20% test, with possible overlap."
+    },
+    {
+      "id": "B1",
+      "url": "https://github.com/mrnicholasbcarter-code/verdict-core/commit/481aaefe9fe0dd5acb9e63beecb81e76ab5c2675",
+      "code": "Other",
+      "comment": "Tests of a benchmark reporter now check output consistency rather than timing success."
+    },
+    {
+      "id": "B2",
+      "url": "https://github.com/lengocphung09-debug/aris-runtime/commit/951ce6fb759cc0a8b498c155311cff75c8391113",
+      "code": "Scope",
+      "comment": "New benchmark contract combines 1.50 times baseline p95 with a 2 ms overhead ceiling. Enforcement unverified."
+    },
+    {
+      "id": "B3",
+      "url": "https://github.com/swift-dns/swift-idna/commit/7abb2bbb837030c96a0884a03f764f92edfe8cd0",
+      "code": "Changed",
+      "comment": "Named p90 limit for To_ASCII_Lax_Multiple_Domains_CPU_300K. cpuUser maximum moves from 170000000 to 160000000, minimum from 160000000 to 150000000. Compared against static bounds in CI."
+    },
+    {
+      "id": "B4",
+      "url": "https://github.com/MisterVVP/a2a-cpp/commit/9764c0a114a61b9b583cdb493cc19591c2f8d57e",
+      "code": "Other",
+      "comment": "Threshold failure becomes advisory. The comparison is still run."
+    },
+    {
+      "id": "B5",
+      "url": "https://github.com/henokakriso/OZYAN/commit/21aa8dcac12473181051a7ab25826c54b6528d13",
+      "code": "Other",
+      "comment": "Generic threshold support with CPU utilization and memory examples. No changed elapsed-time or throughput gate identified."
+    },
+    {
+      "id": "B6",
+      "url": "https://github.com/optficiallabs/DhimantAI/commit/158a6627292da2b433a0f98f3d82cbc146f79e80",
+      "code": "Other",
+      "comment": "Accuracy requirements for different content classes."
+    },
+    {
+      "id": "B7",
+      "url": "https://github.com/elyktoast/SRNA-STUDY-TOOL/commit/73b1081dec55056e318d1eb87a7067790ca994a5",
+      "code": "Other",
+      "comment": "Recall requirements by case and in aggregate."
+    },
+    {
+      "id": "B8",
+      "url": "https://github.com/nhidinh2/newTrace/commit/af46e1e75ac906d4c86db620e87e562bdd312673",
+      "code": "Other",
+      "comment": "Clustering parameters are validated before starting a benchmark."
+    },
+    {
+      "id": "B9",
+      "url": "https://github.com/JAY1196/walletledger/commit/42b60ace5baf66646ece924b84e27c7fbd038156",
+      "code": "Other",
+      "comment": "Clarification of the interpretation of existing k6 results."
+    },
+    {
+      "id": "B10",
+      "url": "https://github.com/VegettoSan/PSVitaAlive/commit/6e7e32f5c76aba038c4bf7ef30c06bf380cc05c3",
+      "code": "Other",
+      "comment": "Object size decides when to run a speed measurement."
+    },
+    {
+      "id": "C1",
+      "url": "https://github.com/davesnx/html_of_jsx/commit/2f7052f56e59197499ce61a33a6f78e25d633f34",
+      "code": "Scope",
+      "comment": "An explicit 500% alert ratio is added. The previous value is not specified in the diff."
+    },
+    {
+      "id": "C2",
+      "url": "https://github.com/IoTWeatherForecastingProject/IoT_Weather_Forecasting_Project/commit/96c95323f9b02921570223b4eef3aad438edbf60",
+      "code": "Other",
+      "comment": "Rain probabilities and weather comparisons."
+    },
+    {
+      "id": "C3",
+      "url": "https://github.com/IoTWeatherForecastingProject/IoT_Weather_Forecasting_Project/commit/b4ae0731be6bc1e5144b9fbe3d07034a4f792337",
+      "code": "Other",
+      "comment": "Weather and sensor thresholds."
+    },
+    {
+      "id": "C4",
+      "url": "https://github.com/petarbramestojanovic/Analytics-prototype/commit/caca7ec7972f680ee9e3b4935456cf5bdde0b0c5",
+      "code": "Other",
+      "comment": "Alert presentation in a dashboard."
+    },
+    {
+      "id": "C5",
+      "url": "https://github.com/ea-arnob-07/EA-Mart-POS/commit/26251f3f5197f379075fec93c84f87986a3126d8",
+      "code": "Other",
+      "comment": "An inventory reorder level."
+    },
+    {
+      "id": "C6",
+      "url": "https://github.com/diareuse/spike/commit/47be7c8ec56c6693ed00da399cd9537c6009aac1",
+      "code": "Scope",
+      "comment": "Explicit 130% threshold removed and failure on alert disabled."
+    },
+    {
+      "id": "C7",
+      "url": "https://github.com/moov-io/tr31/commit/36a2f8fac1ddae33e4abd54c9d24bd35e8749cb5",
+      "code": "Changed",
+      "comment": "Shared benchmark alert ratio raised from 120% to 150%. Sampling and runner settings also changed. Common template with the other moov-io hits."
+    },
+    {
+      "id": "C8",
+      "url": "https://github.com/moov-io/iso8583/commit/d2e88e350ff9a037f7d0211d7a00ec5d2558171a",
+      "code": "Changed",
+      "comment": "Shared benchmark alert ratio raised from 120% to 150%. Sampling and runner settings also changed. Common template with the other moov-io hits."
+    },
+    {
+      "id": "C9",
+      "url": "https://github.com/moov-io/metro2/commit/7a61280c7c6964a683784602a842a9a603825265",
+      "code": "Changed",
+      "comment": "Shared benchmark alert ratio raised from 120% to 150%. Sampling and runner settings also changed. Common template with the other moov-io hits."
+    },
+    {
+      "id": "C10",
+      "url": "https://github.com/moov-io/pamspr/commit/a2676c9f0252b58b027058fa70dfd4bba4b5f2c8",
+      "code": "Changed",
+      "comment": "Shared benchmark alert ratio raised from 120% to 150%. Sampling and runner settings also changed. Common template with the other moov-io hits."
+    },
+    {
+      "id": "D1",
+      "url": "https://github.com/DaFum/neurotoxic-game/commit/62a954fa46990e49334f5b93ccf514293119de9f",
+      "code": "Other",
+      "comment": "Functional UI conditions and tests."
+    },
+    {
+      "id": "D2",
+      "url": "https://github.com/AnAtoliy-AA/arcadeum/commit/1ad15332467d5ceaa69081880b1b1c65434b682d",
+      "code": "Other",
+      "comment": "Composite Lighthouse category scores. No timing component directly changed in the diff."
+    },
+    {
+      "id": "D3",
+      "url": "https://github.com/dantun9090-crypto/phlab-0c310b4c/commit/140a5f3cb5393e106d15a190ca2f8221c55bd773",
+      "code": "Changed",
+      "comment": "Lighthouse timing assertions. Desktop LCP 2500 to 2100 ms and mobile LCP 2500 to 11000 ms. CPU blocking limits and composite scores change as well."
+    },
+    {
+      "id": "D4",
+      "url": "https://github.com/pinax-network/token-api-validator/commit/bb6254c1af8298e171b4f107d4a33fd5115e3df8",
+      "code": "Other",
+      "comment": "Methodology document rearranged."
+    },
+    {
+      "id": "D5",
+      "url": "https://github.com/jcbianic/flask-jeroboam/commit/9165e209187f4836737c2a1c69ba3ac2e2503c0c",
+      "code": "Other",
+      "comment": "Complexity gate."
+    },
+    {
+      "id": "D6",
+      "url": "https://github.com/Keyhole-Koro/Synthify/commit/c568500618b18d6f167a85b6001c954877ae53c1",
+      "code": "Other",
+      "comment": "Rate-limit pressure and rejection-rate alerting."
+    },
+    {
+      "id": "D7",
+      "url": "https://github.com/toon-protocol/connector/commit/f385fc5159ab92829f1bdf901094abe46394484e",
+      "code": "Other",
+      "comment": "Test coverage."
+    },
+    {
+      "id": "D8",
+      "url": "https://github.com/braxhughes/claude-pool/commit/2b75b6c86e84517e9d5cc30ac361f8170ad8c39a",
+      "code": "Other",
+      "comment": "Threshold cases in a usage-reporting test suite."
+    },
+    {
+      "id": "D9",
+      "url": "https://github.com/silasblackpine/blackpine_signals/commit/11654c724c38fda9f9fdc33a51fe30d9f11e6e02",
+      "code": "Other",
+      "comment": "Scoring and discovery thresholds."
+    },
+    {
+      "id": "D10",
+      "url": "https://github.com/frankbardon/pulse/commit/d96343bbe9dd204c0d7a6d7fbab9d5dd94134aa3",
+      "code": "Other",
+      "comment": "Statistical model syntax and parameters."
+    }
+  ]
+}

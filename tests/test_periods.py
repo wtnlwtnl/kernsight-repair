@@ -68,3 +68,50 @@ def test_changes_to_randomized_assignment_rejected(sample):
             row[3].append(0)
         with pytest.raises(ValueError):
             module.parse(x, c)
+
+
+def test_assignment_test_enumerates_all_positions(sample):
+    from itertools import product
+
+    study = importlib.import_module("context_study")
+    v = [(0, 1, 1), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 0, 0)]
+    positions = [0, 0, 1, 2, 1]
+
+    def stat(c):
+        return sum(
+            t[j] - sum(x for i, x in enumerate(t) if i != j) / 2 for t, j in zip(v, c, strict=True)
+        )
+
+    ref = stat(positions)
+    p = study.randomization(v, positions)
+    extreme = sum(abs(stat(c)) >= abs(ref) for c in product(range(3), repeat=len(v)))
+    assert p["full_minus_small_mean"] == ref
+    assert p["extreme"] == extreme and p["possible"] == 3 ** len(v)
+    assert p["two_sided"] == extreme / 3 ** len(v)
+    assert study.randomization([(1, 1, 1)] * 10, [1] * 10)["two_sided"] == 1
+    assert study.randomization([(1, 0, 0)] * 4, [0] * 4)["two_sided"] == 1 / 81
+    with pytest.raises(ValueError):
+        study.randomization([], [])
+
+
+def test_period_thresholds_and_ties(sample):
+    from kernsight import pilot
+
+    study = importlib.import_module("context_study")
+    c = {**case(), "limits": [120] * 8, "statement": 501, "prior": 0}
+
+    def measure(i, yes, smaller):
+        ns = {
+            m: (50,) * 8 if m == 3 and i < yes or m == 1 and i < smaller else (100,) * 8
+            for m in range(4)
+        }
+        return pilot.Block(i, (0, 1, 2, 3), ns, dict.fromkeys(range(4), True))
+
+    def run(yes, smaller):
+        return study.evaluate(c, [measure(i, yes, smaller) for i in range(128)])
+
+    assert run(65, 63)["statement_reason"] == "supported"
+    assert run(64, 63)["statement_reason"] == "tie"
+    assert run(127, 65)["statement_reason"] == "smaller_suffices"
+    assert run(60, 61)["statement_reason"] == "too_slow"
+    assert run(63, 65)["statement_reason"] == "both"

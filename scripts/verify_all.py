@@ -339,6 +339,7 @@ def main():
     external(root)
     steps = [
         ("study", "--results", root),
+        ("gate_audit",),
         ("compare_sets", "--out", root / "mixed", "--verify"),
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),
