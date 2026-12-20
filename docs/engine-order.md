@@ -88,3 +88,57 @@ checks are descriptive. Preserve timing cost, including unsuccessful
 attempts. A change to the result can involve input materialization,
 memory allocation, delayed checking, interference, scheduling and
 timing noise. This comparison cannot isolate a hardware mechanism.
+
+## Outcome
+
+We completed 316 paired trials (304 changes and 12 controls), retaining
+all 455 changes and 91 controls in the denominators. No output checks
+failed. Only 19 changed cases nominated the same nonempty action in
+both decision periods.
+
+|Decision period|Pilot choices|Pairs|Anchor claims|Complete claims|Supported complete on separate|Supported complete on shared|Decision calls|Wall seconds|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Shared|145|105|5|2|0|0|13,924|57.1|
+|Separate|68|54|2|1|1|1|9,920|74.0|
+
+The primary contrast gained **one** complete decision and lost none
+on the 455 changes. Both possible assignments of that single discordant
+case are equally extreme (two-sided p=1). The supported response
+on case 769 was constant, with radius 0.31 percentage points. Fixed,
+single-switch, restricted enumeration and the compact policy agreed
+on the issued and supported counts. No decision reached five points.
+Neither policy retained an action on controls. On separate assessment
+alone, one of five and two of two anchor claims had support. On shared
+assessment, those figures were three and two. We have no evidence of
+an improvement in complete returns from changing preparation.
+
+**Does binding order still matter?** Each numerator is the number of
+hits on the 13 fresh rows of a chosen pair at all deadlines, partitioned
+by relative order of the pair and the installed control. Other bindings
+can intervene between the two. The selection of a pair also differs
+between rows of this table, so this is descriptive.
+
+|Decision context|Pair proposals|Control earlier|Pair earlier|
+|---|---:|---:|---:|
+|Original|115|504/754 (66.8%)|190/741 (25.6%)|
+|New shared|105|497/689 (72.1%)|145/676 (21.4%)|
+|New separate|54|161/371 (43.4%)|131/331 (39.6%)|
+
+The order gap is smaller with separate preparation, but both proportions
+are below half. Re-preparing reduced nominations and consumed more time
+per call. The median whole decision period was 151 ms with sharing and
+160 ms with separate preparation. The two corresponding assessments
+of the 304 triggered changes took 534 and 1,153 seconds respectively.
+All 316 cases, including preparation, preflight and transcript validation,
+took 1,924 seconds on one CPU with peak individual process RSS of
+164 MiB. The unchanged primary zero from the original experiment and
+the two new periods use different input sequences.
+
+[Archive](../results/preparation/) · [Implementation](../scripts/preparation_trial.py) · [Recalculation](../scripts/preparation_study.py)
+
+~~~bash
+python scripts/preparation_study.py --out results/preparation --verify
+# For new timings after installing the original Polars environments
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 python scripts/preparation_trial.py
+python scripts/preparation_study.py
+~~~
