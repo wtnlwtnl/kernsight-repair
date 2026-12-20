@@ -350,6 +350,7 @@ def main():
         ("path_study", "--out", root / "paths", "--verify"),
         ("operation_study", "--out", root / "operations", "--verify"),
         ("engine_study", "--out", root / "engine", "--verify"),
+        ("suite_study", "--out", root / "suite", "--verify"),
         ("duck_study", "--out", root / "duck", "--verify"),
         ("grouping_study", "--out", root / "grouping", "--catalog", root / "catalog", "--verify"),
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),

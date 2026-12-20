@@ -99,3 +99,53 @@ alternate order over seven repetitions and report median latency.
 The optimized version returns a compact answer. The enumerator
 produces a truth value at every choice. An array is useful when a
 developer explicitly needs the expanded table.
+
+## Results
+
+All 80 trials completed, with no observed output losses. A pilot
+choice is one accepted at the original all-stage thresholds. The last
+column ignores the trigger and selection and asks whether some
+supported action existed at every assignment on assessment. It may
+use different actions for different assignments.
+
+|Change, batch size|Early|Silent|Timely|Pilot choices|Confirmed anchors|Complete|Available in assessment|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|2.0.0, 8192|1|2|13|6|1|0|11|
+|2.0.0, 65536|1|8|7|0|0|0|0|
+|2.2.0, 8192|3|0|13|4|0|0|4|
+|2.2.0, 65536|4|8|4|0|0|0|0|
+
+Of ten primary and secondary proposals eight were pairs. No regular
+proposal switched actions. The only retained anchor was supported.
+No method retained a complete decision. With an external release
+marker the six policies still all gave zero. The four groups of four
+shams had one, zero, zero and one timely alarms, yielding only one
+pilot choice and no confirmed anchors. Three shams in the first group
+and one in the third had an apparent action in assessment for every
+set of deadlines. This is a reason to distrust uncontrolled readings
+of a measurement table as evidence of an actual regression.
+
+The four-version decision and assessment panels require 332 executions
+per trial, 26,560 total or 398,400 timed collections, before charging
+monitoring. Monitoring and the untimed correctness probes are separate.
+The regular decision on the primary group would consume 508 calls on
+the full plan or 378 under pruning. The marker diagnostic produced
+20 proposals across all groups, including controls. Across these cases,
+the median of seven-repeat medians at the nominal thresholds was
+0.456 ms for the compact routine and 1.612 ms for the array over
+all assignments. Expressing a decision with a few conditions also
+changes output size. This comparison includes the same timed inputs
+but excludes measuring the actual releases. The difference is small
+relative to the 2,324 seconds needed to run the original workload
+on one core. Peak individual process RSS was 229 MiB.
+
+[Archive](../results/suite/) · [Controller](../scripts/suite_trial.py) ·
+[Comparison](../scripts/suite_study.py) ·
+[Independent preparation follow-up](suite-order.md)
+
+~~~bash
+python scripts/suite_study.py --out results/suite --verify
+# Existing Polars environments as in engine-change.md, for a fresh run
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 3 python scripts/suite_trial.py
+taskset -c 3 python scripts/suite_study.py
+~~~
