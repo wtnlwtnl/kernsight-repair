@@ -343,6 +343,12 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("dbregress_study", "--out", root / "dbregress", "--verify"),
+        ("dbregress_tests", "--out", root / "dbregress", "--verify"),
+        ("dbregress_scope", "--out", root / "dbregress", "--verify"),
+        ("dbregress_behavior", "--out", root / "dbregress", "--verify"),
+        ("dbregress_examples", "--out", root / "dbregress", "--verify"),
+        ("dbregress_decisions", "--out", root / "dbregress", "--verify"),
         ("ttmde_study", "--out", root / "ttmde", "--verify"),
         ("carryover_study", "--root", root, "--out", root / "carryover", "--verify"),
         ("self_study", "--root", root, "--out", root / "self", "--verify"),
@@ -373,7 +379,7 @@ def main():
                 *option,
                 "--verify",
             )
-            for panel in ("routines", "stress")
+            for panel in ("routines", "stress", "dbregress")
             for folder, option in (("scale", ()), ("scale-parts", ("--parts",)))
         ),
         ("fedora_select", "--out", root / "fedora", "--verify"),

@@ -1,0 +1,3381 @@
+{
+  "cases": [
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0108948139151317,
+            1.0116949221993858,
+            0.9957470238137907
+          ],
+          "median_ns": [
+            12376154409.0,
+            12370117788.5,
+            5997469.5
+          ],
+          "median_vs_installed": [
+            0.9894588794073667,
+            0.9886965347855752,
+            1.0047415894685403
+          ],
+          "pairs": 20
+        },
+        "2": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "installed_vs_arm": [
+            1133.0589835524288,
+            2118.1288516322857,
+            1.0739554471441568
+          ],
+          "median_ns": [
+            11294686.5,
+            6087985.5,
+            5573257.5
+          ],
+          "median_vs_installed": [
+            0.0008825667105268535,
+            0.00047222946753389827,
+            0.9312221408092178
+          ],
+          "pairs": 20
+        },
+        "3": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "installed_vs_arm": [
+            1013.3224079839115,
+            2247.2900038527373,
+            1.0711424963468164
+          ],
+          "median_ns": [
+            12087108.5,
+            5808610.0,
+            5709796.0
+          ],
+          "median_vs_installed": [
+            0.000986901275997802,
+            0.0004450428926490493,
+            0.9338335637514648
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            19,
+            16,
+            19,
+            16
+          ],
+          "installed_vs_arm": [
+            1096.8735145065557,
+            2270.90749215333,
+            1.089665097857814
+          ],
+          "median_ns": [
+            12005895.0,
+            5625954.0,
+            5734884.5
+          ],
+          "median_vs_installed": [
+            0.0009119406257664254,
+            0.00044037834950098594,
+            0.9177131605773163
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            12700207357.5,
+            12693951845.0,
+            6133114.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "installed_vs_arm": [
+            1009.0307303606544,
+            2230.6998493577103,
+            0.964825988582589
+          ],
+          "median_ns": [
+            12851205.0,
+            5865475.5,
+            6403911.0
+          ],
+          "median_vs_installed": [
+            0.000991058841615597,
+            0.0004482948706831291,
+            1.0364573964883075
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 578
+      },
+      "complete": true,
+      "confirmation": {
+        "anchor": true,
+        "cut": 12,
+        "fixed": {
+          "all": true,
+          "edits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              13
+            ],
+            [
+              13
+            ],
+            [
+              13
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "n": 16,
+        "rule": {
+          "all": true,
+          "edits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              13
+            ],
+            [
+              13
+            ],
+            [
+              13
+            ],
+            [
+              13
+            ]
+          ]
+        }
+      },
+      "constant": true,
+      "cost": 44,
+      "eligible": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 2,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              17
+            ],
+            [
+              17
+            ],
+            [
+              17
+            ],
+            [
+              17
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              17
+            ],
+            [
+              17
+            ],
+            [
+              17
+            ],
+            [
+              17
+            ]
+          ]
+        }
+      },
+      "issued": true,
+      "limits": [
+        9150657.0,
+        8825564.25
+      ],
+      "name": "join-order-defaf0d",
+      "nominee": 2,
+      "partial": true,
+      "pilot": {
+        "1": [
+          0
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          2,
+          0,
+          3
+        ]
+      },
+      "policy": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "source_units": 12,
+      "status": "timely",
+      "supported": true,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            20,
+            20,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            351.6435419922516,
+            731.9644144981806,
+            1.0170553272444347
+          ],
+          "median_ns": [
+            1980272.5,
+            984592.0,
+            1041777.0
+          ],
+          "median_vs_installed": [
+            0.0028444527376925736,
+            0.0013677082277066103,
+            0.9833150203094008
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "installed_vs_arm": [
+            382.3613330232949,
+            786.6935251979348,
+            1.1281247851402454
+          ],
+          "median_ns": [
+            1973397.5,
+            933383.0,
+            980797.5
+          ],
+          "median_vs_installed": [
+            0.0026158267242117174,
+            0.0012728674720195094,
+            0.8891982222887859
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            731237616.0,
+            730055455.0,
+            1066176.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "installed_vs_arm": [
+            369.2855247242328,
+            730.6364576946917,
+            1.0439391146018893
+          ],
+          "median_ns": [
+            1870636.0,
+            1088952.0,
+            1000372.0
+          ],
+          "median_vs_installed": [
+            0.0027079354458961124,
+            0.0013686804576979908,
+            0.9595553594270462
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": true,
+      "confirmation": {
+        "anchor": true,
+        "cut": 18,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              25
+            ],
+            [
+              24
+            ],
+            [
+              25
+            ],
+            [
+              24
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              25
+            ],
+            [
+              24
+            ],
+            [
+              25
+            ],
+            [
+              24
+            ]
+          ]
+        }
+      },
+      "constant": true,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              20
+            ],
+            [
+              20
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              20
+            ],
+            [
+              20
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        }
+      },
+      "issued": true,
+      "limits": [
+        1582373.25,
+        1572660.0
+      ],
+      "name": "orderby-limit-bf4617",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          2
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 5,
+      "status": "timely",
+      "supported": true,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "installed_vs_arm": [
+            1.0253172612175927,
+            1.0434724665027706,
+            0.9662789375790263
+          ],
+          "median_ns": [
+            156937180.0,
+            72498560.5,
+            70592160.0
+          ],
+          "median_vs_installed": [
+            0.9755055294796459,
+            0.9583387206967452,
+            1.0349005285079291
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "installed_vs_arm": [
+            0.9974710923311797,
+            0.9816079051579084,
+            1.0083766181195415
+          ],
+          "median_ns": [
+            131036092.0,
+            67495981.0,
+            63708804.5
+          ],
+          "median_vs_installed": [
+            1.0029378799120308,
+            1.0191028838736451,
+            0.9916935182353164
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            155402937.5,
+            69265357.0,
+            76900135.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "installed_vs_arm": [
+            1.0424791024837141,
+            1.1210063049688506,
+            0.9800821430343165
+          ],
+          "median_ns": [
+            144187953.0,
+            66883760.5,
+            75635155.0
+          ],
+          "median_vs_installed": [
+            0.9593011306546125,
+            0.9060381366332811,
+            1.0208957547699398
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "constant": false,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "issued": false,
+      "limits": [
+        115501692.75,
+        107371770.75
+      ],
+      "name": "view-coroutine-copy-3.21",
+      "partial": false,
+      "source_units": 3,
+      "status": "silent",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "installed_vs_arm": [
+            1.0849178536063564,
+            1.0812221609646744,
+            0.9779725048390735
+          ],
+          "median_ns": [
+            344978414.5,
+            300245766.5,
+            48088496.5
+          ],
+          "median_vs_installed": [
+            0.9252672268796116,
+            0.9248987152121804,
+            1.0243707798960482
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "installed_vs_arm": [
+            1.1127359259064433,
+            1.165521963040586,
+            1.0152943891668966
+          ],
+          "median_ns": [
+            322097754.0,
+            273124768.5,
+            52685632.0
+          ],
+          "median_vs_installed": [
+            0.9006238994303014,
+            0.8597365246961528,
+            0.9868291658668025
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            373912843.0,
+            321589207.5,
+            52538265.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            6,
+            6,
+            5,
+            5
+          ],
+          "installed_vs_arm": [
+            1.1327036322029294,
+            1.129088348809925,
+            1.1711076447891517
+          ],
+          "median_ns": [
+            331187815.5,
+            281852900.5,
+            40579816.5
+          ],
+          "median_vs_installed": [
+            0.8829789646772259,
+            0.8859559159624705,
+            0.8569118821439898
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "constant": false,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "issued": false,
+      "limits": [
+        336786022.5,
+        62348037.75
+      ],
+      "name": "json-small-snippet",
+      "partial": false,
+      "source_units": 4,
+      "status": "silent",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 25,
+        "job_only": null,
+        "status": "timely",
+        "trigger": [
+          "control"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            8,
+            7,
+            8,
+            7
+          ],
+          "installed_vs_arm": [
+            1.185169408637765,
+            1.2777906657963287,
+            0.9695891525959061
+          ],
+          "median_ns": [
+            31783666.0,
+            18843756.0,
+            12777946.0
+          ],
+          "median_vs_installed": [
+            0.8437764456615682,
+            0.782614294438368,
+            1.0320278309401394
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "installed_vs_arm": [
+            1.415453586094439,
+            1.6229528640298523,
+            0.9268583406220783
+          ],
+          "median_ns": [
+            28684854.5,
+            13335478.0,
+            12887319.0
+          ],
+          "median_vs_installed": [
+            0.706488085201388,
+            0.6161642588620583,
+            1.078959288161316
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            37525033.5,
+            24597710.5,
+            12259872.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            6,
+            6,
+            4,
+            4
+          ],
+          "installed_vs_arm": [
+            1.1566761835263955,
+            1.1217052091650883,
+            0.977897691888092
+          ],
+          "median_ns": [
+            33415628.5,
+            20751410.0,
+            12500501.0
+          ],
+          "median_vs_installed": [
+            0.8648178869954968,
+            0.891500122370867,
+            1.0226606971099825
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "confirmation": {
+        "anchor": false,
+        "cut": 18,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              10
+            ],
+            [
+              10
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              10
+            ],
+            [
+              10
+            ]
+          ]
+        }
+      },
+      "constant": false,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": false,
+        "cut": 11,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              8
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              8
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      },
+      "issued": false,
+      "limits": [
+        27686706.75,
+        19806614.25
+      ],
+      "name": "covering-index-virtual-column",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          2
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 7,
+      "status": "timely",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": null,
+        "status": "timely",
+        "trigger": [
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            9,
+            9,
+            7,
+            7
+          ],
+          "installed_vs_arm": [
+            1.4042507662364923,
+            2.8512107224543826,
+            0.883486806184363
+          ],
+          "median_ns": [
+            46785842.0,
+            20642716.0,
+            28386714.0
+          ],
+          "median_vs_installed": [
+            0.7127373777117337,
+            0.35162996242836886,
+            1.1319232199891047
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "installed_vs_arm": [
+            1.6178742578559189,
+            2.401014194011694,
+            0.957728320776337
+          ],
+          "median_ns": [
+            49715064.5,
+            20521257.5,
+            23756138.0
+          ],
+          "median_vs_installed": [
+            0.6182061439461045,
+            0.41649158765579886,
+            1.0445099777630142
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            77056794.5,
+            49305031.5,
+            17796320.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            8,
+            7,
+            8,
+            7
+          ],
+          "installed_vs_arm": [
+            1.4702418776133743,
+            2.1648529879812384,
+            1.0106624435368796
+          ],
+          "median_ns": [
+            48464721.5,
+            20559649.5,
+            24133776.0
+          ],
+          "median_vs_installed": [
+            0.6801999892101304,
+            0.46195347718444574,
+            0.9894872237519319
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "constant": false,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "issued": false,
+      "limits": [
+        27612943.5,
+        30980241.0
+      ],
+      "name": "fts3-matchinfo-c95994",
+      "partial": false,
+      "pilot": {
+        "1": [
+          0
+        ]
+      },
+      "source_units": 1,
+      "status": "timely",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 23,
+        "job_only": 23,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            143.2100968886374,
+            304.34949955670356,
+            0.9964756169670619
+          ],
+          "median_ns": [
+            17439383.0,
+            8178566.5,
+            9263032.5
+          ],
+          "median_vs_installed": [
+            0.006982783264324999,
+            0.0032947056886729357,
+            1.0036793991069264
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "installed_vs_arm": [
+            122.46721205705751,
+            250.95918325445962,
+            0.9961019757961964
+          ],
+          "median_ns": [
+            21905422.5,
+            10145732.5,
+            9588604.0
+          ],
+          "median_vs_installed": [
+            0.008170466449064377,
+            0.003985039451031757,
+            1.003978297182522
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            2614436124.5,
+            2608417310.5,
+            9543602.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "installed_vs_arm": [
+            145.0157363006124,
+            277.48401908052745,
+            1.072801057904533
+          ],
+          "median_ns": [
+            18270533.0,
+            9437398.5,
+            8929099.5
+          ],
+          "median_vs_installed": [
+            0.006900334908550286,
+            0.0036094753415779985,
+            0.9324582943544925
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "confirmation": {
+        "anchor": false,
+        "cut": 18,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ]
+          ]
+        }
+      },
+      "constant": false,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        }
+      },
+      "issued": false,
+      "limits": [
+        13456649.25,
+        13127781.75
+      ],
+      "name": "scalar-subquery-531eca",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          3
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 1,
+      "status": "timely",
+      "supported": false,
+      "unchanged": {
+        "index": 28,
+        "job_only": 28,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "units": [
+        0
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "installed_vs_arm": [
+            5.730009258720928,
+            11.473547099034892,
+            1.0738016172700273
+          ],
+          "median_ns": [
+            20349496.0,
+            9019470.5,
+            10801266.0
+          ],
+          "median_vs_installed": [
+            0.17451983444778857,
+            0.08715902755095956,
+            0.932374265700202
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            5.182603666913886,
+            11.430091463844677,
+            1.011883900093565
+          ],
+          "median_ns": [
+            18964051.5,
+            8897188.0,
+            8964172.5
+          ],
+          "median_vs_installed": [
+            0.19299341596757533,
+            0.0875017740707428,
+            0.9882563352829264
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            115103103.0,
+            102939031.5,
+            9507545.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "installed_vs_arm": [
+            5.3095990769224874,
+            8.116764827099114,
+            1.0890921600067363
+          ],
+          "median_ns": [
+            21701301.0,
+            12876791.5,
+            8822136.0
+          ],
+          "median_vs_installed": [
+            0.18837633161095518,
+            0.12321211283050951,
+            0.9195126005321148
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "confirmation": {
+        "anchor": false,
+        "cut": 18,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              12
+            ],
+            [
+              12
+            ]
+          ]
+        }
+      },
+      "constant": false,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": false,
+        "cut": 11,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              3
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "issued": false,
+      "limits": [
+        7864199.25,
+        7962868.5
+      ],
+      "name": "fcntl-size-hint-05c983",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          3
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 1,
+      "status": "timely",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            1347.8454441284935,
+            2105.597455652662,
+            1.0194900058077714
+          ],
+          "median_ns": [
+            1346470.5,
+            876217.5,
+            456348.0
+          ],
+          "median_vs_installed": [
+            0.0007419438177332517,
+            0.0004749306637189105,
+            0.9808979607662118
+          ],
+          "pairs": 20
+        },
+        "2": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0175082865691947,
+            1.0175735442477367,
+            0.9914283712346506
+          ],
+          "median_ns": [
+            1754588161.5,
+            1754030656.5,
+            492316.0
+          ],
+          "median_vs_installed": [
+            0.9827979641570287,
+            0.9827346742346483,
+            1.0087956127840902
+          ],
+          "pairs": 20
+        },
+        "3": {
+          "hits": [
+            18,
+            18,
+            17,
+            17
+          ],
+          "installed_vs_arm": [
+            1284.8541928997336,
+            2058.6338748418566,
+            0.8703966730682597
+          ],
+          "median_ns": [
+            1397428.5,
+            854544.5,
+            499648.0
+          ],
+          "median_vs_installed": [
+            0.0007783311383746923,
+            0.00048577409121961586,
+            1.1524846398971698
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            19,
+            19,
+            18,
+            18
+          ],
+          "installed_vs_arm": [
+            1382.5183819546291,
+            2120.337157548697,
+            0.9397277377184308
+          ],
+          "median_ns": [
+            1336941.5,
+            859401.5,
+            493404.5
+          ],
+          "median_vs_installed": [
+            0.0007233338348205335,
+            0.0004716691168389367,
+            1.064484258929658
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            1812388271.0,
+            1811869254.5,
+            468927.0
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            1489.3900030595883,
+            2233.160836078576,
+            1.0703584059993991
+          ],
+          "median_ns": [
+            1212981.0,
+            808515.0,
+            411476.5
+          ],
+          "median_vs_installed": [
+            0.0006719414124152728,
+            0.0004477957827687046,
+            0.9343072175076994
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 578
+      },
+      "complete": true,
+      "confirmation": {
+        "anchor": true,
+        "cut": 12,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              15
+            ],
+            [
+              15
+            ],
+            [
+              15
+            ],
+            [
+              15
+            ]
+          ]
+        },
+        "n": 16,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              15
+            ],
+            [
+              15
+            ],
+            [
+              15
+            ],
+            [
+              15
+            ]
+          ]
+        }
+      },
+      "constant": true,
+      "cost": 44,
+      "eligible": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 2,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        }
+      },
+      "issued": true,
+      "limits": [
+        1235748.0,
+        720873.0
+      ],
+      "name": "minmax-b8ba2f",
+      "nominee": 1,
+      "partial": true,
+      "pilot": {
+        "1": [
+          2
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          3,
+          3,
+          1
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 2,
+      "status": "timely",
+      "supported": true,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            13,
+            11,
+            13,
+            11
+          ],
+          "installed_vs_arm": [
+            342.986482556925,
+            719.8836213194081,
+            1.0292710909744591
+          ],
+          "median_ns": [
+            2834364.5,
+            1392773.0,
+            1407771.0
+          ],
+          "median_vs_installed": [
+            0.002916655695005678,
+            0.0013891187106077761,
+            0.9715822294794796
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            15,
+            14,
+            15,
+            14
+          ],
+          "installed_vs_arm": [
+            373.2204521825309,
+            730.3165719698441,
+            1.1108113132926225
+          ],
+          "median_ns": [
+            2725716.5,
+            1342773.5,
+            1398266.5
+          ],
+          "median_vs_installed": [
+            0.0026794195100694512,
+            0.0013692764471656058,
+            0.90207028966689
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            999676774.0,
+            998106113.5,
+            1492802.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            17,
+            14,
+            12,
+            9
+          ],
+          "installed_vs_arm": [
+            360.72826093558876,
+            739.2212816682243,
+            1.0339046360332165
+          ],
+          "median_ns": [
+            2796497.5,
+            1337525.0,
+            1467865.5
+          ],
+          "median_vs_installed": [
+            0.0027721715174848878,
+            0.0013527795445368877,
+            0.9675675360970541
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": false,
+      "confirmation": {
+        "anchor": false,
+        "cut": 18,
+        "fixed": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              19
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": false,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "shortfall": [
+            3,
+            1,
+            1,
+            "hits"
+          ],
+          "votes": [
+            [
+              19
+            ],
+            [
+              16
+            ],
+            [
+              16
+            ],
+            [
+              13
+            ]
+          ]
+        }
+      },
+      "constant": false,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              13
+            ],
+            [
+              11
+            ],
+            [
+              13
+            ],
+            [
+              11
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              13
+            ],
+            [
+              11
+            ],
+            [
+              13
+            ],
+            [
+              11
+            ]
+          ]
+        }
+      },
+      "issued": false,
+      "limits": [
+        1461868.5,
+        1531872.75
+      ],
+      "name": "pushdown-1ad418",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          2
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 5,
+      "status": "timely",
+      "supported": false,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 24,
+        "job_only": 24,
+        "status": "timely",
+        "trigger": [
+          "job",
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            20,
+            20,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            310.7785721652781,
+            600.5470563890126,
+            0.9979622669200412
+          ],
+          "median_ns": [
+            3248308.0,
+            1636708.0,
+            1596036.5
+          ],
+          "median_vs_installed": [
+            0.00321781503685518,
+            0.0016651904031108585,
+            1.0022085819280075
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            323.9250702576902,
+            653.961011097547,
+            1.0253710072999067
+          ],
+          "median_ns": [
+            2918950.5,
+            1500139.0,
+            1552787.0
+          ],
+          "median_vs_installed": [
+            0.003087634223208573,
+            0.001529213511840914,
+            0.9753278265799922
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            984399554.0,
+            982769736.5,
+            1588390.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "installed_vs_arm": [
+            330.3365504846896,
+            628.8132383125271,
+            1.042178444658255
+          ],
+          "median_ns": [
+            3019705.5,
+            1550053.0,
+            1498912.0
+          ],
+          "median_vs_installed": [
+            0.003027699689840164,
+            0.001590707419268485,
+            0.9596243900955908
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 378
+      },
+      "complete": true,
+      "confirmation": {
+        "anchor": true,
+        "cut": 18,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              22
+            ],
+            [
+              21
+            ],
+            [
+              22
+            ],
+            [
+              21
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              22
+            ],
+            [
+              21
+            ],
+            [
+              22
+            ],
+            [
+              21
+            ]
+          ]
+        }
+      },
+      "constant": true,
+      "cost": 58,
+      "eligible": {
+        "1": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 1,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              20
+            ],
+            [
+              20
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              20
+            ],
+            [
+              20
+            ],
+            [
+              19
+            ],
+            [
+              19
+            ]
+          ]
+        }
+      },
+      "issued": true,
+      "limits": [
+        1977573.0,
+        2062555.5
+      ],
+      "name": "leftjoin-view-198b3e",
+      "nominee": 1,
+      "partial": false,
+      "pilot": {
+        "1": [
+          3
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 1,
+      "status": "timely",
+      "supported": true,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0
+      ],
+      "varying": false
+    },
+    {
+      "alarm": {
+        "index": 26,
+        "job_only": null,
+        "status": "timely",
+        "trigger": [
+          "primary"
+        ]
+      },
+      "assessment": {
+        "1": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "installed_vs_arm": [
+            1.3232170791658149,
+            1.7140224273186293,
+            0.9718205398140325
+          ],
+          "median_ns": [
+            871994982.5,
+            499274497.5,
+            402309818.5
+          ],
+          "median_vs_installed": [
+            0.7559932973945993,
+            0.5834337597846564,
+            1.0290922578395478
+          ],
+          "pairs": 20
+        },
+        "2": {
+          "hits": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "installed_vs_arm": [
+            0.9939204763548231,
+            0.9804327786074103,
+            0.9808202175393645
+          ],
+          "median_ns": [
+            1183386705.5,
+            801488897.0,
+            372475701.5
+          ],
+          "median_vs_installed": [
+            1.0061232307746044,
+            1.0199798994963993,
+            1.0202749191458007
+          ],
+          "pairs": 20
+        },
+        "3": {
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "installed_vs_arm": [
+            1.3318778004920988,
+            1.6285822025595083,
+            0.9978809828643175
+          ],
+          "median_ns": [
+            843020624.0,
+            476634775.0,
+            382908617.5
+          ],
+          "median_vs_installed": [
+            0.7508275348309026,
+            0.6143212851029409,
+            1.0021255215647176
+          ],
+          "pairs": 20
+        },
+        "4": {
+          "hits": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "installed_vs_arm": [
+            0.9958147646832685,
+            0.9886896374921811,
+            1.0369486796924068
+          ],
+          "median_ns": [
+            1159319190.5,
+            805227415.5,
+            347030357.0
+          ],
+          "median_vs_installed": [
+            1.0042178162556863,
+            1.0114698477552704,
+            0.9644842395632207
+          ],
+          "pairs": 20
+        },
+        "5": {
+          "hits": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "installed_vs_arm": [
+            1.3601601890697554,
+            1.6456380023090489,
+            0.9400201451165324
+          ],
+          "median_ns": [
+            854813692.0,
+            485888363.5,
+            386456365.0
+          ],
+          "median_vs_installed": [
+            0.7352694993593404,
+            0.6076691562326724,
+            1.0638250480705551
+          ],
+          "pairs": 20
+        },
+        "6": {
+          "hits": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "installed_vs_arm": [
+            0.9757693108247179,
+            1.003204040460044,
+            0.9848352985959374
+          ],
+          "median_ns": [
+            1177627311.0,
+            787667331.5,
+            366768456.0
+          ],
+          "median_vs_installed": [
+            1.0250692240129808,
+            0.9968062467040816,
+            1.0157405431354731
+          ],
+          "pairs": 20
+        },
+        "7": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "installed_vs_arm": [
+            1.4747485407999004,
+            1.7646918058457106,
+            1.1346662018905838
+          ],
+          "median_ns": [
+            782612548.0,
+            442446507.5,
+            317502493.0
+          ],
+          "median_vs_installed": [
+            0.678112159729767,
+            0.5668200697317316,
+            0.8843649497506043
+          ],
+          "pairs": 20
+        },
+        "base": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "installed_vs_arm": [
+            1.3143721032362299,
+            1.6139037121553401,
+            0.9657467244478148
+          ],
+          "median_ns": [
+            888434363.5,
+            489457266.5,
+            397746378.5
+          ],
+          "median_vs_installed": [
+            0.7610420800861366,
+            0.6196167417861723,
+            1.0354697476553825
+          ],
+          "pairs": 20
+        },
+        "candidate": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "installed_vs_arm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "median_ns": [
+            1174154758.5,
+            789934091.0,
+            380975329.5
+          ],
+          "median_vs_installed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pairs": 20
+        },
+        "fixed": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "installed_vs_arm": [
+            1.4587716631105516,
+            1.769245298149701,
+            1.1055540452880854
+          ],
+          "median_ns": [
+            780735582.5,
+            446579776.5,
+            358386042.5
+          ],
+          "median_vs_installed": [
+            0.6856399458426483,
+            0.5652391529973964,
+            0.9045245121581591
+          ],
+          "pairs": 20
+        }
+      },
+      "calls": {
+        "ok": 978
+      },
+      "complete": true,
+      "confirmation": {
+        "anchor": true,
+        "cut": 18,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              25
+            ],
+            [
+              25
+            ],
+            [
+              25
+            ],
+            [
+              25
+            ]
+          ]
+        },
+        "n": 26,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              25
+            ],
+            [
+              25
+            ],
+            [
+              25
+            ],
+            [
+              25
+            ]
+          ]
+        }
+      },
+      "constant": true,
+      "cost": 76,
+      "eligible": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true,
+        "base": true,
+        "candidate": true,
+        "fixed": true
+      },
+      "groups": 3,
+      "held": {
+        "anchor": true,
+        "cut": 11,
+        "fixed": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              14
+            ],
+            [
+              14
+            ],
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ]
+        },
+        "n": 20,
+        "rule": {
+          "all": true,
+          "edits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "shortfall": null,
+          "votes": [
+            [
+              14
+            ],
+            [
+              14
+            ],
+            [
+              14
+            ],
+            [
+              14
+            ]
+          ]
+        }
+      },
+      "issued": true,
+      "limits": [
+        706454791.5,
+        563788114.5
+      ],
+      "name": "inmemory-06c1e27",
+      "nominee": 1,
+      "partial": true,
+      "pilot": {
+        "1": [
+          2
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          3,
+          3,
+          1
+        ],
+        "4": [
+          1
+        ],
+        "5": [
+          3,
+          2,
+          1
+        ],
+        "6": [
+          0,
+          2,
+          3
+        ],
+        "7": [
+          1,
+          3,
+          0,
+          2,
+          0,
+          3,
+          1
+        ]
+      },
+      "policy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_units": 3,
+      "status": "timely",
+      "supported": true,
+      "unchanged": {
+        "index": null,
+        "job_only": null,
+        "status": "silent",
+        "trigger": []
+      },
+      "units": [
+        0
+      ],
+      "varying": false
+    }
+  ],
+  "totals": {
+    "alarm": {
+      "silent": 2,
+      "timely": 10
+    },
+    "complete": 5,
+    "constant": 5,
+    "groups": {
+      "1": 9,
+      "2": 2,
+      "3": 1
+    },
+    "issued": 5,
+    "launches": {
+      "ok": 5536
+    },
+    "multiple": 3,
+    "n": 12,
+    "partial": 3,
+    "proposed": 9,
+    "supported": 5,
+    "unchanged": 1,
+    "units": {
+      "1": 4,
+      "12": 1,
+      "2": 1,
+      "3": 2,
+      "4": 1,
+      "5": 2,
+      "7": 1
+    },
+    "varying": 0
+  }
+}

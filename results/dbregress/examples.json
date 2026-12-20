@@ -1,0 +1,42 @@
+{
+  "leftjoin-view-198b3e": {
+    "checks": [
+      "SELECT (SELECT 1 FROM u LEFT JOIN (SELECT t.g AS z FROM u) q ON z=3 WHERE z IS NULL) FROM t;",
+      "SELECT 1 WHERE (SELECT (SELECT 1 FROM u LEFT JOIN (SELECT t.g AS z FROM u) q ON z=3 WHERE z IS NULL) FROM t) IS 1;",
+      "SELECT 1 WHERE (SELECT (SELECT 1 FROM u LEFT JOIN (SELECT t.g AS z FROM u) q ON z=3 WHERE z IS NULL) FROM t) IS NULL;"
+    ],
+    "example": {
+      "differing": null,
+      "query": "SELECT (SELECT 1 FROM u LEFT JOIN (SELECT t.g AS z FROM u) q ON z=3 WHERE z IS NULL) FROM t",
+      "setup": "CREATE TABLE t(g INT); INSERT INTO t VALUES(1); CREATE TABLE u(s INT); INSERT INTO u VALUES(1);"
+    },
+    "selected": "1",
+    "values": {
+      "1": "NULL",
+      "base": "NULL",
+      "candidate": "1",
+      "fixed": "1"
+    }
+  },
+  "minmax-b8ba2f": {
+    "checks": [
+      "SELECT min(v) FROM f WHERE g IN (1,2);",
+      "SELECT 1 WHERE (SELECT min(v) FROM f WHERE g IN (1,2)) IS 1;",
+      "SELECT 1 WHERE (SELECT min(v) FROM f WHERE g IN (1,2)) IS 2;"
+    ],
+    "example": {
+      "differing": 2,
+      "query": "SELECT min(v) FROM f WHERE g IN (1,2)",
+      "setup": "CREATE TABLE f(g INT,v INT);INSERT INTO f VALUES(1,2),(2,1);CREATE INDEX i ON f(g,v);"
+    },
+    "selected": "1",
+    "values": {
+      "1": "2",
+      "2": "1",
+      "3": "1",
+      "base": "1",
+      "candidate": "1",
+      "fixed": "1"
+    }
+  }
+}

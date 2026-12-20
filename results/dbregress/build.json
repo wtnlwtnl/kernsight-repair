@@ -1,0 +1,1240 @@
+{
+  "cases": [
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "b24701e9782c8812e0a1a7d225ecc61c008d476c1cb9ce2bc2de14f51d43912f",
+            "sqlite3.c": "ebe4979129c58b6c65d8fcc8d8531daeb74ff9cfc8c9d6e22b92f017e369556a",
+            "sqlite3.h": "9d00e69d25008ca81c864dba2b6866720283222d087d9259c277341515bd0383"
+          },
+          "input": "ace50b93c170183074ad3cb487af9a0f455c97bc4ac3f8bac2a151721390ce84",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "c3982a6cbb9acb0a5a8c342f3393dd5be3ce29b45c0253586b9c3599f12baac1",
+            "sqlite3.c": "68c387d4bf809567fa58fa16c5278612118e4aef01c2712aaa25873471cbb7b8",
+            "sqlite3.h": "6c9295c062753175538babf339da8d02f20c4daa5e1f821d0900e7b07df7a7b9"
+          },
+          "input": "ace50b93c170183074ad3cb487af9a0f455c97bc4ac3f8bac2a151721390ce84",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "3f0aededd4969db892df8c56070e2c7e88ddd377e7bb1618f25acb61b9372a59",
+            "sqlite3.c": "4c5c6ad54ea2720715a50bae4ae104b7139df4560837de5983e44e7a0967bf7b",
+            "sqlite3.h": "7cf874744638671494677d0d44f8d4d65b35a61856b0a5a85448ed4cafbe5ab6"
+          },
+          "input": "ace50b93c170183074ad3cb487af9a0f455c97bc4ac3f8bac2a151721390ce84",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "code": 1,
+          "input": "ace50b93c170183074ad3cb487af9a0f455c97bc4ac3f8bac2a151721390ce84",
+          "key": "r-0-1",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c:20936:21: warning: 'sqlite3RCStrUnref' used but never defined\n20936 | SQLITE_PRIVATE void sqlite3RCStrUnref(char*);\n      |                     ^~~~~~~~~~~~~~~~~\n/usr/bin/ld: /tmp/ccR5SIar.o: warning: relocation against `sqlite3RCStrUnref' in read-only section `.text'\n/usr/bin/ld: /tmp/ccR5SIar.o: in function `sqlite3VdbeMemZeroTerminateIfAble':\nsqlite3.c:(.text+0x2acc): undefined reference to `sqlite3RCStrUnref'\n/usr/bin/ld: warning: creating DT_TEXTREL in a PIE\ncollect2: error: ld returned 1 exit status",
+          "units": [
+            0,
+            1
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "d3388791ae11b80ec159e42149117b7fdf84d92740f883a218143249bd5c8923",
+            "sqlite3.c": "a1e1ee83dec7c9c5de102b04bed3e6e4f2f2454f4473fa85090e9db4dacd13f4",
+            "sqlite3.h": "76f92fb5e84969a84cd2240bf7ea0c93444226b6adbca06d2744f90e642dc2e1"
+          },
+          "input": "ace50b93c170183074ad3cb487af9a0f455c97bc4ac3f8bac2a151721390ce84",
+          "key": "r-0-1-2-3",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "name": "json-small-snippet",
+      "versions": {
+        "1": "r-0-1-2-3",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "c059e0ae7e796e3443c4135e0a679a32ae5127211cd06915b02eb2c5451b4ab6",
+            "sqlite3.c": "f74d928f0ba227c7a13649b7bdc08273b507946166dce32bd07be42be3d4a0fd",
+            "sqlite3.h": "7e39336775e4d942a47f148c4dc345b60453c26c2e36cdc13e937f0efca58556"
+          },
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "156bdace75a3a8dd13d192e902c6b3ae6606a1d1787d54433871a5dae5f3b831",
+            "sqlite3.c": "f720ea3970a3174ccae98aabb472543030d0e50d999402744e3b2a04ac8ff75a",
+            "sqlite3.h": "2be2a4e24b566af450a9fa2913be178921a5c062484d6f82750989a161443a84"
+          },
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "83b43eafd05453a1b6d7efdd9b9d3923e358b24b98e38b9e4628a66194232829",
+            "sqlite3.c": "45bdf50d42ea8e6afac15ed8b1f26a0f33f1750f13e136d8dd8f92f00bbb6f6b",
+            "sqlite3.h": "ed90ac0b9cb1ba6e9101988736c69a6734a064822cf4f3f9dfe7e9799b9c6e94"
+          },
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "169e16fe889fb9ad56bce8a85b3eb56450e59b977a8a0a2f01fc8b232a82784d",
+            "sqlite3.c": "1477d900c9122b842dbd52a66e70fcfb39a3965930c2f192e8cc5922d25282e9",
+            "sqlite3.h": "b07be326307198177128dda06591762e41b285f60c29d9e2f7cb9b0cd36e6c5b"
+          },
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        },
+        {
+          "code": 1,
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "r-1",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'sqlite3Select':\nsqlite3.c:123021:33: error: 'SQLITE_SubqCoroutine' undeclared (first use in this function)\n123021 |      && OptimizationEnabled(db, SQLITE_SubqCoroutine)               /* (3) */\n       |                                 ^~~~~~~~~~~~~~~~~~~~\nsqlite3.c:15299:61: note: in definition of macro 'OptimizationEnabled'\n15299 | #define OptimizationEnabled(db, mask)   (((db)->dbOptFlags&(mask))==0)\n      |                                                             ^~~~\nsqlite3.c:123021:33: note: each undeclared identifier is reported only once for each function it appears in\n123021 |      && OptimizationEnabled(db, SQLITE_SubqCoroutine)               /* (3) */\n       |                                 ^~~~~~~~~~~~~~~~~~~~\nsqlite3.c:15299:61: note: in definition of macro 'OptimizationEnabled'\n15299 | #define OptimizationEnabled(db, mask)   (((db)->dbOptFlags&(mask))==0)\n      |                                                             ^~~~",
+          "units": [
+            1
+          ]
+        },
+        {
+          "code": 1,
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "r-0-1",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'sqlite3Select':\nsqlite3.c:123022:33: error: 'SQLITE_SubqCoroutine' undeclared (first use in this function)\n123022 |      && OptimizationEnabled(db, SQLITE_SubqCoroutine)               /* (3) */\n       |                                 ^~~~~~~~~~~~~~~~~~~~\nsqlite3.c:15299:61: note: in definition of macro 'OptimizationEnabled'\n15299 | #define OptimizationEnabled(db, mask)   (((db)->dbOptFlags&(mask))==0)\n      |                                                             ^~~~\nsqlite3.c:123022:33: note: each undeclared identifier is reported only once for each function it appears in\n123022 |      && OptimizationEnabled(db, SQLITE_SubqCoroutine)               /* (3) */\n       |                                 ^~~~~~~~~~~~~~~~~~~~\nsqlite3.c:15299:61: note: in definition of macro 'OptimizationEnabled'\n15299 | #define OptimizationEnabled(db, mask)   (((db)->dbOptFlags&(mask))==0)\n      |                                                             ^~~~",
+          "units": [
+            0,
+            1
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "1760ec0b3f2acd6a47d34824bdb292d909b7d18c12db840b7f3c1fcc14598803",
+            "sqlite3.c": "3321070ed9c191c4dc251cbec5cec3f9f771e56a22efc9feaaf2d52b75960a09",
+            "sqlite3.h": "b07be326307198177128dda06591762e41b285f60c29d9e2f7cb9b0cd36e6c5b"
+          },
+          "input": "c454bb95ffd4f1c827c22fc8a51b6c17cc19c8ad305f0dd2f60b93bd5c4b8db6",
+          "key": "r-0-1-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "name": "view-coroutine-copy-3.21",
+      "versions": {
+        "1": "r-0-1-2",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "87de21c6de86fdc6573e2d6598e981f2e0671004c7a48b289d30d8d07b76dff6",
+            "sqlite3.c": "6c0d2a7e9b6f1a4d4060a71ab92ccddb3fb23f9a6238119156fcc54f6dcd83d6",
+            "sqlite3.h": "83bd93bba7df6067f6e8ceb78c7c1761347b051cd69ad1cad08523aae1328662"
+          },
+          "input": "c43813563584d5473aa0185901d76a953e0ce50d7f4454b6f941ab71c315e6c7",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "5b3b2fb42aad7d72f45540a9b0572adc07f20c9cdbbc977810761c8f338ac178",
+            "sqlite3.c": "69fcd3b158a7c3cdbcaeea97751f450640a5b7b0ea2208ff0b040a06365c66eb",
+            "sqlite3.h": "0e88bbcba41d4475ba2067dee3e100677c8d9613bb9b835b2a612e1c4fa58031"
+          },
+          "input": "c43813563584d5473aa0185901d76a953e0ce50d7f4454b6f941ab71c315e6c7",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "dac032c0c5e3858454a1aa6b81aa727d591144d0bf029b7b340d7fb862a9474e",
+            "sqlite3.c": "444e17c6c514a2d1ad4ffce200b26501bd1e587af9d3ab79b48c933dbd63972f",
+            "sqlite3.h": "b8c640267358eee53b3739357e8667648ffc561308fa366e1ac368a550b233b4"
+          },
+          "input": "c43813563584d5473aa0185901d76a953e0ce50d7f4454b6f941ab71c315e6c7",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "22f2ac274230d28211bbd139caa19c36f4fcd5b40e2596e23b8f12d45d0253f8",
+            "sqlite3.c": "33589d2d01d0c67d64e2b76a4712372f0cdff78e5f625547a2ce4ce86baf9f71",
+            "sqlite3.h": "0e88bbcba41d4475ba2067dee3e100677c8d9613bb9b835b2a612e1c4fa58031"
+          },
+          "input": "c43813563584d5473aa0185901d76a953e0ce50d7f4454b6f941ab71c315e6c7",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ]
+      ],
+      "name": "fcntl-size-hint-05c983",
+      "versions": {
+        "1": "r-0",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "d96a7be7d72ad02c439b911100771e16b22a6baae96d50f50d5ad9523607711b",
+            "sqlite3.c": "e3089433a688943ad0ab4fe619f0a2138168717a38b327048ff1af2a89516ae1",
+            "sqlite3.h": "bf7bb356b8e5c5407c44339a10e790272208156b04c114c52084c0e29e12925d"
+          },
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "f14214e1d2d2adb590c9106d7dbe17660aeb67ec247f8a256b4fec98116a4378",
+            "sqlite3.c": "acee45a48663592952c768d7615caf48c470ab3e006d1e28af978d26771ccb2b",
+            "sqlite3.h": "b3f53e58c4b68a614efd47b8f7e57eff797517dfb9f0d746bc24b513c03b074f"
+          },
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "eb6ed94ec686c551de52ec010839adb54ba08ae2fc961dbf1d1b7a673a9aaed5",
+            "sqlite3.c": "7cad9565b2952c09a9c97d4dd6b600cab86d1925d1b9dd725f80db94231ac516",
+            "sqlite3.h": "bce9a441d50c695f833025ea1c84b36d4406aecad3076478f849f1f6db49051c"
+          },
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "code": 1,
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "r-0-1",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c:123376:23: error: conflicting types for 'sqlite3WhereOutputRowCount'; have 'LogEst(WhereInfo *)' {aka 'short int(WhereInfo *)'}\n123376 | SQLITE_PRIVATE LogEst sqlite3WhereOutputRowCount(WhereInfo *pWInfo){\n       |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsqlite3.c:14391:20: note: previous declaration of 'sqlite3WhereOutputRowCount' with type 'u64(WhereInfo *)' {aka 'long long unsigned int(WhereInfo *)'}\n14391 | SQLITE_PRIVATE u64 sqlite3WhereOutputRowCount(WhereInfo*);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsqlite3.c: In function 'whereSortingCost':\nsqlite3.c:126808:29: error: 'WHERE_USE_LIMIT' undeclared (first use in this function); did you mean 'WHERE_BTM_LIMIT'?\n126808 |   if( (pWInfo->wctrlFlags & WHERE_USE_LIMIT)!=0 ){\n       |                             ^~~~~~~~~~~~~~~\n       |                             WHERE_BTM_LIMIT\nsqlite3.c:126808:29: note: each undeclared identifier is reported only once for each function it appears in\nsqlite3.c: At top level:\nsqlite3.c:14391:20: warning: 'sqlite3WhereOutputRowCount' used but never defined\n14391 | SQLITE_PRIVATE u64 sqlite3WhereOutputRowCount(WhereInfo*);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "units": [
+            0,
+            1
+          ]
+        },
+        {
+          "code": 1,
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "r-0-1-2",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c:123375:23: error: conflicting types for 'sqlite3WhereOutputRowCount'; have 'LogEst(WhereInfo *)' {aka 'short int(WhereInfo *)'}\n123375 | SQLITE_PRIVATE LogEst sqlite3WhereOutputRowCount(WhereInfo *pWInfo){\n       |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsqlite3.c:14391:20: note: previous declaration of 'sqlite3WhereOutputRowCount' with type 'u64(WhereInfo *)' {aka 'long long unsigned int(WhereInfo *)'}\n14391 | SQLITE_PRIVATE u64 sqlite3WhereOutputRowCount(WhereInfo*);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsqlite3.c: In function 'whereSortingCost':\nsqlite3.c:126807:29: error: 'WHERE_USE_LIMIT' undeclared (first use in this function); did you mean 'WHERE_BTM_LIMIT'?\n126807 |   if( (pWInfo->wctrlFlags & WHERE_USE_LIMIT)!=0 ){\n       |                             ^~~~~~~~~~~~~~~\n       |                             WHERE_BTM_LIMIT\nsqlite3.c:126807:29: note: each undeclared identifier is reported only once for each function it appears in\nsqlite3.c: At top level:\nsqlite3.c:14391:20: warning: 'sqlite3WhereOutputRowCount' used but never defined\n14391 | SQLITE_PRIVATE u64 sqlite3WhereOutputRowCount(WhereInfo*);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "units": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "a31a1fb0f481edf23362a4ff2bb2ab58a06e877e6292854116b6ffdeb2f89fcc",
+            "sqlite3.c": "497f299574607bab07fdadd7946784ff6e6ea7db01042f5c2dedbbfc7a820d23",
+            "sqlite3.h": "b3f53e58c4b68a614efd47b8f7e57eff797517dfb9f0d746bc24b513c03b074f"
+          },
+          "input": "f03f93f3ff82c1dca01b665c326f182f4db82a6e57439f7041558886627bd11b",
+          "key": "r-0-1-2-3-4",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "name": "orderby-limit-bf4617",
+      "versions": {
+        "1": "r-0-1-2-3-4",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "89339f52570483e7c53e42298fae7da4600bbeee3ce5093e8a6175036a225215",
+            "sqlite3.c": "41a09990e8d1a96d63adfaf0a16d132a50012d8072ceabdff83f2fcb0dcaf92b",
+            "sqlite3.h": "1e1c80adb6d34803b6719d01dbed90920cd37295d8b3ce19e72fa6c031dcca90"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "6085d5d2367ed2568b91297eeb37b41a40cda77792a97d0c6ef28fb657065841",
+            "sqlite3.c": "29ce9b44685cc8e53136db1a241524eb7caeb1f7899503d85ea1e0184e7a62dc",
+            "sqlite3.h": "90ecdf78ac194a092e3a3776592ef44378967d5771ab76be420deea5c6eb13b3"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "42fca8460cc0b2a7f52ef580c85b24dc0c6a97cea610227dc656add0e5f622cb",
+            "sqlite3.c": "abf64663a409973c7644d2688607954a925b8a6b6134ce082d13de380645a975",
+            "sqlite3.h": "1d9b4a6793387cfb133d15509e4b392d87e2a6729e75e6f738644fea2725a61c"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "15d7c77a15ccfbaced0555f8bab1329be2286ebe685c14d1696df87c5eb88d30",
+            "sqlite3.c": "51c851ae0d020573beb93d62a673f59f2a81a4f724fea945eb31afc1202f28ed",
+            "sqlite3.h": "20d850d4cca15df8927da92f364502754762e618404f0e56e0e7de9936e79eef"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-0-1-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "b43da46a655a22ee756c284d788e28c817ea59048c367e0f153c5782730ed58a",
+            "sqlite3.c": "f41b97a6f0840904088b9b4e6d566104d55862b246950024a29c4bd2ef87481f",
+            "sqlite3.h": "20d850d4cca15df8927da92f364502754762e618404f0e56e0e7de9936e79eef"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-3-4",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            3,
+            4
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "0eb258fc57328a58a540649f9c2007c8e973f24e437c2c4b5eee3d7c4e84ab65",
+            "sqlite3.c": "62f2cd6576aeda224788bd1c371268e9da0cb34901644093b5d4e2ea231f20f3",
+            "sqlite3.h": "20d850d4cca15df8927da92f364502754762e618404f0e56e0e7de9936e79eef"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-0-1-2-3-4",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "code": 1,
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-5-6",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'preserveExpr':\nsqlite3.c:152072:3: error: unknown type name 'WhereExprMod'\n152072 |   WhereExprMod *pNew;\n       |   ^~~~~~~~~~~~\nsqlite3.c:152075:7: error: request for member 'pNext' in something not a structure or union\n152075 |   pNew->pNext = pTrans->pWInfo->pExprMods;\n       |       ^~\nsqlite3.c:152075:31: error: 'WhereInfo' has no member named 'pExprMods'\n152075 |   pNew->pNext = pTrans->pWInfo->pExprMods;\n       |                               ^~\nsqlite3.c:152076:17: error: 'WhereInfo' has no member named 'pExprMods'\n152076 |   pTrans->pWInfo->pExprMods = pNew;\n       |                 ^~\nsqlite3.c:152077:7: error: request for member 'pExpr' in something not a structure or union\n152077 |   pNew->pExpr = pExpr;\n       |       ^~\nsqlite3.c:152078:15: error: request for member 'orig' in something not a structure or union\n152078 |   memcpy(&pNew->orig, pExpr, sizeof(*pExpr));\n       |               ^~\nsqlite3.c: In function 'whereIndexExprTrans':\nsqlite3.c:152185:31: error: 'WhereInfo' has no member named 'pWhere'\n152185 |     sqlite3WalkExpr(&w, pWInfo->pWhere);\n       |                               ^~",
+          "units": [
+            5,
+            6
+          ]
+        },
+        {
+          "code": 1,
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-0-1-2-3",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "       |                             ^~\nsqlite3.c:157774:11: error: 'WhereInfo' has no member named 'pExprMods'\n157774 |     pWInfo->pExprMods = p->pNext;\n       |           ^~\nsqlite3.c:157774:26: error: request for member 'pNext' in something not a structure or union\n157774 |     pWInfo->pExprMods = p->pNext;\n       |                          ^~\nsqlite3.c:157775:13: error: request for member 'pExpr' in something not a structure or union\n157775 |     memcpy(p->pExpr, &p->orig, sizeof(p->orig));\n       |             ^~\nsqlite3.c:157775:24: error: request for member 'orig' in something not a structure or union\n157775 |     memcpy(p->pExpr, &p->orig, sizeof(p->orig));\n       |                        ^~\nsqlite3.c:157775:40: error: request for member 'orig' in something not a structure or union\n157775 |     memcpy(p->pExpr, &p->orig, sizeof(p->orig));\n       |                                        ^~\nsqlite3.c: In function 'sqlite3WhereBegin':\nsqlite3.c:161081:9: error: 'WhereInfo' has no member named 'pWhere'\n161081 |   pWInfo->pWhere = pWhere;\n       |         ^~\nsqlite3.c: In function 'sqlite3WhereEnd':\nsqlite3.c:161808:13: error: 'WhereInfo' has no member named 'pExprMods'\n161808 |   if( pWInfo->pExprMods ) whereUndoExprMods(pWInfo);\n       |             ^~",
+          "units": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "b4b79948e87b0ad9c3681aec09b7003e31c448d8eb2def20b5271e1fd4d13f5b",
+            "sqlite3.c": "0af4c73486f11436df4c99d509b668dd4e7000c5fe2db2b1a8e62d1922dd8da5",
+            "sqlite3.h": "20d850d4cca15df8927da92f364502754762e618404f0e56e0e7de9936e79eef"
+          },
+          "input": "e6e140cecea30af34d5c6c6fc48c9e45590fb53ed302fb384d3eca353a2ab949",
+          "key": "r-0-1-2-3-4-5-6",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "name": "covering-index-virtual-column",
+      "versions": {
+        "1": "r-0-1-2-3-4-5-6",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "e2a60594591fe58c2579f9e48b657f52f5823e206122d071e18fd6e65945d462",
+            "sqlite3.c": "f06d541826dfb058e5ef76bf461fa3657fd9fbdc501aabef1e51c1f3bfdc8128",
+            "sqlite3.h": "97a7b15b70d97c3cce4effbbe70f0e55aa9461bdf414fd8cfe3176073c6b32ae"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "2f2784fd03bf1776b3cd1ac3787d6edf19c86fa449631725d126435144c003bf",
+            "sqlite3.c": "36da84343d1610f73d39002bfab1419ecc93cad291986696d341869db3fea872",
+            "sqlite3.h": "591bae75cc1b8002e0756371d2dea8870f429c0d8025c4b566528d2fd88e2896"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "c286415efb0116a4bc6952e7c8c1c916dbd57b561be89227b17f4f90c0abcf1c",
+            "sqlite3.c": "1c9e292d8d78f01277d3b8eb21bee5dee1d7bf567652b2bfd2c71a3313da4354",
+            "sqlite3.h": "2d794c4113779a24cf806dfb5e6f8f063f41a31dc619426bd2ecf92b9bd64b5e"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "code": 1,
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "r-0-1-2-3",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'bestBtreeIndex':\nsqlite3.c:90726:61: error: 'estBound' undeclared (first use in this function); did you mean 'nBound'?\n90726 |         whereRangeScanEst(pParse, pProbe, nEq, pBtm, pTop, &estBound);\n      |                                                             ^~~~~~~~\n      |                                                             nBound\nsqlite3.c:90726:61: note: each undeclared identifier is reported only once for each function it appears in",
+          "units": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "765886d853fca8286aa1e168cf0c59a1536fbb33bbf85765fc3aa9bc534a23e5",
+            "sqlite3.c": "f624e0ee98673374f4b48970dbbe47687cff231c6bab5fdaa88f552ec93c5b43",
+            "sqlite3.h": "591bae75cc1b8002e0756371d2dea8870f429c0d8025c4b566528d2fd88e2896"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "r-0-1-2-3-4-5",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "fa417771fb59da78e5a8c0f90bdc15acccfbe847a10328a573758210afa67a81",
+            "sqlite3.c": "275d7a2fb1a38db0241bd9e9cd5a7742ca57ba97600e0f3a07f48268d882b74a",
+            "sqlite3.h": "591bae75cc1b8002e0756371d2dea8870f429c0d8025c4b566528d2fd88e2896"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "r-6-7-8-9-10-11",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "987755ee948b868c2c98467456c6bab0ee5f77019788a53524c72677ca8f03e4",
+            "sqlite3.c": "1eac7a752586f6fd0a0c2150af472eda6b88b9ffb94d338bcf88aba5bfccb643",
+            "sqlite3.h": "591bae75cc1b8002e0756371d2dea8870f429c0d8025c4b566528d2fd88e2896"
+          },
+          "input": "9f3f0a8171cddb33d22e7d889a5eaecb37da9cf3a056a8cc3d294a71e609c317",
+          "key": "r-0-1-2-3-4-5-6-7-8-9-10-11",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "name": "join-order-defaf0d",
+      "versions": {
+        "1": "r-0-1-2-3-4-5",
+        "2": "r-6-7-8-9-10-11",
+        "3": "r-0-1-2-3-4-5-6-7-8-9-10-11",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "dbbb51f3b0b85e94ae16fd5a537f06356550e42e256001cdddbd9aec15752717",
+            "sqlite3.c": "5b42527edcbe47157994ecee93331f4f9424def086d84f56002bafbe23ca67b7",
+            "sqlite3.h": "256bda1b55ca66ddbd189c4088b1808d3a807b969b8a8a39345b0051da3c91f3"
+          },
+          "input": "66417f48e84a0f6625a085ade865190ae3bcdaee42ea8d83bbbab75552bb85e6",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "94021dd204467cda2717a084f6cfee5d7f7ab606ebe3c489fdb13a2609f56b6f",
+            "sqlite3.c": "e1bd601b631c3977f20ea245ae5fef0350113241629e7eec54de2273ec9ec5d2",
+            "sqlite3.h": "776293c16a8c8d73c52b30889cba0916280974cfc5e0330fa205f6c4de9aac62"
+          },
+          "input": "66417f48e84a0f6625a085ade865190ae3bcdaee42ea8d83bbbab75552bb85e6",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "9f8b46f0d229c782b8be93f74825d0c03aaed8ad579ea4b74083700639856b53",
+            "sqlite3.c": "7340e2232bc3d438c88b0a7558c68cd61683eeab082d809fb06052465e6875c0",
+            "sqlite3.h": "f97bb8c4ac915066b15aec1d61e4a61b04a921d266f8021955909cb24390726a"
+          },
+          "input": "66417f48e84a0f6625a085ade865190ae3bcdaee42ea8d83bbbab75552bb85e6",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "a582ed0377db66e67942b69138e4dfa182ab5ae878766ebed514386b7a542b9e",
+            "sqlite3.c": "80a5399bacbb2214efb7fee97c3a93ea065166a53b0a2891be9caa655fba1dc3",
+            "sqlite3.h": "776293c16a8c8d73c52b30889cba0916280974cfc5e0330fa205f6c4de9aac62"
+          },
+          "input": "66417f48e84a0f6625a085ade865190ae3bcdaee42ea8d83bbbab75552bb85e6",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ]
+      ],
+      "name": "fts3-matchinfo-c95994",
+      "versions": {
+        "1": "r-0",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "32e306660d7d8d6bfcc710d52c0807f3bf991418c53223096fbad56c0dcc1670",
+            "sqlite3.c": "61a56ac01c16950fb82e60629ec7486ab1251f4b6ee5218f41f2a03099371c1a",
+            "sqlite3.h": "c9b9cd5ddf027744395d1288ddbc569809f7aac785658509e84589cc8da444cb"
+          },
+          "input": "23da97951203f76c94bd5394495a2a7f1abc250580bf2a204c5f143add1cc058",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "2d3fe559265bf2fcc3eb220614bdd0c2ff9b576ff6e9e60f17b8c5827902ce0e",
+            "sqlite3.c": "9d2741a3c6c37c9a70b6d1981417bc4fad2ebe54c4af418613d8ea9973992050",
+            "sqlite3.h": "e8fa4e0b2903dc61c37b036dc178f287152a1d1da1f15a441cdbc0fb521c17e5"
+          },
+          "input": "23da97951203f76c94bd5394495a2a7f1abc250580bf2a204c5f143add1cc058",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "8d854a5302a823f0632c58fe7636cf7e511d3944339e33a8634135226e4bcb70",
+            "sqlite3.c": "1530685a39c6efdf3b57a651e8decea4e5e476498d4587e912d9d419015502bf",
+            "sqlite3.h": "ff5de5513c95cefd5525af46ce820402d34eb2177cc8ea9fc127b9d2ffb4f72b"
+          },
+          "input": "23da97951203f76c94bd5394495a2a7f1abc250580bf2a204c5f143add1cc058",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "1f1bc1a0f7cc7ef1316c8bd4dcfe768749543a1b2d74c9c834e930d47237fe16",
+            "sqlite3.c": "6f5a9749c597c26b8b0b10ef0d6edc7db71b17e45f91031d8965be91ed144f1c",
+            "sqlite3.h": "b1b4fd97bf619653dd419166508e90d6d65cbad31f7cfa8e59c321ab7ed13c49"
+          },
+          "input": "23da97951203f76c94bd5394495a2a7f1abc250580bf2a204c5f143add1cc058",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ]
+      ],
+      "name": "scalar-subquery-531eca",
+      "versions": {
+        "1": "r-0",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "ded9e0e1168047538c376bfb57eb74e66d231b633d78c229afedc0ab3aab1121",
+            "sqlite3.c": "8cbfbbc1c51d1ce6eb00e82e598b5bf86c748f857cc61b56854bdcf385940542",
+            "sqlite3.h": "6eebda4cb0a03d89bfd58be5e7dcb5205c9e01b37ca2aad57993ff90172cf8e1"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "f27af21ebf0ef8c94981d5a0675a5b26462ad4c2921d86467a031c9f8b375b8b",
+            "sqlite3.c": "d7f423e3bf335e445628063e84e09c0abc699b75d3d5f30ceab92fd0fc938a2f",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "963f2efb5f86b11a4fb41c5b8787c8dcc82b1195bc9f07b4b0e32beb98ebcbd6",
+            "sqlite3.c": "313e81a6574944ffa3c73fb56a10633363c32778124a4beda04c36722486152e",
+            "sqlite3.h": "b6034c9efa662202df7f0d91880a794526bbf1ebbae3d44006ee0481d6201221"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "977c9986323efc339dffd765866d370564df1b51c20752b2356a297d98ff0db6",
+            "sqlite3.c": "73c480ba57a63483cc99fb9e1ad1e6800cb7efddb5411bced012af59686dfa06",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "db7d4ad4b282d904737a5ad303d018ca528a0e1fe46594a19232f7fff20697bf",
+            "sqlite3.c": "fbacf766169ad6088f1393d946e8d38911298a13fd3c18de06921c7317cb374c",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-1",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            1
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "97ef9f97fff2c9f99b9dd3090070705a977033c82f544d612e204bf8a7f74b65",
+            "sqlite3.c": "14f9935ba81a36f1167f718ef10d93fc91e99f7c9cf2aaa6ad4e2b2b94ba5240",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-0-1",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "f27af21ebf0ef8c94981d5a0675a5b26462ad4c2921d86467a031c9f8b375b8b",
+            "sqlite3.c": "a6d2487aa298d1a6b8af0eb0a39af889df815cad07634ba73f1645e6f0dee956",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "977c9986323efc339dffd765866d370564df1b51c20752b2356a297d98ff0db6",
+            "sqlite3.c": "997b666cabc38cca7a33e0587249a3e729d1447bd9a966d97909d423015494d0",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-0-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "db7d4ad4b282d904737a5ad303d018ca528a0e1fe46594a19232f7fff20697bf",
+            "sqlite3.c": "c0e8888f6459f21c8ae8e6d33a9892ee2e9b585b1223e6803458d9de125eb11c",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-1-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            1,
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "97ef9f97fff2c9f99b9dd3090070705a977033c82f544d612e204bf8a7f74b65",
+            "sqlite3.c": "5150ee2f6b094c5554b10869ee562cce214fa7e23992e8fc914ca11b23bcaca4",
+            "sqlite3.h": "9b649d06dd877ea03f8e75640539fad70700600be8b0b93441f0e26502b21dd2"
+          },
+          "input": "ef3ecb163bc9ea9ea14ffd6f83943a4d3f5fcc749c53fb2e90a349054c131a71",
+          "key": "r-0-1-2",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "name": "inmemory-06c1e27",
+      "versions": {
+        "1": "r-0",
+        "2": "r-1",
+        "3": "r-0-1",
+        "4": "r-2",
+        "5": "r-0-2",
+        "6": "r-1-2",
+        "7": "r-0-1-2",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "4b1c1c4c8ac416f9b60fa5433f35c9bac1caf6fb7c9f3b5eb9030334a59940a0",
+            "sqlite3.c": "3f30bb1ae8d08a93751ff2d3c0544e6746e9f5fec0b07f58c74aa049c2207ccc",
+            "sqlite3.h": "1d1e7f30a7501f581ff6c89c1d7005cf0d595083ca19a393f757681588f84249"
+          },
+          "input": "b1e27e1269c63e1c2831704f25830fff3ebe733d051adbf8ef1fa87662677fc6",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "8026df4c1df36b98d2409e1a4e9b34a3e4118503600b7dc929685e94491da13f",
+            "sqlite3.c": "2e4a0cefce274da0e29e536cb75dcc6d2655ebce1f49c0c1d30057d31ba61753",
+            "sqlite3.h": "9da16fbcbe2803a4dcc66a19660c477f90dbb6cefbb004769633b6225e4afd0b"
+          },
+          "input": "b1e27e1269c63e1c2831704f25830fff3ebe733d051adbf8ef1fa87662677fc6",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "fcf35fabca98e9c7123a55ea701a8831e6cbce59c13876a8ccf7ce979e94f086",
+            "sqlite3.c": "b1523dba9d9a81211916218e2e951c2f3547456e0d5f67d27170eab23d3b314d",
+            "sqlite3.h": "b36786176bd372988246c52572a60dde6da0cd646a4e50a64205e884d6b364f7"
+          },
+          "input": "b1e27e1269c63e1c2831704f25830fff3ebe733d051adbf8ef1fa87662677fc6",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "482b40773490652b8594b109fec1f1d90cae2975e939b118557e66a0d9a42d82",
+            "sqlite3.c": "328691f300607ccf5c4a2270dae1e2a341efdb64fe4198286d5cc8c00fd74c5a",
+            "sqlite3.h": "3e24c120a784735443df648f36373c781a9fa699463f27246d287dc652f4756d"
+          },
+          "input": "b1e27e1269c63e1c2831704f25830fff3ebe733d051adbf8ef1fa87662677fc6",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ]
+      ],
+      "name": "leftjoin-view-198b3e",
+      "versions": {
+        "1": "r-0",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "8e11924acf6626ae907770989fe38913c59b110c351a51bdc5fe0d7764d4b37d",
+            "sqlite3.c": "fe4650c4cf3d7b95600a3809748b32b540b9521f34eebc9e53f43fc7247e5b77",
+            "sqlite3.h": "524faf519930408219a69e869c6358764476e9794bc3ffcb33d19104669c949b"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "a20dcb110bc616d3d02b908384d3b73db0463cf02e0e89cd50c3ebb994cdcba7",
+            "sqlite3.c": "5ca6fc76f4e250d1235177f0a2f609aa03218fddb8bf9e5bceed29800f94dd98",
+            "sqlite3.h": "7d885d82b70265ee2cd47fb0c3cb300cccfcd2e6e0fc16b10865a4c72d56d4d1"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "9655afaf4781e13a425a96e62d347e1ba9aa0f2a4f1692c783827aad8b7f1cde",
+            "sqlite3.c": "7de3e1e956d5bdac8013cbea773d83a0bf356552bce4030fa050c566c054b901",
+            "sqlite3.h": "9fb3d59dbe643e50f469f67431fc788056f34f29ea7fe11ca2a7e6ac7495a361"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "393dd71e681e92b9ddf3d97fab4fa8b906de048f17e22f119c620a54c0327a0a",
+            "sqlite3.c": "e67d46b83982c953e57cbf018c4111e690a4990ce2b1c2baee95e2cdb62e51b1",
+            "sqlite3.h": "54c4afd57ebb431b7342a485495fcd3c9218cb827fe6b24d3370e18777f327a5"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "r-0",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "409839564045de2dceb9b40356de33f670804a438e8a1f0b90981198aa765c75",
+            "sqlite3.c": "648cd81a433664983dc5580ffa0f7274af4464f95f5431028b6b63c7119e9548",
+            "sqlite3.h": "54c4afd57ebb431b7342a485495fcd3c9218cb827fe6b24d3370e18777f327a5"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "r-1",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            1
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "b46127d4c98b8a822b77cf18c33104ca14ad79d511527b1c46c9c6bb61a3e92d",
+            "sqlite3.c": "7b10a5be728c95ee3217688cfccc27a385fa0a41f50f3c55e2a0983e8c144478",
+            "sqlite3.h": "54c4afd57ebb431b7342a485495fcd3c9218cb827fe6b24d3370e18777f327a5"
+          },
+          "input": "739a4f3bc8f3366c08a3c92053920f343392efcc605b85edf396db737b9b75a2",
+          "key": "r-0-1",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "name": "minmax-b8ba2f",
+      "versions": {
+        "1": "r-0",
+        "2": "r-1",
+        "3": "r-0-1",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    },
+    {
+      "builds": [
+        {
+          "artifacts": {
+            "runner": "0182e1f91819da780ca0206e46d60b8bb1606d42c998556be311e2131e5034ae",
+            "sqlite3.c": "e0a6cd4bf192557de501c9a88ff705f57439cf81c6d563c37df124d83cbf2329",
+            "sqlite3.h": "5877dbbcd97a90891d3c959b26e23d447edc6070d546cca50e251c0c8dc05198"
+          },
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "base",
+          "ok": true,
+          "role": "base",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "e9f25ff590e3f8cd31dd872035116e14ca00d505d53ef3b034bf4668a28dde1d",
+            "sqlite3.c": "53f9dffccacdb403c939595e116ce18db3a538690782fc17dd3a52a8afb69a96",
+            "sqlite3.h": "6d0ac19de7c0a4236b1c94c3ef0588b0ab0094d47147b9185e8799a35a2e4ca9"
+          },
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "candidate",
+          "ok": true,
+          "role": "candidate",
+          "units": []
+        },
+        {
+          "artifacts": {
+            "runner": "23f94beb96a2481527644b6d949603a18279f8564785d3d12e5ff274026d7727",
+            "sqlite3.c": "69f0be219c3b3327686617092428080b523751491a30b35475f557f55fe2f825",
+            "sqlite3.h": "c459d808b951827fcd57bb176d37f480c17fc8ea9dbd0ac6a6887a6823dd2ad1"
+          },
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "fixed",
+          "ok": true,
+          "role": "fixed",
+          "units": []
+        },
+        {
+          "code": 1,
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "r-0-1",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'flattenSubquery':\nsqlite3.c:141704:9: error: implicit declaration of function 'compoundHasDifferentAffinities' [-Wimplicit-function-declaration]\n141704 |     if( compoundHasDifferentAffinities(pSub) ) return 0;\n       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "units": [
+            0,
+            1
+          ]
+        },
+        {
+          "code": 1,
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "r-0-1-2",
+          "ok": false,
+          "role": "candidate",
+          "step": "gcc",
+          "tail": "\nsqlite3.c: In function 'pushDownWhereTerms':\nsqlite3.c:142398:9: error: implicit declaration of function 'compoundHasDifferentAffinities' [-Wimplicit-function-declaration]\n142398 |     if( compoundHasDifferentAffinities(pSubq) ){\n       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "units": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "artifacts": {
+            "runner": "eb76404dcfc87fda9e8c633726ec289afc33d6bcce6f7cf1b4b1c1b69814c971",
+            "sqlite3.c": "5808939fa0c9204404750ff2ee5cb53a05a4b3c88356be2fb732acae4ee5860e",
+            "sqlite3.h": "53cdb0626f701d0689ffdd8fe8ff04995be6e01c63ef916918fb2ba05cdfd341"
+          },
+          "input": "4b12289132f95b2f27c87754c086fa3a18a4d574cd89ca8d730caedf68e71ebb",
+          "key": "r-0-1-2-3-4",
+          "ok": true,
+          "role": "candidate",
+          "units": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "name": "pushdown-1ad418",
+      "versions": {
+        "1": "r-0-1-2-3-4",
+        "base": "base",
+        "candidate": "candidate",
+        "fixed": "fixed"
+      }
+    }
+  ],
+  "host": {
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "compiler_sha": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "machine": "x86_64",
+    "recipe": "1f2152a2c0bc23f352cdc7f8910b45685249bd91a4d47f32abd5b5c799309bea",
+    "sdk": "678693f4e23a5f42323f28820204f85ef85c12a0502362d89f796365b45f5d2f",
+    "sources": "ee742df3a8172bed101c087393a6526db9f11afea504a40f981eda094aad7a38",
+    "system": "Linux"
+  }
+}

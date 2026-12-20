@@ -1,0 +1,87 @@
+{
+  "cases": {
+    "inmemory-06c1e27": {
+      "after_cpp": [],
+      "comment_only": [
+        "src/pcache.c",
+        "src/pcache.h"
+      ],
+      "raw": [
+        "src/pcache.c",
+        "src/pcache.h"
+      ],
+      "reverted_cpp": [
+        "src/pager.c"
+      ],
+      "same_binary": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "2",
+          "6"
+        ],
+        [
+          "3",
+          "7"
+        ],
+        [
+          "4",
+          "candidate"
+        ]
+      ]
+    },
+    "join-order-defaf0d": {
+      "after_cpp": [
+        "src/where.c"
+      ],
+      "comment_only": [],
+      "raw": [
+        "src/where.c"
+      ],
+      "reverted_cpp": [
+        "src/where.c"
+      ],
+      "same_binary": []
+    },
+    "leftjoin-view-198b3e": {
+      "after_cpp": [],
+      "comment_only": [],
+      "raw": [],
+      "reverted_cpp": [
+        "src/select.c"
+      ],
+      "same_binary": []
+    },
+    "minmax-b8ba2f": {
+      "after_cpp": [
+        "src/where.c"
+      ],
+      "comment_only": [],
+      "raw": [
+        "src/where.c"
+      ],
+      "reverted_cpp": [
+        "src/select.c"
+      ],
+      "same_binary": []
+    },
+    "orderby-limit-bf4617": {
+      "after_cpp": [],
+      "comment_only": [],
+      "raw": [],
+      "reverted_cpp": [
+        "src/select.c",
+        "src/sqliteInt.h",
+        "src/treeview.c",
+        "src/where.c",
+        "src/whereInt.h"
+      ],
+      "same_binary": []
+    }
+  },
+  "partial": 3,
+  "retained_after_cpp": 2,
+  "supported": 5
+}

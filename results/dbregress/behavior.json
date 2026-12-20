@@ -1,0 +1,2607 @@
+{
+  "cases": {
+    "covering-index-virtual-column": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    },
+    "fcntl-size-hint-05c983": {
+      "arms": {},
+      "tests": 0
+    },
+    "fts3-matchinfo-c95994": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 9,
+            "pass": 123
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 9,
+            "pass": 123
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 9,
+            "pass": 123
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 9,
+            "pass": 123
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    },
+    "inmemory-06c1e27": {
+      "arms": {
+        "1": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "2": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "4": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "5": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "6": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "7": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 16
+          },
+          "veto": []
+        }
+      },
+      "outcome": "preserved",
+      "proposal": "1",
+      "tests": 16
+    },
+    "join-order-defaf0d": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        },
+        "2": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 12,
+            "pass": 120
+          },
+          "veto": []
+        }
+      },
+      "outcome": "inconclusive",
+      "proposal": "2",
+      "tests": 132
+    },
+    "json-small-snippet": {
+      "arms": {
+        "1": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    },
+    "leftjoin-view-198b3e": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": [
+            [
+              "outer",
+              "heap/3_absent"
+            ],
+            [
+              "outer",
+              "heap/99_absent"
+            ],
+            [
+              "outer",
+              "ascending/3_absent"
+            ],
+            [
+              "outer",
+              "ascending/99_absent"
+            ],
+            [
+              "outer",
+              "descending/3_absent"
+            ],
+            [
+              "outer",
+              "descending/99_absent"
+            ],
+            [
+              "outer",
+              "statistics/3_absent"
+            ],
+            [
+              "outer",
+              "statistics/99_absent"
+            ]
+          ]
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": [
+            [
+              "outer",
+              "heap/3_absent"
+            ],
+            [
+              "outer",
+              "heap/99_absent"
+            ],
+            [
+              "outer",
+              "ascending/3_absent"
+            ],
+            [
+              "outer",
+              "ascending/99_absent"
+            ],
+            [
+              "outer",
+              "descending/3_absent"
+            ],
+            [
+              "outer",
+              "descending/99_absent"
+            ],
+            [
+              "outer",
+              "statistics/3_absent"
+            ],
+            [
+              "outer",
+              "statistics/99_absent"
+            ]
+          ]
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        }
+      },
+      "outcome": "veto",
+      "proposal": "1",
+      "tests": 132
+    },
+    "minmax-b8ba2f": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "ascending/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "descending/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_repeated",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/min_subquery",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_mixed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_reversed",
+              "different"
+            ],
+            [
+              "extreme",
+              "statistics/max_null",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 29,
+            "pass": 103
+          },
+          "veto": [
+            [
+              "extreme",
+              "ascending/min_mixed"
+            ],
+            [
+              "extreme",
+              "ascending/min_reversed"
+            ],
+            [
+              "extreme",
+              "ascending/min_repeated"
+            ],
+            [
+              "extreme",
+              "ascending/min_subquery"
+            ],
+            [
+              "extreme",
+              "ascending/max_mixed"
+            ],
+            [
+              "extreme",
+              "ascending/max_reversed"
+            ],
+            [
+              "extreme",
+              "ascending/max_null"
+            ],
+            [
+              "extreme",
+              "descending/min_mixed"
+            ],
+            [
+              "extreme",
+              "descending/min_reversed"
+            ],
+            [
+              "extreme",
+              "descending/min_repeated"
+            ],
+            [
+              "extreme",
+              "descending/min_subquery"
+            ],
+            [
+              "extreme",
+              "descending/max_mixed"
+            ],
+            [
+              "extreme",
+              "descending/max_reversed"
+            ],
+            [
+              "extreme",
+              "descending/max_null"
+            ],
+            [
+              "extreme",
+              "statistics/min_mixed"
+            ],
+            [
+              "extreme",
+              "statistics/min_reversed"
+            ],
+            [
+              "extreme",
+              "statistics/min_repeated"
+            ],
+            [
+              "extreme",
+              "statistics/min_subquery"
+            ],
+            [
+              "extreme",
+              "statistics/max_mixed"
+            ],
+            [
+              "extreme",
+              "statistics/max_reversed"
+            ],
+            [
+              "extreme",
+              "statistics/max_null"
+            ]
+          ]
+        },
+        "2": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "3": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        }
+      },
+      "outcome": "veto",
+      "proposal": "1",
+      "tests": 132
+    },
+    "orderby-limit-bf4617": {
+      "arms": {
+        "1": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [],
+          "status": {
+            "pass": 132
+          },
+          "veto": []
+        }
+      },
+      "outcome": "preserved",
+      "proposal": "1",
+      "tests": 132
+    },
+    "pushdown-1ad418": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    },
+    "scalar-subquery-531eca": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 8,
+            "pass": 124
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    },
+    "view-coroutine-copy-3.21": {
+      "arms": {
+        "1": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 24,
+            "pass": 108
+          },
+          "veto": []
+        },
+        "base": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 24,
+            "pass": 108
+          },
+          "veto": []
+        },
+        "candidate": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 24,
+            "pass": 108
+          },
+          "veto": []
+        },
+        "fixed": {
+          "exceptions": [
+            [
+              "outer",
+              "heap/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "heap/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "ascending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "descending/99_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/3_true",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_present",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_absent",
+              "different"
+            ],
+            [
+              "outer",
+              "statistics/99_true",
+              "different"
+            ]
+          ],
+          "status": {
+            "different": 24,
+            "pass": 108
+          },
+          "veto": []
+        }
+      },
+      "tests": 132
+    }
+  },
+  "totals": {
+    "cases": 12,
+    "different": 385,
+    "eligible": 11,
+    "launches": 5968,
+    "pass": 5583,
+    "selected": 5,
+    "selected_inconclusive": 1,
+    "selected_preserved": 2,
+    "selected_veto": 2,
+    "tests": 1336
+  }
+}

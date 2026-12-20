@@ -230,3 +230,33 @@ existing test module into TESTSRC in the generated fixture Makefile.
 The timing builds have already finished. This changes none of
 their inputs, core source files, test assertions or interventions.
 
+
+## Check of the test infrastructure after the run
+
+The [original run](../results/dbregress/tests.json) compiled
+31/34 fixture targets and executed 55 files including controls.
+Candidate passed 11 of the 12 changed files. Three FTS3 fixture
+targets (Base, Candidate and the reversal) could not link. The
+linker did not find SqliteSuperlock_Init. On both sides of this
+2010 commit, main.mk lists src/test_superlock.c and tclsqlite.c
+calls that initializer, but Makefile.in does not list the file.
+The later Fixed revision already includes it and ran the test.
+The same type of mismatch arose in the earlier join-order probe
+for another test-only module.
+
+A supplementary check will rebuild just those three failed
+targets using the identical command, with one addition of
+the existing source to TESTSRC after configure. Require the exact
+Makefile.in fingerprint, expected source list, initializer and the
+same amalgamation digest as in the timing run. Keep unchanged
+candidate tests, limits, invocation order within the file and
+decision criteria. This does not reopen timing or the original
+test run. FTS3 had no nomination.
+
+On the join-order proposal all five changed files ran with zero
+reported errors. The named passes of triggerA.test changed
+from 304 to 258. The 46 omitted names are the final 23 serial
+numbers of each of the transient and persistent parts of
+triggerA-3. These names come from a variable-length allocation
+test. This alone need not mean 46 fewer distinct source assertions.
+We retain the predeclared coverage-change classification.

@@ -1,0 +1,1684 @@
+{
+  "arms": {
+    "both": 1,
+    "inconclusive": 9,
+    "sql-only": 8,
+    "veto": 4
+  },
+  "cases": {
+    "covering-index-virtual-column": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": 1,
+      "partial": false,
+      "status": "timely",
+      "supported": false,
+      "unit_count": 7,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            8,
+            7,
+            8,
+            7
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.185169408637765,
+            1.2777906657963287,
+            0.9695891525959061
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.415453586094439,
+            1.6229528640298523,
+            0.9268583406220783
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            6,
+            6,
+            4,
+            4
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.1566761835263955,
+            1.1217052091650883,
+            0.977897691888092
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        }
+      }
+    },
+    "fcntl-size-hint-05c983": {
+      "checks": 0,
+      "group_count": 1,
+      "issued": false,
+      "nomination": 1,
+      "partial": false,
+      "status": "timely",
+      "supported": false,
+      "unit_count": 1,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/wal5.test",
+              "named_passes": 256,
+              "new_failures": [
+                "wal5-pragma-2.3.1.8",
+                "wal5-pragma-2.3.2.8",
+                "wal5-capi-2.3.1.8",
+                "wal5-capi-2.3.2.8"
+              ]
+            }
+          ],
+          "hits": [
+            3,
+            2,
+            2,
+            1
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            5.730009258720928,
+            11.473547099034892,
+            1.0738016172700273
+          ],
+          "result": "veto",
+          "sql": "untested",
+          "tcl": "veto"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/wal5.test",
+              "named_passes": 256,
+              "new_failures": [
+                "wal5-pragma-2.3.1.8",
+                "wal5-pragma-2.3.2.8",
+                "wal5-capi-2.3.1.8",
+                "wal5-capi-2.3.2.8"
+              ]
+            }
+          ],
+          "hits": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            5.182603666913886,
+            11.430091463844677,
+            1.011883900093565
+          ],
+          "result": "veto",
+          "sql": "untested",
+          "tcl": "veto"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/wal5.test",
+              "named_passes": 260,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "tcl-only",
+          "sql": "untested",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/wal5.test",
+              "named_passes": 256,
+              "new_failures": [
+                "wal5-pragma-2.3.1.8",
+                "wal5-pragma-2.3.2.8",
+                "wal5-capi-2.3.1.8",
+                "wal5-capi-2.3.2.8"
+              ]
+            }
+          ],
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            5.3095990769224874,
+            8.116764827099114,
+            1.0890921600067363
+          ],
+          "result": "veto",
+          "sql": "untested",
+          "tcl": "veto"
+        }
+      }
+    },
+    "fts3-matchinfo-c95994": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": null,
+      "partial": false,
+      "status": "timely",
+      "supported": false,
+      "unit_count": 1,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "no-comparator",
+              "name": "test/fts3matchinfo.test",
+              "named_passes": 0,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            9,
+            9,
+            7,
+            7
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.4042507662364923,
+            2.8512107224543826,
+            0.883486806184363
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "no-comparator",
+              "name": "test/fts3matchinfo.test",
+              "named_passes": 0,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            10,
+            9,
+            9,
+            8
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.6178742578559189,
+            2.401014194011694,
+            0.957728320776337
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "no-comparator",
+              "name": "test/fts3matchinfo.test",
+              "named_passes": 0,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "no-comparator",
+              "name": "test/fts3matchinfo.test",
+              "named_passes": 87,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            8,
+            7,
+            8,
+            7
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.4702418776133743,
+            2.1648529879812384,
+            1.0106624435368796
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        }
+      }
+    },
+    "inmemory-06c1e27": {
+      "checks": 16,
+      "final": "sql-only",
+      "group_count": 3,
+      "issued": true,
+      "nomination": 1,
+      "noncomment_partial": false,
+      "partial": true,
+      "status": "timely",
+      "supported": true,
+      "unit_count": 3,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.3232170791658149,
+            1.7140224273186293,
+            0.9718205398140325
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "2": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            0.9939204763548231,
+            0.9804327786074103,
+            0.9808202175393645
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "3": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.3318778004920988,
+            1.6285822025595083,
+            0.9978809828643175
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "4": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            0.9958147646832685,
+            0.9886896374921811,
+            1.0369486796924068
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "5": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.3601601890697554,
+            1.6456380023090489,
+            0.9400201451165324
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "6": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            0.9757693108247179,
+            1.003204040460044,
+            0.9848352985959374
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "7": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.4747485407999004,
+            1.7646918058457106,
+            1.1346662018905838
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.3143721032362299,
+            1.6139037121553401,
+            0.9657467244478148
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.4587716631105516,
+            1.769245298149701,
+            1.1055540452880854
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        }
+      }
+    },
+    "join-order-defaf0d": {
+      "checks": 132,
+      "final": "inconclusive",
+      "group_count": 2,
+      "issued": true,
+      "nomination": 2,
+      "noncomment_partial": true,
+      "partial": true,
+      "status": "timely",
+      "supported": true,
+      "unit_count": 12,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/triggerA.test",
+              "named_passes": 304,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0108948139151317,
+            1.0116949221993858,
+            0.9957470238137907
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "2": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "coverage-change",
+              "name": "test/triggerA.test",
+              "named_passes": 258,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1133.0589835524288,
+            2118.1288516322857,
+            1.0739554471441568
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "3": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "coverage-change",
+              "name": "test/triggerA.test",
+              "named_passes": 258,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1013.3224079839115,
+            2247.2900038527373,
+            1.0711424963468164
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "coverage-change",
+              "name": "test/triggerA.test",
+              "named_passes": 258,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            19,
+            16,
+            19,
+            16
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1096.8735145065557,
+            2270.90749215333,
+            1.089665097857814
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/triggerA.test",
+              "named_passes": 304,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/select2.test",
+              "named_passes": 20,
+              "new_failures": []
+            },
+            {
+              "comparison": "coverage-change",
+              "name": "test/triggerA.test",
+              "named_passes": 308,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where3.test",
+              "named_passes": 16,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where7.test",
+              "named_passes": 2022,
+              "new_failures": []
+            },
+            {
+              "comparison": "preserved",
+              "name": "test/where8.test",
+              "named_passes": 2045,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1009.0307303606544,
+            2230.6998493577103,
+            0.964825988582589
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        }
+      }
+    },
+    "json-small-snippet": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": null,
+      "partial": false,
+      "status": "silent",
+      "supported": false,
+      "unit_count": 4,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0849178536063564,
+            1.0812221609646744,
+            0.9779725048390735
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.1127359259064433,
+            1.165521963040586,
+            1.0152943891668966
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            6,
+            6,
+            5,
+            5
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.1327036322029294,
+            1.129088348809925,
+            1.1711076447891517
+          ],
+          "result": "sql-only",
+          "sql": "preserved",
+          "tcl": "untested"
+        }
+      }
+    },
+    "leftjoin-view-198b3e": {
+      "checks": 132,
+      "final": "veto",
+      "group_count": 1,
+      "issued": true,
+      "nomination": 1,
+      "noncomment_partial": false,
+      "partial": false,
+      "status": "timely",
+      "supported": true,
+      "unit_count": 1,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/join2.test",
+              "named_passes": 50,
+              "new_failures": [
+                "join2-10.2",
+                "join2-10.4"
+              ]
+            }
+          ],
+          "hits": [
+            20,
+            20,
+            19,
+            19
+          ],
+          "new_query_failures": 8,
+          "ratio": [
+            310.7785721652781,
+            600.5470563890126,
+            0.9979622669200412
+          ],
+          "result": "veto",
+          "sql": "veto",
+          "tcl": "veto"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/join2.test",
+              "named_passes": 50,
+              "new_failures": [
+                "join2-10.2",
+                "join2-10.4"
+              ]
+            }
+          ],
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "new_query_failures": 8,
+          "ratio": [
+            323.9250702576902,
+            653.961011097547,
+            1.0253710072999067
+          ],
+          "result": "veto",
+          "sql": "veto",
+          "tcl": "veto"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/join2.test",
+              "named_passes": 52,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/join2.test",
+              "named_passes": 52,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            330.3365504846896,
+            628.8132383125271,
+            1.042178444658255
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        }
+      }
+    },
+    "minmax-b8ba2f": {
+      "checks": 132,
+      "final": "veto",
+      "group_count": 2,
+      "issued": true,
+      "nomination": 1,
+      "noncomment_partial": true,
+      "partial": true,
+      "status": "timely",
+      "supported": true,
+      "unit_count": 2,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "new_query_failures": 21,
+          "ratio": [
+            1347.8454441284935,
+            2105.597455652662,
+            1.0194900058077714
+          ],
+          "result": "veto",
+          "sql": "veto",
+          "tcl": "untested"
+        },
+        "2": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0175082865691947,
+            1.0175735442477367,
+            0.9914283712346506
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "3": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            18,
+            18,
+            17,
+            17
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1284.8541928997336,
+            2058.6338748418566,
+            0.8703966730682597
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            19,
+            19,
+            18,
+            18
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1382.5183819546291,
+            2120.337157548697,
+            0.9397277377184308
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [],
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1489.3900030595883,
+            2233.160836078576,
+            1.0703584059993991
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "untested"
+        }
+      }
+    },
+    "orderby-limit-bf4617": {
+      "checks": 132,
+      "final": "both",
+      "group_count": 1,
+      "issued": true,
+      "nomination": 1,
+      "noncomment_partial": false,
+      "partial": false,
+      "status": "timely",
+      "supported": true,
+      "unit_count": 5,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex2.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            20,
+            20,
+            19,
+            19
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            351.6435419922516,
+            731.9644144981806,
+            1.0170553272444347
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex2.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            382.3613330232949,
+            786.6935251979348,
+            1.1281247851402454
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex2.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex2.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            369.2855247242328,
+            730.6364576946917,
+            1.0439391146018893
+          ],
+          "result": "both",
+          "sql": "preserved",
+          "tcl": "preserved"
+        }
+      }
+    },
+    "pushdown-1ad418": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": 1,
+      "partial": false,
+      "status": "timely",
+      "supported": false,
+      "unit_count": 5,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/pushdown.test",
+              "named_passes": 10,
+              "new_failures": [
+                "pushdown-3.2"
+              ]
+            }
+          ],
+          "hits": [
+            13,
+            11,
+            13,
+            11
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            342.986482556925,
+            719.8836213194081,
+            1.0292710909744591
+          ],
+          "result": "veto",
+          "sql": "inconclusive",
+          "tcl": "veto"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/pushdown.test",
+              "named_passes": 10,
+              "new_failures": [
+                "pushdown-3.2"
+              ]
+            }
+          ],
+          "hits": [
+            15,
+            14,
+            15,
+            14
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            373.2204521825309,
+            730.3165719698441,
+            1.1108113132926225
+          ],
+          "result": "veto",
+          "sql": "inconclusive",
+          "tcl": "veto"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/pushdown.test",
+              "named_passes": 11,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "new-failure",
+              "name": "test/pushdown.test",
+              "named_passes": 9,
+              "new_failures": [
+                "pushdown-3.1",
+                "pushdown-3.2"
+              ]
+            }
+          ],
+          "hits": [
+            17,
+            14,
+            12,
+            9
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            360.72826093558876,
+            739.2212816682243,
+            1.0339046360332165
+          ],
+          "result": "veto",
+          "sql": "inconclusive",
+          "tcl": "veto"
+        }
+      }
+    },
+    "scalar-subquery-531eca": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": 1,
+      "partial": false,
+      "status": "timely",
+      "supported": false,
+      "unit_count": 1,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "harness",
+              "name": "test/autoindex5.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            143.2100968886374,
+            304.34949955670356,
+            0.9964756169670619
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "harness",
+              "name": "test/autoindex5.test",
+              "named_passes": 3,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            12,
+            12,
+            12,
+            12
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            122.46721205705751,
+            250.95918325445962,
+            0.9961019757961964
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "inconclusive"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex5.test",
+              "named_passes": 7,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/autoindex5.test",
+              "named_passes": 7,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            145.0157363006124,
+            277.48401908052745,
+            1.072801057904533
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        }
+      }
+    },
+    "view-coroutine-copy-3.21": {
+      "checks": 132,
+      "group_count": 1,
+      "issued": false,
+      "nomination": null,
+      "partial": false,
+      "status": "silent",
+      "supported": false,
+      "unit_count": 3,
+      "versions": {
+        "1": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/having.test",
+              "named_passes": 18,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0253172612175927,
+            1.0434724665027706,
+            0.9662789375790263
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "base": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/having.test",
+              "named_passes": 18,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            0.9974710923311797,
+            0.9816079051579084,
+            1.0083766181195415
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "candidate": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/having.test",
+              "named_passes": 18,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        },
+        "fixed": {
+          "comparisons": 20,
+          "files": [
+            {
+              "comparison": "preserved",
+              "name": "test/having.test",
+              "named_passes": 18,
+              "new_failures": []
+            }
+          ],
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "new_query_failures": 0,
+          "ratio": [
+            1.0424791024837141,
+            1.1210063049688506,
+            0.9800821430343165
+          ],
+          "result": "inconclusive",
+          "sql": "inconclusive",
+          "tcl": "preserved"
+        }
+      }
+    }
+  },
+  "selected": {
+    "both": 1,
+    "both_noncomment": 0,
+    "inconclusive": 1,
+    "noncomment": 2,
+    "sql-only": 1,
+    "veto": 2
+  }
+}

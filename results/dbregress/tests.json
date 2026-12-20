@@ -1,0 +1,912 @@
+{
+  "cases": {
+    "fcntl-size-hint-05c983": {
+      "1": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/wal5.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/wal5.test": {
+            "errors": 4,
+            "failed": [
+              "wal5-pragma-2.3.1.8",
+              "wal5-pragma-2.3.2.8",
+              "wal5-capi-2.3.1.8",
+              "wal5-capi-2.3.2.8"
+            ],
+            "named_passes": 256,
+            "order": "e96dd38d799950f3b90a64e716b875554409e9f4eede66a9f6d1fc45bbdf1b01",
+            "status": "failed",
+            "total": 261
+          }
+        },
+        "veto": true
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/wal5.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/wal5.test": {
+            "errors": 4,
+            "failed": [
+              "wal5-pragma-2.3.1.8",
+              "wal5-pragma-2.3.2.8",
+              "wal5-capi-2.3.1.8",
+              "wal5-capi-2.3.2.8"
+            ],
+            "named_passes": 256,
+            "order": "e96dd38d799950f3b90a64e716b875554409e9f4eede66a9f6d1fc45bbdf1b01",
+            "status": "failed",
+            "total": 261
+          }
+        },
+        "veto": true
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/wal5.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/wal5.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 260,
+            "order": "7e8751721ec1bef51914724563eeb09c7e10fb038f23e8d5d2f2e3f3ee9c8d00",
+            "status": "passed",
+            "total": 261
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/wal5.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/wal5.test": {
+            "errors": 4,
+            "failed": [
+              "wal5-pragma-2.3.1.8",
+              "wal5-pragma-2.3.2.8",
+              "wal5-capi-2.3.1.8",
+              "wal5-capi-2.3.2.8"
+            ],
+            "named_passes": 256,
+            "order": "e96dd38d799950f3b90a64e716b875554409e9f4eede66a9f6d1fc45bbdf1b01",
+            "status": "failed",
+            "total": 261
+          }
+        },
+        "veto": true
+      }
+    },
+    "fts3-matchinfo-c95994": {
+      "1": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/fts3matchinfo.test": "no-comparator"
+        },
+        "compiled": false,
+        "same_amalgamation": false,
+        "tests": {
+          "test/fts3matchinfo.test": {
+            "status": "compile"
+          }
+        },
+        "veto": false
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/fts3matchinfo.test": "no-comparator"
+        },
+        "compiled": false,
+        "same_amalgamation": false,
+        "tests": {
+          "test/fts3matchinfo.test": {
+            "status": "compile"
+          }
+        },
+        "veto": false
+      },
+      "candidate": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/fts3matchinfo.test": "no-comparator"
+        },
+        "compiled": false,
+        "same_amalgamation": false,
+        "tests": {
+          "test/fts3matchinfo.test": {
+            "status": "compile"
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/fts3matchinfo.test": "no-comparator"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/fts3matchinfo.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 87,
+            "order": "71a4b48a7a11713d567edeb7f65a00f1d4c40a6c13af103be99f24913d2d7cf7",
+            "status": "passed",
+            "total": 88
+          }
+        },
+        "veto": false
+      }
+    },
+    "join-order-defaf0d": {
+      "1": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "preserved",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 304,
+            "order": "4c35e89179aa7154259e96a5acbf6b4749bcf861c96483636ece636495520a9c",
+            "status": "passed",
+            "total": 305
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      },
+      "2": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "coverage-change",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 258,
+            "order": "16fc6a96933e47028093512f11ca54272384520f2e49bcd8d9a3d7e2aed2f596",
+            "status": "passed",
+            "total": 259
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      },
+      "3": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "coverage-change",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 258,
+            "order": "16fc6a96933e47028093512f11ca54272384520f2e49bcd8d9a3d7e2aed2f596",
+            "status": "passed",
+            "total": 259
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "coverage-change",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 258,
+            "order": "16fc6a96933e47028093512f11ca54272384520f2e49bcd8d9a3d7e2aed2f596",
+            "status": "passed",
+            "total": 259
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "preserved",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 304,
+            "order": "4c35e89179aa7154259e96a5acbf6b4749bcf861c96483636ece636495520a9c",
+            "status": "passed",
+            "total": 305
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/select2.test": "preserved",
+          "test/triggerA.test": "coverage-change",
+          "test/where3.test": "preserved",
+          "test/where7.test": "preserved",
+          "test/where8.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/select2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 20,
+            "order": "bcaae0340ec3e872e5d4b4c720b7e5ba93c0df7c963cc28da55a616357d96818",
+            "status": "passed",
+            "total": 21
+          },
+          "test/triggerA.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 308,
+            "order": "0a5982b1b4a3305890fe780e1117ca15a9c7c55bf0ab293a883a789c81599e79",
+            "status": "passed",
+            "total": 309
+          },
+          "test/where3.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 16,
+            "order": "8a56eda8ce52a32bd7bfdbd4f52636f229478f919376a7ccf7fcc6646d4550ab",
+            "status": "passed",
+            "total": 17
+          },
+          "test/where7.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2022,
+            "order": "d6ec59b7b728c4117c7b0ea27b5e6ae20589a9493fd08a1b6cc485c8e9d9321d",
+            "status": "passed",
+            "total": 2023
+          },
+          "test/where8.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 2045,
+            "order": "b67923931ecfbf55e2bd9b49fd8552fa3578dceeb6647b278dc8df11bd0397fa",
+            "status": "passed",
+            "total": 2046
+          }
+        },
+        "veto": false
+      }
+    },
+    "leftjoin-view-198b3e": {
+      "1": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/join2.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/join2.test": {
+            "errors": 2,
+            "failed": [
+              "join2-10.2",
+              "join2-10.4"
+            ],
+            "named_passes": 50,
+            "order": "64befdb58b54490d4ef7bc7d273728f241859df197040fb20ef4c65569d6f94d",
+            "status": "failed",
+            "total": 53
+          }
+        },
+        "veto": true
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/join2.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/join2.test": {
+            "errors": 2,
+            "failed": [
+              "join2-10.2",
+              "join2-10.4"
+            ],
+            "named_passes": 50,
+            "order": "64befdb58b54490d4ef7bc7d273728f241859df197040fb20ef4c65569d6f94d",
+            "status": "failed",
+            "total": 53
+          }
+        },
+        "veto": true
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/join2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/join2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 52,
+            "order": "590e208572fd08ada2314543c009c4d2b1bcd42da0d5011e457b651250f9c986",
+            "status": "passed",
+            "total": 53
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/join2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/join2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 52,
+            "order": "590e208572fd08ada2314543c009c4d2b1bcd42da0d5011e457b651250f9c986",
+            "status": "passed",
+            "total": 53
+          }
+        },
+        "veto": false
+      }
+    },
+    "orderby-limit-bf4617": {
+      "1": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 3,
+            "order": "9697a1f467f8e1fd254d388fde45f15ce12cf7e257dc843410af4946444b8c59",
+            "status": "passed",
+            "total": 4
+          }
+        },
+        "veto": false
+      },
+      "base": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 3,
+            "order": "9697a1f467f8e1fd254d388fde45f15ce12cf7e257dc843410af4946444b8c59",
+            "status": "passed",
+            "total": 4
+          }
+        },
+        "veto": false
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 3,
+            "order": "9697a1f467f8e1fd254d388fde45f15ce12cf7e257dc843410af4946444b8c59",
+            "status": "passed",
+            "total": 4
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex2.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex2.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 3,
+            "order": "9697a1f467f8e1fd254d388fde45f15ce12cf7e257dc843410af4946444b8c59",
+            "status": "passed",
+            "total": 4
+          }
+        },
+        "veto": false
+      }
+    },
+    "pushdown-1ad418": {
+      "1": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/pushdown.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/pushdown.test": {
+            "errors": 1,
+            "failed": [
+              "pushdown-3.2"
+            ],
+            "named_passes": 10,
+            "order": "5b59f4dcc1bb7aa5b8b96c945662a15a702c19cac9cafc69df701d7eb460f3c5",
+            "status": "failed",
+            "total": 12
+          }
+        },
+        "veto": true
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/pushdown.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/pushdown.test": {
+            "errors": 1,
+            "failed": [
+              "pushdown-3.2"
+            ],
+            "named_passes": 10,
+            "order": "5b59f4dcc1bb7aa5b8b96c945662a15a702c19cac9cafc69df701d7eb460f3c5",
+            "status": "failed",
+            "total": 12
+          }
+        },
+        "veto": true
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/pushdown.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/pushdown.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 11,
+            "order": "7810b307d17f5b2de4070558f258195220f4a5fb6d12334419913d721312a203",
+            "status": "passed",
+            "total": 12
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/pushdown.test": "new-failure"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/pushdown.test": {
+            "errors": 2,
+            "failed": [
+              "pushdown-3.1",
+              "pushdown-3.2"
+            ],
+            "named_passes": 9,
+            "order": "c04205fcb755affbcc8be6f300f0b65fec77c71416d406ea7bc67608a076a83d",
+            "status": "failed",
+            "total": 12
+          }
+        },
+        "veto": true
+      }
+    },
+    "scalar-subquery-531eca": {
+      "1": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/autoindex5.test": "harness"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex5.test": {
+            "errors": null,
+            "failed": [],
+            "named_passes": 3,
+            "order": "93e3466ae52d86eacb571d1c311cd21b6b87965910141e3734afe47e15e37680",
+            "status": "harness",
+            "total": null
+          }
+        },
+        "veto": false
+      },
+      "base": {
+        "all_preserved": false,
+        "comparisons": {
+          "test/autoindex5.test": "harness"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/autoindex5.test": {
+            "errors": null,
+            "failed": [],
+            "named_passes": 3,
+            "order": "93e3466ae52d86eacb571d1c311cd21b6b87965910141e3734afe47e15e37680",
+            "status": "harness",
+            "total": null
+          }
+        },
+        "veto": false
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex5.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex5.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 7,
+            "order": "db1ae98bfd126ebe321fce2acda5452d4de878575e445b3550836de02b42352e",
+            "status": "passed",
+            "total": 8
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/autoindex5.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/autoindex5.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 7,
+            "order": "db1ae98bfd126ebe321fce2acda5452d4de878575e445b3550836de02b42352e",
+            "status": "passed",
+            "total": 8
+          }
+        },
+        "veto": false
+      }
+    },
+    "view-coroutine-copy-3.21": {
+      "1": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/having.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/having.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 18,
+            "order": "581baff38a52481cd25e6d26e18cff1c372c8d7bf22db6701591c615a3661a36",
+            "status": "passed",
+            "total": 19
+          }
+        },
+        "veto": false
+      },
+      "base": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/having.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": false,
+        "tests": {
+          "test/having.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 18,
+            "order": "581baff38a52481cd25e6d26e18cff1c372c8d7bf22db6701591c615a3661a36",
+            "status": "passed",
+            "total": 19
+          }
+        },
+        "veto": false
+      },
+      "candidate": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/having.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/having.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 18,
+            "order": "581baff38a52481cd25e6d26e18cff1c372c8d7bf22db6701591c615a3661a36",
+            "status": "passed",
+            "total": 19
+          }
+        },
+        "veto": false
+      },
+      "fixed": {
+        "all_preserved": true,
+        "comparisons": {
+          "test/having.test": "preserved"
+        },
+        "compiled": true,
+        "same_amalgamation": true,
+        "tests": {
+          "test/having.test": {
+            "errors": 0,
+            "failed": [],
+            "named_passes": 18,
+            "order": "581baff38a52481cd25e6d26e18cff1c372c8d7bf22db6701591c615a3661a36",
+            "status": "passed",
+            "total": 19
+          }
+        },
+        "veto": false
+      }
+    }
+  },
+  "comparisons": {
+    "coverage-change": 2,
+    "harness": 1,
+    "new-failure": 3,
+    "no-comparator": 1,
+    "preserved": 15
+  },
+  "totals": {
+    "bindings": 34,
+    "compiled": 31,
+    "covered_files": 11,
+    "executed": 55,
+    "files": 12,
+    "preserved": 3,
+    "variants": 10,
+    "vetoed": 3
+  }
+}
