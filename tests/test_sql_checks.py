@@ -13,13 +13,29 @@ from kernsight import sql_checks as sc
 
 
 @pytest.mark.parametrize("layout", list(sc.LAYOUTS))
-def test_sql_matches_reference(layout):
+@pytest.mark.parametrize(
+    "needs_join2",
+    [
+        False,
+        pytest.param(
+            True,
+            marks=pytest.mark.skipif(
+                sqlite3.sqlite_version_info < (3, 42), reason="predates SQLite join2 fix"
+            ),
+        ),
+    ],
+)
+def test_sql_matches_reference(layout, needs_join2):
     facts, tags = sc.tables()
     with closing(sqlite3.connect(":memory:")) as db:
         db.executescript(sc.statements(facts, tags, layout))
-        rows = list(sc.queries(facts, tags))
-        assert len(rows) == 33
-        for group, name, query, reference in rows:
+        selected = [
+            (group, name, query, reference)
+            for group, name, query, reference in sc.queries(facts, tags)
+            if (group == "outer" and name in {"3_absent", "99_absent"}) == needs_join2
+        ]
+        assert len(selected) == (2 if needs_join2 else 31)
+        for group, name, query, reference in selected:
             assert db.execute(query).fetchall() == reference, (group, name)
     assert len(list(sc.sql_checks())) == 132
 
