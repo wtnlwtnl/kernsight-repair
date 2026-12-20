@@ -183,3 +183,65 @@ python scripts/catalog_trial.py --verify-source
 Choose an available CPU for the optional timing step. SQLite builds must
 support in-memory deserialization. For an offline readout, versions of
 the database library need not match the measurement host.
+
+## Measured outcomes
+
+The source check regenerated the plans and boundary verdicts. All
+576 sparse transcripts and final bindings reconstructed. The timed
+collection with its own check took 3,186 seconds and peaked at 639 MiB
+for the largest individual process. Keep the summary and
+[record chunks](../results/catalog/) together.
+
+|Changed workload|N|Early|Timely|Opportunity|Both timely and opportunity|Top three cover one|Retained|Fresh support|Full reported range supported|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Direct|256|99|157|212|132|126|80|75|75|
+|Joined|256|77|170|221|154|148|115|115|104|
+|Together|512|176|327|433|286|274|195|190|179|
+
+Of 433 opportunities for a one- or two-index remedy on 100 requests,
+147 were lost before a timely alarm and 12 more at the shortlist.
+Full restoration hit the target on a majority in 129 releases. A
+one- or two-edit option worked in 105 of those. The other 24 have
+unmeasured intermediate subsets. Every live decision reinstated
+removed indexes only. The five kept actions without fresh support
+missed the time goal on direct workloads. No retained action lost
+a checked output, had a qualifying subset or tied on a required
+subset miss. Using only the first 20 requests supported 185 actions.
+The 64 no-change controls gave 22 early alarms and 18 at or after the
+nominal switch, with no retained action.
+
+Only 22 of 512 had an assessment opportunity covering the entire
+five-point box. The live procedure made 14 such claims, all on
+joined jobs, and assessment supported seven. This discrepancy is
+important even though the number is small. The statistical guarantee
+is per trial under a stable sampling law. Restricting to 14 positives
+and testing them on another noisy sample with 38 bindings per input
+does not measure its error probability. The [follow-up](context.md)
+checks the effect of the measurement schedule on the same inputs.
+
+### Common observations for the comparisons
+
+Each row below uses **shadow** measurements, separately from live
+decisions. The eligible set is identical. Costs count the executions
+needed on the recorded timing arrays, including pilot and confirmation.
+The actual sparse controller used 19,083 timed calls for changed releases,
+compared with 20,699 for its complete schedule. It also took 1,560
+additional boundary measurements.
+
+|Shadow policy|Kept|Supported at anchor|Supported at five points|Cost|
+|---|---:|---:|---:|---:|
+|Plan and timing|181|181|5|19,112|
+|Timing|163|163|4|18,159|
+|Static plan|157|157|9|18,321|
+|Schema order|21|21|1|9,384|
+|Two, pilot|165|165|6|11,554|
+|Two, simultaneous|167|167|1|23,544|
+|Three, simultaneous|111|111|0|25,179|
+|First plan candidate alone|182|182|6|14,388|
+
+Plan and timing versus timing alone differed in supported outcome
+on 20 versus two releases, all involving joins. Their first-ranked
+singletons were feasible 125 versus 14 times on joined jobs. The
+candidate sets were identical in decision on all direct jobs. First
+alone was competitive with the full proposal step. The experiment
+does not establish that a pilot always pays for itself.

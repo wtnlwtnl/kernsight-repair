@@ -344,6 +344,8 @@ def main():
         ("monitor_study", "--out", root / "monitors", "--verify"),
         ("forecast_study", "--root", root, "--verify"),
         ("window_study", "--root", root, "--source", "mixed", "--verify"),
+        ("window_study", "--root", root, "--source", "catalog", "--verify"),
+        ("catalog_study", "--out", root / "catalog", "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("range_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),

@@ -145,3 +145,22 @@ recombined observations, without a prospective service guarantee.
 ~~~bash
 python scripts/window_study.py --source mixed --root results --verify
 ~~~
+
+## Direct and joined queries
+
+Use the matched schema assignments on 256 changed episodes per
+direction. There were 126 nominations on direct jobs and 142 with
+joins. Over the original 100 observations, the prefix overstated
+at least one level on zero and one window respectively. The uniform
+sampling expectations were 0.090 and 0.131. With the other workload
+appended, direct followed by joined gave five overstatements and
+the reverse gave 13. The corresponding expectations were 0.149 and
+0.216 with a worst per-window probability of 2.842%. The binomial
+and finite cutoffs coincided on these windows. Few targets had
+evidence for a wide range across both workloads. The random designs
+averaged 0.19 correctly declared five-point boxes in each direction.
+See the [full counts](../results/horizons/catalog.json).
+
+~~~bash
+python scripts/window_study.py --source catalog --root results --verify
+~~~

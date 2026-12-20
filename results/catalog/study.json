@@ -1,0 +1,6749 @@
+{
+  "primary": {
+    "n": 512,
+    "trace": {
+      "alarm": 327,
+      "early": 176,
+      "opportunity": 433,
+      "opportunity5": 22,
+      "with_alarm": 286,
+      "whole": 129,
+      "dominated": 105,
+      "live_calls": 20643,
+      "shadow_calls": 350871,
+      "held_calls": 1945600,
+      "monitor_calls": 19943,
+      "covered_plan": 274,
+      "covered_time": 256,
+      "covered_static": 265,
+      "covered_order": 58,
+      "hit_plan": 221,
+      "hit_time": 108,
+      "hit_static": 105,
+      "hit_order": 0,
+      "contains5_plan": 11,
+      "contains5_time": 11,
+      "contains5_static": 16,
+      "contains5_order": 3
+    },
+    "delay": {
+      "1": 242,
+      "0": 82,
+      "-1": 185,
+      "10": 2,
+      "5": 1
+    },
+    "decisions": {
+      "live": {
+        "n": 512,
+        "cost": 19083,
+        "complete_cost": 20699,
+        "kept": 195,
+        "minimal": 190,
+        "overreach": 0,
+        "late": 5,
+        "invalid": 0,
+        "minimal20": 185,
+        "changed_assessment": 5,
+        "positive": 190,
+        "five": 14,
+        "supported5": 7,
+        "claimed": 179,
+        "claimed20": 173,
+        "unsupported5": 7,
+        "only_restored_indexes": 195,
+        "status": {
+          "retained": 195,
+          "no_alarm": 185,
+          "no_nominee": 61,
+          "insufficient": 71
+        }
+      },
+      "plan": {
+        "n": 512,
+        "cost": 19112,
+        "complete_cost": 20803,
+        "kept": 181,
+        "minimal": 181,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 180,
+        "changed_assessment": 1,
+        "positive": 181,
+        "five": 5,
+        "supported5": 5,
+        "claimed": 181,
+        "claimed20": 179,
+        "unsupported5": 0,
+        "only_restored_indexes": 181,
+        "status": {
+          "retained": 181,
+          "insufficient": 87,
+          "no_alarm": 185,
+          "no_nominee": 59
+        }
+      },
+      "time": {
+        "n": 512,
+        "cost": 18159,
+        "complete_cost": 19971,
+        "kept": 163,
+        "minimal": 163,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 160,
+        "changed_assessment": 3,
+        "positive": 163,
+        "five": 4,
+        "supported5": 4,
+        "claimed": 163,
+        "claimed20": 159,
+        "unsupported5": 0,
+        "only_restored_indexes": 160,
+        "status": {
+          "retained": 163,
+          "insufficient": 89,
+          "no_alarm": 185,
+          "no_nominee": 75
+        }
+      },
+      "static": {
+        "n": 512,
+        "cost": 18321,
+        "complete_cost": 20335,
+        "kept": 157,
+        "minimal": 157,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 153,
+        "changed_assessment": 4,
+        "positive": 157,
+        "five": 9,
+        "supported5": 9,
+        "claimed": 157,
+        "claimed20": 151,
+        "unsupported5": 0,
+        "only_restored_indexes": 157,
+        "status": {
+          "retained": 157,
+          "no_nominee": 68,
+          "no_alarm": 185,
+          "insufficient": 102
+        }
+      },
+      "order": {
+        "n": 512,
+        "cost": 9384,
+        "complete_cost": 10455,
+        "kept": 21,
+        "minimal": 21,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 21,
+        "changed_assessment": 0,
+        "positive": 21,
+        "five": 1,
+        "supported5": 1,
+        "claimed": 21,
+        "claimed20": 21,
+        "unsupported5": 0,
+        "only_restored_indexes": 19,
+        "status": {
+          "no_nominee": 258,
+          "no_alarm": 185,
+          "insufficient": 48,
+          "retained": 21
+        }
+      },
+      "split2": {
+        "n": 512,
+        "cost": 11554,
+        "complete_cost": 13012,
+        "kept": 165,
+        "minimal": 165,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 164,
+        "changed_assessment": 1,
+        "positive": 165,
+        "five": 6,
+        "supported5": 6,
+        "claimed": 165,
+        "claimed20": 163,
+        "unsupported5": 0,
+        "only_restored_indexes": 165,
+        "status": {
+          "retained": 165,
+          "insufficient": 85,
+          "no_alarm": 185,
+          "no_nominee": 77
+        }
+      },
+      "all2": {
+        "n": 512,
+        "cost": 23544,
+        "complete_cost": 23544,
+        "kept": 167,
+        "minimal": 167,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 165,
+        "changed_assessment": 2,
+        "positive": 167,
+        "five": 1,
+        "supported5": 1,
+        "claimed": 167,
+        "claimed20": 165,
+        "unsupported5": 0,
+        "only_restored_indexes": 167,
+        "status": {
+          "retained": 167,
+          "insufficient": 160,
+          "no_alarm": 185
+        }
+      },
+      "all3": {
+        "n": 512,
+        "cost": 25179,
+        "complete_cost": 25179,
+        "kept": 111,
+        "minimal": 111,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 111,
+        "changed_assessment": 0,
+        "positive": 111,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 111,
+        "claimed20": 111,
+        "unsupported5": 0,
+        "only_restored_indexes": 111,
+        "status": {
+          "retained": 111,
+          "insufficient": 216,
+          "no_alarm": 185
+        }
+      },
+      "first": {
+        "n": 512,
+        "cost": 14388,
+        "complete_cost": 18312,
+        "kept": 182,
+        "minimal": 182,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 178,
+        "changed_assessment": 4,
+        "positive": 182,
+        "five": 6,
+        "supported5": 6,
+        "claimed": 182,
+        "claimed20": 177,
+        "unsupported5": 0,
+        "only_restored_indexes": 182,
+        "status": {
+          "retained": 182,
+          "insufficient": 145,
+          "no_alarm": 185
+        }
+      }
+    },
+    "paired_plan": {
+      "live": {
+        "kept": [
+          152,
+          29,
+          43,
+          288
+        ],
+        "minimal": [
+          152,
+          29,
+          38,
+          293
+        ],
+        "five": [
+          3,
+          2,
+          11,
+          496
+        ],
+        "supported5": [
+          3,
+          2,
+          4,
+          503
+        ],
+        "claimed": [
+          141,
+          40,
+          38,
+          293
+        ],
+        "different_arms": 75
+      },
+      "time": {
+        "kept": [
+          161,
+          20,
+          2,
+          329
+        ],
+        "minimal": [
+          161,
+          20,
+          2,
+          329
+        ],
+        "five": [
+          4,
+          1,
+          0,
+          507
+        ],
+        "supported5": [
+          4,
+          1,
+          0,
+          507
+        ],
+        "claimed": [
+          161,
+          20,
+          2,
+          329
+        ],
+        "different_arms": 27
+      },
+      "static": {
+        "kept": [
+          144,
+          37,
+          13,
+          318
+        ],
+        "minimal": [
+          144,
+          37,
+          13,
+          318
+        ],
+        "five": [
+          5,
+          0,
+          4,
+          503
+        ],
+        "supported5": [
+          5,
+          0,
+          4,
+          503
+        ],
+        "claimed": [
+          144,
+          37,
+          13,
+          318
+        ],
+        "different_arms": 61
+      },
+      "order": {
+        "kept": [
+          19,
+          162,
+          2,
+          329
+        ],
+        "minimal": [
+          19,
+          162,
+          2,
+          329
+        ],
+        "five": [
+          1,
+          4,
+          0,
+          507
+        ],
+        "supported5": [
+          1,
+          4,
+          0,
+          507
+        ],
+        "claimed": [
+          19,
+          162,
+          2,
+          329
+        ],
+        "different_arms": 172
+      },
+      "split2": {
+        "kept": [
+          161,
+          20,
+          4,
+          327
+        ],
+        "minimal": [
+          161,
+          20,
+          4,
+          327
+        ],
+        "five": [
+          5,
+          0,
+          1,
+          506
+        ],
+        "supported5": [
+          5,
+          0,
+          1,
+          506
+        ],
+        "claimed": [
+          161,
+          20,
+          4,
+          327
+        ],
+        "different_arms": 25
+      },
+      "all2": {
+        "kept": [
+          154,
+          27,
+          13,
+          318
+        ],
+        "minimal": [
+          154,
+          27,
+          13,
+          318
+        ],
+        "five": [
+          1,
+          4,
+          0,
+          507
+        ],
+        "supported5": [
+          1,
+          4,
+          0,
+          507
+        ],
+        "claimed": [
+          154,
+          27,
+          13,
+          318
+        ],
+        "different_arms": 42
+      },
+      "all3": {
+        "kept": [
+          106,
+          75,
+          5,
+          326
+        ],
+        "minimal": [
+          106,
+          75,
+          5,
+          326
+        ],
+        "five": [
+          0,
+          5,
+          0,
+          507
+        ],
+        "supported5": [
+          0,
+          5,
+          0,
+          507
+        ],
+        "claimed": [
+          106,
+          75,
+          5,
+          326
+        ],
+        "different_arms": 83
+      },
+      "first": {
+        "kept": [
+          163,
+          18,
+          19,
+          312
+        ],
+        "minimal": [
+          163,
+          18,
+          19,
+          312
+        ],
+        "five": [
+          5,
+          0,
+          1,
+          506
+        ],
+        "supported5": [
+          5,
+          0,
+          1,
+          506
+        ],
+        "claimed": [
+          163,
+          18,
+          19,
+          312
+        ],
+        "different_arms": 39
+      }
+    }
+  },
+  "control": {
+    "n": 64,
+    "trace": {
+      "alarm": 18,
+      "early": 22,
+      "opportunity": 0,
+      "opportunity5": 0,
+      "with_alarm": 0,
+      "whole": 0,
+      "dominated": 0,
+      "live_calls": 378,
+      "shadow_calls": 19314,
+      "held_calls": 243200,
+      "monitor_calls": 2475,
+      "covered_plan": 0,
+      "covered_time": 0,
+      "covered_static": 0,
+      "covered_order": 0,
+      "hit_plan": 0,
+      "hit_time": 0,
+      "hit_static": 0,
+      "hit_order": 0,
+      "contains5_plan": 0,
+      "contains5_time": 0,
+      "contains5_static": 0,
+      "contains5_order": 0
+    },
+    "delay": {
+      "-1": 46,
+      "8": 3,
+      "1": 1,
+      "0": 3,
+      "2": 3,
+      "6": 3,
+      "3": 1,
+      "10": 1,
+      "5": 1,
+      "11": 1,
+      "7": 1
+    },
+    "decisions": {
+      "live": {
+        "n": 64,
+        "cost": 378,
+        "complete_cost": 378,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "plan": {
+        "n": 64,
+        "cost": 378,
+        "complete_cost": 378,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "time": {
+        "n": 64,
+        "cost": 378,
+        "complete_cost": 378,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "static": {
+        "n": 64,
+        "cost": 378,
+        "complete_cost": 378,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "order": {
+        "n": 64,
+        "cost": 378,
+        "complete_cost": 378,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "split2": {
+        "n": 64,
+        "cost": 216,
+        "complete_cost": 216,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "no_nominee": 18
+        }
+      },
+      "all2": {
+        "n": 64,
+        "cost": 1296,
+        "complete_cost": 1296,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "insufficient": 18
+        }
+      },
+      "all3": {
+        "n": 64,
+        "cost": 1386,
+        "complete_cost": 1386,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "insufficient": 18
+        }
+      },
+      "first": {
+        "n": 64,
+        "cost": 392,
+        "complete_cost": 1008,
+        "kept": 0,
+        "minimal": 0,
+        "overreach": 0,
+        "late": 0,
+        "invalid": 0,
+        "minimal20": 0,
+        "changed_assessment": 0,
+        "positive": 0,
+        "five": 0,
+        "supported5": 0,
+        "claimed": 0,
+        "claimed20": 0,
+        "unsupported5": 0,
+        "only_restored_indexes": 0,
+        "status": {
+          "no_alarm": 46,
+          "insufficient": 18
+        }
+      }
+    },
+    "paired_plan": {
+      "live": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "time": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "static": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "order": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "split2": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "all2": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "all3": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      },
+      "first": {
+        "kept": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "minimal": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "five": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "supported5": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "claimed": [
+          0,
+          0,
+          0,
+          64
+        ],
+        "different_arms": 0
+      }
+    }
+  },
+  "mode": {
+    "direct": {
+      "n": 256,
+      "trace": {
+        "alarm": 157,
+        "early": 99,
+        "opportunity": 212,
+        "opportunity5": 2,
+        "with_alarm": 132,
+        "whole": 52,
+        "dominated": 41,
+        "live_calls": 9176,
+        "shadow_calls": 168461,
+        "held_calls": 972800,
+        "monitor_calls": 9979,
+        "covered_plan": 126,
+        "covered_time": 126,
+        "covered_static": 111,
+        "covered_order": 17,
+        "hit_plan": 96,
+        "hit_time": 94,
+        "hit_static": 14,
+        "hit_order": 0,
+        "contains5_plan": 1,
+        "contains5_time": 1,
+        "contains5_static": 2,
+        "contains5_order": 1
+      },
+      "delay": {
+        "1": 112,
+        "0": 45,
+        "-1": 99
+      },
+      "decisions": {
+        "live": {
+          "n": 256,
+          "cost": 8536,
+          "complete_cost": 9537,
+          "kept": 80,
+          "minimal": 75,
+          "overreach": 0,
+          "late": 5,
+          "invalid": 0,
+          "minimal20": 71,
+          "changed_assessment": 4,
+          "positive": 75,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 75,
+          "claimed20": 71,
+          "unsupported5": 0,
+          "only_restored_indexes": 80,
+          "status": {
+            "retained": 80,
+            "no_alarm": 99,
+            "no_nominee": 37,
+            "insufficient": 40
+          }
+        },
+        "plan": {
+          "n": 256,
+          "cost": 8877,
+          "complete_cost": 9849,
+          "kept": 78,
+          "minimal": 78,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 77,
+          "changed_assessment": 1,
+          "positive": 78,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 78,
+          "claimed20": 77,
+          "unsupported5": 0,
+          "only_restored_indexes": 78,
+          "status": {
+            "retained": 78,
+            "insufficient": 48,
+            "no_alarm": 99,
+            "no_nominee": 31
+          }
+        },
+        "time": {
+          "n": 256,
+          "cost": 8877,
+          "complete_cost": 9849,
+          "kept": 78,
+          "minimal": 78,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 77,
+          "changed_assessment": 1,
+          "positive": 78,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 78,
+          "claimed20": 77,
+          "unsupported5": 0,
+          "only_restored_indexes": 78,
+          "status": {
+            "retained": 78,
+            "insufficient": 48,
+            "no_alarm": 99,
+            "no_nominee": 31
+          }
+        },
+        "static": {
+          "n": 256,
+          "cost": 7884,
+          "complete_cost": 9017,
+          "kept": 58,
+          "minimal": 58,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 57,
+          "changed_assessment": 1,
+          "positive": 58,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 58,
+          "claimed20": 57,
+          "unsupported5": 0,
+          "only_restored_indexes": 58,
+          "status": {
+            "retained": 58,
+            "no_nominee": 47,
+            "no_alarm": 99,
+            "insufficient": 52
+          }
+        },
+        "order": {
+          "n": 256,
+          "cost": 4080,
+          "complete_cost": 4545,
+          "kept": 5,
+          "minimal": 5,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 5,
+          "changed_assessment": 0,
+          "positive": 5,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 5,
+          "claimed20": 5,
+          "unsupported5": 0,
+          "only_restored_indexes": 5,
+          "status": {
+            "no_nominee": 133,
+            "no_alarm": 99,
+            "insufficient": 19,
+            "retained": 5
+          }
+        },
+        "split2": {
+          "n": 256,
+          "cost": 5413,
+          "complete_cost": 6300,
+          "kept": 68,
+          "minimal": 68,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 67,
+          "changed_assessment": 1,
+          "positive": 68,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 68,
+          "claimed20": 67,
+          "unsupported5": 0,
+          "only_restored_indexes": 68,
+          "status": {
+            "retained": 68,
+            "insufficient": 49,
+            "no_alarm": 99,
+            "no_nominee": 40
+          }
+        },
+        "all2": {
+          "n": 256,
+          "cost": 11304,
+          "complete_cost": 11304,
+          "kept": 68,
+          "minimal": 68,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 66,
+          "changed_assessment": 2,
+          "positive": 68,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 68,
+          "claimed20": 66,
+          "unsupported5": 0,
+          "only_restored_indexes": 68,
+          "status": {
+            "retained": 68,
+            "insufficient": 89,
+            "no_alarm": 99
+          }
+        },
+        "all3": {
+          "n": 256,
+          "cost": 12089,
+          "complete_cost": 12089,
+          "kept": 42,
+          "minimal": 42,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 42,
+          "changed_assessment": 0,
+          "positive": 42,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 42,
+          "claimed20": 42,
+          "unsupported5": 0,
+          "only_restored_indexes": 42,
+          "status": {
+            "retained": 42,
+            "insufficient": 115,
+            "no_alarm": 99
+          }
+        },
+        "first": {
+          "n": 256,
+          "cost": 6558,
+          "complete_cost": 8792,
+          "kept": 78,
+          "minimal": 78,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 74,
+          "changed_assessment": 4,
+          "positive": 78,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 78,
+          "claimed20": 74,
+          "unsupported5": 0,
+          "only_restored_indexes": 78,
+          "status": {
+            "retained": 78,
+            "insufficient": 79,
+            "no_alarm": 99
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            57,
+            21,
+            23,
+            155
+          ],
+          "minimal": [
+            57,
+            21,
+            18,
+            160
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "claimed": [
+            57,
+            21,
+            18,
+            160
+          ],
+          "different_arms": 47
+        },
+        "time": {
+          "kept": [
+            78,
+            0,
+            0,
+            178
+          ],
+          "minimal": [
+            78,
+            0,
+            0,
+            178
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            78,
+            0,
+            0,
+            178
+          ],
+          "different_arms": 0
+        },
+        "static": {
+          "kept": [
+            55,
+            23,
+            3,
+            175
+          ],
+          "minimal": [
+            55,
+            23,
+            3,
+            175
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            55,
+            23,
+            3,
+            175
+          ],
+          "different_arms": 30
+        },
+        "order": {
+          "kept": [
+            5,
+            73,
+            0,
+            178
+          ],
+          "minimal": [
+            5,
+            73,
+            0,
+            178
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            5,
+            73,
+            0,
+            178
+          ],
+          "different_arms": 74
+        },
+        "split2": {
+          "kept": [
+            66,
+            12,
+            2,
+            176
+          ],
+          "minimal": [
+            66,
+            12,
+            2,
+            176
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            66,
+            12,
+            2,
+            176
+          ],
+          "different_arms": 15
+        },
+        "all2": {
+          "kept": [
+            62,
+            16,
+            6,
+            172
+          ],
+          "minimal": [
+            62,
+            16,
+            6,
+            172
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            62,
+            16,
+            6,
+            172
+          ],
+          "different_arms": 24
+        },
+        "all3": {
+          "kept": [
+            41,
+            37,
+            1,
+            177
+          ],
+          "minimal": [
+            41,
+            37,
+            1,
+            177
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            255
+          ],
+          "claimed": [
+            41,
+            37,
+            1,
+            177
+          ],
+          "different_arms": 40
+        },
+        "first": {
+          "kept": [
+            67,
+            11,
+            11,
+            167
+          ],
+          "minimal": [
+            67,
+            11,
+            11,
+            167
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            255
+          ],
+          "claimed": [
+            67,
+            11,
+            11,
+            167
+          ],
+          "different_arms": 24
+        }
+      }
+    },
+    "joined": {
+      "n": 256,
+      "trace": {
+        "alarm": 170,
+        "early": 77,
+        "opportunity": 221,
+        "opportunity5": 20,
+        "with_alarm": 154,
+        "whole": 77,
+        "dominated": 64,
+        "live_calls": 11467,
+        "shadow_calls": 182410,
+        "held_calls": 972800,
+        "monitor_calls": 9964,
+        "covered_plan": 148,
+        "covered_time": 130,
+        "covered_static": 154,
+        "covered_order": 41,
+        "hit_plan": 125,
+        "hit_time": 14,
+        "hit_static": 91,
+        "hit_order": 0,
+        "contains5_plan": 10,
+        "contains5_time": 10,
+        "contains5_static": 14,
+        "contains5_order": 2
+      },
+      "delay": {
+        "1": 130,
+        "-1": 86,
+        "0": 37,
+        "10": 2,
+        "5": 1
+      },
+      "decisions": {
+        "live": {
+          "n": 256,
+          "cost": 10547,
+          "complete_cost": 11162,
+          "kept": 115,
+          "minimal": 115,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 114,
+          "changed_assessment": 1,
+          "positive": 115,
+          "five": 14,
+          "supported5": 7,
+          "claimed": 104,
+          "claimed20": 102,
+          "unsupported5": 7,
+          "only_restored_indexes": 115,
+          "status": {
+            "no_nominee": 24,
+            "no_alarm": 86,
+            "retained": 115,
+            "insufficient": 31
+          }
+        },
+        "plan": {
+          "n": 256,
+          "cost": 10235,
+          "complete_cost": 10954,
+          "kept": 103,
+          "minimal": 103,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 103,
+          "changed_assessment": 0,
+          "positive": 103,
+          "five": 4,
+          "supported5": 4,
+          "claimed": 103,
+          "claimed20": 102,
+          "unsupported5": 0,
+          "only_restored_indexes": 103,
+          "status": {
+            "no_nominee": 28,
+            "no_alarm": 86,
+            "retained": 103,
+            "insufficient": 39
+          }
+        },
+        "time": {
+          "n": 256,
+          "cost": 9282,
+          "complete_cost": 10122,
+          "kept": 85,
+          "minimal": 85,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 83,
+          "changed_assessment": 2,
+          "positive": 85,
+          "five": 3,
+          "supported5": 3,
+          "claimed": 85,
+          "claimed20": 82,
+          "unsupported5": 0,
+          "only_restored_indexes": 82,
+          "status": {
+            "no_nominee": 44,
+            "no_alarm": 86,
+            "retained": 85,
+            "insufficient": 41
+          }
+        },
+        "static": {
+          "n": 256,
+          "cost": 10437,
+          "complete_cost": 11318,
+          "kept": 99,
+          "minimal": 99,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 96,
+          "changed_assessment": 3,
+          "positive": 99,
+          "five": 8,
+          "supported5": 8,
+          "claimed": 99,
+          "claimed20": 94,
+          "unsupported5": 0,
+          "only_restored_indexes": 99,
+          "status": {
+            "retained": 99,
+            "no_alarm": 86,
+            "insufficient": 50,
+            "no_nominee": 21
+          }
+        },
+        "order": {
+          "n": 256,
+          "cost": 5304,
+          "complete_cost": 5910,
+          "kept": 16,
+          "minimal": 16,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 16,
+          "changed_assessment": 0,
+          "positive": 16,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 16,
+          "claimed20": 16,
+          "unsupported5": 0,
+          "only_restored_indexes": 14,
+          "status": {
+            "no_nominee": 125,
+            "no_alarm": 86,
+            "insufficient": 29,
+            "retained": 16
+          }
+        },
+        "split2": {
+          "n": 256,
+          "cost": 6141,
+          "complete_cost": 6712,
+          "kept": 97,
+          "minimal": 97,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 97,
+          "changed_assessment": 0,
+          "positive": 97,
+          "five": 5,
+          "supported5": 5,
+          "claimed": 97,
+          "claimed20": 96,
+          "unsupported5": 0,
+          "only_restored_indexes": 97,
+          "status": {
+            "no_nominee": 37,
+            "no_alarm": 86,
+            "retained": 97,
+            "insufficient": 36
+          }
+        },
+        "all2": {
+          "n": 256,
+          "cost": 12240,
+          "complete_cost": 12240,
+          "kept": 99,
+          "minimal": 99,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 99,
+          "changed_assessment": 0,
+          "positive": 99,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 99,
+          "claimed20": 99,
+          "unsupported5": 0,
+          "only_restored_indexes": 99,
+          "status": {
+            "insufficient": 71,
+            "no_alarm": 86,
+            "retained": 99
+          }
+        },
+        "all3": {
+          "n": 256,
+          "cost": 13090,
+          "complete_cost": 13090,
+          "kept": 69,
+          "minimal": 69,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 69,
+          "changed_assessment": 0,
+          "positive": 69,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 69,
+          "claimed20": 69,
+          "unsupported5": 0,
+          "only_restored_indexes": 69,
+          "status": {
+            "insufficient": 101,
+            "no_alarm": 86,
+            "retained": 69
+          }
+        },
+        "first": {
+          "n": 256,
+          "cost": 7830,
+          "complete_cost": 9520,
+          "kept": 104,
+          "minimal": 104,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 104,
+          "changed_assessment": 0,
+          "positive": 104,
+          "five": 5,
+          "supported5": 5,
+          "claimed": 104,
+          "claimed20": 103,
+          "unsupported5": 0,
+          "only_restored_indexes": 104,
+          "status": {
+            "insufficient": 66,
+            "no_alarm": 86,
+            "retained": 104
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            95,
+            8,
+            20,
+            133
+          ],
+          "minimal": [
+            95,
+            8,
+            20,
+            133
+          ],
+          "five": [
+            3,
+            1,
+            11,
+            241
+          ],
+          "supported5": [
+            3,
+            1,
+            4,
+            248
+          ],
+          "claimed": [
+            84,
+            19,
+            20,
+            133
+          ],
+          "different_arms": 28
+        },
+        "time": {
+          "kept": [
+            83,
+            20,
+            2,
+            151
+          ],
+          "minimal": [
+            83,
+            20,
+            2,
+            151
+          ],
+          "five": [
+            3,
+            1,
+            0,
+            252
+          ],
+          "supported5": [
+            3,
+            1,
+            0,
+            252
+          ],
+          "claimed": [
+            83,
+            20,
+            2,
+            151
+          ],
+          "different_arms": 27
+        },
+        "static": {
+          "kept": [
+            89,
+            14,
+            10,
+            143
+          ],
+          "minimal": [
+            89,
+            14,
+            10,
+            143
+          ],
+          "five": [
+            4,
+            0,
+            4,
+            248
+          ],
+          "supported5": [
+            4,
+            0,
+            4,
+            248
+          ],
+          "claimed": [
+            89,
+            14,
+            10,
+            143
+          ],
+          "different_arms": 31
+        },
+        "order": {
+          "kept": [
+            14,
+            89,
+            2,
+            151
+          ],
+          "minimal": [
+            14,
+            89,
+            2,
+            151
+          ],
+          "five": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "supported5": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "claimed": [
+            14,
+            89,
+            2,
+            151
+          ],
+          "different_arms": 98
+        },
+        "split2": {
+          "kept": [
+            95,
+            8,
+            2,
+            151
+          ],
+          "minimal": [
+            95,
+            8,
+            2,
+            151
+          ],
+          "five": [
+            4,
+            0,
+            1,
+            251
+          ],
+          "supported5": [
+            4,
+            0,
+            1,
+            251
+          ],
+          "claimed": [
+            95,
+            8,
+            2,
+            151
+          ],
+          "different_arms": 10
+        },
+        "all2": {
+          "kept": [
+            92,
+            11,
+            7,
+            146
+          ],
+          "minimal": [
+            92,
+            11,
+            7,
+            146
+          ],
+          "five": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "supported5": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "claimed": [
+            92,
+            11,
+            7,
+            146
+          ],
+          "different_arms": 18
+        },
+        "all3": {
+          "kept": [
+            65,
+            38,
+            4,
+            149
+          ],
+          "minimal": [
+            65,
+            38,
+            4,
+            149
+          ],
+          "five": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "supported5": [
+            0,
+            4,
+            0,
+            252
+          ],
+          "claimed": [
+            65,
+            38,
+            4,
+            149
+          ],
+          "different_arms": 43
+        },
+        "first": {
+          "kept": [
+            96,
+            7,
+            8,
+            145
+          ],
+          "minimal": [
+            96,
+            7,
+            8,
+            145
+          ],
+          "five": [
+            4,
+            0,
+            1,
+            251
+          ],
+          "supported5": [
+            4,
+            0,
+            1,
+            251
+          ],
+          "claimed": [
+            96,
+            7,
+            8,
+            145
+          ],
+          "different_arms": 15
+        }
+      }
+    }
+  },
+  "removed": {
+    "0": {
+      "n": 2,
+      "trace": {
+        "alarm": 0,
+        "early": 1,
+        "opportunity": 0,
+        "opportunity5": 0,
+        "with_alarm": 0,
+        "whole": 0,
+        "dominated": 0,
+        "live_calls": 0,
+        "shadow_calls": 0,
+        "held_calls": 7600,
+        "monitor_calls": 78,
+        "covered_plan": 0,
+        "covered_time": 0,
+        "covered_static": 0,
+        "covered_order": 0,
+        "hit_plan": 0,
+        "hit_time": 0,
+        "hit_static": 0,
+        "hit_order": 0,
+        "contains5_plan": 0,
+        "contains5_time": 0,
+        "contains5_static": 0,
+        "contains5_order": 0
+      },
+      "delay": {
+        "-1": 2
+      },
+      "decisions": {
+        "live": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "plan": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "time": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "static": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "order": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "split2": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "all2": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "all3": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        },
+        "first": {
+          "n": 2,
+          "cost": 0,
+          "complete_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 2
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "time": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "static": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "order": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "split2": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "all2": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "all3": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "first": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        }
+      }
+    },
+    "1": {
+      "n": 16,
+      "trace": {
+        "alarm": 8,
+        "early": 5,
+        "opportunity": 12,
+        "opportunity5": 6,
+        "with_alarm": 6,
+        "whole": 1,
+        "dominated": 1,
+        "live_calls": 408,
+        "shadow_calls": 8584,
+        "held_calls": 60800,
+        "monitor_calls": 629,
+        "covered_plan": 4,
+        "covered_time": 4,
+        "covered_static": 6,
+        "covered_order": 2,
+        "hit_plan": 4,
+        "hit_time": 2,
+        "hit_static": 6,
+        "hit_order": 0,
+        "contains5_plan": 3,
+        "contains5_time": 3,
+        "contains5_static": 5,
+        "contains5_order": 2
+      },
+      "delay": {
+        "-1": 8,
+        "1": 6,
+        "10": 1,
+        "0": 1
+      },
+      "decisions": {
+        "live": {
+          "n": 16,
+          "cost": 376,
+          "complete_cost": 376,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 2,
+          "supported5": 1,
+          "claimed": 2,
+          "claimed20": 2,
+          "unsupported5": 1,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 4,
+            "retained": 4
+          }
+        },
+        "plan": {
+          "n": 16,
+          "cost": 376,
+          "complete_cost": 376,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 4,
+            "retained": 4
+          }
+        },
+        "time": {
+          "n": 16,
+          "cost": 358,
+          "complete_cost": 376,
+          "kept": 3,
+          "minimal": 3,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 3,
+          "changed_assessment": 0,
+          "positive": 3,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 3,
+          "claimed20": 3,
+          "unsupported5": 0,
+          "only_restored_indexes": 3,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 4,
+            "retained": 3,
+            "insufficient": 1
+          }
+        },
+        "static": {
+          "n": 16,
+          "cost": 480,
+          "complete_cost": 480,
+          "kept": 6,
+          "minimal": 6,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 6,
+          "changed_assessment": 0,
+          "positive": 6,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 6,
+          "claimed20": 5,
+          "unsupported5": 0,
+          "only_restored_indexes": 6,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 2,
+            "retained": 6
+          }
+        },
+        "order": {
+          "n": 16,
+          "cost": 254,
+          "complete_cost": 272,
+          "kept": 1,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 1,
+          "changed_assessment": 0,
+          "positive": 1,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 1,
+          "claimed20": 1,
+          "unsupported5": 0,
+          "only_restored_indexes": 1,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 6,
+            "retained": 1,
+            "insufficient": 1
+          }
+        },
+        "split2": {
+          "n": 16,
+          "cost": 224,
+          "complete_cost": 224,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 8,
+            "no_nominee": 4,
+            "retained": 4
+          }
+        },
+        "all2": {
+          "n": 16,
+          "cost": 576,
+          "complete_cost": 576,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 8,
+            "insufficient": 4,
+            "retained": 4
+          }
+        },
+        "all3": {
+          "n": 16,
+          "cost": 616,
+          "complete_cost": 616,
+          "kept": 2,
+          "minimal": 2,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 2,
+          "changed_assessment": 0,
+          "positive": 2,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 2,
+          "claimed20": 2,
+          "unsupported5": 0,
+          "only_restored_indexes": 2,
+          "status": {
+            "no_alarm": 8,
+            "insufficient": 6,
+            "retained": 2
+          }
+        },
+        "first": {
+          "n": 16,
+          "cost": 314,
+          "complete_cost": 448,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 8,
+            "insufficient": 4,
+            "retained": 4
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "five": [
+            0,
+            1,
+            2,
+            13
+          ],
+          "supported5": [
+            0,
+            1,
+            1,
+            14
+          ],
+          "claimed": [
+            2,
+            2,
+            0,
+            12
+          ],
+          "different_arms": 0
+        },
+        "time": {
+          "kept": [
+            3,
+            1,
+            0,
+            12
+          ],
+          "minimal": [
+            3,
+            1,
+            0,
+            12
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "claimed": [
+            3,
+            1,
+            0,
+            12
+          ],
+          "different_arms": 1
+        },
+        "static": {
+          "kept": [
+            4,
+            0,
+            2,
+            10
+          ],
+          "minimal": [
+            4,
+            0,
+            2,
+            10
+          ],
+          "five": [
+            1,
+            0,
+            1,
+            14
+          ],
+          "supported5": [
+            1,
+            0,
+            1,
+            14
+          ],
+          "claimed": [
+            4,
+            0,
+            2,
+            10
+          ],
+          "different_arms": 2
+        },
+        "order": {
+          "kept": [
+            1,
+            3,
+            0,
+            12
+          ],
+          "minimal": [
+            1,
+            3,
+            0,
+            12
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "claimed": [
+            1,
+            3,
+            0,
+            12
+          ],
+          "different_arms": 3
+        },
+        "split2": {
+          "kept": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "different_arms": 0
+        },
+        "all2": {
+          "kept": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "different_arms": 0
+        },
+        "all3": {
+          "kept": [
+            2,
+            2,
+            0,
+            12
+          ],
+          "minimal": [
+            2,
+            2,
+            0,
+            12
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            15
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            15
+          ],
+          "claimed": [
+            2,
+            2,
+            0,
+            12
+          ],
+          "different_arms": 2
+        },
+        "first": {
+          "kept": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            15
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            12
+          ],
+          "different_arms": 0
+        }
+      }
+    },
+    "2": {
+      "n": 56,
+      "trace": {
+        "alarm": 41,
+        "early": 13,
+        "opportunity": 54,
+        "opportunity5": 7,
+        "with_alarm": 40,
+        "whole": 4,
+        "dominated": 4,
+        "live_calls": 2725,
+        "shadow_calls": 43993,
+        "held_calls": 212800,
+        "monitor_calls": 2198,
+        "covered_plan": 38,
+        "covered_time": 38,
+        "covered_static": 40,
+        "covered_order": 10,
+        "hit_plan": 38,
+        "hit_time": 24,
+        "hit_static": 25,
+        "hit_order": 0,
+        "contains5_plan": 3,
+        "contains5_time": 3,
+        "contains5_static": 5,
+        "contains5_order": 0
+      },
+      "delay": {
+        "1": 36,
+        "-1": 15,
+        "0": 4,
+        "5": 1
+      },
+      "decisions": {
+        "live": {
+          "n": 56,
+          "cost": 2493,
+          "complete_cost": 2577,
+          "kept": 29,
+          "minimal": 29,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 29,
+          "changed_assessment": 0,
+          "positive": 29,
+          "five": 5,
+          "supported5": 3,
+          "claimed": 25,
+          "claimed20": 25,
+          "unsupported5": 2,
+          "only_restored_indexes": 29,
+          "status": {
+            "no_nominee": 8,
+            "no_alarm": 15,
+            "retained": 29,
+            "insufficient": 4
+          }
+        },
+        "plan": {
+          "n": 56,
+          "cost": 2755,
+          "complete_cost": 2785,
+          "kept": 34,
+          "minimal": 34,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 34,
+          "changed_assessment": 0,
+          "positive": 34,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 34,
+          "claimed20": 34,
+          "unsupported5": 0,
+          "only_restored_indexes": 34,
+          "status": {
+            "no_nominee": 4,
+            "no_alarm": 15,
+            "retained": 34,
+            "insufficient": 3
+          }
+        },
+        "time": {
+          "n": 56,
+          "cost": 2695,
+          "complete_cost": 2785,
+          "kept": 31,
+          "minimal": 31,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 31,
+          "changed_assessment": 0,
+          "positive": 31,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 31,
+          "claimed20": 31,
+          "unsupported5": 0,
+          "only_restored_indexes": 30,
+          "status": {
+            "no_nominee": 4,
+            "no_alarm": 15,
+            "insufficient": 6,
+            "retained": 31
+          }
+        },
+        "static": {
+          "n": 56,
+          "cost": 2773,
+          "complete_cost": 2889,
+          "kept": 32,
+          "minimal": 32,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 32,
+          "changed_assessment": 0,
+          "positive": 32,
+          "five": 3,
+          "supported5": 3,
+          "claimed": 32,
+          "claimed20": 32,
+          "unsupported5": 0,
+          "only_restored_indexes": 32,
+          "status": {
+            "retained": 32,
+            "no_alarm": 15,
+            "insufficient": 7,
+            "no_nominee": 2
+          }
+        },
+        "order": {
+          "n": 56,
+          "cost": 1393,
+          "complete_cost": 1537,
+          "kept": 6,
+          "minimal": 6,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 6,
+          "changed_assessment": 0,
+          "positive": 6,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 6,
+          "claimed20": 6,
+          "unsupported5": 0,
+          "only_restored_indexes": 5,
+          "status": {
+            "no_nominee": 28,
+            "no_alarm": 15,
+            "insufficient": 7,
+            "retained": 6
+          }
+        },
+        "split2": {
+          "n": 56,
+          "cost": 1638,
+          "complete_cost": 1676,
+          "kept": 32,
+          "minimal": 32,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 32,
+          "changed_assessment": 0,
+          "positive": 32,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 32,
+          "claimed20": 32,
+          "unsupported5": 0,
+          "only_restored_indexes": 32,
+          "status": {
+            "no_nominee": 4,
+            "no_alarm": 15,
+            "retained": 32,
+            "insufficient": 5
+          }
+        },
+        "all2": {
+          "n": 56,
+          "cost": 2952,
+          "complete_cost": 2952,
+          "kept": 30,
+          "minimal": 30,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 29,
+          "changed_assessment": 1,
+          "positive": 30,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 30,
+          "claimed20": 29,
+          "unsupported5": 0,
+          "only_restored_indexes": 30,
+          "status": {
+            "insufficient": 11,
+            "no_alarm": 15,
+            "retained": 30
+          }
+        },
+        "all3": {
+          "n": 56,
+          "cost": 3157,
+          "complete_cost": 3157,
+          "kept": 25,
+          "minimal": 25,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 25,
+          "changed_assessment": 0,
+          "positive": 25,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 25,
+          "claimed20": 25,
+          "unsupported5": 0,
+          "only_restored_indexes": 25,
+          "status": {
+            "insufficient": 16,
+            "no_alarm": 15,
+            "retained": 25
+          }
+        },
+        "first": {
+          "n": 56,
+          "cost": 2164,
+          "complete_cost": 2296,
+          "kept": 34,
+          "minimal": 34,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 33,
+          "changed_assessment": 1,
+          "positive": 34,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 34,
+          "claimed20": 33,
+          "unsupported5": 0,
+          "only_restored_indexes": 34,
+          "status": {
+            "insufficient": 7,
+            "no_alarm": 15,
+            "retained": 34
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            27,
+            7,
+            2,
+            20
+          ],
+          "minimal": [
+            27,
+            7,
+            2,
+            20
+          ],
+          "five": [
+            1,
+            0,
+            4,
+            51
+          ],
+          "supported5": [
+            1,
+            0,
+            2,
+            53
+          ],
+          "claimed": [
+            23,
+            11,
+            2,
+            20
+          ],
+          "different_arms": 9
+        },
+        "time": {
+          "kept": [
+            31,
+            3,
+            0,
+            22
+          ],
+          "minimal": [
+            31,
+            3,
+            0,
+            22
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "claimed": [
+            31,
+            3,
+            0,
+            22
+          ],
+          "different_arms": 4
+        },
+        "static": {
+          "kept": [
+            29,
+            5,
+            3,
+            19
+          ],
+          "minimal": [
+            29,
+            5,
+            3,
+            19
+          ],
+          "five": [
+            1,
+            0,
+            2,
+            53
+          ],
+          "supported5": [
+            1,
+            0,
+            2,
+            53
+          ],
+          "claimed": [
+            29,
+            5,
+            3,
+            19
+          ],
+          "different_arms": 9
+        },
+        "order": {
+          "kept": [
+            6,
+            28,
+            0,
+            22
+          ],
+          "minimal": [
+            6,
+            28,
+            0,
+            22
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "claimed": [
+            6,
+            28,
+            0,
+            22
+          ],
+          "different_arms": 30
+        },
+        "split2": {
+          "kept": [
+            31,
+            3,
+            1,
+            21
+          ],
+          "minimal": [
+            31,
+            3,
+            1,
+            21
+          ],
+          "five": [
+            1,
+            0,
+            1,
+            54
+          ],
+          "supported5": [
+            1,
+            0,
+            1,
+            54
+          ],
+          "claimed": [
+            31,
+            3,
+            1,
+            21
+          ],
+          "different_arms": 4
+        },
+        "all2": {
+          "kept": [
+            28,
+            6,
+            2,
+            20
+          ],
+          "minimal": [
+            28,
+            6,
+            2,
+            20
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "claimed": [
+            28,
+            6,
+            2,
+            20
+          ],
+          "different_arms": 8
+        },
+        "all3": {
+          "kept": [
+            24,
+            10,
+            1,
+            21
+          ],
+          "minimal": [
+            24,
+            10,
+            1,
+            21
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            55
+          ],
+          "claimed": [
+            24,
+            10,
+            1,
+            21
+          ],
+          "different_arms": 11
+        },
+        "first": {
+          "kept": [
+            33,
+            1,
+            1,
+            21
+          ],
+          "minimal": [
+            33,
+            1,
+            1,
+            21
+          ],
+          "five": [
+            1,
+            0,
+            1,
+            54
+          ],
+          "supported5": [
+            1,
+            0,
+            1,
+            54
+          ],
+          "claimed": [
+            33,
+            1,
+            1,
+            21
+          ],
+          "different_arms": 2
+        }
+      }
+    },
+    "3": {
+      "n": 112,
+      "trace": {
+        "alarm": 75,
+        "early": 34,
+        "opportunity": 112,
+        "opportunity5": 6,
+        "with_alarm": 75,
+        "whole": 14,
+        "dominated": 14,
+        "live_calls": 5399,
+        "shadow_calls": 80475,
+        "held_calls": 425600,
+        "monitor_calls": 4365,
+        "covered_plan": 73,
+        "covered_time": 73,
+        "covered_static": 75,
+        "covered_order": 17,
+        "hit_plan": 64,
+        "hit_time": 33,
+        "hit_static": 33,
+        "hit_order": 0,
+        "contains5_plan": 3,
+        "contains5_time": 3,
+        "contains5_static": 4,
+        "contains5_order": 0
+      },
+      "delay": {
+        "1": 57,
+        "-1": 37,
+        "0": 17,
+        "10": 1
+      },
+      "decisions": {
+        "live": {
+          "n": 112,
+          "cost": 4919,
+          "complete_cost": 5215,
+          "kept": 60,
+          "minimal": 59,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "minimal20": 59,
+          "changed_assessment": 0,
+          "positive": 59,
+          "five": 6,
+          "supported5": 2,
+          "claimed": 54,
+          "claimed20": 54,
+          "unsupported5": 4,
+          "only_restored_indexes": 60,
+          "status": {
+            "retained": 60,
+            "no_alarm": 37,
+            "insufficient": 10,
+            "no_nominee": 5
+          }
+        },
+        "plan": {
+          "n": 112,
+          "cost": 5169,
+          "complete_cost": 5319,
+          "kept": 62,
+          "minimal": 62,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 62,
+          "changed_assessment": 0,
+          "positive": 62,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 62,
+          "claimed20": 61,
+          "unsupported5": 0,
+          "only_restored_indexes": 62,
+          "status": {
+            "retained": 62,
+            "no_alarm": 37,
+            "no_nominee": 3,
+            "insufficient": 10
+          }
+        },
+        "time": {
+          "n": 112,
+          "cost": 5047,
+          "complete_cost": 5319,
+          "kept": 58,
+          "minimal": 58,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 57,
+          "changed_assessment": 1,
+          "positive": 58,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 58,
+          "claimed20": 56,
+          "unsupported5": 0,
+          "only_restored_indexes": 57,
+          "status": {
+            "retained": 58,
+            "no_alarm": 37,
+            "insufficient": 14,
+            "no_nominee": 3
+          }
+        },
+        "static": {
+          "n": 112,
+          "cost": 5093,
+          "complete_cost": 5423,
+          "kept": 56,
+          "minimal": 56,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 55,
+          "changed_assessment": 1,
+          "positive": 56,
+          "five": 3,
+          "supported5": 3,
+          "claimed": 56,
+          "claimed20": 54,
+          "unsupported5": 0,
+          "only_restored_indexes": 56,
+          "status": {
+            "retained": 56,
+            "no_alarm": 37,
+            "insufficient": 18,
+            "no_nominee": 1
+          }
+        },
+        "order": {
+          "n": 112,
+          "cost": 2339,
+          "complete_cost": 2563,
+          "kept": 8,
+          "minimal": 8,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 8,
+          "changed_assessment": 0,
+          "positive": 8,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 8,
+          "claimed20": 8,
+          "unsupported5": 0,
+          "only_restored_indexes": 8,
+          "status": {
+            "no_nominee": 56,
+            "no_alarm": 37,
+            "retained": 8,
+            "insufficient": 11
+          }
+        },
+        "split2": {
+          "n": 112,
+          "cost": 3087,
+          "complete_cost": 3236,
+          "kept": 59,
+          "minimal": 59,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 58,
+          "changed_assessment": 1,
+          "positive": 59,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 59,
+          "claimed20": 57,
+          "unsupported5": 0,
+          "only_restored_indexes": 59,
+          "status": {
+            "retained": 59,
+            "no_alarm": 37,
+            "insufficient": 12,
+            "no_nominee": 4
+          }
+        },
+        "all2": {
+          "n": 112,
+          "cost": 5400,
+          "complete_cost": 5400,
+          "kept": 58,
+          "minimal": 58,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 57,
+          "changed_assessment": 1,
+          "positive": 58,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 58,
+          "claimed20": 57,
+          "unsupported5": 0,
+          "only_restored_indexes": 58,
+          "status": {
+            "retained": 58,
+            "no_alarm": 37,
+            "insufficient": 17
+          }
+        },
+        "all3": {
+          "n": 112,
+          "cost": 5775,
+          "complete_cost": 5775,
+          "kept": 40,
+          "minimal": 40,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 40,
+          "changed_assessment": 0,
+          "positive": 40,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 40,
+          "claimed20": 40,
+          "unsupported5": 0,
+          "only_restored_indexes": 40,
+          "status": {
+            "retained": 40,
+            "no_alarm": 37,
+            "insufficient": 35
+          }
+        },
+        "first": {
+          "n": 112,
+          "cost": 3850,
+          "complete_cost": 4200,
+          "kept": 59,
+          "minimal": 59,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 59,
+          "changed_assessment": 0,
+          "positive": 59,
+          "five": 2,
+          "supported5": 2,
+          "claimed": 59,
+          "claimed20": 58,
+          "unsupported5": 0,
+          "only_restored_indexes": 59,
+          "status": {
+            "retained": 59,
+            "no_alarm": 37,
+            "insufficient": 16
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            52,
+            10,
+            8,
+            42
+          ],
+          "minimal": [
+            52,
+            10,
+            7,
+            43
+          ],
+          "five": [
+            1,
+            1,
+            5,
+            105
+          ],
+          "supported5": [
+            1,
+            1,
+            1,
+            109
+          ],
+          "claimed": [
+            47,
+            15,
+            7,
+            43
+          ],
+          "different_arms": 20
+        },
+        "time": {
+          "kept": [
+            57,
+            5,
+            1,
+            49
+          ],
+          "minimal": [
+            57,
+            5,
+            1,
+            49
+          ],
+          "five": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "supported5": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "claimed": [
+            57,
+            5,
+            1,
+            49
+          ],
+          "different_arms": 9
+        },
+        "static": {
+          "kept": [
+            53,
+            9,
+            3,
+            47
+          ],
+          "minimal": [
+            53,
+            9,
+            3,
+            47
+          ],
+          "five": [
+            2,
+            0,
+            1,
+            109
+          ],
+          "supported5": [
+            2,
+            0,
+            1,
+            109
+          ],
+          "claimed": [
+            53,
+            9,
+            3,
+            47
+          ],
+          "different_arms": 16
+        },
+        "order": {
+          "kept": [
+            7,
+            55,
+            1,
+            49
+          ],
+          "minimal": [
+            7,
+            55,
+            1,
+            49
+          ],
+          "five": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "supported5": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "claimed": [
+            7,
+            55,
+            1,
+            49
+          ],
+          "different_arms": 57
+        },
+        "split2": {
+          "kept": [
+            57,
+            5,
+            2,
+            48
+          ],
+          "minimal": [
+            57,
+            5,
+            2,
+            48
+          ],
+          "five": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "supported5": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "claimed": [
+            57,
+            5,
+            2,
+            48
+          ],
+          "different_arms": 8
+        },
+        "all2": {
+          "kept": [
+            56,
+            6,
+            2,
+            48
+          ],
+          "minimal": [
+            56,
+            6,
+            2,
+            48
+          ],
+          "five": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "supported5": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "claimed": [
+            56,
+            6,
+            2,
+            48
+          ],
+          "different_arms": 9
+        },
+        "all3": {
+          "kept": [
+            38,
+            24,
+            2,
+            48
+          ],
+          "minimal": [
+            38,
+            24,
+            2,
+            48
+          ],
+          "five": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "supported5": [
+            0,
+            2,
+            0,
+            110
+          ],
+          "claimed": [
+            38,
+            24,
+            2,
+            48
+          ],
+          "different_arms": 27
+        },
+        "first": {
+          "kept": [
+            56,
+            6,
+            3,
+            47
+          ],
+          "minimal": [
+            56,
+            6,
+            3,
+            47
+          ],
+          "five": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "supported5": [
+            2,
+            0,
+            0,
+            110
+          ],
+          "claimed": [
+            56,
+            6,
+            3,
+            47
+          ],
+          "different_arms": 9
+        }
+      }
+    },
+    "4": {
+      "n": 140,
+      "trace": {
+        "alarm": 87,
+        "early": 53,
+        "opportunity": 134,
+        "opportunity5": 3,
+        "with_alarm": 86,
+        "whole": 36,
+        "dominated": 33,
+        "live_calls": 6162,
+        "shadow_calls": 93351,
+        "held_calls": 532000,
+        "monitor_calls": 5461,
+        "covered_plan": 84,
+        "covered_time": 80,
+        "covered_static": 85,
+        "covered_order": 19,
+        "hit_plan": 73,
+        "hit_time": 35,
+        "hit_static": 28,
+        "hit_order": 0,
+        "contains5_plan": 2,
+        "contains5_time": 2,
+        "contains5_static": 2,
+        "contains5_order": 1
+      },
+      "delay": {
+        "-1": 53,
+        "1": 68,
+        "0": 19
+      },
+      "decisions": {
+        "live": {
+          "n": 140,
+          "cost": 5674,
+          "complete_cost": 6143,
+          "kept": 61,
+          "minimal": 60,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "minimal20": 60,
+          "changed_assessment": 0,
+          "positive": 60,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 60,
+          "claimed20": 59,
+          "unsupported5": 0,
+          "only_restored_indexes": 61,
+          "status": {
+            "no_alarm": 53,
+            "retained": 61,
+            "insufficient": 22,
+            "no_nominee": 4
+          }
+        },
+        "plan": {
+          "n": 140,
+          "cost": 5631,
+          "complete_cost": 6143,
+          "kept": 55,
+          "minimal": 55,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 55,
+          "changed_assessment": 0,
+          "positive": 55,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 55,
+          "claimed20": 55,
+          "unsupported5": 0,
+          "only_restored_indexes": 55,
+          "status": {
+            "no_alarm": 53,
+            "retained": 55,
+            "insufficient": 28,
+            "no_nominee": 4
+          }
+        },
+        "time": {
+          "n": 140,
+          "cost": 5387,
+          "complete_cost": 5987,
+          "kept": 50,
+          "minimal": 50,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 49,
+          "changed_assessment": 1,
+          "positive": 50,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 50,
+          "claimed20": 49,
+          "unsupported5": 0,
+          "only_restored_indexes": 49,
+          "status": {
+            "no_alarm": 53,
+            "insufficient": 30,
+            "retained": 50,
+            "no_nominee": 7
+          }
+        },
+        "static": {
+          "n": 140,
+          "cost": 5406,
+          "complete_cost": 6143,
+          "kept": 43,
+          "minimal": 43,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 43,
+          "changed_assessment": 0,
+          "positive": 43,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 43,
+          "claimed20": 43,
+          "unsupported5": 0,
+          "only_restored_indexes": 43,
+          "status": {
+            "no_alarm": 53,
+            "insufficient": 40,
+            "retained": 43,
+            "no_nominee": 4
+          }
+        },
+        "order": {
+          "n": 140,
+          "cost": 2634,
+          "complete_cost": 3023,
+          "kept": 5,
+          "minimal": 5,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 5,
+          "changed_assessment": 0,
+          "positive": 5,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 5,
+          "claimed20": 5,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_alarm": 53,
+            "insufficient": 18,
+            "no_nominee": 64,
+            "retained": 5
+          }
+        },
+        "split2": {
+          "n": 140,
+          "cost": 3328,
+          "complete_cost": 3860,
+          "kept": 47,
+          "minimal": 47,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 47,
+          "changed_assessment": 0,
+          "positive": 47,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 47,
+          "claimed20": 47,
+          "unsupported5": 0,
+          "only_restored_indexes": 47,
+          "status": {
+            "no_alarm": 53,
+            "retained": 47,
+            "insufficient": 31,
+            "no_nominee": 9
+          }
+        },
+        "all2": {
+          "n": 140,
+          "cost": 6264,
+          "complete_cost": 6264,
+          "kept": 48,
+          "minimal": 48,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 48,
+          "changed_assessment": 0,
+          "positive": 48,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 48,
+          "claimed20": 48,
+          "unsupported5": 0,
+          "only_restored_indexes": 48,
+          "status": {
+            "no_alarm": 53,
+            "retained": 48,
+            "insufficient": 39
+          }
+        },
+        "all3": {
+          "n": 140,
+          "cost": 6699,
+          "complete_cost": 6699,
+          "kept": 31,
+          "minimal": 31,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 31,
+          "changed_assessment": 0,
+          "positive": 31,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 31,
+          "claimed20": 31,
+          "unsupported5": 0,
+          "only_restored_indexes": 31,
+          "status": {
+            "no_alarm": 53,
+            "retained": 31,
+            "insufficient": 56
+          }
+        },
+        "first": {
+          "n": 140,
+          "cost": 4232,
+          "complete_cost": 4872,
+          "kept": 58,
+          "minimal": 58,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 56,
+          "changed_assessment": 2,
+          "positive": 58,
+          "five": 1,
+          "supported5": 1,
+          "claimed": 58,
+          "claimed20": 56,
+          "unsupported5": 0,
+          "only_restored_indexes": 58,
+          "status": {
+            "no_alarm": 53,
+            "retained": 58,
+            "insufficient": 29
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            47,
+            8,
+            14,
+            71
+          ],
+          "minimal": [
+            47,
+            8,
+            13,
+            72
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "claimed": [
+            47,
+            8,
+            13,
+            72
+          ],
+          "different_arms": 22
+        },
+        "time": {
+          "kept": [
+            50,
+            5,
+            0,
+            85
+          ],
+          "minimal": [
+            50,
+            5,
+            0,
+            85
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "claimed": [
+            50,
+            5,
+            0,
+            85
+          ],
+          "different_arms": 6
+        },
+        "static": {
+          "kept": [
+            42,
+            13,
+            1,
+            84
+          ],
+          "minimal": [
+            42,
+            13,
+            1,
+            84
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "claimed": [
+            42,
+            13,
+            1,
+            84
+          ],
+          "different_arms": 20
+        },
+        "order": {
+          "kept": [
+            5,
+            50,
+            0,
+            85
+          ],
+          "minimal": [
+            5,
+            50,
+            0,
+            85
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "claimed": [
+            5,
+            50,
+            0,
+            85
+          ],
+          "different_arms": 55
+        },
+        "split2": {
+          "kept": [
+            46,
+            9,
+            1,
+            84
+          ],
+          "minimal": [
+            46,
+            9,
+            1,
+            84
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "claimed": [
+            46,
+            9,
+            1,
+            84
+          ],
+          "different_arms": 10
+        },
+        "all2": {
+          "kept": [
+            44,
+            11,
+            4,
+            81
+          ],
+          "minimal": [
+            44,
+            11,
+            4,
+            81
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "claimed": [
+            44,
+            11,
+            4,
+            81
+          ],
+          "different_arms": 16
+        },
+        "all3": {
+          "kept": [
+            30,
+            25,
+            1,
+            84
+          ],
+          "minimal": [
+            30,
+            25,
+            1,
+            84
+          ],
+          "five": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "supported5": [
+            0,
+            1,
+            0,
+            139
+          ],
+          "claimed": [
+            30,
+            25,
+            1,
+            84
+          ],
+          "different_arms": 28
+        },
+        "first": {
+          "kept": [
+            49,
+            6,
+            9,
+            76
+          ],
+          "minimal": [
+            49,
+            6,
+            9,
+            76
+          ],
+          "five": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "supported5": [
+            1,
+            0,
+            0,
+            139
+          ],
+          "claimed": [
+            49,
+            6,
+            9,
+            76
+          ],
+          "different_arms": 17
+        }
+      }
+    },
+    "5": {
+      "n": 112,
+      "trace": {
+        "alarm": 74,
+        "early": 38,
+        "opportunity": 89,
+        "opportunity5": 0,
+        "with_alarm": 60,
+        "whole": 41,
+        "dominated": 34,
+        "live_calls": 4176,
+        "shadow_calls": 79402,
+        "held_calls": 425600,
+        "monitor_calls": 4371,
+        "covered_plan": 57,
+        "covered_time": 51,
+        "covered_static": 46,
+        "covered_order": 9,
+        "hit_plan": 37,
+        "hit_time": 13,
+        "hit_static": 11,
+        "hit_order": 0,
+        "contains5_plan": 0,
+        "contains5_time": 0,
+        "contains5_static": 0,
+        "contains5_order": 0
+      },
+      "delay": {
+        "0": 21,
+        "1": 53,
+        "-1": 38
+      },
+      "decisions": {
+        "live": {
+          "n": 112,
+          "cost": 3936,
+          "complete_cost": 4466,
+          "kept": 30,
+          "minimal": 29,
+          "overreach": 0,
+          "late": 1,
+          "invalid": 0,
+          "minimal20": 27,
+          "changed_assessment": 2,
+          "positive": 29,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 29,
+          "claimed20": 27,
+          "unsupported5": 0,
+          "only_restored_indexes": 30,
+          "status": {
+            "retained": 30,
+            "no_nominee": 18,
+            "insufficient": 26,
+            "no_alarm": 38
+          }
+        },
+        "plan": {
+          "n": 112,
+          "cost": 3671,
+          "complete_cost": 4362,
+          "kept": 22,
+          "minimal": 22,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 21,
+          "changed_assessment": 1,
+          "positive": 22,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 22,
+          "claimed20": 21,
+          "unsupported5": 0,
+          "only_restored_indexes": 22,
+          "status": {
+            "insufficient": 32,
+            "no_nominee": 20,
+            "retained": 22,
+            "no_alarm": 38
+          }
+        },
+        "time": {
+          "n": 112,
+          "cost": 3408,
+          "complete_cost": 3998,
+          "kept": 19,
+          "minimal": 19,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 18,
+          "changed_assessment": 1,
+          "positive": 19,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 19,
+          "claimed20": 18,
+          "unsupported5": 0,
+          "only_restored_indexes": 19,
+          "status": {
+            "insufficient": 28,
+            "no_nominee": 27,
+            "retained": 19,
+            "no_alarm": 38
+          }
+        },
+        "static": {
+          "n": 112,
+          "cost": 3222,
+          "complete_cost": 3946,
+          "kept": 15,
+          "minimal": 15,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 14,
+          "changed_assessment": 1,
+          "positive": 15,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 15,
+          "claimed20": 14,
+          "unsupported5": 0,
+          "only_restored_indexes": 15,
+          "status": {
+            "no_nominee": 28,
+            "retained": 15,
+            "insufficient": 31,
+            "no_alarm": 38
+          }
+        },
+        "order": {
+          "n": 112,
+          "cost": 1882,
+          "complete_cost": 2178,
+          "kept": 1,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 1,
+          "changed_assessment": 0,
+          "positive": 1,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 1,
+          "claimed20": 1,
+          "unsupported5": 0,
+          "only_restored_indexes": 1,
+          "status": {
+            "no_nominee": 62,
+            "insufficient": 11,
+            "no_alarm": 38,
+            "retained": 1
+          }
+        },
+        "split2": {
+          "n": 112,
+          "cost": 2421,
+          "complete_cost": 2968,
+          "kept": 19,
+          "minimal": 19,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 19,
+          "changed_assessment": 0,
+          "positive": 19,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 19,
+          "claimed20": 19,
+          "unsupported5": 0,
+          "only_restored_indexes": 19,
+          "status": {
+            "insufficient": 29,
+            "no_nominee": 26,
+            "retained": 19,
+            "no_alarm": 38
+          }
+        },
+        "all2": {
+          "n": 112,
+          "cost": 5328,
+          "complete_cost": 5328,
+          "kept": 23,
+          "minimal": 23,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 23,
+          "changed_assessment": 0,
+          "positive": 23,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 23,
+          "claimed20": 23,
+          "unsupported5": 0,
+          "only_restored_indexes": 23,
+          "status": {
+            "insufficient": 51,
+            "retained": 23,
+            "no_alarm": 38
+          }
+        },
+        "all3": {
+          "n": 112,
+          "cost": 5698,
+          "complete_cost": 5698,
+          "kept": 10,
+          "minimal": 10,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 10,
+          "changed_assessment": 0,
+          "positive": 10,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 10,
+          "claimed20": 10,
+          "unsupported5": 0,
+          "only_restored_indexes": 10,
+          "status": {
+            "insufficient": 64,
+            "retained": 10,
+            "no_alarm": 38
+          }
+        },
+        "first": {
+          "n": 112,
+          "cost": 2762,
+          "complete_cost": 4144,
+          "kept": 23,
+          "minimal": 23,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 22,
+          "changed_assessment": 1,
+          "positive": 23,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 23,
+          "claimed20": 22,
+          "unsupported5": 0,
+          "only_restored_indexes": 23,
+          "status": {
+            "insufficient": 51,
+            "retained": 23,
+            "no_alarm": 38
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            18,
+            4,
+            12,
+            78
+          ],
+          "minimal": [
+            18,
+            4,
+            11,
+            79
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            18,
+            4,
+            11,
+            79
+          ],
+          "different_arms": 17
+        },
+        "time": {
+          "kept": [
+            18,
+            4,
+            1,
+            89
+          ],
+          "minimal": [
+            18,
+            4,
+            1,
+            89
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            18,
+            4,
+            1,
+            89
+          ],
+          "different_arms": 5
+        },
+        "static": {
+          "kept": [
+            13,
+            9,
+            2,
+            88
+          ],
+          "minimal": [
+            13,
+            9,
+            2,
+            88
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            13,
+            9,
+            2,
+            88
+          ],
+          "different_arms": 11
+        },
+        "order": {
+          "kept": [
+            0,
+            22,
+            1,
+            89
+          ],
+          "minimal": [
+            0,
+            22,
+            1,
+            89
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            0,
+            22,
+            1,
+            89
+          ],
+          "different_arms": 23
+        },
+        "split2": {
+          "kept": [
+            19,
+            3,
+            0,
+            90
+          ],
+          "minimal": [
+            19,
+            3,
+            0,
+            90
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            19,
+            3,
+            0,
+            90
+          ],
+          "different_arms": 3
+        },
+        "all2": {
+          "kept": [
+            18,
+            4,
+            5,
+            85
+          ],
+          "minimal": [
+            18,
+            4,
+            5,
+            85
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            18,
+            4,
+            5,
+            85
+          ],
+          "different_arms": 9
+        },
+        "all3": {
+          "kept": [
+            9,
+            13,
+            1,
+            89
+          ],
+          "minimal": [
+            9,
+            13,
+            1,
+            89
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            9,
+            13,
+            1,
+            89
+          ],
+          "different_arms": 14
+        },
+        "first": {
+          "kept": [
+            17,
+            5,
+            6,
+            84
+          ],
+          "minimal": [
+            17,
+            5,
+            6,
+            84
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            112
+          ],
+          "claimed": [
+            17,
+            5,
+            6,
+            84
+          ],
+          "different_arms": 11
+        }
+      }
+    },
+    "6": {
+      "n": 56,
+      "trace": {
+        "alarm": 32,
+        "early": 24,
+        "opportunity": 28,
+        "opportunity5": 0,
+        "with_alarm": 15,
+        "whole": 27,
+        "dominated": 16,
+        "live_calls": 1489,
+        "shadow_calls": 34336,
+        "held_calls": 212800,
+        "monitor_calls": 2150,
+        "covered_plan": 15,
+        "covered_time": 8,
+        "covered_static": 10,
+        "covered_order": 1,
+        "hit_plan": 5,
+        "hit_time": 1,
+        "hit_static": 2,
+        "hit_order": 0,
+        "contains5_plan": 0,
+        "contains5_time": 0,
+        "contains5_static": 0,
+        "contains5_order": 0
+      },
+      "delay": {
+        "0": 15,
+        "-1": 24,
+        "1": 17
+      },
+      "decisions": {
+        "live": {
+          "n": 56,
+          "cost": 1409,
+          "complete_cost": 1608,
+          "kept": 10,
+          "minimal": 8,
+          "overreach": 0,
+          "late": 2,
+          "invalid": 0,
+          "minimal20": 5,
+          "changed_assessment": 3,
+          "positive": 8,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 8,
+          "claimed20": 5,
+          "unsupported5": 0,
+          "only_restored_indexes": 10,
+          "status": {
+            "retained": 10,
+            "no_nominee": 14,
+            "no_alarm": 24,
+            "insufficient": 8
+          }
+        },
+        "plan": {
+          "n": 56,
+          "cost": 1256,
+          "complete_cost": 1504,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "insufficient": 12,
+            "no_nominee": 16,
+            "no_alarm": 24,
+            "retained": 4
+          }
+        },
+        "time": {
+          "n": 56,
+          "cost": 1018,
+          "complete_cost": 1192,
+          "kept": 2,
+          "minimal": 2,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 2,
+          "changed_assessment": 0,
+          "positive": 2,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 2,
+          "claimed20": 2,
+          "unsupported5": 0,
+          "only_restored_indexes": 2,
+          "status": {
+            "insufficient": 8,
+            "no_nominee": 22,
+            "no_alarm": 24,
+            "retained": 2
+          }
+        },
+        "static": {
+          "n": 56,
+          "cost": 1061,
+          "complete_cost": 1140,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 3,
+          "changed_assessment": 1,
+          "positive": 4,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 4,
+          "claimed20": 3,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_nominee": 23,
+            "no_alarm": 24,
+            "insufficient": 5,
+            "retained": 4
+          }
+        },
+        "order": {
+          "n": 56,
+          "cost": 672,
+          "complete_cost": 672,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_nominee": 32,
+            "no_alarm": 24
+          }
+        },
+        "split2": {
+          "n": 56,
+          "cost": 672,
+          "complete_cost": 800,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "no_nominee": 22,
+            "no_alarm": 24,
+            "insufficient": 6,
+            "retained": 4
+          }
+        },
+        "all2": {
+          "n": 56,
+          "cost": 2304,
+          "complete_cost": 2304,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "insufficient": 28,
+            "no_alarm": 24,
+            "retained": 4
+          }
+        },
+        "all3": {
+          "n": 56,
+          "cost": 2464,
+          "complete_cost": 2464,
+          "kept": 3,
+          "minimal": 3,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 3,
+          "changed_assessment": 0,
+          "positive": 3,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 3,
+          "claimed20": 3,
+          "unsupported5": 0,
+          "only_restored_indexes": 3,
+          "status": {
+            "insufficient": 29,
+            "no_alarm": 24,
+            "retained": 3
+          }
+        },
+        "first": {
+          "n": 56,
+          "cost": 860,
+          "complete_cost": 1792,
+          "kept": 4,
+          "minimal": 4,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 4,
+          "changed_assessment": 0,
+          "positive": 4,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 4,
+          "claimed20": 4,
+          "unsupported5": 0,
+          "only_restored_indexes": 4,
+          "status": {
+            "insufficient": 28,
+            "no_alarm": 24,
+            "retained": 4
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            4,
+            0,
+            6,
+            46
+          ],
+          "minimal": [
+            4,
+            0,
+            4,
+            48
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            4,
+            0,
+            4,
+            48
+          ],
+          "different_arms": 6
+        },
+        "time": {
+          "kept": [
+            2,
+            2,
+            0,
+            52
+          ],
+          "minimal": [
+            2,
+            2,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            2,
+            2,
+            0,
+            52
+          ],
+          "different_arms": 2
+        },
+        "static": {
+          "kept": [
+            3,
+            1,
+            1,
+            51
+          ],
+          "minimal": [
+            3,
+            1,
+            1,
+            51
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            3,
+            1,
+            1,
+            51
+          ],
+          "different_arms": 2
+        },
+        "order": {
+          "kept": [
+            0,
+            4,
+            0,
+            52
+          ],
+          "minimal": [
+            0,
+            4,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            0,
+            4,
+            0,
+            52
+          ],
+          "different_arms": 4
+        },
+        "split2": {
+          "kept": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "different_arms": 0
+        },
+        "all2": {
+          "kept": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "different_arms": 0
+        },
+        "all3": {
+          "kept": [
+            3,
+            1,
+            0,
+            52
+          ],
+          "minimal": [
+            3,
+            1,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            3,
+            1,
+            0,
+            52
+          ],
+          "different_arms": 1
+        },
+        "first": {
+          "kept": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "minimal": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "claimed": [
+            4,
+            0,
+            0,
+            52
+          ],
+          "different_arms": 0
+        }
+      }
+    },
+    "7": {
+      "n": 16,
+      "trace": {
+        "alarm": 9,
+        "early": 7,
+        "opportunity": 4,
+        "opportunity5": 0,
+        "with_alarm": 4,
+        "whole": 6,
+        "dominated": 3,
+        "live_calls": 263,
+        "shadow_calls": 9657,
+        "held_calls": 60800,
+        "monitor_calls": 614,
+        "covered_plan": 3,
+        "covered_time": 2,
+        "covered_static": 3,
+        "covered_order": 0,
+        "hit_plan": 0,
+        "hit_time": 0,
+        "hit_static": 0,
+        "hit_order": 0,
+        "contains5_plan": 0,
+        "contains5_time": 0,
+        "contains5_static": 0,
+        "contains5_order": 0
+      },
+      "delay": {
+        "-1": 7,
+        "0": 5,
+        "1": 4
+      },
+      "decisions": {
+        "live": {
+          "n": 16,
+          "cost": 255,
+          "complete_cost": 293,
+          "kept": 1,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 1,
+          "changed_assessment": 0,
+          "positive": 1,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 1,
+          "claimed20": 1,
+          "unsupported5": 0,
+          "only_restored_indexes": 1,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 1,
+            "no_nominee": 7,
+            "retained": 1
+          }
+        },
+        "plan": {
+          "n": 16,
+          "cost": 233,
+          "complete_cost": 293,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 2,
+            "no_nominee": 7
+          }
+        },
+        "time": {
+          "n": 16,
+          "cost": 225,
+          "complete_cost": 293,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 2,
+            "no_nominee": 7
+          }
+        },
+        "static": {
+          "n": 16,
+          "cost": 265,
+          "complete_cost": 293,
+          "kept": 1,
+          "minimal": 1,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 1,
+          "positive": 1,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 1,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 1,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 1,
+            "no_nominee": 7,
+            "retained": 1
+          }
+        },
+        "order": {
+          "n": 16,
+          "cost": 189,
+          "complete_cost": 189,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "no_nominee": 9
+          }
+        },
+        "split2": {
+          "n": 16,
+          "cost": 172,
+          "complete_cost": 236,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 2,
+            "no_nominee": 7
+          }
+        },
+        "all2": {
+          "n": 16,
+          "cost": 648,
+          "complete_cost": 648,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 9
+          }
+        },
+        "all3": {
+          "n": 16,
+          "cost": 693,
+          "complete_cost": 693,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 9
+          }
+        },
+        "first": {
+          "n": 16,
+          "cost": 186,
+          "complete_cost": 504,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 7,
+            "insufficient": 9
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "minimal": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "different_arms": 1
+        },
+        "time": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        },
+        "static": {
+          "kept": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "minimal": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            1,
+            15
+          ],
+          "different_arms": 1
+        },
+        "order": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        },
+        "split2": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        },
+        "all2": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        },
+        "all3": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        },
+        "first": {
+          "kept": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "different_arms": 0
+        }
+      }
+    },
+    "8": {
+      "n": 2,
+      "trace": {
+        "alarm": 1,
+        "early": 1,
+        "opportunity": 0,
+        "opportunity5": 0,
+        "with_alarm": 0,
+        "whole": 0,
+        "dominated": 0,
+        "live_calls": 21,
+        "shadow_calls": 1073,
+        "held_calls": 7600,
+        "monitor_calls": 77,
+        "covered_plan": 0,
+        "covered_time": 0,
+        "covered_static": 0,
+        "covered_order": 0,
+        "hit_plan": 0,
+        "hit_time": 0,
+        "hit_static": 0,
+        "hit_order": 0,
+        "contains5_plan": 0,
+        "contains5_time": 0,
+        "contains5_static": 0,
+        "contains5_order": 0
+      },
+      "delay": {
+        "-1": 1,
+        "1": 1
+      },
+      "decisions": {
+        "live": {
+          "n": 2,
+          "cost": 21,
+          "complete_cost": 21,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "plan": {
+          "n": 2,
+          "cost": 21,
+          "complete_cost": 21,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "time": {
+          "n": 2,
+          "cost": 21,
+          "complete_cost": 21,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "static": {
+          "n": 2,
+          "cost": 21,
+          "complete_cost": 21,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "order": {
+          "n": 2,
+          "cost": 21,
+          "complete_cost": 21,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "split2": {
+          "n": 2,
+          "cost": 12,
+          "complete_cost": 12,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "no_nominee": 1
+          }
+        },
+        "all2": {
+          "n": 2,
+          "cost": 72,
+          "complete_cost": 72,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "insufficient": 1
+          }
+        },
+        "all3": {
+          "n": 2,
+          "cost": 77,
+          "complete_cost": 77,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "insufficient": 1
+          }
+        },
+        "first": {
+          "n": 2,
+          "cost": 20,
+          "complete_cost": 56,
+          "kept": 0,
+          "minimal": 0,
+          "overreach": 0,
+          "late": 0,
+          "invalid": 0,
+          "minimal20": 0,
+          "changed_assessment": 0,
+          "positive": 0,
+          "five": 0,
+          "supported5": 0,
+          "claimed": 0,
+          "claimed20": 0,
+          "unsupported5": 0,
+          "only_restored_indexes": 0,
+          "status": {
+            "no_alarm": 1,
+            "insufficient": 1
+          }
+        }
+      },
+      "paired_plan": {
+        "live": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "time": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "static": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "order": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "split2": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "all2": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "all3": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        },
+        "first": {
+          "kept": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "minimal": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "five": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "supported5": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "claimed": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "different_arms": 0
+        }
+      }
+    }
+  }
+}
