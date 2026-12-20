@@ -43,8 +43,10 @@ class Case:
         if not self.legacy:
             selected = self.rows[3 : 3 + n]
         else:
-            if n in (13, 26):
-                selected = grade_study.schedule(n, self.rows[:10], self.rows[10:20], self.rows[20:])
+            if n in (13, 16, 26):
+                selected = grade_study.schedule(
+                    n, self.rows[:10], self.rows[10:-10], self.rows[-10:]
+                )
             elif n < 13:
                 selected = self.fresh(13)[:n]
             elif n == 18:

@@ -118,3 +118,44 @@ behavior. Do not use it as a recommendation. This backup experiment
 charges the complete schedule and is separate from the sparse
 schedule above. All analyses are secondary. Neither changes the
 original reported contrast.
+
+## Fixed-table results
+
+All replays gave the dense decision and the same final level with the
+same checks. Counts include pilot and confirmation jobs. The last
+two columns count episodes that paid anything extra over the anchor
+or paid the entire upper bound.
+
+|Source|N|Full|Anchor|Conditional|Extra|Paying|Maximum|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|18,214|16,701|16,936|235|57|22|
+|Repeat|336|19,912|18,335|18,639|304|73|26|
+|One call|336|18,538|16,892|17,131|239|64|16|
+|Linked|288|5,808|5,008|5,020|12|3|1|
+|Chinook|512|8,219|7,789|7,795|6|2|0|
+|DuckDB|56|1,965|1,640|1,646|6|2|0|
+
+Early termination was possible on 47, 49, 53, 27, 17 and 11
+proposals respectively. A complete policy can use a subset as an
+action in its own right. The need to check those outputs accounts
+for additional cost over the [fixed action ranges](optimality.md).
+For example the discovery series used 235 extra calls here versus
+14 when no change of action was allowed. These are simulated savings
+on recorded inputs. The physical decisions in the original studies
+are unchanged.
+
+Separate complete-table comparisons allowed a backup on 25, 26 and
+23 historical episodes and three DuckDB jobs. None of them survived
+the stricter count. Reusing the point cutoff on the backup would
+have returned one additional rule on the repeat. It lacked support
+on the assessment. All other costs and theorems concern the primary
+rule alone.
+
+[Implementation](../kernsight/deadline_trial.py) ·
+[Backup calculation](../kernsight/backup.py) ·
+[Measurements](../results/deadline-cost/)
+
+~~~bash
+python scripts/deadline_cost.py --source discovery --out results/deadline-cost --verify
+python -m pytest tests/test_deadline_trial.py
+~~~

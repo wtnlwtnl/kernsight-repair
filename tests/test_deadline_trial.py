@@ -1,5 +1,6 @@
 """Check the adaptive trial against complete matched panels, including late vetoes."""
 
+from collections import Counter
 from random import Random
 
 import pytest
@@ -115,3 +116,60 @@ def test_cross_check_degenerate_and_high_dimensional_jobs():
                 <= full_trial.cost - point.cost
                 <= (len(plan.arms) - 2) * (plan.design.n - plan.design.k)
             )
+
+
+def test_stricter_backup_and_sharp_failure_law():
+    from math import comb
+
+    from kernsight import backup
+
+    assert backup.cutoff(16, 12) == 13
+    assert backup.cutoff(13, 10) == 12
+    plan = basic(right=(120, 10, 80))
+    support = Counter()
+    for hits in range(14):
+        rows = [
+            row(i + 3, left=(10, 10, 60) if i < hits else (120, 10, 80), right=(120, 10, 80))
+            for i in range(13)
+        ]
+        guards = {a: True for a in plan.arms}
+        primary = plan.confirm(rows, guards)
+        out = backup.decide(plan, rows, guards)
+        assert primary.level >= 0 and out.report.level >= primary.level
+        assert out.secondary == (hits <= 1)
+        assert bool(out.report.rule.cases) == (hits > 1)
+        if out.report.level >= 1:
+            support["all"] += comb(13, hits)
+        if primary.level >= 1:
+            support["primary"] += comb(13, hits)
+    assert support == {"primary": 378, "all": 392}
+    assert 20 * support["all"] < 2**13 < 20 * (support["primary"] + 92)
+
+
+def test_secondary_uses_original_anchor_and_respects_external_tests():
+    from kernsight import backup
+
+    plan = basic(right=(120, 10, 80))
+    rows = [
+        row(
+            i,
+            left=(120, 10, 80),
+            right=(120, 10, 80),
+            both=(10, 10, 10) if i < 13 else (120, 10, 80),
+        )
+        for i in range(3, 16)
+    ]
+    # Ten hits validate the primary anchor. Both simple alternatives are slow.
+    result = backup.decide(plan, rows, {5: True})
+    assert result.secondary and result.report.level == 1
+    assert result.report.recommend(0) == 5
+    assert backup.decide(plan, rows, {5: False}).report.level == -1
+    rows = [row(i, right=(120, 10, 80)) for i in range(3, 16)]
+    vetoed = backup.decide(plan, rows, {5: True, 1: False})
+    assert not vetoed.secondary and vetoed.report.level == 0
+    with pytest.raises(ValueError, match="checks"):
+        backup.decide(plan, rows, {5: True})
+    with pytest.raises(ValueError, match="Incomplete"):
+        backup.decide(plan, rows[:-1], {})
+    with pytest.raises(ValueError, match="exceeds"):
+        backup.cutoff(13, 6)
