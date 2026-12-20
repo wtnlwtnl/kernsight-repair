@@ -140,3 +140,16 @@ larger pairs none and later pairs two supported under the boundary rule.
 No open enumeration was scored on any of these jobs. See
 [the measurement and its limitations](engine-change.md) and
 [all comparator counts](../results/policies/engine.json).
+
+## Sakila
+
+On 960 standard transitions, of 124 proposed rules, the fixed, switch,
+restricted and open pilots differed from the boundary mapping in 46,
+15, zero and zero cases respectively. The switch and both enumeration
+procedures matched all 37 supported complete decisions out of 39 issued
+by the boundary approach. The fixed rule yielded 33 supported decisions
+out of 35. On eight-request confirmation the corresponding totals with
+support were 27 and 25. No outside actions entered the enumerated
+comparison. Consult [the complete pairing table](../results/policies/paths.json)
+for secondary strata. The absence of a benefit over the one-switch
+alternative here is evidence against a general claim of higher yield.

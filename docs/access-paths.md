@@ -172,3 +172,105 @@ python scripts/path_trial.py --verify-source
 # Archived data need neither SQLite access nor a specific planner
 python scripts/path_trial.py --out results/paths --verify
 ~~~
+
+## Observed transitions
+
+[Aggregate statistics](../results/paths/study.json) count each
+deployment once. Every row below except Live uses the same 29 inputs
+for choosing the action and the same 64 fresh assessment inputs.
+All start at **total time only**. Higher levels also cover stage deadlines. Opportunity requires some one- or
+two-index choice reaching 33 hits on assessment. It is used for
+analysis only. There were 641 such changes. Kept counts decisions,
+and supported also requires separate positive evidence against each
+smaller nonempty action. Lag is the median number of completed
+requests from first installation to alarm, among timely alarms.
+
+|Monitor|Early|Silent|Timely|Lag|Timely with opportunity|Pilot choice|Kept|Supported|Decision calls|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Live, loss and time|0|99|861|1|641|652|579|564|50,012|
+|Loss and time|0|99|861|1|641|650|568|558|50,081|
+|Loss|0|92|868|1|641|651|568|558|50,246|
+|Any persistent plan change|0|0|960|1|641|653|568|558|52,216|
+|Time alone|115|75|770|1|571|570|502|494|44,323|
+|CUSUM|19|100|841|2|629|628|550|541|48,633|
+|Time with a release marker|0|83|877|1|641|651|568|558|50,437|
+|Always after release|0|0|960|1|641|653|568|558|52,216|
+
+* The aligned monitor gained **64 supported actions with zero losses**
+  relative to timing alone. It gained 17 and lost none against CUSUM.
+  It also used 5,758 more decision calls than time alone. Persistent
+  plan loss without a timing condition, any plan change and both
+  marker-aware alternatives matched all 558 successes. Time mainly
+  avoided unnecessary trials on this panel. A plan monitor cannot see
+  a regression without a plan change. Plan recording took 1.352 seconds
+  over 34,659 observations, 1.22% of the 111.154 seconds of job time.
+* Holding that monitor fixed, projecting recovery from time alone gave
+  500 supported actions, counting persistent losses gave 548, and using
+  schema order gave 401. The aligned ranking had 58, ten and 157 gains,
+  with no reverse losses. Its first choice was sufficient in 504 cases
+  versus 318, 414 and 50. Just testing that first index without a pilot
+  retained 487 actions, 486 supported, in 35,774 calls. It won three
+  and lost 75 against the usual pilot. These figures isolate ranking
+  and nomination, separately from the change in alarm.
+* Of the 568 dense decisions 558 had assessment support at the initial
+  requirement, five contained an unnecessary action, three missed the
+  performance goal and two had a tied subset. Of the 558, **496**
+  would fail when all individual deadlines are added. At the exact
+  returned level 552 decisions survived. At five points 34 of 36 did.
+  These replays reuse the same measurement panel for both selection
+  and assessment schedules, with distinct inputs.
+* The 64 changes with demand shift yielded 37 supported decisions with
+  plan loss and 35 with time, two gains and no losses. All 128 shams
+  were silent with the plan rules. Time alone signaled before the
+  declared deployment in seven and after it in eight per sham group.
+  Neither sham group had a retained action under any method.
+* The separate **physical** trial retained 579 actions with 564
+  supported on the independent full panel and 566 on the additional
+  small panel. The full panel alone supported seven and the small
+  panel alone nine. Through the exact reported level, support was
+  450 versus 541. Of the 142 claims reaching five percentage points,
+  47 and 130 survived respectively. The request tickets and order both
+  differ. A randomized schedule comparison is needed to interpret
+  this discrepancy. No favorable reassessment replaces the first.
+
+### How many changes are actually needed?
+
+Cells count the least action size meeting the performance criterion,
+even if a proper subset ties. The row sums are all 960. The strict row requires over 25% savings and all limits at 1.45
+times reference. The relaxed row requires over 15% and a total
+limit of 1.55 times reference, without stage deadlines.
+
+|Criterion|None works|One|Two|Three|Four|
+|---|---:|---:|---:|---:|---:|
+|Job only|251|551|90|58|10|
+|All stages|849|62|34|13|2|
+|Strict|869|54|25|11|1|
+|Relaxed|204|576|125|44|11|
+
+There were 648, 109, 64 and ten inclusion-minimal job solutions
+respectively by action size, across all settings. No qualifying action
+had a hidden smaller solution with every immediate deletion failing.
+Screening up to three with one input gave 581 decisions, 568 supported,
+including 22 triples, in 54,027 calls. It gained 26 and lost 16 against
+the two-edit policy. Reversing all four with five perfect votes gave
+two supported decisions in 68,880 calls. Many four-index actions
+met the performance criterion (330), but only ten were minimal by
+the observed criterion. Restricting all four changes to move together
+cannot recover the smaller choices.
+
+The job observations were interrupted twice. Checkpoints held 33 and
+292 deployments respectively. Earlier run counters showed 227 and
+1,422 seconds, plus calibration outside the initial counter. The last
+segment including validation took 4,561 seconds and a peak individual
+process RSS of 266 MiB on one CPU. These counters exclude time during
+the interruptions. The source-level replay checked all 1,152 cases
+against the same SQLite build after the final segment.
+
+~~~bash
+python scripts/path_study.py --out results/paths --verify
+# A fresh CSV can be requested with --decisions runs/sakila-comparisons.csv
+~~~
+
+The separate [deadline study](deadlines.md) starts with all six
+query deadlines. Its denominators and success counts answer a
+different question about the same deployments.

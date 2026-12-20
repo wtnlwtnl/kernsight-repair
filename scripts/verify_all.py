@@ -347,6 +347,7 @@ def main():
         ("window_study", "--root", root, "--source", "mixed", "--verify"),
         ("window_study", "--root", root, "--source", "catalog", "--verify"),
         ("catalog_study", "--out", root / "catalog", "--verify"),
+        ("path_study", "--out", root / "paths", "--verify"),
         ("operation_study", "--out", root / "operations", "--verify"),
         ("engine_study", "--out", root / "engine", "--verify"),
         ("duck_study", "--out", root / "duck", "--verify"),
@@ -414,11 +415,11 @@ def main():
             name,
             "--verify",
         )
-        for name in ("discovery", "original", "one", "pipelines", "catalog", "duck")
+        for name in ("discovery", "original", "one", "pipelines", "catalog", "paths", "duck")
     ]
     steps += [
         ("policy_study", "--root", root, "--out", root / "policies", "--source", name, "--verify")
-        for name in ("discovery", "original", "one", "catalog", "duck", "engine")
+        for name in ("discovery", "original", "one", "catalog", "paths", "duck", "engine")
     ]
     steps += [
         (
@@ -431,7 +432,7 @@ def main():
             name,
             "--verify",
         )
-        for name in ("discovery", "original", "one", "pipelines", "catalog", "duck", "engine")
+        for name in ("discovery", "original", "one", "pipelines", "catalog", "paths", "duck", "engine")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:

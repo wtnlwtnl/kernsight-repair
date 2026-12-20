@@ -1,0 +1,3562 @@
+{
+  "threshold": 84.90025568261845,
+  "groups": {
+    "standard": {
+      "reference": {
+        "box": 54,
+        "gain_hits": 615,
+        "hidden": 0,
+        "hidden_episode": 0,
+        "job_ns": 111154201489,
+        "local_minimal_1": 62,
+        "local_minimal_2": 35,
+        "local_minimal_3": 13,
+        "local_minimal_4": 2,
+        "long_only": 7,
+        "loose_minimal_1": 698,
+        "loose_minimal_2": 156,
+        "loose_minimal_3": 45,
+        "loose_minimal_4": 11,
+        "meets_minimal_1": 648,
+        "meets_minimal_2": 109,
+        "meets_minimal_3": 64,
+        "meets_minimal_4": 10,
+        "plan_ns": 1351890593,
+        "requests": 34659,
+        "short_five": 130,
+        "short_hits": 35701,
+        "short_only": 9,
+        "short_range": 541,
+        "short_supported": 566,
+        "supported": 707,
+        "tight_minimal_1": 54,
+        "tight_minimal_2": 25,
+        "tight_minimal_3": 11,
+        "tight_minimal_4": 1,
+        "meets_size": {
+          "0": 251,
+          "1": 551,
+          "2": 90,
+          "3": 58,
+          "4": 10
+        },
+        "tight_size": {
+          "0": 869,
+          "1": 54,
+          "2": 25,
+          "3": 11,
+          "4": 1
+        },
+        "loose_size": {
+          "0": 204,
+          "1": 576,
+          "2": 125,
+          "3": 44,
+          "4": 11
+        },
+        "local_size": {
+          "0": 849,
+          "1": 62,
+          "2": 34,
+          "3": 13,
+          "4": 2
+        },
+        "overhead": 0.012162298634602537,
+        "median_ratio": 0.011617674657010541
+      },
+      "decisions": {
+        "live": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 652,
+          "confirmed": 579,
+          "cost": 50012,
+          "full_cost": 51985,
+          "kept": 579,
+          "minimal": 565,
+          "supported": 564,
+          "range_ok": 450,
+          "five": 142,
+          "five_ok": 47,
+          "local_fail": 502,
+          "tight_fail": 510,
+          "loose_excess": 3,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 564,
+            "none": 381,
+            "excess": 3,
+            "late": 11,
+            "unresolved": 1
+          },
+          "decisions": {
+            "retained": 579,
+            "no_nominee": 209,
+            "insufficient": 73,
+            "no_alarm": 99
+          },
+          "by_size": {
+            "1": {
+              "kept": 535,
+              "supported": 527
+            },
+            "2": {
+              "kept": 44,
+              "supported": 37
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "aligned": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 650,
+          "confirmed": 568,
+          "cost": 50081,
+          "full_cost": 51881,
+          "kept": 568,
+          "minimal": 560,
+          "supported": 558,
+          "range_ok": 552,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 496,
+          "tight_fail": 504,
+          "loose_excess": 1,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 558,
+            "none": 392,
+            "excess": 5,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 568,
+            "no_nominee": 211,
+            "no_alarm": 99,
+            "insufficient": 82
+          },
+          "by_size": {
+            "1": {
+              "kept": 525,
+              "supported": 524
+            },
+            "2": {
+              "kept": 43,
+              "supported": 34
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "lost": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 92,
+          "timely": 868,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 651,
+          "confirmed": 568,
+          "cost": 50246,
+          "full_cost": 52080,
+          "kept": 568,
+          "minimal": 560,
+          "supported": 558,
+          "range_ok": 552,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 496,
+          "tight_fail": 504,
+          "loose_excess": 1,
+          "lag_median": 1.0,
+          "lag_sum": 868,
+          "outcomes": {
+            "supported": 558,
+            "none": 392,
+            "excess": 5,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 568,
+            "no_nominee": 217,
+            "no_alarm": 92,
+            "insufficient": 83
+          },
+          "by_size": {
+            "1": {
+              "kept": 525,
+              "supported": 524
+            },
+            "2": {
+              "kept": 43,
+              "supported": 34
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "any": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 0,
+          "timely": 960,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 653,
+          "confirmed": 568,
+          "cost": 52216,
+          "full_cost": 54116,
+          "kept": 568,
+          "minimal": 560,
+          "supported": 558,
+          "range_ok": 552,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 496,
+          "tight_fail": 504,
+          "loose_excess": 1,
+          "lag_median": 1.0,
+          "lag_sum": 960,
+          "outcomes": {
+            "supported": 558,
+            "none": 392,
+            "excess": 5,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 568,
+            "no_nominee": 307,
+            "insufficient": 85
+          },
+          "by_size": {
+            "1": {
+              "kept": 525,
+              "supported": 524
+            },
+            "2": {
+              "kept": 43,
+              "supported": 34
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "time": {
+          "episodes": 960,
+          "early": 115,
+          "missed": 75,
+          "timely": 770,
+          "opportunity": 641,
+          "eligible": 571,
+          "first_feasible": 435,
+          "covered": 568,
+          "covered_minimal": 568,
+          "offered": 570,
+          "confirmed": 502,
+          "cost": 44323,
+          "full_cost": 45810,
+          "kept": 502,
+          "minimal": 496,
+          "supported": 494,
+          "range_ok": 488,
+          "five": 31,
+          "five_ok": 29,
+          "local_fail": 438,
+          "tight_fail": 446,
+          "loose_excess": 1,
+          "lag_median": 1.0,
+          "lag_sum": 743,
+          "outcomes": {
+            "supported": 494,
+            "none": 458,
+            "excess": 4,
+            "late": 2,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 502,
+            "no_alarm": 190,
+            "no_nominee": 200,
+            "insufficient": 68
+          },
+          "by_size": {
+            "1": {
+              "kept": 465,
+              "supported": 464
+            },
+            "2": {
+              "kept": 37,
+              "supported": 30
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "cusum": {
+          "episodes": 960,
+          "early": 19,
+          "missed": 100,
+          "timely": 841,
+          "opportunity": 641,
+          "eligible": 629,
+          "first_feasible": 476,
+          "covered": 625,
+          "covered_minimal": 625,
+          "offered": 628,
+          "confirmed": 550,
+          "cost": 48633,
+          "full_cost": 50317,
+          "kept": 550,
+          "minimal": 543,
+          "supported": 541,
+          "range_ok": 536,
+          "five": 32,
+          "five_ok": 30,
+          "local_fail": 484,
+          "tight_fail": 492,
+          "loose_excess": 1,
+          "lag_median": 2,
+          "lag_sum": 2199,
+          "outcomes": {
+            "supported": 541,
+            "none": 410,
+            "excess": 5,
+            "late": 2,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 550,
+            "no_nominee": 213,
+            "no_alarm": 119,
+            "insufficient": 78
+          },
+          "by_size": {
+            "1": {
+              "kept": 511,
+              "supported": 510
+            },
+            "2": {
+              "kept": 39,
+              "supported": 31
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "marked": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 83,
+          "timely": 877,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 651,
+          "confirmed": 568,
+          "cost": 50437,
+          "full_cost": 52269,
+          "kept": 568,
+          "minimal": 560,
+          "supported": 558,
+          "range_ok": 552,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 496,
+          "tight_fail": 504,
+          "loose_excess": 1,
+          "lag_median": 1,
+          "lag_sum": 935,
+          "outcomes": {
+            "supported": 558,
+            "none": 392,
+            "excess": 5,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 568,
+            "no_nominee": 226,
+            "no_alarm": 83,
+            "insufficient": 83
+          },
+          "by_size": {
+            "1": {
+              "kept": 525,
+              "supported": 524
+            },
+            "2": {
+              "kept": 43,
+              "supported": 34
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "always": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 0,
+          "timely": 960,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 641,
+          "covered_minimal": 641,
+          "offered": 653,
+          "confirmed": 568,
+          "cost": 52216,
+          "full_cost": 54116,
+          "kept": 568,
+          "minimal": 560,
+          "supported": 558,
+          "range_ok": 552,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 496,
+          "tight_fail": 504,
+          "loose_excess": 1,
+          "lag_median": 1.0,
+          "lag_sum": 960,
+          "outcomes": {
+            "supported": 558,
+            "none": 392,
+            "excess": 5,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 568,
+            "no_nominee": 307,
+            "insufficient": 85
+          },
+          "by_size": {
+            "1": {
+              "kept": 525,
+              "supported": 524
+            },
+            "2": {
+              "kept": 43,
+              "supported": 34
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "projection": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 318,
+          "covered": 584,
+          "covered_minimal": 584,
+          "offered": 594,
+          "confirmed": 509,
+          "cost": 47062,
+          "full_cost": 48969,
+          "kept": 509,
+          "minimal": 502,
+          "supported": 500,
+          "range_ok": 498,
+          "five": 24,
+          "five_ok": 23,
+          "local_fail": 454,
+          "tight_fail": 461,
+          "loose_excess": 1,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 500,
+            "none": 451,
+            "excess": 5,
+            "late": 2,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 509,
+            "no_nominee": 267,
+            "insufficient": 85,
+            "no_alarm": 99
+          },
+          "by_size": {
+            "1": {
+              "kept": 468,
+              "supported": 467
+            },
+            "2": {
+              "kept": 41,
+              "supported": 33
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "static": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 414,
+          "covered": 638,
+          "covered_minimal": 638,
+          "offered": 647,
+          "confirmed": 557,
+          "cost": 49717,
+          "full_cost": 51725,
+          "kept": 557,
+          "minimal": 550,
+          "supported": 548,
+          "range_ok": 542,
+          "five": 36,
+          "five_ok": 34,
+          "local_fail": 486,
+          "tight_fail": 494,
+          "loose_excess": 1,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 548,
+            "none": 403,
+            "excess": 5,
+            "late": 2,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 557,
+            "no_nominee": 214,
+            "insufficient": 90,
+            "no_alarm": 99
+          },
+          "by_size": {
+            "1": {
+              "kept": 516,
+              "supported": 515
+            },
+            "2": {
+              "kept": 41,
+              "supported": 33
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "order": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 50,
+          "covered": 460,
+          "covered_minimal": 460,
+          "offered": 472,
+          "confirmed": 405,
+          "cost": 41092,
+          "full_cost": 42625,
+          "kept": 405,
+          "minimal": 402,
+          "supported": 401,
+          "range_ok": 395,
+          "five": 22,
+          "five_ok": 20,
+          "local_fail": 365,
+          "tight_fail": 371,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "none": 555,
+            "supported": 401,
+            "late": 1,
+            "unresolved": 1,
+            "excess": 2
+          },
+          "decisions": {
+            "no_nominee": 389,
+            "retained": 405,
+            "insufficient": 67,
+            "no_alarm": 99
+          },
+          "by_size": {
+            "1": {
+              "kept": 391,
+              "supported": 390
+            },
+            "2": {
+              "kept": 14,
+              "supported": 11
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "first": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 504,
+          "covered_minimal": 504,
+          "offered": 861,
+          "confirmed": 487,
+          "cost": 35774,
+          "full_cost": 48216,
+          "kept": 487,
+          "minimal": 486,
+          "supported": 486,
+          "range_ok": 483,
+          "five": 35,
+          "five_ok": 33,
+          "local_fail": 427,
+          "tight_fail": 435,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 486,
+            "none": 473,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 487,
+            "insufficient": 374,
+            "no_alarm": 99
+          },
+          "by_size": {
+            "1": {
+              "kept": 487,
+              "supported": 486
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "triple": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 699,
+          "covered_minimal": 699,
+          "offered": 713,
+          "confirmed": 581,
+          "cost": 54027,
+          "full_cost": 54027,
+          "kept": 581,
+          "minimal": 570,
+          "supported": 568,
+          "range_ok": 563,
+          "five": 37,
+          "five_ok": 34,
+          "local_fail": 507,
+          "tight_fail": 515,
+          "loose_excess": 1,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "supported": 568,
+            "none": 379,
+            "excess": 8,
+            "late": 3,
+            "unresolved": 2
+          },
+          "decisions": {
+            "retained": 581,
+            "no_nominee": 148,
+            "no_alarm": 99,
+            "insufficient": 132
+          },
+          "by_size": {
+            "1": {
+              "kept": 515,
+              "supported": 514
+            },
+            "2": {
+              "kept": 42,
+              "supported": 32
+            },
+            "3": {
+              "kept": 24,
+              "supported": 22
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "full": {
+          "episodes": 960,
+          "early": 0,
+          "missed": 99,
+          "timely": 861,
+          "opportunity": 641,
+          "eligible": 641,
+          "first_feasible": 504,
+          "covered": 330,
+          "covered_minimal": 10,
+          "offered": 861,
+          "confirmed": 2,
+          "cost": 68880,
+          "full_cost": 68880,
+          "kept": 2,
+          "minimal": 2,
+          "supported": 2,
+          "range_ok": 2,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 2,
+          "tight_fail": 2,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 865,
+          "outcomes": {
+            "none": 958,
+            "supported": 2
+          },
+          "decisions": {
+            "insufficient": 859,
+            "no_alarm": 99,
+            "retained": 2
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 2,
+              "supported": 2
+            }
+          }
+        }
+      },
+      "paired": {
+        "live": {
+          "both": 543,
+          "aligned": 15,
+          "alternative": 21,
+          "neither": 381
+        },
+        "aligned": {
+          "both": 558,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 402
+        },
+        "lost": {
+          "both": 558,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 402
+        },
+        "any": {
+          "both": 558,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 402
+        },
+        "time": {
+          "both": 494,
+          "aligned": 64,
+          "alternative": 0,
+          "neither": 402
+        },
+        "cusum": {
+          "both": 541,
+          "aligned": 17,
+          "alternative": 0,
+          "neither": 402
+        },
+        "marked": {
+          "both": 558,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 402
+        },
+        "always": {
+          "both": 558,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 402
+        },
+        "projection": {
+          "both": 500,
+          "aligned": 58,
+          "alternative": 0,
+          "neither": 402
+        },
+        "static": {
+          "both": 548,
+          "aligned": 10,
+          "alternative": 0,
+          "neither": 402
+        },
+        "order": {
+          "both": 401,
+          "aligned": 157,
+          "alternative": 0,
+          "neither": 402
+        },
+        "first": {
+          "both": 483,
+          "aligned": 75,
+          "alternative": 3,
+          "neither": 399
+        },
+        "triple": {
+          "both": 542,
+          "aligned": 16,
+          "alternative": 26,
+          "neither": 376
+        },
+        "full": {
+          "both": 0,
+          "aligned": 558,
+          "alternative": 2,
+          "neither": 400
+        }
+      }
+    },
+    "hot": {
+      "reference": {
+        "box": 1,
+        "gain_hits": 102,
+        "hidden": 0,
+        "hidden_episode": 0,
+        "job_ns": 6901584084,
+        "local_minimal_1": 2,
+        "local_minimal_2": 0,
+        "local_minimal_3": 0,
+        "local_minimal_4": 0,
+        "long_only": 1,
+        "loose_minimal_1": 48,
+        "loose_minimal_2": 12,
+        "loose_minimal_3": 3,
+        "loose_minimal_4": 0,
+        "meets_minimal_1": 45,
+        "meets_minimal_2": 7,
+        "meets_minimal_3": 6,
+        "meets_minimal_4": 0,
+        "plan_ns": 100895342,
+        "requests": 2288,
+        "short_five": 5,
+        "short_hits": 2386,
+        "short_only": 2,
+        "short_range": 37,
+        "short_supported": 38,
+        "supported": 47,
+        "tight_minimal_1": 1,
+        "tight_minimal_2": 1,
+        "tight_minimal_3": 0,
+        "tight_minimal_4": 0,
+        "meets_size": {
+          "0": 17,
+          "1": 37,
+          "2": 4,
+          "3": 6,
+          "4": 0
+        },
+        "tight_size": {
+          "0": 62,
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "loose_size": {
+          "0": 16,
+          "1": 38,
+          "2": 7,
+          "3": 3,
+          "4": 0
+        },
+        "local_size": {
+          "0": 62,
+          "1": 2,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "overhead": 0.014619157105382011,
+        "median_ratio": 0.01170404751581977
+      },
+      "decisions": {
+        "live": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 42,
+          "confirmed": 39,
+          "cost": 3266,
+          "full_cost": 3339,
+          "kept": 39,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 31,
+          "five": 6,
+          "five_ok": 1,
+          "local_fail": 36,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 37,
+            "none": 25,
+            "late": 2
+          },
+          "decisions": {
+            "retained": 39,
+            "no_nominee": 13,
+            "insufficient": 3,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 38,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "aligned": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 43,
+          "confirmed": 38,
+          "cost": 3259,
+          "full_cost": 3391,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 5,
+            "no_nominee": 12,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "lost": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 43,
+          "confirmed": 38,
+          "cost": 3259,
+          "full_cost": 3391,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 5,
+            "no_nominee": 12,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "any": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 0,
+          "timely": 64,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 43,
+          "confirmed": 38,
+          "cost": 3448,
+          "full_cost": 3580,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1.0,
+          "lag_sum": 64,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 5,
+            "no_nominee": 21
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "time": {
+          "episodes": 64,
+          "early": 3,
+          "missed": 8,
+          "timely": 53,
+          "opportunity": 41,
+          "eligible": 39,
+          "first_feasible": 31,
+          "covered": 38,
+          "covered_minimal": 38,
+          "offered": 40,
+          "confirmed": 36,
+          "cost": 3081,
+          "full_cost": 3193,
+          "kept": 36,
+          "minimal": 35,
+          "supported": 35,
+          "range_ok": 34,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 33,
+          "tight_fail": 34,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 48,
+          "outcomes": {
+            "supported": 35,
+            "none": 28,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 36,
+            "insufficient": 4,
+            "no_nominee": 13,
+            "no_alarm": 11
+          },
+          "by_size": {
+            "1": {
+              "kept": 35,
+              "supported": 34
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "cusum": {
+          "episodes": 64,
+          "early": 2,
+          "missed": 10,
+          "timely": 52,
+          "opportunity": 41,
+          "eligible": 39,
+          "first_feasible": 30,
+          "covered": 39,
+          "covered_minimal": 39,
+          "offered": 41,
+          "confirmed": 36,
+          "cost": 3092,
+          "full_cost": 3224,
+          "kept": 36,
+          "minimal": 35,
+          "supported": 35,
+          "range_ok": 35,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 34,
+          "tight_fail": 35,
+          "loose_excess": 0,
+          "lag_median": 2.0,
+          "lag_sum": 115,
+          "outcomes": {
+            "supported": 35,
+            "none": 28,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 36,
+            "insufficient": 5,
+            "no_nominee": 11,
+            "no_alarm": 12
+          },
+          "by_size": {
+            "1": {
+              "kept": 35,
+              "supported": 34
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "marked": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 43,
+          "confirmed": 38,
+          "cost": 3259,
+          "full_cost": 3391,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 5,
+            "no_nominee": 12,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "always": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 0,
+          "timely": 64,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 43,
+          "confirmed": 38,
+          "cost": 3448,
+          "full_cost": 3580,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1.0,
+          "lag_sum": 64,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 5,
+            "no_nominee": 21
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "projection": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 22,
+          "covered": 38,
+          "covered_minimal": 38,
+          "offered": 40,
+          "confirmed": 35,
+          "cost": 3107,
+          "full_cost": 3235,
+          "kept": 35,
+          "minimal": 34,
+          "supported": 34,
+          "range_ok": 34,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 33,
+          "tight_fail": 34,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 34,
+            "none": 29,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 35,
+            "insufficient": 5,
+            "no_nominee": 15,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 34,
+              "supported": 33
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "static": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 29,
+          "covered": 41,
+          "covered_minimal": 41,
+          "offered": 42,
+          "confirmed": 36,
+          "cost": 3189,
+          "full_cost": 3339,
+          "kept": 36,
+          "minimal": 35,
+          "supported": 35,
+          "range_ok": 34,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 33,
+          "tight_fail": 34,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 35,
+            "none": 28,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 36,
+            "insufficient": 6,
+            "no_nominee": 13,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 35,
+              "supported": 34
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "order": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 2,
+          "covered": 29,
+          "covered_minimal": 29,
+          "offered": 29,
+          "confirmed": 24,
+          "cost": 2545,
+          "full_cost": 2663,
+          "kept": 24,
+          "minimal": 23,
+          "supported": 23,
+          "range_ok": 22,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 22,
+          "tight_fail": 22,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 23,
+            "none": 40,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 24,
+            "no_nominee": 26,
+            "insufficient": 5,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 24,
+              "supported": 23
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "first": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 33,
+          "covered_minimal": 33,
+          "offered": 55,
+          "confirmed": 34,
+          "cost": 2394,
+          "full_cost": 3080,
+          "kept": 34,
+          "minimal": 33,
+          "supported": 33,
+          "range_ok": 33,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 32,
+          "tight_fail": 33,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "none": 30,
+            "supported": 33,
+            "late": 1
+          },
+          "decisions": {
+            "insufficient": 21,
+            "retained": 34,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 34,
+              "supported": 33
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "triple": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 47,
+          "covered_minimal": 47,
+          "offered": 45,
+          "confirmed": 38,
+          "cost": 3385,
+          "full_cost": 3385,
+          "kept": 38,
+          "minimal": 37,
+          "supported": 37,
+          "range_ok": 36,
+          "five": 1,
+          "five_ok": 1,
+          "local_fail": 35,
+          "tight_fail": 36,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "supported": 37,
+            "none": 26,
+            "late": 1
+          },
+          "decisions": {
+            "retained": 38,
+            "insufficient": 7,
+            "no_nominee": 10,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 37,
+              "supported": 36
+            },
+            "2": {
+              "kept": 1,
+              "supported": 1
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "full": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 9,
+          "timely": 55,
+          "opportunity": 41,
+          "eligible": 41,
+          "first_feasible": 33,
+          "covered": 19,
+          "covered_minimal": 0,
+          "offered": 55,
+          "confirmed": 0,
+          "cost": 4400,
+          "full_cost": 4400,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 1,
+          "lag_sum": 55,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "insufficient": 55,
+            "no_alarm": 9
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "live": {
+          "both": 36,
+          "aligned": 1,
+          "alternative": 1,
+          "neither": 26
+        },
+        "aligned": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "lost": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "any": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "time": {
+          "both": 35,
+          "aligned": 2,
+          "alternative": 0,
+          "neither": 27
+        },
+        "cusum": {
+          "both": 35,
+          "aligned": 2,
+          "alternative": 0,
+          "neither": 27
+        },
+        "marked": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "always": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "projection": {
+          "both": 34,
+          "aligned": 3,
+          "alternative": 0,
+          "neither": 27
+        },
+        "static": {
+          "both": 35,
+          "aligned": 2,
+          "alternative": 0,
+          "neither": 27
+        },
+        "order": {
+          "both": 23,
+          "aligned": 14,
+          "alternative": 0,
+          "neither": 27
+        },
+        "first": {
+          "both": 33,
+          "aligned": 4,
+          "alternative": 0,
+          "neither": 27
+        },
+        "triple": {
+          "both": 37,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 27
+        },
+        "full": {
+          "both": 0,
+          "aligned": 37,
+          "alternative": 0,
+          "neither": 27
+        }
+      }
+    },
+    "sham": {
+      "reference": {
+        "box": 0,
+        "hidden": 0,
+        "hidden_episode": 0,
+        "job_ns": 7489446470,
+        "local_minimal_1": 0,
+        "local_minimal_2": 0,
+        "local_minimal_3": 0,
+        "local_minimal_4": 0,
+        "loose_minimal_1": 0,
+        "loose_minimal_2": 0,
+        "loose_minimal_3": 0,
+        "loose_minimal_4": 0,
+        "meets_minimal_1": 0,
+        "meets_minimal_2": 0,
+        "meets_minimal_3": 0,
+        "meets_minimal_4": 0,
+        "plan_ns": 89927602,
+        "requests": 2346,
+        "supported": 0,
+        "tight_minimal_1": 0,
+        "tight_minimal_2": 0,
+        "tight_minimal_3": 0,
+        "tight_minimal_4": 0,
+        "meets_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "tight_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "loose_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "local_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "overhead": 0.012007242772909491,
+        "median_ratio": 0.01530329855392595
+      },
+      "decisions": {
+        "live": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "aligned": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "lost": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "any": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "time": {
+          "episodes": 64,
+          "early": 7,
+          "missed": 49,
+          "timely": 8,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 168,
+          "full_cost": 168,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 6.0,
+          "lag_sum": 45,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 56,
+            "no_nominee": 8
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "cusum": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 60,
+          "timely": 4,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 84,
+          "full_cost": 84,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 6.0,
+          "lag_sum": 27,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 60,
+            "no_nominee": 4
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "marked": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 52,
+          "timely": 12,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 252,
+          "full_cost": 252,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 3.0,
+          "lag_sum": 55,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 52,
+            "no_nominee": 12
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "always": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 0,
+          "timely": 64,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 5,
+          "confirmed": 0,
+          "cost": 1434,
+          "full_cost": 1604,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 1.0,
+          "lag_sum": 64,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_nominee": 59,
+            "insufficient": 5
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "projection": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "static": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "order": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "first": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "triple": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "full": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "live": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "aligned": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "lost": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "any": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "time": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "cusum": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "marked": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "always": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "projection": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "static": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "order": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "first": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "triple": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "full": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        }
+      }
+    },
+    "sham_hot": {
+      "reference": {
+        "box": 0,
+        "hidden": 0,
+        "hidden_episode": 0,
+        "job_ns": 7067796606,
+        "local_minimal_1": 0,
+        "local_minimal_2": 0,
+        "local_minimal_3": 0,
+        "local_minimal_4": 0,
+        "loose_minimal_1": 0,
+        "loose_minimal_2": 0,
+        "loose_minimal_3": 0,
+        "loose_minimal_4": 0,
+        "meets_minimal_1": 0,
+        "meets_minimal_2": 0,
+        "meets_minimal_3": 0,
+        "meets_minimal_4": 0,
+        "plan_ns": 78952362,
+        "requests": 2300,
+        "supported": 0,
+        "tight_minimal_1": 0,
+        "tight_minimal_2": 0,
+        "tight_minimal_3": 0,
+        "tight_minimal_4": 0,
+        "meets_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "tight_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "loose_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "local_size": {
+          "0": 64,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "overhead": 0.011170717891482006,
+        "median_ratio": 0.012260738110696782
+      },
+      "decisions": {
+        "live": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "aligned": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "lost": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "any": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "time": {
+          "episodes": 64,
+          "early": 7,
+          "missed": 49,
+          "timely": 8,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 1,
+          "confirmed": 0,
+          "cost": 184,
+          "full_cost": 220,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 7.0,
+          "lag_sum": 51,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 56,
+            "no_nominee": 7,
+            "insufficient": 1
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "cusum": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 58,
+          "timely": 6,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 1,
+          "confirmed": 0,
+          "cost": 146,
+          "full_cost": 178,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 8.0,
+          "lag_sum": 44,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 58,
+            "no_nominee": 5,
+            "insufficient": 1
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "marked": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 53,
+          "timely": 11,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 2,
+          "confirmed": 0,
+          "cost": 267,
+          "full_cost": 335,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 4,
+          "lag_sum": 57,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 53,
+            "no_nominee": 9,
+            "insufficient": 2
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "always": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 0,
+          "timely": 64,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 5,
+          "confirmed": 0,
+          "cost": 1436,
+          "full_cost": 1604,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": 1.0,
+          "lag_sum": 64,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "insufficient": 5,
+            "no_nominee": 59
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "projection": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "static": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "order": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "first": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "triple": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        },
+        "full": {
+          "episodes": 64,
+          "early": 0,
+          "missed": 64,
+          "timely": 0,
+          "opportunity": 0,
+          "eligible": 0,
+          "first_feasible": 0,
+          "covered": 0,
+          "covered_minimal": 0,
+          "offered": 0,
+          "confirmed": 0,
+          "cost": 0,
+          "full_cost": 0,
+          "kept": 0,
+          "minimal": 0,
+          "supported": 0,
+          "range_ok": 0,
+          "five": 0,
+          "five_ok": 0,
+          "local_fail": 0,
+          "tight_fail": 0,
+          "loose_excess": 0,
+          "lag_median": null,
+          "lag_sum": 0,
+          "outcomes": {
+            "none": 64
+          },
+          "decisions": {
+            "no_alarm": 64
+          },
+          "by_size": {
+            "1": {
+              "kept": 0,
+              "supported": 0
+            },
+            "2": {
+              "kept": 0,
+              "supported": 0
+            },
+            "3": {
+              "kept": 0,
+              "supported": 0
+            },
+            "4": {
+              "kept": 0,
+              "supported": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "live": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "aligned": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "lost": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "any": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "time": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "cusum": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "marked": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "always": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "projection": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "static": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "order": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "first": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "triple": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        },
+        "full": {
+          "both": 0,
+          "aligned": 0,
+          "alternative": 0,
+          "neither": 64
+        }
+      }
+    }
+  }
+}

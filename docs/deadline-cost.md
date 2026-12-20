@@ -169,3 +169,13 @@ is low partly because no complete rule passed. For the three secondary
 pair populations (same size, larger and later) the corresponding
 full / anchor / rule costs were 2,688 / 2,062 / 2,065,
 132 / 132 / 132 and 4,244 / 3,032 / 3,044.
+
+## Sakila
+
+At the original all-deadline goal, 861 alarms led to 124 proposals
+on 960 changed jobs. Complete schedules required 24,529 executions.
+Anchor pruning needed 22,688 and conditional pruning 22,717.
+The extra 29 arose on eight proposals, one paying the full six.
+Both alternative fallback policies were eligible in two cases
+and recovered none. No active proposal on a hot transition needed
+more than the anchor schedule. [Recorded costs](../results/deadline-cost/paths.json).

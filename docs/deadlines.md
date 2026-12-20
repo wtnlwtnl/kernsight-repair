@@ -264,3 +264,27 @@ both analyses.
 ~~~bash
 python scripts/deadline_study.py --source duck --out results/deadlines --verify
 ~~~
+
+## Previously specified primary comparison on Sakila
+
+Of [960 primary transitions](access-paths.md), 861 triggered in time,
+124 had a proposal and 41 passed at the all-deadline anchor, 39 of
+them supported. Only six of those 39 were pairs. The complete answers
+passed on 39 and had independent support on 37. Keeping the anchor
+edit at every deadline choice passed on 35 and had support on 33.
+All four gains were switches on a single deadline. No decision was
+lost. This is **four more per 960**, or 0.42 percentage points, a small
+gain in absolute terms. At five points the results were 32/31 versus
+30/29. Through the exact endpoint 34 versus 32 survived. Endpoint
+testing gave 41/38 and per-assignment correction gave 20/20.
+Of 64 hot transitions only one produced a complete answer. It was
+constant, supported at the nominal thresholds and five points.
+Neither group of 64 shams returned an answer. We used 33 votes per
+condition on the same independent 64-input panel of all 16 bindings.
+
+The [decision records and statistics](../results/deadlines/paths.json)
+have group names standard, hot, sham and sham_hot. This comparison was
+specified before seeing decision results, after the schema, plans and
+run counters were known. It uses six deadlines with the same query
+templates in every trial. Replaying the full panel differs from making
+a new measurement in a restricted context.
