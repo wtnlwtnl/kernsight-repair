@@ -22,6 +22,7 @@ os._exit(0)
 """
     result = subprocess.run(
         [sys.executable, SCRIPT, "-c", source],
+        check=False,
         timeout=20,
         capture_output=True,
         text=True,
