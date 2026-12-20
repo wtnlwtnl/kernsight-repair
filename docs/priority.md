@@ -41,7 +41,8 @@ at the realized histories. It includes every smaller radius.
 * More than four columns with 12 nominal votes and 12 joint
   votes on the grid. At j take 11 joint votes.
 * With 12 nominal votes but unanimity elsewhere on the grid,
-  take 12 at j from t = 19 to 23 and for five columns at t = 24.
+  take 12 at j for 13–15 columns at t = 16 to 18, for t = 19 to 23
+  and for five columns at t = 24.
   Retain unanimity at j in the remaining cases.
 * With nominal unanimity take 11 at j through t = 23 and 12
   there at t = 24. Nominal unanimity remains necessary.
@@ -55,6 +56,19 @@ called full_fixed in the archive, keeps both nominal answers.
 It is **not** the method giving up all other questions and
 testing j alone. The extra preferred point does not make all
 possible prespecified points free.
+
+### Schedule correction
+
+The [first specification](https://github.com/wtnlwtnl/kernsight-repair/commit/db2458d) missed the 13–15
+column case at t = 16 to 18. Checking the analytic cutoffs immediately
+showed a fixed test could reach its chosen point with 12 votes.
+That invalidates the third conjecture for the original schedule.
+The correction above spends 15 of 8,192 leaves for that point.
+The largest new charge in this cell is 289 + 1 + 15 = 305,
+below 2,544,115 / 8,192 on the same scale. This was changed
+before computing the empirical comparison. The recorded image,
+two-stage downstream and nested read rules have fewer columns,
+so this correction is about the general result.
 
 ## Checks and empirical scope
 
