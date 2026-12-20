@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("dbregress_fixture", "--out", root / "dbregress", "--verify"),
         ("bipec_grid_study", "--root", root, "--out", root / "bipec-grid", "--verify"),
         ("dbregress_study", "--out", root / "dbregress", "--verify"),
         ("dbregress_tests", "--out", root / "dbregress", "--verify"),

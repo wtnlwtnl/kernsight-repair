@@ -260,3 +260,145 @@ numbers of each of the transient and persistent parts of
 triggerA-3. These names come from a variable-length allocation
 test. This alone need not mean 46 fewer distinct source assertions.
 We retain the predeclared coverage-change classification.
+
+The test-only module in the historical tree also omits a
+prototype. GCC 14 rejected the implicit declaration of
+`sqlite3ErrStr` at its single use, line 315. A syntax-only
+check with its declaration from the same revision of
+`src/sqliteInt.h` compiled. For the supplementary run,
+compile a two-line wrapper in the fixture target. Require
+that the exact declaration still appears in that header.
+
+~~~c
+const char *sqlite3ErrStr(int);
+#include "src/test_superlock.c"
+~~~
+
+This is an additional build accommodation after the failed link,
+not part of the initial experiment. No diagnostic is suppressed.
+The historical files, TCL inputs and amalgamation hashes must
+stay unchanged.
+
+
+[All three builds](../results/dbregress/fts3-fixture.json)
+completed with identical engine digests to their respective
+timing builds. None finished the test harness successfully.
+The installed version supplies no passing comparator. This is
+still missing evidence. The original table retains the three
+failed builds. Rebuild the separate check with
+`python scripts/dbregress_fixture.py` after the initial Tcl tests
+or verify the records with
+`python scripts/dbregress_fixture.py --out results/dbregress --verify`.
+
+## Outcomes on all twelve cases
+
+We matched each Candidate to the parent in its Fossil manifest.
+There were 36 historical builds and 36 attempted intervention
+builds, including trials of finer partitions. Check [build.json](../results/dbregress/build.json)
+for the diagnostics. Of 72 targets, 62 compiled. Eight cases
+started with multiple units. Only three supported more than one
+independently switchable group. We saw no mismatched result
+checksums or counts on the two original workloads in 5,536
+driver launches. A repeated result on those inputs can still
+hide a semantic change.
+
+In the [timing log](../results/dbregress/study.json), 10 first alarms
+occurred after the switch and two streams were silent. The unchanged
+scalar-subquery control signaled at index 28. Of nine nominations,
+five passed confirmation and all five had assessment support.
+All were singleton actions, identical for all four sets of local
+limits. This set provides **no advantage for conditional rules**.
+Three supported actions were partial by source units (3/3 among
+multi-group cases, 3/12 overall).
+
+The **Check** column shows votes against the required confirmation
+cutoff. Assessment counts use 20 subsequent requests. All vote
+columns apply both local limits. Parent, full reversal and Fixed
+are measured comparisons with the same installed version. These
+columns include the actions of unselected or silent cases. The
+first observation after the transition is number one in the Alarm
+column. Dashes indicate absent alarms or absent proposals.
+
+|Case|Units / groups|Alarm|Proposed group|Check|Held|Parent|Full|Fixed|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Join order|12 / 2|2|2|**13 ≥ 12**|17|16|14|15|
+|ORDER BY LIMIT|5 / 1|2|1|**24 ≥ 18**|19|18|19|20|
+|View coroutine|3 / 1|–|–|–|–|6|5|5|
+|JSON snippet|4 / 1|–|–|–|–|5|6|5|
+|Covering index|7 / 1|3|1|10 < 18|7|12|7|4|
+|FTS3|1 / 1|2|–|–|–|8|7|7|
+|Scalar subquery|1 / 1|1|1|16 < 18|19|12|19|17|
+|File size hint|1 / 1|2|1|12 < 18|1|0|1|1|
+|MIN/MAX|2 / 2|2|1|**15 ≥ 12**|19|18|17|19|
+|Pushdown|5 / 1|2|1|13 < 18|11|14|11|9|
+|LEFT JOIN|1 / 1|2|1|**21 ≥ 18**|19|19|19|17|
+|In-memory insert|3 / 3|4|1|**25 ≥ 18**|14|14|17|19|
+
+The scalar-subquery and pushdown proposals crossed the majority
+on assessment after falling short in confirmation. Neither becomes
+an issued repair. Both also have adverse or incomplete functional
+evidence. A large primary-workload speed ratio can coexist with
+little change on the negative control or a poor showing against
+the absolute limits. The next table takes medians **after**
+dividing Candidate time by alternative time in each matched
+request. A value above one favors the alternative.
+
+|Case|Proposed primary|Proposed control|Fixed primary|Fixed control|
+|---|---:|---:|---:|---:|
+|Join order|2,118.13|1.07|2,230.70|0.96|
+|ORDER BY LIMIT|731.96|1.02|730.64|1.04|
+|View coroutine|–|–|1.12|0.98|
+|JSON snippet|–|–|1.13|1.17|
+|Covering index|1.28|0.97|1.12|0.98|
+|FTS3|–|–|2.16|1.01|
+|Scalar subquery|304.35|1.00|277.48|1.07|
+|File size hint|11.47|1.07|8.12|1.09|
+|MIN/MAX|2,105.60|1.02|2,233.16|1.07|
+|Pushdown|719.88|1.03|739.22|1.03|
+|LEFT JOIN|600.55|1.00|628.81|1.04|
+|In-memory insert|1.71|0.97|1.77|1.11|
+
+### Source scope and behavior
+
+A line count exaggerates the evidence for partial rollback.
+Run the C preprocessor in preprocessed-input mode with comments
+and line markers removed and definitions retained. The three
+partial interventions give [two code differences](../results/dbregress/scope.json).
+The in-memory proposal keeps only comment edits in pcache.c and
+pcache.h. Undoing the pcache.h change in addition to pager.c
+produces the same executable. The full reversal has a different
+binary digest, so the source check implies no binary identity.
+Join order restores the latter six of twelve diff groups in where.c.
+MIN/MAX restores select.c while leaving where.c.
+
+Combine [independent query answers](sql-behavior.md) with the
+changed test files in [decisions.json](../results/dbregress/decisions.json).
+MIN/MAX and LEFT JOIN introduce incorrect results. Join order
+retains existing differences and changes test coverage. In-memory
+insert passes its 16 checks but has no changed upstream test file.
+Only ORDER BY LIMIT passed both checks. It restores all selected
+engine changes. Thus **zero** proposals have both kinds of support
+and keep a non-comment engine change. We cannot infer safety of
+a source reversal from a timer, even after confirming both local
+limits on an independent assessment batch.
+
+### Reproduce the additional checks
+
+Run after the setup, timing and changed-test steps above.
+
+~~~sh
+python scripts/dbregress_scope.py
+python scripts/dbregress_behavior.py
+python scripts/dbregress_examples.py
+python scripts/dbregress_decisions.py
+python scripts/scale_study.py --root runs --panel dbregress
+python scripts/scale_study.py --root runs --panel dbregress --parts
+~~~
+
+The [scale replay](scale.md) treats the alarm, minimum saving and
+absolute limits separately. See [the run ledger](../results/extra-cpu.jsonl)
+for elapsed times and the initial failed source audit. The build,
+timing sweep and first full Tcl run took 2,910, 2,826 and 1,900
+seconds respectively on the shared machine. Process resource
+counters can omit sandboxed descendants.
+
