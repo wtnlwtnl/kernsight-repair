@@ -111,3 +111,90 @@ its own unmodified, introducing revision. On the originally
 changed join2.test use the full file. The new panel deliberately
 broadens this coverage.
 
+
+## Frozen timing challenge after the original experiments
+
+At this point we have specified G and begun compilation. We know
+the previous workloads, all of the historical timing and behavioral
+outcomes, and the database sizes below. We have not launched G or
+timed the new workloads on any historical build. Freeze a single
+conjunction before inspecting the new results. Never silently
+replace a failed contrast with another.
+
+### Work
+
+One request consists of two operations in separate processes,
+each with its own setup. Exclude setup time, retaining the
+original C driver's planning, execution and checksum cost. Use
+a single assigned CPU. Match the data, order of operations and
+repeat counts across versions within a request. Generate new
+data from separate deterministic seeds for every confirmation
+and assessment request. Shuffle version order within request.
+The two operations are synthetic combinations. Their sum is
+a policy choice, not an observed application trace.
+
+* **MIN/MAX**. Operation Q is a join over 16,384 to 32,767
+  events and four categories. Exclude two category names as
+  in the reported regression. Vary the phase and direction
+  of the assignment to categories. Operation P is a grouped
+  IN lookup on a covering index (group, value), with 16 groups
+  and four selected groups. Vary the selected keys and values.
+  Choose MIN or MAX per request. Use 80 iterations for both
+  operations. Require exact expected integers. The new operation
+  specifically measures a benefit the change intended to add.
+* **LEFT JOIN**. Q uses a rowid-primary-key view and P uses the
+  underlying table with the same join predicate. Vary a sequence
+  of 750 to 1,249 keys, including gaps and offsets, filtering
+  out one residue class from the right side. Read the last five
+  rows, in explicit left-key order, 30 times. The unfiltered
+  original query in the earlier experiment lacked this order
+  clause. Verify every returned integer and null.
+
+### Decisions
+
+Use the installed program C and its actual parent H as live
+comparators on every request to account for workload size. This
+differs from the original fixed reference. The job must save
+**strictly** over 20% relative to C and consume at most 1.5
+times H's total. Require Q within 1.5 times H's Q as well.
+Call this the recovery goal. For the **retention** goal also
+require P within 1.5 times C's P. These local budgets intentionally
+use different revisions. An edit can meet the first goal yet
+erase a benefit. Do not use the sum of these two local limits
+as the total. All comparisons use matched integers.
+
+* With the reproduced A counterexample fixed, test the following
+  four claims **together** on MIN/MAX. B misses recovery. AB meets
+  recovery. AB misses P. G meets retention. Thus under these
+  criteria the pair can be necessary for recovery among rollbacks
+  while no pure rollback meets retention. Output mismatches do
+  not give evidence for timing misses. Use valid responses of all
+  required builds. Missing responses bar the timing conclusion.
+  Make no claim that G is unique.
+* On LEFT JOIN, A is the only nonempty rollback and has a
+  deterministic counterexample. Test that G meets retention.
+* Run 16 fresh matched confirmation requests and 20 further
+  assessment requests with the **same** version sets. MIN/MAX
+  uses H, C, B, AB, G (80 confirmation executions). LEFT JOIN
+  uses H, C, G (48). A and Fixed already have separate functional
+  checks. Do not measure them in these blocks. The costs exclude
+  the earlier studies, builds, functional probes and assessment.
+  There is no selection pilot or repeat attempt.
+* Require at least 12 of 16 votes for **every** condition in a
+  case and at least 11 of 20 for independent assessment support.
+  Count the conjunction at each phase and show every marginal
+  vote count even if it fails. A single false marginal majority
+  suffices to invalidate that case's conjunction. With i.i.d.
+  requests its probability of passing confirmation is at most
+  2517/65536 (the upper tail from 12). This is per case, not
+  simultaneous across cases. We do not assume those conditions
+  hold on the shared machine. Also report the intersection
+  count across conditions on the same rows. It need not reach
+  either cutoff. No inference about joint probability follows
+  from separate majorities.
+* Repeat as a descriptive check with virtual-machine step
+  counts in place of elapsed time wherever available. Do not
+  use it to promote or substitute for a failed timing result.
+  Report per-stage medians, paired ratios, discrepancies and
+  the complete upstream and generated test results separately.
+
