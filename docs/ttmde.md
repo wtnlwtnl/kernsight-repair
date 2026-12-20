@@ -139,3 +139,112 @@ the 13- and 16-row cutoffs without reassigning those horizons to
 the single-candidate application. For the repair rule the same
 first-false-level argument applies separately to the chosen
 schedule and cutoff. It does not cover trying multiple schedules.
+
+## Results
+
+### Reconstruction
+
+All 3,060 published parameter rows were recovered. The project
+indexes point to 1,371 distinct file pairs. The first pass stopped
+on an empty baseline. That pair has no published row. Record it
+in the [inventory](../results/ttmde/input.json) and keep 1,370
+paired files. The raw directory has 102 unindexed mutant files
+and 103 unindexed baseline files, 57 and 27 of which are empty.
+No such file is a new test. The counts below concern votes at
+matched positions in separately launched JVMs.
+
+At the primary threshold 857 of the 3,060 tables have more than
+125 votes. The published MAR1 comparison signals on 850 of them
+and on 339 of the other 2,203. At 5% saving, 970 qualify and
+MAR1 signals on 948 of those plus 241 of the remaining 2,090.
+The original comparison uses the authors' stopping procedure,
+not the last 50 positions alone. Neither discrepancy measures a
+false detection or a missed repair.
+
+### Same marginal probability, different error
+
+On each null table we computed the exact chance of a false
+return. The two central pairs of columns count tables exceeding
+0.05. The last pair is the average probability of a return on
+positive tables using the chunk-specific cutoff, with each table
+weighted equally. There is no qualifying cutoff for one or two
+starts. An unavailable procedure abstains on every table.
+
+| Chunk | Starts | Cutoff | 18 votes at 20% | 18 votes at 5% | 21 votes at 20% | 21 votes at 5% | Adjusted return at 20% | Adjusted return at 5% |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 26 | 18 | 0 | 0 | 0 | 0 | 99.45% | 95.45% |
+| 2 | 13 | 21 | 0 | 6 | 0 | 0 | 99.11% | 93.22% |
+| 3 | 9 | 22 | 2 | 12 | 0 | 0 | 99.06% | 92.74% |
+| 4 | 7 | 23 | 10 | 41 | 0 | 0 | 98.95% | 92.14% |
+| 5 | 6 | 24 | 12 | 52 | 0 | 3 | 98.87% | 91.83% |
+| 6 | 5 | 26 | 14 | 58 | 0 | 4 | 98.49% | 90.77% |
+| 13 | 2 | – | 17 | 100 | 14 | 66 | 0% | 0% |
+| 26 | 1 | – | 51 | 234 | 45 | 178 | 0% | 0% |
+
+At length 26, for g = 20%, the worst rate under the original
+18 votes is 40%. Across all null tables the mean is just 0.529%.
+The 51 above 5% involve 28 of the 75 mutation labels represented
+among the nulls. The [alternating-position test](carryover.md)
+still exceeds 5% on 45. One fork can correlate many same-parity
+positions. The chunk-specific tests never exceed 5% on a null
+table in any of the six settings.
+
+In Eclipse Collections' `CountTest.serial_lazy_jdk` at
+`megamorphicWarmupLevel=3`, paired with the mutation at
+`AbstractRichIterable.count_463`, the five counts are
+**0, 0, 0, 50 and 50**. This example was selected after inspecting
+the maximum risk. Starting in either of the last two forks makes
+all 26 votes favorable, although a uniform position succeeds
+only 40% of the time. One cannot tell from ordinal alignment
+whether this reflects different physical environments, optimization
+by the JVM or another cause.
+
+| Source | Null tables at 20% | Above 5% | Affected mutants | Null tables at 5% | Above 5% | Affected mutants |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eclipse Collections | 1,219 | 25 | 9 | 1,185 | 140 | 21 |
+| RxJava | 625 | 14 | 7 | 549 | 43 | 10 |
+| Zipkin | 359 | 12 | 12 | 356 | 51 | 20 |
+
+Sensitivity to alignment and warmup was smaller than sensitivity
+to the saving. At 20% the contiguous procedure exceeded 5% on
+52 of 2,205 null tables retaining all iterations and 55 of 2,204
+after rotation. At 5% those counts were 245 of 2,094 and 246 of
+2,093. The calibrated procedures protect this sealed-roster target
+at the price of fewer reports. They do not calibrate the original
+TT-MDE procedure.
+
+### How concentrated is the utility?
+
+Of 857 positive tables at 20%, 852 are from RxJava. The 32
+mutation labels contributing positives include three accounting
+for 281, 133 and 116 tables. First averaging the positive-table
+probabilities within mutation, then giving each mutation equal
+weight, changes the estimated return at the adjusted thresholds
+from 99.45% to **88.27%** for 26 starts and from 98.49% to
+**83.76%** for five starts. At 5% saving the corresponding estimates
+are **76.29%** and **58.08%** after giving equal weight to each
+mutation represented among the positives. Counts of parameters
+alone overstate how broadly the schedule works in this archive.
+
+## Reproduction
+
+See [attribution and license](../results/ttmde/NOTICE.md). The
+[derived tables](../results/ttmde) retain lists of votes per fork
+in hexadecimal, least significant bit first. A return count in
+`paths.json.gz` uses denominator N raised to the number of starts,
+with N the number of eligible positions. The [analysis](../scripts/ttmde_study.py)
+rechecks the maximizing conditional law by propagating probabilities
+forward. Run offline with the project environment.
+
+~~~sh
+python scripts/ttmde_study.py --out results/ttmde --verify
+python -m pytest tests/test_starts.py tests/test_ttmde.py
+~~~
+
+For a separate audit from the 273 MB archive, add the next command.
+Omit `--out` and `--verify` on the data and study commands for a
+fresh calculation under `runs/ttmde`.
+
+~~~sh
+python scripts/ttmde_data.py --fetch --out results/ttmde --verify
+~~~

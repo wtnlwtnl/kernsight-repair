@@ -1,0 +1,49 @@
+{
+  "archive": "6a4bdfb393ca563f57184630ae66ac88320e0607c3dac2c918d0ac2b9c30170d",
+  "csv_sha256": "2a45d7e274b9529546a84e352f15edc280de54ec01a296b28c9a10f9e4cd2687",
+  "doi": "10.5281/zenodo.21760554",
+  "included": {
+    "eclipse-collections": 1222,
+    "rxjava": 1477,
+    "zipkin": 361
+  },
+  "mutants": 81,
+  "n": 3060,
+  "omissions": [
+    [
+      304,
+      -1,
+      "empty baseline"
+    ]
+  ],
+  "projects": {
+    "eclipse-collections": {
+      "branches": 26,
+      "empty_unindexed_baseline": 26,
+      "empty_unindexed_mutant": 31,
+      "index_sha256": "16a1603fa6cc4925c94e7769a7ae18a295ca17120aa803c68b2ac080cb8cf275",
+      "indexed_pairs": 626,
+      "unindexed_baseline_files": 76,
+      "unindexed_mutant_files": 76
+    },
+    "rxjava": {
+      "branches": 28,
+      "empty_unindexed_baseline": 1,
+      "empty_unindexed_mutant": 26,
+      "index_sha256": "1b006625ba490d1f3d02cdfe8dcecae2c0ac0b92d8271c71ac3b85cefe247212",
+      "indexed_pairs": 384,
+      "unindexed_baseline_files": 27,
+      "unindexed_mutant_files": 26
+    },
+    "zipkin": {
+      "branches": 27,
+      "empty_unindexed_baseline": 0,
+      "empty_unindexed_mutant": 0,
+      "index_sha256": "8be2ae472027d2d6c1b2853ea4bdd2023b4a53e1d99cdfcf0b05bb76e7a3d42d",
+      "indexed_pairs": 361,
+      "unindexed_baseline_files": 0,
+      "unindexed_mutant_files": 0
+    }
+  },
+  "source": "results/mde-reproduce/rq3/case.mar1.delta0-0.001.delta-0.05.flat-0.01.all.csv"
+}
