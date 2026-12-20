@@ -122,7 +122,7 @@ all six periods, even when two procedures proposed the same mapping.
 |Procedure|Anchor|Complete|Supported|At five points|At own end|Calls|Confirmation s|
 |---|---:|---:|---:|---:|---:|---:|---:|
 |Rule|62|58|53|42|47|5,471|12.66|
-|Repeat|60|57|53|47|43|5,434|12.72|
+|Repeat|60|57|53|47|43|5,434|12.71|
 |Fixed|60|38|35|34|32|5,313|12.46|
 |Switch|58|52|48|40|39|5,348|12.69|
 |Required|59|55|51|46|43|5,585|13.71|
