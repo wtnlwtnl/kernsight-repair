@@ -402,6 +402,7 @@ def main():
             "--verify",
         ),
         ("split_study", "--root", root, "--out", root / "split", "--verify"),
+        ("window_votes", "--root", root, "--out", root / "window-votes", "--verify"),
         ("consistency", "--root", root, "--verify"),
         ("alarm_rules", "--root", root, "--out", root / "alarm-rules", "--verify"),
         ("range_example", "--root", root, "--verify"),
