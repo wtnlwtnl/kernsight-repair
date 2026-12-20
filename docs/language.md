@@ -168,3 +168,27 @@ deduplicate paths or contents across packages. The workload manifest
 uses the raw distribution filename as the single member name in the
 whole and chunked transport trials. Original package code is never run.
 
+
+### Building and reading
+
+Use a Debian 13 x86-64 system with GCC, development files for
+OpenSSL and zlib, make and bubblewrap. Build with the pinned private
+headers and the installed shared libraries. The helper binds an
+unprivileged private root. It also checks that the resolved runtime
+and native modules belong to the chosen build. No local installation
+or profile-guided optimization is used.
+
+~~~sh
+taskset -c 0 python scripts/language_build.py
+~~~
+
+[The timing worker](../scripts/language_child.py) starts with ready
+input buffers. Times include opening and walking the tar stream,
+materializing each file's bytes (including joining any chunks), and
+closing. Check the digest after stopping the clock. The worker never
+interprets the paths as filesystem names. Before timings, current
+runtime checks on a small generated regular file validate both
+transport encodings and both read granularities against a separate
+reader. The arithmetic example checks all seven arguments before
+and after the timed calls.
+

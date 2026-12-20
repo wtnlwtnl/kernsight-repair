@@ -66,3 +66,35 @@ def test_fixed_manifest(mod):
     assert (
         sum(r["bytes"] <= mod.MAX_MEMBER for r in rows.values() if r["category"] == "project") == 10
     )
+
+
+@pytest.mark.parametrize("chunks", [False, True])
+@pytest.mark.parametrize("compressed", [False, True])
+def test_alternate_readings(mod, compressed, chunks):
+    import tarfile
+
+    child = importlib.import_module("language_child")
+    raw, gz = mod.transfer("example.tar.gz", bytes(range(251)) * 733)
+    ref = mod.inspect(raw)
+    run = child.consume(tarfile, gz if compressed else raw, compressed, chunks)
+    assert run["ns"] > 0 and run["count"] == 1 and run["digest"] == ref["digest"]
+
+
+def test_non_pgo_and_isolation(mod):
+    build = importlib.import_module("language_build")
+    assert "--enable-optimizations" not in build.commands()[0]
+    cmd, env = build.runtime(Path("/private/py"), Path("/private/tar"))
+    assert "--unshare-all" in cmd and "--bind" not in cmd
+    assert env["PYTHONPATH"] == "/module" and "PYTHONHOME" not in env
+
+
+def test_reading_order_and_size(mod, monkeypatch):
+    import tarfile
+
+    child = importlib.import_module("language_child")
+    with pytest.raises(ValueError, match="stage order"):
+        child.trial("package", [0, 0])
+    stream, _ = mod.transfer("input", b"1234")
+    monkeypatch.setattr(child, "MEMBER", 3)
+    with pytest.raises(ValueError, match="Invalid size"):
+        child.consume(tarfile, stream, False, True)
