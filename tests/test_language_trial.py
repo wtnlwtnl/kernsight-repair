@@ -135,3 +135,28 @@ def test_changed_observation_does_not_vote(mod):
     assert out["issued"] and not out["supported"]
     assert out["invalid_outputs"] == 20
     assert out["assessment"]["7"] == {"pairs": 0}
+
+
+def test_upstream_harness_and_origin(mod):
+    _, doc = mod
+    tests = importlib.import_module("language_tests")
+    assert len(list(tests.commands(doc))) == 13
+    prior = "CHECKED_MODULE ctypes\ntest_a (api.A) ... ok\ntest_b (api.B) ... skipped 'why'\nRan 2 tests in 0.23s\nOK (skipped=1)\n"
+
+    def classify(log, code=0):
+        return tests.analyze("test_ctypes", "ctypes", {"log": log, "code": code})
+
+    row = classify(prior)
+    assert row["status"] == "passed" and row["explicit_passes"] == 1 and row["skipped_lines"] == 1
+    assert tests.compare(row, row)["status"] == "preserved"
+    assert (
+        tests.compare(row, classify(prior.replace("test_a", "test_c")))["status"]
+        == "coverage-change"
+    )
+    assert classify(prior.replace("ctypes", "altered"))["status"] == "incomplete"
+    assert classify(prior, None)["status"] == "timeout"
+    after = classify(prior + "\nFAIL: test_b (api.B)\n", 1)
+    assert tests.compare(row, after) == {
+        "status": "new-failure",
+        "new_failures": ["test_b (api.B)"],
+    }

@@ -221,3 +221,21 @@ python -m pytest tests/test_language_data.py tests/test_language_trial.py
 To continue after external interruption, keep the previous runtime
 and CPU affinity, and add `--resume` only to the trial command.
 
+
+### Test accounting
+
+For the upstream suites, invoke the source tree's `test` module
+in verbose mode for one suite at a time with the correct library
+already checked in the process. Use a 600-second limit on each
+suite. Keep the exit code and complete combined output. Compare
+mask identities to the parent tarfile module, the early C edit
+to the introducing revision, and the eventual merge to its own
+parent. Track explicit success lines separately from the unittest
+summary, the latter including skips. Keep baseline errors, a
+changed pass set, incomplete execution and a new failure distinct.
+No tests are included in timing scores.
+
+~~~sh
+taskset -c 0 python scripts/language_tests.py
+~~~
+
