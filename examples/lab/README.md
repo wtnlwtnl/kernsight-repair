@@ -133,3 +133,32 @@ python -I -S kernsight-lab.zip receipt limits.json --radius-bp 500 --protect ret
 `steps_and_votes` 中每一对数值给出步长和票数门槛。
 例如 [500, 20] 表示在 500 的正整数倍上需要 20 票。
 `--opposite` 仍只适用于半径为零的请求。原有 `serial` 记录保留原有范围。
+
+### 已经知道一个关键容差时
+
+例如团队想知道节省要求在 15% 到 25% 之间变化时能否保留同一套建议，
+还想在实验后查其他范围。把关键容差在启动前记入同一次实验。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial-priority --priority-bp 500 --save chosen.json
+python -I -S kernsight-lab.zip receipt chosen.json --radius-bp 500 --protect returns --explain
+python -I -S kernsight-lab.zip receipt chosen.json --radius-bp 250 --protect none
+~~~
+
+`--priority-bp` 接受 1 到 2000 的整数，仅在实验开始时设置一次。
+`--radius-bp` 则查询已经取得的范围。前者不保证一定能回答后者。
+若进入确认，`priority_votes` 是关键点需要的联合票数。
+初始要求通过后，`priority_hits` 是实际联合票数，
+`grid_radius_bp` 是不使用关键点时原本可覆盖的范围。
+`scope.radius_bp` 给出最终可查询的最大半径，仍需通过输出检查。
+基础程序和关键点程序使用相同执行次数。记录能检查步骤与计算是否一致，
+不能证明实验者事先做过承诺。请保留未编辑的原始记录。
+不要根据结果选择另一个关键点，或反复拿多个结果挑选最宽者。
+
+The preferred radius must be set once before observing the run.
+The grid and the extra check share the same rows. A new question
+can use any smaller radius within the reported interval. Replay
+does not let you select another preference or establish when the
+file was written. An opposite-order assertion is available only
+at radius zero.
+

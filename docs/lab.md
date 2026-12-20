@@ -12,11 +12,11 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save my-lab.json
 python -I -S kernsight-lab.zip receipt my-lab.json --protect none
 ~~~
 
-这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查七种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查八种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
 
 ## 担心先后顺序影响耗时，或者需要改阈值
 
-`serial` 逐次随机安排参考版本和待测版本的位置，确认时也随机选择正序或倒序。要在计时后查询不同节省要求和时限，需在**执行前**选择 `serial-range`。
+`serial` 逐次随机安排参考版本和待测版本的位置，确认时也随机选择正序或倒序。要在计时后查询不同节省要求和时限，在**执行前**选择 `serial-range` 或 `serial-priority`。
 
 ~~~sh
 python -I -S kernsight-lab.zip lab --detector serial-range --save timing.json
@@ -24,6 +24,15 @@ python -I -S kernsight-lab.zip receipt timing.json --protect returns --radius-bp
 ~~~
 
 第二条命令查询节省要求在 15% 至 25%、各时限为参考时间的 1.45 至 1.55 倍时，是否仍有建议。程序可能因没有告警、试跑失败、确认票数或范围不够等原因返回空结果。正半径要求同一请求同时满足全部比较。见[适用条件](serial.md)、[范围证明](order-range-proof.md)和[操作说明](../examples/lab/README.md)。这项检查只针对本次实验实际走到的各个时刻，不能保证下一台机器或未来流量的性能。
+
+若有一个特别重要的数值，也希望保留对整个区间的查询，可以用同样的执行预算提前指定它。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial-priority --priority-bp 500 --save offer.json
+python -I -S kernsight-lab.zip receipt offer.json --protect returns --radius-bp 500 --explain
+~~~
+
+`--priority-bp` 只允许在开始时填一次。取值为 1 到 2,000 的整数。它可能在原有范围外再支持这一个关键点及更小半径，也可能没有增益。实验后可换查询半径和步骤组合。改变偏好重新分析会破坏保证。阶段计时、阈值和行为检查共同决定是否给出建议。可读[票数依据](priority-proof.md)和[两轮图像结果](priority-results.md)。[可执行示例](../tests/test_serial_lab.py)在同一组受控响应上展示了原本只覆盖 100 个基点、预选后可覆盖 500 个基点、行为失败则不发出建议的三种情况。
 
 ## 先查一份保存的记录
 

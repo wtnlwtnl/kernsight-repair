@@ -22,7 +22,8 @@ WARM = 16
 VERSION = "named-rollbacks-1"
 ORDERED_VERSION = "named-rollbacks-ordered-1"
 SERIAL_VERSION = "named-rollbacks-serial-1"
-REVERSALS = ("serial", "serial-range")
+RANGE_MODES = ("serial-range", "serial-priority")
+REVERSALS = ("serial", *RANGE_MODES)
 PAIRED = ("paired", *REVERSALS)
 Edits = frozenset[str]
 
@@ -242,6 +243,7 @@ def run(
     seed: int,
     prune: bool = False,
     detector: str = "two",
+    priority_bp: int | None = None,
     ordered: bool = False,
     available: Callable[[], bool] | None = None,
 ) -> dict:
@@ -259,7 +261,10 @@ def run(
     Its timing target only concerns the histories actually reached.
     Use serial-range to add a box of numerical requirements using
     joint votes at positive radii. The opposite target stays at zero.
-    No stream can be restarted to extend an error bound.
+    For serial-priority, commit one preferred radius in 1..2000 via
+    priority_bp on entry. This preserves the ordinary serial-range
+    decision and can widen it. No stream can be restarted to
+    extend an error bound.
     """
     return _conduct(
         layout,
@@ -269,6 +274,7 @@ def run(
         seed=seed,
         prune=prune,
         detector=detector,
+        priority_bp=priority_bp,
         ordered=ordered,
         available=available,
         replay_bits=None,
@@ -276,12 +282,30 @@ def run(
 
 
 def _conduct(
-    layout, history, execute, validate, *, seed, prune, detector, ordered, available, replay_bits
+    layout,
+    history,
+    execute,
+    validate,
+    *,
+    seed,
+    prune,
+    detector,
+    priority_bp,
+    ordered,
+    available,
+    replay_bits,
 ):
     if type(seed) is not int or seed < 0 or type(prune) is not bool:
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
     if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
         raise ValueError("Ordered answers require at most eight stages and no pruning")
+    preference = None
+    if detector == "serial-priority":
+        from .priority import Priority
+
+        preference = Priority(priority_bp)
+    elif priority_bp is not None:
+        raise ValueError("A priority requires detector serial-priority")
     flip = detector in REVERSALS
     if flip:
         from . import order_rule, serial
@@ -314,6 +338,8 @@ def _conduct(
     }
     if detector != "two":
         result["detector"] = detector
+    if preference:
+        result["priority_bp"] = preference.radius_bp
     if flip:
         result["order_bits"] = []
     if detector in PAIRED:
@@ -394,6 +420,9 @@ def _conduct(
         "maximum_executions": plan.cost,
     }
     if flip:
+        if preference:
+            # Preserve the commitment in the design, even when no report passes.
+            result["pilot"]["priority_bp"] = preference.radius_bp
         rows = [block(plan.arms, reverse=True) for _ in range(plan.design.n)]
         proof = serial.confirm(plan, t, rows, dict.fromkeys(plan.arms, True), assignments)
         result["reversal"] = {
@@ -403,6 +432,8 @@ def _conduct(
             "minimum_with_validity": proof.minimum,
             "outputs_valid": proof.valid,
         }
+        if preference:
+            result["reversal"]["priority_votes"] = preference.cutoff(t, proof.design.columns)
         level = 1 if proof.level else -1
     elif sequence:
         result["sequence"] = {
@@ -446,12 +477,22 @@ def _conduct(
     if flip:
         checked = dict.fromkeys(plan.arms, False) | guard
         radius = 0
-        if detector == "serial-range":
+        if detector in RANGE_MODES:
             from . import order_range
 
-            expanded = order_range.confirm(plan, t, rows, checked, assignments)
+            confirm_range = preference.confirm if preference else order_range.confirm
+            expanded = confirm_range(plan, t, rows, checked, assignments)
             proof = expanded.nominal
             radius = expanded.radius_bp
+            if preference:
+                result["reversal"]["priority_hits"] = sum(
+                    score >= preference.radius_bp for score in expanded.scores
+                )
+                result["reversal"]["grid_radius_bp"] = (
+                    order_range.endpoint(expanded.scores, order_range.grid(t, proof.design.columns))
+                    if proof.level
+                    else 0
+                )
             result["reversal"]["joint_scores_bp"] = list(expanded.scores)
             result["reversal"]["steps_and_votes"] = [
                 list(x) for x in order_range.grid(t, proof.design.columns)
@@ -467,7 +508,7 @@ def _conduct(
             "unobserved_orders": proof.level == 2,
             "radius_bp": radius,
         }
-        if detector == "serial-range":
+        if detector in RANGE_MODES:
             result["scope"]["positive_radius"] = "joint_order_average"
             result["scope"]["unobserved_only_at_nominal"] = True
         return {**result, "status": "complete"}
@@ -534,6 +575,7 @@ def replay(receipt):
             seed=receipt["seed"],
             prune=receipt["prune"],
             detector=receipt.get("detector", "two"),
+            priority_bp=receipt.get("priority_bp"),
             ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
             replay_bits=iter(receipt.get("order_bits", [])),

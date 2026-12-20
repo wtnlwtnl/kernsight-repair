@@ -31,6 +31,7 @@ MODULES = (
     "ordering",
     "pairing",
     "pilot",
+    "priority",
     "ranges",
     "rank_alarm",
     "resources",
@@ -110,12 +111,14 @@ def check(src, *, live=False):
                 ("--prune", "paired"),
                 ("--opposite", "serial"),
                 ("--radius-bp", "serial-range"),
+                ("--radius-bp", "serial-priority"),
             ):
                 path = mode[2:] + detector + ".json"
                 first = invoke(
                     "lab",
                     mode,
                     *(["500"] if mode == "--radius-bp" else []),
+                    *(["--priority-bp", "500"] if detector == "serial-priority" else []),
                     "--detector",
                     detector,
                     "--save",
@@ -129,12 +132,16 @@ def check(src, *, live=False):
                     "--protect",
                     "returns",
                     *(["--opposite"] if detector == "serial" else []),
-                    *(["--radius-bp", "500"] if detector == "serial-range" else []),
+                    *(["--radius-bp", "500"] if mode == "--radius-bp" else []),
                 )
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
-                if detector in ("paired", "serial", "serial-range"):
+                if detector == "serial-priority" and not (
+                    first["priority_bp"] == replay["priority_bp"] == 500
+                ):
+                    raise ValueError("Changed priority")
+                if detector in ("paired", "serial", "serial-range", "serial-priority"):
                     for field in (
                         "monitoring_executions",
                         "required_votes",

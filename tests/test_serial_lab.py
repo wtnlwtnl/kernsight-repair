@@ -158,3 +158,113 @@ def test_expansion_with_behavior_veto():
     assert record["status"] == "behavior_rejected" and record["level"] == -1
     assert e.recommend(record, ["first"]) is None
     assert e.recommend(record, ["first"], radius_bp=5) is None
+
+
+def preferred(radius=500, *, soft=2, bad=False, veto=False):
+    tickets = {}
+
+    def observe(key, edits):
+        i = tickets.setdefault(key, len(tickets))
+        # Three pilot requests. On some later rows AB meets the initial
+        # deadlines, but its margin on the first stage is just one point.
+        if i in range(3, 3 + soft) and edits == {"a", "b"}:
+            return e.Measurement((149, 100, 70), not bad)
+        return measured(key, edits)
+
+    return e.run(
+        LAYOUT,
+        history(8),
+        observe,
+        lambda edits: {"ok": not veto or edits != {"a"}},
+        seed=4099,
+        detector="serial-priority" if radius is not None else "serial-range",
+        priority_bp=radius,
+    )
+
+
+def test_preferred_point_and_grid_share_a_trial(monkeypatch):
+    from kernsight import explain
+
+    monkeypatch.setattr(order_rule.secrets, "randbits", lambda _: 0)
+    new = preferred()
+    old = preferred(None)
+    assert old["requests"] == new["requests"]
+    assert old["checks"] == new["checks"]
+    assert old["scope"]["radius_bp"] == new["reversal"]["grid_radius_bp"] == 100
+    assert new["priority_bp"] == new["pilot"]["priority_bp"] == 500
+    assert new["reversal"]["priority_hits"] == new["reversal"]["priority_votes"] == 11
+    assert new["scope"]["radius_bp"] == 500
+    assert new["observed"] == old["observed"] == 73
+    for r in (0, 1, 100, 101, 499, 500):
+        assert e.recommend(new, [], radius_bp=r) == ("a",)
+        assert e.recommend(new, ["second"], radius_bp=r) == ("a", "b")
+    assert e.recommend(new, ["second"], radius_bp=501) is None
+    assert e.recommend(new, [], opposite=True) == ("a",)
+    assert explain.receipt(new, ["second"], radius_bp=500)["case"] == "two_edits"
+    with pytest.raises(ValueError):
+        e.recommend(new, [], radius_bp=1, opposite=True)
+    for path, field in [
+        (None, "priority_bp"),
+        ("pilot", "priority_bp"),
+        ("reversal", "priority_hits"),
+        ("reversal", "priority_votes"),
+        ("reversal", "grid_radius_bp"),
+        ("scope", "radius_bp"),
+    ]:
+        mutated = json.loads(json.dumps(new))
+        target = mutated[path] if path else mutated
+        target[field] -= 1
+        with pytest.raises(ValueError):
+            e.replay(mutated)
+
+
+def test_priority_never_removes_a_grid_answer_or_overrides_a_veto():
+    assert preferred(1)["scope"]["radius_bp"] == 100
+    assert preferred(2000)["scope"]["radius_bp"] == 100
+    assert preferred(500, soft=3)["scope"]["radius_bp"] == 100
+    for item in (preferred(bad=True), preferred(veto=True)):
+        assert item["priority_bp"] == 500
+        assert item["scope"] is None
+        assert e.recommend(item, [], radius_bp=500) is None
+    assert preferred(soft=0)["scope"]["radius_bp"] == 999
+
+
+@pytest.mark.parametrize("bp", [True, 0, -1, 2001, 1.0, "200", None])
+def test_preference_validated_before_first_request(bp):
+    def never():
+        raise AssertionError("The monitor must not start")
+        yield
+
+    with pytest.raises(ValueError, match="radius"):
+        e.run(LAYOUT, never(), None, None, seed=3, detector="serial-priority", priority_bp=bp)
+    if bp is not None:
+        with pytest.raises(ValueError, match="requires"):
+            e.run(LAYOUT, never(), None, None, seed=3, detector="serial-range", priority_bp=bp)
+
+
+def test_no_alarm_keeps_the_original_preference():
+    item = e.run(
+        LAYOUT,
+        [BASE.durations_ns] * 16,
+        None,
+        None,
+        seed=3,
+        detector="serial-priority",
+        priority_bp=89,
+    )
+    assert item["status"] == "no_alarm" and item["priority_bp"] == 89
+    assert e.recommend(item, [], radius_bp=89) is None
+    assert e.replay(item) == item
+
+
+def test_command_cannot_rechoose_after_confirmation(tmp_path, capsys):
+    from kernsight import local_lab
+
+    path = tmp_path / "frozen.json"
+    path.write_text(json.dumps(preferred()))
+    local_lab.main(["receipt", str(path), "--protect", "second", "--radius-bp", "500", "--explain"])
+    reply = json.loads(capsys.readouterr().out)
+    assert reply["priority_bp"] == reply["radius_bp"] == 500
+    assert reply["suggested_edits"] == ["a", "b"] and not reply["executed"]
+    with pytest.raises(SystemExit):
+        local_lab.main(["receipt", str(path), "--priority-bp", "510"])

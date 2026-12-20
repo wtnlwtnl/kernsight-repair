@@ -8,13 +8,20 @@ from pathlib import Path
 
 
 def register(commands, *, bundled=False):
+    from .experiment import REVERSALS
+
     p = commands.add_parser("lab", help="try a conditional repair on disposable SQLite snapshots")
     p.add_argument("--seed", type=int, default=4409)
     p.add_argument(
         "--detector",
-        choices=("two", "three", "rank", "paired", "serial", "serial-range"),
+        choices=("two", "three", "rank", "paired", *REVERSALS),
         default="two",
-        help="Paired modes can use random order reversals (serial) and joint ranges (serial-range)",
+        help="Choose paired reversals (serial), ranges (serial-range), or a protected radius (serial-priority)",
+    )
+    p.add_argument(
+        "--priority-bp",
+        type=int,
+        help="Set one preferred radius before any timing (1..2000, serial-priority only)",
     )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
@@ -112,6 +119,7 @@ def execute(args, parser):
                 prune=args.prune,
                 ordered=args.ordered,
                 detector=args.detector,
+                priority_bp=args.priority_bp,
                 opposite=args.opposite,
                 radius_bp=args.radius_bp,
             )
@@ -149,6 +157,8 @@ def execute(args, parser):
                 summary["confirmation_requests"] = data["pilot"]["requests"]
         if "detector" in data:
             summary["detector"] = data["detector"]
+        if "priority_bp" in data:
+            summary["priority_bp"] = data["priority_bp"]
         if data.get("sequence"):
             summary["job_only_fallback"] = data["sequence"]["job_only_fallback"]
             summary["covered_stage_sets"] = data["sequence"]["covered"]

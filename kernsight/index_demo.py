@@ -129,13 +129,16 @@ def demo(
     ordered=False,
     radius_bp=0,
     detector="two",
+    priority_bp=None,
     opposite=False,
 ):
     """Switch a disposable local binding, validate it, and restore before exit."""
     if type(opposite) is not bool or opposite and detector not in experiment.REVERSALS:
         raise ValueError("Opposite-order evidence requires a reversal detector")
     if detector == "serial" and radius_bp:
-        raise ValueError("Choose --detector serial-range before asking for a positive radius")
+        raise ValueError(
+            "Choose --detector serial-range or serial-priority before asking for a positive radius"
+        )
     if opposite and radius_bp:
         raise ValueError("Opposite-order claims apply only at the nominal limits")
     with ExitStack() as stack:
@@ -149,6 +152,7 @@ def demo(
             prune=prune,
             ordered=ordered,
             detector=detector,
+            priority_bp=priority_bp,
             available=lambda: shop.live == NONE,
         )
         edits = experiment.recommend(receipt, goals, radius_bp=radius_bp, opposite=opposite)
