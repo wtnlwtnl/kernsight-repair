@@ -1866,6 +1866,77 @@ def package_limits(out):
     p.save(out, "package-limits")
 
 
+def fresh_signs(out):
+    """A real post hoc delay example and two complete release funnels."""
+    with gzip.open(DATA / "neutral-images/decisions.jsonl.gz", "rt") as f:
+        rows = list(map(json.loads, f))
+    (item,) = [s for s in rows if s["spec"]["index"] == 89 and s["spec"]["load"] == "mixed_sizes"]
+    p = Plate(513, 211)
+    p.text(0, 7, "a   A mixed stream", 9.5, bold=True)
+    p.text(119, 7, "10 unchanged jobs", 8.8, GRAY)
+    s = item["spec"]
+    assert s["m"] == 10 and item["immediate"] == 23
+    assert (
+        not item["procedures"]["binary"]["signal"] and item["procedures"]["revised"]["signal"] == 24
+    )
+    assert item["procedures"]["revised"]["policy"] == [2, 3] * 4
+
+    def point(t):
+        return 86 + (t - 1) * 17.8
+
+    p.line(point(10.5), 2, point(10.5), 83, RUST, 1.0, ls="--")
+    p.text(point(11) - 5, 7, "New release", 9, RUST, bold=True)
+    p.text(point(23), 7, "Cross   Act", 8.6, TEAL, bold=True, align="center")
+    for i, label in enumerate(["Request", "Input", "Pressure", "Run of +"]):
+        p.text(1, 24 + 16 * i, label, 8.7, GRAY)
+    run = 0
+    for t, v in enumerate(item["timing"], 1):
+        x = point(t)
+        p.mid(x, 24, t, 8.5, TEAL if t >= 23 else GRAY, bold=t >= 23)
+        small = t in s["small"]
+        size = 4.8 if small else 9
+        p.box(x - size / 2, 40 - size / 2, size, size, GRAY if small else NAVY)
+        col = {-1: RUST, 0: GRAY, 1: TEAL}[v]
+        p.mid(x, 56, {-1: "−", 0: "·", 1: "+"}[v], 11, col, bold=True)
+        if v < 0:
+            run = 0
+        if v > 0:
+            run += 1
+        if run:
+            if run >= 8:
+                p.box(x - 7, 65, 14, 14, MINT, r=1.4)
+            p.mid(x, 72, run, 9, TEAL if v else GRAY, bold=v == 1)
+    p.line(0, 86, 512, 86, NAVY, 0.75)
+    study = read("neutral-images/study")
+    names = [("binary", "Binary"), ("revised", "Revised"), ("run", "Eight"), ("known", "Known")]
+    for j, (key, title) in enumerate(
+        [("full", "b   Full size"), ("mixed_sizes", "c   Mixed sizes")]
+    ):
+        left = 263 * j
+        p.text(left, 100, title, 9.5, bold=True)
+        for i, (method, name) in enumerate(names):
+            x = left + 83 + 47 * i
+            col = TEAL if method == "revised" else NAVY
+            p.mid(x, 115, name, 8.9, col, bold=True)
+            r = study[key]["mixed"]["procedures"][method]
+            for u, (lab, count) in enumerate(
+                [
+                    ("Timely", r["timely"]),
+                    ("Proposed", r["nominated"]),
+                    ("Issued", r["issued"]),
+                    ("BSDS500", r["tests"]["bsds"]["both"]),
+                    ("Both sets", r["two_sizes"]),
+                ]
+            ):
+                y = 134 + u * 17
+                if not i:
+                    p.text(left + 1, y, lab, 8.9)
+                p.box(x - 21, y - 5.5, 42 * count / 120, 11, MINT if method == "revised" else SOFT)
+                p.mid(x, y, count, 9, col, bold=method == "revised")
+        p.line(left, 123, left + 248, 123, LINE, 0.6)
+    p.save(out, "fresh-signs")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -1898,6 +1969,7 @@ def make(out, *, plots=True):
         quiet(out)
         rationale(out)
         package_limits(out)
+        fresh_signs(out)
 
 
 if __name__ == "__main__":
