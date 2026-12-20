@@ -163,3 +163,38 @@ def test_random_concrete_actions_and_endpoint_equivalence():
                     return False
 
                 assert test.hindsight().feasible == all(feasible(j) for j in range(1 << d))
+
+
+def test_at_equality_six_maxima_and_four_required_deadlines():
+    # Both singletons hit the job on every row and each breaks one different stage.
+    from kernsight import minimal
+
+    def delays(j):
+        return tuple(180 if b == j else 20 for b in range(6))
+
+    rows = [
+        pilot.Block(
+            i,
+            (0, 1, 2, 3),
+            {0: (300,) * 6, 1: delays(i), 2: delays(i + 3), 3: (20,) * 6},
+            dict.fromkeys(range(4), True),
+        )
+        for i in range(3)
+    ]
+    proposal = dd.plan(rows, minimal.Target((150,) * 6, (0, 1)), (0, 1))
+    rule = proposal.rule
+    assert len(rule.cases) == 6
+    assert sorted([c for c, _ in rule.cases]) == [15, 23, 39, 57, 58, 60]
+    panel = dd.Panel(concrete(rule), rows, dict.fromkeys(range(4), True))
+    assert panel.complete(2)
+    required = []
+    for j in range(64):
+        assert (rule.lookup(j) == 3) == ((j & 7).bit_count() >= 2 and (j >> 3).bit_count() >= 2)
+        if rule.lookup(j) == 3:
+            required.append(j)
+            assert panel.hits(3, j) >= 2 and all(panel.misses(a, j) >= 2 for a in (1, 2))
+        else:
+            assert panel.hits(rule.lookup(j), j) >= 2
+    assert min(j.bit_count() for j in required) == 4
+    assert sum(j.bit_count() == 4 for j in required) == 9
+    assert not panel.complete(3)

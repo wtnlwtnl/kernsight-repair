@@ -217,3 +217,25 @@ the settings says nothing about how often a team would choose them.
 python scripts/structure_study.py --out results/structure --verify
 kernsight receipt examples/lab/receipt.json --protect all --explain
 ~~~
+
+## Tightness for the number of required deadlines
+
+The two-stage example above breaks uniqueness of a maximal set *per
+singleton*. It still has only two maximal sets in total. For both of
+the stronger conclusions use six stages and three requests with valid
+outputs. A fails only stage i on request i, B only stage i+3, for
+i in 1, 2, 3. AB always meets the deadline. As above, use 150 for each
+limit, 20 for a timely stage, 180 for a late stage and 300 for each
+installed stage. All three actions achieve the required job saving
+and deadline on every row.
+
+At two votes, A hits exactly the choices with at most one of stages
+1, 2, 3. B works analogously on 4, 5, 6. There are three distinct
+maximal choices per singleton, all six incomparable. AB is required
+precisely when at least two deadlines in **each** group are protected.
+The nine smallest forcing sets all have size four. The
+[executable example](../tests/test_structure.py) checks the pilot,
+all 64 deadline subsets and every necessary hit or miss. This is
+a sharpness construction for a vote rule at equality. It does not
+change the confirmation cutoff or provide an empirical case.
+
