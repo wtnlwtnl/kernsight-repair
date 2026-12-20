@@ -176,6 +176,11 @@ def main(argv=None):
         "receipt", help="Check a saved experiment without executing any workload"
     )
     replay.add_argument("source", type=Path)
+    replay.add_argument(
+        "--pairing",
+        action="store_true",
+        help="Require all confirmation matchings of an unpruned receipt",
+    )
     for sub in (p, replay):
         sub.add_argument(
             "--explain",
@@ -235,6 +240,14 @@ def main(argv=None):
                     with args.save.open("x", encoding="utf-8") as f:
                         json.dump(data, f, indent=2, ensure_ascii=False, allow_nan=False)
                         f.write("\n")
+            elif args.pairing:
+                from . import pairing
+
+                summary = pairing.receipt(
+                    data, goals, radius_bp=args.radius_bp, explain=args.explain
+                )
+                print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
+                return
             else:
                 chosen = experiment.recommend(data, goals, radius_bp=args.radius_bp)
                 summary = {

@@ -199,3 +199,52 @@ def test_example_receipt():
                 else ("order_index",)
             )
             assert e.recommend(receipt, goals) == answer
+
+
+def test_reassignment_named_veto_and_sparse_receipts():
+    from kernsight import pairing
+
+    full = sample(prune=False)
+    diagnosis = pairing.receipt(full, ["filter"], explain=True)
+    assert diagnosis["status"] == "complete" and diagnosis["suggested_edits"] == ["a", "b"]
+    assert diagnosis["explanation"]["smallest_forcing_set"] == ["filter"]
+    assert diagnosis["pairing"]["counterexample"] is None
+    failed = sample(prune=False, checks=lambda names: {"bad": names != {"a"}})
+    anchor = pairing.receipt(failed, [])
+    assert not anchor["suggested_edits"] and anchor["status"] == "anchor_only"
+    veto = sample(prune=False, checks=lambda names: {"bad": len(names) < 2})
+    assert pairing.receipt(veto, LAYOUT.stages)["status"] == "abstain"
+    with pytest.raises(ValueError, match="unpruned"):
+        pairing.receipt(sample(), [])
+    full["requests"][-1][1].reverse()
+    with pytest.raises(ValueError):
+        pairing.receipt(full, [])
+
+
+def test_reassignment_can_withdraw_a_named_recommendation(tmp_path, capsys):
+    from kernsight import pairing
+
+    tokens = {}
+
+    def paired(ticket, edits):
+        i = tokens.setdefault(ticket, len(tokens))
+        short = i % 2 == 0
+        value = (5 if short else 15) if "a" in edits else (8 if short else 64)
+        return e.Measurement((value,) * 4, True)
+
+    full = sample(prune=False, call=paired)
+    assert e.recommend(full, []) == ("a",)
+    assert len(full["requests"]) == 19
+    path = tmp_path / "sample.json"
+    path.write_text(json.dumps(full))
+    cli.main(["receipt", str(path), "--pairing", "--protect", "none", "--explain"])
+    lost = json.loads(capsys.readouterr().out)
+    assert lost["suggested_edits"] == [] and lost["explanation"] is None
+    info = lost["pairing"]
+    assert info["observed_edits"] == ["a"] and info["guaranteed_level"] == -1
+    fail = info["counterexample"]
+    assert fail["needs"] == "hit" and fail["worst_votes"] == 8 and fail["required"] == 12
+    assert sorted(fail["confirmation_row_to_control_zero_based"]) == list(range(16))
+    preserved = pairing.receipt(full, [], groups=["short", "long"] * 8)
+    assert preserved["suggested_edits"] == ["a"]
+    assert preserved["pairing"]["counterexample"] is None

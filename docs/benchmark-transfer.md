@@ -152,3 +152,124 @@ sensitivity removing any square touched by missing command files or
 an isolated-core command without explicit taskset. This removes four
 laptop PH combinations and both entire Scala squares in the two UMA
 environments. It cannot verify a command actually ran as recorded.
+
+## Results
+
+**12/40** laptop comparisons met all timing conditions under ordinal
+matching. Requiring them for **every** alignment in confirmation and
+assessment retained **8/40**. All four losses affected the all-deadline
+anchor itself. A further four of the eight retained decisions had a
+smaller joint tolerance. Only **one** supported assignment was
+nonconstant in either analysis. Switch also supported it. No evidence
+of an advantage over that simple comparator here.
+
+All five panels use 40 changes. Unchanged counts triggers among
+35 configurations. Early counts triggers before the constructed change.
+The remaining columns show timely triggers, pilot proposals, ordinal
+confirmation, and then **joint** confirmation and assessment under
+ordinal and arbitrary pairing. Fixed and Switch also require joint
+support for every pairing.
+
+|Environment|Unchanged|Early|Timely|Proposed|Confirmed|Ordinal|Every|Fixed|Switch|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Laptop|1|1|20|15|14|12|8|7|8|
+|Idle UMA|2|2|18|13|11|11|11|11|11|
+|Busy UMA|26|23|11|4|1|1|1|1|1|
+|Idle NUMA|0|0|17|8|7|7|6|6|6|
+|Busy NUMA|28|31|4|0|0|0|0|0|0|
+
+On the laptop the every-pairing counts for the two endpoint decisions
+were 11 for job only and 8 for all deadlines. Nine complete rules
+passed every-pairing confirmation alone. At 500 bp seven survived
+both phases, the same count as under ordinal pairing. Removing the
+questionable command groups gives 10 ordinal and 7 conservative
+decisions on 36 laptop contrasts. For idle and busy UMA it gives
+10/10 and 1/1 on 32 each. The sensitivity cannot test affinity.
+
+The single-program comparisons below are **not independent additions**
+to the suite results. They have no stage trade-off. All three decision
+maps agree. There are 462 unchanged recordings and 528 changes per
+environment.
+
+|Environment|Unchanged|Early|Timely|Proposed|Confirmed|Ordinal|Every|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Laptop|5|3|149|144|140|137|134|
+|Idle UMA|5|5|129|126|108|108|103|
+|Busy UMA|73|57|132|110|58|55|44|
+|Idle NUMA|4|1|124|118|105|104|98|
+|Busy NUMA|89|71|138|101|64|60|46|
+
+At 1,000-fold finer precision **every recorded row** was identical,
+including alarms, proposals, levels and counterexamples. The two
+assignment directions and returned permutations were checked on
+31,039 conditions per precision. All masks and single-stage extensions
+were checked at zero radius for widths through eight. Each phase has
+its own observed inputs. A job has no matching across the 35/38/54
+boundaries. There is no evidence here for repairing a busy host on
+the basis of a noisy change alarm.
+
+### A conditional result dominated by one unusual measurement series
+
+The one supported nonconstant rule arose in the laptop PolyBench/C
+TG comparison starting with turbo off and the performance governor.
+The frozen pilot assigned the turbo change alone unless Jacobi-1D
+was protected, in which case it assigned both changes. The 30-bit
+label is 939524095 in lexicographic program order. The conclusion
+persisted for both phases through the 2,000 bp cap.
+
+This prompted a **post-hoc** check. The [original text file](https://github.com/sstanoje/reproducible-short-running-benchmarking/blob/7013b966aa89b37be7069d4c59d7166b23f31973/results/polyBenchC/laptop/default_configuration_results/scaling_governors/default_config_scaling_governors_performance/stencils_jacobi-1d_jacobi-1d.txt)
+records 70.291 to 71.102 ms after warmup, median 70.298 ms.
+The other six settings give medians from 0.299 to 0.553 ms. Its
+235-fold ratio of largest to smallest median tops all 330 program and
+environment combinations. The underlying cause cannot be inferred
+from the archive. All printed values were retained without correction.
+
+We then removed **each** program in turn from its entire suite,
+including monitoring and pilot, and reran all 2,640 decisions.
+These results concern a different workload. 'Same' and 'different'
+compare supported actions for every remaining mask, against the
+original map with the omitted deadline waived. The [intersection
+check](pairing.md) avoids enumerating a billion masks. Lost and new
+refer to support. These diagnostic counts do not increase the sample
+size or validate any newly chosen deployment.
+
+|Every-pairing comparison|Same|Different|Lost|New|Neither|
+|---|---:|---:|---:|---:|---:|
+|Laptop|112|0|1|11|404|
+|Idle UMA|89|1|8|4|426|
+|Busy UMA|30|0|0|2|496|
+|Idle NUMA|87|0|1|3|437|
+|Busy NUMA|0|0|0|1|527|
+
+Omitting Jacobi-1D left a **constant** single change on the other 29
+programs, exactly as predicted for those masks. Every other omission
+in that contrast kept a conditional rule. The single lost laptop
+decision under every pairing was a different contrast, PARSEC TG
+starting with both settings changed, after omitting facesim. Preserve
+the anomaly as a limitation, not as evidence of a software bug or
+a governor effect.
+
+## Reproduction
+
+The [archive](../results/bench) contains measurements and file hashes,
+[decisions](../results/bench/decisions.jsonl.gz) and precision audit.
+[Omission diagnostics](../results/bench-omit) include the full set
+of median ratios. The scripts verify previously saved results offline.
+
+~~~sh
+python scripts/bench_data.py --out results/bench --verify
+python scripts/bench_study.py --out results/bench --verify
+python scripts/bench_omit.py --out results/bench-omit --verify
+python -m pytest tests/test_bench.py tests/test_pairing.py
+~~~
+
+To recover the numbers from original logs, download the pinned archive
+and compare its contents with the distributed timing data.
+
+~~~sh
+python scripts/bench_data.py --fetch --verify-source --out results/bench
+~~~
+
+Only that last command needs the external source. No workload, command
+or system configuration from the downloaded archive is executed.
+
