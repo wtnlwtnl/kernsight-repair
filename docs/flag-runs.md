@@ -108,3 +108,28 @@ Check all table entries with integer arithmetic and compare
 to brute force on short horizons. Release the grouped counts
 and complete price checks. Do not redistribute the source traces.
 
+## Additional comparison from the envelopes, before applying to the archive
+
+The initial calculation gives d=2,3,15 for c=0,1,2. Even
+silencing counts above two, replacing 15 with 14 fails the
+price check at h=9 and total K=2. We computed schedules with
+d(0) forced to at least 3, 4 or 5, which move the jump to a
+different count. Instead of choosing a floor from measured
+performance we add a second, mathematically defined objective.
+
+Let a(c) be the shortest feasible delay at c, allowing a
+different nondecreasing schedule for each c. To achieve d at c
+with the smallest envelope, set all earlier delays to d and all
+later delays to 25. This gives a nondecreasing vector a of
+individual optima. Choose the smallest integer L for which
+min(25, a(c)+L) simultaneously passes the envelope. No schedule
+can have smaller maximum additive loss relative to these optima.
+At that L shorten delays lexicographically within their limits.
+In the finite comparison silence is coded as 25, not a promise
+to detect at input 25. Apply to the joint price and both
+patterns, keeping the original joint schedule as primary.
+Report how the worst additional wait differs. Also evaluate
+the original scan using band 16 or 19 as the **minimum**
+confirmation band at every stop to fill the gap between the
+original and final calendars.
+
