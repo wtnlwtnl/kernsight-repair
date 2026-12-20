@@ -128,3 +128,141 @@ The image copyrights remain with their original owners.
 * Radu Timofte, Eirikur Agustsson, Luc Van Gool, Ming-Hsuan Yang,
   Lei Zhang, Bee Lim et al. NTIRE 2017 Challenge on Single Image
   Super-Resolution. Methods and Results. CVPR Workshops 2017.
+
+## Results
+
+All 180 settings finished on one assigned logical CPU in 1,782 s.
+The [record](../results/serial-images) contains 148,135 pipeline
+invocations, of which 128,400 were reassessment calls. Costs include
+recording alternative nominations, inputs after the first useful
+alarm and negative controls. This is a timing study on a shared
+host. The build used GCC 14.2 and SSE4.2. The source revisions,
+program and image hashes are in the machine file. This run used
+six historical operations, 20 triples, and the same three-stage
+design as the earlier comparisons.
+
+### From the first signal to a supported action
+
+Use all 120 mixtures in each row. Early and silent count first
+alarm failures. The first three rows change the monitoring or
+confirmation rule. Two high live readings use the original iid
+confirmation. The next row keeps the paired alarm but also
+uses iid cutoffs. The remaining rows use randomized order
+cutoffs. Opposition is the subset of issued reports also
+supporting the stronger claim in confirmation. The two final
+columns require support in **both** execution orders, first on
+the 200 BSDS500 test photographs, then on the 100 DIV2K
+validation photographs with per-pixel limits.
+
+|Method|Early|Silent|Timely|Proposed|Issued|Opposition|BSDS|DIV2K|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Paired alarm, order average|0|5|115|72|49|36|49|45|
+|Only eight in a row|0|15|105|68|46|34|46|42|
+|Two high, iid|25|0|95|63|52|–|52|50|
+|Paired alarm, iid|0|5|115|72|59|–|59|54|
+|Keep default fixed|0|5|115|72|42|34|42|38|
+|One deadline switch|0|5|115|72|49|36|49|45|
+
+The median delay was eight inputs for the primary procedure,
+two for the original live-only procedure. Monitoring used 5,884
+executions against 2,955. Its interrupted-run clause gained
+three reports without loss over eight consecutive votes, settings
+178, 37 and 41. In all three the uninterrupted rule stayed silent.
+The first alarms were at positions 20, 15 and 24 respectively.
+Against the two-high iid procedure, paired monitoring and
+order-calibrated confirmation together gained four and lost nine
+reports supported on both sizes. With the paired alarm held
+fixed, replacing iid with order-calibrated confirmation lost
+nine and gained none. The two inferences have different targets.
+
+On 20 untouched settings the primary alarm never fired. Two high
+live readings signaled on five. Across 20 all-forward changes
+the primary procedure stayed silent and two highs triggered
+once early. On 20 all-reversed releases every paired alarm
+triggered after the switch but the pilot nominated no singleton
+or pair. The three-edit action is outside the family.
+
+Thirty-six of the 49 decisions restored one edit. Thirteen
+restored two with all stages protected. Seven of those 13
+approved a smaller action for some other deadline choice. All
+seven retained support at both sizes. The rule gained seven over
+a constant repair on both panels, losing none. The one-switch
+rule reproduced the chosen actions **at all eight masks on every
+issued setting**. This is a limit on the evidence for a more
+expressive policy. It does not undo the gain over one fixed action.
+
+### Localization with fewer trials
+
+The detection procedure and its 115 timely cases are fixed in this
+comparison. Fifty-six reversed one operation, 59 reversed two.
+First measures whether the top suspect was reversed. Set checks
+whether the first as many positions as there were reversed
+operations recover those operations exactly. The count is known
+to the evaluator only. Kept requires that both available
+positions together contain all reversed operations. The last
+column requires support in both assessment orders at both sizes.
+
+|Two-candidate ranking|First|Set|Kept|Pilot plus confirmation calls|Nominated|Supported|
+|---|---:|---:|---:|---:|---:|---:|
+|Last two normalized deficits|115|115|115|5,124|72|45|
+|Last two mean times|95|78|85|4,396|58|38|
+|Mean excess over warm median|112|112|114|5,072|71|44|
+|Eight matched differences|114|114|114|5,124|72|45|
+
+The projection gave the same 72 nominees as the full pilot
+with 1,035 fewer charged calls (6,159 to 5,124). In all these
+rankings the full pilot was actually measured. Verification
+consumes only the designated observations. A four-arm physical
+run could change the timings. The perfect recovery here is on
+large controlled changes to individual stages with their exact
+boundaries visible. A known reversal can be unimportant to a
+contract. Correctly ranking every timely case led to only 45
+reports with support on both panels.
+
+### What fails on a larger input?
+
+The full 49 reports retained valid outputs and the required
+relative saving for the default action. At fixed limits only
+14 hit the job target in each order and **none** retained
+the default with every stage protected. Per-pixel limits
+increase the time budget by about 2.70 to 6.74 times. With
+these limits, 48 met the job target and 45 also met all local
+limits. All 45 retained the complete rule. The four losses
+involved constant actions. Each ordered pair below lists
+control first, then control last. A majority needs 51 of 100
+images independently in each order.
+
+|Setting|Job hits|Hits with all deadlines|Lost condition|
+|---|---:|---:|---|
+|22|50, 55|46, 44|Job and stage|
+|169|80, 89|28, 38|Stage|
+|16|82, 84|42, 54|Stage|
+|136|72, 75|23, 17|Stage|
+
+A separate run in reverse order visits a different machine
+history. These checks give new evidence of utility without
+observing both potential responses on any earlier request.
+Changing permission to time per pixel changes the contract.
+
+## Reproduction
+
+Recompute from the raw orders and measurements without the photographs.
+
+~~~sh
+python scripts/serial_images_study.py --out results/serial-images --verify
+python -m pytest tests/test_serial_images.py
+~~~
+
+For new measurements prepare the [native libraries](imaging.md)
+and BSDS500 data as in [the physical trial](physical.md), install
+the stated Pillow version, and use one available logical CPU.
+The published hashes check both the source and decoded images.
+
+~~~sh
+taskset -c 0 python scripts/serial_images.py --fetch
+python scripts/serial_images_study.py
+~~~
+
+The separate [range analysis](order-range.md) was designed while
+these measurements were running. No endpoint from that analysis
+is used to issue a report here.
