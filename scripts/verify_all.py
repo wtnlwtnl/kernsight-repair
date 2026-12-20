@@ -375,6 +375,7 @@ def main():
         ("imaging_study", "--out", root / "imaging", "--verify"),
         ("physical_study", "--out", root / "physical", "--imaging", root / "imaging", "--verify"),
         ("consistency", "--root", root, "--verify"),
+        ("alarm_rules", "--root", root, "--out", root / "alarm-rules", "--verify"),
         ("range_example", "--root", root, "--verify"),
         ("deadline_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),

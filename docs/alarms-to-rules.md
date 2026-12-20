@@ -88,3 +88,90 @@ a shift in correlation alone need not justify any rollback. Check
 both with deterministic signals and verify invariance to a
 replacement of all observations after a given prefix. No claim
 about all change-point problems follows.
+## What changes at the final decision?
+
+A cell below counts **complete decisions with independent support at
+the nominal requirements**. Every method must answer all eight
+deadline choices on routine changes or all 64 on Sakila. All pilot
+and confirmation methods use the same starting requirements.
+Every denominator includes the releases missed by the detector.
+
+|Alarm or alternative|Discovery, 336|Repeat, 336|One call, 336|Sakila, 960|
+|---|---:|---:|---:|---:|
+|Otava, total|85|101|88|10|
+|Otava, any|114|136|114|12|
+|Bayesian|166|180|151|25|
+|CUSUM|147|165|139|33|
+|Two consecutive highs|156|179|152|31|
+|Log-Cholesky, 10|89|115|90|28|
+|Log-Euclidean, 10|94|120|94|29|
+|Log-Cholesky, 20|100|120|95|26|
+|Log-Euclidean, 20|90|111|86|28|
+|Plan loss and two highs|–|–|–|37|
+|Same plan alarm, rank by projected time|–|–|–|26|
+|Same plan alarm, rank by schema order|–|–|–|21|
+
+**Fewer early alarms can come with many more silent traces.**
+The primary correlation adaptation signaled prematurely on 3, 8,
+7 and 31 changes. It was silent on 171, 158, 170 and 87.
+On timely signals its median lag was zero in all four groups.
+All four correlation settings had exactly 10 of 224 or 11 of 256
+maxima strictly above their respective calibration cutoffs.
+No window had a constant channel. The historical records use a
+small set of discrete code changes with strong individual time
+effects. The covariance structure is a different target. The
+experiment cannot rule out useful correlation-only alarms elsewhere.
+
+**The earlier result on the Bayesian detector becomes smaller at the
+new endpoint.** Among the three runs, Discovery gained 20 and lost
+ten complete decisions relative to two highs. The repeat gained
+15 and lost 14. With one call it gained eight and lost nine. The
+number of supported complete decisions on Discovery was 166 of 170
+issued, paying 19,508 calls on the full required schedule, against
+156 of 159 for two highs paying 18,214. The primary correlation
+adaptation issued 91 and supported 89 in 10,422 calls. A missed
+episode saves all decision calls but cannot deliver a repair.
+
+**The endpoint matters for diagnosis too.** In Sakila, persistent
+plan loss with timing excess gained 64 job-only decisions in the
+[previous comparison](access-paths.md), and only six complete
+decisions here, with no losses in either contrast. The complete
+reports cost 24,529 versus 21,786 calls before pruning. With
+the same plan alarm, assigning the excess to the query rather
+than the lost index lost eleven of the 37 complete decisions.
+Ranking by schema order lost 16. Neither gained any. Many of
+the 558 supported job-only actions cease to suffice with separate
+stage limits. A correct alarm alone cannot fix that. All routine
+controls and both Sakila sham populations had zero supported
+complete decisions for every detector.
+
+### Verification
+
+[Records](../results/alarm-rules/) include first positions,
+rankings, selected repairs, timing and behavioral verdicts,
+and paired results for each deployment. The analysis independently
+computes complete support by explicit assignment and by the
+compressed boundary test. It checks all common alarm counts against
+the original detector study and all routine anchor counts against
+the earlier stage assessment. These counts charge full decision
+schedules, unlike the pruned fixed-range costs in the other table.
+
+~~~bash
+python -m pytest tests/test_correlation.py
+python scripts/alarm_rules.py --out results/alarm-rules --verify
+~~~
+
+The initial replay took 104 seconds on one assigned CPU, including
+input validation, with peak individual process memory of 223 MiB.
+The [streaming implementation](../kernsight/correlation.py) also
+works independently of our datasets. Supply one vector of channel
+ratios per arrival and a cutoff from a separate calibration set.
+The exact statistic rescans its history and is intended for short
+episodes.
+
+~~~python
+from kernsight.correlation import Online, cutoff
+
+threshold = cutoff(steady_maxima, percentile=95)
+alarm = Online(window=10, method="cholesky", warm=16).first(rows, threshold)
+~~~
