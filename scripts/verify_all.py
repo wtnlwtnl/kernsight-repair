@@ -398,6 +398,19 @@ def main():
         ("otava_study", "--root", root, "--out", root / "otava", "--source", name, "--verify")
         for name in ("discovery", "original", "one")
     ]
+    steps += [
+        (
+            "deadline_study",
+            "--root",
+            root,
+            "--out",
+            root / "deadlines",
+            "--source",
+            name,
+            "--verify",
+        )
+        for name in ("discovery", "original", "one", "pipelines", "catalog")
+    ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
         result = subprocess.run(

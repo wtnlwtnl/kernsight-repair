@@ -159,3 +159,89 @@ differences, including losses against the simpler constant report.
 Precision of the finite assessment remains distinct from the
 population guarantee. Sampling many choices on one release does
 not create independent software systems.
+
+## Fast verification and exact cross-check
+
+The pilot contributes at most three intersections per singleton. Let
+C be their combined maximal sets. They store both the cases and their
+assigned actions. For a proper singleton read one observation as the
+mask of all local limits it meets at the *relaxed* corner if it meets
+the job target. A valid job miss contributes nothing, even for the empty
+set. An invalid output contributes the universal mask because it cannot
+affirm a miss anywhere.
+
+At a mask J assigned the pair, the required k misses in n observations
+fail exactly when at least n−k+1 recorded masks contain J. This happens
+somewhere outside the labeled sets exactly when some intersection
+of n−k+1 recorded masks is itself outside them. In the forward direction,
+such an intersection contains J, so no pilot set could contain it.
+Conversely take the intersection itself as J. This argument also works
+when J is empty. Thus we can check all the missing witnesses with
+intersections of **four** observations in the 10-of-13 design, even
+if there are hundreds of deadlines. For each singleton there are at
+most 715 such tuples. Do this for each side separately.
+
+The [implementation](../kernsight/deadlines.py) merges identical masks,
+records the greatest multiplicity giving each intersection and discards
+any covered intersection, since further intersections are subsets.
+This is output-sensitive. The number of distinct intersections can
+still grow exponentially in the smaller of the sample size and the
+number of deadlines. A binary search in integer basis points needs
+at most eleven additional checks after establishing the decision at
+the original numbers.
+
+The [reference](../scripts/deadline_reference.py) compares timings
+with the exact rational values of recorded limits by cross-multiplication.
+It sums the frequencies of containing sets for each possible mask,
+traverses **every** assignment, checks each endpoint and checks failure
+one basis point beyond whenever applicable. It also checks the constant
+report against the earlier implementation. The online version needs no
+held data. The [study](../scripts/deadline_study.py) passes those data
+only after the decision has returned. All numbers below charge the
+complete schedule, without speculative timing savings.
+
+## Exploratory results
+
+In each cell the first number counts complete rules, the second counts
+those supported by all independent assessment conditions. “Constant”
+fixes S. “Rule” uses the pilot boundary. “If needed” restricts that
+column to nonconstant decisions. “One gate” is the subset of that
+column for which just one deadline switches the action. The last two
+columns adjust the cutoff for every mask, or omit testing the
+intermediate masks, respectively. Only the latter lacks error control.
+
+|Input|N|Constant|Rule|If needed|One gate|Adjusted|Endpoints only|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|116/115|159/156|43/41|38/36|125/124|179/164|
+|Repeat|336|130/129|183/179|54/50|43/39|148/148|203/192|
+|One call|336|106/104|155/152|49/48|48/47|121/119|170/163|
+|Linked|288|20/19|20/19|0/0|0/0|18/17|20/19|
+|Chinook|512|6/6|8/7|2/1|2/1|0/0|8/7|
+
+* On the historical routines, the conditional rule gained 41, 50 and
+  48 supported complete decisions, with no reverse discordance. Testing
+  only endpoints produced 15, 11 and seven unsupported returns compared
+  to three, four and three with full checks. The shortcut also found
+  additional supported decisions. At a five-point numerical radius
+  the full procedure issued 143/137, 165/161 and 137/134. The constant
+  comparator issued 110/107, 124/123 and 100/97. None of the controls
+  or the three-reversal stress cases received a complete answer.
+* In discovery case 4 the maximal set for singleton A is {A,B}.
+  Retain AC when C has its own time limit, and A otherwise. The common
+  radius is 926 basis points, allowing savings from 10.74% to 29.26%
+  and ceilings of 1.4074–1.5926 times baseline. All eight assignments
+  received independent support across this entire range. The constant
+  procedure only certified the all-deadline anchor.
+* The linked jobs retained no pair at the all-deadline goal. There was
+  no opportunity to simplify an action. On Chinook, with all eight
+  deadlines required at the anchor, only 26 of 512 releases even gave
+  a proposal. The direct and joined jobs yielded one and six supported
+  rules respectively. This is a much narrower starting population than
+  the job-only goal in the [original study](catalog.md).
+
+[Per-episode records](../results/deadlines/)
+
+~~~bash
+python -m pytest tests/test_deadlines.py
+python scripts/deadline_study.py --source discovery --out results/deadlines --verify
+~~~
