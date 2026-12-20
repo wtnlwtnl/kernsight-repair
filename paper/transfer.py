@@ -17,7 +17,9 @@ from rollbacks import (
     NAVY,
     RUST,
     SOFT,
+    STEEL,
     TEAL,
+    WHITE,
     Plate,
     font,
     read,
@@ -726,6 +728,93 @@ def scales(out):
     p.save(out, "scales")
 
 
+def headroom(out):
+    points = read("headroom/points")
+    stats = read("headroom/study")["complete"]
+    assert len(points) == stats["eligible"] == 244
+    high = [p for p in points if p["high_low"]]
+    assert len(high) == 6
+    example = next(
+        p
+        for p in high
+        if p["step_s"] == 295
+        and p["step_budget"] == 300
+        and p["seconds"] == 1667
+        and p["budget"] == 3600
+    )
+    p = Plate(513, 225)
+    p.text(1, 6, "a   Observed fractions of time limits", 9.7, bold=True)
+    p.text(250, 6, "b   Add time to one step", 9.7, bold=True)
+    p.line(0, 18, 230, 18, NAVY, 0.72)
+    p.line(249, 18, 512, 18, NAVY, 0.72)
+    x = lambda v: 31 + 170 * v
+    y = lambda v: 173 - 135 * v
+    p.text(2, 28, "Largest fraction among steps", 8.2, GRAY)
+    p.box(x(0), y(1), x(0.5) - x(0), y(0.8) - y(1), HONEY)
+    for prop in (0, 0.25, 0.50, 0.75, 1):
+        p.line(x(0), y(prop), x(1), y(prop), LINE, 0.5)
+        p.line(x(prop), y(0), x(prop), y(1), LINE, 0.5)
+        p.text(x(0) - 5, y(prop), f"{prop:.0%}", 7.8, GRAY, align="right")
+        p.mid(x(prop), 184, f"{prop:.0%}", 7.8, GRAY)
+    p.line(x(0), y(0), x(1), y(1), STEEL, 0.85, (0, (3, 2)))
+    p.mid(x(0.5), 199, "Fraction used by job", 8.5)
+    for pt in sorted(points, key=lambda r: (r["step_higher"], r["high_low"])):
+        color = RUST if pt["high_low"] else (TEAL if pt["step_higher"] else STEEL)
+        p.dot(
+            x(pt["seconds"] / pt["budget"]),
+            y(pt["step_s"] / pt["step_budget"]),
+            color,
+            4.9 if pt["high_low"] else 3.8,
+            "D" if pt["high_low"] else "o",
+            WHITE,
+            0.4,
+        )
+    p.line(
+        x(example["seconds"] / example["budget"]) + 4, y(295 / 300), x(0.59), y(0.955), RUST, 0.75
+    )
+    p.text(x(0.61), y(0.955), "295 / 300 s", 8, RUST, bold=True)
+    assert sum(r["step_higher"] for r in points) == 71
+    p.dot(16, 216, TEAL, 4.8, "o")
+    p.text(24, 216, "71 above diagonal", 8, TEAL, bold=True)
+    p.dot(124, 216, RUST, 4.8, "D")
+    p.text(132, 216, "6 of these in shading", 8, RUST, bold=True)
+    for v, label in ((250, "Longer by"), (393, "Jobs"), (441, "Repos."), (490, "Mean")):
+        p.text(v, 33, label, 8.2, bold=True)
+    p.line(249, 43, 512, 43, LINE, 0.6)
+    for i, size in enumerate((20, 50, 100)):
+        v = stats["counts"][f"extra_{size}_margin_2"]
+        assert v["jobs"] == sum(r["extra"][i] for r in points)
+        yy = 56 + i * 21
+        p.text(251, yy, f"{size}%", 8.6, bold=True)
+        p.box(299, yy - 4, 83, 8, SOFT)
+        p.box(299, yy - 4, 83 * v["jobs"] / 30, 8, RUST if i == 1 else STEEL)
+        p.text(414, yy, v["jobs"], 8.6, NAVY, align="right", bold=True)
+        p.text(462, yy, v["repositories"], 8.6, align="right")
+        p.text(512, yy, f"{v['equal_repo']:.1%}", 8.6, align="right")
+    p.line(249, 114, 512, 114, NAVY, 0.72)
+    p.text(250, 127, "Where the 25 cases at +50% occurred", 9, bold=True)
+    p.text(250, 145, "One repository", 8.6)
+    p.text(250, 163, "Another", 8.6)
+    p.text(250, 181, "Other 36", 8.6)
+    groups = {
+        g: [pt for pt in points if pt["group"] == g] for g in sorted({r["group"] for r in points})
+    }
+    active = sorted(
+        ((sum(r["extra"][1] for r in records), len(records)) for records in groups.values()),
+        reverse=True,
+    )
+    assert active[:2] == [(23, 24), (2, 7)] and not active[2][0]
+    for j, (k, n) in enumerate([*active[:2], (0, sum(v[1] for v in active[2:]))]):
+        yy = 145 + j * 18
+        p.box(332, yy - 3.9, 127, 7.8, SOFT)
+        if k:
+            p.box(332, yy - 3.9, 127 * k / n, 7.8, RUST)
+        p.text(511, yy, f"{k} / {n}", 8.6, align="right", bold=True)
+    p.text(250, 200, "Mean gives each of 38 repositories the same weight.", 8, GRAY)
+    p.text(250, 216, "Bars below use the jobs in each repository group.", 8, GRAY)
+    p.save(out, "headroom")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -740,6 +829,7 @@ def make(out, *, plots=True):
         mongo(out)
         fedora(out)
         scales(out)
+        headroom(out)
 
 
 if __name__ == "__main__":

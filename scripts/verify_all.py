@@ -343,6 +343,9 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("headroom_points", "--out", root / "headroom", "--verify"),
+        ("lab_cost", "--out", root / "lab-cost", "--verify"),
+        ("headroom_study", "--out", root / "headroom", "--verify"),
         *(
             (
                 "scale_study",

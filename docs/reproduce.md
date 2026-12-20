@@ -10,6 +10,10 @@
 
 URL 和版本在相应研究的文档或 `manifests/` 清单中。若上游变更，先核对版本与许可。哈希不符时不要直接拿不同数据替换。
 
+## 一台普通电脑可以先做什么
+
+[独立实验包](../examples/kernsight-lab.zip)直接运行 SQLite 变更，生成可重放的 JSON 文件。在这次云端单核测试里，读取已有记录并解释选择的中位耗时约 0.25 秒，重新跑一遍案例约 1.23 秒。单次核查论文四组结果约 5.79 秒，单次重画主文约 7.39 秒。交互图册下载和查看不需要 Python。见[完整设计、资源数值和分歧](lab-cost.md)。这些读数不能代替在实际笔记本上测试。
+
 ## 核对仓库存档
 
 在 Linux 或 macOS 上准备 CPython 3.12，Windows 可用 WSL2。以下为 Bash 命令。
@@ -156,7 +160,7 @@ python scripts/replay_history.py --verify-source
 
 各研究使用不同的候选和计时协议。查看新结果时按实验的执行顺序与输出路径读取，不要将新一轮的局部观测和旧的汇总混在一起。离线复核命令针对仓库里成套的结果。之后重新采集的计时可能产生不同结论。
 
-[核心开销](../results/cpu.jsonl)和[补充开销](../results/extra-cpu.jsonl)以 Linux 进程统计记录。可用以下方式自行记录。wall_s 是总历时，peak_process_mib 是最大单进程驻留量，不是所有子进程峰值之和。
+[核心开销](../results/cpu.jsonl)和[补充开销](../results/extra-cpu.jsonl)以 Linux 进程统计记录。可用以下方式自行记录。`wall_s` 是命令总历时。`peak_process_mib` 记录 Linux 在等待子进程时报告的最大单进程驻留量。`user_s` 和 `system_s` 来自 `RUSAGE_CHILDREN`，只覆盖能被这次等待计入的进程。另一个回收器接管的隔离子进程可能缺计，尤其是编译器和长时间运行的历史版本。不要把这两列相加当作完整工作量，或把单进程驻留量当作全机所需内存。
 
 ```bash
 python scripts/profile_run.py runs/cost.jsonl -m kernsight demo --out runs/timed-demo

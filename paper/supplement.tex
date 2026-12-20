@@ -2427,4 +2427,53 @@ changes and do not measure power on 5\% regressions.
 \path{results/scale/} and \path{results/scale-parts/}. Exact checks
 of the original 1,400 decisions plus the separate 56-case stress test.}
 
+\pg{How much time is left in a successful job?}
+The lack of a timing for any strict increase in S36 leaves open a simpler
+question. How close do steps come to their own limits when a job
+has ample time? We kept the dates, suite and name checks of S36,
+but used every matching current workflow, regardless of whether
+the limits changed. We required smaller, positive literal step
+limits inside a job with a literal limit.
+
+\key{Retention.} Of 144,038 revision and workflow matches, 72,392
+were completed first-attempt pushes. The 711 runs with eligible
+limits supplied 1,495 job candidates in 95 repositories.
+We linked 459 to a unique job and 251 to at least one timed step.
+In 244 successful jobs in 38 repositories we could identify and
+time all 517 steps with such limits. We kept zero durations.
+None of these jobs or steps exceeded its limit.
+
+\panel{headroom}{Job time divided by its timeout against the largest
+such fraction for any eligible step. Some points coincide.
+The arithmetic scenarios at right alter a single observed
+duration at a time and include two seconds of margin.}
+
+\key{Recorded durations.} Let $J,L$ denote job and step time,
+$B,b$ their limits. The median $J/B$ was 22.4\% and the median
+largest $L/b$ was 4.7\%. Yet $L/b>J/B$ for at least one step
+in 71 jobs across 18 repositories. In six jobs in two repositories
+a step used at least 80\% while the job used at most half.
+One step took 295 of 300 seconds in a 1,667-second job
+with an hour's budget.
+
+\key{Scenarios.} Count a job once if some step could satisfy
+$(1+d)L>b$ and $J+dL\le B$ together. Requiring two seconds
+of margin on each side changed no counts in this complete sample.
+At $d=0.5$ the fraction is 25/244, but only 3.3\% giving each
+repository equal weight. Including the seven partially observed
+jobs yields 28/251 across three repositories. These calculations
+cannot predict cancellations, developer intentions or the outcome
+of a real slowdown.
+
+\key{Selection.} We observed complete timings for 16.3\% of
+candidate jobs. Matrix names and missing or unsuccessful records
+can prevent linkage. Even the 71/244 proportion gives repeated
+jobs more weight. Averaging that proportion across the 38
+repositories instead gives 32.0\%. Neither estimate describes
+all workflows or all successful launches.
+
+\source{\path{docs/headroom.md}, \path{results/headroom/} and
+\path{scripts/headroom_study.py}. GHARuns and workflow history
+versions and licences are given in \path{NOTICE.md}.}
+
 \end{document}

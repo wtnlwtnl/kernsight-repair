@@ -1,0 +1,52 @@
+{
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.14",
+  "affinity": [
+    1
+  ],
+  "old": "f119b64b6419379fc712c621c0280279477ba2b9",
+  "seed": 426701,
+  "standalone": "558a8e3725ae1d471c7bdb69302564f6667543ecd2886c4b5673f562be80286e",
+  "options": {
+    "research": [
+      "-B",
+      "-m",
+      "kernsight"
+    ],
+    "standard": [
+      "-B",
+      "-S",
+      "-m",
+      "kernsight"
+    ],
+    "zip": [
+      "-I",
+      "-S",
+      "-B",
+      "kernsight-lab.zip"
+    ]
+  },
+  "commands": {
+    "explain": [
+      "receipt",
+      "examples/lab/receipt.json",
+      "--protect",
+      "all",
+      "--explain"
+    ],
+    "ordered": [
+      "receipt",
+      "examples/lab/ordered.json",
+      "--protect",
+      "returns"
+    ],
+    "live": [
+      "lab",
+      "--prune",
+      "--protect",
+      "returns",
+      "--save"
+    ]
+  }
+}
