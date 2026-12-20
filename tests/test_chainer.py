@@ -124,3 +124,59 @@ def test_malformed_or_changed_run_is_not_admitted(study, bad):
         rows[1]["result"]["outcomes"] = "e" * 64
     with pytest.raises(ValueError):
         study.trial.replay(rows)
+
+
+@pytest.fixture
+def full(study):
+    return import_module("full_setup")
+
+
+def complete_trial(full, stop=None):
+    rows = []
+
+    def invoke(spec):
+        arm = spec[-1]
+        x, y = {"previous": (100, 100), 0: (320, 200), 1: (300, 200), 2: (100, 120), 3: (70, 90)}[
+            arm
+        ]
+        result = launch(x, y)
+        if stop is not None and arm == stop:
+            result = {"timeout": True, "elapsed": full.CEILING * 10**9}
+        rows.append({"spec": spec, "result": result})
+        return result
+
+    full.assemble(invoke)
+    return rows
+
+
+def test_full_only_credits_preselected(full):
+    rows = complete_trial(full)
+    flags = dict.fromkeys(full.ct.ARMS, True)
+    report = full.summarize(rows, flags)
+    assert report["primary_supported"] and report["reference_n"] == 16
+    assert report["comparison"]["DE"]["hits"] == [5] * 4 and report["primary"] == "E"
+    assert report["comparison"]["E"]["misses"] == [0] * 4
+    assert report["comparison"]["D"]["misses"] == [5] * 4
+    assert len(rows) == 36
+    hit = next(v for v in rows if v["spec"][-1] == 2)
+    hit["result"]["names"] = "0" * 64
+    altered = full.summarize(rows, flags)
+    assert not altered["primary_supported"]
+    assert altered["comparison"]["E"]["valid"] == 4
+    assert altered["comparison"]["E"]["misses"] == [0] * 4
+
+
+@pytest.mark.parametrize("role", ["previous", 0, 1, 2, 3])
+def test_censoring_supplies_no_vote(full, role):
+    rows = complete_trial(full, role)
+    result = full.summarize(rows, dict.fromkeys(full.ct.ARMS, True))
+    assert len(result["censored"]) == 1
+    assert sum(r["spec"][-1] == role for r in rows) == 1
+    assert result["available"] == result["primary_supported"] == (role in (1, 3))
+    if role != "previous":
+        arm = result["comparison"][full.study.NAMES[role]]
+        assert arm["compared"] == 0 and sum(arm["misses"]) == 0
+    record = next(r for r in rows if r["spec"][-1] == role)
+    record["result"]["elapsed"] = 1
+    with pytest.raises(ValueError, match="censoring"):
+        full.inputs(rows)
