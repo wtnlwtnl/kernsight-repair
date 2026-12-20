@@ -343,6 +343,17 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        (
+            "scale_study",
+            "--panel",
+            "routines",
+            "--root",
+            root,
+            "--out",
+            root / "scale-parts",
+            "--parts",
+            "--verify",
+        ),
         ("scale_study", "--panel", "routines", "--root", root, "--out", root / "scale", "--verify"),
         ("fedora_select", "--out", root / "fedora", "--verify"),
         (

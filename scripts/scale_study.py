@@ -27,6 +27,12 @@ GRID = {
 }
 
 
+PARTS = {
+    f"{100 // ceiling}/{100 // saving}": (Scale(4), Scale(ceiling, saving))
+    for ceiling, saving in product((4, 20), repeat=2)
+}
+
+
 def signal(stream, alarm, change):
     if stream is None:
         return {"at": None, "status": "ineligible"}
@@ -86,7 +92,7 @@ def compare_legacy(record, original):
             )
 
 
-def routines(root):
+def routines(root, grid=GRID):
     for source in ("discovery", "original", "one"):
         population = otava_trial.inputs(root, source)
         with gzip.open(root / "alarm-rules" / f"{source}.jsonl.gz", "rt") as f:
@@ -107,7 +113,7 @@ def routines(root):
                 def confirm(n, data=data):
                     return grade_study.schedule(n, data[:10], data[10:-10], data[-10:])
 
-                for key, (alarm, target) in GRID.items():
+                for key, (alarm, target) in grid.items():
                     first = signal(st, alarm, spec["change"])
                     order = st.rank(first["at"]) if first["status"] == "timely" else ()
                     record["grid"][key] = decide(
@@ -170,7 +176,7 @@ def compare_source(record, old):
                 raise ValueError("Decision on unchanged observations changed")
 
 
-def source_record(panel, name, group, count, change, phases):
+def source_record(panel, name, group, count, change, phases, grid=GRID):
     pre = phases["preflight"][0]
     ref = pre["candidate"]
     st = sham = None
@@ -198,8 +204,8 @@ def source_record(panel, name, group, count, change, phases):
     def assess():
         return db.samples(ref, phases["assess"], 29, count)
 
-    for key, (alarm, target) in GRID.items():
-        record["unchanged"][key.split("/")[0]] = signal(sham, alarm, change)
+    for key, (alarm, target) in grid.items():
+        record["unchanged"][str(100 // alarm.factor)] = signal(sham, alarm, change)
         first = signal(st, alarm, change)
         order = tuple(range(count)) if first["status"] == "timely" else ()
         screen = db.samples(ref, phases["pilot"], 0, count) if order else None
@@ -209,11 +215,11 @@ def source_record(panel, name, group, count, change, phases):
     return record
 
 
-def upstream(root, panel):
+def upstream(root, panel, grid=GRID):
     folder = root / panel
     original = json.loads((folder / "study.json").read_text())["cases"]
     for args, old in zip(source_panel(folder, panel), original, strict=True):
-        record = source_record(panel, *args)
+        record = source_record(panel, *args, grid=grid)
         compare_source(record, old)
         yield record
 
@@ -231,7 +237,7 @@ def tally(records):
         if "unchanged" in cases[0]:
             stats["unchanged"] = {
                 label: dict(Counter(r["unchanged"][label]["status"] for r in cases))
-                for label in ("25", "5")
+                for label in cases[0]["unchanged"]
             }
         for key in GRID:
             rows = [r["grid"][key] for r in cases]
@@ -250,16 +256,41 @@ def tally(records):
     return result
 
 
+def cross_check(primary, parts):
+    """Both diagonals hold alert and target identical to a recorded primary-grid cell."""
+    for x, y in zip(primary, parts, strict=True):
+        if any(x[k] != y[k] for k in ("source", "index", "group", "switch")):
+            raise ValueError("Changed panel order")
+        for key in ("25", "5"):
+            if x["grid"]["25/" + key] != y["grid"][key + "/" + key]:
+                raise ValueError("Diagonal decision differs")
+        if any(v["at"] != x["grid"][PRIMARY]["at"] for v in y["grid"].values()):
+            raise ValueError("Alarm moved in the target-only comparison")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=Path("results"))
     cli.add_argument("--panel", choices=PANELS, required=True)
-    cli.add_argument("--out", type=Path, default=Path("runs/scale"))
+    cli.add_argument("--out", type=Path)
+    cli.add_argument("--parts", action="store_true")
+    cli.add_argument("--primary", type=Path)
     cli.add_argument("--verify", action="store_true")
     args = cli.parse_args()
+    grid = PARTS if args.parts else GRID
+    if args.out is None:
+        args.out = Path("runs/scale-parts" if args.parts else "runs/scale")
     rows = list(
-        routines(args.root) if args.panel == "routines" else upstream(args.root, args.panel)
+        routines(args.root, grid)
+        if args.panel == "routines"
+        else upstream(args.root, args.panel, grid)
     )
+    if args.parts:
+        primary = args.primary or (args.root / "scale")
+        if args.out.resolve() == primary.resolve():
+            cli.error("Keep the target-only comparison separate")
+        with gzip.open(primary / f"{args.panel}.jsonl.gz", "rt") as f:
+            cross_check(map(json.loads, f), rows)
     if not rows or len({(r["source"], r["index"]) for r in rows}) != len(rows):
         raise ValueError("Missing or repeated trajectory")
     stats = tally(rows)

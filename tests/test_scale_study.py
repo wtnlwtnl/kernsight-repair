@@ -90,3 +90,30 @@ def test_legacy_checks_labels_beyond_original_nominees(scale):
     now["cases"] = []
     with pytest.raises(ValueError, match="Changed primary"):
         scale.compare_legacy(r, old)
+
+
+def test_second_grid_crosses_only_target_components(scale):
+    import copy
+
+    phases = observations((160, 160))
+    r = scale.source_record("language", "a", "demo", 1, 23, phases)
+    t = scale.source_record("language", "a", "demo", 1, 23, phases, grid=scale.PARTS)
+    assert list(t["unchanged"]) == ["25"]
+    scale.cross_check([r], [t])
+    bad = copy.deepcopy(t)
+    bad["grid"]["5/25"]["at"] = None
+    with pytest.raises(ValueError, match="Alarm moved"):
+        scale.cross_check([r], [bad])
+    t["grid"]["5/5"]["choice"] = 0
+    with pytest.raises(ValueError, match="Diagonal"):
+        scale.cross_check([r], [t])
+
+
+def test_second_grid_may_relax_savings_without_tightening_limits(scale):
+    sample = scale.Row(7, {0: (130, 130), 1: (120, 120)})
+    votes = {}
+    for k, (_, s) in scale.PARTS.items():
+        votes[k] = s.votes([sample], (s.ceiling * 100,) * 2, 1).hard[0]
+    assert votes == {"25/25": -1, "25/5": 3, "5/25": -1, "5/5": -1}
+    with pytest.raises(ValueError, match="saving"):
+        scale.Scale(4, 1)

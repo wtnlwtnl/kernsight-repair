@@ -16,10 +16,16 @@ class Scale:
     """A relative slowdown of 1/factor requires a saving of 1/(factor+1)."""
 
     factor: int
+    saving_factor: int | None = None
 
     def __post_init__(self):
         if type(self.factor) is not int or self.factor not in (4, 20):
             raise ValueError("This sensitivity study uses only 25% and 5% slowdowns")
+
+        if self.saving_factor is not None and (
+            type(self.saving_factor) is not int or self.saving_factor not in (4, 20)
+        ):
+            raise ValueError("The saving must correspond to a recorded scale")
 
     @property
     def ceiling(self):
@@ -56,9 +62,8 @@ class Scale:
                 nonmiss.append((1 << len(limits)) - 1)
                 continue
             spent = sum(values)
-            ok = (self.factor + 1) * spent < self.factor * sum(r.variants[0]) and spent <= sum(
-                limits
-            )
+            f = self.saving_factor if self.saving_factor is not None else self.factor
+            ok = (f + 1) * spent < f * sum(r.variants[0]) and spent <= sum(limits)
             mask = sum(1 << j for j, v in enumerate(values) if v <= limits[j]) if ok else -1
             hit_masks.append(mask)
             nonmiss.append(mask)

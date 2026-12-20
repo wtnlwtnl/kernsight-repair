@@ -117,3 +117,29 @@ during assessment. Keep every case. Apply the same grid to the SQL
 and CPython records, whose builds are still running and which have
 no timing results yet. Do not choose the best requirement per case.
 A gain does not establish that users accept a smaller saving.
+
+### Routine decomposition
+
+In this second grid a key in [the archive](../results/scale-parts/routines.json)
+means ceiling scale / saving scale. Alarm scale stays at 25.
+Each table cell gives nominees, issued complete rules and supported
+complete rules in that order, per 336 cases.
+
+|Limits|Saving|Discovery|Repeat|One call|
+|---|---|---:|---:|---:|
+|1.50|>1/5|238, 159, 156|265, 183, 179|241, 155, 152|
+|1.50|>1/21|254, 177, 173|275, 200, 198|260, 180, 178|
+|1.10|>1/5|171, 87, 82|187, 103, 101|178, 83, 76|
+|1.10|>1/21|184, 94, 89|197, 115, 112|194, 94, 86|
+
+Changing only the saving added 17, 19 and 26 supported rules
+on balance. Tightening only the ceilings cost 74, 78 and 76.
+In that comparison, between 63 and 78 fewer cases even reached
+confirmation. The last assessment accounts for at most seven
+lost returns in any cell. The diagonal cases were verified against
+the first grid, including proposals and rejections. These are the
+same jobs at different requirements, not new observations.
+
+~~~sh
+python scripts/scale_study.py --panel routines --parts --out results/scale-parts --verify
+~~~
