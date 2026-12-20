@@ -33,7 +33,17 @@ python run_kernsight_rca.py --research demo
 - 不附训练模型或完整原始压缩包。事件编号用于配对。公开版本、公开代码提交和告警编号可在相应存档中出现。可查阅[主机与服务的观测](../results/units)、[两批修复明细](../results/combined.json)、[不确定性分析](../results/paired.json)、[响应期限](../results/windows.json)。
 - 直接跑 demo 会执行小型 CPU 实验，见[使用说明](operations.md)。若只需要核查论文，不需要启动服务、集群、容器或大模型。生成论文需要另装 TeX 和 Poppler，见[构建说明](../paper/README.md)。
 
-### 只核查这次修订的主要数字
+### 核对评阅快照的收尾实验
+
+在上述研究环境中执行，只重算归档。三份报告见[固定调用量索引](retained-index.md)、[Chainer 子目录](chainer.md)、[CTest 本机复测](cppperf-replay.md)。最后一条保留预先选中的四项，只有两项完成正式试验。`power` 和 `copy` 只完成过预检，不能计为复测成功或失败。
+
+~~~sh
+python scripts/retained_study.py --out results/retained-index --verify
+python scripts/chainer_study.py --out results/chainer --index results/index --verify
+python scripts/ctest_study.py --out results/ctest --paused power copy --verify
+~~~
+
+### 只核查主文串行实验的主要数字
 
 上述虚拟环境激活后使用下面的命令。它们读取已经测得的时钟、顺序和输出检查，无需联网和下载图片。验证程序会在版本或结果改变时退出。正式测量与离线审核所需资源差别很大。
 

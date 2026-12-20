@@ -1,5 +1,7 @@
 # 这篇论文能回答什么，还不能声称什么
 
+本页对应英文主文的研究定位。最新补充实测、未通过的主要检验和下一轮取舍见[评阅总结](../REVIEW.md)与[后续规划](next-steps.md)。
+
 **核心问题只有一个。** 一次发布后，回退 A 已经让整项作业达标，但某个步骤仍然很慢。在什么条件下还需要回退 C？如果负责各步骤的团队稍后才决定哪些时限必须保留，同一次计时能否给他们一张可靠的选择表？
 
 可以先在[本地例子](lab.md)中看两次决策。给定同一份记录，只约束整个作业时建一个订单索引即可。对退货查询也有要求时还需一个退货索引。两个操作都在可丢弃的副本里做，接口不会自动修改线上数据库。论文[图 1 至图 3](../paper/main.pdf)从历史函数的实测时间出发，展示为什么会有这种区别。
@@ -106,7 +108,7 @@
 ### 投稿边界
 
 - 以 [ICSME 2027 Research Papers](https://conf.researchr.org/track/icsme-2027/icsme-2027-papers) 为排版目标。英文、IEEE 双栏、US Letter，正文最多 10 页，计入图和附录，另最多 2 页只能放参考文献。网页列出的摘要和全文日期分别为 2027 年 2 月 19 日、26 日。投稿前应再查当期公告。会议强调贡献重要性、原创性、表达、严谨性、评价、适当比较和可复现性。
-- [开放科学要求](https://conf.researchr.org/attending/icsme-2027/open-science-policy)列出供评审核查的存档、说明无法共享的原因或说明接收后公开的意向。当前私有仓库不能直接当匿名审稿链接。上游代码、数据许可和原始 ID 应单独审核。
+- [开放科学要求](https://conf.researchr.org/attending/icsme-2027/open-science-policy)列出供评审核查的存档、说明无法共享的原因或说明接收后公开的意向。当前仓库用于公开征求意见，含账号和历史记录，不能直接当匿名审稿链接。上游代码、数据许可和原始 ID 应单独审核。
 - [Empirical Software Engineering 的作者指南](https://link.springer.com/journal/10664/submission-guidelines)要求摘要 150 到 250 词。本次查阅的指南没有给出统一的全文页数上限，应看所投文章类型和专刊公告。ICSME 2027 明确只邀请部分论文扩展至 EMSE 专刊，预计需约 30% 新内容。该比例仅对应这条邀请。
 - [Automated Software Engineering 作者指南](https://link.springer.com/journal/10515/submission-guidelines)也要求摘要 150 至 250 词，另有 4 至 6 个关键词。本次查到的通用指南没有给每一篇研究稿规定统一页数。若改投期刊，需要按当期栏目准备长文。
 - [2026 年目录 PDF 镜像](https://github.com/LovenSar/CCF_RANK/blob/55ca5eae67c26d518c6a8b71ee5827a053086f20/%E7%AC%AC%E4%B8%83%E7%89%88%E4%B8%AD%E5%9B%BD%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E4%BC%9A%E6%8E%A8%E8%8D%90%E5%9B%BD%E9%99%85%E5%AD%A6%E6%9C%AF%E4%BC%9A%E8%AE%AE%E5%92%8C%E6%9C%9F%E5%88%8A%E7%9B%AE%E5%BD%95%EF%BC%88%E6%AD%A3%E5%BC%8F%E7%89%88%EF%BC%89-CCF-ABC.pdf)中，按 PDF 文件页码，第 24 至 25 页列出软件工程方向 B 类期刊，ESE 为第 2 项。第 28 页开始列出 B 类会议，第 29 页第 12 项为 ICSME。交叉核对[第七版转录](https://github.com/Guoxiang365/CCF-Rank-7th-Edition-202603)和[速查表](https://github.com/haozhou-wong/ccf-recommended-list-2026-markdown/blob/main/ccf-2026-quick.md)一致。查阅时 [CCF 官方分类页](https://www.ccf.org.cn/Academic_Evaluation/By_category/)要求访问验证，无法核对镜像与官方文件是否逐字节相同。最终以官方和所在单位采用的版本为准。

@@ -1,5 +1,9 @@
 # KernSight-Repair
 
+> **外部评阅请从这里开始**　[从原工程到论文的研究总结](REVIEW.md) · [下一阶段的取舍与反馈提纲](docs/next-steps.md) · [当前英文稿](paper/main.pdf)
+>
+> 本轮已暂停扩展。总结区分主文、后续实验和未测量的部分，列出正反证据与复核命令。当前是具名讨论版本，未投稿。
+
 一次发布让两处代码都变慢。回退第一处，作业总耗时就能回到限额内。**什么时候值得再回退第二处？** 这个项目把变点检测、原因排序和实际干预接起来。它用同一批新请求检验哪些单项或双项修改足够，哪些更小的修改达不到目标。只在证据覆盖的要求和数值范围内给出建议。
 
 [英文论文](paper/main.pdf) · [补充材料](paper/supplement.pdf) · [可编辑 LaTeX 包](paper/editable.zip) · [主文图册与 CSV](paper/figures.zip) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
@@ -102,7 +106,7 @@ python scripts/fetch_data.py both
 python scripts/fetch_data.py both --verify-only
 ```
 
-AMTrace 使用指标规则生成的弱标签。RCAEval 的注入记录可以评估定位，但两者都没有真实修复结果。修复结论需要独立运行实验。未经确认原始代码发布许可前，请保持本仓库私有。
+AMTrace 使用指标规则生成的弱标签。RCAEval 的注入记录可以评估定位，但两者都没有真实修复结果。修复结论需要独立运行实验。原工程的公开分发权限仍需核实，详见[来源说明](UPSTREAM.md)。
 
 ### 基线和扩展实验
 

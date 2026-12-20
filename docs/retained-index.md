@@ -242,7 +242,7 @@ excluding guards and assessment. Each number equals 112 pilots
 of 21 plus 52 times the number that reached confirmation. The
 single-CPU trial took about 848 seconds on the measurement host.
 
-The [protocol](https://github.com/wtnlwtnl/kernsight-repair/commit/09e8289)
+The [protocol](https://github.com/wtnlwtnl/kernsight-repair/commit/09e8289a376973d546db1aa608c797d0c7e54922)
 preceded these measurements. See the [trial](../scripts/retained_trial.py)
 for the assignment and the [audit](../scripts/retained_study.py)
 for replay from the stored integer clocks, comparison with explicit
