@@ -1,0 +1,171 @@
+# How many edits can we screen with one bad timing?
+
+## Failure motivating the change
+
+In the [index calibration study](balance-sql.md), two single
+edits predicted to work by the pilot each hit on only three
+of thirteen confirmation requests. The rule lost two decisions
+to a simpler switch. The confirmation test did its job. Can
+we make better initial choices with the same executions?
+
+The original pilot runs the installation, three single edits
+and their three pairs for each of three requests. The first
+implementation treated the seven durations of a stage as
+different. For an isolated edit they represent only **two**
+implementations of that stage. We can pool observations without
+combining different requests. We also ask how much wider a pilot
+fits if complete versions can be screened using these estimates.
+
+## Observation model and scope
+
+Consider $p$ edits, each with a designated stage. For this
+design distinct edits have distinct designated stages. Other
+stages are allowed. On a given request the time of a stage j
+has an unknown value depending only on whether its edit is
+present. Within this request the normal readings for each
+value can be within $\epsilon$ of that value. A stage without
+a candidate has one value. There can be one arbitrarily
+corrupted execution per request, affecting even every stage at
+once. Changes between requests need not be bounded.
+
+This is a sufficient condition for a pilot **prediction**, never
+assumed for confirmation. Altered inputs, different plans or
+cache interference can violate it. Expose every action at
+least once and test every actual output. When any pilot result
+is invalid keep the unmodified three-candidate pilot with its
+vetoes. For a wider design abstain on any invalid output.
+
+For each stage and requested state predict its time by the median
+of that state's readings on the same request. With integer clocks
+round a half upward. Use the common state for stages outside the
+candidates. Recompose the job by summation. Use these estimates
+only for nomination and selection of the deadlines in the rule.
+Two votes among three predicted requests are still required, in
+the same size and rank order as before. A predicted time or an
+unobserved version can supply **no confirmation evidence**.
+If actual execution is nonlocal, some predictions may be wrong.
+Assess on the original measured clocks with no stage pooling.
+
+### Necessary measurements
+
+Three observations of each state per request guarantee recovery
+of its interval (take integer endpoints for integer clocks).
+At least two of any three are inside the interval. Even with
+more readings only one may be bad. With fewer than three
+observations of one state exact recovery is impossible in
+general. Set the other times constant. With two observations
+that disagree, either one could be bad. With one or zero
+there need not be a good measurement. This argument concerns
+an arbitrary timing error, not independent random noise.
+For exact integer times and zero tolerance the estimator
+recovers all candidate durations. For positive tolerance each
+sum has error at most the sum of the component tolerances.
+Near a threshold the vote can still change.
+
+Use three requests, always include the installation, allow
+only singles and pairs, and measure every singleton at least
+once. Let X and Y be the total numbers of single and pair
+executions. We need
+
+$$
+ X\ge p,\qquad X+2Y\ge 9p,\qquad 3+X+Y\ge 3+5p .
+$$
+
+With 52 executions reserved for confirmation, a budget of 80
+allows at most **five** candidates. This upper bound holds for
+a schedule fixed before timing and the stated recovery task.
+It does not limit other nomination strategies. It is attained
+while physically measuring each pair twice.
+
+### Schedules
+
+Number candidates by rank starting at 0. Each row includes the
+installation. The second and third columns specify **included**
+singletons and **omitted** pairs from among these candidates.
+All other pairs are measured. This is a schedule of versions,
+not an execution order. Each block orders its versions separately.
+
+|Candidates|Request|Singles|Omitted pairs|Executions|
+|---:|---:|---|---|---:|
+|3|1, 2, 3|all|none|7 each|
+|4|1|0, 1, 2, 3|01, 23|9|
+|4|2|1, 2|12|8|
+|4|3|0, 3|03|8|
+|5|1|0, 1, 2|01, 02, 12, 34|10|
+|5|2|3|03, 13, 24|9|
+|5|3|4|04, 14, 23|9|
+
+Each candidate appears three times on each request and is absent
+at least four times. At four the schedule uses 25 pilot calls
+and measures every singleton twice. Under this stronger coverage
+requirement $X\ge2p$ gives a lower bound of 25 including controls.
+For three, three appearances per request require both available
+pairs and each singleton if versions are distinct within a
+request. For five, the three lists of omissions partition all
+ten pairs. The total costs with full confirmation are 73, 77
+and 80. The confirmation rows are 26 for one edit or 13 for a
+pair. Reported outputs must pass the original behavior checks.
+
+## Retrospective comparison fixed before new analysis
+
+We know the earlier decisions and inspected the two losses to
+Switch. We have not applied this smoothing or collected any new
+measurements under these schedules. Treat all results on these
+archives as exploratory. Keep **all** experimental units in their
+own denominators, the original first alarm, rankings, fresh
+confirmation and independent assessment. Use the existing
+opportunity set at each trigger, including the original vetoes.
+Changing an alarm after seeing the scores is forbidden.
+Count supported complete rules at nominal thresholds as the
+main outcome. Also record actual issues, unsupported issues,
+crossings, losses and gains versus the original, behavior,
+monitoring eligibility, decisions at 500 bp and full scheduled
+costs. Where an original procedure used selective execution,
+use only dense measurements for comparisons that require
+alternative actions. Neither comparisons between procedures
+nor choices made after seeing confirmations carry a joint
+error guarantee.
+
+1. Compare the raw proposal to within-request pooling on the
+   three mixed routine rosters (336 each), linked and separate
+   native images (120 each), DuckDB (56), both direct and joined
+   Chinook (256 each), Sakila (960), and the 196 settings in the
+   balance experiment on the wall clock. Include all non-sham
+   settings in the named main groups regardless of initial
+   success, and all 28 unchanged balance controls. Use three
+   candidates and the same seven physical executions per
+   request. In particular, do not treat edited indexes as
+   though their queried plans were guaranteed independent.
+2. For the same rosters compare Fixed and Switch before and
+   after pooling. Also replace each version's three observations
+   of each stage by their median across requests instead of
+   pooling across versions. For a negative control rotate the
+   state indicator of each candidate stage to the next candidate
+   cyclically in rank order. Keep other stages as in the proposed
+   method. Do not fit any coefficient. Report the losses on
+   other tasks even if the motivating two cases are recovered.
+3. On Chinook compare the top three, four and five by the same
+   published plan ranking. On Sakila use the original aligned
+   detector and compare the top three against all four available
+   candidates. Use the relative order of the selected versions
+   on each stored request. Never inspect omitted pilot outcomes
+   for nomination. Confirm only the selected arms, using exactly
+   the original thresholds and fresh unpooled times. Also
+   examine the job-only condition without the local deadlines,
+   keeping the same candidate ranking. On Chinook compare with
+   another 28-call five-candidate design. Run all singles on
+   each request and each pair once, assigning pairs in
+   lexicographic rank order round robin across the three
+   requests. Use the same median estimator. This design lacks
+   the one-error guarantee.
+4. Report the separate Polars migration as a diagnostic only.
+   The actual confirmations are selective. Compare support of
+   raw and pooled nominations directly on the complete assessment
+   panel for the 455 primary triples. Do not count this as an
+   issued rule or change a failing confirmation to a pass.
+5. Reconstruct each unmodified decision and cross-check upped
+   and removed recommendations by independent mask enumeration.
+   Test single-error correction at every execution position and
+   exhibit the ambiguity of two observations. Repeating a
+   candidate, profile, or period does not create independent
+   software faults.
