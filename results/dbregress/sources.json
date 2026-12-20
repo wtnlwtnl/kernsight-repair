@@ -1,0 +1,1291 @@
+[
+  {
+    "driver": "references/sqlite_driver.c",
+    "expected": {
+      "rows": 1
+    },
+    "fixtures": {
+      "control": "e5a2054e74c340bbeeec32437cf9b82a02736c4b372196e3b66da8bbc9840d56",
+      "driver.c": "4a16aa2ba3abe9625b9730a408162c79ad3f6803b904ffbce5da23d3ae7c3a57",
+      "primary": "63b69a2c0bb845861ce481f1560f30607a72895db361f4c03fff5cc15c859055",
+      "setup": "c0e191c14271517d27204d9477eb4695e574fd79de7aed4e998e45a102f649fd"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2023-07-26",
+        "fossil": "b8f708e35d4fa027d12089ac7c5589c36da5f68b98cf9792bb11276bf233a860",
+        "version": "3.43.0"
+      },
+      "candidate": {
+        "day": "2023-07-26",
+        "fossil": "df099ad713011b67b09cb1e5f0fa2e6b45f9cee0ce9d3c118c5dbca3563d20a5",
+        "version": "3.43.0"
+      },
+      "fixed": {
+        "day": "2023-07-27",
+        "fossil": "837f2907e10b026f6db1ca2d44b4bf60a6f069bf534bf369ad9b5c513cb0c6e4",
+        "version": "3.43.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-003/reference.json",
+    "name": "json-small-snippet",
+    "parents": 2,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/json.c",
+      "src/printf.c",
+      "src/sqliteInt.h",
+      "src/vdbemem.c",
+      "test/fuzzdata6.db"
+    ],
+    "repeats": 1,
+    "size": {
+      "src/json.c": {
+        "new": 111202,
+        "old": 98651
+      },
+      "src/printf.c": {
+        "new": 45295,
+        "old": 43741
+      },
+      "src/sqliteInt.h": {
+        "new": 247194,
+        "old": 246350
+      },
+      "src/vdbemem.c": {
+        "new": 65551,
+        "old": 65373
+      }
+    },
+    "tests": [],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/json.c",
+        "parts": null
+      },
+      {
+        "file": "src/printf.c",
+        "parts": null
+      },
+      {
+        "file": "src/sqliteInt.h",
+        "parts": null
+      },
+      {
+        "file": "src/vdbemem.c",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "8c7ee455ffc3d84dde5e970857931ddf1b8ee0b8",
+      "candidate": "9095063e14df8395aab58e49524525f80bd1845f",
+      "fixed": "93853a48465e5eb14ab347eecc53f2b58a45ee02"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "846c35f612ca6211",
+        "rows": 300000
+      },
+      "primary": {
+        "digest": "846c35f612ca6211",
+        "rows": 300000
+      }
+    },
+    "fixtures": {
+      "control": "ebbcd03d35c77c3f2e223c317381025b8801f76b8f069e85149e2242964683b8",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "7c2c6019a2d1661d59b35df431b08b154d0815ddf2e03dc8d2caf8cf90e2aac4",
+      "setup": "3c58a3a6c8e9b293631ce3ca589fdbfe69bdb87c97f1aecb12a6d70fc3e35b53"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2017-10-02",
+        "fossil": "8000d230171fe53599fc6a916666f60f88f789e6c9c6c2869514c02d837d6fc8",
+        "version": "3.21.0"
+      },
+      "candidate": {
+        "day": "2017-10-02",
+        "fossil": "c9104b59c7ed360291f7f6fc8caae938e9840c77620d598e4096f78183bf807a",
+        "version": "3.21.0"
+      },
+      "fixed": {
+        "day": "2017-10-28",
+        "fossil": "d17ef7d153058f7332b3fec421ade42c67e26b06f36fc1629e6799537a5afc5f",
+        "version": "3.21.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/reselection/references/reselection-sqlite-004/reference.json",
+    "name": "view-coroutine-copy-3.21",
+    "parents": 2,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/expr.c",
+      "src/select.c",
+      "src/sqliteInt.h",
+      "src/test1.c",
+      "test/having.test"
+    ],
+    "repeats": 3,
+    "size": {
+      "src/expr.c": {
+        "new": 187127,
+        "old": 187134
+      },
+      "src/select.c": {
+        "new": 221210,
+        "old": 221250
+      },
+      "src/sqliteInt.h": {
+        "new": 189033,
+        "old": 189105
+      }
+    },
+    "tests": [
+      "test/having.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/expr.c",
+        "parts": null
+      },
+      {
+        "file": "src/select.c",
+        "parts": null
+      },
+      {
+        "file": "src/sqliteInt.h",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "de6422a609ea9fa7fade846acc874100a7361b7e",
+      "candidate": "3fc53942585d6afb8d21fcd7c29c2c815021041b",
+      "fixed": "fca23557fe1d3d246de864b3ebffd186e098b884"
+    }
+  },
+  {
+    "driver": "references/sqlite_size_hint_driver.c",
+    "expected": {
+      "control": {
+        "digest": "1:1:ok",
+        "rows": 1
+      },
+      "primary": {
+        "digest": "1:1:ok",
+        "rows": 1
+      }
+    },
+    "fixtures": {
+      "control": "33d1198781719cb868c97ecc86fa8472f3cad7b308603f3e2a9a1cdaac3b1c00",
+      "driver.c": "8a6b3fbc52d1178007cf2ec046cd71f5c5da839e1457ac5e97c82621264fc25b",
+      "primary": "f1ceaa1162a0c574ec4cb8cfbb158f11a1eccc734440b22fe2d7c54e19fbfa9d",
+      "setup": "17a3a7a2271dd35baf85e61bb156a29b92142f1bb821c4dafb322adf314ab31e"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2011-07-23",
+        "fossil": "08d0e8799e1441ef063b1cdf9e4107071a0f81ca",
+        "version": "3.7.8"
+      },
+      "candidate": {
+        "day": "2011-07-25",
+        "fossil": "05c9832e5f6eb705f1dce4e65cf4e2d56512ff6b",
+        "version": "3.7.8"
+      },
+      "fixed": {
+        "day": "2011-08-29",
+        "fossil": "639cc85a911454bffdcccb33f2976c683953ae64",
+        "version": "3.7.8"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-038/reference.json",
+    "name": "fcntl-size-hint-05c983",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/os_unix.c",
+      "test/wal5.test"
+    ],
+    "repeats": 1,
+    "size": {
+      "src/os_unix.c": {
+        "new": 229971,
+        "old": 229826
+      }
+    },
+    "tests": [
+      "test/wal5.test"
+    ],
+    "timeout": 60,
+    "type": "native-file-interface",
+    "units": [
+      {
+        "file": "src/os_unix.c",
+        "parts": [
+          [
+            3397,
+            3398,
+            3397,
+            3398
+          ],
+          [
+            3399,
+            3399,
+            3399,
+            3400
+          ],
+          [
+            3403,
+            3404,
+            3404,
+            3410
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "5d22e41f2d0aaa5c824c62c4cfb498de6e2ac2f2",
+      "candidate": "7d2dc7156ce267ca844793c20cd0c510a698de4b",
+      "fixed": "2f7820d8b57b6d15da7cd82239e14aafde1ca386"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "8137bc81217e4d01",
+        "rows": 200
+      },
+      "primary": {
+        "digest": "8137bc81217e4d01",
+        "rows": 200
+      }
+    },
+    "fixtures": {
+      "control": "09355193956c7398ecc893053a27137a4048f3726bc272995bd6a6bdd53ef799",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "97755a1692bdbd77671b5f9231c324d692f5b347452ab1df4fe34eb8c42510c0",
+      "setup": "8baa0c3e1143181a8e86fd2daf5ccf0aa5581fbc892108ea22dcee2b6a783017"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2016-02-25",
+        "fossil": "2e67a1c823c7003e7d2619c7d8b6db6ce046c527",
+        "version": "3.12.0"
+      },
+      "candidate": {
+        "day": "2016-02-25",
+        "fossil": "bf46179d4484376909dce40ffcc06fecb19b3544",
+        "version": "3.12.0"
+      },
+      "fixed": {
+        "day": "2016-07-27",
+        "fossil": "9e2b26811452a5011d0a97a689636fa4409da856",
+        "version": "3.14.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/reselection/references/reselection-sqlite-009/reference.json",
+    "name": "orderby-limit-bf4617",
+    "parents": 2,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/select.c",
+      "src/sqliteInt.h",
+      "src/treeview.c",
+      "src/where.c",
+      "src/whereInt.h",
+      "test/autoindex2.test"
+    ],
+    "repeats": 100,
+    "size": {
+      "src/select.c": {
+        "new": 205690,
+        "old": 205307
+      },
+      "src/sqliteInt.h": {
+        "new": 176426,
+        "old": 176270
+      },
+      "src/treeview.c": {
+        "new": 15011,
+        "old": 14971
+      },
+      "src/where.c": {
+        "new": 172505,
+        "old": 171575
+      },
+      "src/whereInt.h": {
+        "new": 24685,
+        "old": 24611
+      }
+    },
+    "tests": [
+      "test/autoindex2.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/select.c",
+        "parts": null
+      },
+      {
+        "file": "src/sqliteInt.h",
+        "parts": null
+      },
+      {
+        "file": "src/treeview.c",
+        "parts": null
+      },
+      {
+        "file": "src/where.c",
+        "parts": null
+      },
+      {
+        "file": "src/whereInt.h",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "d8c22ac655458ce388fe7517e3ff472ce2daf603",
+      "candidate": "eecb80e77e3556e9373237eff6ab0a8dad7eb5fb",
+      "fixed": "5f26e00761b3f886bc030f5f492115c86e2ba856"
+    }
+  },
+  {
+    "driver": "references/sqlite_driver.c",
+    "expected": {
+      "rows": 1
+    },
+    "fixtures": {
+      "control": "fad46f286526f03139fc0ab62a034326b69753faa1f38ff92d797bf8be200628",
+      "driver.c": "4a16aa2ba3abe9625b9730a408162c79ad3f6803b904ffbce5da23d3ae7c3a57",
+      "primary": "37a8a6ca64d9d81bdbe332eff97d63104e91890386f0c7a482c01d34fe26f1de",
+      "setup": "705293bd9fc248d2ce204034397c6415113c0783bd0906c30c8fdae0d402b96e"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2022-10-20",
+        "fossil": "6e545e2b846795fc67f8a90c04de284861a8a429ac686a7476b41c8ed7aabf75",
+        "version": "3.40.0"
+      },
+      "candidate": {
+        "day": "2022-10-20",
+        "fossil": "56442c9bdd7844454c79acf83323380ea3509cb2e0b9a3d538a6b51726ae6d07",
+        "version": "3.40.0"
+      },
+      "fixed": {
+        "day": "2022-12-21",
+        "fossil": "40549bacb3923e439627b0103bedd7da30258b69a46960040f7176e060f51f2f",
+        "version": "3.41.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-002/reference.json",
+    "name": "covering-index-virtual-column",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/expr.c",
+      "src/sqliteInt.h",
+      "src/vtab.c",
+      "src/where.c",
+      "src/whereInt.h",
+      "src/wherecode.c",
+      "src/whereexpr.c"
+    ],
+    "repeats": 1,
+    "size": {
+      "src/expr.c": {
+        "new": 227438,
+        "old": 227810
+      },
+      "src/sqliteInt.h": {
+        "new": 239726,
+        "old": 239745
+      },
+      "src/vtab.c": {
+        "new": 42520,
+        "old": 42513
+      },
+      "src/where.c": {
+        "new": 243203,
+        "old": 243621
+      },
+      "src/whereInt.h": {
+        "new": 30096,
+        "old": 30677
+      },
+      "src/wherecode.c": {
+        "new": 109938,
+        "old": 116139
+      },
+      "src/whereexpr.c": {
+        "new": 69551,
+        "old": 69628
+      }
+    },
+    "tests": [],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/expr.c",
+        "parts": null
+      },
+      {
+        "file": "src/sqliteInt.h",
+        "parts": null
+      },
+      {
+        "file": "src/vtab.c",
+        "parts": null
+      },
+      {
+        "file": "src/where.c",
+        "parts": null
+      },
+      {
+        "file": "src/whereInt.h",
+        "parts": null
+      },
+      {
+        "file": "src/wherecode.c",
+        "parts": null
+      },
+      {
+        "file": "src/whereexpr.c",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "9b6a28330b74642e532a814c1aabdcecd4ac026e",
+      "candidate": "63b3a64ca6d813baec8ab64c23123eb854460c1c",
+      "fixed": "fe83892bc12376c587b752e20de62d45ef1e7f82"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "42c39eb1e56cbd3b",
+        "rows": 5
+      },
+      "primary": {
+        "digest": "42c39eb1e56cbd3b",
+        "rows": 5
+      }
+    },
+    "fixtures": {
+      "control": "05d58a425c4c6fb2f40e982f1f2ddcdcf0bd0f505fdcd8971dfad02739111133",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "729f5788d9c49258861a16bc353cfded2ba84e67d9aebb03079266843621ca4d",
+      "setup": "5653a6c0e484bd4d9b98075c87147e1855727bdb1690b81681e83f9579a15f6c"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2010-04-14",
+        "fossil": "b87cb0c2bd9c52a938795a974e101879b81210e3",
+        "version": "3.6.23"
+      },
+      "candidate": {
+        "day": "2010-04-15",
+        "fossil": "defaf0d99a807027f8883bf821b6482025f9f54e",
+        "version": "3.6.23"
+      },
+      "fixed": {
+        "day": "2010-08-04",
+        "fossil": "e7a714b52c45af096af74049826d32c647abfe3f",
+        "version": "3.7.1"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-008/reference.json",
+    "name": "join-order-defaf0d",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/where.c",
+      "test/select2.test",
+      "test/triggerA.test",
+      "test/where3.test",
+      "test/where7.test",
+      "test/where8.test"
+    ],
+    "repeats": 5,
+    "size": {
+      "src/where.c": {
+        "new": 170921,
+        "old": 169582
+      }
+    },
+    "tests": [
+      "test/select2.test",
+      "test/triggerA.test",
+      "test/where3.test",
+      "test/where7.test",
+      "test/where8.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            1577,
+            1577,
+            1577,
+            1582
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            1619,
+            1619,
+            1624,
+            1626
+          ],
+          [
+            1620,
+            1621,
+            1627,
+            1627
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2571,
+            2572,
+            2577,
+            2578
+          ],
+          [
+            2578,
+            2579,
+            2584,
+            2585
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2600,
+            2601,
+            2606,
+            2608
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2626,
+            2627,
+            2633,
+            2634
+          ],
+          [
+            2632,
+            2633,
+            2639,
+            2640
+          ],
+          [
+            2634,
+            2634,
+            2641,
+            2642
+          ],
+          [
+            2638,
+            2638,
+            2646,
+            2647
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2706,
+            2708,
+            2715,
+            2717
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2729,
+            2729,
+            2738,
+            2739
+          ],
+          [
+            2732,
+            2733,
+            2742,
+            2744
+          ],
+          [
+            2738,
+            2739,
+            2749,
+            2750
+          ],
+          [
+            2741,
+            2742,
+            2752,
+            2753
+          ],
+          [
+            2746,
+            2746,
+            2757,
+            2767
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            2757,
+            2758,
+            2778,
+            2779
+          ],
+          [
+            2760,
+            2761,
+            2781,
+            2783
+          ],
+          [
+            2767,
+            2768,
+            2789,
+            2790
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            4017,
+            4018,
+            4039,
+            4040
+          ],
+          [
+            4020,
+            4022,
+            4042,
+            4045
+          ],
+          [
+            4026,
+            4027,
+            4049,
+            4054
+          ],
+          [
+            4028,
+            4031,
+            4055,
+            4058
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            4048,
+            4051,
+            4075,
+            4077
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            4063,
+            4063,
+            4089,
+            4090
+          ]
+        ]
+      },
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            4078,
+            4080,
+            4105,
+            4107
+          ],
+          [
+            4081,
+            4081,
+            4108,
+            4110
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "1e0f4a83d69a2eaa8fd334478a014d2a741a1aee",
+      "candidate": "ed754ce2cca0dbf6579daa4d34d36a215f65bc47",
+      "fixed": "5e377d90ed20af69113e58e64166830fdba10bac"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "3d47ab12aeae7065",
+        "rows": 10000
+      },
+      "primary": {
+        "digest": "9b2f782a17ff81a5",
+        "rows": 10000
+      }
+    },
+    "fixtures": {
+      "control": "5be617545ea55d0b6c37597cc7a89401f698843b9d824b446f924505a279240a",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "ac49f0ac4b880c4223c406819606143c69d4855ac5c1a474123d31b8f150946d",
+      "setup": "aec2c65f7d87cbf2913e7d785f52e3a65a45bf1de6247fb32a1b01809ff7dba1"
+    },
+    "flags": [
+      "-DSQLITE_ENABLE_FTS3"
+    ],
+    "history": {
+      "base": {
+        "day": "2010-11-24",
+        "fossil": "71011a4f9baf09ec6935ad591145252bf3c286ed",
+        "version": "3.7.4"
+      },
+      "candidate": {
+        "day": "2010-11-25",
+        "fossil": "ddc2b7ec2618b010c981ecfa05b3e53a9fac686f",
+        "version": "3.7.4"
+      },
+      "fixed": {
+        "day": "2010-12-10",
+        "fossil": "fa37d8eb7cd8049689068af2a80fe2cbb4a603f1",
+        "version": "3.7.4"
+      }
+    },
+    "manifest": "benchmark-dynamic/reselection/references/reselection-sqlite-007-r2/reference.json",
+    "name": "fts3-matchinfo-c95994",
+    "parents": 1,
+    "paths": [
+      "ext/fts3/fts3_snippet.c",
+      "manifest",
+      "manifest.uuid",
+      "test/fts3matchinfo.test"
+    ],
+    "repeats": 5,
+    "size": {
+      "ext/fts3/fts3_snippet.c": {
+        "new": 51810,
+        "old": 51622
+      }
+    },
+    "tests": [
+      "test/fts3matchinfo.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "ext/fts3/fts3_snippet.c",
+        "parts": [
+          [
+            1156,
+            1159,
+            1156,
+            1163
+          ],
+          [
+            1160,
+            1161,
+            1164,
+            1165
+          ],
+          [
+            1162,
+            1163,
+            1166,
+            1166
+          ],
+          [
+            1167,
+            1168,
+            1170,
+            1174
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "f9376540fa8e77b2924bba7605d705c627c1d9b4",
+      "candidate": "cf56554f42b396f0ae65e7db0ea5a3be33f3f3d4",
+      "fixed": "d3842765aeb04b2cd1edf6fd72bdf432c80bb435"
+    }
+  },
+  {
+    "driver": "references/sqlite_driver.c",
+    "expected": {
+      "rows": 1
+    },
+    "fixtures": {
+      "control": "7c4b42682f30756f166ae5b3084f83cf40e18a1b45f6dffaa3eb9aaa9e06a491",
+      "driver.c": "4a16aa2ba3abe9625b9730a408162c79ad3f6803b904ffbce5da23d3ae7c3a57",
+      "primary": "6463697da086c5b5757a1bad2e2530c1a6977555aa7f0e78e79670b3358ae073",
+      "setup": "fa557780348b057e43bcc9b4a17b9a2f7a111d57127fd3a5f4785d53c0fad03e"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2018-11-08",
+        "fossil": "8c74065f0031274d9bc711d5d53c39aefcfb2b2679811105974a2c7c7a9e1dcb",
+        "version": "3.26.0"
+      },
+      "candidate": {
+        "day": "2018-11-09",
+        "fossil": "531eca6104e41e4301fa2cf58bb8fec811da31e151a0f766c93aece5521d235b",
+        "version": "3.26.0"
+      },
+      "fixed": {
+        "day": "2018-12-31",
+        "fossil": "e130319317e761193890ef75787a3c114b61166f518df019697be8e2c820ec54",
+        "version": "3.27.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-004/reference.json",
+    "name": "scalar-subquery-531eca",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/where.c",
+      "test/autoindex5.test"
+    ],
+    "repeats": 1,
+    "size": {
+      "src/where.c": {
+        "new": 200142,
+        "old": 200177
+      }
+    },
+    "tests": [
+      "test/autoindex5.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/where.c",
+        "parts": [
+          [
+            856,
+            857,
+            856,
+            856
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "145d0a35d9c4ad030f67519e1b68b61505d4975f",
+      "candidate": "0b57d312b7c92020eaf35927f768d1d85fd3c275",
+      "fixed": "f01dae1f3218f6ff16ad3004554ab6bcede33cd8"
+    }
+  },
+  {
+    "driver": "references/sqlite_insert_driver.c",
+    "expected": {
+      "control": {
+        "digest": "100000:100000:850000:100000",
+        "rows": 1
+      },
+      "primary": {
+        "digest": "100000:100000:850000:100000",
+        "rows": 1
+      }
+    },
+    "fixtures": {
+      "control": "729d5ea64f8bd00a966379d363d111b8fe0c31bc8a6abb55ef97679d1411dbdb",
+      "driver.c": "c61622398d22f04e56bd7f8bd272c08bc567ed784bed8d49333be55089203279",
+      "primary": "209df7a1718da23cc1f58ca6dd75d506507fc5c3334f18036c4193a013c998e0",
+      "setup": "382e71c25379d3d94a70548bf1b62636c4f542d88468db980eb46b3a18c11e53"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2016-05-12",
+        "fossil": "0dc50d9915cd88916229ca5c3834de82fa16f017",
+        "version": "3.13.0"
+      },
+      "candidate": {
+        "day": "2016-05-12",
+        "fossil": "06c1e27ca868f247f8c27b03eb19aac004f28650",
+        "version": "3.13.0"
+      },
+      "fixed": {
+        "day": "2016-12-12",
+        "fossil": "9675518b33e8d40769daefb860dc748113f750b6",
+        "version": "3.16.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-005/reference.json",
+    "name": "inmemory-06c1e27",
+    "parents": 2,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/pager.c",
+      "src/pcache.c",
+      "src/pcache.h"
+    ],
+    "repeats": 100000,
+    "size": {
+      "src/pager.c": {
+        "new": 286499,
+        "old": 286508
+      },
+      "src/pcache.c": {
+        "new": 25509,
+        "old": 25193
+      },
+      "src/pcache.h": {
+        "new": 6550,
+        "old": 6541
+      }
+    },
+    "tests": [],
+    "timeout": 120,
+    "type": "transaction-sequence",
+    "units": [
+      {
+        "file": "src/pager.c",
+        "parts": null
+      },
+      {
+        "file": "src/pcache.c",
+        "parts": null
+      },
+      {
+        "file": "src/pcache.h",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "42bee5f4d6cefc9e467d6c7203a530f815e42b36",
+      "candidate": "91ef8ad42ceee04388ba471dfc8482ccaed91cc2",
+      "fixed": "5fa3d6ec3b069fe6ecd56380053c1a79c8099bd0"
+    }
+  },
+  {
+    "driver": "references/sqlite_driver.c",
+    "expected": {
+      "rows": 150
+    },
+    "fixtures": {
+      "control": "b17e7648c548db535d57d333ffae969ed3a7f7ef7c283b542e778e0aaef40307",
+      "driver.c": "4a16aa2ba3abe9625b9730a408162c79ad3f6803b904ffbce5da23d3ae7c3a57",
+      "primary": "e2def286f95d9618685cea8a52e556765ba8b17e3a46fb083c8c49fd30647880",
+      "setup": "20062ebc791249615590d78a06d59785bb892f65e3a051d1af695edf1561648c"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2023-03-01",
+        "fossil": "e72661eb680ea707a839cb3d5cf6c7ef03706e7b40af1b84760147e59cd61a50",
+        "version": "3.42.0"
+      },
+      "candidate": {
+        "day": "2023-03-01",
+        "fossil": "198b3e33dcfd74c7ba6abcf789ee81dfed464a50ebf15c8edeff349d36789fca",
+        "version": "3.42.0"
+      },
+      "fixed": {
+        "day": "2023-03-11",
+        "fossil": "dc9f025dc43cb8008e7d8d644175d8b2d084e602a1513803c40c513d1e99fea4",
+        "version": "3.42.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-001/reference.json",
+    "name": "leftjoin-view-198b3e",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/select.c",
+      "test/join2.test"
+    ],
+    "repeats": 30,
+    "size": {
+      "src/select.c": {
+        "new": 306901,
+        "old": 306925
+      }
+    },
+    "tests": [
+      "test/join2.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            3863,
+            3864,
+            3863,
+            3864
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "fe373482552e7b254cf6d3f94ca734014a58250b",
+      "candidate": "bf901148678bef77f5910c7046053021b611b40b",
+      "fixed": "80511f32f7e71062026edd471913ef0455563964"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "7417da623cd9ee9d",
+        "rows": 100
+      },
+      "primary": {
+        "digest": "7417da623cd9ee9d",
+        "rows": 100
+      }
+    },
+    "fixtures": {
+      "control": "ed5ee29062ea08b3ab96c934c88d529d8a01b8ca55ebe2dd3b43d958c22099fa",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "d3d214e6b21be7f7723fc09cf2ec11480bdf0870408a628d87c2bc2abd64810a",
+      "setup": "2468c6df6c5875322737af80f826be7960fa322e90de14145f4e490bf8fc6130"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2020-07-14",
+        "fossil": "5041f6a1c439b43c654e72a391517c115e222ef0e9a565907b03149b535e92c8",
+        "version": "3.33.0"
+      },
+      "candidate": {
+        "day": "2020-07-14",
+        "fossil": "b8ba2f17f938c03543a89dd29d6987163f7a4085a51de1aa14ea5504501c4f72",
+        "version": "3.33.0"
+      },
+      "fixed": {
+        "day": "2021-01-14",
+        "fossil": "249a71cc6822d6bdd5bb9e727aac81c6549693b418e9c0987b96850ee332c940",
+        "version": "3.35.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/reselection/references/reselection-sqlite-006/reference.json",
+    "name": "minmax-b8ba2f",
+    "parents": 2,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/select.c",
+      "src/where.c"
+    ],
+    "repeats": 100,
+    "size": {
+      "src/select.c": {
+        "new": 250980,
+        "old": 251013
+      },
+      "src/where.c": {
+        "new": 208752,
+        "old": 208463
+      }
+    },
+    "tests": [],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/select.c",
+        "parts": null
+      },
+      {
+        "file": "src/where.c",
+        "parts": null
+      }
+    ],
+    "versions": {
+      "base": "c37b7680a411d117852d0878fe5dde42b208d6b9",
+      "candidate": "9951522f0b7eb62242d0a74a9a47871247d93b0b",
+      "fixed": "41d01407ea19c94411bae520d1f7db56388f2c69"
+    }
+  },
+  {
+    "driver": "references/sqlite_compatible_driver.c",
+    "expected": {
+      "control": {
+        "digest": "de7f039a6404d195",
+        "rows": 200
+      },
+      "primary": {
+        "digest": "de7f039a6404d195",
+        "rows": 200
+      }
+    },
+    "fixtures": {
+      "control": "7d42d4d0dac5a10c03a79da7fd2888afc24d68ed8c5e155d185a689b005a8da6",
+      "driver.c": "44e1e64e9be46d4fdf3de413f80c1d7f17eaeb82274de524333e463150113bbc",
+      "primary": "039baac0e67a37c493b563bc4d82b439282ffa177345f337048cc1e21d8572ff",
+      "setup": "82826c08e063aa62ee3faad512c59cd20ab0fd93deefd0d8180ec07bf9b372b3"
+    },
+    "flags": [],
+    "history": {
+      "base": {
+        "day": "2022-11-24",
+        "fossil": "a2b6883ac2ef878f525ee847b170beb9f9ab9d1fa67557101be2cdae1e7f7a57",
+        "version": "3.41.0"
+      },
+      "candidate": {
+        "day": "2022-11-25",
+        "fossil": "1ad41840c5e0fa702ba2c0df77a3ea126bd695b910b5d1271fa3129c38c58f5f",
+        "version": "3.41.0"
+      },
+      "fixed": {
+        "day": "2023-02-22",
+        "fossil": "aa6bd6dff751223e302575c60f335707e4bb820bff716cab3706b564e18ed7ed",
+        "version": "3.41.0"
+      }
+    },
+    "manifest": "benchmark-dynamic/references/dynamic-pilot-007/reference.json",
+    "name": "pushdown-1ad418",
+    "parents": 1,
+    "paths": [
+      "manifest",
+      "manifest.uuid",
+      "src/select.c",
+      "test/pushdown.test"
+    ],
+    "repeats": 200,
+    "size": {
+      "src/select.c": {
+        "new": 294512,
+        "old": 293796
+      }
+    },
+    "tests": [
+      "test/pushdown.test"
+    ],
+    "timeout": 120,
+    "type": "sqlite-select",
+    "units": [
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            4052,
+            4052,
+            4052,
+            4080
+          ]
+        ]
+      },
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            4155,
+            4156,
+            4183,
+            4185
+          ]
+        ]
+      },
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            4374,
+            4387,
+            4403,
+            4404
+          ]
+        ]
+      },
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            5038,
+            5038,
+            5055,
+            5060
+          ]
+        ]
+      },
+      {
+        "file": "src/select.c",
+        "parts": [
+          [
+            5062,
+            5062,
+            5084,
+            5087
+          ]
+        ]
+      }
+    ],
+    "versions": {
+      "base": "eb84c81c53b5b53f8ac259705a0702c57629e8bc",
+      "candidate": "23f61a4ba80695ee6e9d88e56294d0dae24d5a41",
+      "fixed": "bcb3215630380b2c0c4a62d19a13a12a192dfa02"
+    }
+  }
+]

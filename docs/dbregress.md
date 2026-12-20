@@ -123,3 +123,35 @@ not count them as independent regressions, use binomial error
 claims for hardware runs, extrapolate to earlier regressions that
 did not survive data selection, or recommend reverting an SQLite
 source change on the basis of two microbenchmarks.
+
+## Source inspection and compatibility notes
+
+The [archived inventory](../results/dbregress/sources.json) checks
+all 36 commit snapshots and compares the first parent in each
+Fossil manifest with the published Base. All 12 agree. Four sources
+have just one unit and eight have more than one before trying
+compilation. The introducing commits date from 2010 to 2023.
+Eight changed one or more Tcl test files still present in Candidate.
+All changes and fixture digests refer to the audit record, even where
+earlier reference packages remain elsewhere in the original archive.
+
+We checked amalgamation generation only on the candidate versions
+of the JSON, size-hint and join-order cases. An initial sandbox on
+the JSON case lacked the target of the system awk link. The sandbox
+now maps the awk and cc link targets to the installed tools. All
+three generated the amalgamation. No timings or database queries
+were involved. The Tcl development package is unpacked locally.
+A nominated full action counts as an all-stage return if it passes
+both phases. An unselected full action is diagnostic only and no
+full action counts as a strict partial reversal.
+
+~~~sh
+python scripts/dbregress_data.py --fetch
+python scripts/dbregress_build.py --fetch
+~~~
+
+The initial inventory can also be checked against the archive with
+`python scripts/dbregress_data.py --out results/dbregress --verify`.
+Use Debian 13 on x86-64 with GCC, make, Tcl 8.6 and bubblewrap.
+The build downloads the specified development headers into the
+data folder without installing system packages.
