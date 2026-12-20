@@ -1,0 +1,125 @@
+# Can part of a real introducing commit be undone?
+
+## Cases fixed before trial builds and local timings
+
+An unedited upstream test suite and a controlled mixture of historical
+optimizations answer different questions. Here the slow change itself
+comes from a third-party study, not a mixture assembled for this work.
+Use [DBRegress, 29 October 2026](https://doi.org/10.5281/zenodo.23765623)
+and its 22-case audit. This is an archive reference. We have not
+established a peer-reviewed publication for the associated manuscript.
+The authors selected 22 executable cases from 668 public families
+through screening, mechanism quotas and successful reference
+measurements. Independent review was still pending in the audit.
+
+Take **all 12 SQLite cases** in that roster. The other two engines
+use different protocols and build systems. SQLite supports a private
+process per measurement on one CPU. These 12, including a transaction
+sequence and a file operation, form the denominator throughout.
+We know their selection, workload definitions, approximate scales,
+reference version relationships and drivers. We have looked at the
+number of file and hunk changes on GitHub and have started retrieving
+the source archives. Their regression status is known. We have not
+built a local variant or measured a local outcome.
+
+Use the three commits specified for each case. Base and Candidate
+are the reported parent and its immediate child. Fixed is a subsequent
+upstream repair revision and may contain other changes. Compare it
+separately. The method can access the Candidate and Base code and
+the reported workloads. It cannot read the Fixed code, timing outcomes
+or diagnosis. This is an intervention experiment on an already known
+version interval. It cannot measure discovery of relevant inputs.
+
+## Construct an intervention space without using timing
+
+* Retain the Candidate tree. Find modified engine files in `src/`
+  or `ext/fts3/` with suffix .c, .h or .y, omitting test*.c.
+  Restore from Base. Record all changed paths and sizes, including
+  out-of-scope ones. Never substitute Fixed. Make a deterministic
+  list in path order. If only one file changes, partition into the
+  edit groups of a three-context-line diff (Python SequenceMatcher,
+  autojunk disabled). Keep all operations in such a group together.
+  More than one file gives whole-file units. Retain just one if
+  there is one. Reversing all units must restore every selected file
+  byte for byte. Do not split one line. Record file additions or
+  deletions as indivisible units.
+* Partition the ordered units into at most three contiguous groups.
+  Try the largest number first, using the earliest groups for
+  remainders when the sizes differ. Require that every combination
+  builds. On a compilation failure retain its diagnostic and reduce
+  the number of groups by one. Do not choose group boundaries by
+  timing, outputs, authors' fixes or alternative compiler settings.
+  If there is no usable partition count no return. A single block
+  is a real rollback but cannot show reduction within the change.
+* Use the historical make target for the amalgamation, one fixed
+  GCC toolchain, -O2 and -DNDEBUG. Enable FTS3 where requested.
+  Build and run in disposable Linux sandboxes with no network.
+  Record compatibility issues before measurements. Use the four
+  published benchmark drivers with the supplied SQL and repetitions.
+  Respect which driver and flags belong to each case. Do not patch
+  driver or workload after seeing treatment times.
+
+## Measurements
+
+A request consists of the published primary workload and its negative
+control, on separate fresh databases, in random order. Measure the
+sum of their internal durations, excluding setup exactly as in the
+drivers. The pair of workloads is our constructed analysis unit.
+They are not an observed end-to-end application request. Keep
+durations, row counts and result digests separately. For the native
+case use an empty, private file in the process's temporary directory.
+Keep the output checks on the original number of operations. Use the
+reference timeout per process. Preflight on Base and Candidate,
+then every alternative, checking published row counts and digests
+where given and identical results on both workloads relative to
+Candidate. Never impute a duration at a timeout. A failed alternative
+supplies neither hits nor misses. A failure on Base or Candidate
+prevents a recommendation. Benchmark agreement is a weak check
+on other uses of the library.
+
+1. Randomize case order, primary/control order per request (common
+   across versions), and version order within each block using
+   separate streams of seed 51266822. Use 23 Base requests followed
+   by 12 Candidate requests for monitoring. Also measure an unchanged
+   Base stream sharing the first 23. Select using the first two-high
+   alarm on the total or either channel, with 16 warm references.
+   No credit for an early or absent first alarm. Record the channel
+   at the trigger. Rank the tiny list of source groups in file and
+   position order. Use measured interventions to distinguish them.
+   Attribute no success to locating a commit among several versions.
+2. Use the [three-edit extension](wide.md) at an 80-execution cap
+   with a three-request pilot, in size then position order.
+   For a singleton in a one-group study use 18/26. For two groups
+   require 12/16 for both sizes. For three groups use 18/26, 10/13
+   or 5/5 by nominated size. Keep the 20% strict saving, 1.5
+   multipliers and ordinary output veto. Test the same frozen
+   proposal without flexible labels as a comparator. Record the
+   candidate's full source reversal, actual Base and Fixed as
+   separate comparisons at assessment. Count only nominal goals.
+3. Collect a dense blocked design of three pilot, 26 confirmation
+   and 20 new assessment requests, even for a missing alarm.
+   Use the required prefixes only. Include Base and Fixed in
+   assessment for comparison. A supported condition requires over
+   half the assessment votes. The primary outcomes are supported
+   all-stage returns among **12**, and the number restoring a
+   strict nonempty subset of the selected engine changes. Also
+   report supported complete rules, the full roster, build and
+   behavioral attrition, sizes, alarms, median ratios on both
+   workloads, and behavior of unmodified Fixed. Report the
+   partial-reversal count separately for cases with a buildable
+   multi-group partition. If measured, the full action counts
+   even for a one-group case in diagnostics only. No tuning or
+   retesting a different proposal after a rejection.
+4. Keep timing-based and test-based conclusions distinct. Inventory
+   changed upstream Tcl tests between Base and Candidate. Where
+   feasible run them separately, comparing to Candidate. Record
+   compilation and harness failures explicitly. A newly failing
+   test is a veto on deployment regardless of timings. A missing
+   or unrun test never counts as a preserved pass.
+
+The released archive makes successful reproductions likelier by
+construction. Repeated drivers reuse a single task per case. Do
+not count them as independent regressions, use binomial error
+claims for hardware runs, extrapolate to earlier regressions that
+did not survive data selection, or recommend reverting an SQLite
+source change on the basis of two microbenchmarks.
