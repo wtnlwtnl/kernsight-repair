@@ -1,0 +1,168 @@
+# Reverting a real default only for queries that need it
+
+## Why this release
+
+The [Polars 2.0 upgrade guide](https://github.com/pola-rs/polars/blob/4d5208aa6e71725ce542d64366d66b5ba4a79b12/docs/source/releases/upgrade/2.md)
+documents a change to the lazy execution engine. Collecting with the
+default argument now resolves to streaming. The previous default was
+in-memory. The guide gives a process-wide setting and an override on an
+individual query. It also warns users about output order. For a program
+with several reports, when should a developer retain the new default,
+pin the old engine for a subset, or pin it for the entire job?
+
+We designed this study after the three routine replays, the first
+SQLite tests and the [conditional rule](deadlines.md). We have seen
+those datasets' outcomes, including the lack of gains on linked jobs,
+and progress but no summaries on DuckDB and Sakila. We reviewed public
+reports including [30024](https://github.com/pola-rs/polars/issues/30024),
+[29549](https://github.com/pola-rs/polars/issues/29549) and
+[30938](https://github.com/pola-rs/polars/issues/30938). They motivate
+checking a default change. We deliberately use a separate fixed list
+of benchmark questions, keeping even the ones that do not slow down.
+We know the release documentation, schemas and wheel availability.
+We have not measured any of these Polars tasks or run the engines.
+
+The main test concerns **one real migration**, from Polars 1.44.2
+to 2.0.0, across a census of constructed jobs drawn from 15 report
+definitions. No historical optimization is reversed to manufacture a
+regression. A candidate action pins an individual lazy collection to
+the documented in-memory engine while keeping the newer package. All
+other queries use the default. Each subset is a real, executable
+maintenance alternative. This is not a sample of 455 independent
+regression reports. Report counts on the census and show sensitivity
+to removing jobs containing any one report. Do not attach sampling
+intervals to permutations of a shared query.
+
+## Fixed external task list and adaptations
+
+Use all ten questions in the [H2O.ai database benchmark group-by
+workload](https://github.com/h2oai/db-benchmark/blob/c7421051af7530951d16b1505158371aebc0d2c1/polars/groupby-polars.py)
+and all five in its [join workload](https://github.com/h2oai/db-benchmark/blob/c7421051af7530951d16b1505158371aebc0d2c1/polars/join-polars.py).
+Implement the questions independently with the current lazy API,
+including joins so the documented engine selection applies to them.
+Adapt input size, cardinalities, encodings and join output for a single
+CPU. Use in-memory data and timed collections only. These are derived
+workloads and no comparison with published benchmark speeds is intended.
+
+|Key|Question|
+|---|---|
+|G1|Sum v1 by id1|
+|G2|Sum v1 by id1 and id2|
+|G3|Sum v1 and mean v3 by id3|
+|G4|Means of v1, v2 and v3 by id4|
+|G5|Sums of v1, v2 and v3 by id6|
+|G6|Median and sample standard deviation of v3 by id4 and id5|
+|G7|Maximum v1 minus minimum v2 by id3|
+|G8|Largest two v3 values in each id6 group, including ties|
+|G9|Squared correlation of v1 and v2 by id2 and id4|
+|G10|Sum v3 and count by the six ID columns|
+|J1|Small integer dimension, inner|
+|J2|Medium integer dimension, inner|
+|J3|Medium integer dimension, left|
+|J4|Medium string dimension, inner|
+|J5|Large integer dimension, inner|
+
+Use random integer category codes for group keys and integer joins,
+a string key for the fourth join, integer inputs for v1 and v2, and
+exact binary fractions for v3. Keep categorical counts small in G6
+and G9 so there are repeated observations. Use dimension tables with
+unique keys and gaps. Return a stable source row identifier, v1 and the
+lookup value for each join, including missing right values when
+applicable. Fresh tokens produce new data. Build all three reports on
+one data batch per request and reuse immutable inputs under other
+bindings on that request. Discard order where unspecified, preserving
+the full multiset of result rows. Keep a deterministic, documented
+contract for floating comparisons and invalid correlations. Compare
+all rows to independent NumPy calculations outside the timer.
+Include four more boundary inputs covering small, duplicate, tied,
+low-variation and missing-match cases. Check all templates and
+both settings on every version for compatibility before timing and
+document any adaptations. Never discard a task because of its speed.
+
+## Fixed schedule
+
+Run with one CPU available to each worker, Polars and numerical
+thread counts one, a separate persistent process per version, no
+external data, and no engine-affinity environment override. The
+controller does not execute arbitrary expressions from issue reports.
+Shuffle all episodes using seed 64821197, independently shuffle slots
+within jobs, and select shams by taking every fifth combination in
+lexicographic enumeration within each group. Include all outcomes.
+
+|Group|Installed package|Rows|Census|Changes|Shams|
+|---|---|---:|---|---:|---:|
+|Primary|2.0.0|8,192|Every triple|455|91|
+|Pairs|2.0.0|8,192|Every pair|105|21|
+|Larger|2.0.0|65,536|Every pair|105|21|
+|Later|2.2.0|8,192|Every pair|105|21|
+
+For changes use 1.44.2 as the previous release. Shams keep the
+installed package throughout. Run three untimed warmups, then 20–28
+pre-release observations including the first sixteen used for the
+reference and twelve installed observations. The detector sees no
+release marker. Use the original combined two-reading test. A
+premature or absent first alert loses the opportunity. Rank by
+two-reading projected excess. Charge detection separately.
+
+For every timely alarm run the [three-request stage-constrained
+pilot and complete rule](deadlines.md) in the installed release.
+Physically dispatch every required version of the job, using
+uniformly permuted order on matched requests. Do not measure arms
+outside the required family during confirmation. No retry or new
+proposal on the same release. Require 18 of 26 or 10 of 13 per
+condition in three-stage jobs and 12 of 16 for either size on pairs.
+Keep the complete fixed horizon, even for failures, at most 73 or
+76 timed executions respectively. If timing supports a report,
+apply the binding and run the four reserved checks on every
+recommended action and the control. Revoke a failed branch and keep
+at most the anchor. A failed anchor leaves the default. Record the
+final action for every deadline mask. Dispose of the changes after
+checking. No irreversible change or mutation of the data is involved.
+
+## Evaluation and comparisons
+
+Assess each job on 64 independent requests with all four or eight
+bindings in random order on each input. Require more than half
+(33) votes on every condition, no lost output on each recommended
+arm and all boundary checks. This full panel is the primary
+assessment. At each choice of deadlines also ask how many changes
+are actually necessary, testing all nonempty proper subsets.
+Report eligibility, strict-majority contradictions, ties and
+inconclusive outputs separately. Count retained endpoints and
+complete answers through five percentage points of numerical
+variation. Keep assessment separate from selection.
+
+The primary outcome is the **difference in the number of releases
+with a supported complete answer across every choice of deadlines**
+between the frozen conditional rule and holding its original action
+fixed for all deadlines. Count the positive and negative discordances
+on the same releases. Separate rules depending on one deadline,
+other nonconstant rules, and universally valid fixed actions. A
+three-edit remedy is outside the pilot's search. Count those losses.
+Repeat the adjustment for every mask and the diagnostic of
+extrapolating from all and no deadlines without intermediate checks.
+These additional replays receive no credit as live returns.
+
+Compare with forcing the old engine on every report. This is an
+available migration strategy. Report jobs meeting the overall and
+all-stage goals, and jobs where a proper subset also suffices.
+Count unneeded overrides. Check whether the highest-ranked query was
+sufficient and whether this is a necessary change across the measured
+qualifying choices. Also show per-template median times across episodes
+and frequencies of local excess. These diagnostics do not identify
+one uniquely responsible source line.
+
+For complete live answers on the primary triples, run a second
+assessment with just the proposed family, i.e. current plus all
+nonempty subsets of S. Use the **same 64 inputs** and restrict the
+random order on each input. Randomize which assessment runs first,
+independently by episode. Report support in both panels as a paired
+sensitivity check. Do not replace the primary assessment. The
+experiment changes the panel and lacks isolation of processor cache,
+allocation or scheduling effects.
+
+Keep aggregate timings, seeds, relative orders, outputs of the
+comparison, initial and final bindings, preflight checks and version
+identifiers. Resume after a restart from the last fully written
+episode with the exact program and environment. This is a fixed
+research protocol saved in version control before measurement.
