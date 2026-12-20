@@ -106,3 +106,112 @@ controls the fraction of overstatements among issued reports,
 assessment accuracy, a future run or new content. The inference
 concerns only timing majorities along the realized histories.
 
+
+## Results of the fixed experiment
+
+All 180 settings completed on the pinned CPU in 724 s, with
+108,907 native pipeline invocations including warmup, checking
+and assessment. Of 120 mixtures, 16 had an early alarm and
+104 first signaled after the switch. Sixty-four had a proposal,
+split evenly between one and two edits. There were 1,248
+confirmation bit draws, 625 putting the control last. The
+counts of rules with 1, 3, 4, 5 and 6 conditions were 32, 9,
+19, 3 and 1. Decision cost was 5,512 calls in these mixtures.
+The two-order assessment alone used 95,232.
+
+The table reports complete decisions among all 120 mixtures.
+A primary pass requires agreement on every condition in **each**
+order, with 101/200 or 13/24 votes as appropriate. The
+opposite-order claims are included in the average row.
+The two last columns use the same complete Kodak images.
+
+|Pilot and test|Issued|BSDS|Kodak window|Full fixed|Full scaled|
+|---|---:|---:|---:|---:|---:|
+|Rule, iid cutoff|54|52|53|0|51|
+|Rule, parity cutoff|44|42|43|0|41|
+|Rule, sum of bounds|46|44|45|0|43|
+|Rule, joint average|50|48|49|0|47|
+|Rule, also opposite|30|29|29|0|29|
+|Constant, joint average|40|39|38|0|37|
+|One switch, joint average|51|49|50|0|48|
+|Constant, also opposite|29|28|28|0|28|
+|One switch, also opposite|30|29|29|0|29|
+
+The same 48 rules had support on both BSDS and Kodak windows.
+On BSDS both individual orders and pooling each retained 48.
+The corresponding window counts were 50, 49 and 50, and on
+scaled images 47, 48 and 48. All 50 passed every applicable
+output check. The discrepancy on the large inputs concerns
+timing. Scaling grants about 2.55 times as much time. It cannot
+rescue an application requiring the original fixed deadlines.
+A fresh assessment neither verifies nor refutes a bound on
+potential votes during confirmation.
+
+Across BSDS images, the order-calibrated rule added four
+supported decisions versus adding the bounds, six versus
+parity and lost four versus the original iid cutoffs.
+The last comparison exchanges an assumption for availability.
+All four gains over addition were one-switch rules with
+exactly four conditions, indices 123, 142, 135 and 65. All
+survived on Kodak windows and scaled images. Each had 11
+votes at its weakest condition. This is the narrow boundary
+where sharing an ordering bit saved an observation.
+
+### Which repair to keep
+
+Of the 48 supported average decisions, ten authorized at least
+one smaller edit, covering 40 deadline sets across these
+ten settings. Requiring the opposite assertion left a single
+such case, with four sets. Across the 120 settings the average
+test gained ten and lost one against the fixed action. It gained
+none and lost one against the simple switch. The two differences
+are instructive.
+
+* On setting 136 the rule tried to keep only the color lookup
+  edit when blur was unconstrained. That exception got zero
+  of 13 confirmation hits. The constant pair received at least
+  12 votes on each obligation. On BSDS the exception got just
+  68 and 64 of 200 hits, in the two orders.
+* On setting 156 the stages were sharpen, resize and reduce.
+  The rule would require the pair even for a limit on sharpen
+  alone. Restoring sharpen missed that target on zero of 13
+  inputs, then on just 5 and 9 of 200. The switch required
+  the pair only when reduce was protected. Its weakest counts
+  were 12, 186 and 183, respectively. We retain the lost decision.
+
+There were no nominations in the other 60 settings. On all
+forward, one alarm preceded the marker and 19 streams were
+silent. All reversed gave two early and 18 later alarms.
+Among 20 untouched installations ten alarmed, including seven
+before the arbitrary marker. **All ten are false alarms.**
+The three after the marker were still processed by the
+original controller. The order calculation in this experiment
+covers confirmation only. See the [combined procedure](serial.md)
+for a different alarm and additional assumptions.
+
+### Reproduction
+
+~~~sh
+python scripts/order_bounds.py --out results/order-game --verify
+python scripts/order_study.py --out results/order-game --verify
+python -m pytest tests/test_order_game.py tests/test_order_rule.py tests/test_order_trial.py
+~~~
+
+For new measurements, follow the [native build](imaging.md).
+The trial uses the same base, fetches missing assessment sources
+when requested and requires a single allowed CPU. Independent
+random draws and fresh timings will differ. Choose a new output
+directory or start from a clean checkout.
+
+~~~sh
+python scripts/order_bounds.py
+taskset -c 4 python scripts/order_trial.py --fetch
+python scripts/order_study.py
+~~~
+
+The [audit](../results/order-game/audit.jsonl.gz) records each
+obligation, vote count and assessment. Cross-checking uses both
+the intersection algorithm and all eight masks. The trial also
+records [machine metadata](../results/order-game/machine.json)
+and the compressed measurements. Image credits remain with
+the BSDS and Kodak sources linked above.
