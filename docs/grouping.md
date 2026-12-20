@@ -99,3 +99,56 @@ A larger absolute measurement budget is never required than the
 complete fixed schedule. These are statements about a fixed matrix.
 Regrouping real jobs can change timings, as tested here. Separating
 these two questions is essential.
+
+## What changed with eight consecutive inputs?
+
+The 195 cases completed all 2,050,560 planned job executions. We
+observed no output differences. The dedicated period supported
+191 original reports. Interleaving 38 variants disagreed with it
+on 16 cases. Grouping exactly the same work disagreed on seven.
+In 11 cases grouping restored agreement and in two it broke it.
+The reduction was **9 of 195, or 4.62 percentage points**.
+Of the 8,192 equally likely assignments of the 13 discordant
+cases under the sharp null, 184 are at least as extreme in absolute
+value. This gives a two-sided p of 0.02246. Both losses were on
+direct queries. Counts of improvements and losses were 5 and 2
+on the 80 direct cases, 6 and 0 on the 115 with joins.
+
+Cells give support / disagreement with the dedicated period for
+the same outcome. Fourteen original claims reached five points.
+
+|Period|Anchor (195)|Original report (195)|Five points (14)|Time ratio, current|Time ratio, action|
+|---|---:|---:|---:|---:|---:|
+|Dedicated|192 / 0|191 / 0|14 / 0|1.000|1.000|
+|Small, interleaved|191 / 3|190 / 3|13 / 1|1.008|1.030|
+|Small, grouped|192 / 2|191 / 2|14 / 0|1.008|1.042|
+|38, interleaved|186 / 8|177 / 16|10 / 4|1.205|1.418|
+|38, grouped|191 / 5|188 / 7|13 / 1|1.039|1.095|
+
+Small and full panels disagreed on the original statement 15 times
+when interleaving and five times with grouping. The 16 disagreements
+with dedicated execution under full interleaving occurred 1, 5, 2,
+3 and 5 times in period positions one to five. With grouping those
+figures were 4, 1, 1, 0 and 1. The timing ratios are medians over
+cases of ratios of within-period medians. Aggregates hide variation
+and the dedicated measurement can itself be wrong for a deployment.
+The result is about agreement with one specified reference in this
+experiment. Testing a single group size does not identify an optimum.
+
+An interruption split the randomized schedule after 74 completed
+cases (901 seconds through the checkpoint). The trial replayed
+completed records and repeated the incomplete case under the same
+program, using 1,506 seconds in the final segment including final
+replay validation. Source, environment and period identities are
+checked on resume. The independent analysis took 23 seconds.
+
+[Archive and verification data](../results/grouping/) ·
+[Analysis](../scripts/grouping_study.py) ·
+[Grouped stopping rule](../kernsight/grouped.py)
+
+~~~bash
+python scripts/grouping_study.py --out results/grouping --verify
+# New measurement after obtaining Chinook per the catalog protocol
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 python scripts/grouping_trial.py --data data/retail
+python scripts/grouping_study.py --decisions runs/grouping.csv
+~~~
