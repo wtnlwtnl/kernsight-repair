@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("plan_choice_study", "--root", root, "--out", root / "plan-choices", "--verify"),
         ("flag_images_study", "--out", root / "flag-images", "--verify"),
         ("plan_study", "--root", root, "--out", root / "plan-pilot", "--verify"),
         ("stage_study", "--root", root, "--out", root / "stage-pilot", "--verify"),

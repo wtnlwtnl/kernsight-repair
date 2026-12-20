@@ -229,3 +229,48 @@ some measured versions can no longer be selected. This separates
 choice of action from choice of observations. It does not
 separate the effect of more calls from the effect of measuring
 different versions.
+
+### Holding observations fixed
+
+Replaying all 1,472 settings with this restriction yielded
+different explanations by workload. On Sakila, excluding the
+fourth edit changed **no nomination** for either the job or
+the complete rule, at either depth. The 42 complete supported
+decisions remained 42. With only the three actions eligible,
+changing the pilot observations at depth three gained two and
+lost one versus the ordinary 21-call plan method (41). For
+job-only it gained one and lost none. The other four of the
+five net gains over the original 37 were already present at
+three with plan grouping. No ability to select a fourth edit
+is needed to explain these results.
+
+On direct Chinook reports at depth three, the fourth or fifth
+edit could matter. Allowing the extra choices turned one local
+success into two, with one gain and no losses at either width
+relative to the restriction. For the job-only target the gain
+and loss counts were 2 and 0 at four, and 3 and 1 at five.
+At five, changing the observations alone also lost two cases
+against the three-way plan pilot, leaving the full five-way
+procedure tied overall (83). No wider schedule at depth three
+was feasible on the joined reports. At depth one the larger
+choice set changed one joined local nomination with maximum
+width five but neither procedure supported it.
+
+These comparisons do not establish that larger menus
+usually improve decisions. They separate the nominal
+benefit of a larger action set from other effects of changing
+the pilot design on exactly the recorded histories.
+
+~~~sh
+python -m pytest -q tests/test_plan_pilot.py tests/test_stage_pilot.py
+python scripts/plan_shapes.py --out results/plan-pilot --verify
+python scripts/plan_study.py --out results/plan-pilot --verify
+python scripts/plan_choice_study.py --out results/plan-choices --verify
+~~~
+
+To rebuild SQLite plan output from source, include
+--chinook /path/to/Chinook_Sqlite.sqlite and
+--sakila /path/to/sakila_master.db with plan_shapes.py, using
+the [Chinook](catalog.md) and [Sakila](access-paths.md) data
+versions and the archived SQLite version. The other verifiers
+need no database installation beyond the recorded outputs.
