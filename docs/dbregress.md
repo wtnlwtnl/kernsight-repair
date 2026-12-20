@@ -188,3 +188,30 @@ the previous build step even if results are available elsewhere.
 After a process interruption `--resume` checks the environment,
 binary and program fingerprints and every completed launch in the
 journal. Reuse this option only for the same schedule and data.
+
+## Checking the changed tests
+
+The [test runner](../scripts/dbregress_tests.py) uses the Candidate
+copy of each changed Tcl script even on Base and Fixed. Use that
+version's testfixture binary and support files. Build on the same
+source groups and with the same configuration command, on a fresh
+tree, and run each file in a fresh private directory. SQLite's
+test binary can turn on features omitted from the timed driver.
+Keep test outcomes separate from measured performance.
+
+Count a preserved file only if Candidate and its counterpart both
+finish with zero errors, at least one explicit named pass and the
+same named passes in the same order, with matching final counts.
+The harness count may include an accounting check. The separate
+named count excludes that check. A pass on Candidate followed by
+a reported test failure is a veto. A compiler diagnostic, an empty
+file, a changed list of passes and a timed-out script (240 s)
+are separate inconclusive outcomes. A test script that cannot
+be validated against Candidate earns no credit. Keep all outcomes
+including for unselected versions and every changed test.
+
+~~~sh
+taskset -c 2 python scripts/dbregress_tests.py
+python scripts/dbregress_tests.py --out results/dbregress --verify
+~~~
+
