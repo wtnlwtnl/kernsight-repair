@@ -149,3 +149,48 @@ do
     python scripts/replication_study.py --source "$source" --root results --verify
 done
 ~~~
+
+## A common endpoint including subset ties
+
+The [harmonized comparison](../scripts/support_study.py) applies the
+stricter majority requirement of the range study to **every** recorded
+decision policy on the three routine sets. This analysis follows all
+three sets of outcomes. In addition to requiring a majority of hits,
+a valid miss must occur on at least 11 of the 20 assessment requests
+for each nonempty proper subset. The denominator includes early alarms
+and abstentions. There is one proposal per rule. No confirmation data
+are changed. Read the entries as supported and retained without
+support, in that order, among 336 releases per cell.
+
+|Decision rule|Discovery, stages|Repeat, stages|One call, stages|Discovery, job|Repeat, job|One call, job|
+|---|---:|---:|---:|---:|---:|---:|
+|Pilot with separate votes|187 / 3|210 / 2|184 / 2|234 / 1|258 / 4|213 / 3|
+|Pilot, restoration only|198 / 12|222 / 7|193 / 5|237 / 7|261 / 6|218 / 13|
+|Direct threshold|199 / 4|218 / 3|186 / 6|145 / 1|161 / 4|132 / 3|
+|Direct, same confirmation draws|196 / 4|211 / 3|184 / 3|144 / 0|159 / 4|129 / 2|
+|Simultaneous, top two|184 / 5|216 / 1|187 / 4|236 / 1|251 / 2|213 / 5|
+|Simultaneous, top three|145 / 4|190 / 0|142 / 1|210 / 0|238 / 0|188 / 0|
+|Twice by medians|221 / 17|237 / 12|212 / 14|248 / 8|263 / 9|233 / 15|
+
+For example, assigning one unit of value to a supported action and
+charging a common cost for each unsupported return puts the discovery
+stage comparison of medians and the pilot at break-even when that cost
+is (221−187)/(17−3) = 2.43 units. The analogous values for the repeats
+are 2.70 and 2.33. This exploratory trade-off treats abstention as zero
+and ignores measurement cost. It is not a deployment utility model.
+The median rule can be attractive if acting without support is cheap.
+
+The [counts](../results/ranges/policies.json) also give the paired
+discordances for each policy against the pilot, the effect of
+omitting each change and an arithmetic check of the
+[grouped schedule](grouping.md) on the fixed arrays.
+The latter groups apply only during confirmation. Changing measurement
+order is a different experiment. Under stage limits, fixed groups
+of eight would need 17,622, 19,308 and 17,878 calls, including
+screening. They reach the identical mathematical decisions in these
+tables. Their corresponding one-request schedules use 16,715,
+18,358 and 16,910 calls.
+
+~~~bash
+python scripts/support_study.py --verify
+~~~

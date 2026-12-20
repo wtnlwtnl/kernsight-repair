@@ -348,6 +348,7 @@ def main():
         ("window_study", "--root", root, "--source", "catalog", "--verify"),
         ("catalog_study", "--out", root / "catalog", "--verify"),
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),
+        ("support_study", "--root", root, "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
         ("range_example", "--root", root, "--verify"),
@@ -392,6 +393,10 @@ def main():
     steps += [
         ("range_study", "--root", root, "--source", source, "--verify")
         for source in ("discovery", "original", "one", "pipelines", "brotli")
+    ]
+    steps += [
+        ("otava_study", "--root", root, "--out", root / "otava", "--source", name, "--verify")
+        for name in ("discovery", "original", "one")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:

@@ -84,3 +84,67 @@ required by the detection module. Archive the prefix decisions and
 the identity of the exact arrays sent to the routine. Check all
 downstream interventions independently using the archived arrays,
 and rerun the official detector for source verification.
+
+### Reproduction
+
+The [worker](../scripts/otava_worker.py) runs the official wheel.
+The [driver](../scripts/otava_trial.py) hashes each JSON array,
+saves the eligible change points and verifies the matching trace.
+The [analysis](../scripts/otava_study.py) computes the Bayesian
+comparison and all downstream decisions offline. It uses the same
+decision draws including the unusual ordering of the original
+three-batch historical trial.
+
+~~~bash
+# In the project environment. Supply the recorded source of interest.
+python scripts/otava_study.py --root results --out results/otava --source discovery --verify
+
+# Optional, for explicit re-execution of Apache Otava
+python -m venv .venv-detector
+.venv-detector/bin/python -m pip install numpy==2.2.6 scipy==1.16.3
+.venv-detector/bin/python -m pip install --only-binary=:all: --no-deps apache-otava==0.8.1
+python scripts/otava_trial.py --python .venv-detector/bin/python --out results/otava --source discovery --verify-source
+~~~
+
+Use discovery, original and one for the historical runs. To
+measure anew, remove the last two optional flags for output and
+verification and use the default runs/otava output. The
+[manifest](../manifests/otava.json) identifies the exact statistical
+modules and the hash of the wheel used here. The official package
+has additional integrations, which this isolated worker never uses.
+
+### Historical routine results
+
+Each entry counts early alarms, timely alarms and finally supported
+actions at the original stage-constrained goal, out of 336 changed
+releases. Only the third count also requires successful nomination,
+confirmation and 11 assessment votes for each condition. See the
+[records](../results/otava/) for job-only targets, no-change and
+other controls, both magnitude filters and paired counts.
+
+|Decision rule|Discovery|Repeat|One call|
+|---|---:|---:|---:|
+|Otava, any measured channel|121 / 214 / 140|110 / 220 / 162|122 / 211 / 136|
+|Bayesian, stage ratios|29 / 300 / 199|36 / 291 / 211|30 / 293 / 178|
+|Calibrated CUSUM|2 / 265 / 179|3 / 264 / 194|0 / 255 / 168|
+|Two successive excesses|44 / 278 / 187|33 / 292 / 210|39 / 286 / 184|
+
+The same analysis on the aggregate alone with Otava supported 104,
+118 and 105 actions. Requiring an additional 5% forward change did
+not change the counts of supported returns for either Otava rule.
+The first possible changed observation sufficed for a median delay
+of zero for both Otava on any channel and the Bayesian update.
+Delays condition on a timely alarm. CUSUM had median delays of three
+requests and the two-reading rule had one. The latter and Otava
+differed in favor of the two-reading rule on 56 vs nine, 57 vs nine
+and 53 vs five releases. The Bayesian rule recovered more verified
+actions on two of three runs. Its own differences against the
+two-reading rule were 24 vs 12, 18 vs 17 and nine vs 15.
+
+On these 1,400 historical traces, including controls, the worker
+called the change point function 111,464 times. Its measured loops
+took about 97 seconds. This includes all successive prefixes through
+the horizon even after an alarm. Repeated tests on noisy short jobs
+give a batch detector many opportunities to signal early. Such
+windowing is specific to our online comparison. It cannot establish
+that the detector is inferior in its intended CI setting.
