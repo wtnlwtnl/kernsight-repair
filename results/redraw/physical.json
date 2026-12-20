@@ -1,0 +1,865 @@
+{
+  "deployments": 120,
+  "eligible": 65,
+  "rows": 200,
+  "complete": {
+    "subset": {
+      "all": {
+        "n": 65,
+        "methods": {
+          "rule": {
+            "whole": 57,
+            "passing": 50.38967498546549,
+            "supported": 50.36234804928367,
+            "unseen_veto": 0.0,
+            "false_timing": 0.027326936181824864,
+            "only_unseen": 0.0,
+            "discordant": 3.1501575718128376,
+            "lost": 6.637651950716335,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 38,
+            "passing": 34.78907531949218,
+            "supported": 34.73603288300399,
+            "unseen_veto": 0.0,
+            "false_timing": 0.053042436488184616,
+            "only_unseen": 0.0,
+            "discordant": 1.456708758666807,
+            "lost": 3.263967116996004,
+            "uncertain": 3,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 53,
+            "passing": 47.154729266169646,
+            "supported": 47.12740227304532,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02732699312432368,
+            "only_unseen": 0.0,
+            "discordant": 2.757509746281376,
+            "lost": 5.872597726954677,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 19,
+            "common": 15.653300451376722,
+            "independent": 17.055608641594183,
+            "common_both": 34.762724926790476,
+            "left_supported": 15.626315166279669,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.234945833180841,
+            "independent": 5.9924554375731365,
+            "common_both": 47.15472920922715,
+            "left_supported": 3.2349457762383422,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 15,
+            "common": 12.418354732080878,
+            "independent": 13.820711440608408,
+            "common_both": 34.762724926790476,
+            "left_supported": 0.0,
+            "right_supported": 12.391369390041326
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "methods": {
+          "rule": {
+            "whole": 31,
+            "passing": 30.057513737888158,
+            "supported": 30.035500890480147,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 0.5555967457716627,
+            "lost": 0.9644991095198537,
+            "uncertain": 1,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 31,
+            "passing": 30.057513737888158,
+            "supported": 30.035500890480147,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 0.5555967457716627,
+            "lost": 0.9644991095198537,
+            "uncertain": 1,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 31,
+            "passing": 30.057513737888158,
+            "supported": 30.035500890480147,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 0.5555967457716627,
+            "lost": 0.9644991095198537,
+            "uncertain": 1,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.5555967457716627,
+            "common_both": 30.057513737888158,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.5555967457716627,
+            "common_both": 30.057513737888158,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.5555967457716627,
+            "common_both": 30.057513737888158,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          }
+        },
+        "false_upper": 0.02842355240495196
+      },
+      "pair": {
+        "n": 33,
+        "methods": {
+          "rule": {
+            "whole": 26,
+            "passing": 20.332161247577332,
+            "supported": 20.32684715880352,
+            "unseen_veto": 0.0,
+            "false_timing": 0.005314088773813726,
+            "only_unseen": 0.0,
+            "discordant": 2.5945608260411746,
+            "lost": 5.673152841196481,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 7,
+            "passing": 4.731561581604023,
+            "supported": 4.70053199252385,
+            "unseen_veto": 0.0,
+            "false_timing": 0.031029589080173475,
+            "only_unseen": 0.0,
+            "discordant": 0.9011120128951443,
+            "lost": 2.2994680074761504,
+            "uncertain": 2,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 22,
+            "passing": 17.097215528281488,
+            "supported": 17.091901382565176,
+            "unseen_veto": 0.0,
+            "false_timing": 0.00531414571631254,
+            "only_unseen": 0.0,
+            "discordant": 2.2019130005097134,
+            "lost": 4.908098617434823,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 19,
+            "common": 15.653300451376722,
+            "independent": 16.50001189582252,
+            "common_both": 4.705211188902316,
+            "left_supported": 15.626315166279669,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.234945833180841,
+            "independent": 5.436858691801473,
+            "common_both": 17.09721547133899,
+            "left_supported": 3.2349457762383422,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 15,
+            "common": 12.418354732080878,
+            "independent": 13.265114694836745,
+            "common_both": 4.705211188902316,
+            "left_supported": 0.0,
+            "right_supported": 12.391369390041326
+          }
+        },
+        "false_upper": 0.04089702648448962
+      }
+    },
+    "iid": {
+      "all": {
+        "n": 65,
+        "methods": {
+          "rule": {
+            "whole": 57,
+            "passing": 50.33663488238677,
+            "supported": 50.29935720378578,
+            "unseen_veto": 0.0,
+            "false_timing": 0.037277678600984715,
+            "only_unseen": 0.0,
+            "discordant": 3.41411545837039,
+            "lost": 6.700642796214217,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 38,
+            "passing": 34.78091560564125,
+            "supported": 34.714335180293034,
+            "unseen_veto": 0.0,
+            "false_timing": 0.06658042534821569,
+            "only_unseen": 0.0,
+            "discordant": 1.6031662650852665,
+            "lost": 3.2856648197069673,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 53,
+            "passing": 47.102639188224,
+            "supported": 47.065361102722584,
+            "unseen_veto": 0.0,
+            "false_timing": 0.03727808550141893,
+            "only_unseen": 0.0,
+            "discordant": 3.0015753555355107,
+            "lost": 5.934638897277417,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 19,
+            "common": 15.616273214130082,
+            "independent": 17.156802474156862,
+            "common_both": 34.75063863694896,
+            "left_supported": 15.58502202349275,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.233996507963634,
+            "independent": 6.235570844640315,
+            "common_both": 47.10263878132357,
+            "left_supported": 3.2339961010632,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 15,
+            "common": 12.382277519967317,
+            "independent": 13.922891479590229,
+            "common_both": 34.75063863694896,
+            "left_supported": 0.0,
+            "right_supported": 12.35102592242955
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "methods": {
+          "rule": {
+            "whole": 31,
+            "passing": 30.05407695219426,
+            "supported": 30.023975089140006,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 0.6432103710642334,
+            "lost": 0.9760249108599944,
+            "uncertain": 2,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 31,
+            "passing": 30.05407695219426,
+            "supported": 30.023975089140006,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 0.6432103710642334,
+            "lost": 0.9760249108599944,
+            "uncertain": 2,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 31,
+            "passing": 30.05407695219426,
+            "supported": 30.023975089140006,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 0.6432103710642334,
+            "lost": 0.9760249108599944,
+            "uncertain": 2,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.6432103710642334,
+            "common_both": 30.05407695219426,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.6432103710642334,
+            "common_both": 30.05407695219426,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 0.6432103710642334,
+            "common_both": 30.05407695219426,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          }
+        },
+        "false_upper": 0.03775934875011444
+      },
+      "pair": {
+        "n": 33,
+        "methods": {
+          "rule": {
+            "whole": 26,
+            "passing": 20.282557930192503,
+            "supported": 20.275382114645776,
+            "unseen_veto": 0.0,
+            "false_timing": 0.007175815546728138,
+            "only_unseen": 0.0,
+            "discordant": 2.7709050873061565,
+            "lost": 5.724617885354223,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 7,
+            "passing": 4.726838653446986,
+            "supported": 4.690360091153027,
+            "unseen_veto": 0.0,
+            "false_timing": 0.03647856229395911,
+            "only_unseen": 0.0,
+            "discordant": 0.9599558940210331,
+            "lost": 2.309639908846973,
+            "uncertain": 2,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 22,
+            "passing": 17.04856223602974,
+            "supported": 17.041386013582578,
+            "unseen_veto": 0.0,
+            "false_timing": 0.007176222447162351,
+            "only_unseen": 0.0,
+            "discordant": 2.3583649844712773,
+            "lost": 4.958613986417423,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 19,
+            "common": 15.616273214130082,
+            "independent": 16.51359210309263,
+            "common_both": 4.6965616847547045,
+            "left_supported": 15.58502202349275,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.233996507963634,
+            "independent": 5.592360473576082,
+            "common_both": 17.048561829129305,
+            "left_supported": 3.2339961010632,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 15,
+            "common": 12.382277519967317,
+            "independent": 13.279681108525995,
+            "common_both": 4.6965616847547045,
+            "left_supported": 0.0,
+            "right_supported": 12.35102592242955
+          }
+        },
+        "false_upper": 0.046142578125
+      }
+    }
+  },
+  "five": {
+    "subset": {
+      "all": {
+        "n": 65,
+        "methods": {
+          "rule": {
+            "whole": 53,
+            "passing": 44.07019781638532,
+            "supported": 43.99817072525023,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07202709113508779,
+            "only_unseen": 0.0,
+            "discordant": 5.943260173642151,
+            "lost": 9.001829274749769,
+            "uncertain": 13,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 37,
+            "passing": 32.50904285513677,
+            "supported": 32.46051446031676,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0485283948200088,
+            "only_unseen": 0.0,
+            "discordant": 2.993999347673056,
+            "lost": 4.539485539683238,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 49,
+            "passing": 40.94807321174024,
+            "supported": 40.876046120534355,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0720270912058792,
+            "only_unseen": 0.0,
+            "discordant": 5.551725121604346,
+            "lost": 8.123953879465645,
+            "uncertain": 12,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 16,
+            "common": 11.583782326395227,
+            "independent": 14.554665866339928,
+            "common_both": 32.49772917256343,
+            "left_supported": 11.537656264933469,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.1221246047866678,
+            "independent": 8.673849726224628,
+            "common_both": 40.948073211669445,
+            "left_supported": 3.1221246047158764,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 12,
+            "common": 8.461657721750141,
+            "independent": 11.432561744820742,
+            "common_both": 32.49772917256343,
+            "left_supported": 0.0,
+            "right_supported": 8.415531660217592
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "methods": {
+          "rule": {
+            "whole": 31,
+            "passing": 28.918220001074392,
+            "supported": 28.89620715366638,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 1.5061657301405575,
+            "lost": 2.103792846333618,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 31,
+            "passing": 28.918220001074392,
+            "supported": 28.89620715366638,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 1.5061657301405575,
+            "lost": 2.103792846333618,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 31,
+            "passing": 28.918220001074392,
+            "supported": 28.89620715366638,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02201284740801114,
+            "only_unseen": 0.0,
+            "discordant": 1.5061657301405575,
+            "lost": 2.103792846333618,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.5061657301405575,
+            "common_both": 28.918220001074392,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.5061657301405575,
+            "common_both": 28.918220001074392,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.5061657301405575,
+            "common_both": 28.918220001074392,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          }
+        },
+        "false_upper": 0.02842355240495196
+      },
+      "pair": {
+        "n": 33,
+        "methods": {
+          "rule": {
+            "whole": 22,
+            "passing": 15.151977815310925,
+            "supported": 15.101963571583848,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05001424372707664,
+            "only_unseen": 0.0,
+            "discordant": 4.437094443501594,
+            "lost": 6.898036428416151,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 6,
+            "passing": 3.5908228540623774,
+            "supported": 3.56430730665038,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02651554741199766,
+            "only_unseen": 0.0,
+            "discordant": 1.4878336175324984,
+            "lost": 2.43569269334962,
+            "uncertain": 3,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 18,
+            "passing": 12.02985321066584,
+            "supported": 11.979838966867973,
+            "unseen_veto": 0.0,
+            "false_timing": 0.050014243797868056,
+            "only_unseen": 0.0,
+            "discordant": 4.045559391463788,
+            "lost": 6.020161033132028,
+            "uncertain": 8,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 16,
+            "common": 11.583782326395227,
+            "independent": 13.04850013619937,
+            "common_both": 3.5795091714890384,
+            "left_supported": 11.537656264933469,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.1221246047866678,
+            "independent": 7.16768399608407,
+            "common_both": 12.029853210595048,
+            "left_supported": 3.1221246047158764,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 12,
+            "common": 8.461657721750141,
+            "independent": 9.926396014680185,
+            "common_both": 3.5795091714890384,
+            "left_supported": 0.0,
+            "right_supported": 8.415531660217592
+          }
+        },
+        "false_upper": 0.04089702648448962
+      }
+    },
+    "iid": {
+      "all": {
+        "n": 65,
+        "methods": {
+          "rule": {
+            "whole": 53,
+            "passing": 44.00924357828742,
+            "supported": 43.92041852906758,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08882504921983163,
+            "only_unseen": 0.0,
+            "discordant": 6.237689136035671,
+            "lost": 9.079581470932416,
+            "uncertain": 13,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 37,
+            "passing": 32.4630088307785,
+            "supported": 32.40047167726754,
+            "unseen_veto": 0.0,
+            "false_timing": 0.06253715351096231,
+            "only_unseen": 0.0,
+            "discordant": 3.206250860526843,
+            "lost": 4.599528322732461,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 49,
+            "passing": 40.8941799840936,
+            "supported": 40.805354925559506,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08882505853409602,
+            "only_unseen": 0.0,
+            "discordant": 5.809829356143238,
+            "lost": 8.194645074440496,
+            "uncertain": 12,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 16,
+            "common": 11.573557294097995,
+            "independent": 14.751836061622699,
+            "common_both": 32.44934755748396,
+            "left_supported": 11.519946851800045,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.115063612822345,
+            "independent": 8.924892946937245,
+            "common_both": 40.894179974779334,
+            "left_supported": 3.1150636035080805,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 12,
+            "common": 8.45849369990418,
+            "independent": 11.636810889088311,
+            "common_both": 32.44934755748396,
+            "left_supported": 0.0,
+            "right_supported": 8.404883248291965
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "methods": {
+          "rule": {
+            "whole": 31,
+            "passing": 28.860722666273745,
+            "supported": 28.83062080321949,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 1.6931290189848727,
+            "lost": 2.169379196780511,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 31,
+            "passing": 28.860722666273745,
+            "supported": 28.83062080321949,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 1.6931290189848727,
+            "lost": 2.169379196780511,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 31,
+            "passing": 28.860722666273745,
+            "supported": 28.83062080321949,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030101863054256578,
+            "only_unseen": 0.0,
+            "discordant": 1.6931290189848727,
+            "lost": 2.169379196780511,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.6931290189848727,
+            "common_both": 28.860722666273745,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.6931290189848727,
+            "common_both": 28.860722666273745,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 0,
+            "common": 0.0,
+            "independent": 1.6931290189848727,
+            "common_both": 28.860722666273745,
+            "left_supported": 0.0,
+            "right_supported": 0.0
+          }
+        },
+        "false_upper": 0.03775934875011444
+      },
+      "pair": {
+        "n": 33,
+        "methods": {
+          "rule": {
+            "whole": 22,
+            "passing": 15.148520912013671,
+            "supported": 15.089797725848095,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05872318616557506,
+            "only_unseen": 0.0,
+            "discordant": 4.544560117050798,
+            "lost": 6.910202274151904,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "fixed": {
+            "whole": 6,
+            "passing": 3.602286164504757,
+            "supported": 3.569850874048051,
+            "unseen_veto": 0.0,
+            "false_timing": 0.032435290456705734,
+            "only_unseen": 0.0,
+            "discordant": 1.5131218415419703,
+            "lost": 2.430149125951949,
+            "uncertain": 3,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "switch": {
+            "whole": 18,
+            "passing": 12.033457317819854,
+            "supported": 11.974734122340015,
+            "unseen_veto": 0.0,
+            "false_timing": 0.058723195479839445,
+            "only_unseen": 0.0,
+            "discordant": 4.116700337158365,
+            "lost": 6.025265877659985,
+            "uncertain": 8,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "rule/fixed": {
+            "whole_disagree": 16,
+            "common": 11.573557294097995,
+            "independent": 13.058707042637826,
+            "common_both": 3.588624891210216,
+            "left_supported": 11.519946851800045,
+            "right_supported": 0.0
+          },
+          "rule/switch": {
+            "whole_disagree": 4,
+            "common": 3.115063612822345,
+            "independent": 7.231763927952373,
+            "common_both": 12.033457308505591,
+            "left_supported": 3.1150636035080805,
+            "right_supported": 0.0
+          },
+          "fixed/switch": {
+            "whole_disagree": 12,
+            "common": 8.45849369990418,
+            "independent": 9.94368187010344,
+            "common_both": 3.588624891210216,
+            "left_supported": 0.0,
+            "right_supported": 8.404883248291965
+          }
+        },
+        "false_upper": 0.046142578125
+      }
+    }
+  }
+}

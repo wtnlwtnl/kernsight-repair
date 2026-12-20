@@ -1,0 +1,2125 @@
+{
+  "deployments": 579,
+  "eligible": 579,
+  "rows": 64,
+  "statement": {
+    "subset": {
+      "all": {
+        "n": 579,
+        "methods": {
+          "full1": {
+            "whole": 436,
+            "passing": 412.47042677661705,
+            "supported": 412.4145215880584,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05590518855867461,
+            "only_unseen": 0.0,
+            "discordant": 12.707571360315937,
+            "lost": 23.585478411941608,
+            "uncertain": 30,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 536,
+            "passing": 505.39442713027074,
+            "supported": 505.3478780955754,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04654903469530928,
+            "only_unseen": 0.0,
+            "discordant": 18.804071804100385,
+            "lost": 30.652121904424586,
+            "uncertain": 41,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 524,
+            "passing": 496.8644478278787,
+            "supported": 496.78120679732217,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08324103055647836,
+            "only_unseen": 0.0,
+            "discordant": 16.460593280283295,
+            "lost": 27.21879320267782,
+            "uncertain": 41,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 456,
+            "passing": 419.116169102721,
+            "supported": 418.9862490655412,
+            "unseen_veto": 0.0,
+            "false_timing": 0.12992003717983805,
+            "only_unseen": 0.0,
+            "discordant": 16.676389117415965,
+            "lost": 37.01375093445882,
+            "uncertain": 40,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 518,
+            "passing": 477.2743656778648,
+            "supported": 477.2227958389541,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05156983891072262,
+            "only_unseen": 0.0,
+            "discordant": 23.21877498187371,
+            "lost": 40.7772041610459,
+            "uncertain": 53,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 533,
+            "passing": 507.8677825374457,
+            "supported": 507.81583932924104,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0519432082046726,
+            "only_unseen": 0.0,
+            "discordant": 14.980975575752652,
+            "lost": 25.184160670758978,
+            "uncertain": 37,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 531,
+            "passing": 505.1128505119906,
+            "supported": 505.08252961521015,
+            "unseen_veto": 0.0,
+            "false_timing": 0.030320896780417245,
+            "only_unseen": 0.0,
+            "discordant": 15.187351075876334,
+            "lost": 25.91747038478984,
+            "uncertain": 35,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 501,
+            "passing": 447.40106710120045,
+            "supported": 447.2441332426127,
+            "unseen_veto": 0.0,
+            "false_timing": 0.15693385858773753,
+            "only_unseen": 0.0,
+            "discordant": 28.542009746547905,
+            "lost": 53.7558667573873,
+            "uncertain": 67,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 121,
+            "common": 138.52161075216821,
+            "independent": 138.6651857932398,
+            "common_both": 389.53083326821974,
+            "left_supported": 115.60380537394926,
+            "right_supported": 22.935797346797493
+          },
+          "dedicated/small8": {
+            "whole_disagree": 37,
+            "common": 64.49640307506755,
+            "independent": 64.56228969056629,
+            "common_both": 473.00543728359685,
+            "left_supported": 32.10762177500202,
+            "right_supported": 32.37297025536728
+          },
+          "dedicated/small1": {
+            "whole_disagree": 47,
+            "common": 72.49425668877784,
+            "independent": 72.64581462305131,
+            "common_both": 464.7415208255457,
+            "left_supported": 40.40320172211373,
+            "right_supported": 32.10187890422576
+          },
+          "dedicated/full2": {
+            "whole_disagree": 99,
+            "common": 128.74373530976993,
+            "independent": 128.79773733546924,
+            "common_both": 397.7426421524708,
+            "left_supported": 107.43058824540161,
+            "right_supported": 21.334307695732633
+          },
+          "dedicated/full8": {
+            "whole_disagree": 43,
+            "common": 69.90397825303558,
+            "independent": 70.04497253489153,
+            "common_both": 456.2416189684099,
+            "left_supported": 48.87411451396931,
+            "right_supported": 21.01438073771325
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 42,
+            "common": 61.2452795884078,
+            "independent": 61.48733648070569,
+            "common_both": 475.86767673051423,
+            "left_supported": 29.249395247445463,
+            "right_supported": 31.982704961476323
+          },
+          "dedicated/full4": {
+            "whole_disagree": 58,
+            "common": 99.19351570231939,
+            "independent": 99.29069564093723,
+            "common_both": 426.6602009554358,
+            "left_supported": 78.54949145587135,
+            "right_supported": 20.711095083273886
+          },
+          "full1/full8": {
+            "whole_disagree": 102,
+            "common": 87.58714264365975,
+            "independent": 87.63522209521184,
+            "common_both": 401.07882490541107,
+            "left_supported": 11.35864785476621,
+            "right_supported": 76.16692210566191
+          }
+        }
+      },
+      "single": {
+        "n": 535,
+        "methods": {
+          "full1": {
+            "whole": 401,
+            "passing": 383.4909809242607,
+            "supported": 383.47211655769786,
+            "unseen_veto": 0.0,
+            "false_timing": 0.018864366562840035,
+            "only_unseen": 0.0,
+            "discordant": 8.529720313295837,
+            "lost": 17.52788344230214,
+            "uncertain": 21,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 503,
+            "passing": 479.9289264400864,
+            "supported": 479.9236192316776,
+            "unseen_veto": 0.0,
+            "false_timing": 0.005307208408810722,
+            "only_unseen": 0.0,
+            "discordant": 15.370916067835882,
+            "lost": 23.07638076832239,
+            "uncertain": 34,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 493,
+            "passing": 468.7626720098487,
+            "supported": 468.7217191120758,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04095289777293426,
+            "only_unseen": 0.0,
+            "discordant": 13.632441511278486,
+            "lost": 24.27828088792422,
+            "uncertain": 35,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 421,
+            "passing": 392.5987168569541,
+            "supported": 392.5110202369604,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08769661999369453,
+            "only_unseen": 0.0,
+            "discordant": 13.590455845565055,
+            "lost": 28.488979763039577,
+            "uncertain": 34,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 488,
+            "passing": 452.9534982624955,
+            "supported": 452.90721064408206,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04628761841342762,
+            "only_unseen": 0.0,
+            "discordant": 21.27090660102838,
+            "lost": 35.09278935591793,
+            "uncertain": 48,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 500,
+            "passing": 479.32581977493606,
+            "supported": 479.2960747237341,
+            "unseen_veto": 0.0,
+            "false_timing": 0.029745051201976513,
+            "only_unseen": 0.0,
+            "discordant": 12.503981875800964,
+            "lost": 20.70392527626592,
+            "uncertain": 31,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 496,
+            "passing": 473.5037903056648,
+            "supported": 473.47357193892213,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0302183667426622,
+            "only_unseen": 0.0,
+            "discordant": 13.377772921743713,
+            "lost": 22.526428061077883,
+            "uncertain": 30,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 471,
+            "passing": 420.908914103482,
+            "supported": 420.8112772321804,
+            "unseen_veto": 0.0,
+            "false_timing": 0.09763687130161755,
+            "only_unseen": 0.0,
+            "discordant": 25.98041838634735,
+            "lost": 50.18872276781963,
+            "uncertain": 62,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 115,
+            "common": 127.23688432662001,
+            "independent": 127.33201406425282,
+            "common_both": 364.87894345165273,
+            "left_supported": 108.62414276099976,
+            "right_supported": 18.622687379775503
+          },
+          "dedicated/small8": {
+            "whole_disagree": 31,
+            "common": 55.23887555970109,
+            "independent": 55.30653362321352,
+            "common_both": 449.09692059302506,
+            "left_supported": 24.400560101297664,
+            "right_supported": 30.850607394053156
+          },
+          "dedicated/small1": {
+            "whole_disagree": 39,
+            "common": 62.54017421974915,
+            "independent": 62.70424673595561,
+            "common_both": 439.8631440478822,
+            "left_supported": 33.65631008173848,
+            "right_supported": 28.904457254892147
+          },
+          "dedicated/full2": {
+            "whole_disagree": 93,
+            "common": 116.04648857893555,
+            "independent": 116.11145593847314,
+            "common_both": 375.02800929184167,
+            "left_supported": 98.5244477747361,
+            "right_supported": 17.56189607277441
+          },
+          "dedicated/full8": {
+            "whole_disagree": 36,
+            "common": 59.84494148045534,
+            "independent": 59.99415249080966,
+            "common_both": 433.3061735438525,
+            "left_supported": 40.19923377629234,
+            "right_supported": 19.632872481452292
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 38,
+            "common": 56.819727650355595,
+            "independent": 56.99925027043118,
+            "common_both": 448.00494121512264,
+            "left_supported": 25.50317308654904,
+            "right_supported": 31.325675871361
+          },
+          "dedicated/full4": {
+            "whole_disagree": 51,
+            "common": 90.47137394942968,
+            "independent": 90.54385790932808,
+            "common_both": 401.9706652298585,
+            "left_supported": 71.59960735060712,
+            "right_supported": 18.937312643865365
+          },
+          "full1/full8": {
+            "whole_disagree": 93,
+            "common": 79.26829240585812,
+            "independent": 79.29203183688878,
+            "common_both": 378.58809339044905,
+            "left_supported": 4.901669215600666,
+            "right_supported": 74.33676330198487
+          }
+        },
+        "false_upper": 0.01057416000980229
+      },
+      "pair": {
+        "n": 44,
+        "methods": {
+          "full2": {
+            "whole": 35,
+            "passing": 26.5174522457669,
+            "supported": 26.475228828580757,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04222341718614354,
+            "only_unseen": 0.0,
+            "discordant": 3.085933271850912,
+            "lost": 8.524771171419243,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 31,
+            "passing": 28.101775818029946,
+            "supported": 28.059487685246403,
+            "unseen_veto": 0.0,
+            "false_timing": 0.042288132783544104,
+            "only_unseen": 0.0,
+            "discordant": 2.8281517690048084,
+            "lost": 2.9405123147535983,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full1": {
+            "whole": 35,
+            "passing": 28.979445852356367,
+            "supported": 28.942405030360533,
+            "unseen_veto": 0.0,
+            "false_timing": 0.037040821995834576,
+            "only_unseen": 0.0,
+            "discordant": 4.1778510470201,
+            "lost": 6.057594969639466,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 30,
+            "passing": 26.492152997718446,
+            "supported": 26.432856010432324,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05929698728612,
+            "only_unseen": 0.0,
+            "discordant": 2.5615913602005542,
+            "lost": 3.567143989567676,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 33,
+            "passing": 25.465500690184303,
+            "supported": 25.424258863897805,
+            "unseen_veto": 0.0,
+            "false_timing": 0.041241826286498556,
+            "only_unseen": 0.0,
+            "discordant": 3.4331557362645033,
+            "lost": 7.575741136102197,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 35,
+            "passing": 31.609060206325797,
+            "supported": 31.608957676288043,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0001025300377550433,
+            "only_unseen": 0.0,
+            "discordant": 1.8095781541326208,
+            "lost": 3.391042323711959,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 30,
+            "passing": 24.32086741536932,
+            "supported": 24.315585194872025,
+            "unseen_veto": 0.0,
+            "false_timing": 0.005282220497294996,
+            "only_unseen": 0.0,
+            "discordant": 1.9478683808453308,
+            "lost": 5.684414805127974,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 33,
+            "passing": 28.541962762509637,
+            "supported": 28.519764605506943,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02219815700269609,
+            "only_unseen": 0.0,
+            "discordant": 2.476993699951688,
+            "lost": 4.480235394493058,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full2": {
+            "whole_disagree": 6,
+            "common": 12.69724673083438,
+            "independent": 12.686281396996087,
+            "common_both": 22.71463286062916,
+            "left_supported": 8.906140470665509,
+            "right_supported": 3.772411622958225
+          },
+          "dedicated/small1": {
+            "whole_disagree": 8,
+            "common": 9.954082469028691,
+            "independent": 9.941567887095706,
+            "common_both": 24.878376777663526,
+            "left_supported": 6.746891640375247,
+            "right_supported": 3.1974216493336076
+          },
+          "dedicated/full1": {
+            "whole_disagree": 6,
+            "common": 11.284726425548207,
+            "independent": 11.333171728986972,
+            "common_both": 24.651889816566978,
+            "left_supported": 6.979662612949498,
+            "right_supported": 4.31310996702199
+          },
+          "dedicated/full4": {
+            "whole_disagree": 7,
+            "common": 8.722141752889705,
+            "independent": 8.74683773160915,
+            "common_both": 24.68953572557727,
+            "left_supported": 6.949884105264237,
+            "right_supported": 1.77378243940852
+          },
+          "dedicated/small8": {
+            "whole_disagree": 6,
+            "common": 9.257527515366458,
+            "independent": 9.255756067352769,
+            "common_both": 23.90851669057182,
+            "left_supported": 7.707061673704362,
+            "right_supported": 1.5223628613141245
+          },
+          "dedicated/full8": {
+            "whole_disagree": 7,
+            "common": 10.05903677258024,
+            "independent": 10.050820044081874,
+            "common_both": 22.93544542455744,
+            "left_supported": 8.674880737676975,
+            "right_supported": 1.3815082562609597
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 4,
+            "common": 4.425551938052196,
+            "independent": 4.488086210274513,
+            "common_both": 27.86273551539162,
+            "left_supported": 3.7462221608964223,
+            "right_supported": 0.6570290901153232
+          },
+          "full1/full8": {
+            "whole_disagree": 9,
+            "common": 8.318850237801625,
+            "independent": 8.343190258323057,
+            "common_both": 22.490731514962032,
+            "left_supported": 6.456978639165543,
+            "right_supported": 1.8301588036770358
+          }
+        },
+        "false_upper": 0.02980542019646725
+      }
+    },
+    "iid": {
+      "all": {
+        "n": 579,
+        "methods": {
+          "full1": {
+            "whole": 436,
+            "passing": 412.5314711677067,
+            "supported": 412.3344440708005,
+            "unseen_veto": 0.0,
+            "false_timing": 0.1970270969061847,
+            "only_unseen": 0.0,
+            "discordant": 16.033909825148356,
+            "lost": 23.66555592919949,
+            "uncertain": 34,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 536,
+            "passing": 503.8117993073584,
+            "supported": 503.69295220779446,
+            "unseen_veto": 0.0,
+            "false_timing": 0.11884709956392822,
+            "only_unseen": 0.0,
+            "discordant": 24.6504935346844,
+            "lost": 32.30704779220554,
+            "uncertain": 53,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 524,
+            "passing": 496.26776875359116,
+            "supported": 496.0146356666716,
+            "unseen_veto": 0.0,
+            "false_timing": 0.2531330869195422,
+            "only_unseen": 0.0,
+            "discordant": 21.62846088146552,
+            "lost": 27.98536433332841,
+            "uncertain": 46,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 456,
+            "passing": 419.6874255606475,
+            "supported": 419.15456271486056,
+            "unseen_veto": 0.0,
+            "false_timing": 0.5328628457869705,
+            "only_unseen": 0.0,
+            "discordant": 21.788473380988034,
+            "lost": 36.84543728513945,
+            "uncertain": 44,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 518,
+            "passing": 475.2220209531578,
+            "supported": 474.9895108324925,
+            "unseen_veto": 0.0,
+            "false_timing": 0.2325101206653075,
+            "only_unseen": 0.0,
+            "discordant": 31.362654676806155,
+            "lost": 43.010489167507494,
+            "uncertain": 64,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 533,
+            "passing": 507.5008609983228,
+            "supported": 507.3212753828797,
+            "unseen_veto": 0.0,
+            "false_timing": 0.17958561544309318,
+            "only_unseen": 0.0,
+            "discordant": 18.948779483146307,
+            "lost": 25.678724617120263,
+            "uncertain": 41,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 531,
+            "passing": 504.52158867258237,
+            "supported": 504.36634929186084,
+            "unseen_veto": 0.0,
+            "false_timing": 0.15523938072151228,
+            "only_unseen": 0.0,
+            "discordant": 19.59922319803001,
+            "lost": 26.633650708139168,
+            "uncertain": 39,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 501,
+            "passing": 447.7770292685119,
+            "supported": 447.2343756360542,
+            "unseen_veto": 0.0,
+            "false_timing": 0.5426536324576906,
+            "only_unseen": 0.0,
+            "discordant": 36.06808505624356,
+            "lost": 53.765624363945804,
+            "uncertain": 77,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 121,
+            "common": 138.34318356897836,
+            "independent": 138.51471866562235,
+            "common_both": 389.35493813565535,
+            "left_supported": 115.21647613926935,
+            "right_supported": 23.18457091820903
+          },
+          "dedicated/small8": {
+            "whole_disagree": 37,
+            "common": 66.4904292282422,
+            "independent": 66.66177967354916,
+            "common_both": 470.9214793758493,
+            "left_supported": 33.589838458583664,
+            "right_supported": 32.91644137451729
+          },
+          "dedicated/small1": {
+            "whole_disagree": 47,
+            "common": 73.36933044774004,
+            "independent": 73.61309585431357,
+            "common_both": 463.7100134892167,
+            "left_supported": 40.879243762208716,
+            "right_supported": 32.527530137019475
+          },
+          "dedicated/full2": {
+            "whole_disagree": 99,
+            "common": 128.41089825285215,
+            "independent": 128.4547715625034,
+            "common_both": 397.89905799018885,
+            "left_supported": 106.91335608059335,
+            "right_supported": 21.701569503593067
+          },
+          "dedicated/full8": {
+            "whole_disagree": 43,
+            "common": 72.6130716708213,
+            "independent": 72.85407694675078,
+            "common_both": 453.5652689774594,
+            "left_supported": 50.95573743205121,
+            "right_supported": 21.57889897268288
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 42,
+            "common": 62.67439169487632,
+            "independent": 63.10425654073924,
+            "common_both": 474.6740289880144,
+            "left_supported": 29.85872397038185,
+            "right_supported": 32.81365006140076
+          },
+          "dedicated/full4": {
+            "whole_disagree": 58,
+            "common": 99.87662501499197,
+            "independent": 100.02691231612859,
+            "common_both": 426.2109964630511,
+            "left_supported": 78.62632297963005,
+            "right_supported": 21.494349323823414
+          },
+          "full1/full8": {
+            "whole_disagree": 102,
+            "common": 88.44574599052225,
+            "independent": 88.50487826413129,
+            "common_both": 399.6538730651711,
+            "left_supported": 12.796930124119603,
+            "right_supported": 75.4519968858116
+          }
+        }
+      },
+      "single": {
+        "n": 535,
+        "methods": {
+          "full1": {
+            "whole": 401,
+            "passing": 383.6606968083661,
+            "supported": 383.5364141636544,
+            "unseen_veto": 0.0,
+            "false_timing": 0.12428264471167236,
+            "only_unseen": 0.0,
+            "discordant": 11.275260187450344,
+            "lost": 17.46358583634561,
+            "uncertain": 23,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 503,
+            "passing": 478.2050627396674,
+            "supported": 478.16066504924777,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04439769041964661,
+            "only_unseen": 0.0,
+            "discordant": 20.92735777228136,
+            "lost": 24.83933495075224,
+            "uncertain": 45,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 493,
+            "passing": 468.247358125123,
+            "supported": 468.07313530668387,
+            "unseen_veto": 0.0,
+            "false_timing": 0.17422281843914397,
+            "only_unseen": 0.0,
+            "discordant": 18.39316162752348,
+            "lost": 24.926864693316126,
+            "uncertain": 40,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 421,
+            "passing": 393.0754180947971,
+            "supported": 392.61296597557805,
+            "unseen_veto": 0.0,
+            "false_timing": 0.46245211921903756,
+            "only_unseen": 0.0,
+            "discordant": 18.172332899131998,
+            "lost": 28.38703402442193,
+            "uncertain": 37,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 488,
+            "passing": 450.85371482804146,
+            "supported": 450.63578464149805,
+            "unseen_veto": 0.0,
+            "false_timing": 0.21793018654345847,
+            "only_unseen": 0.0,
+            "discordant": 29.032924511605344,
+            "lost": 37.36421535850197,
+            "uncertain": 59,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 500,
+            "passing": 478.9062557614953,
+            "supported": 478.7629406060495,
+            "unseen_veto": 0.0,
+            "false_timing": 0.1433151554457809,
+            "only_unseen": 0.0,
+            "discordant": 16.314976204301693,
+            "lost": 21.237059393950506,
+            "uncertain": 35,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 496,
+            "passing": 472.95111659691696,
+            "supported": 472.7964749007911,
+            "unseen_veto": 0.0,
+            "false_timing": 0.15464169612585976,
+            "only_unseen": 0.0,
+            "discordant": 17.58862982261761,
+            "lost": 23.203525099208914,
+            "uncertain": 34,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 471,
+            "passing": 421.3064315716136,
+            "supported": 420.8691821835946,
+            "unseen_veto": 0.0,
+            "false_timing": 0.43724938801899327,
+            "only_unseen": 0.0,
+            "discordant": 33.094826821448926,
+            "lost": 50.13081781640539,
+            "uncertain": 72,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 115,
+            "common": 126.93804622217448,
+            "independent": 127.04828356271936,
+            "common_both": 364.8368835915543,
+            "left_supported": 108.12202935318143,
+            "right_supported": 18.86196861604473
+          },
+          "dedicated/small8": {
+            "whole_disagree": 31,
+            "common": 57.20691755106659,
+            "independent": 57.38303431465367,
+            "common_both": 446.9746308927589,
+            "left_supported": 25.951378834643602,
+            "right_supported": 31.315568983100277
+          },
+          "dedicated/small1": {
+            "whole_disagree": 39,
+            "common": 63.286455137721305,
+            "independent": 63.553987578075805,
+            "common_both": 438.9560097921593,
+            "left_supported": 34.034824527907304,
+            "right_supported": 29.31148493380009
+          },
+          "dedicated/full2": {
+            "whole_disagree": 93,
+            "common": 115.78212287058065,
+            "independent": 115.8446681194704,
+            "common_both": 375.1222059105667,
+            "left_supported": 98.09810406388391,
+            "right_supported": 17.914595138670897
+          },
+          "dedicated/full8": {
+            "whole_disagree": 36,
+            "common": 62.49147761497742,
+            "independent": 62.738723391300674,
+            "common_both": 430.6566769049905,
+            "left_supported": 42.28923151958692,
+            "right_supported": 20.12854126029386
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 38,
+            "common": 58.12152101337592,
+            "independent": 58.47993035565001,
+            "common_both": 446.86792567251814,
+            "left_supported": 26.09495287828443,
+            "right_supported": 32.06141858354284
+          },
+          "dedicated/full4": {
+            "whole_disagree": 51,
+            "common": 90.98782088932259,
+            "independent": 91.11268129422218,
+            "common_both": 401.63486363960396,
+            "left_supported": 71.5764798938032,
+            "right_supported": 19.649187176606713
+          },
+          "full1/full8": {
+            "whole_disagree": 93,
+            "common": 79.83740873836577,
+            "independent": 79.86987892804832,
+            "common_both": 377.3385014490209,
+            "left_supported": 6.3004471988586435,
+            "right_supported": 73.39981767670228
+          }
+        },
+        "false_upper": 0.03775934875011444
+      },
+      "pair": {
+        "n": 44,
+        "methods": {
+          "full2": {
+            "whole": 35,
+            "passing": 26.612007465850418,
+            "supported": 26.541596739282486,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07041072656793301,
+            "only_unseen": 0.0,
+            "discordant": 3.616140481856036,
+            "lost": 8.458403260717514,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 31,
+            "passing": 28.020410628468117,
+            "supported": 27.94150035998772,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07891026848039825,
+            "only_unseen": 0.0,
+            "discordant": 3.2352992539420407,
+            "lost": 3.05849964001228,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full1": {
+            "whole": 35,
+            "passing": 28.870774359340636,
+            "supported": 28.798029907146123,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07274445219451232,
+            "only_unseen": 0.0,
+            "discordant": 4.758649637698012,
+            "lost": 6.201970092853876,
+            "uncertain": 11,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 30,
+            "passing": 26.470597696898285,
+            "supported": 26.36519345245959,
+            "unseen_veto": 0.0,
+            "false_timing": 0.10540424443869731,
+            "only_unseen": 0.0,
+            "discordant": 2.973258234794636,
+            "lost": 3.634806547540411,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 33,
+            "passing": 25.606736567690984,
+            "supported": 25.5322871585467,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07444940914428161,
+            "only_unseen": 0.0,
+            "discordant": 3.7231357624030372,
+            "lost": 7.4677128414533,
+            "uncertain": 8,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 35,
+            "passing": 31.5704720756654,
+            "supported": 31.569874391069746,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0005976845956525219,
+            "only_unseen": 0.0,
+            "discordant": 2.010593375412402,
+            "lost": 3.4301256089302523,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 30,
+            "passing": 24.368306125116334,
+            "supported": 24.353726190994482,
+            "unseen_veto": 0.0,
+            "false_timing": 0.014579934121849028,
+            "only_unseen": 0.0,
+            "discordant": 2.3297301652008118,
+            "lost": 5.646273809005517,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 33,
+            "passing": 28.594605236827555,
+            "supported": 28.558334776830243,
+            "unseen_veto": 0.0,
+            "false_timing": 0.03627045999731225,
+            "only_unseen": 0.0,
+            "discordant": 2.633803278844615,
+            "lost": 4.441665223169757,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full2": {
+            "whole_disagree": 6,
+            "common": 12.62877538227151,
+            "independent": 12.610103443032989,
+            "common_both": 22.776852079622156,
+            "left_supported": 8.815252016709433,
+            "right_supported": 3.786974364922171
+          },
+          "dedicated/small1": {
+            "whole_disagree": 8,
+            "common": 10.08287531001874,
+            "independent": 10.05910827623776,
+            "common_both": 24.75400369705739,
+            "left_supported": 6.8444192343014105,
+            "right_supported": 3.2160452032193834
+          },
+          "dedicated/full1": {
+            "whole_disagree": 6,
+            "common": 11.405137346803878,
+            "independent": 11.466435102902988,
+            "common_both": 24.51805454410108,
+            "left_supported": 7.094446786087921,
+            "right_supported": 4.322602302164298
+          },
+          "dedicated/full4": {
+            "whole_disagree": 7,
+            "common": 8.88880412566938,
+            "independent": 8.914231021906406,
+            "common_both": 24.576132823447153,
+            "left_supported": 7.049843085826858,
+            "right_supported": 1.845162147216699
+          },
+          "dedicated/small8": {
+            "whole_disagree": 6,
+            "common": 9.28351167717562,
+            "independent": 9.27874535889549,
+            "common_both": 23.94684848309038,
+            "left_supported": 7.638459623940062,
+            "right_supported": 1.6008723914170149
+          },
+          "dedicated/full8": {
+            "whole_disagree": 7,
+            "common": 10.121594055843877,
+            "independent": 10.115353555450104,
+            "common_both": 22.908592072468927,
+            "left_supported": 8.666505912464284,
+            "right_supported": 1.4503577123890194
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 4,
+            "common": 4.552870681500402,
+            "independent": 4.624326185089229,
+            "common_both": 27.806103315496276,
+            "left_supported": 3.7637710920974174,
+            "right_supported": 0.7522314778579131
+          },
+          "full1/full8": {
+            "whole_disagree": 9,
+            "common": 8.608337252156488,
+            "independent": 8.634999336082968,
+            "common_both": 22.31537161615024,
+            "left_supported": 6.49648292526096,
+            "right_supported": 2.0521792091093185
+          }
+        },
+        "false_upper": 0.046142578125
+      }
+    }
+  },
+  "job": {
+    "subset": {
+      "all": {
+        "n": 579,
+        "methods": {
+          "full1": {
+            "whole": 556,
+            "passing": 544.1084190285549,
+            "supported": 544.0730039905376,
+            "unseen_veto": 0.0,
+            "false_timing": 0.03541503801727171,
+            "only_unseen": 0.0,
+            "discordant": 7.285613033210864,
+            "lost": 11.926996009462435,
+            "uncertain": 16,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 560,
+            "passing": 549.5103584578274,
+            "supported": 549.4691147931052,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04124366472215392,
+            "only_unseen": 0.0,
+            "discordant": 5.525373519374412,
+            "lost": 10.530885206894837,
+            "uncertain": 11,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 558,
+            "passing": 549.5698690005265,
+            "supported": 549.5267745755297,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04309442499679777,
+            "only_unseen": 0.0,
+            "discordant": 6.832587951100629,
+            "lost": 8.473225424470318,
+            "uncertain": 17,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 559,
+            "passing": 542.9201093340037,
+            "supported": 542.8767576486865,
+            "unseen_veto": 0.0,
+            "false_timing": 0.043351685317112726,
+            "only_unseen": 0.0,
+            "discordant": 8.09916751030498,
+            "lost": 16.12324235131346,
+            "uncertain": 18,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 556,
+            "passing": 540.3458028809337,
+            "supported": 540.3369862876485,
+            "unseen_veto": 0.0,
+            "false_timing": 0.008816593285126788,
+            "only_unseen": 0.0,
+            "discordant": 8.668836342643843,
+            "lost": 15.663013712351516,
+            "uncertain": 21,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 554,
+            "passing": 539.8880946025282,
+            "supported": 539.8643627955821,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02373180694615436,
+            "only_unseen": 0.0,
+            "discordant": 9.580043320251033,
+            "lost": 14.135637204417893,
+            "uncertain": 23,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 552,
+            "passing": 537.1233258925851,
+            "supported": 537.1106275049626,
+            "unseen_veto": 0.0,
+            "false_timing": 0.012698387622492943,
+            "only_unseen": 0.0,
+            "discordant": 8.5993196243745,
+            "lost": 14.889372495037408,
+            "uncertain": 20,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 556,
+            "passing": 544.5335291269233,
+            "supported": 544.4698701869252,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0636589399980768,
+            "only_unseen": 0.0,
+            "discordant": 6.755154230982007,
+            "lost": 11.530129813074785,
+            "uncertain": 14,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 26,
+            "common": 41.98400846310886,
+            "independent": 42.1223013074381,
+            "common_both": 519.6238682290156,
+            "left_supported": 17.52562664205993,
+            "right_supported": 24.4880031276349
+          },
+          "dedicated/small8": {
+            "whole_disagree": 20,
+            "common": 36.5915453402113,
+            "independent": 36.58514167425594,
+            "common_both": 525.0210695051005,
+            "left_supported": 12.108774537943795,
+            "right_supported": 24.467261826086364
+          },
+          "dedicated/small1": {
+            "whole_disagree": 22,
+            "common": 36.28585181365592,
+            "independent": 36.38131081411673,
+            "common_both": 525.2036715397278,
+            "left_supported": 11.935868246102212,
+            "right_supported": 24.352015316669302
+          },
+          "dedicated/full2": {
+            "whole_disagree": 19,
+            "common": 40.26021316108525,
+            "independent": 40.27096625758035,
+            "common_both": 519.8916110327517,
+            "left_supported": 17.243398114696088,
+            "right_supported": 23.009528258420033
+          },
+          "dedicated/full8": {
+            "whole_disagree": 20,
+            "common": 37.076390732200494,
+            "independent": 37.09398520483678,
+            "common_both": 520.1963690206591,
+            "left_supported": 16.92797964455176,
+            "right_supported": 20.154338427237647
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 26,
+            "common": 41.46015786827036,
+            "independent": 41.60416947145965,
+            "common_both": 517.7756313134215,
+            "left_supported": 19.348181971765207,
+            "right_supported": 22.101917262384724
+          },
+          "dedicated/full4": {
+            "whole_disagree": 24,
+            "common": 34.49513095161758,
+            "independent": 34.52042660318896,
+            "common_both": 523.5808620339454,
+            "left_supported": 13.577332260051806,
+            "right_supported": 20.93657494201443
+          },
+          "full1/full8": {
+            "whole_disagree": 16,
+            "common": 21.902848211404468,
+            "independent": 21.91386514910261,
+            "common_both": 531.275686849042,
+            "left_supported": 12.804684288839072,
+            "right_supported": 9.068666585949991
+          }
+        }
+      },
+      "single": {
+        "n": 535,
+        "methods": {
+          "full1": {
+            "whole": 520,
+            "passing": 515.086117666602,
+            "supported": 515.0806832720264,
+            "unseen_veto": 0.0,
+            "false_timing": 0.005434394575666275,
+            "only_unseen": 0.0,
+            "discordant": 3.0269344266026055,
+            "lost": 4.919316727973612,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 527,
+            "passing": 524.0400161802728,
+            "supported": 524.0400143418371,
+            "unseen_veto": 0.0,
+            "false_timing": 1.8384356553569144e-06,
+            "only_unseen": 0.0,
+            "discordant": 2.0827653794267382,
+            "lost": 2.959985658162889,
+            "uncertain": 4,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 526,
+            "passing": 521.0589216223597,
+            "supported": 521.0573089356508,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0016126867088801671,
+            "only_unseen": 0.0,
+            "discordant": 3.522255607847192,
+            "lost": 4.942691064349255,
+            "uncertain": 10,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 524,
+            "passing": 516.3528632012906,
+            "supported": 516.3517349331596,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0011282681309691916,
+            "only_unseen": 0.0,
+            "discordant": 4.924757926896198,
+            "lost": 7.648265066840413,
+            "uncertain": 12,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 526,
+            "passing": 515.8968672369582,
+            "supported": 515.8933328641704,
+            "unseen_veto": 0.0,
+            "false_timing": 0.003534372787831792,
+            "only_unseen": 0.0,
+            "discordant": 6.530254132495417,
+            "lost": 10.106667135829644,
+            "uncertain": 15,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 521,
+            "passing": 511.269345707143,
+            "supported": 511.26781205719954,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0015336499434582724,
+            "only_unseen": 0.0,
+            "discordant": 6.99424766626435,
+            "lost": 9.73218794280048,
+            "uncertain": 17,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 517,
+            "passing": 505.5142656862593,
+            "supported": 505.50166982867455,
+            "unseen_veto": 0.0,
+            "false_timing": 0.012595857584737899,
+            "only_unseen": 0.0,
+            "discordant": 6.7897414702418795,
+            "lost": 11.498330171325449,
+            "uncertain": 15,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 525,
+            "passing": 518.008415770642,
+            "supported": 517.9962289170397,
+            "unseen_veto": 0.0,
+            "false_timing": 0.012186853602293574,
+            "only_unseen": 0.0,
+            "discordant": 4.130846570285255,
+            "lost": 7.003771082960261,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 19,
+            "common": 30.65642652796424,
+            "independent": 30.746274068854714,
+            "common_both": 494.97197841244855,
+            "left_supported": 10.545964029110431,
+            "right_supported": 20.124977472462266
+          },
+          "dedicated/small8": {
+            "whole_disagree": 14,
+            "common": 27.329176237474595,
+            "independent": 27.324544019532922,
+            "common_both": 501.1125528145287,
+            "left_supported": 4.401712864239433,
+            "right_supported": 22.940057377401992
+          },
+          "dedicated/small1": {
+            "whole_disagree": 13,
+            "common": 25.922597784490314,
+            "independent": 26.030571366884118,
+            "common_both": 500.3252947620643,
+            "left_supported": 5.188976605726965,
+            "right_supported": 20.74461571270316
+          },
+          "dedicated/full2": {
+            "whole_disagree": 13,
+            "common": 27.513172543304677,
+            "independent": 27.53489097363807,
+            "common_both": 497.1769781721226,
+            "left_supported": 8.337257644030577,
+            "right_supported": 19.187322748515616
+          },
+          "dedicated/full8": {
+            "whole_disagree": 13,
+            "common": 26.88928573101415,
+            "independent": 26.915096932148796,
+            "common_both": 497.26092359610163,
+            "left_supported": 8.253098906874781,
+            "right_supported": 18.644761942370586
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 22,
+            "common": 36.957819797342516,
+            "independent": 37.03929712830949,
+            "common_both": 489.91289579802987,
+            "left_supported": 15.601959810868786,
+            "right_supported": 21.368102039393754
+          },
+          "dedicated/full4": {
+            "whole_disagree": 16,
+            "common": 25.74002884016506,
+            "independent": 25.74062851301699,
+            "common_both": 498.89132630836815,
+            "left_supported": 6.62744815478757,
+            "right_supported": 19.12200724315276
+          },
+          "full1/full8": {
+            "whole_disagree": 8,
+            "common": 13.438585129130885,
+            "independent": 13.417994147659723,
+            "common_both": 508.7721998872147,
+            "left_supported": 6.310872508503604,
+            "right_supported": 7.123522100647572
+          }
+        },
+        "false_upper": 0.01057416000980229
+      },
+      "pair": {
+        "n": 44,
+        "methods": {
+          "full2": {
+            "whole": 35,
+            "passing": 26.567246132713095,
+            "supported": 26.52502271552695,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04222341718614354,
+            "only_unseen": 0.0,
+            "discordant": 3.1744095834087824,
+            "lost": 8.474977284473049,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 32,
+            "passing": 28.510947378166854,
+            "supported": 28.469465639878937,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0414817382879176,
+            "only_unseen": 0.0,
+            "discordant": 3.310332343253437,
+            "lost": 3.5305343601210626,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full1": {
+            "whole": 36,
+            "passing": 29.02230136195278,
+            "supported": 28.992320718511177,
+            "unseen_veto": 0.0,
+            "false_timing": 0.029980643441605434,
+            "only_unseen": 0.0,
+            "discordant": 4.2586786066082585,
+            "lost": 7.007679281488824,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 31,
+            "passing": 26.52511335628126,
+            "supported": 26.473641269885476,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05147208639578323,
+            "only_unseen": 0.0,
+            "discordant": 2.6243076606967524,
+            "lost": 4.526358730114523,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 33,
+            "passing": 25.47034227755455,
+            "supported": 25.429100451268052,
+            "unseen_veto": 0.0,
+            "false_timing": 0.041241826286498556,
+            "only_unseen": 0.0,
+            "discordant": 3.4426081399476742,
+            "lost": 7.570899548731949,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 35,
+            "passing": 31.609060206325797,
+            "supported": 31.608957676288043,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0001025300377550433,
+            "only_unseen": 0.0,
+            "discordant": 1.8095781541326208,
+            "lost": 3.391042323711959,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 30,
+            "passing": 24.448935643975425,
+            "supported": 24.44365342347813,
+            "unseen_veto": 0.0,
+            "false_timing": 0.005282220497294996,
+            "only_unseen": 0.0,
+            "discordant": 2.138582210148427,
+            "lost": 5.556346576521872,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 33,
+            "passing": 28.61874889538528,
+            "supported": 28.596550738382586,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02219815700269609,
+            "only_unseen": 0.0,
+            "discordant": 2.5857956539866827,
+            "lost": 4.403449261617415,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full2": {
+            "whole_disagree": 6,
+            "common": 12.747040617780575,
+            "independent": 12.73607528394228,
+            "common_both": 22.71463286062916,
+            "left_supported": 8.906140470665509,
+            "right_supported": 3.8222055099044194
+          },
+          "dedicated/small1": {
+            "whole_disagree": 9,
+            "common": 10.363254029165601,
+            "independent": 10.350739447232614,
+            "common_both": 24.878376777663526,
+            "left_supported": 6.746891640375247,
+            "right_supported": 3.6073996039661433
+          },
+          "dedicated/full1": {
+            "whole_disagree": 7,
+            "common": 11.32758193514462,
+            "independent": 11.376027238583386,
+            "common_both": 24.651889816566978,
+            "left_supported": 6.979662612949498,
+            "right_supported": 4.363025655172633
+          },
+          "dedicated/full4": {
+            "whole_disagree": 8,
+            "common": 8.755102111452521,
+            "independent": 8.779798090171967,
+            "common_both": 24.68953572557727,
+            "left_supported": 6.949884105264237,
+            "right_supported": 1.8145676988616735
+          },
+          "dedicated/small8": {
+            "whole_disagree": 6,
+            "common": 9.262369102736706,
+            "independent": 9.260597654723016,
+            "common_both": 23.90851669057182,
+            "left_supported": 7.707061673704362,
+            "right_supported": 1.527204448684373
+          },
+          "dedicated/full8": {
+            "whole_disagree": 7,
+            "common": 10.187105001186344,
+            "independent": 10.178888272687978,
+            "common_both": 22.93544542455744,
+            "left_supported": 8.674880737676975,
+            "right_supported": 1.5095764848670625
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 4,
+            "common": 4.50233807092784,
+            "independent": 4.5648723431501566,
+            "common_both": 27.86273551539162,
+            "left_supported": 3.7462221608964223,
+            "right_supported": 0.7338152229909667
+          },
+          "full1/full8": {
+            "whole_disagree": 8,
+            "common": 8.464263082273584,
+            "independent": 8.495871001442886,
+            "common_both": 22.50348696182731,
+            "left_supported": 6.4938117803354665,
+            "right_supported": 1.945144485302419
+          }
+        },
+        "false_upper": 0.02980542019646725
+      }
+    },
+    "iid": {
+      "all": {
+        "n": 579,
+        "methods": {
+          "full1": {
+            "whole": 556,
+            "passing": 543.797928164186,
+            "supported": 543.6880678787571,
+            "unseen_veto": 0.0,
+            "false_timing": 0.10986028542896482,
+            "only_unseen": 0.0,
+            "discordant": 9.127167213172743,
+            "lost": 12.311932121242886,
+            "uncertain": 20,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 560,
+            "passing": 548.945663077578,
+            "supported": 548.8707478415809,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07491523599711111,
+            "only_unseen": 0.0,
+            "discordant": 7.370352360563055,
+            "lost": 11.12925215841911,
+            "uncertain": 16,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 558,
+            "passing": 549.0527941569568,
+            "supported": 548.9636379814335,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08915617552322422,
+            "only_unseen": 0.0,
+            "discordant": 8.617959651160891,
+            "lost": 9.03636201856645,
+            "uncertain": 17,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 559,
+            "passing": 542.488240133983,
+            "supported": 542.403826758569,
+            "unseen_veto": 0.0,
+            "false_timing": 0.08441337541392316,
+            "only_unseen": 0.0,
+            "discordant": 10.419234934358146,
+            "lost": 16.596173241430936,
+            "uncertain": 20,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 556,
+            "passing": 539.3476422917399,
+            "supported": 539.3090755127752,
+            "unseen_veto": 0.0,
+            "false_timing": 0.038566778964741685,
+            "only_unseen": 0.0,
+            "discordant": 12.01327200523124,
+            "lost": 16.69092448722484,
+            "uncertain": 25,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 554,
+            "passing": 539.5515638648187,
+            "supported": 539.4997370743715,
+            "unseen_veto": 0.0,
+            "false_timing": 0.05182679044725522,
+            "only_unseen": 0.0,
+            "discordant": 11.670347992011639,
+            "lost": 14.500262925628531,
+            "uncertain": 25,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 552,
+            "passing": 536.7608554482225,
+            "supported": 536.6980755640914,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0627798841311362,
+            "only_unseen": 0.0,
+            "discordant": 10.822911607277272,
+            "lost": 15.301924435908576,
+            "uncertain": 21,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 556,
+            "passing": 543.77741384219,
+            "supported": 543.6349837732524,
+            "unseen_veto": 0.0,
+            "false_timing": 0.14243006893757656,
+            "only_unseen": 0.0,
+            "discordant": 9.550308029523388,
+            "lost": 12.365016226747569,
+            "uncertain": 17,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 26,
+            "common": 42.499042041460065,
+            "independent": 42.65319412581952,
+            "common_both": 519.0298707854743,
+            "left_supported": 17.80409188390747,
+            "right_supported": 24.79408419857316
+          },
+          "dedicated/small8": {
+            "whole_disagree": 20,
+            "common": 37.31632298431748,
+            "independent": 37.30665956914634,
+            "common_both": 524.1950977707415,
+            "left_supported": 12.580440020457653,
+            "right_supported": 24.75311229794712
+          },
+          "dedicated/small1": {
+            "whole_disagree": 22,
+            "common": 37.01928551519945,
+            "independent": 37.11109488385542,
+            "common_both": 524.3971820449899,
+            "left_supported": 12.392134752079148,
+            "right_supported": 24.657697169421272
+          },
+          "dedicated/full2": {
+            "whole_disagree": 19,
+            "common": 41.0206547188624,
+            "independent": 41.01797501034872,
+            "common_both": 519.1142204316716,
+            "left_supported": 17.666619429879145,
+            "right_supported": 23.372370624356783
+          },
+          "dedicated/full8": {
+            "whole_disagree": 20,
+            "common": 38.07811163816164,
+            "independent": 38.12958038503767,
+            "common_both": 519.0151930509004,
+            "left_supported": 17.74549265790709,
+            "right_supported": 20.356492606590823
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 26,
+            "common": 42.267206213406766,
+            "independent": 42.433566238086506,
+            "common_both": 517.0226065498173,
+            "left_supported": 19.743662108943802,
+            "right_supported": 22.545323619223847
+          },
+          "dedicated/full4": {
+            "whole_disagree": 24,
+            "common": 35.87003352981082,
+            "independent": 35.90407710264698,
+            "common_both": 522.3341178803008,
+            "left_supported": 14.496043349549797,
+            "right_supported": 21.432951558710805
+          },
+          "full1/full8": {
+            "whole_disagree": 16,
+            "common": 23.650764804556466,
+            "independent": 23.64379305457489,
+            "common_both": 529.7474028256847,
+            "left_supported": 13.975609925356808,
+            "right_supported": 9.596617559374854
+          }
+        }
+      },
+      "single": {
+        "n": 535,
+        "methods": {
+          "full1": {
+            "whole": 520,
+            "passing": 514.8723354742976,
+            "supported": 514.822469762339,
+            "unseen_veto": 0.0,
+            "false_timing": 0.04986571195864427,
+            "only_unseen": 0.0,
+            "discordant": 4.267686721372549,
+            "lost": 5.177530237661041,
+            "uncertain": 9,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 527,
+            "passing": 523.3322600608018,
+            "supported": 523.3317942339489,
+            "unseen_veto": 0.0,
+            "false_timing": 0.00046582685282950284,
+            "only_unseen": 0.0,
+            "discordant": 3.6343940542584092,
+            "lost": 3.668205766051071,
+            "uncertain": 8,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 526,
+            "passing": 520.617378883701,
+            "supported": 520.6048164927068,
+            "unseen_veto": 0.0,
+            "false_timing": 0.012562390994170267,
+            "only_unseen": 0.0,
+            "discordant": 4.900954224431731,
+            "lost": 5.395183507293173,
+            "uncertain": 10,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full2": {
+            "whole": 524,
+            "passing": 515.8234619962523,
+            "supported": 515.8094593474062,
+            "unseen_veto": 0.0,
+            "false_timing": 0.014002648845990149,
+            "only_unseen": 0.0,
+            "discordant": 6.712010491766701,
+            "lost": 8.190540652593729,
+            "uncertain": 13,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 526,
+            "passing": 514.8534407407172,
+            "supported": 514.8294538958744,
+            "unseen_veto": 0.0,
+            "false_timing": 0.02398684484289266,
+            "only_unseen": 0.0,
+            "discordant": 9.502341583564567,
+            "lost": 11.170546104125615,
+            "uncertain": 19,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 521,
+            "passing": 510.87481398776214,
+            "supported": 510.8592576573122,
+            "unseen_veto": 0.0,
+            "false_timing": 0.01555633044994297,
+            "only_unseen": 0.0,
+            "discordant": 8.926713968351082,
+            "lost": 10.14074234268781,
+            "uncertain": 19,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 517,
+            "passing": 505.19038337255716,
+            "supported": 505.1282011730217,
+            "unseen_veto": 0.0,
+            "false_timing": 0.062182199535483665,
+            "only_unseen": 0.0,
+            "discordant": 8.81231823186487,
+            "lost": 11.871798826978324,
+            "uncertain": 16,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 525,
+            "passing": 517.2665866858579,
+            "supported": 517.216227788864,
+            "unseen_veto": 0.0,
+            "false_timing": 0.050358896993966305,
+            "only_unseen": 0.0,
+            "discordant": 6.501973223870114,
+            "lost": 7.783772211136037,
+            "uncertain": 12,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full1": {
+            "whole_disagree": 19,
+            "common": 31.03908636410835,
+            "independent": 31.13194069236869,
+            "common_both": 494.5118162413732,
+            "left_supported": 10.70964509781955,
+            "right_supported": 20.403913687136832
+          },
+          "dedicated/small8": {
+            "whole_disagree": 14,
+            "common": 28.0261448580566,
+            "independent": 28.021247761165593,
+            "common_both": 500.24824928765116,
+            "left_supported": 4.94198039651759,
+            "right_supported": 23.145573457444844
+          },
+          "dedicated/small1": {
+            "whole_disagree": 13,
+            "common": 26.521405560393045,
+            "independent": 26.636981962830003,
+            "common_both": 499.6431783479326,
+            "left_supported": 5.547715517777736,
+            "right_supported": 21.024330837462887
+          },
+          "dedicated/full2": {
+            "whole_disagree": 13,
+            "common": 28.33910866471059,
+            "independent": 28.35510089543543,
+            "common_both": 496.3373683520494,
+            "left_supported": 8.85136741316971,
+            "right_supported": 19.532625587554307
+          },
+          "dedicated/full8": {
+            "whole_disagree": 13,
+            "common": 27.830622156411465,
+            "independent": 27.888331403681274,
+            "common_both": 496.10660097843146,
+            "left_supported": 9.078986745442805,
+            "right_supported": 18.780239468295516
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 22,
+            "common": 37.632190891677325,
+            "independent": 37.72709541276824,
+            "common_both": 489.216503234321,
+            "left_supported": 15.979891016846386,
+            "right_supported": 21.7109475011369
+          },
+          "dedicated/full4": {
+            "whole_disagree": 16,
+            "common": 26.94099994470765,
+            "independent": 26.94961662130678,
+            "common_both": 497.7579850568537,
+            "left_supported": 7.4462002637229405,
+            "right_supported": 19.534226879565228
+          },
+          "full1/full8": {
+            "whole_disagree": 8,
+            "common": 14.896342813431248,
+            "independent": 14.853560185157242,
+            "common_both": 507.4147167007918,
+            "left_supported": 7.429758321846543,
+            "right_supported": 7.436742455381969
+          }
+        },
+        "false_upper": 0.03775934875011444
+      },
+      "pair": {
+        "n": 44,
+        "methods": {
+          "full2": {
+            "whole": 35,
+            "passing": 26.664778137730725,
+            "supported": 26.59436741116279,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07041072656793301,
+            "only_unseen": 0.0,
+            "discordant": 3.707224442591444,
+            "lost": 8.405632588837209,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small1": {
+            "whole": 32,
+            "passing": 28.435415273255778,
+            "supported": 28.358821488726726,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07659378452905395,
+            "only_unseen": 0.0,
+            "discordant": 3.7170054267291612,
+            "lost": 3.641178511273276,
+            "uncertain": 7,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full1": {
+            "whole": 36,
+            "passing": 28.925592689888475,
+            "supported": 28.865598116418155,
+            "unseen_veto": 0.0,
+            "false_timing": 0.059994573470320556,
+            "only_unseen": 0.0,
+            "discordant": 4.859480491800195,
+            "lost": 7.134401883581845,
+            "uncertain": 11,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full4": {
+            "whole": 31,
+            "passing": 26.510827156332077,
+            "supported": 26.41875598438847,
+            "unseen_veto": 0.0,
+            "false_timing": 0.09207117194361025,
+            "only_unseen": 0.0,
+            "discordant": 3.0483348056532735,
+            "lost": 4.581244015611532,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "small8": {
+            "whole": 33,
+            "passing": 25.613403016776243,
+            "supported": 25.53895360763196,
+            "unseen_veto": 0.0,
+            "false_timing": 0.07444940914428161,
+            "only_unseen": 0.0,
+            "discordant": 3.7359583063046466,
+            "lost": 7.461046392368039,
+            "uncertain": 8,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "dedicated": {
+            "whole": 35,
+            "passing": 31.5704720756654,
+            "supported": 31.569874391069746,
+            "unseen_veto": 0.0,
+            "false_timing": 0.0005976845956525219,
+            "only_unseen": 0.0,
+            "discordant": 2.010593375412402,
+            "lost": 3.4301256089302523,
+            "uncertain": 5,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "full8": {
+            "whole": 30,
+            "passing": 24.494201551022623,
+            "supported": 24.479621616900776,
+            "unseen_veto": 0.0,
+            "false_timing": 0.014579934121849028,
+            "only_unseen": 0.0,
+            "discordant": 2.510930421666672,
+            "lost": 5.520378383099225,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          },
+          "replicate": {
+            "whole": 33,
+            "passing": 28.676749877056594,
+            "supported": 28.64047941705928,
+            "unseen_veto": 0.0,
+            "false_timing": 0.03627045999731225,
+            "only_unseen": 0.0,
+            "discordant": 2.7436340236605576,
+            "lost": 4.35952058294072,
+            "uncertain": 6,
+            "gate_fail": 0,
+            "vetoed": 0
+          }
+        },
+        "pairs": {
+          "dedicated/full2": {
+            "whole_disagree": 6,
+            "common": 12.681546054151815,
+            "independent": 12.662874114913292,
+            "common_both": 22.776852079622156,
+            "left_supported": 8.815252016709433,
+            "right_supported": 3.8397450368024755
+          },
+          "dedicated/small1": {
+            "whole_disagree": 9,
+            "common": 10.497879954806399,
+            "independent": 10.47411292102542,
+            "common_both": 24.75400369705739,
+            "left_supported": 6.8444192343014105,
+            "right_supported": 3.633366331958387
+          },
+          "dedicated/full1": {
+            "whole_disagree": 7,
+            "common": 11.459955677351717,
+            "independent": 11.521253433450827,
+            "common_both": 24.51805454410108,
+            "left_supported": 7.094446786087921,
+            "right_supported": 4.390170511436328
+          },
+          "dedicated/full4": {
+            "whole_disagree": 8,
+            "common": 8.929033585103172,
+            "independent": 8.954460481340197,
+            "common_both": 24.576132823447153,
+            "left_supported": 7.049843085826858,
+            "right_supported": 1.8987246791455779
+          },
+          "dedicated/small8": {
+            "whole_disagree": 6,
+            "common": 9.29017812626088,
+            "independent": 9.28541180798075,
+            "common_both": 23.94684848309038,
+            "left_supported": 7.638459623940062,
+            "right_supported": 1.6075388405022755
+          },
+          "dedicated/full8": {
+            "whole_disagree": 7,
+            "common": 10.247489481750168,
+            "independent": 10.241248981356396,
+            "common_both": 22.908592072468927,
+            "left_supported": 8.666505912464284,
+            "right_supported": 1.5762531382953104
+          },
+          "dedicated/replicate": {
+            "whole_disagree": 4,
+            "common": 4.635015321729439,
+            "independent": 4.706470825318265,
+            "common_both": 27.806103315496276,
+            "left_supported": 3.7637710920974174,
+            "right_supported": 0.8343761180869492
+          },
+          "full1/full8": {
+            "whole_disagree": 8,
+            "common": 8.754421991125218,
+            "independent": 8.790232869417647,
+            "common_both": 22.33268612489294,
+            "left_supported": 6.5458516035102665,
+            "right_supported": 2.1598751039928854
+          }
+        },
+        "false_upper": 0.046142578125
+      }
+    }
+  }
+}

@@ -71,3 +71,95 @@ unobserved veto elsewhere in a panel can be missed despite a valid
 timing guarantee. Check the finite-population tail for a false
 timing condition directly. Do not count unseen behavioral errors
 as covered by that bound.
+
+## Counting
+
+For each necessary vote let F be the row IDs that cannot supply
+it. Also store the union of all vetoed rows. On n selected IDs we
+may include at most n − k members of each F and no veto. For counts
+of passing **both** procedures, concatenate conditions and take the
+union of vetoes. This retains within-request associations.
+
+Remove vetoed IDs but keep them in the denominator. For the
+remaining rows, a failure set contained in another set gives
+a redundant constraint. Group rows with identical nonredundant
+failure indicators. At each step keep the number of rows already
+chosen and the failure count against each live condition. To choose
+j of m rows in the new group multiply by C(m,j). With replacement,
+if u rows have been drawn so far, multiply by C(u+j,j) times m to
+the power j. This counts every interleaving of the new draws.
+Discard excess failures. Forget the count on a condition after its
+last possible failure. Induction on the groups counts every feasible
+subset or ordered sample once. The total number of draws before
+vetoes is C(N,n) or N to the power n. All raw counts are integers.
+Only the summary converts the final rational values to decimals.
+Run time can grow exponentially in the number of simultaneous
+conditions.
+
+For two probabilities a, b and common-draw intersection c,
+disagreement has probability a + b − 2c. Independent draws instead
+give a + b − 2ab. Neither is the probability of a change under a
+new benchmark run. A false timing requirement on this table has at
+most floor(N/2) votes. At N = 200 the exact hypergeometric upper
+tails at the two cutoffs are 0.04090 (pair) and 0.02842 (single).
+At N = 64 they are 0.02981 and 0.01057. We check the bound on every
+claim with such a failing vote. It does not cover all unobserved
+outputs. One bad row that otherwise leaves enough votes can escape
+a 13-row sample from 200 with probability 187/200.
+
+## Image results
+
+Expected numbers out of the original 120 mixed releases. There
+were 65 proposals. "Eligible" here and in the summary counts
+these proposals, regardless of subsequent checks. "Panel" is
+the count supported on the whole table with the post-pilot rule,
+regardless of the original confirmation outcome. "Both" requires
+a passing subset and panel support. "Two draws" counts expected
+disagreements between two independent draws of the same procedure.
+
+|Policy|Panel|Pass|Both|Two draws|Both at five points|
+|---|---:|---:|---:|---:|---:|
+|Rule|57|50.390|50.362|3.150|43.998|
+|Fixed|38|34.789|34.736|1.457|32.461|
+|Switch|53|47.155|47.127|2.758|40.876|
+
+With replacement the three counts in Both become 50.299, 34.714
+and 47.065. Rule and Fixed disagree in expectation on 15.65
+common draws versus 17.06 independent ones summed over deployments.
+For Rule and Switch the numbers are 3.23 and 5.99. There were six
+proposed rules with pass probability strictly between 10% and 90%.
+These are properties of frozen assessment values. The actual
+confirmation used different photos, execution orders and periods.
+Its 58 returns with 53 supported should not be confused with
+sampled decisions from this same finite table.
+
+## Scheduling results
+
+On 579 frozen actions at their originally reported levels, the
+expected number of disagreements with dedicated execution is
+138.52 for a full panel visiting one request per version and
+69.90 for a visit serving eight. Even the second dedicated
+execution gives 61.25 expected disagreements. Independent draws
+change the numbers to 138.67, 70.04 and 61.49. The full-table
+figures are 121, 43 and 42. Agreement in this diagnostic includes
+joint rejections. At the initial job criterion the three respective
+common-draw results are 41.98, 37.08 and 41.46.
+
+On the reported levels, holding the schedule and its timing values
+fixed but drawing twice gives 12.71 disagreements for single
+visits and 23.22 for visits of eight (15.19 dedicated). Even
+though grouping reduced disagreement with the dedicated run,
+it did not make the short-batch verdicts less sensitive to input
+sampling on this table.
+
+## Reproduction
+
+The [compressed ledgers](../results/redraw) include denominators,
+integer success and intersection counts and full-table conditions.
+All counts can be reproduced offline without a timing script.
+
+~~~sh
+python scripts/redraw_study.py --source physical --out results/redraw --verify
+python scripts/redraw_study.py --source schedule --out results/redraw --verify
+python -m pytest tests/test_redraw.py
+~~~
