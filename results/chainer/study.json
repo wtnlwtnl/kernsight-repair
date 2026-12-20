@@ -1,0 +1,328 @@
+{
+  "part": "tests/chainer_tests/functions_tests",
+  "preflights": 8,
+  "stable_tests": 285,
+  "launches": 181,
+  "phases": {
+    "monitor": 25,
+    "pilot": 12,
+    "confirmation": 64,
+    "assessment": 80
+  },
+  "n": 42660,
+  "distinct": 42660,
+  "steps": {
+    "setup/passed": 42660,
+    "teardown/passed": 42660
+  },
+  "previous_fixture_sets": 1,
+  "installed_fixture_sets": 1,
+  "peak_kib": 445880,
+  "elapsed_s": 47033.824683957006,
+  "alarm": 24,
+  "timely": true,
+  "reference_s": [
+    20.792012148,
+    22.148945803
+  ],
+  "reference_wall_s": 44.057623269500006,
+  "limits_s": [
+    31.188018222,
+    33.2234187045
+  ],
+  "decision": {
+    "mask": 3,
+    "cases": [],
+    "single_gate": 0,
+    "goals": 4,
+    "simplified": 0,
+    "n": 16,
+    "k": 12,
+    "cost": 76,
+    "level": -1,
+    "constant": -1,
+    "endpoints": false,
+    "bonferroni": false,
+    "bonferroni_k": 13
+  },
+  "diagnostic": {
+    "mask": 3,
+    "cases": [],
+    "single_gate": 0,
+    "goals": 4,
+    "simplified": 0,
+    "n": 16,
+    "k": 12,
+    "cost": 76,
+    "level": -1,
+    "constant": -1,
+    "endpoints": false,
+    "bonferroni": false,
+    "bonferroni_k": 13
+  },
+  "guards": {
+    "Installed": true,
+    "D": true,
+    "E": true,
+    "DE": true
+  },
+  "pilot": {
+    "Installed": {
+      "collection_s": 438.219065789,
+      "setup_s": 26.089208015,
+      "sum_s": 464.308273804,
+      "wall_s": 465.90390528,
+      "time_ratio": 1.0,
+      "wall_ratio": 1.0,
+      "valid": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "D": {
+      "collection_s": 322.987716046,
+      "setup_s": 25.84478725,
+      "sum_s": 348.832503296,
+      "wall_s": 349.857959835,
+      "time_ratio": 0.7969729056657832,
+      "wall_ratio": 0.7971340307674638,
+      "valid": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "E": {
+      "collection_s": 48.517641466,
+      "setup_s": 25.110384993,
+      "sum_s": 73.628026459,
+      "wall_s": 75.077873827,
+      "time_ratio": 0.16415654967924329,
+      "wall_ratio": 0.16656380259673753,
+      "valid": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "DE": {
+      "collection_s": 23.010814316,
+      "setup_s": 25.15071844,
+      "sum_s": 48.161532756,
+      "wall_s": 49.712536082,
+      "time_ratio": 0.09959002059163971,
+      "wall_ratio": 0.10256567832801984,
+      "valid": 3,
+      "hits": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "minimal": []
+    }
+  },
+  "confirmation": {
+    "Installed": {
+      "collection_s": 509.914229578,
+      "setup_s": 30.9942204285,
+      "sum_s": 544.1899638215,
+      "wall_s": 545.9015767735,
+      "time_ratio": 1.0,
+      "wall_ratio": 1.0,
+      "valid": 16,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "D": {
+      "collection_s": 451.5121253355,
+      "setup_s": 33.333619579,
+      "sum_s": 485.859026897,
+      "wall_s": 487.603103415,
+      "time_ratio": 0.8872912809386178,
+      "wall_ratio": 0.8882804036101155,
+      "valid": 16,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "E": {
+      "collection_s": 59.9934973025,
+      "setup_s": 28.9345912795,
+      "sum_s": 91.870271804,
+      "wall_s": 93.7824632005,
+      "time_ratio": 0.1690023408624639,
+      "wall_ratio": 0.1715028094975169,
+      "valid": 16,
+      "hits": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "minimal": []
+    },
+    "DE": {
+      "collection_s": 24.955058014,
+      "setup_s": 28.709345574,
+      "sum_s": 53.6241496615,
+      "wall_s": 55.3019309125,
+      "time_ratio": 0.10559769442366738,
+      "wall_ratio": 0.10822406042391906,
+      "valid": 16,
+      "hits": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "minimal": []
+    }
+  },
+  "assessment": {
+    "Installed": {
+      "collection_s": 526.471822764,
+      "setup_s": 30.0504581645,
+      "sum_s": 559.4505912425,
+      "wall_s": 560.9775514535,
+      "time_ratio": 1.0,
+      "wall_ratio": 1.0,
+      "valid": 20,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "D": {
+      "collection_s": 430.506692159,
+      "setup_s": 27.9318117785,
+      "sum_s": 458.976381602,
+      "wall_s": 460.5562308785,
+      "time_ratio": 0.8076593674679557,
+      "wall_ratio": 0.8073841331759564,
+      "valid": 20,
+      "hits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimal": []
+    },
+    "E": {
+      "collection_s": 55.313551516,
+      "setup_s": 26.70122527,
+      "sum_s": 82.1854676475,
+      "wall_s": 84.016019171,
+      "time_ratio": 0.16342221788162734,
+      "wall_ratio": 0.16558553127181908,
+      "valid": 20,
+      "hits": [
+        4,
+        0,
+        4,
+        0
+      ],
+      "minimal": []
+    },
+    "DE": {
+      "collection_s": 25.2661199065,
+      "setup_s": 28.9131273185,
+      "sum_s": 52.747093019,
+      "wall_s": 54.640485442,
+      "time_ratio": 0.10206121648699601,
+      "wall_ratio": 0.10478069880798252,
+      "valid": 20,
+      "hits": [
+        18,
+        18,
+        17,
+        17
+      ],
+      "minimal": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "held_k": 11,
+  "held_level": 1921,
+  "held_constant": 1921,
+  "eligible": 4,
+  "held": {
+    "supported": 4
+  },
+  "held_at_report": {},
+  "methods": {
+    "fixed": {
+      "issued": false,
+      "held": true,
+      "supported": false,
+      "map": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "switch": {
+      "issued": false,
+      "held": true,
+      "supported": false,
+      "map": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "restricted": {
+      "issued": false,
+      "held": true,
+      "supported": false,
+      "map": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "boundary": {
+      "issued": false,
+      "held": true,
+      "supported": false,
+      "map": [
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "exact_support": false,
+  "pipeline_success": false
+}

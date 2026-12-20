@@ -343,6 +343,8 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("ctest_study", "--out", root / "ctest", "--paused", "power", "copy", "--verify"),
+        ("chainer_study", "--out", root / "chainer", "--index", root / "index", "--verify"),
         ("retained_study", "--root", root, "--out", root / "retained-index", "--verify"),
         (
             "priority_study",

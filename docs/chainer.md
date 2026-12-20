@@ -109,3 +109,75 @@ outside pytest.main includes starting the isolated interpreter
 and computing and saving outcome digests. The setup-only marker
 is the original report's. We do not count any of these as
 55,133 passing test bodies.
+
+## Completed result on the preselected subset
+
+The installed version timed out at the 450 s full-directory
+readiness limit. The next group, `tests/chainer_tests/functions_tests`,
+passed readiness on both revisions. Its installed launch took
+435.94 s including the isolated process. This triggered no further
+narrowing. All eight preflight outcomes are [retained](../results/chainer/checks.jsonl).
+For two failed dependency checks we replaced diagnostic strings
+with their SHA-256 hashes for distribution. The counts, failure
+status and eligibility checks are unchanged. The [full-directory
+study](chainer-full.md) uses its own limits and only five blocks.
+Its results do not enter any count below.
+
+**The first alarm was timely. No recommendation was issued.** After 23 launches
+on the parent, the detector fired at the second installed run
+(zero-based index 24). The 16 reference launches gave medians
+of 20.792 s for collection and 22.149 s for setup and teardown.
+The respective limits were 31.188 s and 33.223 s, a total of
+64.411 s. The decision clock is the sum of the two intervals.
+The clock around pytest.main is reported separately.
+
+The three pilot blocks proposed both edits DE for every choice.
+D indexes autouse names and E indexes matching factory definitions.
+All functional guards passed. DE met the timing conditions on
+**10 of 16** confirmation requests, below the required 12, even
+for the whole job alone. The single edits had zero all-stage
+hits there. Fixed, Switch and the complete rule all withheld
+the proposal. Counting the 12 pilot launches and 64 confirmation
+launches gives 76 decision calls.
+
+The [fresh 20-block assessment](../results/chainer/study.json)
+favored DE in all four choices. The following cells report
+medians in seconds, then hit counts out of 20. Each hit requires
+a valid output, the job limit and strictly over 20% saving.
+The last three columns additionally constrain the named stages.
+The installed program is the comparator. Medians of sums and
+sums of medians need not coincide.
+
+|Binding|Collection|Setup and teardown|Sum|Around pytest.main|Job|+ Collection|+ Setup|+ Both|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Installed|526.472|30.050|559.451|560.978|—|—|—|—|
+|D|430.507|27.932|458.976|460.556|0|0|0|0|
+|E|55.314|26.701|82.185|84.016|4|0|4|0|
+|DE|25.266|28.913|52.747|54.640|18|18|17|17|
+
+DE had enough later support for the complete proposal. It
+still counts as zero issued and zero supported recommendations.
+Neither this outcome nor the separate five-block experiment
+licenses changing the confirmation threshold after measuring.
+
+All 181 launches (25 monitor, 12 pilot, 64 confirmation, 80 assessment)
+had 42,660 distinct, identically ordered items with matching setup
+and teardown outcomes. Fixture-name checks matched the installation
+on the edited variants. **No test bodies ran.** The 285 stable
+tests used for the separate [fixture guards](fixture-index.md)
+are from the pytest check, not additional Chainer items. Invocation
+elapsed times summed to 47,033.8 seconds, about 13.1 hours. The
+experiment used a pinned CPU on a shared machine. The repeated
+launches do not give 181 independent regressions.
+
+### Recheck without executing historical packages
+
+~~~sh
+python scripts/chainer_study.py --out results/chainer --index results/index --verify
+python -m pytest -q tests/test_chainer.py
+~~~
+
+The [reader](../scripts/chainer_study.py) replays the alarm, checks
+the candidate against the pilot, validates identities and checks
+every hit count independently for all four choices. It needs the
+stored timings and signatures, not the Chainer checkout.
