@@ -178,3 +178,171 @@ archived integer laws and exact rational bounds. Make no choice
 of thresholds from this follow-up. Treat spread and fill as
 distinct even when their simulation outputs are identical.
 
+
+## Results
+
+### Independent draws from the ten-operation law
+
+The [proof and computation](batch-proof.md) cover the selection
+rule, its boundary in a homogeneous special case, and a separate
+independent illustration. Counts 2 and 3 give operations equal
+numbers of calls. Cost 2 and 3 equalize reference costs. The
+numbers 2 and 3 are the candidate counts, not sample sizes.
+Each row describes one batch of M = 4,096 in expectation.
+The inputs are fixed conditional measurements from the
+[previous analysis](multi-operation.md). Each slot samples three
+pilot jobs and its full confirmation independently and uniformly
+with replacement. No additional system was executed here.
+
+Return and silent are complementary probabilities. Wrong means
+at least one erroneous return. Share is the mean of the false
+fraction including zero for silent batches. Numbers use the
+deterministic [intervals](../results/batch/intervals.json)
+rounded to four significant digits. Approximate ones include
+the two exact unit probabilities of silence under Bonferroni.
+All displayed zeros are exact.
+
+| Population | Method | E true | E false | Return | Silent | Wrong | Share |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Counts 2 | point | 8.17 | 1.422 | ≈1 | 3.978e-06 | 0.7604 | 0.1436 |
+| Counts 2 | bonferroni | 0 | 0 | 0 | ≈1 | 0 | 0 |
+| Counts 2 | harmonic | 3.11e-31 | 1.509e-32 | 2.717e-32 | ≈1 | 1.216e-32 | 1.258e-33 |
+| Counts 2 | strongest | 0.001281 | 9.993e-06 | 0.000643 | 0.9994 | 9.968e-06 | 4.972e-06 |
+| Counts 2 | spread | 3.472e-10 | 5.196e-12 | 7.046e-11 | ≈1 | 5.074e-12 | 1.039e-12 |
+| Counts 2 | filled | 3.472e-10 | 5.196e-12 | 7.046e-11 | ≈1 | 5.074e-12 | 1.039e-12 |
+| Counts 3 | point | 12.9 | 1.171 | ≈1 | 8.045e-11 | 0.6929 | 0.08038 |
+| Counts 3 | bonferroni | 1.332 | 0.0001333 | 0.8107 | 0.1893 | 0.0001333 | 6.91e-05 |
+| Counts 3 | harmonic | 0.6003 | 2.293e-05 | 0.4663 | 0.5337 | 2.292e-05 | 1.044e-05 |
+| Counts 3 | strongest | 1.351 | 0.0001717 | 0.8108 | 0.1892 | 0.0001716 | 7.453e-05 |
+| Counts 3 | spread | 1.105 | 0.00011 | 0.5837 | 0.4163 | 0.00011 | 4.579e-05 |
+| Counts 3 | filled | 1.105 | 0.00011 | 0.5837 | 0.4163 | 0.00011 | 4.579e-05 |
+| Cost 2 | point | 7.894 | 1.664 | ≈1 | 1.904e-05 | 0.812 | 0.1705 |
+| Cost 2 | bonferroni | 0 | 0 | 0 | ≈1 | 0 | 0 |
+| Cost 2 | harmonic | 6.402e-43 | 1.599e-43 | 6.668e-44 | ≈1 | 6.478e-44 | 1.333e-44 |
+| Cost 2 | strongest | 3.085e-05 | 6.575e-07 | 1.574e-05 | ≈1 | 6.531e-07 | 3.285e-07 |
+| Cost 2 | spread | 1.308e-14 | 7.993e-16 | 2.775e-15 | ≈1 | 7.34e-16 | 1.598e-16 |
+| Cost 2 | filled | 1.308e-14 | 7.993e-16 | 2.775e-15 | ≈1 | 7.34e-16 | 1.598e-16 |
+| Cost 3 | point | 4.458 | 0.5223 | 0.9977 | 0.002262 | 0.4092 | 0.09858 |
+| Cost 3 | bonferroni | 0.03191 | 5.477e-05 | 0.03154 | 0.9685 | 5.477e-05 | 5.39e-05 |
+| Cost 3 | harmonic | 0.005294 | 4.184e-06 | 0.005286 | 0.9947 | 4.184e-06 | 4.173e-06 |
+| Cost 3 | strongest | 0.03191 | 5.477e-05 | 0.03154 | 0.9685 | 5.477e-05 | 5.39e-05 |
+| Cost 3 | spread | 0.00601 | 5.779e-06 | 0.005585 | 0.9944 | 5.778e-06 | 4.912e-06 |
+| Cost 3 | filled | 0.00601 | 5.779e-06 | 0.005585 | 0.9944 | 5.778e-06 | 4.912e-06 |
+
+The ratio 1.422/(8.170+1.422) is about 14.8%. The expected
+fraction is 14.36%. The per-trial rule meets its own objective
+and misses the batch objective in all four populations. Paying
+for the batch can effectively erase all answers. For two
+candidates even 16 successes cost 4,096/65,536 = 0.0625 if
+one return is enough. Among these tables no protected procedure
+can offer that. With filled, five perfect results suffice, but
+their expected count in Counts 2 is only 0.0446. The probability
+of **any** return is below one in ten billion. For three
+candidates the 26-draw singletons have more resolution. The
+strongest-first allocation slightly exceeds Bonferroni in
+Counts 3. The prespecified filled allocation recovers more
+answers than harmonic but fewer than Bonferroni. Filling the
+spare budget has little practical effect here.
+
+The stored [200,000 draws per population](../results/batch/study.json)
+reproduce these rates within the declared simulation checks.
+Full per-mean standard errors are in that file. Across the
+72 proportions a simultaneous 95% Hoeffding half-width is
+0.00447. A zero simulation count can mask a small positive
+probability, as it did for both filled two-candidate panels.
+A separate floating-point Poisson-binomial check agrees on
+all ten fixed-cutoff quantities per population.
+
+### Reusing measured votes under a different error objective
+
+Each panel keeps 120 roster slots. Previous is the earlier serial
+experiment. Full and mixed are the repeat's monitoring loads.
+Binary and revised use the two corresponding alarm rules. Timely
+counts were 115, 117, 117, 24 and 109 in the order of the table
+below. There were 72, 71, 71, 15 and 71 proposals offering
+complete confirmation data. The original procedure with separate
+requirements at the nominal limit issued 49, 58, 58, 12 and 55
+policies. It additionally protected early alarms.
+
+Zero asks only for the nominal **joint** assertion. Grid offers
+2,001 radii using the joint assertion even at zero. Positive
+means a radius above zero. Five counts reports covering 500 bp.
+B@5 checks that smaller width, B and D check each report's own
+endpoint on BSDS500 (200) and scaled DIV2K (100). Both means
+successful on both data sets. No measures are pooled over
+orders. Each order must pass its own majority.
+
+| Panel | Method | Zero | B | Both | Grid | Positive | Five | B@5 | B | D | Both |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| previous | point | 49 | 48 | 41 | 43 | 43 | 36 | 36 | 40 | 32 | 31 |
+| previous | bonferroni | 37 | 37 | 36 | 31 | 31 | 29 | 29 | 31 | 28 | 28 |
+| previous | harmonic | 43 | 43 | 39 | 35 | 35 | 31 | 31 | 34 | 30 | 30 |
+| previous | strongest | 43 | 43 | 39 | 41 | 41 | 35 | 35 | 39 | 31 | 31 |
+| previous | spread | 44 | 44 | 40 | 43 | 43 | 36 | 36 | 40 | 32 | 31 |
+| previous | filled | 44 | 44 | 40 | 43 | 43 | 36 | 36 | 40 | 32 | 31 |
+| full/binary | point | 59 | 58 | 55 | 51 | 51 | 47 | 45 | 49 | 46 | 45 |
+| full/binary | bonferroni | 40 | 39 | 38 | 37 | 37 | 32 | 31 | 36 | 34 | 34 |
+| full/binary | harmonic | 51 | 50 | 49 | 37 | 37 | 34 | 33 | 36 | 34 | 34 |
+| full/binary | strongest | 51 | 50 | 49 | 48 | 48 | 44 | 42 | 46 | 45 | 44 |
+| full/binary | spread | 53 | 52 | 49 | 51 | 50 | 47 | 45 | 49 | 46 | 45 |
+| full/binary | filled | 53 | 52 | 49 | 51 | 50 | 47 | 45 | 49 | 46 | 45 |
+| full/revised | point | 59 | 58 | 55 | 51 | 51 | 47 | 45 | 49 | 46 | 45 |
+| full/revised | bonferroni | 40 | 39 | 38 | 37 | 37 | 32 | 31 | 36 | 34 | 34 |
+| full/revised | harmonic | 51 | 50 | 49 | 37 | 37 | 34 | 33 | 36 | 34 | 34 |
+| full/revised | strongest | 51 | 50 | 49 | 48 | 48 | 44 | 42 | 46 | 45 | 44 |
+| full/revised | spread | 53 | 52 | 49 | 51 | 50 | 47 | 45 | 49 | 46 | 45 |
+| full/revised | filled | 53 | 52 | 49 | 51 | 50 | 47 | 45 | 49 | 46 | 45 |
+| mixed/binary | point | 12 | 11 | 9 | 10 | 10 | 7 | 7 | 7 | 6 | 5 |
+| mixed/binary | bonferroni | 8 | 7 | 7 | 8 | 8 | 6 | 6 | 6 | 8 | 6 |
+| mixed/binary | harmonic | 8 | 7 | 7 | 8 | 8 | 6 | 6 | 6 | 8 | 6 |
+| mixed/binary | strongest | 10 | 9 | 9 | 8 | 8 | 6 | 6 | 6 | 8 | 6 |
+| mixed/binary | spread | 8 | 7 | 7 | 8 | 8 | 6 | 6 | 6 | 8 | 6 |
+| mixed/binary | filled | 8 | 7 | 7 | 8 | 8 | 6 | 6 | 6 | 8 | 6 |
+| mixed/revised | point | 57 | 55 | 52 | 52 | 52 | 46 | 45 | 48 | 42 | 41 |
+| mixed/revised | bonferroni | 45 | 43 | 43 | 41 | 41 | 34 | 33 | 38 | 39 | 37 |
+| mixed/revised | harmonic | 52 | 50 | 49 | 44 | 44 | 38 | 37 | 41 | 42 | 40 |
+| mixed/revised | strongest | 52 | 50 | 49 | 49 | 49 | 43 | 42 | 46 | 41 | 40 |
+| mixed/revised | spread | 53 | 51 | 50 | 50 | 50 | 45 | 44 | 47 | 42 | 41 |
+| mixed/revised | filled | 53 | 51 | 50 | 50 | 50 | 45 | 44 | 47 | 42 | 41 |
+
+In the previous campaign the filled grid offered 43 ranges
+against 31 Bonferroni and 35 harmonic. At their own endpoints
+40, 31 and 34, respectively, held on BSDS500. Restricting
+the filled procedure to zero instead yielded 44 supported
+nominal decisions. In the new mixed-size runs, the same
+allocation yielded 6 supported endpoints for the binary alarm
+and 47 for the revised one. At the endpoints the held fractions
+sometimes **decrease** as more reports are issued. Spread and
+filled made identical individual decisions in all ten order
+comparisons. The differences from harmonic cannot be attributed
+to the final fill.
+
+These are exploratory reanalyses of two campaigns. There is no
+separate guarantee for every method at once. The narrower
+question at a fixed radius must be specified ahead of time.
+Rechecking at a radius smaller than the claimed endpoint is
+a diagnostic within the covered range. A failure or success
+on future inputs is not the hidden truth at the measured
+confirmation histories. Neither empirical transfer rates nor
+these reruns validate the concealed-order assumptions.
+
+## Reproduce
+
+[Exact mass file](../results/batch/laws.json.gz),
+[verified order results](../results/batch/images.json) and
+[tests of the counting recurrence](../tests/test_batch_intervals.py)
+accompany the code. From a checkout with analysis dependencies
+run the following offline.
+
+~~~sh
+python -m pytest tests/test_batch.py tests/test_batch_intervals.py
+python scripts/batch_law.py --out results/batch --results results --verify
+python scripts/batch_study.py --out results/batch --verify
+python scripts/batch_intervals.py --out results/batch --verify
+python scripts/batch_images.py --results results --out results/batch --verify
+~~~
+
+The two trial modes correspond to different evidence and
+questions. For numerical requirements without intervention
+data these routines cannot supply reports.
+
