@@ -1,0 +1,1221 @@
+{
+  "checks": {
+    "stable": 393,
+    "non_witness": [
+      "testing/test_collection.py::TestPrunetraceback::test_collect_report_postprocessing",
+      "testing/test_collection.py::test_collect_symlink_dir",
+      "testing/test_config.py::TestParseIni::test_confcutdir",
+      "testing/test_config.py::test_load_initial_conftest_last_ordering",
+      "testing/test_conftest.py::test_conftest_badcase",
+      "testing/test_conftest.py::test_conftestcutdir",
+      "testing/test_pathlib.py::test_samefile_false_negatives"
+    ],
+    "arms": {
+      "installed": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          393,
+          393
+        ],
+        "new_passes": [
+          [],
+          []
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          true,
+          true
+        ],
+        "guard": true
+      },
+      "D": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          394,
+          394
+        ],
+        "new_passes": [
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ],
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ]
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          false,
+          false
+        ],
+        "guard": true
+      },
+      "F": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          393,
+          393
+        ],
+        "new_passes": [
+          [],
+          []
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          true,
+          true
+        ],
+        "guard": true
+      },
+      "DF": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          394,
+          394
+        ],
+        "new_passes": [
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ],
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ]
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          false,
+          false
+        ],
+        "guard": true
+      },
+      "previous": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          394,
+          394
+        ],
+        "new_passes": [
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ],
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ]
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            8,
+            128
+          ],
+          [
+            8,
+            128
+          ]
+        ],
+        "fixed_layout": true,
+        "released": false,
+        "saw_new_file": [
+          false,
+          false
+        ],
+        "guard": false
+      },
+      "focus": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          394,
+          394
+        ],
+        "new_passes": [
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ],
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ]
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            8,
+            128
+          ],
+          [
+            8,
+            128
+          ]
+        ],
+        "fixed_layout": true,
+        "released": false,
+        "saw_new_file": [
+          false,
+          false
+        ],
+        "guard": false
+      },
+      "rest": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          393,
+          393
+        ],
+        "new_passes": [
+          [],
+          []
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          true,
+          true
+        ],
+        "guard": true
+      },
+      "owned": {
+        "tests": [
+          400,
+          400
+        ],
+        "passed": [
+          394,
+          394
+        ],
+        "new_passes": [
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ],
+          [
+            "testing/test_conftest.py::test_conftestcutdir"
+          ]
+        ],
+        "lost": [
+          [],
+          []
+        ],
+        "unstable": [],
+        "reached": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "fixed_layout": true,
+        "released": true,
+        "saw_new_file": [
+          false,
+          false
+        ],
+        "guard": true
+      }
+    }
+  },
+  "launches": 839,
+  "layouts": {
+    "nested": {
+      "alarm": 21,
+      "timely": true,
+      "first_total": 21,
+      "reference_ms": [
+        36.2331825,
+        286.2956235
+      ],
+      "limits_ms": [
+        54.34977375,
+        429.44343525
+      ],
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "marked": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "without_guards": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "pilot": {
+        "installed": {
+          "collect_ms": 94.783727,
+          "test_ms": 1122.277603,
+          "sum_ms": 1215.071372,
+          "main_ms": 1287.85849,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 41.114759,
+          "test_ms": 360.274451,
+          "sum_ms": 398.77978,
+          "main_ms": 479.262968,
+          "valid": 3,
+          "tight_hits": 3,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "F": {
+          "collect_ms": 93.246062,
+          "test_ms": 1092.834081,
+          "sum_ms": 1232.178389,
+          "main_ms": 1308.9912,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 36.956191,
+          "test_ms": 323.601372,
+          "sum_ms": 361.184511,
+          "main_ms": 442.874708,
+          "valid": 3,
+          "tight_hits": 2,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "confirm": {
+        "installed": {
+          "collect_ms": 91.030232,
+          "test_ms": 1101.122904,
+          "sum_ms": 1180.645996,
+          "main_ms": 1247.935411,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 38.9465405,
+          "test_ms": 332.1174805,
+          "sum_ms": 367.4729815,
+          "main_ms": 443.497936,
+          "valid": 16,
+          "tight_hits": 13,
+          "hits": [
+            16,
+            14,
+            16,
+            14
+          ]
+        },
+        "F": {
+          "collect_ms": 89.3460415,
+          "test_ms": 1062.469494,
+          "sum_ms": 1153.016615,
+          "main_ms": 1227.4360435,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 36.4993885,
+          "test_ms": 298.9340415,
+          "sum_ms": 336.420341,
+          "main_ms": 419.1160935,
+          "valid": 16,
+          "tight_hits": 15,
+          "hits": [
+            16,
+            15,
+            16,
+            15
+          ]
+        }
+      },
+      "assessment": {
+        "installed": {
+          "collect_ms": 91.4153875,
+          "test_ms": 1103.94494,
+          "sum_ms": 1196.206125,
+          "main_ms": 1273.2738105,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 38.1073015,
+          "test_ms": 334.7580965,
+          "sum_ms": 368.7391275,
+          "main_ms": 447.8610315,
+          "valid": 20,
+          "tight_hits": 14,
+          "hits": [
+            16,
+            15,
+            16,
+            15
+          ]
+        },
+        "F": {
+          "collect_ms": 91.515215,
+          "test_ms": 1085.435937,
+          "sum_ms": 1161.0911765,
+          "main_ms": 1237.641609,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 35.912484,
+          "test_ms": 290.516327,
+          "sum_ms": 325.3934405,
+          "main_ms": 408.664168,
+          "valid": 20,
+          "tight_hits": 15,
+          "hits": [
+            19,
+            16,
+            19,
+            16
+          ]
+        },
+        "previous": {
+          "collect_ms": 37.4072385,
+          "test_ms": 295.6608845,
+          "sum_ms": 334.2042545,
+          "main_ms": 412.1455595,
+          "valid": 20,
+          "tight_hits": 17,
+          "hits": [
+            19,
+            18,
+            18,
+            17
+          ]
+        },
+        "focus": {
+          "collect_ms": 36.1471295,
+          "test_ms": 286.4495505,
+          "sum_ms": 321.279507,
+          "main_ms": 396.463987,
+          "valid": 20,
+          "tight_hits": 16,
+          "hits": [
+            19,
+            18,
+            19,
+            18
+          ]
+        },
+        "rest": {
+          "collect_ms": 90.324651,
+          "test_ms": 1052.8731315,
+          "sum_ms": 1146.585423,
+          "main_ms": 1230.063151,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "owned": {
+          "collect_ms": 36.6998285,
+          "test_ms": 299.895707,
+          "sum_ms": 337.45506,
+          "main_ms": 409.934674,
+          "valid": 20,
+          "tight_hits": 15,
+          "hits": [
+            18,
+            16,
+            18,
+            16
+          ]
+        }
+      },
+      "held_k": 11,
+      "held_level": 2001,
+      "held_constant": 2001,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    },
+    "empty": {
+      "alarm": 22,
+      "timely": true,
+      "first_total": 22,
+      "reference_ms": [
+        36.8287925,
+        275.791103
+      ],
+      "limits_ms": [
+        55.24318875,
+        413.6866545
+      ],
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "marked": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "without_guards": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "pilot": {
+        "installed": {
+          "collect_ms": 73.932194,
+          "test_ms": 826.641563,
+          "sum_ms": 891.482976,
+          "main_ms": 970.727443,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 30.00279,
+          "test_ms": 376.627878,
+          "sum_ms": 416.601863,
+          "main_ms": 492.618892,
+          "valid": 3,
+          "tight_hits": 1,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "F": {
+          "collect_ms": 68.933591,
+          "test_ms": 772.491186,
+          "sum_ms": 852.879249,
+          "main_ms": 923.148004,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 27.598694,
+          "test_ms": 298.549514,
+          "sum_ms": 328.005271,
+          "main_ms": 388.776332,
+          "valid": 3,
+          "tight_hits": 3,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "confirm": {
+        "installed": {
+          "collect_ms": 78.0242825,
+          "test_ms": 837.097843,
+          "sum_ms": 907.3619595,
+          "main_ms": 976.1814975,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 39.154942,
+          "test_ms": 327.66557,
+          "sum_ms": 367.449482,
+          "main_ms": 443.601119,
+          "valid": 16,
+          "tight_hits": 13,
+          "hits": [
+            15,
+            15,
+            14,
+            14
+          ]
+        },
+        "F": {
+          "collect_ms": 73.152173,
+          "test_ms": 788.2572725,
+          "sum_ms": 853.1614955,
+          "main_ms": 924.882596,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 36.304472,
+          "test_ms": 293.825302,
+          "sum_ms": 331.0790755,
+          "main_ms": 407.37941,
+          "valid": 16,
+          "tight_hits": 16,
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "assessment": {
+        "installed": {
+          "collect_ms": 78.6212385,
+          "test_ms": 861.954111,
+          "sum_ms": 936.094386,
+          "main_ms": 1019.679197,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 38.229028,
+          "test_ms": 321.921622,
+          "sum_ms": 360.7137565,
+          "main_ms": 431.962021,
+          "valid": 20,
+          "tight_hits": 18,
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ]
+        },
+        "F": {
+          "collect_ms": 77.1196345,
+          "test_ms": 822.6989465,
+          "sum_ms": 904.6897175,
+          "main_ms": 975.440962,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 35.2989135,
+          "test_ms": 286.2803615,
+          "sum_ms": 323.1602345,
+          "main_ms": 397.768472,
+          "valid": 20,
+          "tight_hits": 20,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "previous": {
+          "collect_ms": 36.9195015,
+          "test_ms": 298.037226,
+          "sum_ms": 335.5372615,
+          "main_ms": 410.3354145,
+          "valid": 20,
+          "tight_hits": 19,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "focus": {
+          "collect_ms": 36.3666705,
+          "test_ms": 287.087242,
+          "sum_ms": 324.4656385,
+          "main_ms": 401.0517635,
+          "valid": 20,
+          "tight_hits": 19,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "rest": {
+          "collect_ms": 75.521529,
+          "test_ms": 816.8622145,
+          "sum_ms": 889.185953,
+          "main_ms": 967.5355385,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "owned": {
+          "collect_ms": 36.497001,
+          "test_ms": 281.3368915,
+          "sum_ms": 313.864462,
+          "main_ms": 388.323445,
+          "valid": 20,
+          "tight_hits": 18,
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ]
+        }
+      },
+      "held_k": 11,
+      "held_level": 2001,
+      "held_constant": 2001,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    },
+    "spread": {
+      "alarm": 22,
+      "timely": true,
+      "first_total": 22,
+      "reference_ms": [
+        185.9791795,
+        312.0529305
+      ],
+      "limits_ms": [
+        278.96876925,
+        468.07939575
+      ],
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "marked": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "without_guards": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 2001,
+        "constant": 2001,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "pilot": {
+        "installed": {
+          "collect_ms": 336.017087,
+          "test_ms": 1081.445416,
+          "sum_ms": 1392.376705,
+          "main_ms": 1468.917485,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 173.789288,
+          "test_ms": 338.643714,
+          "sum_ms": 509.631055,
+          "main_ms": 590.242752,
+          "valid": 3,
+          "tight_hits": 3,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "F": {
+          "collect_ms": 321.070564,
+          "test_ms": 998.967424,
+          "sum_ms": 1320.037988,
+          "main_ms": 1394.729349,
+          "valid": 3,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 164.792359,
+          "test_ms": 291.227375,
+          "sum_ms": 456.019734,
+          "main_ms": 537.872807,
+          "valid": 3,
+          "tight_hits": 3,
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "confirm": {
+        "installed": {
+          "collect_ms": 334.327083,
+          "test_ms": 1055.287209,
+          "sum_ms": 1389.614292,
+          "main_ms": 1472.2852805,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 175.1721685,
+          "test_ms": 321.468146,
+          "sum_ms": 492.2497765,
+          "main_ms": 578.3794255,
+          "valid": 16,
+          "tight_hits": 16,
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "F": {
+          "collect_ms": 343.032989,
+          "test_ms": 1025.796874,
+          "sum_ms": 1370.003439,
+          "main_ms": 1452.8837515,
+          "valid": 16,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 169.8232805,
+          "test_ms": 297.125476,
+          "sum_ms": 467.45654,
+          "main_ms": 541.632279,
+          "valid": 16,
+          "tight_hits": 16,
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ]
+        }
+      },
+      "assessment": {
+        "installed": {
+          "collect_ms": 328.0780265,
+          "test_ms": 1004.488176,
+          "sum_ms": 1304.958747,
+          "main_ms": 1387.5081305,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "collect_ms": 172.84164,
+          "test_ms": 316.446781,
+          "sum_ms": 492.120814,
+          "main_ms": 567.0760225,
+          "valid": 20,
+          "tight_hits": 20,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "F": {
+          "collect_ms": 323.364387,
+          "test_ms": 991.5472345,
+          "sum_ms": 1311.2875435,
+          "main_ms": 1390.4496225,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "DF": {
+          "collect_ms": 163.046879,
+          "test_ms": 286.0508675,
+          "sum_ms": 443.060863,
+          "main_ms": 516.104701,
+          "valid": 20,
+          "tight_hits": 19,
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ]
+        },
+        "previous": {
+          "collect_ms": 183.969494,
+          "test_ms": 284.4412305,
+          "sum_ms": 461.8695815,
+          "main_ms": 538.69227,
+          "valid": 20,
+          "tight_hits": 19,
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ]
+        },
+        "focus": {
+          "collect_ms": 174.4811535,
+          "test_ms": 280.281751,
+          "sum_ms": 447.76887,
+          "main_ms": 520.928818,
+          "valid": 20,
+          "tight_hits": 20,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "rest": {
+          "collect_ms": 322.8717825,
+          "test_ms": 978.5890235,
+          "sum_ms": 1319.2913555,
+          "main_ms": 1395.6162005,
+          "valid": 20,
+          "tight_hits": 0,
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "owned": {
+          "collect_ms": 171.90157,
+          "test_ms": 269.4732845,
+          "sum_ms": 441.893716,
+          "main_ms": 513.219322,
+          "valid": 20,
+          "tight_hits": 20,
+          "hits": [
+            20,
+            20,
+            20,
+            20
+          ]
+        }
+      },
+      "held_k": 11,
+      "held_level": 2001,
+      "held_constant": 2001,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    }
+  }
+}

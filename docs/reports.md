@@ -235,7 +235,9 @@ passes and silent fixture failures. The second edit reinstates a
 process-wide cache of bound plugin-manager calls. The
 [commit](https://github.com/pytest-dev/pytest/commit/614f5394b50ac88b7aa4e97b43acb08aca383d95)
 explicitly removed that cache to allow managers to be reclaimed.
-A path lookup returning the expected value cannot check that property.
+The [expanded lifetime audit](path-cache.md) found 128 of 160 managers
+still alive after two collections on the fast rollback. A forward edit
+released them all and improved timing in three static directory layouts.
 
 The separate-witness and focus policies give the same retained set.
 Smallest-passing and reduction both retain a third action, the parent

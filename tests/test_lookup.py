@@ -111,3 +111,15 @@ def test_reject_unknown_patch(study):
         study.rt.edit("unrelated = 1", "D")
     with pytest.raises(ValueError, match="Unexpected"):
         study.rt.edit("", "x")
+
+
+def test_max_radius_strict_gain_and_inclusive_deadline(study, rows):
+    for i, times in enumerate(((130, 110, 250), (131, 99, 240), (130, 116, 250))):
+        # The control's sum is 410, so 246 would only tie the 40% saving.
+        rows["pilot", "empty", i]["D"]["ns"] = list(times)
+    group = study.observations(rows, "empty")[1]
+    assert study.tight_hits(group, 1, (100, 100)) == 1
+    assert study.tight_hits(group, 1, (101, 100)) == 2
+    rows["pilot", "empty", 0]["D"]["correct"] = False
+    group = study.observations(rows, "empty")[1]
+    assert study.tight_hits(group, 1, (100, 100)) == 0

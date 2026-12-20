@@ -105,6 +105,17 @@ def observations(rows, layout):
     return series, *data
 
 
+def tight_hits(group, j, base):
+    # Highest level in the 20-point box. The medians may be half-nanoseconds.
+    twice = tuple(int(float(v) * 2) for v in base)
+    return sum(
+        block.valid[j]
+        and 5 * sum(block.elapsed[j]) < 3 * sum(block.elapsed[0])
+        and all(20 * t <= 13 * ref for t, ref in zip(block.elapsed[j], twice, strict=True))
+        for block in group
+    )
+
+
 def timing(rows, layout, checks):
     series, screen, fresh, held = observations(rows, layout)
     rank = (0, 1)
@@ -142,6 +153,7 @@ def timing(rows, layout, checks):
                 )
                 / 1e6,
                 "valid": sum(r.valid[j] for r in group),
+                "tight_hits": tight_hits(group, j, series.expected[0]),
                 "hits": list(counts.table[j].hits) if j else [0] * 4,
             }
         summary[label] = stats
