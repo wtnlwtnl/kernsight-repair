@@ -181,3 +181,34 @@ def test_table_votes():
         ref.above(np.zeros(3))
     with pytest.raises(ValueError):
         ref.full(rows + rows, limits, range(4), dict.fromkeys(range(4), True))
+
+
+def test_joint_majority_can_fail_despite_both_individual_majorities():
+    from kernsight import assignment_table as ref
+    from kernsight import pilot
+
+    # With only one edit, the protected deadline is met on two of three
+    # requests per stage, but both deadlines hold together only once.
+    rows = [
+        pilot.Block(
+            i,
+            (0, 1, 2, 3),
+            {0: (50, 50), 1: t, 2: (50, 50), 3: (10, 10)},
+            dict.fromkeys(range(4), True),
+        )
+        for i, t in enumerate(((10, 10), (10, 17), (17, 10)))
+    ]
+    table = ref.full(rows, (15.0, 15.0), range(4), dict.fromkeys(range(4), True))
+    assert table.hits[1].tolist() == [3, 2, 2, 1]
+    assert table.eligible(2)[1].tolist() == [True, True, True, False]
+    assert table.eligible(2)[3, -1]
+    # One extra unaffected stage makes AB an intermediate target.
+    third = [
+        pilot.Block(r.token, r.order, {a: (*t, 10) for a, t in r.elapsed.items()}, r.valid)
+        for r in rows
+    ]
+    full = ref.full(third, (15.0,) * 3, range(4), dict.fromkeys(range(4), True))
+    plans = ref.assignments(full, (0, 1), (3, 4), 3, ((5, 1), (6, 1)))
+    assert plans["independent"][3] == 1 and plans["boundary"][3] == 3
+    assert not full.accepted(plans["independent"], 2).all()
+    assert full.accepted(plans["boundary"], 2).all()
