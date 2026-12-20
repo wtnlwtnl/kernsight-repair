@@ -1,0 +1,108 @@
+"""Prepare the standard-library local experiment as a plain executable ZIP."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT = ROOT / "examples/kernsight-lab.zip"
+MODULES = (
+    "__init__",
+    "contracts",
+    "deadline_trial",
+    "deadlines",
+    "experiment",
+    "explain",
+    "grades",
+    "index_demo",
+    "local_lab",
+    "minimal",
+    "ordering",
+    "pairing",
+    "pilot",
+    "ranges",
+    "resources",
+    "verification",
+)
+
+
+def sources():
+    lab = ROOT / "examples/lab"
+    inputs = {
+        f"kernsight/{name}.py": (ROOT / "kernsight" / f"{name}.py").read_bytes() for name in MODULES
+    }
+    inputs.update(
+        {
+            "__main__.py": b"from kernsight.local_lab import main\nmain(bundled=True)\n",
+            "kernsight/receipt.json": (lab / "receipt.json").read_bytes(),
+            "kernsight/ordered.json": (lab / "ordered.json").read_bytes(),
+            "README.md": (lab / "README.md").read_bytes(),
+        }
+    )
+    inputs["SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(blob).hexdigest()}  {key}\n" for key, blob in sorted(inputs.items())
+    ).encode()
+    return inputs
+
+
+def make(dest):
+    with ZipFile(dest, "x") as z:
+        for name, data in sorted(sources().items()):
+            z.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
+def check(src, *, live=False):
+    with ZipFile(src) as z:
+        inputs = sources()
+        if sorted(inputs) != sorted(z.namelist()) or any(z.read(k) != v for k, v in inputs.items()):
+            raise ValueError("ZIP does not match source and records")
+    with tempfile.TemporaryDirectory() as tmp:
+
+        def invoke(*parts):
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", str(src.resolve()), *parts],
+                check=True,
+                cwd=tmp,
+                stdout=subprocess.PIPE,
+                timeout=120,
+            )
+            return json.loads(result.stdout)
+
+        for extra in ([], ["--ordered"]):
+            for key, expected in [
+                ("none", ["order_index"]),
+                ("returns", ["order_index", "return_index"]),
+            ]:
+                demo = invoke("sample", *extra, "--protect", key)
+                if demo["suggested_edits"] != expected or not demo["replayed"] or demo["executed"]:
+                    raise ValueError(demo)
+        if list(Path(tmp).iterdir()):
+            raise ValueError("Reading a sample wrote files")
+        if live:
+            for mode in ("--ordered", "--prune"):
+                path = mode[2:] + ".json"
+                first = invoke("lab", mode, "--save", path, "--protect", "returns")
+                replay = invoke("receipt", path, "--protect", "returns")
+                for k in ("status", "suggested_edits", "scope", "decision_executions"):
+                    if first[k] != replay[k]:
+                        raise ValueError(f"Disagreement for {k}")
+                print(mode, replay["status"], replay["decision_executions"])
+    print("Validated included actions for both records under isolated Python.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DEFAULT)
+    parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--live", action="store_true")
+    args = parser.parse_args()
+    if not args.verify:
+        make(args.out)
+    check(args.out, live=args.live)

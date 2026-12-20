@@ -279,7 +279,7 @@ def receipt(data, protected, *, radius_bp=0, groups=None, explain=False):
     the pilot, indexed from zero. This is a sensitivity analysis. It
     does not authenticate the supplied inputs, checks or groups.
     """
-    from . import experiment, inspection, minimal
+    from . import contracts, experiment, minimal
 
     if isinstance(protected, str):
         raise TypeError("Use a list of protected stage names")
@@ -343,7 +343,7 @@ def receipt(data, protected, *, radius_bp=0, groups=None, explain=False):
     result = {
         "status": "complete" if level > 0 else "anchor_only" if level == 0 else "abstain",
         "decision_executions": data["observed"],
-        "scope": inspection.box(level),
+        "scope": contracts.box(level),
         "protected": selected,
         "radius_bp": radius_bp,
         "suggested_edits": suggested,

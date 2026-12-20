@@ -11,10 +11,12 @@ import json
 import random
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
+from math import fsum
+from statistics import median
 
-import numpy as np
+from . import contracts, deadline_trial, deadlines, minimal, ordering, pilot
 
-from . import deadline_trial, deadlines, inspection, jobs, minimal, ordering, pilot
+WARM = 16
 
 VERSION = "named-rollbacks-1"
 ORDERED_VERSION = "named-rollbacks-ordered-1"
@@ -74,6 +76,25 @@ def _durations(items, layout):
     return list(items)
 
 
+def _channels(ns, base, reference):
+    yield sum(ns) / reference
+    for value, b in zip(ns, base, strict=True):
+        yield value / b
+
+
+def _calibrate(prefix):
+    # Timings are integers. Each median is an integer or a half-integer.
+    base = tuple(median(column) for column in zip(*prefix, strict=True))
+    reference = fsum(base)
+    gates = []
+    channels = (_channels(row, base, reference) for row in prefix)
+    for i, values in enumerate(zip(*channels, strict=True)):
+        center = median(values)
+        noise = median(abs(v - center) for v in values)
+        gates.append(max(1.25 if i == 0 else 1.5, 1 + 4 * 1.4826 * noise))
+    return base, reference, gates
+
+
 def _onset(layout, history):
     # Never consume observations beyond the first alarm. Use fixed call counts.
     prefix = []
@@ -81,34 +102,32 @@ def _onset(layout, history):
     for raw in history:
         ns = _durations(raw, layout)
         prefix.append(ns)
-        if len(prefix) <= jobs.WARM:
-            if len(prefix) == jobs.WARM:
-                warm = np.asarray(prefix, float)
-                base = np.median(warm, axis=0)
-                ratios = np.column_stack([warm.sum(1) / base.sum(), warm / base])
-                center = np.median(ratios, axis=0)
-                gates = np.maximum(
-                    np.r_[1.25, np.full(len(layout.stages), 1.5)],
-                    1 + 4 * 1.4826 * np.median(np.abs(ratios - center), axis=0),
-                )
+        if len(prefix) <= WARM:
+            if len(prefix) == WARM:
+                base, reference, gates = _calibrate(prefix)
             continue
-        current = np.r_[sum(ns) / base.sum(), np.asarray(ns, float) / base] / gates
-        if recent is not None and np.minimum(current, recent).max() > 1:
+        current = [
+            ratio / gate > 1
+            for ratio, gate in zip(_channels(ns, base, reference), gates, strict=True)
+        ]
+        if recent is not None and any(a and b for a, b in zip(current, recent, strict=True)):
             break
         recent = current
     else:
         return prefix, None
-    windows = np.asarray(prefix[-2:], float)
-    total = windows.sum(axis=1)
-    needed = np.maximum(0.20 * total, total - 1.50 * base.sum())
-    w = ((windows - base) / needed[:, None]).min(axis=0).tolist()
+    rows = prefix[-2:]
+    needed = [max(0.20 * total, total - 1.50 * reference) for total in map(sum, rows)]
+    w = [
+        min((values[i] - b) / needed[i] for i in range(2))
+        for b, values in zip(base, zip(*rows, strict=True), strict=True)
+    ]
     weight = dict(zip(layout.stages, w, strict=True))
     score = [sum(weight[s] for s in owned) for _, owned in layout.sites]
     order = sorted(range(len(score)), key=lambda i: -score[i])[:3]
     return prefix, {
         "position": len(prefix),
         "trigger_ns": prefix[-1],
-        "limits_ns": (1.5 * base).tolist(),
+        "limits_ns": [1.5 * b for b in base],
         "projection": weight,
         "ranked": [layout.sites[i][0] for i in order],
         "order": order,
@@ -263,7 +282,7 @@ def run(
             if plan.rule.all in decision.covered
             else -1
         )
-        result["scope"] = inspection.box(max(0, result["level"]))
+        result["scope"] = contracts.box(max(0, result["level"]))
         result["scope"]["covered_choices"] = len(masks)
         result["scope"]["includes_all_stages"] = plan.rule.all in decision.covered
         result["scope"]["total_choices"] = plan.rule.all + 1
@@ -272,7 +291,7 @@ def run(
     if not guard[plan.rule.default]:
         return {**result, "status": "behavior_rejected"}
     result["level"] = level if all(guard.values()) else 0
-    result["scope"] = inspection.box(result["level"])
+    result["scope"] = contracts.box(result["level"])
     return {**result, "status": "complete" if result["level"] > 0 else "anchor_only"}
 
 

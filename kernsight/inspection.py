@@ -7,6 +7,7 @@ import json
 from itertools import groupby
 
 from . import jobs, minimal, monitor, pilot, ranges, scope
+from .contracts import box
 
 LABELS = "ABC"
 ARMS = ("current", "A", "B", "AB", "C", "AC", "BC")
@@ -89,18 +90,6 @@ def panel(checks, arm):
     if not tried:
         raise ValueError("Empty functional panel")
     return {"tested": len(tried), "lost": losses}
-
-
-def box(level):
-    if level < 0:
-        return None
-    bp = max(0, level - 1)
-    return {
-        "any_subset_of_local_limits": level >= 1,
-        "radius_basis_points": bp if level >= 1 else None,
-        "strict_savings_percent": [(ranges.GAIN + s * bp) / 100 for s in (-1, 1)],
-        "time_ceiling_multiple": [(ranges.CAP + s * bp) / ranges.SCALE for s in (-1, 1)],
-    }
 
 
 def review(history, *, d=3, local=True, blocks=None, checks=None, pin=None):

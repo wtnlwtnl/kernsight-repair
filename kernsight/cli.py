@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from threadpoolctl import threadpool_limits
+from . import local_lab
 
 
 def main(argv=None):
@@ -177,41 +177,7 @@ def main(argv=None):
     p.add_argument("--out", type=Path, default=Path("runs/demo"))
     p.add_argument("--seed", type=int, default=7331)
     p.add_argument("--case", choices=("all", "single", "double", "audit", "volume"), default="all")
-    p = commands.add_parser("lab", help="try a conditional repair on disposable SQLite snapshots")
-    p.add_argument("--seed", type=int, default=4409)
-    mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
-    mode.add_argument(
-        "--ordered",
-        action="store_true",
-        help="Keep partial answers in a fixed pilot order on a dense schedule",
-    )
-    p.add_argument("--save", type=Path, help="Save a new, replayable JSON receipt")
-    replay = commands.add_parser(
-        "receipt", help="Check a saved experiment without executing any workload"
-    )
-    replay.add_argument("source", type=Path)
-    replay.add_argument(
-        "--pairing",
-        action="store_true",
-        help="Require all confirmation matchings of an unpruned receipt",
-    )
-    for sub in (p, replay):
-        sub.add_argument(
-            "--explain",
-            action="store_true",
-            help="Identify sufficient deadlines and minimal waivers",
-        )
-        sub.add_argument(
-            "--protect",
-            nargs="+",
-            default=["all"],
-            metavar="STAGE",
-            help="all (default), none, or space-separated names",
-        )
-        sub.add_argument(
-            "--radius-bp", type=int, default=0, help="Radius in basis points (0..2000)"
-        )
+    local_lab.register(commands)
     p = commands.add_parser("repair", help="run reversible local interventions and controls")
     p.add_argument("--out", type=Path, default=Path("runs/repair"))
     p.add_argument("--repeats", type=int, default=1, help="repetitions per scenario")
@@ -219,77 +185,7 @@ def main(argv=None):
     p.add_argument("--scenario", help="one workload, e.g. catalog.key or traffic-burst")
     args = parser.parse_args(argv)
     if args.task in ("lab", "receipt"):
-        import json
-
-        from . import experiment
-
-        try:
-            if args.task == "lab":
-                from . import index_demo
-
-                stages = index_demo.STAGES
-            else:
-                data = json.loads(args.source.read_text(encoding="utf-8"))
-                if not isinstance(data, dict) or not isinstance(data.get("stages"), list):
-                    raise ValueError("Expected a named experiment receipt")
-                stages = data["stages"]
-            goals = (
-                stages
-                if args.protect == ["all"]
-                else ([] if args.protect == ["none"] else args.protect)
-            )
-            if args.task == "lab":
-                if (
-                    len(set(goals)) != len(goals)
-                    or set(goals) - set(stages)
-                    or not 0 <= args.radius_bp <= 2000
-                ):
-                    raise ValueError("Unknown or repeated stage or radius outside 0..2000")
-                if args.save and args.save.exists():
-                    raise ValueError("Save into a new file")
-                data, summary = index_demo.demo(
-                    seed=args.seed,
-                    goals=goals,
-                    prune=args.prune,
-                    ordered=args.ordered,
-                    radius_bp=args.radius_bp,
-                )
-                if args.save:
-                    args.save.parent.mkdir(exist_ok=True, parents=True)
-                    with args.save.open("x", encoding="utf-8") as f:
-                        json.dump(data, f, indent=2, ensure_ascii=False, allow_nan=False)
-                        f.write("\n")
-            elif args.pairing:
-                from . import pairing
-
-                summary = pairing.receipt(
-                    data, goals, radius_bp=args.radius_bp, explain=args.explain
-                )
-                print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
-                return
-            else:
-                chosen = experiment.recommend(data, goals, radius_bp=args.radius_bp)
-                summary = {
-                    "status": data["status"],
-                    "decision_executions": data["observed"],
-                    "scope": data["scope"],
-                    "protected": goals,
-                    "radius_bp": args.radius_bp,
-                    "suggested_edits": list(chosen or ()),
-                    "replayed": True,
-                    "executed": False,
-                }
-            if data.get("sequence"):
-                summary["job_only_fallback"] = data["sequence"]["job_only_fallback"]
-                summary["covered_stage_sets"] = data["sequence"]["covered"]
-            if args.explain:
-                from . import explain
-
-                summary["explanation"] = explain.receipt(data, goals, radius_bp=args.radius_bp)
-            print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
-        except (OSError, ValueError, TypeError) as exc:
-            parser.error(str(exc))
-        return
+        return local_lab.execute(args, parser)
     if args.task in ("preview", "range", "deadlines"):
         import csv
         import json
@@ -365,6 +261,8 @@ def main(argv=None):
         return
     if args.task == "diagnose" and args.all_alarms and args.profile != "amtrace":
         parser.error("--all-alarms currently requires --profile amtrace")
+    from threadpoolctl import threadpool_limits
+
     if args.task in ("diagnose", "verify"):
         from . import operate
 
