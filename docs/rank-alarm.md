@@ -235,3 +235,23 @@ fair swaps would be the wrong reference here. This is a check
 on one randomized, controlled workload after a pilot. It is
 not inference on a population of deployments.
 
+
+|Comparison|Extra successes out of 120|Raw p|Holm p|
+|---|---:|---:|---:|
+|Three versus two|14|0.008462|0.016923|
+|Rank versus two|20|0.000060|0.000180|
+|Rank versus three|6|0.182994|0.182994|
+
+The live comparison separates both alternatives from two highs
+under this sharp null. It does not clearly distinguish rank from
+three highs. Restrict this statement to the single SQLite exercise.
+The replay comparisons and the simulated null checks have different
+endpoints. See [the exact weights and counts](../results/rank-live/order.json).
+The stored counts are in the order negative, zero, positive for the
+difference of outcomes of the earlier and later positions.
+
+~~~sh
+python scripts/rank_order.py --out results/rank-live --verify
+python -m pytest tests/test_rank_order.py
+~~~
+
