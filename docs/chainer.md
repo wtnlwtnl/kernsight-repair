@@ -83,3 +83,29 @@ cannot establish that the test bodies would pass. It is also possible
 for the forward edits to be faster without being strictly necessary
 under the contract. The reported break and the repair candidates are
 known before the alarm.
+## Installation record
+
+The original setup.cfg promotes DeprecationWarning to an error.
+The initial parent checks failed in the following order.
+
+* NumPy's import of distutils.msvccompiler failed under the
+  setuptools copy of distutils. The second diagnostic launch captured
+  the import failure. Use CPython's own distutils throughout.
+* The packaging library uses parseString, deprecated in the initial
+  pyparsing 3.3.4 environment. There were 54 collection errors and
+  48,112 collected items. Pin pyparsing 2.4.7 for this environment.
+* The legacy test_get_item module uses np.bool and is discovered
+  twice under the project's module and doctest rules. The two
+  collection errors under NumPy 1.23.5 left 54,686 items.
+  Use NumPy 1.19.5. No changed error filters.
+
+The complete parent directory now yields 55,133 unique item names
+with exactly that many passes in each of setup and teardown, and
+no test calls. Setup-only mode does not require a CUDA device.
+The clock around pytest.main includes merging configuration and
+plugin startup. Its two individual intervals begin and end at
+pytest_collection and pytest_runtestloop. Additional elapsed time
+outside pytest.main includes starting the isolated interpreter
+and computing and saving outcome digests. The setup-only marker
+is the original report's. We do not count any of these as
+55,133 passing test bodies.
