@@ -87,3 +87,53 @@ paired cost and benefit in supported answers. For (3) also count
 partial reports supported **simultaneously** at their stated waiver
 budget. Check (2) against archived full results. Do not estimate how
 often users need specific deadlines from these frequencies.
+
+## Results
+
+The following table lists individual deadline choices with assessment
+support / without it, among answers returned. The same deployment
+occurs 8 times in a three-stage series and 64 in Sakila. The last two
+columns count supported only by the rule and only by the separately
+specified query, respectively. Assessment requires a strict majority
+for each witness, along with the output checks. A contradiction is
+not necessary for absence of assessment support.
+
+| Series | Choices | Known in advance | Rule with anchor fallback | Rule alone | Known alone |
+|---|---:|---:|---:|---:|---:|
+| Discovery | 2,688 | 1,634 / 22 | 1,288 / 15 | 2 | 348 |
+| Repeat | 2,688 | 1,818 / 26 | 1,477 / 16 | 2 | 343 |
+| One call | 2,688 | 1,538 / 22 | 1,261 / 10 | 0 | 277 |
+| Sakila | 61,440 | 10,106 / 356 | 2,474 / 24 | 0 | 7,632 |
+| DuckDB | 448 | 78 / 11 | 20 / 1 | 0 | 58 |
+| Linked photos | 960 | 588 / 10 | 525 / 8 | 0 | 63 |
+| Separate photos | 960 | 562 / 4 | 474 / 4 | 0 | 88 |
+
+The conditional procedure paid for reuse in coverage. When both gave
+an answer they always named the same action. A single query can have
+more confirmation inputs when it directly nominates a singleton.
+The additional price of demanding the all-stage decision was large
+in Sakila. Among 10,106 supported answers with the requirements
+settled in advance, 5,502 came from trials without an all-stage pilot
+proposal. Another 2,044 were lost where it failed confirmation or
+behavior checks. Choose the requirements in advance when possible.
+
+**No partial gains.** The idea of simply requiring coverage of fewer
+waivers failed here. Across 2,264 trials, 109 had an anchor without
+a complete report. All 109 failed at the very first layer. Removing
+one deadline could already require a different decision. Among these
+109 cheapest witnesses 62 concerned a failure to rule out a smaller
+repair and 47 concerned its sufficiency. A unit-cost policy would
+therefore add nothing. The weighted method and an example where it
+helps are provided for analysis, with no claim of a gain on these
+deployments.
+
+Code and evidence are in [waivers.py](../kernsight/waivers.py),
+[unit tests](../tests/test_waivers.py) and [results](../results/waivers).
+Each archived answer encodes abstention as zero and otherwise a bit
+mask of edits, positive for assessment support, negative for absence
+of support. The original report returns the staged answer if the whole
+rule was confirmed or all stages were requested, and zero otherwise.
+
+~~~sh
+python scripts/waiver_study.py --out results/waivers --verify
+~~~
