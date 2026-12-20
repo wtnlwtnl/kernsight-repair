@@ -22,6 +22,7 @@ MODULES = (
     "explain",
     "grades",
     "index_demo",
+    "immediate",
     "local_lab",
     "minimal",
     "necessity",
@@ -114,6 +115,7 @@ def check(src, *, live=False):
                 ("--radius-bp", "serial-range"),
                 ("--radius-bp", "serial-priority"),
                 ("--skip-idle", "serial-priority"),
+                ("--immediate", "serial-range"),
             ):
                 path = mode[2:] + detector + ".json"
                 first = invoke(
@@ -139,6 +141,11 @@ def check(src, *, live=False):
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
+                if mode == "--immediate" and (
+                    not first["immediate_release"]
+                    or first["signed_alarm"] != replay["signed_alarm"]
+                ):
+                    raise ValueError("Changed immediate schedule")
                 if mode == "--skip-idle" and (
                     not first["skip_idle"] or first["signed_alarm"] != replay["signed_alarm"]
                 ):

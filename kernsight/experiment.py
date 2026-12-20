@@ -170,7 +170,7 @@ def _rank(layout, prefix, base, reference, *, evidence=None):
     }
 
 
-def _pairs(layout, history, used, *, allow_gap=False, skip_idle=False):
+def _pairs(layout, history, used, *, allow_gap=False, skip_idle=False, immediate_release=False):
     from . import shadow
 
     items = iter(history)
@@ -181,7 +181,12 @@ def _pairs(layout, history, used, *, allow_gap=False, skip_idle=False):
     if skip_idle:
         from . import neutral
 
-        signed = neutral.Watch()
+        if immediate_release:
+            from . import immediate
+
+            signed = immediate.Watch()
+        else:
+            signed = neutral.Watch()
     elif allow_gap:
         from .serial import Watch
 
@@ -229,6 +234,11 @@ def _pairs(layout, history, used, *, allow_gap=False, skip_idle=False):
                     "released_at": signal.position,
                     "ranking_inputs": list(signal.evidence),
                 }
+                if immediate_release:
+                    onset["signed"].update(
+                        binary_distance=signal.distance,
+                        confirmation_schedule=signal.schedule,
+                    )
             return prefix, onset, witness, True
     return prefix, None, witness, True
 
@@ -263,6 +273,7 @@ def run(
     detector: str = "two",
     priority_bp: int | None = None,
     skip_idle: bool = False,
+    immediate_release: bool = False,
     ordered: bool = False,
     available: Callable[[], bool] | None = None,
 ) -> dict:
@@ -289,6 +300,9 @@ def run(
     signed window with the release calendar in docs/neutral.md.
     This requires the conditional pre-change probability of a live
     vote to be at most that of the reverse vote. Both calls still count.
+    Alternatively immediate_release=True uses the same signed votes,
+    stopping at the crossing and adjusting the confirmation schedule.
+    See docs/immediate.md. Select at most one of these options.
     """
     return _conduct(
         layout,
@@ -300,6 +314,7 @@ def run(
         detector=detector,
         priority_bp=priority_bp,
         skip_idle=skip_idle,
+        immediate_release=immediate_release,
         ordered=ordered,
         available=available,
         replay_bits=None,
@@ -317,6 +332,7 @@ def _conduct(
     detector,
     priority_bp,
     skip_idle,
+    immediate_release,
     ordered,
     available,
     replay_bits,
@@ -335,6 +351,8 @@ def _conduct(
     flip = detector in REVERSALS
     if type(skip_idle) is not bool or skip_idle and not flip:
         raise ValueError("Only serial detectors support skip_idle")
+    if type(immediate_release) is not bool or immediate_release and (not flip or skip_idle):
+        raise ValueError("Choose one signed policy with a serial detector")
     if flip:
         from . import order_rule, serial
 
@@ -346,7 +364,12 @@ def _conduct(
         if ordered:
             raise ValueError("Paired monitoring uses the coupled confirmation rule")
         prefix, onset, pairs, valid_prefix = _pairs(
-            layout, history, used, allow_gap=flip, skip_idle=skip_idle
+            layout,
+            history,
+            used,
+            allow_gap=flip,
+            skip_idle=skip_idle or immediate_release,
+            immediate_release=immediate_release,
         )
     else:
         prefix, onset = _onset(layout, history, detector=detector)
@@ -370,6 +393,8 @@ def _conduct(
         result["detector"] = detector
     if skip_idle:
         result["skip_idle"] = True
+    if immediate_release:
+        result["immediate_release"] = True
     if preference:
         result["priority_bp"] = preference.radius_bp
     if flip:
@@ -438,7 +463,13 @@ def _conduct(
     if plan is None:
         return {**result, "status": "no_nominee"}
     if flip:
-        t = onset["position"] - WARM
+        # Use the schedule selected from the measured prefix. Neither
+        # position nor call accounting is advanced to a virtual reading.
+        t = (
+            onset["signed"]["confirmation_schedule"]
+            if immediate_release
+            else onset["position"] - WARM
+        )
         plan = serial.prepare(plan, t)
         if plan is None:
             return {**result, "status": "incompatible_exceptions"}
@@ -609,6 +640,7 @@ def replay(receipt):
             detector=receipt.get("detector", "two"),
             priority_bp=receipt.get("priority_bp"),
             skip_idle=receipt.get("skip_idle", False),
+            immediate_release=receipt.get("immediate_release", False),
             ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
             replay_bits=iter(receipt.get("order_bits", [])),

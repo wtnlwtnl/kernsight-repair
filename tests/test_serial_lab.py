@@ -348,3 +348,57 @@ def history_without_extra():
     yield from [BASE.durations_ns] * 16
     for i in range(14):
         yield e.Pair(i, 0, SLOW if i < 7 or i == 13 else BASE, BASE)
+
+
+@pytest.mark.parametrize("mode", e.REVERSALS)
+def test_release_uses_actual_positions_and_scheduled_cutoffs(mode):
+    def calls():
+        yield from history_without_extra()
+        raise AssertionError("Waiting would change the sample")
+
+    data = e.run(
+        LAYOUT,
+        calls(),
+        measured,
+        lambda _: {"ok": True},
+        seed=966,
+        detector=mode,
+        immediate_release=True,
+        priority_bp=500 if mode == "serial-priority" else None,
+    )
+    info = data["alarm"]["signed"]
+    assert info == {
+        "informative_crossing": 14,
+        "released_at": 14,
+        "binary_distance": 7,
+        "confirmation_schedule": 16,
+        "binary_precedence": False,
+        "ranking_inputs": [7, 14],
+    }
+    assert data["monitoring"] == {"reference": 16, "live": 14, "old": 14}
+    assert data["alarm"]["position"] == 30
+    assert data["pilot"]["votes"] == 12 and data["reversal"]["average_votes"] == 12
+    assert e.replay(data) == data
+    info["confirmation_schedule"] = 14
+    with pytest.raises(ValueError):
+        e.replay(data)
+
+
+def test_immediate_precommit():
+    for flag in (1, None, "yes"):
+        with pytest.raises(ValueError):
+            trial(immediate_release=flag)
+    with pytest.raises(ValueError):
+        trial(skip_idle=True, immediate_release=True)
+    with pytest.raises(ValueError):
+        e.run(
+            LAYOUT,
+            history(0),
+            measured,
+            lambda _: {"ok": True},
+            seed=4099,
+            detector="paired",
+            immediate_release=True,
+        )
+    data = trial(5, immediate_release=True, error=True)
+    assert data["status"] == "monitor_rejected" and e.replay(data) == data

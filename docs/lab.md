@@ -12,7 +12,7 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save my-lab.json
 python -I -S kernsight-lab.zip receipt my-lab.json --protect none
 ~~~
 
-这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查九种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查十种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
 
 ## 担心先后顺序影响耗时，或者需要改阈值
 
@@ -44,6 +44,17 @@ python -I -S kernsight-lab.zip receipt quiet.json --protect returns --explain
 ~~~
 
 `signed_alarm` 里的位置从第一个配对请求起算，不含 16 次基线执行。`informative_crossing` 是第二个窗口首次达到阈值的位置，`released_at` 是真正发出告警的位置。`binary_precedence` 为真表示原检测器优先触发。`ranking_inputs` 是用于定位的两次观测。譬如第 14 次就积累了足够的正证据，但原检测器一直没有触发，程序会等到第 16 次才发出告警，用第 16 次对应的要求确认修复。见[为什么要等](neutral-proof.md)。读取已有记录时不会更换规则。
+
+### 有条件立即告警
+
+若给定历史后仍符合上述符号概率假设，可把 `--skip-idle` 换为 `--immediate`。在达到阈值的当次请求就发出告警，用可能更严格的条件确认修复。不要在同一次实验里同时设置两者。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial-range --immediate --save early.json
+python -I -S kernsight-lab.zip receipt early.json --protect all
+~~~
+
+`binary_distance` 表示从此刻起，即使后面每次都观察到正信号，原窗口还差几次才能触发。`confirmation_schedule` 是后续要用的票数要求对应哪个位置。譬如位置 14 触发，距离为 7，就要使用原来位置 16 的确认标准。实际只运行了 14 对，提前报警的风险仍计在第 14 对。[计费方式和独立验证](immediate.md)解释了这一差别。
 
 ## 先查一份保存的记录
 

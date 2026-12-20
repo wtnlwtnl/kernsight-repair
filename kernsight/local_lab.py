@@ -18,7 +18,13 @@ def register(commands, *, bundled=False):
         default="two",
         help="Choose paired reversals (serial), ranges (serial-range), or a protected radius (serial-priority)",
     )
-    p.add_argument(
+    signed = p.add_mutually_exclusive_group()
+    signed.add_argument(
+        "--immediate",
+        action="store_true",
+        help="Stop at the informative crossing with adjusted confirmation (serial modes only)",
+    )
+    signed.add_argument(
         "--skip-idle",
         action="store_true",
         help="Also scan informative pairs under conditional sign balance (serial modes only)",
@@ -126,6 +132,7 @@ def execute(args, parser):
                 detector=args.detector,
                 priority_bp=args.priority_bp,
                 skip_idle=args.skip_idle,
+                immediate_release=args.immediate,
                 opposite=args.opposite,
                 radius_bp=args.radius_bp,
             )
@@ -163,8 +170,9 @@ def execute(args, parser):
                 summary["confirmation_requests"] = data["pilot"]["requests"]
         if "detector" in data:
             summary["detector"] = data["detector"]
-        if data.get("skip_idle"):
-            summary["skip_idle"] = True
+        if data.get("skip_idle") or data.get("immediate_release"):
+            option = "skip_idle" if data.get("skip_idle") else "immediate_release"
+            summary[option] = True
             summary["signed_alarm"] = data["alarm"]["signed"] if data["alarm"] else None
         if "priority_bp" in data:
             summary["priority_bp"] = data["priority_bp"]

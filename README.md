@@ -35,7 +35,7 @@ python -I -S kernsight-lab.zip receipt local.json --protect all
 它的结论只针对实验中实际经过的状态。运行
 `python -I -S kernsight-lab.zip sample --serial`，可复核一例双索引足够快、仍然拒绝推荐的真实记录。
 
-若能满足[条件符号假设](docs/neutral.md)，在三种串行试验中加入 `--skip-idle`，可以让两个都很快的请求不打断已有证据。原检测器依然有效。新告警可能来得过早，因此这个选项默认关闭。
+若能满足[条件符号假设](docs/neutral.md)，在三种串行试验中加入 `--skip-idle`，可以让两个都很快的请求不打断已有证据。也可以单独选 [`--immediate`](docs/immediate.md)，立即报警并在必要时收紧修复的通过条件。新告警可能来得过早，因此默认仍用原检测器。
 
 ## 按图查数
 

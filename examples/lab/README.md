@@ -171,3 +171,4 @@ at radius zero.
 python -I -S kernsight-lab.zip lab --detector serial --skip-idle --save quiet.json
 python -I -S kernsight-lab.zip receipt quiet.json --protect all
 ~~~
+也可单独选 `--immediate`。它在首次有效信号达到阈值时停止，必要时收紧修复确认条件。参见[立即告警](../../docs/immediate.md)。
