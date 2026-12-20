@@ -80,3 +80,49 @@ def test_boundary_fail(trial, sample):
     x[3][x[1].index(trial.base.BINDING[3])][7] = False
     _, guard, invalid, _ = trial.parse(s, d)
     assert guard == {0: True, 1: True, 2: True, 3: False} and invalid == 1
+
+
+def test_contrast_includes_inactive_directions(trial):
+    study = import_module("suite_order_study")
+    inactive = {"mask": 0}
+    successful = {"mask": 3, "anchor_supported": True, "maps": {"boundary": {"supported": True}}}
+    rows = [
+        {"shared": inactive, "separate": successful},
+        {"shared": successful, "separate": successful},
+        {
+            "shared": successful,
+            "separate": {**successful, "maps": {"boundary": {"supported": False}}},
+        },
+    ]
+    comp = study.contrast(rows, 64)
+    assert comp["both"] == 1 and comp["neither"] == 61
+    assert comp["improved"] == comp["worsened"] == 1
+    assert study.contrast(rows, 64, True)["both"] == 2
+    assert study.contrast([], 16)["two_sided"] == 1
+    with pytest.raises(ValueError):
+        study.contrast(rows, 1)
+
+
+def test_confirmation_split_and_full_support(trial, sample):
+    study = import_module("suite_order_study")
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    s, doc = sample
+    d = len(trial.data.TASKS)
+    for item in doc["periods"][:-1]:
+        for record in item["records"]:
+            for i, pin in enumerate(record[1]):
+                record[2][i] = [70 if pin == 0 else 20] * d
+    chart = SimpleNamespace(expected=np.full((3, d), 20), times=np.full((3, d), 70))
+    data = trial.parse(s, doc)
+    row = study.examine(s, 2, chart, data)
+    report = study.summarize([row], 4)
+    assert report["complete"]["both"] == 1 and report["complete"]["neither"] == 3
+    assert report["same_proposal"] == 1 and report["shared"]["pairs"] == 0
+    assert report["separate"]["methods"]["boundary"]["five_supported"] == 1
+    assert sum(sum(report["shared"]["one"][m]) for m in ("current_first", "action_first")) == 32
+    data[0]["held"][3] = data[0]["shared"][5]
+    with pytest.raises(ValueError, match="split"):
+        study.examine(s, 2, chart, data)
