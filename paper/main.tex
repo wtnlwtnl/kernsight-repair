@@ -24,25 +24,28 @@
 \title{Which Deadlines Require a Second Rollback?}
 \author{}
 \maketitle
-
 \begin{abstract}
-Reverting one change can restore a job's performance while
-leaving a stage too slow. Which deadlines justify a second
-rollback? A three-request pilot proposes one or two edits and
-specifies when to drop one. Fresh matched requests test the
-rule for every subset of stage deadlines and bound how far
-the limits can move. If each claim needs more than two thirds
-of the votes, at most two deadlines can explain the need for
-both edits, regardless of stage count. With independent and
-identically distributed rows, the per-trial probability of any
-false timing claim is at most 5\%. On 336 controlled releases
-of historical routines, assessment supported 156 complete rules
-versus 115 fixed repairs. A randomized experiment on 120 native
-image pipelines gave 53 versus 35 on new photographs. A switch
-using one deadline often sufficed. On published SQLite operation
-costs a fixed repair did better. Randomized trials reveal that
-benchmark order itself can change the repair decision.
+A rollback can restore a job's running time while leaving one
+stage too slow. Which deadlines justify undoing a second edit?
+We propose a rule that a maintainer can query after benchmarking.
+It states when each rollback suffices and when each smaller one
+falls short. For two edits, when each claim requires more than
+two thirds of the same requests, every minimal set of deadlines
+forcing both edits has size at most two. Past benchmarking orders can affect later times.
+In a paired experiment requiring 11 of 13 votes, choosing
+among 715 margins after measurement raises worst-case error
+from 1.29\% for one margin to 13.34\%. We randomize version order
+and calibrate the first alarm and final decision together. With
+conditionally fair or conservative votes before the change and
+concealed draws, the chance of an early alarm or any false
+timing claim about visited states stays below 5\% per release.
+On 120 controlled releases of native image pipelines, new
+photographs supported 49 rules against 42 fixed repairs.
+A one-deadline switch matched all 49. On historical SQLite
+regressions, two of five reversals that met the timing goals
+changed correct query answers.
 \end{abstract}
+
 
 \begin{IEEEkeywords}
 performance regression, rollback, fault localization, software
@@ -59,14 +62,14 @@ Each unnecessary rollback can discard useful work.
 
 Fig.~\ref{fig:contract} shows the problem in a job we assembled
 from three historical pandas changes in GSO~\cite{gso}. Two changes
-reverse optimizations, to counting distinct values in groups (A)
+undo optimizations for counting distinct values in groups (A)
 and detecting duplicates (C). A third speeds up finding the last
 valid index (B). Require over 20\% savings and a total time at most
 1.5 times the pre-release reference. Restoring A suffices on 19
 of 20 assessment requests. With a limit of 1.5 times reference
 on each stage, A alone never suffices. AC succeeds on 19 requests.
 
-\begin{figure}[t]
+\begin{figure}[!b]
 \centering
 \includegraphics[width=\columnwidth]{contracts.pdf}
 \caption{Keeping C in a controlled pandas release. Dots and lines show
@@ -83,18 +86,22 @@ An experiment can then establish that AC works. Evidence that
 A and C individually fall short. A noisy comparison with no
 clear winner is poor evidence for discarding another change.
 
-How often do local deadlines change on their own? We studied
-4.2 million GitHub Actions workflow versions in an update of
-the archive used in~\cite{workflowhistory,workflowchanges}.
-Among 1,086,665 job pairs with a common explicit time limit,
-867 changed only nested step limits. They involved 102 of
-6,699 eligible repositories. Seven commits in one repository
-accounted for 480 pairs. Even away from this project, 52
-repositories added or removed a step limit without changing
-the rest of the job. These edits are observable but rare.
-A timeout interrupts work. Our softer deadlines apply to
-completed executions. Neither a timeout nor a change to one
-implies a request for a repair.
+How often do local limits change? In a GitHub Actions
+archive~\cite{workflowhistory,workflowchanges}, 867 of
+1,086,665 matched jobs changed step limits at fixed job
+timeouts, in 102 of 6,699 repositories. One project accounted
+for 480 pairs. Matching to GHARuns~\cite{gharuns} gave 244
+successful timings in 1,495 candidates. In 71 jobs a step
+came closer to its timeout proportionally than the job did
+(Supplement S46). Timeouts can interrupt work. We evaluate
+deadlines on completed runs.
+
+Could undoing a real optimization leave a test too slow but
+the suite within budget? Apply limits of 1.5 times optimized
+medians to 347 C++ changes from CppPerf~\cite{cppperf}. In
+15, a majority of old timings show this pattern under every
+pairing of the recorded durations. Six survive sensitivity
+checks for measurement precision and missing tests (S57).
 
 We study a maintainer who can compose a few reversible edits and
 replay requests on disposable copies. The team may later decide
@@ -103,16 +110,21 @@ freeze a \emph{rule} before confirmation. For the example it says
 to restore AC exactly when C has a deadline, and A otherwise.
 The team can use any covered requirement after seeing the report.
 
-We bound the number of deadlines needed to explain a
-rollback. For two edits, the job alone, one deadline or two
-deadlines together suffice, however many stages the job has.
-We test the whole rule with a single error bound. In our
-three-candidate design this adds at most six executions
-over an optimal check at the initial goal, on a fixed
-table. We then follow first alarms through diagnosis and
-repair to reassessment. Randomized trials test whether
-benchmarking more alternatives changes the verdict and
-whether loop order helps at equal work.
+This flexibility raises an inference problem. A slow run can
+warm caches for the next request. A rule chosen before testing
+can still look good over too wide a range if we decide how far
+to extend it \emph{after} seeing the times. We give a concrete
+order-dependent example where a nominally conservative
+comparison fails on more than one in eight assignment paths.
+
+We characterize which deadline choices force a second
+edit and test all choices at their boundaries. We give one
+guarantee for future requests under independent sampling and
+another covering both alarm and repair on visited states
+under arbitrary effects of past orders. Comparing alternatives
+at each step, we find both a cost to insisting on one fixed
+action and cases favoring a simple switch or no switch.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{onset.pdf}
@@ -152,22 +164,18 @@ $q$ we ask for
 \Pr(F_a(T))>1-q\quad(\varnothing\ne T\subsetneq S).
 \label{eq:scope}
 \end{equation}
-The probabilities include variation in requests and timing. A miss
+For predictions these probabilities describe new requests and timing. For a fixed series of experiments we use the fraction of potential runs specified in Section~\ref{sec:serial}. A miss
 rules out a hit on that request. Every such $T$ thus has hit
 probability below $q$. The installed program cannot improve on
 itself for $g\ge0$. This is sufficient evidence of inclusion
 minimality. A smaller action elsewhere in the release may work.
 We make no claim of a unique fault or minimum edit count.
 
-The conditions can have different witnesses. For instance, on 13
-published lrzip workloads~\cite{bectl}, take configuration 55 as
-installed and 146 as reference, varying three binary options.
-At $g=0.2$, $c=1.5$ and $J=\varnothing$, BC hits on ten workloads.
-B misses on seven and C on all thirteen. With equal workload
-weights BC satisfies~\eqref{eq:scope} for $q=1/2$. Only four inputs
-show all three facts together. The full change ABC never hits.
-These constructed comparisons concern time alone. The table has
-no output oracle.
+The witnesses can differ. In an lrzip configuration contrast
+on thirteen published workloads~\cite{bectl}, a pair hit on
+ten inputs. Its parts missed on seven and thirteen. Each
+condition has a majority but only four inputs exhibit all
+three facts together (S1).
 
 \subsection{The question after selection}
 Start with all deadlines $J=D$, $g=0.20$ and $c=c_j=1.5$.
@@ -257,28 +265,12 @@ at the reported radius. A single gate cannot express this rule.}
 \label{fig:lattice}
 \end{figure*}
 
-\begin{result}
-At most six labels are needed, and no representation of the
-same pilot region by tests $J\subseteq M$ can use fewer than
-the number retained.
-\end{result}
-\begin{IEEEproof}
-There are at most $2\binom{3}{2}$ intersections. Smaller sets
-can be removed since a surviving superset still supplies an
-eligible action. Every maximal $M$ needs a test covering $M$
-itself. A larger test would also cover an unqualified choice.
-The bound of six is attainable with six deadlines if each of
-the six singleton runs passes the job and misses a different
-deadline. Each intersection then omits a distinct pair.
-\end{IEEEproof}
-
-In Fig.~\ref{fig:onset}, A satisfies AB on the pilot. The
-rule restores A unless C is protected. In Fig.~\ref{fig:lattice},
-two labels are needed. Deciding among all eligible actions
-independently at each $J$ might break ties differently. Our
-representation fixes one choice. Freeze this rule, the workload,
-targets, sample sizes and output checks before confirmation.
-
+The pilot yields at most $2\binom{3}{2}=6$ labels.
+This is tight if all six singleton runs hit the job and
+each misses a different deadline. Every maximal $M$ must
+itself be covered. A larger label would cover an ineligible
+choice too. Freeze the rule, workload, targets, sample sizes
+and output checks before confirmation.
 
 \section{Testing the complete rule}
 \label{sec:test}
@@ -345,27 +337,15 @@ limits of 150 and installed times of 300. All repairs meet
 the job goal.
 \end{IEEEproof}
 
-For a pair the 10/13 and 12/16 designs have another useful
-property. A singleton hitting $k$ times at a set still hits
-on all subsets and cannot supply $k$ misses there. All such
-choices must use a singleton. If A serves two distinct maximal
-sets, it hits their union on at least $2k-n$ rows. The union
-requires AB, yet at most $2(n-k)<k$ misses are possible.
-Thus each singleton serves at most one maximal set. At
-$k=2,n=3$ the construction above needs four deadlines to
-force AB. At 10/13 Fig.~\ref{fig:lattice} needs two.
-
-This also yields a diagnostic upper bound. For each eligible
-singleton take the deadlines it meets individually with the
-job on $k$ rows each. If it serves a maximal set, that set
-must equal this list. Any extra deadline gives the same
-union contradiction. If it serves no maximal set, the other
-singleton must cover its whole list whenever it hits the job
-on $k$ rows. Thus retain the maximal lists, check joint hits
-on each and check misses outside. This determines if any
-assignment could pass on these data. We never recommend an
-action from this retrospective calculation.
-
+For two edits with $h=m=k$, all passing assignments agree on where
+a singleton suffices. Its $k$ hits exclude $k$ misses there
+and at every smaller set of deadlines. When $3k>2n$, one
+singleton cannot serve two distinct maximal sets of this
+region. Their union requires the pair, but at least $2k-n$
+rows hit at both sets and hence at the union, leaving fewer
+than $k$ misses. Hence a pilot rule with more than two labels cannot pass.
+At exactly two thirds four deadlines can force the pair
+(S5). At 10/13 Fig.~\ref{fig:lattice} needs two.
 
 \subsection{Check all choices without listing them}
 Suppose a miss condition needs $k$ votes in $n$ requests.
@@ -422,161 +402,245 @@ including after choosing deadlines from a reported range.
 It does not bound the error fraction among returned actions
 or cover trying different procedures and picking a winner.
 
-\subsection{How many executions does the rule add?}
+\subsection{Can a benchmark skip executions?}
 \label{sec:skip}
-Use a common $n,k$ and $q=1/2$. First consider a fixed action
-tested only at the anchor. Before each request stop if a veto
-occurred or even perfect remaining votes cannot reach $k$ for
-some condition. Otherwise run the control and $S$, checking
-all of its outputs. Run each proper subset until it has $k$
-valid misses. On an arbitrary table of binary votes, every one
-of these readings is necessary to reproduce the full answer
-in the same request order. The next output of $S$ could veto.
-For a subset with $x<k$ misses so far, assign exactly $k-x-1$
-misses in later rows and make all other conditions succeed.
-The next vote alone decides the outcome. This argument assumes
-actions are chosen before seeing any part of the next row.
+For $q=1/2$ use a common $n,k$. On a fixed response table,
+stop once the anchor is impossible. Reading rows in order,
+an optimal anchor-only check needs every control and default
+output until then, since an unseen output can veto. It also
+needs each proper subset until its $k$th miss. For $x<k$
+misses so far, putting exactly $k-x-1$ misses in the remaining
+rows \emph{after} this one makes the next vote decisive.
 
-For the full rule, find the highest possible level $U$ by crediting
-every unread cell as favorable on each obligation separately.
-This gives an upper bound even if the votes cannot occur together.
-While $U\ge1$ retain every recommended action for output checks.
-Omit a subset only when it can no longer veto a possible report
-and its observed votes already suffice through $U$. The bound
-can only fall, so the subset never needs to return.
+For a rule, compute the highest possible level by treating
+all unread cells as favorable on every test. Omit a subset
+only if its recorded misses suffice through this level and
+it cannot veto any attainable recommendation. That level
+can only decrease. The procedure thus reproduces the dense
+decision and adds at most $n-k$ executions per proper subset,
+six in total at 10/13 (S2--S4). Skipping executions can itself
+change the table. We next give a design that keeps the schedule
+fixed while allowing the times to depend on earlier executions.
+
+\section{One release under changing conditions}
+\label{sec:serial}
+\subsection{Monitor and compare in random order}
+Here $q=1/2$. Keep the old version. After warmup, on each of
+at most 24 requests run live and old versions in a fresh fair
+random order. For times $z$ define
+\[
+ P(z)=\max\{ \textstyle\sum_j z_j/(1.25\sum_j b_j),\
+                   \max_j z_j/(1.5 b_j)\}.
+\]
+Vote when live pressure exceeds both 1 and old pressure. Up
+to a fixed unknown change time each vote must have probability
+at most $1/2$ conditional on the past. Invariance of the two
+slot times to the current assignment under unchanged code
+suffices. At the first eight consecutive votes or ten in
+eleven, stop monitoring, rank and run the pilot as before.
+
+On each fresh confirmation request, put the installed program
+first and randomly permute the variants after it. Secretly
+toss a fair coin to use this list or reverse the entire list.
+Keep the schedule of 52 executions, $n=26$ requests for a
+singleton or 13 for a pair.
+For every reached history, suppose both potential responses
+are fixed before the current coin. They may depend on all
+past orders. This is a design-based target~\cite{timeorders,designtime}.
+No response may anticipate the coin.
+
+Let $S,T$ now count observed and unobserved successes in one
+condition at these same histories. At the initial limits, issue
+a complete rule claiming $S+T>n$ in every condition if every
+observed count reaches $k$. With a higher cutoff also claim
+$T>n/2$ for each. This reverses the current order one request
+at a time. It says nothing about a fresh run in reversed order.
+
+\subsection{What breaks when we choose a radius?}
+For a positive radius require \emph{joint} success on a request,
+meaning that every required condition at both adverse corners
+holds there. One row score, its largest passing radius or $-1$,
+now suffices per face. A positive extension claims a strict
+majority of the $2n$ joint votes. It requires nominal approval.
 
 \begin{result}
-On any fixed response table this procedure reproduces the dense
-report. A pair costs at most $2(n-k)$ more executions than the
-optimal anchor check above. A singleton costs no more.
+\label{res:radius}
+Suppose a joint claim requires $k>n/2$ observed votes. Set
+$d=2k-n$ and take out-of-range binomial coefficients as zero.
+Searching $M$ radii can give at most
+\[
+ \sum_{h=0}^n\min\left\{\binom nh,\,M\binom n{h-d}\right\}
+\]
+erroneous paths out of $2^n$. In the unrestricted score model,
+the entire tail $h\ge d$ is attainable iff $M\ge\binom nd$.
 \end{result}
 \begin{IEEEproof}
-An omitted cell cannot change any attainable level. At the
-horizon all obligations are either measured or settled. Both
-schedules stop on the same first impossibility of the anchor
-and read the same controls and $S$. When the anchor can drop a
-subset, it has observed at least $k$ requests, leaving at most
-$n-k$ for that subset. The bound is tight if both singletons
-are recommended on some deadlines, the rule succeeds and
-both always miss at the anchor. Each remaining output could
-veto the complete rule.
-\end{IEEEproof}
-This is an information cost. Changing the loop can change the
-responses themselves. We test that distinction experimentally.
+Label each coin by whether the higher score was observed,
+breaking ties in advance. These labels recover the coin path,
+so exactly $\binom nh$ paths have $h$ high draws. For one
+fixed radius a false claim needs $S\ge k$ and $S+T\le n$,
+so $S-T$ must reach $d$. A higher draw adds one when
+the two faces disagree, a lower draw subtracts one, and
+agreement leaves the difference unchanged.
+Flip the labels on disagreements
+up to first passage. This leaves $h-d$ high draws. Decode
+by replaying the recovered history to identify disagreements,
+undoing flips through first passage, then copying the suffix.
+This injection gives the second bound by summing over radii.
 
+At $h=d$ full coverage needs at least $\binom nd$ radii.
+For sufficiency keep that many in an interval. With $r$
+draws left and $d$ more high draws needed, reserve
+$\binom{r-1}{d-1}$ positions for a high draw, the rest for a
+low draw. Set both scores before drawing so the high part
+has only the higher face passing and the low part has both
+passing for the first $n-k$ low draws, then both failing.
+This is possible by placing the low part first for the former
+and last for the latter. Keep the selected part. After the
+required high draws, fill with concordant outcomes so that
+$S=k$ and $S+T=n$ (S64). A larger passing radius still fails.
+\end{IEEEproof}
+
+\subsection{One error allowance}
+With 13 rows and 11 required, a fixed condition has at most
+106 erroneous paths. With 715 radii, 1,093 are possible.
+We therefore charge separately for extending an approved rule.
+For each potential row choose both nominal vote vectors
+\emph{before} drawing one shared bit. At a leaf count a loss
+if an issued nominal assertion is false. Also charge a possible
+false extension at cutoff $K$ if nominal approval holds and
+at least $K$ observed rows pass every nominal test, including
+at least $2K-n$ higher draws. These last conditions are necessary
+by the same disagreement argument. Maximize the sum of the two
+child counts at each node. This permits even vote vectors
+that violate the logical relations between requirements,
+giving an upper bound (S59, S65).
+
+For example, after an alarm by request 15 a pair with three
+conditions requires 11 votes on each, all 13 for the opposite
+claim, and 12 joint votes for any positive radius. The recursion
+bounds their union by $300/8192$. For a singleton use
+Proposition~\ref{res:radius} within each $h$, adding the nominal
+count before taking the minimum. S61 and S65 give all cutoffs.
+
+At each possible first alarm $t$, take the worst conditional
+bound across proposals. These charges decrease from 4.94\% to
+2.02\% or less. For each unchanged prefix length, enumerate fair
+prefixes. Charge one on an early alarm. Otherwise append ones
+to get the earliest possible alarm and its charge, zero if
+silent. Changing a zero vote to one cannot reduce cost. Fair
+draws thus dominate all allowed pre-change laws by coupling.
+The maximum over the 25 lengths is $104019/2097152<0.05$.
+This includes silence as a possible outcome and covers one
+specified procedure on one release.
+
+\paragraph{When neither job is slow}
+Skipping such pairs looks harmless. Yet an immediate alarm
+on the remaining votes permits error at least
+$1/256+(247/256)(392/8192)>5\%$ even for nominal claims
+(S62). Instead retain the binary alarm and allow the filtered
+alarm to stop sooner, except that crossings at 14--15 wait
+until 16 and those at 22--23 wait until 24. If live votes are
+conditionally no more likely than reverse votes before the
+change, backward induction on both windows recovers the
+same bound.
 \section{Evaluation design}
 \label{sec:design}
-We count a job crossing a release once, including early alarms,
-silence and rejection. An execution runs one version on one
-input. Jobs share changes. We report each design separately.
+A trial is one job crossing one release. Include early alarms,
+silence and rejection. An execution runs one version on one input.
+Trials share changes. We report each design separately.
 
 \subsection{Jobs and interventions}
 \paragraph{Discovery and repetition}
-We selected eight CPU-runnable historical pandas and NumPy
-optimizations from GSO~\cite{gso} that could share dependencies.
-For each unordered triple, reverse one or two optimizations
-and advance the rest, giving $56\times6=336$ mixed releases.
-The method sees no directions. No delays are injected. Include
-56 releases reversing all three and 168 advancing all three
-with unchanged, increased or unobserved extra work.
+Select eight CPU-runnable pandas and NumPy optimizations in
+GSO~\cite{gso} that can share dependencies. In each triple,
+reverse one or two optimizations and advance the rest. This
+gives $56\times6=336$ mixed releases. No delays are injected.
+The detector sees no directions. Add 56 all-reversed and 168
+all-forward releases under three workloads. Repeat the 336
+mixtures with new inputs and orders, then with exactly one
+call per routine to change load shares. Each rerun adds 56
+all-forward and 56 unchanged controls. Six producer--consumer
+jobs (Flows) transfer work between stages in 288 changes plus
+72 controls.
 
-After exploring these jobs, we repeated the 336 changes with
-new inputs and orders, then with exactly one call per routine
-to change load shares. Each repetition adds 56 all-forward
-and 56 unchanged controls. These runs reuse the same edits.
-Six producer--consumer jobs (Flows) let one stage transfer
-work to another. Crossing four initial settings with three
-input mixes and four repetitions gives 288 changes plus 72
-controls. We also ran 360 changes of Brotli version, quality
-and window, with 60 controls. Here a hit requires valid decoding
-and at most 5\% byte growth over the installed output.
+\paragraph{Native code}
+Then fix the comparison on six Pillow-SIMD changes in GSO.
+Each triple yields six mixed settings, one all-forward, one
+all-reversed and one unchanged. In 180 trials, pass the output
+of each C kernel to the next. In another 180 run them on
+the same original image. Require byte equality with the
+installation after \emph{every} operation. Use BSDS300~\cite{bsds}
+training images for decisions and all 100 test images for
+assessment. Compare primarily to a fixed repair on the 120
+linked mixtures. New randomized runs use disjoint test photos
+and measure only the required versions for a given schedule.
 
-\paragraph{Transfer to native code}
-After those studies, we fixed the comparison on six 2024
-Pillow-SIMD optimizations in GSO. Every triple yields six
-mixed releases, one all-forward, one all-reversed and one
-unchanged. In 180 trials, pass the output of one C kernel
-directly to the next. In 180 matched trials run them on the
-same original image. Require byte equality with the installed
-version after \emph{every} operation. Use BSDS300~\cite{bsds}
-training photos for decisions and all 100 test images for
-assessment. The primary comparison is between the rule and
-a fixed repair on the 120 linked mixed releases.
+\paragraph{Database changes}
+On SQLite switch all eight optional Chinook~\cite{chinook}
+indexes from all 256 initial states on two eight-query workloads,
+one with joins. Assign each query's positive excess to indexes
+lost from its plan. On a numerical projection of
+Sakila~\cite{sakila}, use six reports, switching four of six
+indexes from each of 64 states. Require a query to lose the
+same index on two high readings, with timing excess on that
+query or the job. This misses slowdowns with stable plans.
+Add 64 demand shifts and 192 controls across both databases.
 
-\paragraph{Query plans and rewrites}
-On SQLite we switched all eight optional indexes in the
-Chinook database~\cite{chinook}, from all 256 states for each
-of two workloads, with 64 further unchanged controls. Each
-workload runs eight queries, with or without joins. Attribute
-positive excess on a query to indexes that disappear from its
-plan. In a second database, Sakila~\cite{sakila}, we wrote six
-reports on a numeric projection. Switching four of six indexes
-from each of 64 states yields 960 changes. Add 64 changes
-with a demand shift and 128 controls. Here we require a query
-to lose the same index on both high readings, with timing
-excess on that query or the job. This cannot detect regressions
-with stable plans.
-
-For a DuckDB upgrade from 1.5.6 to 2.0.0 we adapted eight query
-patterns from issue reports~\cite{duckissues} and wrote a forward
-SQL edit per query. We used all 56 triples and 14 controls.
-These databases run in memory. Check each result against a
-Python oracle and each retained action on four boundary inputs.
-
-\paragraph{A change to a production default}
-Polars 2.0.0 switched lazy collection to
-streaming~\cite{polarsguide}. We pin individual queries to
-the old engine in the new package. Implement ten grouping
-and five join tasks from H2O.ai~\cite{h2obench} on one CPU.
-For upgrades from 1.44.2 to 2.0.0 run every triple on
-8,192-row batches (455 jobs). Run each pair at this scale,
-on 65,536 rows and with version 2.2.0 at the first scale.
-Add 154 unchanged controls. Check output multisets against
-NumPy and run four boundary tests. Finally run all 15 queries
-together with one editable site per family. For each release
-and scale include 16 changes and four controls.
+For DuckDB 1.5.6 to 2.0.0, write a forward SQL edit per
+pattern from eight issue reports~\cite{duckissues}, running
+every triple plus 14 controls. On Polars 2.0.0, which changed
+the default engine~\cite{polarsguide}, pin individual queries
+to the old engine in the new package. Run all triples of 15
+H2O.ai tasks~\cite{h2obench} with 8,192-row batches, upgrading
+from 1.44.2. Check SQL results against Python oracles and
+Polars multisets against NumPy. Test retained changes on
+four boundary inputs. We also examine historical fixes in
+pytest, SQLite and CPython.
 
 \subsection{Timing, controls and assessment}
-After warmup, record 20--28 pre-release requests including
-the 16 for reference and 12 installed requests. Use only the
-first alarm prefix. Draw fresh matched requests for the pilot
-and confirmation. The 80-execution decision cap excludes
-monitoring, functional probes and assessment. For $q=0.5$,
-maximize single-condition power at 0.8 over available horizons
-using~\eqref{eq:cut}. With three candidates, subtract 21 pilot
-executions and use at most 26 fresh requests. Require 18 of
-26 for a singleton or 10 of 13 per condition for a pair, at
-most 73 executions. With two candidates, pay 12 for the pilot
-and require 12 of 16, at most 76 executions.
+Unless otherwise stated, record 20--28 pre-release requests
+including 16 for reference, then 12 installed requests. Only
+the first alarm prefix is available for selection. Use fresh
+matched requests for the pilot and confirmation. The 80-call
+cap excludes monitoring, functional probes and assessment.
+For $q=0.5$, maximize single-condition power at 0.8 over the
+available horizons using~\eqref{eq:cut}. With three candidates,
+subtract 21 pilot executions and use at most 26 new requests.
+Require 18 of 26 for a singleton or 10 of 13 per condition
+for a pair, at most 73 calls. With two candidates, spend 12
+on the pilot and require 12 of 16, at most 76 calls. The
+random reversal design in Section~\ref{sec:serial} has its
+own schedule.
 
-Reassess on distinct matched inputs, 20 for routines, flow
-jobs and Brotli, 100 for Chinook, 64 each for Sakila and
-Polars, 128 for DuckDB. A report is \emph{supported} if each
-recommended action passes output checks and each condition
-exceeds its specified empirical fraction. A tie is inconclusive.
-Test the corners of a reported range and all applicable sets of
-deadlines. We distinguish support at stated values from support
-through the exact endpoint. Neither is population truth.
+Reassess on 20 fresh inputs for routines and Flows, 100
+for Chinook, 64 each for Sakila and Polars, 128 for DuckDB.
+A report is \emph{supported} if each recommendation passes
+output checks and each condition exceeds its required empirical
+fraction. A tie is inconclusive. Check applicable sets of
+deadlines at the reported corners. Separate support at nominal
+limits from support at the exact endpoint. Neither is population
+truth.
 
-Routine, flow and Chinook trials informed the method.
-We fixed the comparison with a constant action before seeing
-DuckDB and Sakila outcomes and the Polars design before running
-it. Routine, first image and database comparisons replay complete
-tables, charging only requested calls. Job-only database
-trials also include physical execution on different inputs.
+Routines, Flows and Chinook informed the method. We fixed
+the constant-action comparison before seeing DuckDB and
+Sakila results and the Polars design before running it.
+Routine, initial image and database comparisons replay
+complete tables, charging requested calls. We distinguish
+these from physical experiments.
 
-\paragraph{Adaptive comparators}
-Keep the same alarm, pilot, nominee $S$ and assessment. A
-\emph{switch} uses the first singleton in $S$ qualifying on
-job time alone, whenever one particular stage is unprotected.
-Choose the stage whose removal gives that singleton the most
-pilot hits, breaking ties by position. Otherwise use $S$.
-\emph{Enumeration} selects separately at every $J$, in pilot
-order, among subsets of $S$ or among all six actions. Confirm
-all choices together within 80 calls, reducing the horizon
-if the union of required variants grows. No outside actions
-were timed in Polars confirmation. We defined these competitors
-before inspecting Sakila and Polars verdicts.
+\paragraph{Alternatives}
+Keep the alarm, pilot, nominee $S$ and assessment.
+\emph{Fixed} keeps $S$ everywhere. \emph{Switch} uses the first
+singleton in $S$ qualifying on job time alone whenever one
+particular stage has no deadline. Choose the stage whose
+removal gives that singleton the most pilot hits, breaking
+ties by position. Otherwise use $S$. \emph{Enumeration} selects
+separately at every $J$, in pilot order, among subsets of $S$
+or among all six actions. Confirm all choices together within
+80 calls, reducing the horizon for more variants. Polars
+excludes outside actions at confirmation. We defined these
+alternatives before inspecting Sakila and Polars verdicts.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{targets.pdf}
@@ -609,139 +673,100 @@ Series & $N$ & Fixed & Switch & Rule & $\pm5$\\
 \end{table}
 
 \studyQ{1}{Which deadlines change the decision?}
-\paragraph{How often a second change is excessive}
-On Discovery the procedure returned 190 actions at the anchor.
-Assessment supported 187, including 83 pairs. When we dropped
-the stage limits, a singleton sufficed in 66 of these 83.
-One tied, leaving 16 supported pairs. Conversely, starting
-with just the job limit and then adding stage limits defeated
-91 of 213 supported singletons (Fig.~\ref{fig:targets}a).
-The largest loss in support for a fixed action occurred when
-making deadlines optional. Allowing another five points of
-numerical variation cost only eight more decisions.
+\paragraph{Changing a fixed goal}
+Discovery returned 190 actions at the anchor. Assessment
+supported 187, including 83 pairs. Removing stage limits made
+a singleton sufficient in 66 of those 83. One tied, leaving
+16 supported pairs. Conversely, starting with job time alone
+and adding stage limits defeated 91 of 213 supported singletons
+(Fig.~\ref{fig:targets}a).
 
 \paragraph{When a rule helps}
-The complete rule gained 41, 50 and 48 supported decisions
-over keeping $S$, losing none across the three runs
-(Table~\ref{tab:rules}). Even with five points of variation
-the gains in total were 30, 38 and 37. At their own reported
-endpoints, 141 of 159, 167 of 183 and 139 of 155 complete
-rules still had support. In Fig.~\ref{fig:onset} the radius is
-9.26 points. One basis point further, C alone yields just nine
-valid misses with only deadline C, so we can no longer rule
-out keeping A's new implementation.
+The rule gained 41, 50 and 48 supported decisions against
+Fixed, losing none (Table~\ref{tab:rules}). Across each rule's
+own reported range, 141/159, 167/183 and 139/155 retained
+support. In Fig.~\ref{fig:onset} the radius is 9.26 points.
+One basis point further C alone yields only nine valid misses
+with deadline C. We can no longer rule out keeping A's new
+implementation.
 
-Among the 52 supported complete rules starting with a pair in
-discovery, the job alone forced both edits in 11. One deadline
-sufficed to force the pair in 36, leaving five requiring two
-together. On Repeat these counts were 15, 40 and ten, and
-on the one-call run 13, 47 and one. A short explanation need
-not mean a small concession. For example, in Repeat 513 either A
-or B forces both edits. A maintainer must waive both deadlines
-to keep a change.
+Of 52 supported rules starting with a pair on Discovery, the
+job alone forced both edits in 11. In 36 the smallest set
+forcing both had one deadline and in five it had two.
+Repeat gave 15, 40 and 10 in these groups. With one call
+the counts were 13, 47 and one. In Repeat trial 513
+either A or B forces the pair. The maintainer must waive
+\emph{both} deadlines to keep a change. Even the best single switch chosen
+after seeing all votes fails on at least two of eight choices
+in five supported Discovery rules, eleven on Repeat and one
+with single calls (S37). Compared with the rule, the pilot
+switch gained and lost five on Discovery and gained one and
+lost eleven on Repeat. Both
+enumerations matched the rule's supported cases.
 
-Even seeing both vote tables, a switch must fail
-on at least two of eight choices in five supported Discovery
-rules, eleven on Repeat and one with single calls (S37).
-Our pilot switch gained and lost five on Discovery, gained one
-and lost eleven on Repeat, then split two discordances.
-Both enumerations matched our supported cases.
+Testing just $J=\varnothing,D$ and extrapolating gave 164
+supported and 15 unsupported answers on Discovery versus
+156 and three. Dividing $\alpha$ by eight gave only 124
+supported answers. Knowing the requirements before nomination
+also helps. Across $336\times8$ trial--requirement pairs,
+running one specified target supported 1,634 answers, the
+reusable procedure including retained anchors 1,288.
+The first design requires separate experiments (S39--S40).
 
-Testing just $J=\varnothing$ and $J=D$, then extrapolating,
-gave 164 supported and 15 unsupported decisions on Discovery
-versus 156 and three. Dividing $\alpha$ by eight gave only
-124 supported decisions. Holding the nominee and votes fixed,
-even a retrospective assignment (Section~\ref{sec:two})
-would recover only eight of the 31 lost at confirmation of the
-complete rule after passing the anchor.
-
-Of the 156 supported Discovery decisions only 107 recurred
+Only 107 of 156 supported Discovery decisions recurred
 on Repeat. We lost 19 at detection, six at nomination, 22
-at confirmation and two at assessment. Among the 64 supported
-in all runs, 62 agreed at every choice after relabeling stages.
+at confirmation and two at assessment. Of 64 supported
+in all runs, 62 agreed at every choice after relabeling.
 
-\paragraph{Settling the requirements first}
-Nominating separately for one known choice supported 1,634
-of $336\times8$ possible answers, against 1,288 with the
-reusable rule including retained anchors. Only the latter
-allows free querying. A pilot-ordered sequence of partial
-answers recovered 154 for 1,040 extra calls. Unsupported
-answers rose from 15 to 19 (S39--S40).
+\paragraph{Native code and new inputs}
+On linked images the rule gained 21 and lost one against
+Fixed. Dropping all settings involving any one kernel leaves
+a net gain of eight to 13 on the remaining 60. The switch
+lost just one. In that case color lookup and blur deadlines
+together forced the pair. In the loss to Fixed, the pilot
+predicted lookup alone could serve the job. It failed
+confirmation. Both enumerations tied the rule.
 
-\paragraph{Independent code and inputs}
-The linked image study gained 21 supported decisions and
-lost one against a fixed repair, a net 16.7 percentage points
-on 120 releases. Removing all releases involving any one
-operation leaves gains of eight to 13 on the remaining 60.
-The switch lost only one. In that case the color lookup and
-blur deadlines together forced the pair, as in
-Fig.~\ref{fig:lattice}. In the one loss against fixed, the
-pilot predicted the lookup alone could serve the job.
-It failed confirmation. Both enumerations tied the rule.
+Switching the bicubic resampler changed pixels on every test
+image in all 60 affected mixtures. Allowing one unit of
+error per channel raised supported rules to 76 versus 51
+fixed. Our primary comparison retained exact agreement.
 
-Switching the bicubic resampler changed pixels on every
-test image in each of the 60 mixed pipelines using it.
-Allowing one unit of error per channel raised supported
-complete reports to 76 versus 51 fixed. Even then, 144
-of 96,000 variant--input combinations failed, compared to
-zero with separate inputs to the stages. Our primary
-comparison retained exact agreement.
+\paragraph{Physical measurement}
+Rerun the 180 linked settings with new pilots and all 200
+disjoint BSDS500 test photos~\cite{bsds500} for assessment.
+For each of 65 proposals randomize six confirmation periods
+on common inputs. Run the selective schedule for the rule
+twice, Fixed and Switch once each, and two dense schedules
+for the rule with the required variants or all eight.
 
-\paragraph{Measuring only the requested variants}
-We reran the 120 linked releases and 60 controls or uniform
-directions with a new pilot and all 200 disjoint BSDS500
-test photos~\cite{bsds500} for assessment. For each of 65
-proposals run six confirmation periods in random order on
-common inputs. Run the adaptive schedule for the rule twice,
-Fixed and Switch once each. Also run the rule to the horizon
-with all required variants and with all eight, respectively.
+Against Fixed we gained 18 and lost none (53 versus 35).
+If swapping these two periods changes no outcome even through
+carryover, only two of $2^{18}$ assignments of the discordant
+cases are as extreme. Against Switch we gained six and lost
+one. In four of those seven the advice was identical. A repeat
+of the rule itself produced six discordances.
 
-Against Fixed we gained 18 and lost none (53 vs.\ 35).
-Holding the other assignments fixed, if swapping those two
-periods affects no outcome even through carryover,
-each discordance has an independent fair sign. Two of
-$2^{18}$ assignments are as extreme. Against Switch we gained
-six and lost one. In four of those seven the advice was
-identical. Rerunning the rule produced six discordances.
-All 44 releases supported here and on BSDS300 agreed on
-every choice.
+Average the difference in support over both orders in each
+trial, counting zero in 55 without proposals. Invert exact
+assignment tests~\cite{randci} over all possible missing
+binary scores (S42). This permits carryover within but
+assumes no interference across trials. The 95\% interval
+in percentage points is $[5.83,23.33]$ against Fixed but
+$[-3.75,12.08]$ against Switch (Fig.~\ref{fig:intervals}).
 
-The size of the gain matters. Average the difference in
-binary support over both possible orders in each trial,
-counting zero in 55 without proposals. Following~\cite{randci},
-invert assignment tests over all possible missing scores.
-A swap can change a difference by zero, one or two. Count
-the resulting signed sums exactly (S42). This allows carryover
-within but assumes no interference across trials. The 95\%
-interval excludes zero against Fixed but spans it against
-Switch (Fig.~\ref{fig:intervals}).
-
-\paragraph{Transfer}
-Flows retained no anchor pair. DuckDB supported six anchors
-and two complete rules, both constant. Sakila yielded 124
-proposals in 960 deployments and 39 supported anchors,
-six pairs. A switch matched all four gains over Fixed. Only
-one of 64 demand shifts and no shams gave a complete report.
-
-Polars retained no complete rule on 455 triples, even with
-retrospective assignment. Nor did any 15-query job, even
-with a release marker. Yet on 2.0.0 with small batches, 11 of
-16 had supported actions at every choice on fresh data.
-
-\paragraph{When a fixed action does better}
-For an external check we took the first ten operation costs
-on ten named workloads in the SQLite tables of Huang et
-al.~\cite{issta25}. Use their sum per workload and protect any
-of the ten terms. On 4,096 sampled two-option contrasts,
-take opposite configurations as reference and installed,
-drawing workloads uniformly with replacement. We integrated
-over every pilot and confirmation outcome by grouping identical
-votes. Across 1,024 choices of deadlines, expected true
-complete answers summed to 9.69 fixed, 8.18 switch and 8.17
-with our rule. With three options and another 4,096 draws the
-counts were 12.94, 12.90 and 12.90. A small pilot can select
-an unnecessary exception. These are exact sampling calculations
-on fixed costs, without output checks.
+\paragraph{When a rule adds little}
+Flows retained no pair. Both supported DuckDB rules were
+constant. On Sakila a switch matched all four gains over
+Fixed. On Polars, only one of 172 proposals passed at the
+anchor and none passed for all choices (S9). Assessment
+alone supported 54 of the 172 rules. For SQLite
+costs~\cite{issta25}, sum ten operations per workload and
+protect any of them. For 4,096 two-option contrasts, integrate
+over every possible pilot and confirmation drawing workloads
+uniformly with replacement. Expected true complete answers
+totaled 9.69 fixed, 8.18 switch and 8.17 with our rule.
+These fixed costs provide no output checks (S15).
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{detectors.pdf}
@@ -754,36 +779,32 @@ anchors, respectively.}
 \end{figure}
 
 \studyQ{2}{Which alarm and which proposal?}
-\paragraph{An alarm is an opportunity to intervene}
-We ran Apache Otava 0.8.1~\cite{otava,hunter} and the
-authors' BIPeC implementation~\cite{bipec} with defaults on
-each available prefix. Charge the first upward split after
-reference on any channel when first observable.
-For a Bayesian adaptation of BARO~\cite{baro}, rescale stage
-ratios to $[0,1]$ within each prefix. Use hazard $1/50$ and
-alarm on a change in modal run length exceeding one in
-absolute value. CUSUM~\cite{page} accumulates standardized
-log ratios with drift 0.5. We also adapted RIO-CPD~\cite{riocpd},
-using log-Cholesky distances between stage correlations
-in windows of ten. Calibrate both sums at the 95th percentile
-of maxima from 224 separate steady traces.
+\paragraph{Count from the first actionable alarm}
+Run Apache Otava 0.8.1~\cite{otava,hunter} and the authors'
+BIPeC~\cite{bipec} with defaults on every prefix. Charge the
+first upward split after reference when first observable.
+For a BARO adaptation~\cite{baro}, rescale ratios to $[0,1]$
+per prefix, use hazard $1/50$ and alarm when modal run length
+changes by more than one. Compare CUSUM~\cite{page} on
+standardized log ratios and RIO-CPD~\cite{riocpd} adapted
+to ten-request correlation windows. Calibrate both sums on
+224 separate steady traces (S16--S17).
 
 On Discovery, Otava and the Bayesian detector had median
-delay zero among timely alarms. Otava fired early on 121
-releases and the Bayesian detector on 29. They supported 140
-and 199 anchor actions (Fig.~\ref{fig:detect}). The Bayesian
-detector gained 24 against two highs and lost 12. On the
-new runs it gained 18 and lost 17, then gained nine and
-lost 15. Requiring complete rules gave net gains of ten,
-one and minus one. The correlation method signaled early
-only three times on Discovery, yet missed 171 and supported
-89 complete rules. This application to short prefixes favors
-detectors sensitive to changes in mean.
-BIPeC never fired early but waited a median ten observations
-on Discovery. On 8,079 triaged MongoDB alerts~\cite{daly},
-BIPeC and Otava gave similar revision-balanced agreement
-within two observations (0.653 and 0.656, S41).
-These data have no repair labels.
+delay zero among timely alarms, yet fired early 121 and 29
+times respectively. They supported 140 and 199 anchors
+(Fig.~\ref{fig:detect}). Against two highs the Bayesian
+detector gained ten complete decisions on balance, then
+one on Repeat and lost one on One call. The correlation
+method fired early just three times but missed 171.
+
+BIPeC missed 138. Changing the PELT stride from five to one
+raised supported rules from 113 to 157. Halving the penalty
+then gave 174 at 20,958 calls versus 156 at 18,214 for two
+highs. These adaptations raised revision-balanced agreement
+within two observations on 8,079 triaged MongoDB alerts
+\cite{daly} from 0.653 to 0.676 and 0.712 (S41). The last
+setting also matched 2,430 of 4,947 dismissed alerts.
 
 \begin{table}[t]
 \caption{Supported / issued actions for a single target.
@@ -802,110 +823,63 @@ Method & D & R & O & D & R & O\\
 \end{tabular*}
 \end{table}
 
-\paragraph{Which steps are worth paying for?}
-Hold the two-reading alarm fixed. Table~\ref{tab:policies} compares
-anchor decisions under the same 80-call cap. First, ignoring subset
-evidence (Pass only) often recovers useful actions but also admits
-more unsupported ones. Requiring all witnesses on the same requests
-(Joint votes) costs little here. The three routines share no data.
+\paragraph{Does timing alone select a repair?}
+Keep two highs and compare at the anchor within 80 calls
+(Table~\ref{tab:policies}). Pass only omits evidence against
+proper subsets. It gains supported and unsupported answers.
+Requiring joint witnesses costs little on independent routines.
 
-Next, take the stages among the top two exceeding 1.5 times
-baseline on both readings, defaulting to the leader. Spending
-the saved calls on confirmation gives 12, eight and two
-\emph{more} supported actions with stage limits but 89,
-97 and 81 \emph{fewer} with only a job budget. The direction
-persists at matched horizons (Same draws). An untouched,
-independent stage missing its limit at least half the time
-forces a rollback there. A job limit has no such implication.
+Take the stages among the top two exceeding 1.5 times baseline
+on both readings, defaulting to the leader. Reinvest pilot
+calls in confirmation. This gains 12, eight and two supported
+actions with stage limits but loses 89, 97 and 81 with only a
+job budget. The direction persists at matched horizons.
+Testing three actions with a Bonferroni split is competitive.
+At a cost in unsupported actions, one can also compare medians
+twice on ten-request panels (S19).
 
-Alternatively, test three or six actions with a Bonferroni
-split, requiring 14 of 18 or ten of 11 per witness. Take
-the first qualifying action. Testing three is competitive.
-Finally, checking median paired savings and median durations
-twice on ten-request panels gains 34 supported actions with
-stage limits in Discovery but adds 14 unsupported. Ignoring
-measurement costs, a penalty of $34/14=2.43$ supported
-repairs per unsupported return makes this a tie.
-\paragraph{Does the search need a working full reversal?}
-On Discovery the full reversal missed the stage-constrained
-pilot target in 146 of 238 solvable pilots. Starting
-ddmin~\cite{ddmin} there gave 71 empirically minimal returns
-in 10,934 calls. Seeding with pairs when needed gave 187,
-matching size-first search (17,060 calls). This comparison
-requires each subset to lack a strict assessment majority.
+The full reversal failed on 146 of 238 solvable Discovery
+pilots. Starting ddmin~\cite{ddmin} at the full reversal
+yielded 71 supported minimal actions. Trying pairs as starting
+points when needed gave 187, matching size-first search.
 
 \paragraph{Does plan attribution help?}
-In Chinook a lost index can slow a join on another table.
-On the same dense trial inputs, assigning excess time to
-lost indexes supported 181 returns, ranking by time 163,
-counting plan losses 157 and using schema order 21.
-Plan plus time gained 20 and lost two against time, all
-in joins. On joined jobs its first singleton alone sufficed
-125 times versus 14. Testing only that first candidate,
-skipping the pilot, supported 182 across both workloads.
+On Chinook the job goal gave 181 supported returns ranking
+by timing excess assigned to lost indexes, 163 by time alone,
+157 counting plan losses and 21 in schema order. All 20 gains
+and two losses against time occurred in joins. Testing just
+the first projected candidate without a pilot supported 182.
 
-On Sakila, timing alone consumed 115 of 960 chances early.
-Requiring a persistent access-path loss as well eliminated
-all 115 early alarms, gaining 64 supported job decisions and
-losing none (558 vs.\ 494), at 5,758 more decision calls.
-CUSUM gave 541, Bayesian detection 471 and Otava on any
-channel 199, with 569 early alarms for the last.
-Recording plans cost 1.22\% of monitored query time.
-Loss alone and a timing monitor restarted at a known release
-matched all 558. With the same aligned alarm, projecting from
-time alone gave 500 and counting plan losses 548. Allowing
-three edits with a one-input pilot gave 568, gaining 26 and
-losing 16. Neither sham cohort produced a retained action.
-\studyQ{3}{What does the extra assurance cost?}
-\paragraph{Calls}
+On Sakila combining timing with a persistent access-path loss
+eliminated all 115 early alarms and gained 64 job decisions
+without loss (558 versus 494), costing 5,758 more decision
+calls. Loss alone and timing restarted at a known release
+matched all 558. With onset held fixed, ranking by time
+alone gave 500 and counting plan losses 548.
+\studyQ{3}{How much evidence does a repair need?}
+\paragraph{Calls and assumptions}
 On Discovery, dense confirmation, the optimal anchor check
-and our conditional schedule need 18,214, 16,701 and 16,936
-executions including pilots. Of 336 trials, 57 pay extra over
-the anchor, 22 paying all six. A singleton with ten misses
-may still be recommended elsewhere and require output checks.
-A constant repair needs just 14 calls beyond the anchor
-to report a range across Discovery. On Repeat and One call
-our schedule added 304 and 239 over 18,335 and 16,892 calls.
-On Sakila it added 29 over 22,688 across eight proposals.
+and our selective rule need 18,214, 16,701 and 16,936 calls
+including pilots. Of 336 trials, 57 pay extra over the anchor,
+22 paying all six. Across 20 proposals for 15-query jobs,
+our test agreed with enumeration of 32,768 choices. Median
+times over seven repetitions then proposals were 0.456 and
+1.612 ms on one CPU. Measurement took 2,324 seconds for
+the 80 jobs.
 
-\paragraph{Computation}
-On 20 proposals in a marked-onset study of 15-query jobs our
-test agreed with vectorized enumeration of all 32,768 choices.
-Median times over seven runs then proposals were 0.456 and
-1.612 ms on one CPU. Measuring the 80 jobs took 2,324 s.
+In the ten-operation study (S15), the worst conditional
+probability of any false report was 4.615\%. Yet under
+uniform two-option draws about 14.8\% \emph{of complete
+returns} would be false. Most trials abstain.
 
-\paragraph{What the error bound buys}
-The worst probability of a false report given a pilot in
-the ten-operation study was 4.615\% across both designs.
-Yet if two-option cases were drawn uniformly the error
-fraction \emph{among} complete returns would be about
-14.8\%. Most trials abstain.
-
-In 127,884 two- and three-option contrasts from nine
-systems~\cite{bectl}, we integrated over all draws of published
-workloads for job time alone. The maximum false extension
-probability from the initial saving was 3.841\%. Searching
-freely for both ends with the same cutoff exceeded 5\% seven
-times, reaching 7.66\% (Supplement S7).
-\paragraph{Paying for a third edit}
-Allow all three ranked edits. After a pilot testing all
-eight variants, 80 calls permit five unanimous requests
-for a triple and 128 allow ten of 13. Check each action
-in size order within its labels, testing proper subsets
-outside earlier labels by Proposition~\ref{res:intersections}.
-Neither budget added a supported complete decision on
-Discovery or Sakila. With all three optimizations reversed,
-they added one and eight on 56 releases. Four of the eight
-required different actions across deadline choices.
-\studyQ{4}{What fails after a repair is chosen?}
-\paragraph{Can measuring other variants change a decision?}
-On Chinook fresh inputs supported some one- or two-edit option
-on 433 of 512 changed jobs. We lost 147 to the alarm and 12
-more to ranking. Of 195 reports, 190 survived at the job goal,
-179 at their reported endpoints and only seven of 14 at five
-points. None came from unchanged controls. The original
-assessment tested 38 variants on each input. Could that
-measurement itself affect support?
+\paragraph{Does measuring other variants change a decision?}
+Freeze all 195 job-only Chinook decisions. Each originally
+used an assessment among 38 variants. In three periods per
+case serve the same 128 new inputs, keeping relative version
+order within each input. One period runs all 38 variants,
+the others just the two or four needed for the claim.
+Randomize the large period's position independently per
+case. Require 65 votes per condition.
 
 \begin{figure*}[t]
 \centering
@@ -920,44 +894,31 @@ job goal and at the original reported level.}
 \label{fig:context}
 \end{figure*}
 
-Freeze all 195 actions and their reported levels. In three
-periods per case serve the same 128 new inputs. One period tests
-all 38 variants, the others only the two or four needed to judge
-the claim. Use the same relative order within a request. Assign
-the large period uniformly and independently per case. Require
-65 votes per condition. At the original endpoint the large
-period supported 177, each small one 189 (Fig.~\ref{fig:context}a).
-The two small periods disagreed four times. For binary verdicts
-$Y_{it}$ and assigned position $Z_i$, the contrast is
-$\sum_i(3Y_{iZ_i}-\sum_t Y_{it})/2=-12$.
-Under the sharp null that assignment affects no verdict, including
-through carryover, convolving three equiprobable contributions
-per case gives two-sided $p=0.0000392$.
+At the reported endpoint the large period supported 177
+decisions, each small one 189 (Fig.~\ref{fig:context}a).
+The two small periods disagreed four times. Under the sharp
+null that assignment changes no verdict, including through
+carryover, subtract the mean of the two small-period verdicts
+from the large one. Convolving the three equally likely
+assignments per case gives two-sided $p=0.0000392$.
 
-\paragraph{Can loop order restore agreement?}
-Run the 195 decisions again on 128 new inputs each, with five
-randomly ordered periods. A dedicated period serves all inputs
-per binding in the small panel. It supported 191 reports. Cross
-panel size with two orders. Draw one permutation of bindings per
-block of eight inputs. Visit each binding either once per input
-or once per block, serving all eight. This keeps work and order
-within an input fixed. With all 38 variants, grouping restored
-agreement with the dedicated period 11 times and broke it twice.
-Conditional on the two positions their assignment is a fair flip.
-Under the sharp null that swapping them changes no outcome,
-184 of $2^{13}$ assignments of discordant cases are at least as
-extreme in absolute value ($p=0.02246$).
+\paragraph{Changing loop order at equal work}
+On fresh inputs randomize five periods. A dedicated period
+serves all 128 inputs per required variant. Cross panel size
+with two schedules. Draw one permutation per eight inputs
+and visit each version once per input or once per block.
+With 38 variants, grouping restored agreement with the
+dedicated period eleven times and broke it twice. Conditional
+on the two positions, an exact sign test of the sharp swap
+null gives $p=0.02246$.
 
-On all 579 Sakila reports randomize eight periods on 64
-new inputs, adding a dedicated replicate and two intermediate
-visit lengths. Require 33 votes. With 16 variants, grouping
-restored 90 agreements and broke 12 ($p=6.13\cdot10^{-16}$).
-Disagreement fell from 121 to 43 (Fig.~\ref{fig:context}c).
-Even dedicated runs differed 42 times. Both full schedules
-supported 556 decisions at the job goal. Among 142 five-point
-claims, support through five points rose from 44 to 120.
-The mean agreement interval spans zero on Chinook despite
-the sharp-null result. Opposing effects can cancel.
+Repeat on all 579 Sakila reports with 64 fresh inputs, adding
+a dedicated replicate and two intermediate visit lengths.
+With 16 variants, grouping restored 90 agreements and broke
+12 ($p=6.13\cdot10^{-16}$). Disagreement fell from 121 to
+43. Even dedicated runs differed 42 times. On Chinook the
+mean agreement interval spans zero despite the sharp-null
+result. Opposing effects can cancel.
 
 \begin{figure}[t]
 \centering
@@ -970,26 +931,6 @@ simultaneous coverage across these five comparisons (S42).}
 \label{fig:intervals}
 \end{figure}
 
-\paragraph{Input order}
-Revisit 65 native image proposals. Measure the 13 or 26 original
-confirmation photos before 200 assessment photos, or mix the two
-sets in one permutation. Randomize period positions. Keep version
-order fixed per photo. Take the largest absolute difference in
-vote rates across the two sets over all required conditions.
-Mixing reduced its mean from 9.28 to 6.37 percentage points
-(paired randomization $p=0.0249$, Supplement S32). Both schedules
-retained 52 proposals. Four passed only on each side. Mixing is
-a diagnostic when assessment images already exist.
-
-\paragraph{Input preparation}
-On Polars triples, pairs hit the anchor on 66.8\% of
-confirmation requests after the control, 25.6\% otherwise.
-Freeze alarms and repeat with shared or separate preparation
-in random order on fresh inputs. Against one separate-preparation
-assessment supported reports rose from zero to one ($p=1$).
-The split narrowed to 43.4\% versus 39.6\%. Only 19 timely
-cases chose the same action twice.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fixture.pdf}
@@ -1001,52 +942,98 @@ and teardown for 55,133 Chainer tests, excluding test bodies.}
 \label{fig:pytest}
 \end{figure}
 
-\paragraph{Actual maintenance work}
-In pytest issue 4824~\cite{fixtureissue}, collection slowed
-after a fixture change. Undoing it can skip hooks on passing
-tests. We indexed autouse names (D) and matching factory
-definitions (E) in the 2019 installation. A profile charged
-3.44 seconds to matching factories and 0.40 to autouse lookup.
-On 1,000 unittest classes E met the target on 18 of 20 new
-invocations (Fig.~\ref{fig:pytest}a), preserving names, order
-and 285 test passes. On a mixed collection the pilot missed DE,
-which always met the target.
+\paragraph{Two repairs for a fixture regression}
+In pytest issue 4824~\cite{fixtureissue}, undoing the change
+could skip hooks on passing tests. We indexed autouse names
+(D) and matching factory definitions (E). On 1,000 unittest
+classes E met the target on 18 of 20 fresh runs and retained
+285 test passes. In a mixed collection the pilot missed DE,
+which always met the target (Fig.~\ref{fig:pytest}).
 
-On Chainer 5.2.0, set limits on collection and setup with
-teardown from 16 prior-version runs. Randomize four bindings
-in five blocks. E cut median time from 702.3 to 118.9 seconds
-yet failed all five. Collection exceeded 49.1 seconds. DE
-preserved observed setup behavior and met all deadlines
-five times. Plugins mutating private keys can break the indexes.
+On Chainer 5.2.0 we timed collection and fixture setup
+with teardown, excluding test bodies. We set limits from 16
+prior-version runs and randomized four bindings in five blocks.
+E cut median time from 702.3 to 118.9 seconds yet missed the
+collection limit of 49.1 seconds in every block. DE preserved
+observed setup behavior and met both limits five times.
+Plugins mutating private keys can break the indexes (S24).
 
-In pytest issue 9478~\cite{pathissue}, restoring a global
-method cache preserved 393 test passes but left 128 of 160
-plugin managers alive after garbage collection. A forward
-edit reusing the existing directory map released every manager,
-retained all passes and reduced median collection and test
-time from 1,196 to 369 ms on a 400-test job. It passed on
-two other directory layouts. All require static files. Adding
-a configuration file after the first lookup exposed a stale result.
+\paragraph{When a faster reversal breaks behavior}
+Sun and Kan~\cite{dbstudy} study whether generated tests
+can trigger a reported regression. We start with the supplied
+trigger on all twelve SQLite cases in
+DBRegress~\cite{dbregress}. Switch files or groups of hunks
+between the introducing revision and its parent.
+Ten signaled after the change. Five reversals passed timing,
+including fresh runs. Three reverted only part of the source
+change. All five gave constant rules. Additional
+SQL checks exposed new wrong answers on two, 21 in MIN/MAX
+and eight in LEFT JOIN. We wrote a local guard for each.
+For LEFT JOIN restrict an omitted null check to a row identifier
+of the substituted cursor. This passed 353 checks and met both
+timing limits on 17 of 20 new requests. Switching the key from
+\texttt{INTEGER} to \texttt{INT} removed its advantage (S51,
+S52, S58).
 
-To handle file changes we reused paths and checked existence
-at each lookup. Of 16 downstream packages whose times more
-than doubled in the issue, 13 ran under both versions, five
-received this single edit and four retained it on fresh runs.
-Of 16 matched packages with little historical change, 12 ran
-and none received an edit (S44).
+Both CPython rollback cases in the artifact of
+Si et al.~\cite{scalpel} were executable. On 35 workloads,
+two reduced tarfile patches~\cite{tarpatch} retained timing
+support. Both passed all 28 additional public reads yet omitted
+the fix to a private no-size read (S56). A performance decision
+alone would discard useful code.
 
-\paragraph{Choosing among four upstream edits}
-PROJ issue 3629~\cite{projissue} provides a four-view SQL patch.
-On the 1,234-test C++ suite, upgrading SQLite from 3.40.0 to
-3.41.0 raised the median from 21.4 to 53.1 seconds. The second
-slow launch triggered both alarms. Ranking by lost index searches
-put \texttt{object\_view} first, yet the pilot chose two other
-views. In confirmation this pair met the job target 13 times
-but a 9.85-second limit on operation tests only nine times.
-Ten were required. We abstained. In 20 further blocks with
-all 16 subpatches it met all limits 12 times, against zero for
-either part alone. Its proposed simplification still lacked
-support. The full patch passed 19 times (Supplement S43).
+\studyQ{4}{What can survive execution history?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{selection.pdf}
+\caption{A constructed worst case for 11 of 13, not a measured
+failure rate. (a) Filled squares count hits in each possible
+order, sorted separately. The dashed line marks eleven. At
+282 basis points (bp) the observed count passes but the two
+orders together lack a strict majority. (b) Group paths by the
+number of times the higher score was drawn. At most the green
+counts fail for one fixed radius. Searching 715 radii attains
+the orange counts (S64).}
+\label{fig:selection}
+\end{figure*}
+
+\paragraph{From alarm to reassessment}
+Apply Section~\ref{sec:serial} on a new pass over the native
+pipelines. On the 120 mixtures, two consecutive highs signaled
+early 25 times. Paired monitoring never did. On 20 unchanged
+controls the counts were five and zero. The cost was 5,884
+versus 2,955 monitoring executions on mixtures and a median
+delay of eight rather than two inputs.
+
+Of 115 timely paired alarms, 72 received proposals. The order
+test retained 49 rules. Every one had support separately in
+both orders on 200 fresh BSDS500 images. Restricting the alarm
+to uninterrupted runs lost three. Keeping the paired alarm
+and using the independent-sample thresholds instead gave 59.
+That comparison lacks the joint guarantee.
+
+On 100 larger DIV2K images~\cite{div2k} none held at the same
+absolute limits. Scaling the limits per pixel restored 45,
+including all seven conditional decisions. Fixed retained 42
+on BSDS and 38 on DIV2K. Switch matched every reported action
+on all eight deadline choices. Thirty-six rules qualified for
+the additional opposite-order assertion at nominal limits.
+All held on both panels. These are later reassessments. We
+cannot observe the missing orders at the original histories.
+
+\paragraph{After choosing the limits}
+Fig.~\ref{fig:selection} illustrates the risk of searching
+without adjustment. Applying the calibrated search to the
+same 49 reports gave 43 positive ranges. Of these, 40 held
+through their exact endpoints on BSDS and 31 on scaled DIV2K.
+At five points we retained 37 on BSDS, against 16 dividing the
+remaining error budget across 2,000 points. Asking only about
+five points supported 41 but lost eight original decisions
+and added one. A later extension lets a pilot prioritize
+one point while preserving all previous widths (S67).
+At five points it raised 37 to 39 yet cost one replication
+at the new endpoint on DIV2K. The bound protects timing
+claims about the experiment, not transfer to larger inputs.
 \section{Related work}
 \paragraph{Detection and localization}
 Change-point detection locates regressions in build
@@ -1068,9 +1055,11 @@ in configurable systems~\cite{episodes}. Prior work locates
 inefficient code~\cite{holmes}, verifies loop repairs with
 invariants~\cite{looprepair}, optimizes interacting functions
 \cite{peacerepair} and checks recovery after intervention~\cite{reme}.
-GSO~\cite{gso} and SWE-Perf~\cite{sweperf}
-test speed alongside behavior. We need their candidates to be
-separable to ask which parts to keep. Chen and Li~\cite{aspire}
+GSO~\cite{gso}, SWE-Perf~\cite{sweperf} and
+PerfBench~\cite{perfbench} test speed alongside behavior.
+PerfR~\cite{perfr} checks each rewrite against both the current
+version and a baseline. We ask when a successful repair has
+unnecessary parts. Chen and Li~\cite{aspire}
 study when performance aspirations should enter the search.
 CoTune~\cite{cotune} co-evolves an auxiliary requirement to
 guide tuning. Our pilot uses the starting target, then fixes
@@ -1112,10 +1101,17 @@ with a different access model.
 \paragraph{Measurement}
 Prior work studies uncertainty~\cite{robust}, replay~\cite{imperf},
 replication~\cite{kalibera13}, pairing~\cite{duetfull} and test
-quality~\cite{smelly}. Jangali et al.~\cite{batchbench} group
-microbenchmarks to reduce overhead. We fix work and order
-within a request, randomize loop nesting and measure agreement
-on a repair.
+quality~\cite{smelly}. Grouping can reduce
+overhead~\cite{batchbench}. We measure changes in decisions
+under grouping at equal work. Design-based time-series
+experiments~\cite{timeorders,designtime} allow carryover.
+We use their treatment of realized histories and count false
+majorities with a common assignment bit per request. Uniform
+quantile estimation~\cite{howquantile} assumes a fixed sampling
+law. Adaptive threshold splits~\cite{robustsample,advsplit}
+explain why sequential selection can fail. Our finite example
+identifies exactly how many thresholds suffice to attain the
+entire error tail for paired votes.
 
 \section{Limitations and reproducibility}
 \paragraph{Selection}
@@ -1130,8 +1126,10 @@ A timeout can guard against hangs. Its presence does not
 establish demand for our rules or numerical ranges.
 
 \paragraph{Evidence}
-Drift, contention and changing which variants run
-together can violate the matched-row assumptions. A finite
+Execution history can invalidate iid assumptions.
+The order guarantee instead relies on concealed randomization
+and the pre-change vote bound. An exposed order or systematic
+slot differences tied to version labels can break them. A finite
 assessment can disagree by chance. The crossover tests
 concern sharp assignment nulls on fixed jobs. Other comparisons
 are descriptive. Choosing among procedures after inspecting
@@ -1152,10 +1150,12 @@ A job can recover while a stage remains slow. The decision
 to roll back that stage depends on whose deadlines apply.
 For two edits we can check the alternatives in one experiment
 and report exactly which deadlines call for the second edit.
-On small releases a single switch often suffices. Larger
-comparisons also change the measurement environment. Before
-keeping a repair, check it under the execution schedule in
-which it will run.\label{end:body}
+A single switch often suffices.
+If earlier executions can influence later ones, randomizing
+the next comparison still supports decisions about the
+measured states. New workloads and untested behavior require
+fresh evidence.\label{end:body}
+\IEEEtriggeratref{61}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

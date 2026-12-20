@@ -36,12 +36,12 @@ def check(browser, folder, width, preview):
 
     page.route("**/*", respond)
     page.goto(url + "index.html", wait_until="load")
-    assert page.locator("article").count() == 9
-    assert page.locator("img").count() == 8
+    assert page.locator("article").count() == 10
+    assert page.locator("img").count() == 9
     assert page.evaluate("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    assert page.locator(".panel .scroll").evaluate("e=>e.scrollWidth <= e.clientWidth")
-    assert page.locator("a[download]").count() == 33
+    assert page.locator("#fig4 .panel .scroll").evaluate("e=>e.scrollWidth <= e.clientWidth")
+    assert page.locator("a[download]").count() == 38
     for href in page.locator("a").evaluate_all("a=>a.map(e=>e.getAttribute('href'))"):
         if href.startswith("#"):
             assert page.locator(href).count() == 1
@@ -84,10 +84,51 @@ def check(browser, folder, width, preview):
     page.locator('button[data-radius="500"]').click()
     assert page.locator("#values td").all_inner_texts()[:3] == ["107", "115", "137"]
     if preview:
-        page.locator(".panel").screenshot(path=preview / f"control-{width}.png")
+        page.locator("#fig4 .panel").screenshot(path=preview / f"control-{width}.png")
     with page.expect_download() as pending:
         page.locator('a[href="charts/f4b_radius.csv"]').click()
     assert pending.value.suggested_filename == "f4b_radius.csv"
+    page.locator('a[href="#fig9"]').click()
+    assert page.locator("#seen").text_content() == "11 / 13"
+    assert page.locator("#unseen").text_content() == "2 / 13"
+    assert page.locator("#judgment.wrong").count() == 1
+    page.locator("#level").press("ArrowLeft")
+    assert page.locator("#both").text_content() == "16 / 26"
+    assert not page.locator("#judgment.wrong").count()
+    page.locator("#largest").click()
+    assert page.locator("#level").input_value() == "282"
+    page.locator("#faces button").first.click()
+    assert page.locator("#faces button").first.get_attribute("aria-pressed") == "false"
+    assert page.locator("#largest").is_disabled()
+    page.locator("#startover").click()
+    assert page.locator("#level").input_value() == "282"
+    if width > 600:
+        with (folder / "charts/f9b_levels.csv").open() as f:
+            pairs = [[int(r["observed"]), int(r["opposite"])] for r in csv.DictReader(f)]
+        assert page.evaluate(
+            """rows=>rows.every(([s,t],j)=>{
+           const [a,b]=scoreBranch(branch(baseline),j);
+           return a===s&&b===t;
+         })""",
+            pairs,
+        )
+        assert (
+            page.evaluate("""()=>{
+          let errors=0;
+          for(let i=0;i<8192;i++){
+            const draws=i.toString(2).padStart(13,"0").split("").map(Number);
+            const p=branch(draws), top=lastSupported(p);
+            const [s,t]=scoreBranch(p,Math.max(0,top));
+            const missed=top>=0&&s>=11&&s+t<=13;
+            if(missed!==(draws.reduce((a,b)=>a+b,0)>=9))return -1;
+            errors+=Number(missed);
+          }
+          return errors;
+        }""")
+            == 1093
+        )
+    if preview:
+        page.locator("#path-panel").screenshot(path=preview / f"branch-{width}.png")
     assert not errors, errors
     page.close()
 
@@ -115,4 +156,4 @@ if __name__ == "__main__":
         for width in (1200, 375):
             check(browser, root, width, args.preview)
         browser.close()
-        print("Verified 8 SVGs, 33 file links, keyboard and all 18,009 cells at 2,001 radii.")
+        print("Verified 9 SVGs, 38 links, keyboard, 2,001 radii and 8,192 paths.")

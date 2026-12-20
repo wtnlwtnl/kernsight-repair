@@ -91,7 +91,7 @@ def prepare(where, verify, output):
                     compress_type=ZIP_DEFLATED,
                     compresslevel=9,
                 )
-    print(f"{output.name} has {len(names)} files. All ten printed inputs match editable.zip.")
+    print(f"{output.name} has {len(names)} files. All {len(PRINT)} printed inputs match editable.zip.")
 
 
 if __name__ == "__main__":

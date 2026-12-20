@@ -46,6 +46,16 @@ tbody tr:hover{background:#e5f1f0} .panel table{margin-bottom:0} footer{font-siz
 .controls button{padding:.23rem}
 nav a{font-size:.8rem;padding:.36em .48em}
 }
+#faces{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:1rem}
+#faces button{padding:.33rem .49rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+#faces button[aria-pressed=true]{color:white;background:var(--green)}
+#tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.48rem;margin:1rem 0}
+#tallies div{background:white;padding:.5rem .75rem;display:flex;gap:.3rem;align-items:center;justify-content:space-between}
+#tallies span{font-size:.82rem;color:var(--quiet)}
+#tallies strong{font-size:1.06rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#judgment{font-weight:bold;color:var(--green)}
+#judgment.wrong{color:var(--red)}
+#largest:disabled{opacity:.54;cursor:auto}
 @media print{nav,.files,button,input{display:none}header{background:white;color:var(--text);border:none;padding:.3rem 0}header p,.eyebrow{color:var(--quiet)}html{font-size:11pt}.wrap{padding:0}.layout{display:block}article{padding:.8rem 0;break-inside:avoid}figure{max-width:95%;margin:auto}.layout figure{max-width:72%}.panel{margin:.5rem 0}.scroll{overflow:visible}}
 </style>
 </head>
@@ -89,6 +99,84 @@ function update(){
 slider.addEventListener("input",update);
 document.querySelectorAll("[data-radius]").forEach(b=>b.addEventListener("click",function(){slider.value=this.dataset.radius;update()}));
 update();
+const baseline=[1,0,1,0,1,1,0,1,1,1,0,1,1];
+const current=baseline.slice();
+const el=id=>document.getElementById(id);
+function choose(n,k){
+ if(k<0||k>n)return 0;
+ let v=1;
+ for(let i=1;i<=k;i++)v=v*(n-i+1)/i;
+ return v;
+}
+function branch(draws){
+ let lo=0,hi=714,d=9,yes=2;
+ return draws.map((high,i)=>{
+  const rem=13-i;
+  if(lo>hi||rem<d)return [-1,-1];
+  if(!d){
+   const x=yes>0?hi:-1;
+   if(yes>0)yes--;
+   return [x,x];
+  }
+  let x,y;
+  if(yes>0){
+   y=lo+choose(rem-1,d)-1;
+   x=hi;
+   if(high)lo=y+1;
+   else {hi=y; yes--}
+  }else{
+   y=lo-1;
+   x=lo+choose(rem-1,d-1)-1;
+   if(high)hi=x;
+   else lo=x+1;
+  }
+  if(high)d--;
+  return high?[x,y]:[y,x];
+ });
+}
+function lastSupported(pairs){
+ return pairs.map(row=>row[0]).sort((a,b)=>b-a)[10];
+}
+function scoreBranch(pairs,level){
+ const count=i=>pairs.reduce((s,r)=>s+Number(r[i]>=level),0);
+ return [count(0),count(1)];
+}
+function showSelection(jump=false){
+ const pairs=branch(current),top=lastSupported(pairs);
+ if(jump)el("level").value=Math.max(0,top);
+ const j=Number(el("level").value), [s,t]=scoreBranch(pairs,j);
+ el("point").textContent="± "+(j/100).toFixed(2)+" 个百分点";
+ el("level").setAttribute("aria-valuetext",el("point").textContent);
+ el("seen").textContent=s+" / 13";
+ el("unseen").textContent=t+" / 13";
+ el("both").textContent=(s+t)+" / 26";
+ el("largest").disabled=top<0;
+ const best=top<0?"没有能通过的半径。":"最大能通过的半径是 "+top+" 个基点。";
+ const wrong=s>=11&&s+t<=13;
+ const detail=s<11?"实际顺序达标不足 11 次，方法会保留意见。":
+  wrong?"实际顺序通过，但合计未过半，判断错误。":"实际顺序通过，合计也超过一半。";
+ el("judgment").textContent=best+" 当前半径为 "+j+" 个基点。"+detail;
+ el("judgment").classList.toggle("wrong",wrong);
+ Array.from(el("faces").children).forEach((b,i)=>{
+  const side=current[i]?"高":"低";
+  b.setAttribute("aria-pressed",String(!!current[i]));
+  b.setAttribute("aria-label","第 "+(i+1)+" 次，当前是"+side+"，切换到"+(current[i]?"低":"高"));
+  b.textContent=(i+1)+" "+side;
+ });
+}
+current.forEach((v,i)=>{
+ const b=document.createElement("button");
+ b.type="button";
+ b.addEventListener("click",()=>{current[i]=1-current[i]; showSelection(true)});
+ el("faces").appendChild(b);
+});
+el("largest").addEventListener("click",()=>showSelection(true));
+el("startover").addEventListener("click",()=>{
+ baseline.forEach((v,i)=>{current[i]=v});
+ showSelection(true);
+});
+el("level").addEventListener("input",()=>showSelection());
+showSelection(true);
 </script>
 </body>
 </html>

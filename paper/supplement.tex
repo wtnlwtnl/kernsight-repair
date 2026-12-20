@@ -45,7 +45,7 @@ pdfauthor={},pdfsubject={Proofs, sensitivity analyses and replication details}}
 \newcommand{\Bin}{\operatorname{Bin}}
 \makeatletter
 \let\readrows\@@input
-\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\vspace{2.3pt}{\@dottedtocline{1}{0em}{2.45em}{#1}{#2}}\fi}
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\vspace{1.75pt}{\@dottedtocline{1}{0em}{2.45em}{#1}{#2}}\fi}
 \makeatother
 \raggedbottom
 \begin{document}
@@ -56,19 +56,12 @@ pdfauthor={},pdfsubject={Proofs, sensitivity analyses and replication details}}
 \medskip
 {\color{ink}\hrule height 1pt}
 \medskip
-A repair can satisfy the job target while an individual step still runs too
-slowly. Use this guide to trace a decision, compare alternatives or audit a
-particular experiment. Each section ends with the relevant artifact paths.
-
-\medskip
-{\sffamily\small
-\key{Decision and proof}\quad S1--S9 give examples, cost bounds and error calculations.\\[2pt]
-\key{Alternatives}\quad S10--S19 separate changes to the rule, alarm and search.\\[2pt]
-\key{Measurement}\quad S20--S34 examine scheduling, behavior and replication.\\[2pt]
-\key{Transfer}\quad From S35 onward, check the application assumptions and real cases.\par}
+Start with S1 for a worked example. For evidence on a real
+change see S51, S52 and S58. To follow a single error bound
+from the first alarm to the final report, see S48, S59 and S61.
 \medskip
 {\color{rulegrey}\hrule height 0.6pt}
-\begingroup\setlength{\parskip}{0pt}\sffamily\fontsize{9.35}{11.55}\selectfont\color{ink}
+\begingroup\setlength{\parskip}{0pt}\sffamily\fontsize{9.1}{10.6}\selectfont\color{ink}
 \setlength{\columnsep}{18pt}\setlength{\multicolsep}{8pt}
 \begin{multicols}{2}
 \makeatletter\renewcommand{\@tocrmarg}{1.5em}\renewcommand{\@pnumwidth}{1.35em}
@@ -2243,12 +2236,17 @@ rises in latency we instead replay cost increases from prefix
 17 onward. BIPeC, Otava and two highs at 25\% and 5\% fire
 early 0, 715, 95 and 269 times. They fire within the final
 12 observations 1,035, 2,961, 1,260 and 2,065 times. Respective
-median lags there are 10, 0, 1 and 1. The lower floor favors
-agreement with triage. There are no repair outcomes.
+median lags there are 10, 0, 1 and 1.
+\key{Sensitivity to the grid.} With PELT stride one, 2,046 confirmed
+and 387 dismissed alerts have an exact split. Then halving the
+penalty to five raises these counts to 2,675 and 2,051. Timely
+first alarms increase to 1,314 and 2,706, with median lags nine
+and five. There are 71 early alarms at penalty five.
 
-\source{\path{docs/mongo.md}, \path{results/mongo/} and
-\path{scripts/mongo_study.py}. Other summaries include exact splits,
-revision-level votes and field and project strata.}
+\source{\path{docs/mongo.md} and \path{docs/bipec-grid.md}. The
+same two changes raise supported rules from 133 to 181 and 192
+on Repeat, from 111 to 154 and 164 on One call, and from 24 to
+37 and 36 on the index stream (S17).}
 
 \pg{How much is due to assignment order?}
 \key{A finite contrast.} In the physical image experiment, swapping two
@@ -2480,5 +2478,1232 @@ all workflows or all successful launches.
 \source{\path{docs/headroom.md}, \path{results/headroom/} and
 \path{scripts/headroom_study.py}. GHARuns and workflow history
 versions and licences are given in \path{NOTICE.md}.}
+
+\pg{The cost of an early stop}
+An early alarm can use up the only chance to test an intervention.
+Can requiring unusual ranks before stopping recover useful
+repairs? Keep the magnitude check of S17 for the last two
+observations on one channel. Additionally require the last
+three raw durations to exceed every earlier one, or the last
+four to exceed the second largest earlier one. Start the windows
+after 16 warm requests. Include the total as a fourth channel.
+On Sakila there are seven channels. Use only the four-reading
+pattern there.
+
+\key{Unchanged reference.} Suppose the first 40 durations in
+each channel are exchangeable. Under continuous ranks track
+the ages of the five largest times seen, with zero indicating
+any time older than four requests. Insert observation $t$ at
+each of $t$ equally likely ranks. Discard a branch when ranks
+one to three hold the last three observations or ranks one to
+five contain the last four. Summing over 369 surviving states
+at 40 gives a crossing probability of 0.011466 rounded up,
+before applying the magnitude check. The union bound over four
+channels is below 4.59\%. Strict comparisons also handle ties
+by containment after independent random tie breaking. This
+addresses one monitoring period, before any repair claim.
+
+\panel{early-stops}{(a) Three independent stages with stationary
+Gaussian autoregressive log times of standard deviation 0.4.
+At each setting we simulate 20,000 jobs. Four uses four readings
+above the fixed warm maximum plus the magnitude check.
+(b) First-alarm replay on the records of S17.}
+
+On the three routine groups, every gain recovers an early stop
+and every loss comes from silence. Four with a fixed reference
+gives 164, 184 and 150 supported rules. The rank alarm fires on
+6 of 56 unchanged releases in each repetition. The calculations
+in (a) show why temporal dependence matters.
+
+\key{Live trial.} On each of 120 new SQLite inputs, make three
+fresh stores and drop two indexes. Balance all six orders across
+seeds. Two highs, three highs and rank respectively stop early
+24, 8 and 3 times. A complete rule and a successful disposable
+check occur 96, 110 and 116 times, without independent timing
+assessment. Conditional on the third method's positions, exact
+swap tests give Holm-adjusted $p=0.017$, $0.00018$ and $0.183$
+for three versus two, rank versus two and rank versus three.
+
+\source{\path{docs/rank-alarm.md}, \path{results/rank/} and \path{results/rank-live/}.
+For related run charts see
+\href{https://doi.org/10.1007/s13370-025-01292-y}{Human et al.}}
+
+\pg{One budget for the alarm and the report}
+Can we bound the probability of either an early first alarm
+or a later report with any false timing claim? Retain the old
+version $Y$. For each monitored input, execute it and the live
+version $X$ in a fresh fair random order. With warm stage medians
+$b_j$, let
+\[
+E(z)=\max\left\{\frac{\sum_j z_j}{1.25\sum_j b_j},
+\ \max_j\frac{z_j}{1.5 b_j}\right\}.
+\]
+Vote one when $E(X)>\max\{1,E(Y)\}$. Suppose the first $m$
+requests are unchanged, with $m$ fixed but unknown. In these
+rows assume that given the past, the joint law of the two slots
+does not depend on their assignment. At most one orientation
+can give a one.
+The conditional chance of a one is thus at most a half.
+The first slot may always be slower. A cache tied to a label
+could break this assumption even with identical programs.
+
+\key{Unfinished runs.} Signal on eight consecutive ones within
+24 requests. On fair bits let $g(m,p)$ be the probability of
+no signal after $m$ requests and $p$ trailing ones.
+Start at $g(0,0)=1$. Move half of each mass to zero and
+half to $p+1$, removing mass at eight. Put $F(m)=1-\sum_p g(m,p)$.
+Let $r(t)$ be a nonincreasing bound on the conditional probability
+of a false timing report following a timely alarm at $t$, zero
+beyond 24. Then the joint error probability is at most
+\[
+ R(m)=F(m)+\sum_{p=0}^{7}g(m,p)\,r(m+8-p).
+\]
+Indeed, charge one for a crossing by $m$ and otherwise charge
+the earliest possible later crossing by appending ones. This
+cost increases weakly in each initial bit. Fair bits dominate
+by coupling each conditional draw to a fair draw using the same
+uniform variable.
+
+\panel{error-budget}{(a) Two individual 5\% limits can exceed
+the combined target. More than 16 unchanged rows leave fewer
+than eight new ones. (b) The coupled design uses the larger
+fair binomial tail of its two tests at $t$. It requires the same
+fresh-row assumption as the main paper.}
+
+The alarm alone crosses on 3.50\% of fair 24-bit paths. Seven
+ones would give 7.32\%. After surviving eight fair bits, a change
+to independent 80\% votes yields only a 35.3\% chance of detection
+in twelve more requests.
+
+\source{\path{docs/shadow.md} derives the constant, prefix and
+full-horizon comparisons. \path{scripts/shadow_proof.py} checks
+the power optimum for equal weights over alarm times and action
+sizes. The maximum joint bound is $52291/1048576$.}
+
+\pg{When one request affects the next}
+Consider a dense confirmation schedule fixed by the pilot. The target
+is the average marginal probability of a vote over positions on
+this schedule. Let $X$ and $Y$ count votes on its odd and even
+positions. Require mutual independence within each parity, allowing
+arbitrary dependence between them. For example, each request may
+depend on its own and the preceding independent random ordering.
+Longer carryover may violate the model.
+
+\key{Upper certificate.}
+Fix a witness condition at the first false level of the fixed sequence. Its expected total
+is at most $n/2$. For $l$ independent bits of total mean at most $z$,
+the chance of $t$ votes or more is bounded by the corresponding
+$\Bin(l,z/l)$ tail if $t-1\ge z$
+(\href{https://doi.org/10.1214/aoms/1177728178}{Hoeffding, 1956}).
+Thus independent rows alone allow the main cutoffs even at unequal
+probabilities. Under parity independence, enlarge the two means to
+$x$ and $n/2-x$. Cover the possible $x$ by intervals $[L,R]$.
+For any integer $u$,
+\[
+\Pr(X+Y\ge k) \le \Pr(X\ge u)+\Pr(Y\ge k+1-u).
+\]
+Use mean bounds $R$ and $n/2-L$ and a separate split $u$ per
+interval in the proof. The test uses only $k$.
+
+\panel{carryover}{Thirteen votes under a false claim. (a) Both
+marginals are fair binomial counts. Three dark cells give
+$10/128$ probability of at least eleven votes. (b) Seven rational
+intervals cover all mean allocations for twelve votes.}
+
+\key{Why the cutoffs cannot be reduced.} For this parity model the smallest valid
+total-count cutoffs at $n=13,16,26$ are $12,14,21$. The upper
+certificates give false-report probabilities at most 4.604\%, 4.518\% and 4.430\%.
+At one fewer vote, coupling binomial counts gives
+$5/64$, $9/128$ and $235/4096$, respectively. Given the counts,
+choose positions uniformly within each parity. Each group now
+has independent fair bits. For 13 rows, six independent fair
+bits, each used twice in adjacent positions, and one fresh bit
+also reach eleven with probability $1/16$.
+
+\key{Replays.} Across the 2,264 trials of S39, stricter cutoffs
+remove 11 of 15 unsupported and 134 of 648 supported complete
+reports. This leaves 514 supported versus 420 fixed. On 288
+two-candidate pipelines both procedures fall from 19 to 16.
+
+\source{\path{scripts/carryover_study.py} checks all rational masses
+and certificates. See \path{docs/carryover.md} for assumptions and
+\href{https://doi.org/10.1137/1126086}{Makarov (1982)} for count coupling.}
+
+\pg{Four more decisions under one risk limit}
+Repeat all 448 combinations of historical routines on new inputs.
+The live and retained versions run on each of 9,013 matched inputs
+in a fresh fair order. After monitoring, measure all seven bindings
+on 52 new inputs per release. Reserve the first three for the pilot
+and the final twenty for assessment. No recorded output disagreed.
+The protocol of S48 covers the early alarm and all timing assertions,
+conditional on its assumptions. It does not bound how many true
+opportunities the system misses.
+
+\key{The 336 mixtures.}
+Lag is the median number of changed requests through a timely
+alarm. Pilot counts successful nominations. The last
+two columns count complete rules issued and supported, respectively.
+All five schedules in the middle block see the same first alarms
+and nominations. The last of the five spends 5\% again after
+a timely alarm. It lacks the joint guarantee.
+
+\tab{7pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Procedure & Early & Silent & Timely & Lag & Pilot & Issued & Held\\
+\midrule
+Two highs        &79&2 &255&2&237&149&148\\
+Three highs      &38&4 &294&3&270&170&167\\
+Rank             &12&30&294&3&271&163&160\\
+Bayesian         &38&34&264&1&237&139&137\\
+\midrule
+Full horizon     &0&58&278&8&252&135&133\\
+Prefix           &0&58&278&8&252&146&143\\
+Best constant    &0&58&278&8&252&148&145\\
+\textbf{Coupled} &0&58&278&8&252&152&\textbf{149}\\
+Separate 5\%     &0&58&278&8&252&153&150\\
+\midrule
+Nine in a row    &0&68&268&9&244&139&136\\
+Mixture bet      &0&77&259&10&234&134&131\\
+Two paired votes &97&1&238&2&221&141&138\\
+\bottomrule
+\end{tabular}\fin
+
+\key{Where the gains occur.}
+The four gains over the best constant policy were two-edit proposals
+at times 12--16. All four passed with 10 of 13. At 11 of 14 two
+retained only the anchor and two lost it. Coupling lost none
+against the constant and one late singleton against separate 5\%
+tests. Of the 149 supported rules, 141 retained support through
+the full reported radius. Fixed repairs gave 113 and the single
+switch 149 supported rules, with five unique to either adaptive method.
+
+\key{Localization.}
+The two-row projection ranked a reversed change first in 277 of
+278 timely alarms. Ranking by the median of the last eight paired
+differences, each divided by the job deficit, achieved 278 of 278.
+No extra repair passed. All 36 gains over fixed actions arose among
+the 168 mixtures containing two reversals.
+
+\key{Cost and controls.}
+On mixtures the coupled procedure read 11,260 monitoring and
+19,750 decision jobs versus 3,546 and 20,214 for three highs.
+It missed 58 mixtures but never signaled in 56 unchanged or
+56 all-forward controls. Three highs signaled on 12 unchanged
+controls. No control received a nomination.
+
+\source{\path{docs/shadow.md} lists per-procedure comparisons.
+\path{scripts/shadow_study.py} replays the full record. Only
+1,239 of 2,733 initial unchanged pairs on mixtures could vote
+one under either assignment with fixed slot measurements.}
+
+\pg{Reversing a real SQLite change}
+\href{https://doi.org/10.5281/zenodo.23765623}{Kan's DBRegress archive}
+provides the parent, introducing commit, later revision, benchmark
+driver and negative control for 22 executable regressions selected
+from 668 families. We take all 12 SQLite cases, verifying first
+parents in Fossil. The commits date to 2010--2023. We know the
+triggers, unlike the generators in
+\href{https://arxiv.org/abs/2611.36905v1}{Sun and Kan}.
+Selection cannot use the later revision.
+
+\key{What can be switched?}
+Restore individual changed engine files in path order.
+If only one changed, use three-context-line diff groups instead.
+Partition the list into at most three contiguous groups of similar
+size, with larger groups first. Try every combination and reduce
+the number of groups on a failed compilation. With GCC and the
+original build systems, 62 of 72 attempted builds succeeded.
+Eight changes had multiple units but only three retained more
+than one group.
+
+\panel{db-history}{The alarm column counts post-change requests
+through the first signal. Bars show valid hits and ticks mark
+requirements. Bold cases passed both timing phases. Ratio divides
+installed by proposed job time on each assessment pair, then takes the
+median. Kept indicates whether a confirmed, supported reversal leaves
+a non-comment change in the selected source.}
+
+\key{Replay.}
+Run each workload in its own process. A request sums the two
+driver times. Both are protected at the anchor. Monitor 23
+parent and 12 installed requests. Use file order for ties and
+test source subsets on three new requests. Keep every
+confirmation opportunity and collect 20 more requests even
+without a decision. All 5,536 driver invocations completed.
+Every measured response matched the installed checksums
+or aggregates. A shared-parent stream signaled once without
+a change.
+
+Ten cases signaled after the switch. Nine received a nomination.
+All five supported rules were constant singletons. Three were
+partial by source units. The insert case retained only comments.
+Join order restored the second half of twelve diff groups in
+\texttt{where.c}. MIN/MAX restored \texttt{select.c} while leaving
+\texttt{where.c}. Both require stronger checks (S52). Repetition
+of two benchmarks per incident cannot establish performance on
+other inputs.
+
+\source{\path{docs/dbregress.md}, \path{results/dbregress/}, and
+\path{scripts/dbregress_decisions.py}. Ratios do not include database
+setup, compilation, or the cost of restarting the application.}
+
+\pg{Two fast reversals change SQL answers}
+We ran the same optimized binaries on a further set of deterministic
+queries, using an independent integer and null oracle. Include
+132 checks per case on ten cases, 16 insert checks and no new
+queries for the size-hint driver. We knew the five timing results
+and consulted changed tests in designing these checks. Of 5,968
+case--query--version executions, 385 disagreed. Many differences
+pre-date the proposed edit or repeat across layouts. A veto requires
+a wrong answer on a check that the installed version passed.
+
+\tab{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+ & & \multicolumn{3}{c}{Differences from oracle} & Changed upstream \\
+\cmidrule(lr){3-5}
+Timing success & Checks & Installed & Reversal & New & test files \\
+\midrule
+Join order &132&12&12&0& Changed coverage\\
+ORDER BY LIMIT &132&0&0&0& Preserved\\
+MIN/MAX &132&8&29&21& None\\
+LEFT JOIN &132&0&8&8& Two failed checks\\
+In-memory insert &16&0&0&0& None\\
+\bottomrule
+\end{tabular*}
+\fin
+
+\key{A partial reversal breaks a pair of changes.}
+The timing-supported version restores the old code generator
+while keeping a new query planner. It can exit a search after the
+first key group. Both rows qualify below. The proposal gives 2.
+The installed version, both other reversals, the parent and the
+later version all give 1.
+
+{\small\color{ink}
+\begin{verbatim}
+CREATE TABLE f(g INT,v INT);
+INSERT INTO f VALUES(1,2),(2,1);
+CREATE INDEX i ON f(g,v);
+SELECT min(v) FROM f WHERE g IN (1,2);
+\end{verbatim}
+}
+
+\key{A complete reversal loses a fix.}
+The single right row has $z=1$, so it cannot match. The left
+join supplies a null and the filter retains that row, giving 1.
+The proposal and parent give NULL. The installed version and
+later revision give 1. For both examples we also checked row
+counts with separate probes for each answer.
+
+{\small\color{ink}
+\begin{verbatim}
+CREATE TABLE t(g INT); INSERT INTO t VALUES(1);
+CREATE TABLE u(s INT); INSERT INTO u VALUES(1);
+SELECT (SELECT 1 FROM u LEFT JOIN (SELECT t.g AS z FROM u) q
+        ON z=3 WHERE z IS NULL) FROM t;
+\end{verbatim}
+}
+
+\key{Separate upstream tests.}
+We used each changed test file from the introducing version
+for every binding, checking the names and order of passes.
+On join order, one allocation test ran 46 fewer named steps.
+For LEFT JOIN the reversal failed two assertions in
+\texttt{join2.test}. Only ORDER BY LIMIT passed both kinds of
+checks. It retains no part of the selected engine change.
+
+\source{\path{docs/sql-behavior.md} and \path{scripts/dbregress_examples.py}.
+The examples were simplified after observing the failures. The
+additional probes carry no separate timing evidence.}
+
+\pg{Can the monitoring code repair itself?}
+Consider a diagnostic job over telemetry. It ranks suspect metrics
+(A), tests 1,001 weight vectors (B), then scores lagged features
+(C). We optimized these stages with indexed time windows and
+batched validation. Across 16 randomized pairs per kernel,
+median ratios of original to optimized CPU times were 3.90,
+41.33 and 2.05. An end-to-end comparison from the same alerts on
+AMTrace-v2 Complex yielded identical bytes across eight CSV files
+(99,976 rows). This says nothing about diagnostic accuracy.
+
+\key{Controlled releases.} Start with all three optimizations.
+Turn off each subset. Monitor the time for a complete update on
+eight validation alerts and eight test alerts. Selection uses
+validation data only. Shuffle alerts into 672 disjoint batches,
+retaining order within each split. Use 23 prior and 12 deployed
+requests, with 16 for calibration. Run the pilot and confirmation
+on new requests. We can only select one or two edits. Include all
+three in assessment to check the effect of this cap.
+
+\panel{self-updates}{Two of eight deployments. (a) Start with no
+optimization. An edge restores one fast path. Each node gives
+enabled paths, median job time and all-stage hits. Only the triple
+passes. (b) With B already fast, compare A and AC on the same
+20 fresh requests. A smaller job time does not guarantee that C
+fits its own budget.}
+
+\key{A diagnosis need not yield a repair.}
+All 3,184 controlled jobs had matching output digests within
+each input. All seven changes triggered an alarm. The unchanged
+job stayed silent. Taking as many ranked stages as actually
+changed, all twelve changed positions were recovered. Six
+changes had a nomination, five passed the all-stage goal and
+only three of these had support after assessment. Just two
+constant rules retained support on all eight deadline choices.
+
+In (b), A alone met the all-stage target on 18 of 26 confirmation
+requests, exactly enough. On assessment it met the job goal
+19 times but the all-stage goal only seven times. Median cost
+of C was 134 ms. The pair had at least 13 votes on every
+all-stage obligation. We kept the original failure.
+
+\source{\path{docs/legacy-speed.md} and \path{docs/self-study.md}
+describe the two experiments. \path{results/self/} records sampled
+inputs by digest and includes skipped alerts.}
+
+\pg{A downstream switch fails to replicate}
+Take only the two packages in S44 where the pilot proposed
+both edits P and V. Neither passed confirmation. The last
+20 keyrings-alt blocks suggested a hypothesis. P hit the job
+target 11 times but hit with execution protected only nine times.
+PV hit 17 times on both. Freeze the same rule on both packages.
+Keep P alone unless execution has a deadline. When it does,
+require PV to hit and P and V each to miss.
+
+\key{New experiment.} Measure 320 blocks on each package.
+Randomize package order and the order of four separate pytest
+invocations within each. Keep the initial limits fixed. The first
+160 blocks require 93 votes per condition, the next 160 require
+81. With iid rows a fair vote reaches 93 with probability 0.02388,
+allowing for two packages. Measure 16 prior-version runs per
+package before each half for a separate check. All 2,624
+invocations completed and passed the original outcome checks.
+
+\panel{downstream}{Each package has 320 fresh blocks. Vertical
+dashes separate the two panels. (a) Time includes collection
+and execution. Bars show local medians over 40 blocks.
+(b) Two of the conditions required by the proposed switch.}
+
+\tab{7pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Package & Panel & P total & P collection & P execution & PV both & Need\\
+\midrule
+flake8-import-order & Confirm &64&64&56&37&93\\
+ & Assess &59&59&58&57&81\\
+keyrings-alt & Confirm &16&16&3&33&93\\
+ & Assess &38&38&6&54&81\\
+\bottomrule
+\end{tabular}\fin
+
+\key{Neither rule passed.} On keyrings-alt, changing to limits
+of 1.5 times the local prior medians increased the PV counts to
+113 and 115. A constant PV rule then passed, including subset
+misses. The switch still failed. Installed time had lag-one
+correlation 0.49--0.63 across the four panels. The shared CPU
+group was frequently throttled. Even a large number of process
+restarts may not deliver independent rows.
+
+\source{\path{docs/two-packages.md}, \path{results/downstream/}
+and \path{scripts/downstream_study.py}. These fresh runs test a
+hypothesis suggested by the first study.}
+
+\pg{One fork can supply every vote}
+Chen et al.\ (ASE 2026) study when to stop a microbenchmark.
+We use their TT-MDE data to ask how many times our own test
+has to pick a fresh starting point. Match 3,060 parameter rows
+from 81 injected mutations in Eclipse Collections, RxJava and
+Zipkin. Within each fork use the final 50 of 100 throughput
+measurements. Compare the two versions at matching ordinal
+positions. The JVM launches were separate. A vote at saving
+$g$ means mutant throughput below $(1-g)$ times the original.
+
+\key{Sealed target.} A majority needs at least 126 hits in the
+250 positions. To test it, take 26 observations. At each start
+pick a position uniformly with replacement and read $b$ positions
+around that fork, truncating the last chunk. Convolve the chunk
+histograms to get the exact probability of observing at least
+18 hits (S49). Every position sampled has the correct marginal.
+
+\panel{forks}{(a) A maximum-risk example, \texttt{CountTest.serial\_lazy\_jdk},
+warmup level 3. A single start returns a false majority with
+probability 40\%. (b) At 20\%, 51 affected tables cover 28
+mutation labels. Increasing the cutoff to 21 leaves 45 of the 51.
+The plotted risks concern our sampler and criterion alone.}
+
+\key{Sharp protection within a larger class.} Given the past,
+bound the expected count in a chunk of size $m$ by $m/2$.
+Maximize the continuation probability over distributions on
+$0,\ldots,m$. Monotonicity lets us saturate the mean. A vertex
+has at most two masses, since three admit a perturbation fixing
+both constraints. Backward induction over all bracketing pairs
+gives the following 5\% cutoffs for 26 positions.
+
+\tab{7pt}\begin{tabular}{lrrrrrrrr}
+\toprule
+Chunk length &1&2&3&4&5&6&13&26\\
+Starts &26&13&9&7&6&5&2&1\\
+Least cutoff &18&21&22&23&24&26&--&--\\
+\bottomrule\end{tabular}\fin
+
+No tested null table exceeded 5\% with these cutoffs (dash
+means abstain). RxJava accounts for 852 of 857 positive tables
+at 20\%. Giving each represented mutation equal weight reduces
+mean return at five starts from 98.49\% to 83.76\%.
+
+\source{Adapted from Chen et al., \href{https://doi.org/10.5281/zenodo.21760554}{Zenodo 21760554}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+Our alignment, binary votes and risk analysis are documented in
+\path{results/ttmde/NOTICE.md} and \path{docs/ttmde.md}.}
+
+\pg{Two interpreter patches under workload tests}
+From the \href{https://doi.org/10.5281/zenodo.23265238}{Scalpel
+classification} of Si et al.\ (ATC 2026), we took both CPython
+cases marked as code rollbacks. The 35 jobs below are
+workloads on those two changes. We recorded 15,408 launches in
+12,478 seconds on one assigned CPU. Every output check passed.
+All eight tar bindings retained 445 explicit test passes and
+eight skips. No ctypes comparison gained a suite failure.
+
+\key{Design.} With 23 reference requests and 12 after the change,
+trigger on two high readings. Reuse the reference prefix with
+12 more unchanged requests for a control. On the 14 source
+distributions compare the raw and gzip streams of the same tar.
+For ten distributions under the size cap, also put each whole
+distribution in one member, reading it at once or in 64 KiB
+chunks. Check all names, lengths and contents independently.
+These dual transports are our workloads.
+
+\tab{6pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Job & Trials & Early & Silent & Timely & Pilot choice & Issued & Held\\
+\midrule
+Foreign call & 1&0&0&1&1&0&0\\
+Package members &14&1&8&5&4&1&1\\
+Single member &10&1&2&7&7&1&1\\
+Chunked &10&1&7&2&1&0&0\\
+\bottomrule\end{tabular}\fin
+
+Seven unchanged controls signaled. In
+\href{https://github.com/python/cpython/issues/92356}{issue 92356}
+the one-line change to ctypes hit on 12 of 26 confirmation
+invocations and eight of 20 assessment invocations. Against
+its own later parent the upstream version took a median 0.814
+times as long. Ten of 20 pairs met the strict saving.
+
+\key{Which part of a patch?} For
+\href{https://github.com/python/cpython/pull/8020}{tarfile PR 8020}
+reintroduce the parent in a common interpreter. A changes the
+no-size read, B a decompression loop and C a raw reader.
+After testing all subsets, both retained decisions were constant
+over the four deadline choices. On SciPy 2018 members C hit
+20/26, then 18/20 (median speedup $1.62\times$). On a whole
+Seaborn 2026 distribution BC hit 11/13 and both singletons
+missed every time. It hit on 16/20 fresh trials ($8.27\times$).
+Chunking removed the latter result. On pandas 2018 the pilot
+would drop B without the gzip limit. C alone missed only
+twice at the anchor and the rule failed confirmation.
+
+\panel{tar_hits}{Hits with all deadlines on twenty fresh requests
+for each tarfile variant. Outlined cells indicate the two retained
+actions. The last two rows use the same distribution.}
+
+\key{The missing call.} Each binding passed 28 more public reads
+on four compression modes and seven sizes. They made 76 calls
+per binding to the private \texttt{\_Stream.read}, all supplying
+a size. Calling that method directly without a size raised a
+type error on every nonempty stream in each binding without A,
+including both reduced repairs. At EOF they returned text.
+This behavior predates the patch. Retaining the entire fix
+requires rejecting both reductions.
+
+\source{\path{docs/language.md}, \path{docs/stream-scope.md},
+\path{results/language/study.json} and \path{results/stream-scope/study.json}.}
+
+\pg{What the whole test time can hide}
+In the \href{https://doi.org/10.5281/zenodo.20097425}{CppPerf
+archive} of Ho et al.\ (ASE 2026), consider backing out each of
+347 C++ optimizations from 42 projects. Use the optimized version
+as reference. The suite passes if its old time is within 1.5 times
+its optimized median. A test is late if its old time exceeds
+the corresponding limit. How often can both happen together?
+Reverse the roles to study forward changes.
+
+\panel{masking}{(a) Primecount 5752c0bc. Dots are separate readings
+with vertical offsets for visibility. Bars mark medians. The suite
+medians are 67.35 and 68.485 seconds before and after, the individual
+test medians 0.85 and 0.49 seconds. (b) Require a strict majority
+under every coupling. See stress conditions below.}
+
+\key{Unequal records.} Discard the first of 31 suite readings per
+version. The 13,797 test records include vectors of 28 or 29
+times, some even longer than 30. Retain each empirical marginal.
+Let $a$ be the fraction of suite passes, $b_j$ that of late
+readings on test $j$. Without any assumed pairing, the fraction
+with a suite pass and some late test ranges from
+\[
+  \max(0,a+\max_j b_j-1)\qquad\text{to}\qquad
+  \min(a,\textstyle\sum_j b_j).
+\]
+Nest the late events, filling the suite failures first, to attain
+the lower bound. For the upper bound fill distinct parts of the
+suite passes first. Other constraints between clocks can narrow
+these bounds.
+
+\key{Backouts.} Fifteen meet the lower-bound criterion across
+seven projects. In 11 the majority still holds when we additionally
+require at most 20\% savings from applying the optimization to the
+suite. Another 78 allow a majority for some couplings in the main
+comparison. The upper bound rules out 241. Thirteen lack individual
+times. Nine of the 15 are in the authors' separate set of 35.
+Our count asks about simultaneous limits, not significance.
+
+\key{Sensitivity.} Move all readings adversely by 5 ms. Separately,
+for labels with at most 30 readings, fill missing slots up to 30
+with on-time runs and arbitrarily high references. Of six surviving
+both changes, four used one CTest command per version. For the other
+two, separately started tests and suite clocks can measure different
+work. These comparisons alone cannot establish physical co-occurrence.
+
+\source{\path{docs/cppperf.md}, \path{scripts/cppperf_study.py} and
+\path{results/cppperf/}. The authors' selected files match the
+paired test flags. Other aggregate flags give different counts.}
+
+\pg{When an engine guard stops helping}
+After seeing both vetoes in S52, we wrote two guards G before
+inspecting the later fixes. For MIN/MAX, allow an early exit on
+a satisfied order only if no loop has either IN flag. For LEFT
+JOIN, omit the explicit null check only for a rowid belonging
+to the cursor being substituted.
+
+\key{Checks.} We ran 4,964 queries including 536 new targeted
+inputs. The reversals disagreed on 19 of 320 new MIN/MAX inputs
+and 42 of 216 new LEFT JOIN inputs. G passed these panels. It
+retained eight previous MIN/MAX discrepancies and passed all
+353 LEFT JOIN checks. Default Tcl runs preserved 6,111 and 3,050
+named passes. A separate MIN/MAX build enabling two options
+exposed four common failures in \texttt{wherelimit2.test}.
+
+\key{Preserve two operations.} Require over 20\% total saving.
+Cap the job and the original slow operation at 1.5 times their
+matched parent times. Also cap a second operation at 1.5 times
+its installed time. This protects the IN optimization and a
+direct join respectively. Rebuild and test on new inputs.
+
+\tab{4pt}
+\begin{tabular}{llrrr}
+\toprule
+ & & Confirm & Reassess & Median job ratio\\
+Case & G & Need 12/16 & Need 11/20 & Installed / G\\
+\midrule
+MIN/MAX & Withhold &11&12&235.84\\
+LEFT JOIN & Retain &13&17&192.75\\
+\bottomrule
+\end{tabular}\fin
+Only the latter passed. Each case used one fixed proposal.
+The confirmation cutoff assumes iid rows. The full MIN/MAX
+reversal lost the second limit in 19 of 20 reassessment rows.
+
+\panel{guard_comparison}{LEFT JOIN on 20 more inputs per key layout.
+Dots and squares show ratios for the view query on a log scale,
+bars their medians. Retain counts hits including the direct join.
+All 480 executions agreed with expected results.}
+
+\key{Why the split?} Switching from \texttt{INTEGER} to \texttt{INT}
+keeps the chosen keys but removes the rowid alias. G then leaves
+every measured view instruction count unchanged. The later
+upstream version has a broader cursor test and speeds up all
+three layouts. Other edits in that revision may also contribute.
+
+\source{\path{docs/guarded-source.md} and \path{docs/key-layout.md}.
+The patches, optional build logs and operation counts are in
+\path{results/guarded/}. These are directed follow-ups.}
+
+\pg{A fair coin shared by all comparisons}
+Freeze $B$ columns before confirmation, one per necessary hit
+or miss at the nominal limits. For each request choose the running
+order by a fresh fair coin. At the history actually reached,
+take both potential votes as fixed before the draw. They may
+depend on all past assignments. In each column write $S,T$ for
+the sums of observed and unobserved votes over $n$ requests.
+This use of the realized past follows
+\href{https://doi.org/10.1080/01621459.2018.1527225}{Bojinov and Shephard}
+and \href{https://doi.org/10.1287/mnsc.2024.08235}{Ham et al.}
+
+If all $S\ge k>n/2$, report $S+T>n$ in every column (average).
+If all $S\ge l\ge k$, also report $T>u=\lfloor n/2\rfloor$
+(opposite). An order reversal at a given history does not change
+the earlier assignments. We make no prediction about a new run.
+
+\key{One column.} At disagreements $S-T$ takes a fair step.
+At ties it stays put. For $W_s=2\Bin(s,1/2)-s$ let
+$H(s,d)=\Pr(W_s\ge d)+\Pr(W_s>d)$, the probability of reaching
+$d>0$ in $s$ fair steps by reflection. Extend a stopped walk
+with unused signs. The sharp separate bounds are
+\[
+ \Pr(S\ge k,\,S+T\le n)\le H(n,2k-n),\qquad
+ \Pr(S\ge l,\,T\le u)\le H(2n-l-u,l-u).
+\]
+For the latter event, reaching $d=l-u$ first at active step
+$i$ gives $S\le(i+d)/2+n-i$, hence $i\le 2n-l-u$.
+To attain either bound, use only disagreements until first
+passage by the stated horizon. Then add concordant successes
+to reach the required $S$ and fill with zeros. The required
+counts are $(n-i)/2$ and $l-(i+d)/2$ respectively.
+
+\key{One coin per request.} A false column can depend on the
+path. For $r$ remaining coins and vectors $\mathbf S,\mathbf T$
+of partial sums, count the largest possible number of bad leaves.
+At $r=0$ evaluate the event of either false report. Otherwise take
+\[
+ L_r(\mathbf S,\mathbf T)=
+ \max_{a,b\in\{0,1\}^B}
+ \left\{ L_{r-1}(\mathbf S+a,\mathbf T+b)
+       +L_{r-1}(\mathbf S+b,\mathbf T+a)\right\}.
+\]
+Both children have the same pair of potential vectors in reverse
+roles. Maximizing independently below each child is attainable
+by history dependence. Divide $L_n(\mathbf0,\mathbf0)$ by $2^n$.
+This is exact for arbitrary binary tables. Actual software may
+impose extra constraints.
+
+\tab{8pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $B$ & $k$ & $l$ & Bad leaves & Separate bound\\
+\midrule
+26 &1 &19&22&2,535,095&3,358,200\\
+13 &3 &11&13&300&382\\
+13 &4 &11&13&392&488\\
+13 &4 &12&13&76&124\\
+\bottomrule\end{tabular}\fin
+
+The last column adds the average bounds and one opposite bound.
+For unanimity a false opposite claim needs at least $n-u$ rows
+with some disagreement. Only one face on each can preserve all
+observed successes. The shared bound is thus $2^{-(n-u)}$.
+
+With four columns, averaging at eleven and asking for the
+opposite claim at thirteen costs $392/8192=4.79\%$, within
+5\%. Adding even the four average bounds alone costs $424/8192$.
+Lowering the average cutoff to ten permits $470/8192$ in one
+column. At five columns even eleven permits $481/8192$.
+The implementation sorts equivalent columns and stops branches
+where no observed report is possible or no claim can be false.
+
+\source{\path{docs/order-game.md}, \path{kernsight/order_game.py},
+\path{results/order-game/bounds.json} and \path{results/serial/proof.json}.
+No early stopping is allowed.}
+
+\pg{Four repairs turn on a single vote}
+On 120 mixed native image pipelines, the first two-high
+alarm came early in 16 and on time in 104. The pilot made
+64 proposals, half pairs. Each confirmation ran the installed
+program first in a shuffled template or last in its reverse.
+The 1,248 order draws placed it last 625 times.
+Charge each proposal 21 pilot calls and 52 confirmation calls.
+We then ran both orders per image for every proposal. These
+later measurements do not reconstruct the unseen votes at
+earlier machine states.
+
+\key{Availability.} Use S59, with $k=12,l=13$ for five to ten
+columns. The 5\% bound covers confirmation alone. The iid and
+alternating (S49) rows require their own assumptions. Sum
+combines separate bounds. Opposite is nested within average.
+For support on a panel, require a majority in each column
+in each order separately.
+
+\tab{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & & \multicolumn{3}{c}{24 Kodak images}\\
+\cmidrule(lr){4-6}
+Policy and test & Issued & 200 BSDS & Window & Full & Scaled\\
+\midrule
+Rule, iid &54&52&53&0&51\\
+Rule, alternating &44&42&43&0&41\\
+Rule, sum &46&44&45&0&43\\
+Rule, average &50&48&49&0&47\\
+Rule, opposite &30&29&29&0&29\\
+Fixed, average &40&39&38&0&37\\
+One switch, average &51&49&50&0&48\\
+\bottomrule\end{tabular}\fin
+
+\panel{order_panels}{Each entry under BSDS uses the weakest
+condition for the given order, out of 200. (a) Gains over adding
+the bounds. Both the pair and the singleton must hit, and each
+proper subset must miss where the pair is required. (b) The rule
+loses to a constant and a switch on different settings.}
+
+On setting 156, sharpening alone almost always met the target
+when only sharpening had a deadline. The rule asked for two
+edits. The switch asked for two only with a reduction deadline.
+Overall the rule gained ten and lost one against a fixed action.
+It gained none and lost one against the switch.
+
+No rule kept support on full frames at fixed limits. Scaling
+limits by the pixel ratio (about 2.55) restored 47 of 50.
+These are different contracts on the same images. Of 20 unchanged
+streams ten signaled, motivating the paired monitor in S61.
+
+\source{\path{docs/order-trial.md} and \path{results/order-game/}.
+108,907 calls over 180 settings (60 controls).
+\href{https://r0k.us/graphics/kodak/}{Kodak test images} supplied the second content panel.}
+
+\pg{One guarantee with a changing machine}
+Combine the paired monitoring assumptions of S48 with the two
+order claims of S59. No assumption of independent timing rows
+remains. Within 24 requests signal on eight ones in a row
+\emph{or} at least ten of the last eleven. Reading only the
+votes, no valid 5\% rule can always detect a block of seven ones
+by its end. Neither can it guarantee detection of nine ones in
+any ten. Fair votes are attainable by a persistently slow first
+slot. The new rule simultaneously achieves the shortest feasible
+delays for perfect and once-interrupted blocks.
+
+\panel{serial_budget}{(a) Either combines 8 in a row and 10 of 11.
+The last bar also requires an alarm by the end of any 11 of 13.
+(b) Early alarms and the upper charge for a false timing claim after
+a timely alarm share one 5\% budget. Each bar is a separate null
+prefix length.}
+
+\key{At the first alarm $t$.} Freeze a proposal after three fresh
+pilot requests, then use 52 executions. A singleton needs 19 of
+26 for average, $l$ for opposite. A pair needs $k$ of 13, then all
+13 for opposite. For $B$ columns take $k=11$ or $12$ in the
+indicated ranges, preferring 11. Otherwise require unanimity.
+Use the nominal limits only.
+
+\tab{7pt}\begin{tabular}{rrrrr}
+\toprule
+$t$ & $l$ & $B$ for 11 & $B$ for 12 & Conditional bound $r(t)$\\
+\midrule
+8--15 &22 &3, 4&$\le 16$ & $392/8192$\\
+16--18&22 &3&$\le 16$ & $2535095/2^{26}$\\
+19--23&23 &--&$\le 8$ & $1647524/2^{26}$\\
+24&24 &--&$\le 8$ & $1346509/2^{26}$\\
+\bottomrule\end{tabular}\fin
+
+At 12, group the columns by fours, padding with copies.
+Any false report entails a false report in some group. Sum
+$76/8192$ per group. S59 gives the remaining bounds.
+
+\key{Accounting.} Keep the last ten votes of each surviving
+prefix. Of the $2^m$ fair prefixes charge one for each early
+alarm. Otherwise append ones and charge $r(t)$ for the resulting
+alarm or zero for silence. Earlier alarms cost at least as much,
+so S48's coupling applies. The maximum over all 25 lengths is
+$104019/2097152$ at $m=24$. Alternatively recurse backward
+on child costs $x_0,x_1$. Before the change maximize over
+subfair votes by taking $\max(x_0,(x_0+x_1)/2)$ and later take
+$\max(x_0,x_1)$. The two calculations agree for every $m$.
+
+\source{\path{docs/serial.md}, \path{scripts/serial_proof.py} and
+\path{results/serial/proof.json}. The bound covers a single
+release. Choosing a method after observing its results is outside
+the guarantee.}
+
+\pg{Should a quiet request erase evidence?}
+A negative vote in S61 includes two very different events. The old
+version can be slower, or neither version may be slow. Use $+$ when
+the live pressure exceeds both one and the old pressure, $-$ for
+the reverse and zero otherwise. For each unchanged request given
+the past, assume $\Pr(+)\leq\Pr(-)$. A fair order with fixed slot
+times suffices. Bounding only $\Pr(+)$ by $1/2$ does not suffice.
+
+\panel{quiet}{(a) The immediate rule can exceed the 5\% allowance.
+Upper bounds include the preferred margin of S67. (b) Exact model
+probabilities starting with no pre-change history. Independent jobs
+are positive with probability 0.6 and quiet otherwise. The two labels
+give detection percentages by request 12.}
+
+\key{Why immediate release fails.}
+Scan only nonzero signs with S61's two windows. For $m=8$ use fair
+signs up to the first plus following any minus, then give quiet
+pairs until the change. Give only pluses thereafter. Among 256
+coin strings one already alarms at eight. In 247 others the retained
+prefix ends with a plus and the procedure stops by 15. Let the
+pilot select $AB$ unless stage one is unprotected, in which case
+use $A$. Eleven votes are needed per column on 13 requests.
+
+The archived tree fixes two possible timing vectors before each
+orientation. All 392 passing paths out of 8,192 have some column
+with at most 13 successes across the two possible orders. Thus
+even the nominal procedure can err with probability at least
+$1/256+(247/256)(392/8192)=5.00755\%$. The tree uses valid
+outputs and feasible integer timings for every variant.
+
+To see why any four votes $(u,v,w,z)$ can occur, set the deadlines
+to 150 per stage. Use control $(300,300,300)$, $AB=(170-70u,100,100)$,
+$A=(100+70z,170-70v,100)$ and $B=(100+70w,100,100)$. All edits
+meet the job and saving targets. The columns count hits for $AB$
+at all deadlines and $A$ at the last two, then misses for $B$
+and $A$ at the first alone.
+
+\key{A correction.} Always stop at a binary crossing. Also stop
+on the first informative crossing, except that crossings at
+14 or 15 wait until 16, and those at 22 or 23 wait until 24.
+The binary crossing still takes precedence. Keep the two
+positive observations at the informative crossing for ranking
+when it alone triggers. Price the actual stop.
+
+Track both suffixes and any pending crossing. At a stop charge
+one through $m$ and the applicable confirmation bound thereafter.
+Silence costs zero. Work backward from the three successor values
+$x_+,x_-,x_0$. After $m$ take their maximum. Before and including
+$m$ the possible distributions have three vertices, so take
+$\max\{x_-,x_0,(x_++x_-)/2\}$. For each of S61, S65 and S67
+the maximum is $104019/2097152$, attained at $m=24$.
+
+\source{\path{docs/neutral-proof.md} and \path{results/neutral/}.
+Two implementations agreed on 325 bounds using 753 pairs of
+run states and 178,862 literal suffix states.}
+
+\pg{Which repairs survive larger photographs?}
+We repeated the 180 native releases of S60 with paired monitoring
+and the order tests of S61. The first alarm on each of 120 mixtures
+and 60 controls was frozen before interventions. All execution
+periods together took 1,782 seconds on a single assigned CPU,
+including 128,400 assessment executions out of 148,135.
+
+\key{The 120 mixtures.}
+Held counts require support in both orders on 200 BSDS500 test
+images, then separately on 100 larger DIV2K images. For the latter
+we multiply each time limit by the input pixel ratio (2.70 to 6.74).
+The required relative saving stays at 20\%. Every intermediate
+image must match the installed bytes.
+
+\tab{7pt}\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Procedure & Early & Timely & Pilot & Issued & BSDS & DIV2K\\
+\midrule
+Paired, order average &0&115&72&49&49&45\\
+Eight in a row only &0&105&68&46&46&42\\
+Two highs, iid &25&95&63&52&52&50\\
+Paired, iid &0&115&72&59&59&54\\
+Paired, fixed action &0&115&72&42&42&38\\
+Paired, single switch &0&115&72&49&49&45\\
+\bottomrule\end{tabular}\fin
+
+\panel{matched_native}{(a) Restricting the pilot to two ranked
+edits. Calls include the pilot and confirmation read from the larger
+panel. (b) On larger inputs each issued default saves enough
+time. At the new absolute limits one loses the job and three
+more lose at least one stage. Fifty hits is a tie.}
+
+The projection ranked the entire reversed set correctly in all
+115 timely cases. Restricting the pilot to its top two would
+read 1,035 fewer calls with the same nominees. Neither result
+predicts a physical rerun measuring just four bindings.
+Thirty-six of 49 issued rules also made the opposite-order
+claim at nominal limits. All 36 retained support at both sizes.
+
+The paired procedure read 5,884 monitoring calls versus 2,955
+for two highs. Of 49 issued rules, 36 chose one edit at the
+anchor, 13 chose two and seven allowed a smaller action for some
+deadline choices. The switch matched all eight choices on every
+issued trial. Without more time per image, none of the 49 rules
+retained support on DIV2K. No unchanged stream signaled with
+the paired detector, compared with five of twenty for two highs.
+
+\source{\path{docs/serial-images.md}. \href{https://data.vision.ee.ethz.ch/cvl/DIV2K/}{DIV2K},
+bicubic $\times 2$ validation set. E.~Agustsson and R.~Timofte,
+\href{https://doi.org/10.1109/CVPRW.2017.150}{NTIRE 2017 Challenge on Single Image Super-Resolution: Dataset
+and Study} and R.~Timofte et al., \href{https://doi.org/10.1109/CVPRW.2017.149}{NTIRE 2017 Challenge on
+Single Image Super-Resolution: Methods and Results}, CVPR Workshops 2017.}
+
+\pg{Choosing a radius after the draws}
+Give each possible orientation of a request a score equal to
+its largest radius passing \emph{all} requirements together.
+Use $-1$ on failure at zero. At any chosen radius let $S,T$
+be the observed and opposite totals of these joint successes.
+A false majority claim requires $S+T\le n$. Order the two scores
+at each history, breaking ties before drawing the fresh fair bit.
+Label a bit 1 if the higher face is observed. The labeling is
+invertible given the tree. Exactly $\binom nh$ paths have $h$ ones.
+
+\key{Counting.} A visible threshold $k>n/2$ requires $S-T\ge
+d=2k-n$ for a false claim. Flip the labels at disagreements
+through the first time $S-T$ reaches $d$. The encoded sequence
+has $h-d$ ones. Decode it by replaying the \emph{recovered} history
+to identify each next disagreement, reversing the flips until
+the recovered walk hits $d$. Copy the remaining labels.
+With $M_k$ radii at cutoff $k$, the number of bad paths is at most
+\[
+ \sum_{h=0}^{n}\min\left\{\binom nh,\,
+       \sum_k M_k \binom{n}{h-2k+n}\right\}.
+\]
+Out-of-range coefficients are zero. When all cutoffs agree, the
+tail $h\ge d$ can be fully occupied only if $M_k\ge\binom nd$,
+by considering $h=d$. This condition also suffices.
+
+\key{Construction.} Maintain an interval of $\binom rd$ radii,
+initially with $r=n$, $d=2k-n$ favorable disagreements required
+and $a=b=n-k$ concordant successes and failures left. Split it
+into a high-draw part of size $\binom{r-1}{d-1}$ and a low-draw
+part of size $\binom{r-1}d$. While $a>0$, place the low part
+first. Set the smaller score at the end of the low part and the
+larger one at the end of the interval. After $a=0$ place the
+high part first, setting the smaller score just before the
+interval and the larger at the end of the high part. Keep the
+part indicated by this draw. A high draw consumes one $d$.
+A low draw consumes one $a$ if available, otherwise one $b$.
+Decrement $r$. Empty intervals can no longer win. On reaching
+$d=0$, finish with the remaining concordant outcomes.
+
+Every path with enough high draws now has a radius with $S=k$
+and $S+T=n$. Increasing the reported radius cannot restore the
+majority. For Fig.~9 take installed time 10,000 and edited
+times 4,000 and $3,999-e$ for score $e$. Both limits are 7,500.
+The saving test at $j$ is $7,999-e<8,000-j$. Make both singleton
+alternatives valid but too slow. On path 1010110111011 the
+last passing radius is 282. The example needs no future bit.
+
+\tab{3.8pt}\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+Draw &1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+Observed &714&384&384&300&292&285&264&284&283&282&279&282&282\\
+Opposite &219&714&264&384&264&264&279&279&279&279&281&281&281\\
+\bottomrule\end{tabular}\fin
+
+At 281 the observed count is still 11 but five opposite votes
+succeed. At 282 only two do. At 283 the observed count falls to
+eight. At a single prespecified point the sharp bound in S59 is
+$106/8192$. Searching 715 points can attain $1093/8192$.
+
+\source{\path{scripts/order_range_proof.py}, \path{kernsight/range_game.py}.
+For related adaptive splits see
+\href{https://arxiv.org/abs/1906.11327}{Ben-Eliezer and Yogev}
+and \href{https://arxiv.org/abs/2101.09054}{Alon et al.},
+Section 13.}
+
+\pg{A range without losing the nominal tests}
+Keep the two nominal claims of S61, each about \emph{separate}
+conditions. On nominal average approval also allow a positive
+radius. Claim a strict majority of \emph{joint} votes across
+both possible orders at the realized histories. A qualifying
+radius implies all smaller ones. Use the largest of the
+qualifying points on the following fixed grid, without
+collecting new responses.
+
+\key{Singleton.} With $t\le15$ take 20 of 26 votes at the
+four positive multiples of 500 bp and 21 elsewhere. Later
+take 21 at the twenty multiples of 100 bp and 22 elsewhere.
+Conditioning on $h$ higher faces, maximize the nominal error
+count $A(h)$ separately in each stratum. Use S59 with one
+column. At each node order the two scores before revealing
+the draw. Allow nominal successes $(1,1),(1,0),(0,0)$ in
+that order of scores. The higher child must use one of the
+remaining higher draws. Set infeasible leaves to zero. For
+each $h$ add $A(h)$ inside the second argument of the
+minimum in S64. This relaxes the requirement that a single
+adversary must work for every possible $h$.
+
+\key{Pair.} Require 12/13 on up to 16 columns through $t=15$,
+up to 12 through $t=18$ and up to four thereafter. Otherwise
+require unanimity. Let $U$ mean all nominal conditions pass
+on a face. A false expansion at cutoff $K$ implies at least
+$K$ observed $U$ and at least $2K-13$ observed higher faces
+with $U$ true. The latter follows by counting favorable
+disagreements at the chosen endpoint.
+
+Add both counts to S59. When both faces have $U$ the two
+nominal children are identical, so pick either as higher.
+If only one does it must be higher. At each leaf require
+nominal approval and charge the union of a false nominal
+claim and the two necessary expansion conditions occurring
+together. At $K=12$ this leaves the bounds for $k=11$
+unchanged at 300 and 392 paths for three and four columns.
+For $k=12$ charge 134 in the first group of four, 76 for
+each remaining group (S67). At $K=13$ add one path to the
+nominal bound, as all thirteen faces must be higher.
+
+\tab{7pt}\begin{tabular}{lrrrr}
+\toprule
+First signal & 8--15 & 16--18 & 19--23 & 24\\
+\midrule
+Singleton, per $2^{26}$ &3,309,295 &2,544,115 &1,656,544 &1,355,529\\
+Largest pair, per $2^{13}$ &392 &305 &153 &153\\
+\bottomrule\end{tabular}\fin
+
+The singleton bound dominates in each band. Substitution
+in S61 gives the same maximum of $104019/2097152$. A
+separate C++ enumeration reproduces all six counts for
+the small pair problems with and without the extension.
+
+\source{\path{docs/order-range-proof.md}, \path{results/order-range/proof.json}
+and \path{scripts/order_tree_check.cpp}. The independent audit
+uses 177,506,624 pairs of potential vote vectors.}
+
+\pg{What is the price of keeping a choice?}
+Use the same 120 mixed settings per image trial as S60 and
+S63. Every nominal order report remains available. On earlier
+assignments we can audit whether issued extensions have fresh
+support. We cannot measure the unseen responses at the histories
+in which an alternative order could have run.
+
+\panel{offerings}{Settings supported through each positive
+radius on BSDS500. Both orders separately require a joint
+majority at that radius. $0+$ starts at one basis point.
+The two markers at five points use the full allowance.}
+
+\key{A common question.} Reach five points / retain support
+there in both orders. The union calculation divides the
+available additional error probability across 2,000 positive
+radii. The fixed calculation spends it on just the one radius.
+Full allowance spends up to 5\% conditional on $t\le15$,
+retaining the late bounds. Its early-or-false risk bound
+is exactly 5\% for the paired trial.
+
+\tab{5pt}\begin{tabular}{lrr}
+\toprule
+Procedure & First & Paired\\
+\midrule
+Range, S65 &37/35&37/37\\
+Union over the grid, either allowance &18/18&16/16\\
+Fixed additional point, S65 allowance &36/34&36/36\\
+Fixed additional point, full allowance &39/36&37/37\\
+Ask only this one question &43/39&42/41\\
+Joint votes starting at zero &36/34&36/36\\
+Unadjusted search, no guarantee &43/39&40/40\\
+\bottomrule\end{tabular}\fin
+
+If only five points matter, the dedicated test is stronger
+here. It gives up seven original decisions in the first
+study. It loses eight and adds one in the paired study.
+Compared with the union, S65 widens 27 and 34 answers
+respectively, never narrowing one. But the union has
+fresh support at all 19 and 18 of its positive endpoints.
+S65 has it at 37 of 41 and 40 of 43, respectively.
+
+The paired trial retained support for 31 of 43 positive
+endpoints on DIV2K with pixel scaling. Among the nine pair
+extensions, only three held. Asking for separate majorities
+instead would add two. These are reanalyses of existing trials.
+
+\source{\path{docs/order-range.md}, \path{scripts/order_range_study.py},
+\path{results/order-range/}. Every positive grid point and every
+mask of protected stages was checked independently.}
+
+\pg{Protecting a preferred question}
+After the image comparisons we asked whether one could keep
+S65 \emph{and} ask about a single preferred radius. Choose
+$j\in\{1,\ldots,2000\}$ before confirmation, possibly using the
+pilot. If the original nominal average test passes, extend the
+report to at least $j$ when enough observed joint votes pass
+there. For a singleton through $t=15$, use 20 votes at $j$.
+The worst case adds a fifth coarse point for a total charge of
+$3326845/2^{26}$. Later keep the same test.
+
+\key{Pair, grid cutoff 12.} Take eleven votes at $j$ even when
+each nominal condition needs twelve. On each face add the
+potential joint vote $Z$ at $j$ to S65's recursion. It implies
+$U$. If $Z$ differs across faces, the passing face is higher.
+If only $U$ differs, its success identifies the higher face.
+Where both $U$ and $Z$ tie, either all nominal votes coincide
+or neither face can earn a favorable $U$. Charge also the
+event that $Z$ passes on at least eleven observed rows but on
+at most thirteen of the combined rows. Always require nominal
+issuance, including for this new event.
+
+\tab{7pt}\begin{tabular}{rrrrr}
+\toprule
+$k$ & Columns & Nominal & With S65 & Also protect $j$\\
+\midrule
+11&3&300&300&300\\
+11&4&392&392&392\\
+12&4&76&134&150\\
+\bottomrule\end{tabular}\fin
+
+At $k=12$, charge 150 leaves in the first group of four,
+then 76 per additional group. Pad with repeated columns.
+Any false nominal assertion has a responsible group.
+To cover all expansions in the first group retain the
+\emph{global} $Z$ on each face. Ignoring other columns
+only relaxes $U$. A global favorable success still counts,
+since the original higher face remains possible on any
+new tie. Hence a global expansion error is included.
+
+\key{Pair, grid cutoff 13.} With nominal unanimity require
+eleven at $j$ before the last alarm time and twelve there.
+With $k=12$ require twelve at $j$ for $B=13$--15 at
+$t=16$--18, for $t=19$--23 and for $B=5$ at $t=24$.
+Otherwise require thirteen. To the smaller of $76\lceil
+B/4\rceil$ and $15B+64$ leaves for nominal $k=12$ (64
+for unanimity) add one for the grid, then 106, 15 or zero
+for 11, 12 or 13 at $j$. The largest pair costs by band
+are 392, 305, 171 and 155 per 8,192. Applying S61 gives
+the same joint bound. All cutoffs at $j$ are at least as
+permissive as S66's full additive fixed test.
+
+\source{\path{docs/priority.md} records a correction for 13--15 columns before the audit.
+\path{scripts/priority_proof.py} and \path{scripts/priority_tree.cpp}
+agree on all three games. The latter tests 1,126,365,563 moves.}
+
+\pg{Seven wider answers, two lost replications}
+Use a single preferred tolerance of 500 bp, fixed after the
+first two image audits and before reassessing S67. Its box
+includes a 15--25\% required saving and multipliers of 1.45
+to 1.55 on the job and any selected stages. These are
+exploratory comparisons on the same observations.
+
+\tab{6pt}\begin{tabular}{llrrrrr}
+\toprule
+ & & & Positive & Through & Held at & Held at\\
+Trial & Procedure & Issued & radius & 500 & 500 & own limit\\
+\midrule
+First & S65 &50&41&37&35&46\\
+& Fixed, full allowance &50&39&39&36&46\\
+& S67 &50&43&42&38&45\\
+\midrule
+Paired & S65 &49&43&37&37&46\\
+& Fixed, full allowance &49&37&37&37&49\\
+& S67 &49&45&39&39&46\\
+\bottomrule\end{tabular}\fin
+
+Held counts require support on BSDS500 in both orders. The
+last column checks the endpoint actually issued, including
+zero, where separate majorities suffice. Comparing methods at
+their own endpoints thus compares different requirements.
+The first experiment excludes the alarm from the error claim.
+
+\key{Every wider answer.} Each row below is a proposed pair.
+With eleven common votes at the preferred point, S67 reaches
+500 in all seven. Columns headed 12th and 11th give the ordered
+joint scores from confirmation. The last two columns give
+the smaller of the two order-specific held endpoints on
+BSDS500 and on full images under per-pixel limits, respectively.
+A dash denotes failure of the \emph{joint} test even at zero.
+The original nominal decision can still hold.
+
+\tab{6pt}\begin{tabular}{lrrrrrr}
+\toprule
+Setting & Columns & 12th & 11th & S65 & BSDS & Scaled\\
+\midrule
+First 81&4&--&1457&0&1518&552\\
+First 105&4&411&639&411&--&--\\
+First 124&4&346&1223&346&1565&1424\\
+First 157&3&473&615&473&2000&2000\\
+First 173&3&--&570&0&--&--\\
+\midrule
+Paired 4&4&--&1482&0&1689&--\\
+Paired 137&3&--&639&0&2000&2000\\
+\bottomrule\end{tabular}\fin
+
+In first setting 105 the original extension also failed.
+At 173 only the nominal answer held on BSDS500. All five
+extensions held on the Kodak windows. On larger DIV2K
+inputs setting 4 lost support when extended, despite its
+high eleventh score. The construction preserves issuance
+pointwise. It cannot preserve subsequent empirical support
+when the claim changes.
+
+\source{\path{docs/priority-results.md}, \path{scripts/priority_study.py}
+and \path{results/priority/}. No confirmation data are needed to
+choose the preferred target in a new application.}
 
 \end{document}

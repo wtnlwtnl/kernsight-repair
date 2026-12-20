@@ -1,4 +1,4 @@
-"""Rebuild the eight main figures and two tables with their numerical coordinates."""
+"""Rebuild the nine main figures and two tables with their numerical coordinates."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ CHARTS = (
     "context",
     "assignments",
     "fixture",
+    "selection",
 )
 NROWS = {
     "f1_requests": 80,
@@ -35,6 +36,9 @@ NROWS = {
     "f6bc_schedules": 6,
     "f7_intervals": 10,
     "f8_fixtures": 180,
+    "f9a_scores": 13,
+    "f9b_levels": 715,
+    "f9c_paths": 14,
     "t1_rules": 44,
     "t2_methods": 48,
 }
@@ -107,6 +111,12 @@ def check(book):
         if row["hit"] and row["ratio"] > 1:
             raise ValueError("Action above its limit scored as a hit")
 
+    branch = book.rows["f9b_levels"]
+    if [r["radius_bp"] for r in branch if r["passes"] and not r["majority"]] != [282]:
+        raise ValueError("Different counterexample")
+    if sum(r["adaptive_attained"] for r in book.rows["f9c_paths"]) != 1093:
+        raise ValueError("Unexpected adaptive error count")
+
 
 def run(out):
     if not __debug__:
@@ -133,6 +143,7 @@ def run(out):
             outcomes.context,
             outcomes.assignments,
             outcomes.fixture,
+            outcomes.selection,
         ):
             draw(out)
         with tempfile.TemporaryDirectory() as tmp:

@@ -518,6 +518,96 @@ def assignments(out):
     a.save(out, "assignments")
 
 
+def selection(out):
+    """Counterexample under predictable responses, never presented as timing data."""
+    from math import comb
+
+    from kernsight import range_game
+
+    bits = tuple(int(x) for x in "1010110111011")
+    n, k = len(bits), 11
+    paired = range_game.example(bits, k)
+    report = read("order-range/proof")["example"]
+    assert report["n"] == n and report["cutoff"] == k
+    for i, ((x, y), bit) in enumerate(zip(paired, bits, strict=True), 1):
+        record("f9a_scores", request=i, high_observed=bit, observed_bp=x, opposite_bp=y)
+    levels = {}
+    for bp in range(report["grid"]):
+        s = sum(x >= bp for x, y in paired)
+        t = sum(y >= bp for x, y in paired)
+        record(
+            "f9b_levels",
+            radius_bp=bp,
+            observed=s,
+            opposite=t,
+            passes=int(s >= k),
+            majority=int(s + t > n),
+        )
+        levels[bp] = (s, t)
+    endpoint = max(r for r, (s, _) in levels.items() if s >= k)
+    assert endpoint == 282 and levels[endpoint] == (11, 2)
+    single = range_game.split_bound(n, {k: 1})
+    scan = range_game.split_bound(n, {k: report["grid"]})
+    assert list(scan) == report["by_heads"]
+    assert sum(single) == report["fixed"] and sum(scan) == report["adaptive"]
+    p = Plate(FULL, 129)
+    p.text(1, 6, "(a)   One path through the order experiment", 8.2, bold=True)
+    p.text(274, 6, "(b)   False reports across all 8,192 paths", 8.2, bold=True)
+    p.line(263, 1, 263, 127)
+    p.text(1, 21, "Radius", 7.2, GRAY)
+    p.mid(74, 21, "Observed", 7.2, TEAL, bold=True)
+    p.mid(163, 21, "Unobserved", 7.2, STEEL, bold=True)
+    p.mid(233, 21, "Combined", 7.2, GRAY)
+    for j, bp in enumerate(range(279, 285)):
+        y = 34 + j * 13
+        s, t = levels[bp]
+        if bp == endpoint:
+            p.box(0, y - 6, 256, 12, HONEY, r=1.2)
+        tone = RUST if bp == endpoint else NAVY
+        p.text(24, y, bp, 7.4, tone, align="right", bold=bp == endpoint)
+        for v, x, c in [(s, 34, TEAL), (t, 123, STEEL)]:
+            for i in range(n):
+                p.box(
+                    x + i * 5.2,
+                    y - 3.55,
+                    4.15,
+                    7.1,
+                    c if i < v else SOFT,
+                    edge=c if i >= v else "none",
+                    lw=0.35,
+                )
+            p.text(x + 78, y, v, 7.3, tone, align="right", bold=bp == endpoint)
+        p.mid(233, y, f"{s + t} / 26", 7.3, tone, bold=bp == endpoint)
+    p.line(34 + 10.9 * 5.2, 28, 34 + 10.9 * 5.2, 105, NAVY, 0.65, "--", 4)
+    p.text(1, 119, "At 282 bp, 11 observed hits pass but 13 of 26 tie.", 7.5, RUST, bold=True)
+    p.text(275, 21, "Higher draws", 7.2, GRAY)
+    p.text(354, 21, "One fixed radius", 7.2, TEAL, bold=True)
+    p.text(449, 21, "Select radius", 7.2, RUST, bold=True)
+    for h in range(n + 1):
+        record(
+            "f9c_paths",
+            higher=h,
+            paths=comb(n, h),
+            fixed_bound=single[h],
+            adaptive_attained=scan[h],
+        )
+        if h < 9:
+            assert not scan[h]
+            continue
+        y = 34 + (h - 9) * 14
+        p.mid(298, y, h, 7.4)
+        for x, a, c in [(349, single[h], TEAL), (442, scan[h], RUST)]:
+            p.box(x, y - 3.2, 45, 6.4, SOFT)
+            p.box(x, y - 3.2, 45 * a / 715, 6.4, c)
+            p.dot(x + 45 * a / 715, y, c, 3.1)
+            p.text(x + 66, y, a, 7.4, c, align="right", bold=True)
+    p.line(275, 102, 512, 102)
+    p.text(275, 115, "Total", 7.5, bold=True)
+    for x, v, c in [(416, sum(single), TEAL), (509, sum(scan), RUST)]:
+        p.text(x, 115, f"{v:,}  ({v / 8192:.2%})", 7.5, c, bold=True, align="right")
+    p.save(out, "selection")
+
+
 def make(out):
     font()
     targets(out)
@@ -525,6 +615,7 @@ def make(out):
     assignments(out)
     fixture(out)
     context(out)
+    selection(out)
 
 
 if __name__ == "__main__":

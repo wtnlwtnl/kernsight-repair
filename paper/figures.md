@@ -1,7 +1,7 @@
-# Data behind the eight figures and two tables
+# Data behind the nine figures and two tables
 
 Unpack the archive. Open `index.html` for a Chinese reading guide and
-an interactive version of Figure 4b. All graphics and data are local.
+interactive versions of Figures 4b and 9. All graphics and data are local.
 The same files can be read directly in `charts/`. Use SVG to zoom,
 PDF for typesetting, CSV for analysis, and the two TeX row files for
 the tables. Filenames starting with f or t match the number of the
@@ -52,12 +52,15 @@ and a timing failure. A failed output supports neither claim.
 | 6a, 6b–c | Pattern of support, then database × visit size | `results/context`, `results/grouping` and `results/schedule`. The ratios compare within-period medians to a dedicated run and take the median across actions. Disagreements are counts. |
 | 7 | Contrast × confidence level | Finite assignment intervals under `results/assignment`. Differences and limits are in percentage points. The five 99% intervals give at least 95% simultaneous coverage. |
 | 8 | Suite × block × variant | Launch measurements under `results/index` and `results/full-setup`. Time in seconds. Chainer hits additionally enforce the two stage deadlines. No Chainer test bodies ran. |
+| 9a | Request | Constructed pair of observed and opposite endpoints in basis points. −1 indicates no supported level. One fixed sequence of thirteen fair draws is illustrated. |
+| 9b | Radius | On that path, at least 11 visible hits pass, while truth requires more than 13 hits combining both orientations. |
+| 9c | Number of higher faces | Possible draws and error counts in a mathematical construction. The fixed-point column is an upper bound, the adaptive column is attained. These are not measured failures. |
 | I | Series × policy | All trials enter the denominator. A complete rule answers all choices. Rule_5pp also covers a numerical neighborhood. |
 | II | Method × target × repetition | One prespecified target. Each cell summarizes 336 mixed releases. |
 
 Discovery, Repeat and One call reuse the same eight underlying
-routines. They are separate measurements. The 18,486 rows across
-the 15 CSVs include derived points on nested curves. They are not
+routines. They are separate measurements. The 19,228 rows across
+the 18 CSVs include derived points on nested curves. They are not
 independent observations. This archive redraws the manuscript from
 mixed levels of evidence including recorded trials, per-case decisions
 and summary counts. For independent reconstruction from raw trial

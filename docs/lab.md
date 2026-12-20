@@ -36,7 +36,7 @@ python -I -S kernsight-lab.zip receipt offer.json --protect returns --radius-bp 
 
 ## 快慢请求交替时怎样判断变点
 
-在执行前给 `serial`、`serial-range` 或 `serial-priority` 加上 `--skip-idle`。它保留原来的二值检测器，另开一个窗口，区分“旧版反而慢”和“两个版本都不慢”。两个版本的每次调用仍会记入成本。这个选项适用于没有变更时，给定此前全部观测，当前版本压力超限且严格胜过旧版的概率不会超过反向事件的情况。若无法解释这一条件，保留原检测器。
+在执行前给 `serial`、`serial-range` 或 `serial-priority` 加上 `--skip-idle`。它保留原来的二值检测器，另开一个窗口，区分“旧版反而慢”和“两个版本都不慢”。两个版本的每次调用仍会记入成本。这个选项适用于没有变更时，给定此前全部观测，当前版本压力超限且严格高于旧版的概率不会超过反向事件的情况。若无法解释这一条件，保留原检测器。
 
 ~~~sh
 python -I -S kernsight-lab.zip lab --detector serial --skip-idle --save quiet.json

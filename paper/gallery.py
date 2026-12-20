@@ -76,7 +76,40 @@ CAPTIONS = [
         ),
         ["独立运行"],
     ),
+    (
+        "试验结束再挑要求，会低估误判风险吗？",
+        (
+            "先固定一个半径，13 次中有 11 次通过就作结论，在这个随机顺序模型下最多会错 106 条路径。"
+            "如果根据观察结果挑能通过的最大半径，同样的票数规则可能错 1,093 条。"
+            "图中是为证明这个界构造的例子。实际运行时每次只能看见一种顺序的结果。"
+        ),
+        ["逐次结果", "所有半径", "路径计数"],
+    ),
 ]
+PATH_PANEL = """
+<section class="panel" id="path-panel" aria-labelledby="path-title">
+<h3 id="path-title">试一试　改变 13 次随机选择中的任意一次</h3>
+<p>每次执行前先有两种可能的结果。高表示抽到了支持范围更宽的一面，低表示另一面，相同结果按预定规则区分。
+本例允许后面的测量条件随之前的选择变化。切换一面后，我们从头计算后续全部结果。</p>
+<div id="faces" role="group" aria-label="十三次选择"></div>
+<div class="controls">
+<label for="level">检查半径</label>
+<input id="level" type="range" min="0" max="714" step="1" value="282">
+<output id="point" for="level"></output>
+<button id="largest" type="button">找最大通过值</button>
+<button id="startover" type="button">重置例子</button>
+</div>
+<div id="tallies">
+<div><span>实际顺序达标</span><strong id="seen"></strong></div>
+<div><span>另一顺序达标</span><strong id="unseen"></strong></div>
+<div><span>两种顺序合计</span><strong id="both"></strong></div>
+</div>
+<p id="judgment" aria-live="polite"></p>
+<p>13 次抽签共 8,192 条等可能的路径。这里用完整的假设结果检查判断是否正确。实测中不知道另一面的票数，
+也不能按喜好重抽。论文通过提高搜索范围所需的票数来控制误判。</p>
+</section>
+"""
+
 CONTROL = """
 <section class="panel" aria-labelledby="plot-title">
 <h3 id="plot-title">试一试　要求可变时，还能支持多少个完整方案？</h3>
@@ -177,7 +210,7 @@ def make(folder):
 <img src="charts/{name}.svg" alt="{title}"></a>
 </figure>
 </div>
-{control if i == 4 else ""}
+{control if i == 4 else PATH_PANEL if i == 9 else ""}
 <div class="files">
 <a download href="charts/{name}.pdf">论文原图 · PDF</a>
 <a download href="charts/{name}.svg">矢量原图 · SVG</a>

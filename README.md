@@ -4,6 +4,16 @@
 
 [英文论文](paper/main.pdf) · [补充材料](paper/supplement.pdf) · [可编辑 LaTeX 包](paper/editable.zip) · [主文图册与 CSV](paper/figures.zip) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
 
+## 先判断方法是否适用
+
+| 你关心的问题 | 先看这里 |
+|---|---|
+| 只看总耗时会错过什么 | [347 个 C++ 历史提交](docs/cppperf.md)和[总耗时与局部时限的分歧](docs/headroom.md) |
+| 一次告警后怎样定位并排除更小的修复 | [实例](docs/lab.md)、[最小性的证据](docs/structure.md)和[三阶段实测](docs/serial-images.md) |
+| 先后执行会改变耗时怎么办 | [单次发布的随机顺序试验](docs/serial.md)和[快慢请求交替的检测](docs/neutral.md) |
+| 测量后再选择时限可靠吗 | [错误路径的精确计数](docs/order-range-proof.md)和[允许保留一个优先选择的方案](docs/priority.md) |
+| 快速回退会不会改变行为 | [SQLite 真实查询的失效例子](docs/guarded-source.md)和[项目的三项实际优化](docs/legacy-speed.md) |
+
 ## 在自己的电脑上试一次
 
 下载[标准库实验包](examples/kernsight-lab.zip)，在下载目录里用 Python 3.10 或更新版本直接执行。无需解压或安装依赖。前两条对同一份记录提问，第三条真正创建临时数据库、监控、定位、试装索引和复查结果。第四条检查新记录，计时可能因机器而异。见[运行说明](examples/lab/README.md)。
@@ -25,9 +35,11 @@ python -I -S kernsight-lab.zip receipt local.json --protect all
 它的结论只针对实验中实际经过的状态。运行
 `python -I -S kernsight-lab.zip sample --serial`，可复核一例双索引足够快、仍然拒绝推荐的真实记录。
 
+若能满足[条件符号假设](docs/neutral.md)，在三种串行试验中加入 `--skip-idle`，可以让两个都很快的请求不打断已有证据。原检测器依然有效。新告警可能来得过早，因此这个选项默认关闭。
+
 ## 按图查数
 
-下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、15 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。
+下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。图 9 可以按前后顺序一步一步检查某个报告如何通过，又为何出错。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、18 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。
 
 ## 在自己的电脑上复核
 
