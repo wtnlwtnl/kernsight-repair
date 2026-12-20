@@ -372,6 +372,7 @@ def main():
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
         ("lookup_study", "--out", root / "lookup", "--verify"),
+        ("imaging_study", "--out", root / "imaging", "--verify"),
         ("range_example", "--root", root, "--verify"),
         ("deadline_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),
@@ -435,7 +436,7 @@ def main():
     ]
     steps += [
         ("wide_study", "--root", root, "--out", root / "wide", "--source", name, "--verify")
-        for name in ("discovery", "paths")
+        for name in ("discovery", "paths", "imaging")
     ]
     steps += [
         ("policy_study", "--root", root, "--out", root / "policies", "--source", name, "--verify")

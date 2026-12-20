@@ -194,3 +194,27 @@ do
     python scripts/wide_study.py --source "$table" --out results/wide --verify
 done
 ~~~
+
+### Transfer on native image pipelines
+
+On the [exact image study](imaging.md), no triple was proposed
+for any mixed release. Expanding the pilot added 336 calls to the
+120 linked mixed changes and 330 to the separate ones. With all
+three optimizations reversed, nine linked and eight separate jobs
+proposed triples out of 20 each. These are increases over the zero
+supported decisions for the original procedure in those groups.
+
+|All reversed|Cap|Anchor|All choices|Constant|Extra calls|
+|---|---:|---:|---:|---:|---:|
+|Linked|80|4/4|3/3|1/1|417|
+|Linked|128|6/6|5/5|1/1|993|
+|Separate|80|6/6|5/5|2/2|377|
+|Separate|128|7/7|6/6|2/2|889|
+
+Among the nonconstant rules, one stage sufficed to force all
+three edits in every case. The all-forward and unchanged groups
+gave no proposals. Strict output checks apply throughout.
+
+~~~bash
+python scripts/wide_study.py --source imaging --out results/wide --verify
+~~~

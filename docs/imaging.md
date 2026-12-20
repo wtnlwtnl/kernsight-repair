@@ -127,3 +127,126 @@ check was specified before examining outputs, motivated by numerical
 rounding. Never combine it with the exact result to rescue a case or
 count the same task as two independent deployments. The per-trial
 timing guarantee does not justify searching for an output tolerance.
+
+## Results on the original panel
+
+Under the primary exact check, 112 of 120 mixed linked releases
+raised their first alarm in time, six too early and two never.
+There were 73 pilot proposals and 71 anchor decisions. Among the
+latter, a full search over deadline assignments inside each nominee
+could have met the vote requirements for 67. The rule issued 66 and
+64 were supported on the 100 test photos. The corresponding fixed
+action issued 46 with 44 supported. On paired support, **43** passed
+both ways, **21** with the rule alone, **one** fixed alone and **55**
+neither. Net gain 20 of 120, or 16.7 percentage points. The counts
+include every release. Treating these as 120 independent code changes
+would exaggerate the diversity of this experiment.
+
+|Series, 120 each|Timely|Anchor|Fixed|One switch|Rule|Rule at five points|Exact endpoint supported|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Linked, exact|112|71/71|46/44|65/63|66/64|60/59|60|
+|Separate, exact|110|65/64|42/40|56/55|59/58|55/53|53|
+|Linked, one unit|112|90/86|56/51|82/75|83/76|75/70|70|
+|Separate, one unit|110|86/83|53/50|75/71|78/74|71/67|69|
+
+Slashes show reports and those supported. With exact outputs, both
+forms of [enumeration](policy-controls.md) gave the very same
+mappings as the rule in both series. The switch heuristic lost one
+linked and three separate supported decisions and gained none.
+Among 25 supported linked rules starting with a pair, four needed
+both edits just for the job, 20 required a single protected stage
+to force both, and one needed two together. In the separate
+series the counts were five, 16 and three. On either series, neither
+the 20 all-forward, 20 all-reversed nor 20 shams received a complete
+report, at either tolerance. The [wider search](wide.md) can use
+three edits.
+
+* **Linked case 165.** The installation reverses improvements to
+  the color lookup and box blur but advances the sharpener. Keep
+  the sharpener. Restore the blur unless the lookup has a deadline.
+  If the lookup has a deadline, restore just the lookup when the
+  blur has none and both otherwise. All eight choices held on the
+  test set through the entire reported 8.69 points. One switch would
+  have restored both even when the lookup alone suffices.
+* **Linked case 136.** A pilot on compositing, lookup and blur
+  suggested restoring just the lookup when blur has no deadline.
+  The exception failed confirmation and also lacked the required
+  majority on assessment. Keeping the pair everywhere succeeded.
+  This is the only fixed-only gain in the primary comparison.
+* **Effects of sharing data.** Linked and separate trials used the
+  same photos, changes and per-request orders but ran in separate
+  periods. Of 120 mixed pairs the linked period went first in 73.
+  Complete reports received support in both periods for 51 cases,
+  in the linked period alone for 13 and in the separate period alone
+  for seven. Revealing the switch and using the first two installed
+  observations would give 64 and 60 supported complete reports in
+  total, respectively. We do not attribute a difference in totals
+  solely to chaining the operations.
+
+### Were these actually compatible changes?
+
+One optimization changed the observed bytes. On each of 60 linked
+mixed releases involving bicubic resampling, changing just the
+resampling version disagreed on **all 100** held-out images. The
+same was true separately. Only 54 of the 60 linked cases also saw
+that discrepancy on one or more generated checks for this action.
+None of the other five single changes disagreed. Over the eight
+variants and 100 test photos per release, 24,000 out of 96,000
+variant-input combinations disagreed in each series. With one unit
+of tolerance 144 still disagreed on linked jobs and zero on separate
+ones. The largest observed difference on linked jobs was two
+units for 21 releases and one for 39. These maxima include every
+recorded pilot, confirmation, assessment and guard example. Small
+changes can propagate through later operations.
+
+|Omit every triple including|Fixed|Switch|Rule|Time ratio of the omitted operation|
+|---|---:|---:|---:|---:|
+|Composite|21|29|30|0.192|
+|Color lookup|19|31|31|0.168|
+|Sharpen|19|28|28|0.143|
+|Box blur|20|29|29|0.309|
+|Resample|27|39|40|0.219|
+|Reduce|26|33|34|0.376|
+
+Each row counts the 60 remaining linked mixed trials with exact
+assessment support. Time ratios are optimized over prior code on the
+omitted trials, changing only this operation. Take the median across
+test images, then across trials. The net gain over a fixed action
+is positive in all six deletions. The entire advantage over a switch
+also disappears on three deletions. These are dependent sensitivity
+checks, not separate bodies of data.
+
+### Cost and reproduction
+
+The exact linked and separate decisions charged 6,148 and 6,210
+executions, including the full requested confirmation horizon.
+Pruned schedules on those tables charged 6,038 and 5,976 versus
+5,920 and 5,855 with anchor pruning. The recorded dense workload
+was much larger. The 360 trials took 2,211 seconds with a peak
+process size of 313 MiB. Each trial used one logical CPU of a shared
+host. The machine record pins hashes of decoded pixels, compiled
+libraries, adapter and measurement sources. The archive stores
+comparisons, orders and durations, with no image content.
+
+Use the first two commands for an offline replay. Remeasurement
+requires a dedicated working directory on a trusted disposable
+Linux x86-64 host with SSE4.2, Python headers and GCC. For the
+original builds we used CPython 3.12.14, GCC 14.2.0 and Pillow
+13.0.0 (libjpeg-turbo 3.2.0). Review the source and data terms
+in the [manifest](../manifests/imaging.json) before building.
+Run --fetch only for the initial download. For a new measurement
+choose an available CPU. After interruption use --resume with
+the same trial environment.
+
+~~~bash
+python scripts/imaging_study.py --out results/imaging --verify
+python scripts/wide_study.py --source imaging --out results/wide --verify
+python -m pip install Pillow==13.0.0
+python scripts/imaging_runtime.py --fetch
+taskset -c 0 python scripts/imaging_trial.py
+python scripts/imaging_study.py
+~~~
+
+[Machine, timings and decisions](../results/imaging) ·
+[Trial code](../scripts/imaging_trial.py) ·
+[Comparison](../scripts/imaging_study.py)
