@@ -1,5 +1,6 @@
 """Verify physical pairing, both clocks and error on a restarted suite."""
 
+import gzip
 import json
 
 import pytest
@@ -110,3 +111,38 @@ def test_controller_writes_an_assignment_before_the_two_runs(tmp_path):
     with path.open("w") as stream:
         assert c.trial.conduct(header, stream, server, lambda: next(bits))
     assert [json.loads(line) for line in path.read_bytes().splitlines()] == [header, *rows]
+
+
+def test_paused_cases_still_count_and_cannot_hide_trials(monkeypatch, tmp_path):
+    _, steps = launches()
+    ready = {
+        v["side"]: {"record": v, "build": {"commands": {"flags": ["debug"]}}}
+        for v in steps
+        if "side" in v
+    }
+    monkeypatch.setattr(c, "inventory", lambda _: (ready, {}))
+    result = c.study(tmp_path, ["power"], ["power"])
+    assert result["overall"]["selected"] == result["overall"]["preflight_only"] == 1
+    assert result["overall"]["calls"] == result["overall"]["complete"] == 0
+    assert "report" not in result["cases"]["power"]
+    with pytest.raises(ValueError, match="duplicate"):
+        c.study(tmp_path, ["power"], ["power", "power"])
+    with pytest.raises(ValueError, match="successful preflights"):
+        c.paused_case({"new": ready["new"]}, "power")
+    ready["old"]["record"]["roster"].append("added")
+    with pytest.raises(ValueError, match="Different preflight"):
+        c.paused_case(ready, "power")
+    path = tmp_path / "power.jsonl.gz"
+    header, rows = launches()
+    path.write_bytes(
+        gzip.compress(
+            b"".join(json.dumps(row).encode() + b"\n" for row in [header, *rows]), mtime=0
+        )
+    )
+    with pytest.raises(ValueError, match="started comparison"):
+        c.study(tmp_path, ["power"], ["power"])
+    monkeypatch.setattr(c, "verify_header", lambda *_: None)
+    assert c.study(tmp_path, ["power"])["overall"]["complete"] == 1
+    (tmp_path / "power.jsonl").touch()
+    with pytest.raises(ValueError, match="Duplicate CTest trial"):
+        c.study(tmp_path, ["power"])

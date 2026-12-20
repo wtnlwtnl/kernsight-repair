@@ -1,0 +1,74 @@
+{
+  "commands": {
+    "compile": [
+      "cmake",
+      "--build",
+      "/build",
+      "--parallel",
+      "1"
+    ],
+    "configure": [
+      "cmake",
+      "-S",
+      "/src",
+      "-B",
+      "/build",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_C_FLAGS_DEBUG=-g0",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-g0",
+      "-DCMAKE_INSTALL_PREFIX=/gtest",
+      "-DBUILD_GMOCK=OFF"
+    ],
+    "install": [
+      "cmake",
+      "--install",
+      "/build"
+    ]
+  },
+  "ok": true,
+  "source": "gtest.tar.gz",
+  "steps": {
+    "compile": {
+      "code": 0,
+      "log_sha256": "e8402dd4df49997db0291f024bd57406efd27a57f148c7a74962e91653c3fd41",
+      "params": [
+        "cmake",
+        "--build",
+        "/build",
+        "--parallel",
+        "1"
+      ],
+      "wall_s": 9.346
+    },
+    "configure": {
+      "code": 0,
+      "log_sha256": "0089c018d5d00a3907fc9f14acc97ca8a298232948311be4caac1fb57d1d6898",
+      "params": [
+        "cmake",
+        "-S",
+        "/src",
+        "-B",
+        "/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCMAKE_C_FLAGS_DEBUG=-g0",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g0",
+        "-DCMAKE_INSTALL_PREFIX=/gtest",
+        "-DBUILD_GMOCK=OFF"
+      ],
+      "wall_s": 1.082
+    },
+    "install": {
+      "code": 0,
+      "log_sha256": "c301945ba42d52918949398d8a1def2b8c8e3090bb998dc9dad7eaa11f30a63e",
+      "params": [
+        "cmake",
+        "--install",
+        "/build"
+      ],
+      "wall_s": 0.083
+    }
+  },
+  "token": "gtest"
+}

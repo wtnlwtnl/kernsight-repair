@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 from pathlib import Path
@@ -235,11 +236,48 @@ def scores(base, pairs):
     return report
 
 
-def study(out, keys):
+def paused_case(ready, key):
+    """A prepared comparison is neither a negative result nor an exclusion."""
+    entries = {}
+    for name, item in ready.items():
+        row = item["record"]
+        if row["key"] == key and row["ok"]:
+            if row["side"] in entries:
+                raise ValueError("Ambiguous successful preflights")
+            entries[row["side"]] = name
+    if set(entries) != set(build.SIDES):
+        raise ValueError("A paused case must have two successful preflights")
+    before, after = (ready[entries[side]] for side in build.SIDES)
+    if (
+        trial.identity(before["record"]) != trial.identity(after["record"])
+        or before["build"]["commands"] != after["build"]["commands"]
+    ):
+        raise ValueError("Different preflight suites or flags")
+    return {
+        "status": "preflight_only",
+        "preflights": entries,
+        "suite_size": len(before["record"]["roster"]),
+        "test": before["record"]["label"],
+    }
+
+
+def study(out, keys, paused=()):
+    if len(set(paused)) != len(paused) or not set(paused).issubset(keys):
+        raise ValueError("Unknown or duplicate paused comparison")
     ready, setup = inventory(out)
     data = {}
     for key in keys:
         path = out / (key + ".jsonl")
+        packed = path.with_suffix(".jsonl.gz")
+        if packed.exists():
+            if path.exists():
+                raise ValueError("Duplicate CTest trial files")
+            path = packed
+        if key in paused:
+            if path.exists():
+                raise ValueError("Cannot hide a started comparison")
+            data[key] = paused_case(ready, key)
+            continue
         if not path.exists():
             # A case may be ineligible only when documented in a failure register.
             reason = json.loads((out / "excluded.json").read_text())[key]
@@ -247,7 +285,7 @@ def study(out, keys):
                 raise ValueError("Missing preflight exclusion reason")
             data[key] = {"excluded": reason}
             continue
-        with path.open() as f:
+        with gzip.open(path, "rt") if path == packed else path.open() as f:
             header = json.loads(next(f))
             verify_header(header, out, key, ready)
             entry, base, pairs = read_trial(map(json.loads, f), header)
@@ -275,6 +313,7 @@ def study(out, keys):
         "setup": setup,
         "overall": {
             "selected": len(keys),
+            "preflight_only": len(paused),
             "complete": len(complete),
             "calls": sum(x.get("invocations", 0) for x in data.values()),
             "elapsed_ns": sum(x.get("time_ns", 0) for x in data.values()),
@@ -288,10 +327,17 @@ def main():
     cli.add_argument("--out", type=Path, default=Path("runs/ctest"))
     cli.add_argument("--verify", action="store_true")
     cli.add_argument("--inspect", nargs="+", choices=build.KEYS)
+    cli.add_argument(
+        "--paused",
+        nargs="+",
+        choices=build.KEYS,
+        default=(),
+        help="Account for ready cases without any formal runs at this checkpoint",
+    )
     a = cli.parse_args()
     if a.inspect and a.verify:
         cli.error("Verification requires the full census")
-    data = study(a.out, a.inspect or build.KEYS)
+    data = study(a.out, a.inspect or build.KEYS, a.paused)
     dest = a.out / "study.json"
     if a.verify:
         if data != json.loads(dest.read_bytes()):
@@ -301,7 +347,13 @@ def main():
             json.dump(data, f, indent=2, allow_nan=False)
             f.write("\n")
     for key, c in data["cases"].items():
-        print(key, c.get("report", {}).get("overall") or c.get("incomplete") or c["excluded"])
+        print(
+            key,
+            c.get("report", {}).get("overall")
+            or c.get("incomplete")
+            or c.get("status")
+            or c["excluded"],
+        )
     print(data["overall"])
 
 

@@ -1,0 +1,239 @@
+{
+  "cases": {
+    "prime": {
+      "invocations": 42,
+      "time_ns": 2839962780783,
+      "incomplete": null,
+      "reference": 16,
+      "pairs": 13,
+      "assignments": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sha256": "d3ca3e337f029711099bf5edf71f22493e6060ef89234d24cbaa5a779c3a09d1",
+      "suite_size": 39,
+      "test": "api",
+      "method": "CTest",
+      "report": {
+        "twice_ns": [
+          137030000000,
+          1950000000
+        ],
+        "overall": {
+          "n": 13,
+          "median_ns": {
+            "old": [
+              66940000000,
+              1620000000
+            ],
+            "new": [
+              64020000000,
+              910000000
+            ]
+          },
+          "fits": 13,
+          "slow": 13,
+          "masked": 13,
+          "without_saving": 13,
+          "robust_masked": 13,
+          "robust_without_saving": 13,
+          "optimized_fits": 13,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        },
+        "old_first": {
+          "n": 5,
+          "median_ns": {
+            "old": [
+              68510000000,
+              1590000000
+            ],
+            "new": [
+              63680000000,
+              910000000
+            ]
+          },
+          "fits": 5,
+          "slow": 5,
+          "masked": 5,
+          "without_saving": 5,
+          "robust_masked": 5,
+          "robust_without_saving": 5,
+          "optimized_fits": 5,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        },
+        "new_first": {
+          "n": 8,
+          "median_ns": {
+            "old": [
+              63980000000.0,
+              1695000000.0
+            ],
+            "new": [
+              64485000000.0,
+              915000000.0
+            ]
+          },
+          "fits": 8,
+          "slow": 8,
+          "masked": 8,
+          "without_saving": 8,
+          "robust_masked": 8,
+          "robust_without_saving": 8,
+          "optimized_fits": 8,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        }
+      }
+    },
+    "power": {
+      "status": "preflight_only",
+      "preflights": {
+        "new": "power-new-1.json",
+        "old": "power-old-1.json"
+      },
+      "suite_size": 68,
+      "test": "func-memory-16"
+    },
+    "copy": {
+      "status": "preflight_only",
+      "preflights": {
+        "new": "copy-new-1.json",
+        "old": "copy-old-1.json"
+      },
+      "suite_size": 72,
+      "test": "perf-memcpy-check"
+    },
+    "pool": {
+      "invocations": 42,
+      "time_ns": 3206648263639,
+      "incomplete": null,
+      "reference": 16,
+      "pairs": 13,
+      "assignments": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "f1bdbaf68f994bf749b86b2dec75cbf8d728e17a9993fb215d909514211751b6",
+      "suite_size": 3137,
+      "test": "ThreadPoolTest.TestPool",
+      "method": "CTest",
+      "report": {
+        "twice_ns": [
+          175500000000,
+          400000000
+        ],
+        "overall": {
+          "n": 13,
+          "median_ns": {
+            "old": [
+              66760000000,
+              150000000
+            ],
+            "new": [
+              69060000000,
+              160000000
+            ]
+          },
+          "fits": 13,
+          "slow": 0,
+          "masked": 0,
+          "without_saving": 0,
+          "robust_masked": 0,
+          "robust_without_saving": 0,
+          "optimized_fits": 13,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        },
+        "old_first": {
+          "n": 9,
+          "median_ns": {
+            "old": [
+              65640000000,
+              140000000
+            ],
+            "new": [
+              67870000000,
+              160000000
+            ]
+          },
+          "fits": 9,
+          "slow": 0,
+          "masked": 0,
+          "without_saving": 0,
+          "robust_masked": 0,
+          "robust_without_saving": 0,
+          "optimized_fits": 9,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        },
+        "new_first": {
+          "n": 4,
+          "median_ns": {
+            "old": [
+              71265000000.0,
+              165000000.0
+            ],
+            "new": [
+              81070000000.0,
+              145000000.0
+            ]
+          },
+          "fits": 4,
+          "slow": 0,
+          "masked": 0,
+          "without_saving": 0,
+          "robust_masked": 0,
+          "robust_without_saving": 0,
+          "optimized_fits": 4,
+          "optimized_slow": 0,
+          "optimized_masked": 0
+        }
+      }
+    }
+  },
+  "setup": {
+    "attempts": 8,
+    "failed": {},
+    "builds": 8,
+    "build_ms": 7375738,
+    "preflight_ns": 1065972040426
+  },
+  "overall": {
+    "selected": 4,
+    "preflight_only": 2,
+    "complete": 2,
+    "calls": 84,
+    "elapsed_ns": 6046611044422,
+    "majorities": {
+      "masked": 1,
+      "without_saving": 1,
+      "robust_masked": 1,
+      "robust_without_saving": 1,
+      "optimized_masked": 0
+    }
+  }
+}
