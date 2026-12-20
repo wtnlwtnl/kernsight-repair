@@ -219,3 +219,79 @@ tokens are distinct across stages and jobs. A finite input domain
 allows identical parameter values to recur. The common dense arm
 pool caps balanced comparisons at the available 59 post-pilot draws.
 This cap binds for the 95% singleton.
+
+## Results for the real 1.5.6 to 2.0.0 transition
+
+Every result agreed with its independent oracle. The first alarm
+was timely in 49 of the 56 jobs, premature in six and absent in one.
+One unchanged job among 14 had an alarm after the nominal switch
+and two before it. At 90%, an action needs at least 116 hits in the
+128-request assessment and each proper subset needs 13 valid misses.
+Twenty-three changed jobs had an adequate one- or two-edit action,
+including 21 with an eligible alarm. Only two of these alarms
+ranked an adequate singleton first. Using all three rewrites met
+the goal 37 times, in 23 of which fewer edits also sufficed.
+Going back to 1.5.6 met the joint time and saving goals 35 times.
+Moving on to 2.0.1 met them zero times. These are job counts.
+
+The first row below is the physical trial. Remaining rows are
+counterfactual replays on separate, common comparisons. The three
+middle evaluation columns give the number with support at the job-only
+anchor when assessment uses the indicated success fraction, irrespective
+of what the policy tested. The last requires support up to the entire
+reported level at the policy's own fraction.
+
+|Design|Calls|Returns|Pairs|50%|90%|95%|Entire|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Live 90%|1,263|5|4|5|4|2|4|
+|Unequal 90%|1,209|3|2|3|2|2|2|
+|Balanced 90%|870|1|0|1|0|0|0|
+|Unequal 95%|1,631|2|2|1|2|1|1|
+|Balanced 95%|894|0|0|0|0|0|0|
+|Majority|2,639|14|6|12|5|2|11|
+
+One of the five live repairs, sort + scores in a job also including
+keys, had 115 hits. One more would have passed. The other four had
+121, 127, 126 and 117. In the last example, rewriting batch and walk
+on 2.0.0 met the goal where the old engine alone did not. The live
+trial used 40 additional executions for functional checks, separate
+from the decision cost. A complete execution of every selected
+confirmation schedule would have cost 2,900. The live and common
+panels have different requests and contexts. A difference of a few
+acceptances gives little evidence of stable superiority. There were
+no high-service returns on the 14 unchanged controls. The majority
+replay did find a useful rewrite once on a control. A faster query
+can be available even in the absence of a release.
+
+Median times in milliseconds over 21 bundles × 128 assessments for
+each question follow. Each forward change runs by itself in its job.
+Repetition here measures variation with inputs and companions.
+
+|Query|1.5.6|2.0.0|2.0.1|2.0.0 with edit|
+|---|---:|---:|---:|---:|
+|walk|5.571|17.343|16.502|9.662|
+|batch|11.045|15.295|14.394|2.366|
+|lateral|3.935|5.698|5.292|5.073|
+|keys|4.681|5.239|5.358|3.267|
+|bands|12.937|21.388|21.871|9.622|
+|scores|3.953|11.864|3.885|3.928|
+|sort|4.276|26.373|27.600|4.235|
+|parts|16.399|31.403|29.950|24.151|
+
+Two interruptions split the shuffled schedule after 26 and 47 jobs.
+The journal preserved completed cases and repeated the incomplete
+one each time under the same program and worker checks. The recorded
+1,444 seconds of wall time for measurement cover the final segment,
+including replay checks on earlier cases. The preceding logs record
+1,625 and 1,384 seconds through those two checkpoints. The three
+segments therefore account for at least 74 minutes. The archived
+log and source verification recomputed the reference digests for
+all 70 episodes.
+
+[Timings and summaries](../results/duck/) ·
+[Independent policy replay](../scripts/duck_study.py)
+
+~~~bash
+python scripts/duck_study.py --out results/duck --verify
+python scripts/duck_trial.py --out results/duck --verify-source
+~~~

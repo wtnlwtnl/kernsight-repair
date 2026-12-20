@@ -1,0 +1,1208 @@
+{
+  "primary": {
+    "n": 56,
+    "trace": {
+      "alarm": 49,
+      "early": 6,
+      "warm_and_trace": 2203,
+      "actual_calls": 1303,
+      "shadow_calls": 20923,
+      "panel_calls": 2240,
+      "held_calls": 71680,
+      "mismatches": 0,
+      "opportunity50": 40,
+      "opportunity5pt_50": 7,
+      "with_alarm50": 35,
+      "first50": 9,
+      "covered2_50": 30,
+      "all50": 46,
+      "previous50": 51,
+      "patch50": 3,
+      "all_excess50": 40,
+      "opportunity90": 23,
+      "opportunity5pt_90": 1,
+      "with_alarm90": 21,
+      "first90": 2,
+      "covered2_90": 17,
+      "all90": 37,
+      "previous90": 35,
+      "patch90": 0,
+      "all_excess90": 23,
+      "opportunity95": 18,
+      "opportunity5pt_95": 0,
+      "with_alarm95": 16,
+      "first95": 1,
+      "covered2_95": 12,
+      "all95": 33,
+      "previous95": 26,
+      "patch95": 0,
+      "all_excess95": 18
+    },
+    "delay": {
+      "1": 46,
+      "-1": 7,
+      "0": 3
+    },
+    "decisions": {
+      "live": {
+        "cost": 1263,
+        "complete_cost": 2900,
+        "selected_pair": 21,
+        "kept": 5,
+        "pair": 4,
+        "claimed5": 1,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 1,
+        "only_forward_patch": 4,
+        "reason": {
+          "retained": 5,
+          "insufficient": 31,
+          "no_alarm": 7,
+          "no_nominee": 13
+        },
+        "held50": {
+          "abstain": 51,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 5
+        },
+        "pairs50": 4,
+        "held90": {
+          "abstain": 51,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 4
+        },
+        "pairs90": 3,
+        "held95": {
+          "abstain": 51,
+          "invalid": 0,
+          "late": 3,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 2
+        },
+        "pairs95": 1,
+        "entire_range": 4
+      },
+      "unequal90": {
+        "cost": 1209,
+        "complete_cost": 2778,
+        "selected_pair": 20,
+        "kept": 3,
+        "pair": 2,
+        "claimed5": 1,
+        "supported5": 1,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 2,
+        "reason": {
+          "insufficient": 31,
+          "no_nominee": 15,
+          "no_alarm": 7,
+          "retained": 3
+        },
+        "held50": {
+          "abstain": 53,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 3
+        },
+        "pairs50": 2,
+        "held90": {
+          "abstain": 53,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 2
+        },
+        "pairs90": 2,
+        "held95": {
+          "abstain": 53,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 2
+        },
+        "pairs95": 2,
+        "entire_range": 2
+      },
+      "balanced90": {
+        "cost": 870,
+        "complete_cost": 2890,
+        "selected_pair": 20,
+        "kept": 1,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "insufficient": 33,
+          "no_nominee": 15,
+          "no_alarm": 7,
+          "retained": 1
+        },
+        "held50": {
+          "abstain": 55,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 1
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 55,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 55,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "unequal95": {
+        "cost": 1631,
+        "complete_cost": 5258,
+        "selected_pair": 20,
+        "kept": 2,
+        "pair": 2,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 1,
+        "reason": {
+          "insufficient": 32,
+          "no_nominee": 15,
+          "no_alarm": 7,
+          "retained": 2
+        },
+        "held50": {
+          "abstain": 54,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 1,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 1
+        },
+        "pairs50": 1,
+        "held90": {
+          "abstain": 54,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 2
+        },
+        "pairs90": 2,
+        "held95": {
+          "abstain": 54,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 1
+        },
+        "pairs95": 1,
+        "entire_range": 1
+      },
+      "balanced95": {
+        "cost": 894,
+        "complete_cost": 5218,
+        "selected_pair": 20,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "insufficient": 34,
+          "no_nominee": 15,
+          "no_alarm": 7
+        },
+        "held50": {
+          "abstain": 56,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 56,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 56,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "majority": {
+        "cost": 2639,
+        "complete_cost": 3161,
+        "selected_pair": 21,
+        "kept": 14,
+        "pair": 6,
+        "claimed5": 1,
+        "supported5": 1,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 10,
+        "reason": {
+          "retained": 14,
+          "insufficient": 27,
+          "no_alarm": 7,
+          "no_nominee": 8
+        },
+        "held50": {
+          "abstain": 42,
+          "invalid": 0,
+          "late": 2,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 12
+        },
+        "pairs50": 4,
+        "held90": {
+          "abstain": 42,
+          "invalid": 0,
+          "late": 9,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 5
+        },
+        "pairs90": 3,
+        "held95": {
+          "abstain": 42,
+          "invalid": 0,
+          "late": 12,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 2
+        },
+        "pairs95": 1,
+        "entire_range": 11
+      }
+    },
+    "paired": {
+      "live-unequal90": {
+        "minimal50": [
+          1,
+          4,
+          2,
+          49
+        ],
+        "minimal90": [
+          1,
+          3,
+          1,
+          51
+        ],
+        "minimal95": [
+          1,
+          1,
+          1,
+          53
+        ],
+        "different": 6
+      },
+      "unequal90-balanced90": {
+        "minimal50": [
+          1,
+          2,
+          0,
+          53
+        ],
+        "minimal90": [
+          0,
+          2,
+          0,
+          54
+        ],
+        "minimal95": [
+          0,
+          2,
+          0,
+          54
+        ],
+        "different": 2
+      },
+      "unequal90-majority": {
+        "minimal50": [
+          2,
+          1,
+          10,
+          43
+        ],
+        "minimal90": [
+          1,
+          1,
+          4,
+          50
+        ],
+        "minimal95": [
+          1,
+          1,
+          1,
+          53
+        ],
+        "different": 13
+      },
+      "unequal95-balanced95": {
+        "minimal50": [
+          0,
+          1,
+          0,
+          55
+        ],
+        "minimal90": [
+          0,
+          2,
+          0,
+          54
+        ],
+        "minimal95": [
+          0,
+          1,
+          0,
+          55
+        ],
+        "different": 2
+      },
+      "unequal95-majority": {
+        "minimal50": [
+          0,
+          1,
+          12,
+          43
+        ],
+        "minimal90": [
+          0,
+          2,
+          5,
+          49
+        ],
+        "minimal95": [
+          0,
+          1,
+          2,
+          53
+        ],
+        "different": 16
+      },
+      "unequal90-unequal95": {
+        "minimal50": [
+          1,
+          2,
+          0,
+          53
+        ],
+        "minimal90": [
+          1,
+          1,
+          1,
+          53
+        ],
+        "minimal95": [
+          1,
+          1,
+          0,
+          54
+        ],
+        "different": 3
+      }
+    }
+  },
+  "control": {
+    "n": 14,
+    "trace": {
+      "alarm": 1,
+      "early": 2,
+      "warm_and_trace": 550,
+      "actual_calls": 34,
+      "shadow_calls": 427,
+      "panel_calls": 560,
+      "held_calls": 17920,
+      "mismatches": 0,
+      "opportunity50": 14,
+      "opportunity5pt_50": 9,
+      "with_alarm50": 1,
+      "first50": 1,
+      "covered2_50": 1,
+      "all50": 14,
+      "previous50": 0,
+      "patch50": 2,
+      "all_excess50": 14,
+      "opportunity90": 12,
+      "opportunity5pt_90": 6,
+      "with_alarm90": 1,
+      "first90": 1,
+      "covered2_90": 1,
+      "all90": 12,
+      "previous90": 0,
+      "patch90": 0,
+      "all_excess90": 12,
+      "opportunity95": 10,
+      "opportunity5pt_95": 1,
+      "with_alarm95": 1,
+      "first95": 0,
+      "covered2_95": 1,
+      "all95": 12,
+      "previous95": 0,
+      "patch95": 0,
+      "all_excess95": 10
+    },
+    "delay": {
+      "-1": 13,
+      "0": 1
+    },
+    "decisions": {
+      "live": {
+        "cost": 34,
+        "complete_cost": 72,
+        "selected_pair": 0,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "no_alarm": 13,
+          "insufficient": 1
+        },
+        "held50": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "unequal90": {
+        "cost": 22,
+        "complete_cost": 72,
+        "selected_pair": 0,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "no_alarm": 13,
+          "insufficient": 1
+        },
+        "held50": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "balanced90": {
+        "cost": 22,
+        "complete_cost": 80,
+        "selected_pair": 0,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "no_alarm": 13,
+          "insufficient": 1
+        },
+        "held50": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "unequal95": {
+        "cost": 22,
+        "complete_cost": 132,
+        "selected_pair": 0,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "no_alarm": 13,
+          "insufficient": 1
+        },
+        "held50": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "balanced95": {
+        "cost": 22,
+        "complete_cost": 132,
+        "selected_pair": 0,
+        "kept": 0,
+        "pair": 0,
+        "claimed5": 0,
+        "supported5": 0,
+        "only_forward_all": 0,
+        "only_forward_previous": 0,
+        "only_forward_patch": 0,
+        "reason": {
+          "no_alarm": 13,
+          "insufficient": 1
+        },
+        "held50": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 14,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 0
+      },
+      "majority": {
+        "cost": 73,
+        "complete_cost": 73,
+        "selected_pair": 0,
+        "kept": 1,
+        "pair": 0,
+        "claimed5": 1,
+        "supported5": 1,
+        "only_forward_all": 0,
+        "only_forward_previous": 1,
+        "only_forward_patch": 1,
+        "reason": {
+          "no_alarm": 13,
+          "retained": 1
+        },
+        "held50": {
+          "abstain": 13,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 1
+        },
+        "pairs50": 0,
+        "held90": {
+          "abstain": 13,
+          "invalid": 0,
+          "late": 0,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 1
+        },
+        "pairs90": 0,
+        "held95": {
+          "abstain": 13,
+          "invalid": 0,
+          "late": 1,
+          "tie": 0,
+          "excess": 0,
+          "miss_tie": 0,
+          "unresolved": 0,
+          "minimal": 0
+        },
+        "pairs95": 0,
+        "entire_range": 1
+      }
+    },
+    "paired": {
+      "live-unequal90": {
+        "minimal50": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal90": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 0
+      },
+      "unequal90-balanced90": {
+        "minimal50": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal90": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 0
+      },
+      "unequal90-majority": {
+        "minimal50": [
+          0,
+          0,
+          1,
+          13
+        ],
+        "minimal90": [
+          0,
+          0,
+          1,
+          13
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 1
+      },
+      "unequal95-balanced95": {
+        "minimal50": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal90": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 0
+      },
+      "unequal95-majority": {
+        "minimal50": [
+          0,
+          0,
+          1,
+          13
+        ],
+        "minimal90": [
+          0,
+          0,
+          1,
+          13
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 1
+      },
+      "unequal90-unequal95": {
+        "minimal50": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal90": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "minimal95": [
+          0,
+          0,
+          0,
+          14
+        ],
+        "different": 0
+      }
+    }
+  },
+  "operations": {
+    "walk": {
+      "n": 2688,
+      "ns": {
+        "previous": 5571022.0,
+        "current": 17342821.0,
+        "patch": 16501527.5,
+        "edit": 9661652.5
+      },
+      "current_vs_previous": {
+        "median_ratio": 3.1395885076657812,
+        "faster": 25,
+        "saves_gt20": 19
+      },
+      "patch_vs_current": {
+        "median_ratio": 0.9495954238587891,
+        "faster": 1624,
+        "saves_gt20": 572
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.5537668786330212,
+        "faster": 2618,
+        "saves_gt20": 2525
+      },
+      "edit_vs_previous": {
+        "median_ratio": 1.7262632785022292,
+        "faster": 91,
+        "saves_gt20": 51
+      }
+    },
+    "batch": {
+      "n": 2688,
+      "ns": {
+        "previous": 11044520.5,
+        "current": 15295043.5,
+        "patch": 14394383.0,
+        "edit": 2365701.0
+      },
+      "current_vs_previous": {
+        "median_ratio": 1.3791614021035263,
+        "faster": 177,
+        "saves_gt20": 61
+      },
+      "patch_vs_current": {
+        "median_ratio": 0.9460774595612758,
+        "faster": 1714,
+        "saves_gt20": 415
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.15299282396473346,
+        "faster": 2682,
+        "saves_gt20": 2681
+      },
+      "edit_vs_previous": {
+        "median_ratio": 0.21185977602692962,
+        "faster": 2682,
+        "saves_gt20": 2680
+      }
+    },
+    "lateral": {
+      "n": 2688,
+      "ns": {
+        "previous": 3935036.5,
+        "current": 5698060.5,
+        "patch": 5292399.5,
+        "edit": 5073098.0
+      },
+      "current_vs_previous": {
+        "median_ratio": 1.4480811879600104,
+        "faster": 340,
+        "saves_gt20": 123
+      },
+      "patch_vs_current": {
+        "median_ratio": 0.9333163629394123,
+        "faster": 1659,
+        "saves_gt20": 617
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.8852969391999164,
+        "faster": 2089,
+        "saves_gt20": 674
+      },
+      "edit_vs_previous": {
+        "median_ratio": 1.284458180379327,
+        "faster": 563,
+        "saves_gt20": 218
+      }
+    },
+    "keys": {
+      "n": 2688,
+      "ns": {
+        "previous": 4681433.5,
+        "current": 5238529.5,
+        "patch": 5358405.0,
+        "edit": 3267089.0
+      },
+      "current_vs_previous": {
+        "median_ratio": 1.115356620115594,
+        "faster": 886,
+        "saves_gt20": 293
+      },
+      "patch_vs_current": {
+        "median_ratio": 1.0200865963024683,
+        "faster": 1233,
+        "saves_gt20": 312
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.6265397099012142,
+        "faster": 2613,
+        "saves_gt20": 2407
+      },
+      "edit_vs_previous": {
+        "median_ratio": 0.6883921410480383,
+        "faster": 2503,
+        "saves_gt20": 1966
+      }
+    },
+    "bands": {
+      "n": 2688,
+      "ns": {
+        "previous": 12936577.0,
+        "current": 21387617.0,
+        "patch": 21871268.5,
+        "edit": 9622361.0
+      },
+      "current_vs_previous": {
+        "median_ratio": 1.6482104868096208,
+        "faster": 66,
+        "saves_gt20": 42
+      },
+      "patch_vs_current": {
+        "median_ratio": 1.0207393197968617,
+        "faster": 1168,
+        "saves_gt20": 275
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.4479373932883699,
+        "faster": 2655,
+        "saves_gt20": 2635
+      },
+      "edit_vs_previous": {
+        "median_ratio": 0.738537779045988,
+        "faster": 2476,
+        "saves_gt20": 1894
+      }
+    },
+    "scores": {
+      "n": 2688,
+      "ns": {
+        "previous": 3952621.0,
+        "current": 11863918.0,
+        "patch": 3884982.0,
+        "edit": 3928355.0
+      },
+      "current_vs_previous": {
+        "median_ratio": 2.9692189779621696,
+        "faster": 28,
+        "saves_gt20": 18
+      },
+      "patch_vs_current": {
+        "median_ratio": 0.3260959709874286,
+        "faster": 2662,
+        "saves_gt20": 2654
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.3327371493123252,
+        "faster": 2661,
+        "saves_gt20": 2653
+      },
+      "edit_vs_previous": {
+        "median_ratio": 0.9906108618388301,
+        "faster": 1398,
+        "saves_gt20": 540
+      }
+    },
+    "sort": {
+      "n": 2688,
+      "ns": {
+        "previous": 4275559.0,
+        "current": 26372541.5,
+        "patch": 27600225.0,
+        "edit": 4235092.5
+      },
+      "current_vs_previous": {
+        "median_ratio": 6.003910572864457,
+        "faster": 5,
+        "saves_gt20": 3
+      },
+      "patch_vs_current": {
+        "median_ratio": 1.0481734229581017,
+        "faster": 1000,
+        "saves_gt20": 258
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.16149956867030146,
+        "faster": 2678,
+        "saves_gt20": 2672
+      },
+      "edit_vs_previous": {
+        "median_ratio": 0.9792656763526663,
+        "faster": 1441,
+        "saves_gt20": 604
+      }
+    },
+    "parts": {
+      "n": 2688,
+      "ns": {
+        "previous": 16399135.0,
+        "current": 31402662.5,
+        "patch": 29950315.0,
+        "edit": 24151155.5
+      },
+      "current_vs_previous": {
+        "median_ratio": 1.8996582464258172,
+        "faster": 32,
+        "saves_gt20": 19
+      },
+      "patch_vs_current": {
+        "median_ratio": 0.9531361200945565,
+        "faster": 1746,
+        "saves_gt20": 437
+      },
+      "edit_vs_current": {
+        "median_ratio": 0.7683888364829135,
+        "faster": 2370,
+        "saves_gt20": 1720
+      },
+      "edit_vs_previous": {
+        "median_ratio": 1.468732548420154,
+        "faster": 170,
+        "saves_gt20": 42
+      }
+    }
+  },
+  "ns": {
+    "0": 49680359.5,
+    "1": 40047933.0,
+    "2": 38937871.0,
+    "3": 29406832.5,
+    "4": 41782366.0,
+    "5": 31200478.5,
+    "6": 30768220.0,
+    "7": 19675673.5,
+    "8": 22858122.5,
+    "9": 46861858.0
+  }
+}

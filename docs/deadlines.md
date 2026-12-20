@@ -245,3 +245,22 @@ intermediate masks, respectively. Only the latter lacks error control.
 python -m pytest tests/test_deadlines.py
 python scripts/deadline_study.py --source discovery --out results/deadlines --verify
 ~~~
+
+## DuckDB as an additional comparison
+
+With all stages at the initial goal, 49 of 56 upgrades had timely
+alerts and 18 produced a proposal. All seven anchor returns were
+pairs and six received support. The complete rule and the constant
+each gave two returns with two supported, and one at five points.
+No nonconstant rule survived. The adjusted comparison gave one
+supported return. Extrapolating endpoints gave three returns with
+two supported. On the 14 unchanged controls there was a timely
+alert on one, giving one sufficient and supported singleton.
+The available SQL rewrite can speed up the existing release too.
+This analysis uses a majority, separate from the [90% physical
+trial](quantiles.md). The job and release remain the same across
+both analyses.
+
+~~~bash
+python scripts/deadline_study.py --source duck --out results/deadlines --verify
+~~~

@@ -347,6 +347,7 @@ def main():
         ("window_study", "--root", root, "--source", "mixed", "--verify"),
         ("window_study", "--root", root, "--source", "catalog", "--verify"),
         ("catalog_study", "--out", root / "catalog", "--verify"),
+        ("duck_study", "--out", root / "duck", "--verify"),
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),
         ("support_study", "--root", root, "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
@@ -410,7 +411,7 @@ def main():
             name,
             "--verify",
         )
-        for name in ("discovery", "original", "one", "pipelines", "catalog")
+        for name in ("discovery", "original", "one", "pipelines", "catalog", "duck")
     ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
