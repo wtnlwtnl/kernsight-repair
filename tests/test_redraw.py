@@ -103,3 +103,61 @@ def test_invalid_samples():
     for args in [(2, 1), (1, 2), (0, 0), (1, 0), (1, True)]:
         with pytest.raises(ValueError):
             b.ways(*args)
+
+
+def split_reference(p, n, k, held_k):
+    from kernsight.redraw import Split
+
+    def valid(selected, threshold):
+        return (
+            p.eligible
+            and not p.veto & selected
+            and all((selected & ~f).bit_count() >= threshold for f in p.against)
+        )
+
+    rows = [0] * 4
+    for ids in combinations(range(p.size), n):
+        mask = sum(1 << i for i in ids)
+        first = valid(mask, k)
+        last = valid(((1 << p.size) - 1) ^ mask, held_k)
+        rows[(0 if first else 2) + int(not last)] += 1
+    return Split(*rows)
+
+
+def test_exact_two_batch_count_on_small_populations():
+    from kernsight.redraw import partitions
+
+    for x, y in combinations(range(16), 2):
+        for veto in (0, 1, 5, 15):
+            p = Ballots(tuple(range(4)), (x, y), veto)
+            for n in range(1, 4):
+                for k in range(1, n + 1):
+                    for h in range(1, 5 - n):
+                        assert partitions(p, n, k, h) == split_reference(p, n, k, h)
+
+
+def test_two_batch_randomized_asymmetric_thresholds():
+    from kernsight.redraw import partitions
+
+    rng = Random(3136859)
+    for _ in range(640):
+        n = rng.randint(1, 9)
+        k = rng.randint(1, n)
+        h = rng.randint(1, 10 - n)
+        table = tuple(rng.getrandbits(10) for _ in range(rng.randint(1, 7)))
+        p = Ballots(tuple(range(10)), table, rng.choice((0, 0, 0, 16)), rng.random() > 0.1)
+        both = partitions(p, n, k, h)
+        assert both == split_reference(p, n, k, h)
+        other = partitions(p, 10 - n, h, k)
+        assert both.both == other.both
+        assert both.first_only == other.second_only
+
+
+def test_split_drops_no_veto_or_nonvote():
+    from kernsight.redraw import partitions
+
+    p = Ballots(tuple(range(5)), (3, 1), 4)
+    assert partitions(p, 2, 1, 1).both == 0
+    for args in [(5, 1, 1), (4, 1, 2), (3, 4, 1), (3, 2, True)]:
+        with pytest.raises(ValueError):
+            partitions(p, *args)

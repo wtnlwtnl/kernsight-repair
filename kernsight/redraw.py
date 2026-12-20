@@ -67,9 +67,10 @@ def _groups(available, columns):
     return groups
 
 
-def _count(groups, width, n, budget, replace):
+def _count(groups, budgets, n, replace):
     """Enumerate multiplicities of incidence patterns and sum integer weights."""
     # Choose the rows missing no conditions last. They fill the remaining positions.
+    width = len(budgets)
     perfect = groups.get((), 0)
     if not width:
         return perfect**n if replace else comb(perfect, n)
@@ -80,12 +81,12 @@ def _count(groups, width, n, budget, replace):
     for i, tag in enumerate(stages):
         m = groups[tag]
         remaining -= m
-        choices = [m**j if replace else comb(m, j) for j in range(budget + 1)]
+        choices = [m**j if replace else comb(m, j) for j in range(min(budgets[j] for j in tag) + 1)]
         end = tuple(j for j in tag if last[j] == i)
         updated = defaultdict(int)
         for (used, misses), weight in states.items():
             least = 0 if replace else max(0, n - used - remaining)
-            most = min(n - used, budget - max(misses[j] for j in tag))
+            most = min(n - used, min(budgets[j] - misses[j] for j in tag))
             if not replace:
                 most = min(most, m)
             for count in range(least, most + 1):
@@ -170,7 +171,55 @@ class Ballots:
         if any(available - m.bit_count() < need for m in masks):
             return Ways(0, total)
         columns = _maximal(m for m in masks if replace or m.bit_count() > n - k)
-        value = _count(_groups(allowed, columns), len(columns), n, n - k, replace)
+        value = _count(_groups(allowed, columns), (n - k,) * len(columns), n, replace)
         if not 0 <= value <= total:
             raise ArithmeticError("Invalid multiplicity")
         return Ways(value, total)
+
+
+class Split(NamedTuple):
+    both: int
+    first_only: int
+    second_only: int
+    neither: int
+
+    @property
+    def total(self):
+        return sum(self)
+
+
+def _joint(population, n, k, held_k):
+    """Count n-subsets passing on both the subset and its complement."""
+    if population.veto or not population.eligible:
+        return 0
+    if population.minimum < k + held_k:
+        return 0
+    full = (1 << population.size) - 1
+    needed = {}
+    for f in _maximal(population.against):
+        # At most n-k misses in the short set and enough votes left
+        # in the complement, i.e. an upper bound on short successes.
+        success = full ^ f
+        for mask, bound in ((f, n - k), (success, success.bit_count() - held_k)):
+            if bound < min(n, mask.bit_count()):
+                needed[mask] = min(bound, needed.get(mask, n))
+    columns = tuple(needed)
+    return _count(_groups(full, columns), tuple(needed.values()), n, False)
+
+
+def partitions(population: Ballots, n: int, k: int, held_k: int) -> Split:
+    """Fixed vote columns, uniform n-subset first, remaining rows second."""
+    _parameters(population.size, n, k, False)
+    _parameters(population.size, population.size - n, held_k, False)
+    short = population.ways(n, k)
+    long = population.ways(population.size - n, held_k)
+    joint = _joint(population, n, k, held_k)
+    split = Split(
+        joint,
+        short.passing - joint,
+        long.passing - joint,
+        short.total - short.passing - long.passing + joint,
+    )
+    if min(split) < 0 or split.total != short.total or short.total != long.total:
+        raise ArithmeticError("Inconsistent split marginals")
+    return split

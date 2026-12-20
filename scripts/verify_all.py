@@ -401,6 +401,7 @@ def main():
             root / "redraw",
             "--verify",
         ),
+        ("split_study", "--root", root, "--out", root / "split", "--verify"),
         ("consistency", "--root", root, "--verify"),
         ("alarm_rules", "--root", root, "--out", root / "alarm-rules", "--verify"),
         ("range_example", "--root", root, "--verify"),
