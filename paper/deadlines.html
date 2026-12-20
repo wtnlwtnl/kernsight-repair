@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KernSight · 哪条时限决定第二处回退？</title>
+<style>
+:root{--ink:#0e2b3e;--ink2:#30485d;--sub:#526776;--teal:#006d62;--rust:#ab4213;--blue:#3b628c;--line:#d4dfe2;--mint:#def2ea;--ice:#eef3f6;--sand:#fff0e6;--paper:#fff;--dark:#102e3a;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f3f6f5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{color:inherit;background:transparent;border:0;padding:0;cursor:pointer;line-height:1.4}button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #df851a;outline-offset:3px}button:hover{color:var(--teal)}.mono{font-family:var(--mono);letter-spacing:-.02em}.wrap{max-width:1164px;padding:0 28px;margin:auto}
+header{background:var(--dark);color:#fff}header .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}header .brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;letter-spacing:-.035em}header .piece{border-left:1px solid #476371;padding-left:15px;color:#c0d5d9;font-size:13px;font-weight:500;letter-spacing:.04em}
+#language{font-size:13px;min-width:76px;color:white;border:1px solid #59737d;border-radius:6px;padding:5px 10px}#language:hover{border-color:white}
+.intro{padding:23px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(25px,3.1vw,36px);line-height:1.25;letter-spacing:-.045em}.intro p{color:var(--sub);margin-top:8px;font-size:15px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;background:#e5ecec;border-radius:9px;padding:4px}.tabs button{border-radius:6px;font-size:14px;font-weight:600;padding:8px 12px;white-space:normal}.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #17354b1c;color:var(--teal)}
+.board,section{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}section{margin-top:17px;padding:22px 24px}
+.tape{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 22px;font-size:13px;flex-wrap:wrap}.tape .id{color:var(--teal);font:700 14px var(--mono);background:var(--mint);padding:4px 8px;border-radius:4px}.tape span:last-child{margin-left:auto;color:var(--sub)}.tape strong{font-weight:650}
+.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(345px,1fr)}
+.plate{min-width:0;border-right:1px solid var(--line);padding:19px 23px 15px;display:flex;flex-direction:column}
+.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 15px}h2{font-size:17px;line-height:1.4;letter-spacing:-.02em}.small{font-size:13px;color:var(--sub)}.caption{padding-top:12px;color:var(--sub);border-top:1px solid #e2e9eb;line-height:1.7;font-size:14px}.legend{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}.mini{display:inline-block;height:13px;width:18px;border-radius:3px;border:1px solid var(--blue)}.mini.fill{background:var(--blue)}
+#diagram{width:100%;height:auto;max-height:312px;display:block;margin:8px auto 6px;overflow:visible}.node{cursor:pointer;outline:none}.node text{font:650 17px var(--mono);letter-spacing:.03em;user-select:none;pointer-events:none}.node .halo{stroke:transparent;fill:none}.node[aria-pressed=true] .halo{stroke:var(--ink);stroke-width:2.4}.node:hover .halo,.node:focus-visible .halo{stroke:#d2881f;stroke-width:2.4}.node[aria-pressed=true] text{font-weight:800}
+.controls{padding:19px 23px 16px;min-width:0}.reset{font-size:13px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.labels{display:flex;flex-direction:column;gap:6px;margin-top:12px}.stage{width:100%;display:flex;gap:11px;align-items:center;font-size:14px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;color:var(--ink2);text-align:left}.stage span:nth-child(2){overflow-wrap:anywhere;flex:1}.stage .code{font:700 14px var(--mono);text-align:center;display:inline-grid;place-items:center;border-radius:4px;width:24px;height:23px;background:var(--ice);flex:none}.stage[aria-pressed=true]{border-color:#489788;background:#ebf7f3;color:#004f48}.stage[aria-pressed=true] .code{background:var(--teal);color:white}.stage .tick{display:grid;place-items:center;color:var(--sub);border:1px solid #b7c7cc;flex:none;width:18px;height:18px;border-radius:50%;font:700 13px sans-serif}.stage[aria-pressed=true] .tick{background:var(--teal);color:white;border-color:var(--teal)}
+.radius{margin-top:17px}.radius output{font:700 21px var(--mono);letter-spacing:-.06em;color:var(--teal)}
+input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:4px 0 1px;cursor:pointer;height:26px}.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.links button{color:var(--teal);font-size:13px;border-bottom:1px dotted #71a9a0}.links button:hover{border-bottom-style:solid}
+.limits{margin-top:10px;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+#answer{background:var(--dark);color:white;margin-top:17px;padding:14px 16px;border-radius:8px;line-height:1.55}
+#answer .big{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.3;font-weight:600;font-size:14px}#answer strong{color:#97f4d3;font:700 23px var(--mono);letter-spacing:.01em}#answer p{margin-top:5px;color:#d3e2e4;font-size:13px}#answer.out{background:#6a3826}#answer.out strong{color:#ffd8a6}
+.stats{display:flex;align-items:stretch;background:#f7f9f9;border-top:1px solid var(--line)}
+.stat{flex:1;padding:11px 21px;display:flex;align-items:center;gap:11px;justify-content:space-between}
+.stat+.stat{border-left:1px solid var(--line)}.stat b{color:var(--teal);font-size:18px;white-space:nowrap}.stat.bad b{color:var(--rust)}.stat span{font-size:13px}
+#votes{display:grid;grid-template-columns:1fr 1fr;gap:18px 35px;margin:17px 0 7px}.vote-title{color:var(--sub);font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:5px;border-bottom:1px solid var(--line)}.vote-title b{color:var(--ink)}
+.vote{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(83px,.37fr) minmax(80px,1fr) 54px;margin:9px 0;font-size:14px}.vote strong{font:700 14px var(--mono);text-align:right;color:var(--teal)}.vote.bad strong{color:var(--rust)}.cells{display:flex;gap:2px}.cell{height:16px;flex:1;border-radius:2px;background:#dbe4ea;position:relative;min-width:2px}.cell.hit{background:var(--teal)}.cell:not(.hit):after{content:"";position:absolute;left:45%;height:9px;top:3px;border-left:1px solid #6a818d;transform:rotate(25deg)}
+.note{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}.note strong{color:var(--ink)}.note.bad strong{color:var(--rust)}
+details{margin:16px 0 0;border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-weight:600;font-size:14px}#export{font-size:13px;color:var(--teal);padding:6px 12px;border:1px solid #85b5ad;border-radius:6px}
+.tablewrap{overflow:auto;max-height:396px;margin-top:10px}table{font-size:13px;width:100%;min-width:590px;border-collapse:collapse}th,td{padding:6px 10px;text-align:right;border-bottom:1px solid #e2e9eb}th{position:sticky;top:0;background:#e7eff0}td{font-family:var(--mono)}td:first-child,th:first-child{text-align:left}
+footer{color:var(--sub);font-size:13px;padding:19px 0 35px;line-height:1.75;max-width:940px}
+@media(max-width:930px){.grid{grid-template-columns:1.1fr 1fr}.wrap{padding:0 18px}.plate,.controls,section{padding:17px}.stat{padding:12px}.vote{gap:7px}.cell{height:13px}.stat{align-items:start;flex-direction:column-reverse;gap:2px}}
+@media(max-width:780px){.grid,#votes{grid-template-columns:1fr}.plate{border:0;border-bottom:1px solid var(--line)}.grid{display:flex;flex-direction:column}.tape span:last-child{margin-left:0}.tape{gap:7px;padding:12px 15px}.tabs{gap:3px}.tabs button{font-size:13px;padding:7px 10px}#diagram{max-height:265px}.stats{flex-wrap:wrap}.stat{padding:11px 14px;flex:1 1 140px}.stat+.stat{border:0}.stat:last-child{border-left:1px solid var(--line)}.stat:first-child{flex-basis:100%;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}.intro{gap:15px;padding:19px 0 16px}#votes{gap:14px}}
+@media(max-width:490px){body{font-size:14px}.wrap{padding:0 11px}header .wrap{height:46px}.piece{display:none}header .brand{font-size:16px}h1{font-size:25px;letter-spacing:-.04em}.intro p{font-size:14px}.tape span:last-child{font-size:12px}.plate,.controls,section{padding:14px}.stage span:nth-child(2){font-size:13px}.plate h2,h2{font-size:16px}.caption,.note{font-size:13px}.stat{flex-basis:120px;padding:9px 12px}.stat b{font-size:17px}.vote{grid-template-columns:79px minmax(60px,1fr) 43px;gap:6px;font-size:12px}.cells{gap:1px}.vote strong{font-size:12px}.vote-title,.stat span{font-size:12px}.node text{font-size:19px}.strip{gap:9px}.tabs button{padding:7px 8px}.legend{font-size:11px}.links{gap:6px}}
+@media print{body{background:white}.intro{padding:10px 0}header,#language,#export,details,.reset,.links{display:none}section,.board{break-inside:avoid}html{print-color-adjust:exact}.grid{display:grid;grid-template-columns:1.08fr 1fr}.plate,.controls{padding:12px}.wrap{padding:0}#votes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg aria-hidden="true" width="26" height="28" viewBox="0 0 26 28"><path d="M2 7 13 1 24 7V20L13 26 2 20Z M2 7 13 13 24 7M13 13V26" fill="none" stroke="#94edce" stroke-width="1.8"/></svg>KernSight<span class="piece" id="tag"></span></div><button id="language">English</button></div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="main-title"></h1><p id="intro"></p></div><div class="tabs" id="tabs" role="group"></div></div>
+<div class="board">
+<div class="tape" id="meta"></div>
+<div class="grid">
+<div class="plate">
+<div class="strip"><h2 id="mtitle"></h2><div class="legend"><span class="mini"></span><span id="left"></span><span class="mini fill"></span><span id="right"></span></div></div>
+<svg id="diagram" role="group" viewBox="0 0 496 256"></svg>
+<div class="caption" id="caption"></div>
+</div>
+<div class="controls">
+<div class="strip"><h2 id="choose"></h2><button class="reset" id="reset"></button></div>
+<div class="labels" id="stages" role="group"></div>
+<div class="radius">
+<div class="strip"><label for="radius" id="rtitle"></label><output id="rv" for="radius"></output></div>
+<input id="radius" type="range" min="0" max="2000" step="1">
+<div class="links"><button id="zero"></button><button id="boundary"></button><button id="beyond"></button></div>
+<div class="limits"><span id="savings"></span><span id="ceilings"></span></div>
+</div>
+<div id="answer" role="status"></div>
+</div></div>
+<div class="stats" id="stats"></div>
+</div>
+<section>
+<div class="strip"><h2 id="vtitle"></h2><button id="export"></button></div>
+<div id="votes"></div>
+<div id="explain"></div>
+<details id="records"><summary id="record-title"></summary><p class="note" id="record-note"></p><div class="tablewrap"><table><thead id="heads"></thead><tbody id="data"></tbody></table></div></details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const cases=[{"index":4,"switch":26,"alarm":27,"rank":["A","C","B"],"tasks":["DataFrameGroupBy.nunique","DataFrame.last_valid_index","DataFrame.duplicated"],"base2":[8493597,15114188,2013796],"votes":{"confirm":[{"id":"267674226294442797","elapsed":{"0":[16819528,354093,2017078],"5":[5083708,298139,831022],"4":[15966882,325290,850522],"1":[4045213,264679,1997289]}},{"id":"390315819007702833","elapsed":{"0":[15803508,305450,1993533],"5":[3960616,268795,708457],"4":[14889710,418230,851112],"1":[4135751,254133,1734212]}},{"id":"1033319564353951600","elapsed":{"0":[14826846,294394,1893612],"5":[4426788,309226,814317],"4":[18426227,350078,851423],"1":[6171226,309356,1873723]}},{"id":"933731410633254174","elapsed":{"0":[17001951,340003,2284664],"5":[10653880,395306,833326],"4":[15883514,416137,865454],"1":[4284739,476608,2076791]}},{"id":"43478896670004008","elapsed":{"0":[18205365,541646,2430504],"5":[4576429,341635,812325],"4":[17722096,492763,1097074],"1":[12368706,2918510,21107939]}},{"id":"405278938435786","elapsed":{"0":[17447973,389517,1895788],"5":[4313253,645383,1043393],"4":[26757176,369717,1033338],"1":[4167803,271139,1965142]}},{"id":"84794055074486132","elapsed":{"0":[17226709,350398,2527821],"5":[5001430,310839,1055922],"4":[18632979,427614,871023],"1":[5300981,315656,2200378]}},{"id":"978401856520317935","elapsed":{"0":[20628132,457841,2271264],"5":[4150957,258389,787607],"4":[15871095,367884,815910],"1":[4355215,274604,1966504]}},{"id":"613937599193468743","elapsed":{"0":[15126343,310919,1898342],"5":[4196666,275686,781247],"4":[15281787,321675,907989],"1":[4035734,267563,1784319]}},{"id":"244582721836648676","elapsed":{"0":[16474905,349146,1975598],"5":[4914889,329166,1113108],"4":[15986580,376758,813766],"1":[4665474,325060,2073736]}},{"id":"998232485658489161","elapsed":{"0":[21566902,437038,3614975],"5":[5266780,676981,1214711],"4":[24409197,452302,2378966],"1":[5455064,405201,2521251]}},{"id":"509414415252553835","elapsed":{"0":[22378195,669409,3859498],"5":[4901719,311579,835830],"4":[16503488,524150,1062101],"1":[4265870,248284,1770048]}},{"id":"381540441586519224","elapsed":{"0":[15672906,526324,1976390],"5":[4250076,421586,863071],"4":[15589822,572333,825986],"1":[4128333,279732,1793904]}}],"held":[{"id":"170841923013454488","elapsed":{"0":[16042344,308445,2018172],"5":[4260903,270588,750712],"4":[37520372,571031,1270075],"1":[4149835,292942,2215780]}},{"id":"565909122971113195","elapsed":{"0":[15531023,344019,2024713],"5":[6809154,327314,844784],"4":[18701272,537260,975741],"1":[4259021,262505,1956780]}},{"id":"148115280106415982","elapsed":{"0":[17586110,410238,1953375],"5":[4022154,429027,727056],"4":[17901597,382887,1010072],"1":[4968901,278119,1883118]}},{"id":"614435045926275","elapsed":{"0":[15084319,307995,1996940],"5":[3885047,258850,762640],"4":[15425433,316437,859896],"1":[4380404,291059,1753413]}},{"id":"647904593903725401","elapsed":{"0":[15392084,351740,2599339],"5":[4743320,335746,933858],"4":[15930595,348676,898675],"1":[4102735,263297,1837550]}},{"id":"611699249249955914","elapsed":{"0":[15877121,365971,2044909],"5":[4358732,291038,888788],"4":[15271018,305319,793795],"1":[4719395,296537,1913314]}},{"id":"514413745072330299","elapsed":{"0":[17428783,628606,2462177],"5":[4429568,261784,736359],"4":[16438948,365891,941918],"1":[4078130,263396,1768713]}},{"id":"1091496849019443158","elapsed":{"0":[16530135,351499,2356378],"5":[4512814,258880,842659],"4":[17596199,568285,848477],"1":[5044514,324749,3846460]}},{"id":"938528340004979488","elapsed":{"0":[19217179,571300,3012505],"5":[5134008,462387,873094],"4":[19625795,421394,1182851],"1":[4778784,392030,2083016]}},{"id":"445130241816524977","elapsed":{"0":[15791282,509767,3698568],"5":[5491698,404749,876650],"4":[19372494,493914,1006906],"1":[11124667,359301,2380303]}},{"id":"740081764185998242","elapsed":{"0":[17554227,443197,2700235],"5":[4250609,283126,785473],"4":[15003136,327112,825333],"1":[4349187,266271,1837456]}},{"id":"515206596903239784","elapsed":{"0":[14601812,296115,1874382],"5":[4533655,314553,820325],"4":[15892835,323487,825563],"1":[4336348,298138,1991589]}},{"id":"768439183807447827","elapsed":{"0":[17198632,395425,1942695],"5":[3989566,318009,748246],"4":[15249196,341534,788838],"1":[4253123,312290,1836334]}},{"id":"884155021251673690","elapsed":{"0":[15378851,316757,1905248],"5":[4313604,276567,777641],"4":[24096927,353182,1139375],"1":[8706516,689678,3315151]}},{"id":"189623048048715433","elapsed":{"0":[14907572,350128,1938018],"5":[4152051,315494,882108],"4":[20699661,396066,880205],"1":[4097819,410458,1823966]}},{"id":"1122704411724493765","elapsed":{"0":[15826716,413032,1931347],"5":[4806787,332982,1095028],"4":[16991879,568997,837631],"1":[4576620,360743,1745808]}},{"id":"38230413830680978","elapsed":{"0":[23256311,352370,2306913],"5":[4685344,395245,927807],"4":[17856571,346031,1045884],"1":[4232852,285079,2155976]}},{"id":"374608079623819119","elapsed":{"0":[16004673,379301,1910766],"5":[5275071,420353,923881],"4":[17484221,415175,888187],"1":[4438021,290217,2050116]}},{"id":"1115869024770919875","elapsed":{"0":[18234901,377208,2845524],"5":[4232773,278279,775258],"4":[17768159,467634,883200],"1":[14964098,935999,6116628]}},{"id":"934826122850254178","elapsed":{"0":[17501577,347303,2152350],"5":[5051936,360302,777861],"4":[16138015,387373,917461],"1":[4216878,334493,2076827]}}]},"ends":{"confirm":[2000,2000,2000,2000,926,2000,926,2000],"held":[2000,2000,2000,2000,1571,2000,1571,2000]},"map":[1,1,1,1,5,5,5,5],"radius":926},{"index":147,"switch":25,"alarm":26,"rank":["C","A","B"],"tasks":["MultiIndex.get_locs","np.isin","array_equal"],"base2":[1613906,17561404,1422978],"votes":{"confirm":[{"id":"640610622850717180","elapsed":{"0":[1147225,591599,2167539],"5":[521995,380733,448835],"4":[1180545,379761,421023],"1":[397778,393251,1830853]}},{"id":"100594309339034725","elapsed":{"0":[1119824,359480,2071134],"5":[385530,573672,379200],"4":[1234616,634344,414593],"1":[415054,386902,1868670]}},{"id":"236459634325855768","elapsed":{"0":[1632305,442335,1902670],"5":[417628,325780,412360],"4":[1342248,372189,370367],"1":[463617,405439,2039907]}},{"id":"484384083287765986","elapsed":{"0":[1825214,701945,3014212],"5":[622115,634925,613953],"4":[1864904,649237,644089],"1":[579011,585010,2958297]}},{"id":"981592978508030156","elapsed":{"0":[1738704,568705,3018749],"5":[568344,585150,575115],"4":[1778224,599301,629136],"1":[602065,563587,2913330]}},{"id":"316319524152714647","elapsed":{"0":[2487420,617889,2996936],"5":[1151311,558710,500823],"4":[2411395,597408,630298],"1":[766132,569616,2965508]}},{"id":"752061101418098196","elapsed":{"0":[1314366,403647,1904874],"5":[468885,405750,355715],"4":[1507647,373182,525770],"1":[592941,417968,2225727]}},{"id":"958023960829644379","elapsed":{"0":[3382546,355946,3939753],"5":[569046,336316,399211],"4":[1550270,614494,467363],"1":[460953,339500,2649594]}},{"id":"872511475490903772","elapsed":{"0":[1845695,669616,3157227],"5":[536887,1867718,403206],"4":[1773397,646271,600613],"1":[679882,603848,2972469]}},{"id":"482386028039376323","elapsed":{"0":[1806497,677559,3159190],"5":[504629,587113,500121],"4":[1332403,352110,435184],"1":[502355,556657,2674011]}},{"id":"803198473846851687","elapsed":{"0":[1112242,394774,1970873],"5":[369115,357097,392150],"4":[1093544,361944,401423],"1":[334804,354903,1781068]}},{"id":"301726468903064164","elapsed":{"0":[981235,394883,2153648],"5":[405359,356096,416477],"4":[1065512,453061,392360],"1":[387162,410437,1993517]}},{"id":"302909009350682657","elapsed":{"0":[1349619,359851,1916131],"5":[443517,352179,419271],"4":[1479074,388544,475024],"1":[390097,338258,2184385]}}],"held":[{"id":"141398582117474176","elapsed":{"0":[1544532,449236,2581231],"5":[412420,394313,387343],"4":[1443551,495805,469757],"1":[550959,421944,1931984]}},{"id":"205319195837144858","elapsed":{"0":[1449108,376095,1943042],"5":[634664,373532,724048],"4":[1424662,349726,479722],"1":[536417,370467,2443544]}},{"id":"529049988947588792","elapsed":{"0":[2045024,560603,3185990],"5":[691570,553573,571078],"4":[2174349,573753,641695],"1":[727965,596227,3195454]}},{"id":"82108779677521510","elapsed":{"0":[2522963,657568,3104528],"5":[877329,687774,559641],"4":[2590875,696838,652802],"1":[737129,635796,3038649]}},{"id":"129579697912393090","elapsed":{"0":[2060177,666402,3061864],"5":[732472,573071,589326],"4":[2056782,576557,597628],"1":[686002,574404,3027622]}},{"id":"387038927789016225","elapsed":{"0":[2700090,663888,3196586],"5":[886103,680063,599992],"4":[2640650,734304,575135],"1":[906513,620172,3048374]}},{"id":"891050571109056835","elapsed":{"0":[2423945,628705,3537849],"5":[576677,427793,396045],"4":[1455579,556286,405439],"1":[764800,577679,2636694]}},{"id":"970686268939762589","elapsed":{"0":[2349182,574634,3192440],"5":[516287,386671,588395],"4":[1395629,517568,419491],"1":[798100,635125,3114282]}},{"id":"435923494811631204","elapsed":{"0":[1498693,398779,1949661],"5":[559622,403016,420632],"4":[2550275,409957,443948],"1":[810108,657869,2985058]}},{"id":"189508970559388478","elapsed":{"0":[1126193,662747,1904553],"5":[653052,404728,559191],"4":[1124331,475966,565941],"1":[357527,446491,1862600]}},{"id":"330049720628067603","elapsed":{"0":[2141039,607424,3619562],"5":[485160,422796,436256],"4":[2616084,1507526,684629],"1":[699813,545380,2864617]}},{"id":"576079165651337502","elapsed":{"0":[1988890,652922,2695403],"5":[586692,562546,497117],"4":[2022331,581124,628766],"1":[739141,724700,2676455]}},{"id":"18985877445140723","elapsed":{"0":[1079814,392430,1847377],"5":[392961,456066,405380],"4":[909818,382004,360412],"1":[370256,349515,1817703]}},{"id":"383399050064018421","elapsed":{"0":[1201326,370326,1879917],"5":[410547,350466,367051],"4":[1190941,384999,405740],"1":[344528,388233,1841158]}},{"id":"1099060529423657775","elapsed":{"0":[1646706,399891,1960728],"5":[1012713,709867,721585],"4":[3115855,756097,975166],"1":[907724,615245,3445831]}},{"id":"871243505462438594","elapsed":{"0":[2208922,695215,3219360],"5":[759702,683317,622335],"4":[2444876,794755,2454781],"1":[992082,770709,3580844]}},{"id":"518341864716149674","elapsed":{"0":[2270244,673943,3063186],"5":[814195,717048,581474],"4":[2361440,622396,636367],"1":[794945,650448,3083366]}},{"id":"494733356349696993","elapsed":{"0":[2265266,602546,3458009],"5":[645841,601274,567783],"4":[2339668,680744,845751],"1":[865912,625641,3399040]}},{"id":"18054892302858966","elapsed":{"0":[2231495,895937,3839864],"5":[735926,602456,621524],"4":[1912796,800383,811790],"1":[747724,800693,3646743]}},{"id":"799395648214576261","elapsed":{"0":[2879930,860924,3908066],"5":[934435,857770,841175],"4":[2727320,815206,847975],"1":[913814,815867,3677740]}}]},"ends":{"confirm":[2000,341,2000,341,2000,299,2000,299],"held":[2000,542,2000,542,2000,2000,2000,2000]},"map":[4,1,4,1,4,5,4,5],"radius":299},{"index":446,"switch":28,"alarm":29,"rank":["B","C","A"],"tasks":["DataFrameGroupBy.nunique","array_equal","MultiIndex.get_locs"],"base2":[40077749,1465064,1653846],"votes":{"confirm":[{"id":"511290597771539305","elapsed":{"0":[5045987,3068614,2097784],"6":[5494312,723278,776368],"4":[5180689,3242075,766993],"2":[5499920,687995,2165036]}},{"id":"127058180284020189","elapsed":{"0":[4916002,3119050,2042461],"6":[5415804,823038,890869],"4":[5033859,3171259,797680],"2":[4926157,476146,1635439]}},{"id":"429139622387348252","elapsed":{"0":[5410165,3385941,2593220],"6":[4997064,696267,914014],"4":[5107670,3395636,879082],"2":[4952297,708255,2584556]}},{"id":"115661480278561694","elapsed":{"0":[4919047,3068334,2446890],"6":[4912036,737258,869357],"4":[5309344,3170898,841135],"2":[4963653,740163,2278136]}},{"id":"249987666569966144","elapsed":{"0":[3777801,2297355,2104855],"6":[4706968,657429,1048236],"4":[3820365,2481371,686071],"2":[4850944,423657,2062261]}},{"id":"791966438354009132","elapsed":{"0":[4694489,3094133,2659329],"6":[5002292,649897,791550],"4":[4773147,3100622,835807],"2":[3262416,405630,1751022]}},{"id":"1042840975833792916","elapsed":{"0":[3929328,3042725,1747197],"6":[4997574,687844,597639],"4":[4631794,3045579,667673],"2":[3754476,497398,1261657]}},{"id":"925132779697874250","elapsed":{"0":[5012797,3293471,2507291],"6":[4592475,690168,739321],"4":[4672886,3024428,726643],"2":[4937014,648645,2288732]}},{"id":"483974921510345425","elapsed":{"0":[4647138,3036215,2477786],"6":[4644443,683848,807284],"4":[4652095,3081413,805522],"2":[4648369,686572,2493179]}},{"id":"739080601185144999","elapsed":{"0":[4785165,3016486,2278767],"6":[4773297,682336,748676],"4":[4625384,3020021,744048],"2":[4632325,650638,2335001]}},{"id":"295127320431987326","elapsed":{"0":[5090465,3271028,2158335],"6":[4446496,552481,853293],"4":[4635850,2259357,515806],"2":[4802561,734384,2145676]}},{"id":"537233740858784274","elapsed":{"0":[5225457,3247243,2937908],"6":[5941995,912772,1051321],"4":[5447651,3230918,911451],"2":[5103914,671069,2730375]}},{"id":"817659404661247721","elapsed":{"0":[5028391,3149706,2018666],"6":[5253869,1172453,1048657],"4":[4979387,3240112,750889],"2":[5155342,783308,2224595]}}],"held":[{"id":"760713687519864733","elapsed":{"0":[3977971,2607821,1570101],"6":[3848056,435865,658601],"4":[3551921,2038625,506431],"2":[5376394,612260,1750362]}},{"id":"700201397002039691","elapsed":{"0":[3365000,1816342,1204972],"6":[3597579,411139,447733],"4":[3502216,1987619,476567],"2":[4016489,459441,1366685]}},{"id":"237033532797163873","elapsed":{"0":[3467744,1858043,1723992],"6":[3361425,447342,447593],"4":[3967546,2147489,506612],"2":[3773814,424969,1629230]}},{"id":"261985699500424751","elapsed":{"0":[3691962,2581752,1360335],"6":[3128775,391679,530798],"4":[3650809,1871905,545640],"2":[3368215,391158,1294647]}},{"id":"790091384844676598","elapsed":{"0":[3845972,2005295,1452554],"6":[3315626,497709,751751],"4":[3345940,1846587,392991],"2":[4440247,458009,1332173]}},{"id":"400270346257217178","elapsed":{"0":[4676251,1997253,2916315],"6":[4839116,661635,905642],"4":[4746437,3143687,883077],"2":[4732757,737999,2645488]}},{"id":"156368982657992667","elapsed":{"0":[5307481,3754375,2266729],"6":[5906762,692051,937550],"4":[5678709,3962829,849958],"2":[5448673,879492,2084224]}},{"id":"312370673339573168","elapsed":{"0":[5503325,3728657,1935931],"6":[4318824,561244,578740],"4":[4633357,3096015,642115],"2":[4926618,814895,2091806]}},{"id":"243123941118917714","elapsed":{"0":[5211196,3573613,2010463],"6":[5293819,877910,700944],"4":[5601373,3691471,715616],"2":[5532299,1050880,2332608]}},{"id":"758039015830937486","elapsed":{"0":[3419031,2385536,1985655],"6":[5375022,839613,959583],"4":[4750593,2353478,630508],"2":[5521282,903678,3062455]}},{"id":"456545756547263070","elapsed":{"0":[3629327,1878755,1228628],"6":[7780159,436677,516126],"4":[3211519,2008319,463326],"2":[3498330,450678,1404141]}},{"id":"833169690772612149","elapsed":{"0":[4284002,2634962,1446535],"6":[4135578,953904,459862],"4":[3280323,2048130,427193],"2":[3800384,1578203,1340886]}},{"id":"779503698387551338","elapsed":{"0":[3886433,1972246,1245863],"6":[4084051,428734,449626],"4":[3548976,2050674,528205],"2":[3616147,416045,1388537]}},{"id":"239820433143281842","elapsed":{"0":[3930400,2435573,1491974],"6":[3799563,458540,396246],"4":[3641827,2545067,512040],"2":[4291553,422395,1430290]}},{"id":"1103038037631437226","elapsed":{"0":[4298483,2472267,1192653],"6":[5182011,830629,721875],"4":[3605271,1893607,398108],"2":[4942422,806923,3342366]}},{"id":"747076450744269515","elapsed":{"0":[5382443,2567330,1252754],"6":[4844134,1032152,667283],"4":[4980840,3340743,666942],"2":[5061390,681846,2040828]}},{"id":"248663628784593962","elapsed":{"0":[4248328,2597686,2257465],"6":[4327988,567273,774835],"4":[4350502,2633881,789818],"2":[4725374,579512,1741709]}},{"id":"1137200777277325566","elapsed":{"0":[4686717,3053061,2201190],"6":[4798395,715986,826382],"4":[4702551,2953952,709988],"2":[4643002,744399,2144465]}},{"id":"711043811538175797","elapsed":{"0":[3190488,2159637,1962240],"6":[3229957,396436,431208],"4":[3210167,1836582,448314],"2":[4185855,411919,1362209]}},{"id":"1139088171790175986","elapsed":{"0":[3154253,1865435,1336901],"6":[3613994,454624,731440],"4":[3165630,1852145,425370],"2":[3668967,409876,1615349]}}]},"ends":{"confirm":[296,296,296,296,322,322,925,925],"held":[-1,-1,-1,-1,525,525,1366,1366]},"map":[2,2,2,2,6,6,6,6],"radius":296}];
+const el=id=>document.getElementById(id);
+const write=(id,t)=>el(id).textContent=t;
+const ABC=["∅","A","B","AB","C","AC","BC","ABC"];
+let cn=true, index=0, selected=4, r=cases[0].radius;
+const say=(zh,en)=>cn?zh:en;
+const percent=x=>(x/100).toFixed(2);
+const dot=(x)=>x.reduce((s,v)=>s+v,0);
+const limit=(row,slot,signed)=>slot<0 ? dot(row)*20000 <= (15000-signed)*dot(cases[index].base2) : row[slot]*20000 <= (15000-signed)*cases[index].base2[slot];
+function timely(t,a,mask,signed){
+  const v=t.elapsed[a];
+  return dot(v)*10000 < (8000-signed)*dot(t.elapsed[0]) && limit(v,-1,signed) && v.every((q,i)=>!(mask&(1<<i))||limit(v,i,signed));
+}
+function count(mask,phase,radius){
+  const job=cases[index], action=job.map[mask];
+  const tests=[action,...[1,2,4].filter(i=>i!==action && (i&action))];
+  const cells=tests.map((a,k)=>job.votes[phase].map(t=>k?!timely(t,a,mask,-radius):timely(t,a,mask,radius)));
+  const votes=cells.map(list=>list.filter(Boolean).length);
+  const k=phase==="held"?11:10;
+  const pass=votes.every(v=>v>=k);
+  if(pass!==(job.ends[phase][mask]>=radius))throw Error("Independent vote checks disagree");
+  return {cells,votes,pass,tests,k};
+}
+function jump(i){
+ index=i;selected=[4,5,3][i];r=cases[i].radius;render();
+}
+function draw(){
+ const data=cases[index];
+ const xy=ABC.map((_,i)=>[64+((i&1)?218:0)+((i&2)?149:0),221-((i&2)?65:0)-((i&4)?118:0)]);
+ const svg=el("diagram");
+ svg.setAttribute("aria-label",say("点击任意一个时限组合","Select a set of deadlines"));
+ let path='<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="#dce5e8"/></pattern></defs><rect width="496" height="256" rx="9" fill="url(#dots)"/>';
+ for(let i=0;i<8;i++){
+  for(const bit of [1,2,4]){
+   if(bit&i)continue;
+   const [x,y]=xy[i],[u,v]=xy[i|bit];
+   const occ=i===2||(i===0&&bit===2),on=i===selected||(i|bit)===selected;
+   path+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+(on?'#365c67':'#9cb1bb')+'" stroke-width="'+(on?2.6:1.5)+'" stroke-dasharray="'+(occ?'5 4':'none')+'"/>';
+  }
+ }
+ for(let i=0;i<8;i++){
+  const [x,y]=xy[i],a=data.map[i],color=a===data.map[7]?'#a84214':(a===1&&index===1?'#3b628c':'#006d62');
+  const status=say("保护 "+ABC[i]+"，回退 "+ABC[a],"Protect "+ABC[i]+", revert "+ABC[a]);
+  path+='<g class="node" tabindex="0" role="button" data-mask="'+i+'" aria-label="'+status+'" aria-pressed="'+(i===selected)+'" transform="translate('+x+' '+y+')">'+
+   '<rect class="halo" x="-59" y="-24" width="118" height="48" rx="9"/><rect x="-54" y="-19" width="108" height="38" fill="white" stroke="'+color+'" stroke-width="1.5" rx="5"/><path d="M2 -19h47q5 0 5 5v28q0 5 -5 5H2Z" fill="'+color+'"/>'+
+   '<text fill="'+color+'" y="6" text-anchor="middle" x="-26">'+ABC[i]+'</text><text fill="white" y="6" text-anchor="middle" x="28">'+ABC[a]+'</text></g>';
+ }
+ svg.innerHTML=path;
+ svg.querySelectorAll(".node").forEach(n=>{
+    const select=()=>{selected=+n.dataset.mask;update()};
+    n.onclick=select;
+    n.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();select();n.focus()}};
+ });
+}
+function table(){
+ const job=cases[index];
+ const out=[];
+ for(const phase of ["confirm","held"]){
+  const v=count(selected,phase,r);
+  job.votes[phase].forEach((row,i)=>{
+   for(const [j,a] of v.tests.entries()){
+    const t=row.elapsed[a], limit=r*(j?-1:1);
+    out.push([phase,i+1,row.id,ABC[selected],ABC[a],j?"miss":"hit",limit,...t,dot(t),dot(row.elapsed[0]),+v.cells[j][i]]);
+   }
+  });
+ }
+ return out;
+}
+function records(){
+ const job=cases[index];
+ write("record-note",say("所有耗时以毫秒计。对照是同一条输入在未修复版本上的总耗时。最后一列标记该行是否支持所需的命题。CSV 保留纳秒值和输入编号。",
+  "Times in milliseconds. The control is the unchanged job on the same input. A check means that the row supports the required hit or miss. The CSV retains nanoseconds and input IDs."));
+ const ms=x=>(x/1e6).toFixed(3);
+ const labels=cn?["批次","序号","回退","目标","A","B","C","总计","对照","支持"]:["Panel","Row","Revert","Test","A","B","C","Total","Control","Vote"];
+ el("heads").innerHTML="<tr>"+labels.map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+ el("data").innerHTML=table().map(([phase,i,token,m,a,kind,s,x,y,z,u,v,hit])=>
+    "<tr>"+[phase==="held"?say("留出","Held"):say("确认","Test"),i,a,kind==="hit"?say("达标","Hit"):say("未达标","Miss"),...[x,y,z,u,v].map(ms),hit?"✓":"–"].map(f=>"<td>"+f+"</td>").join("")+"</tr>"
+ ).join("");
+}
+function save(){
+ const job=cases[index], headings=["panel","row","input_id","protect","revert","test","signed_bp","A_ns","B_ns","C_ns","total_ns","control_ns","vote","base2_A_ns","base2_B_ns","base2_C_ns","control_A_ns","control_B_ns","control_C_ns"];
+ const text=[headings,...table().map(row=>[...row,...job.base2,...job.votes[row[0]][row[1]-1].elapsed[0]])].map(row=>row.join(",")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+text+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ a.download="discovery-"+job.index+"-mask"+selected+"-r"+r+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function update(){
+ const job=cases[index], rebound=job.map[selected];
+ el("radius").value=r;
+ write("rv","±"+percent(r)+say(" 个百分点"," pp"));
+ document.querySelectorAll(".stage").forEach((s,i)=>{
+   s.setAttribute("aria-pressed",!!(selected&(1<<i)));
+   s.querySelector(".tick").textContent=selected&(1<<i)?"✓":"";
+ });
+ const active=document.activeElement?.dataset?.mask;
+ draw();
+ if(active!==undefined)el("diagram").querySelector('[data-mask="'+active+'"]').focus({preventScroll:true});
+ const totals={};
+ const fmt=a=>a<0?say("无","none"):percent(a)+say(" 个百分点"," pp");
+ write("savings",say("节省 > ","Saving > ")+percent(2000+r)+"%");
+ write("ceilings",say("时限 ≤ 基准的 ","Cap ≤ ")+percent(15000-r)+"%"+say(""," of reference"));
+ let bars="";
+ for(const phase of ["confirm","held"]){
+  const held=phase==="held", result=count(selected,phase,r), num=job.votes[phase].length;
+  totals[phase]=ABC.reduce((t,_,i)=>t+count(i,phase,r).pass,0);
+  const head=(held?say("留出评估","Held out"):say("独立确认","Confirmation"));
+  const sub=say("每行至少 ","Each row needs ")+result.k+say(" 票"," votes");
+  bars+='<div><div class="vote-title"><b>'+head+'</b><span>'+sub+'</span></div>';
+  result.tests.forEach((a,j)=>{
+   const ok=result.votes[j]>=result.k;
+   const title=ABC[a]+" "+(j?say("未达标","miss"):say("达标","hit"));
+   const dots=result.cells[j].map((yes,i)=>'<span aria-hidden="true" class="cell'+(yes?' hit':'')+'" title="'+(i+1)+' · '+(yes?say("支持","Yes"):say("不支持","No"))+'"></span>').join("");
+   bars+='<div class="vote'+(ok?'':' bad')+'"><span>'+title+'</span><div class="cells">'+dots+'</div><strong>'+result.votes[j]+'/'+num+'</strong></div>';
+  });
+  bars+='</div>';
+ }
+ el("votes").innerHTML=bars;
+ const answer=el("answer"), both=job.ends.confirm[selected]>=r, all=totals.confirm===8, mirrored=job.ends.held[selected]>=r;
+ const msg=all?say("全部组合通过确认。","All eight pass confirmation."):both?say("此组合达标，整条规则未通过确认。","This set passes, but the complete rule fails confirmation."):say("该组合未通过确认。","Confirmation fails for this set.");
+ const check=mirrored?say("留出支持该组合。","Held-out rows support this set."):say("留出不支持该组合。","Held-out rows do not support this set.");
+ answer.className=all&&mirrored?"":"out";
+ answer.innerHTML='<div class="big"><span>'+say("保护 "+ABC[selected]+" 时的候选回退","Proposed rollback for "+ABC[selected])+'</span><strong>'+ABC[rebound]+'</strong></div><p>'+msg+" "+check+"</p>";
+ el("stats").innerHTML=[
+    [say("整条规则的确认上限","Whole-rule limit"),fmt(job.radius),!all],
+    [say("通过确认的组合","Sets confirmed"),totals.confirm+" / 8",!all],
+    [say("有留出支持的组合","Sets supported"),totals.held+" / 8",totals.held<8]
+ ].map(([label,value,bad])=>'<div class="stat'+(bad?' bad':'')+'"><span>'+label+'</span><b>'+value+'</b></div>').join("");
+ el("explain").innerHTML='<p class="note'+(both&&mirrored?'':' bad')+'"><strong>'+say("保护 "+ABC[selected]+" 的上限为 ","Limits for "+ABC[selected]+" are ")+fmt(job.ends.confirm[selected])+say("（确认）和 "," on confirmation and ")+fmt(job.ends.held[selected])+say("（留出）。"," on held-out rows.")+'</strong> '+say("绿色表示有一票支持，斜线表示不支持。同列使用相同输入，逐行计票。","Green cells are votes. Slashes indicate no vote. Columns align matched inputs. Count votes separately in each row.")+'</p><p class="note">'+say("候选回退须在收紧后的要求下达标。若回退两处，单独回退任一处都应在放宽后的要求下仍未达标。控制组与候选输出已通过这些案例的行为检查。空集 ∅ 只保留总耗时和节省要求。","The proposed action must pass tighter bounds. For a two-edit action, each edit alone must still miss relaxed bounds. The displayed runs passed the behavioral checks. With ∅ only total time and saving apply.")+'</p>';
+ if(el("records").open)records();
+}
+function render(){
+ const job=cases[index];
+ document.documentElement.lang=cn?"zh-Hans":"en";
+ write("language",say("English","简体中文"));
+ write("tag",say("性能回退实验","Performance rollback study"));
+ write("main-title",say("哪条时限决定第二处回退？","Which deadlines require a second rollback?"));
+ document.title="KernSight · "+el("main-title").textContent;
+ write("intro",say("选择需要保护的步骤，查看同一次发布中哪些修改需要一起回退。","Select the stages to protect and inspect each proposed set of edits."));
+ el("tabs").setAttribute("aria-label",say("三个发布案例","Three releases"));
+ el("tabs").innerHTML=(cn?["一条时限","三种选择","留出检验失败"]:["One deadline","Three actions","Failed replication"]).map((t,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===index)+'">'+t+'</button>').join("");
+ el("tabs").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{jump(i);el("tabs").children[i].focus({preventScroll:true})});
+ el("meta").innerHTML='<span class="id">Discovery #'+job.index+'</span><strong>'+say("第 "+job.switch+" 次切换版本 · 第 "+job.alarm+" 次报警","Change at job "+job.switch+" · Alarm at "+job.alarm)+'</strong><span>'+say("候选优先级 ","Candidate order ")+job.rank.join(" → ")+"</span>";
+ write("mtitle",say("八种保护范围","Eight deadline sets"));
+ write("left",say("保护","Protect"));write("right",say("回退","Revert"));
+ write("choose",say("哪些步骤有独立时限？","Which stages have a deadline?"));
+ write("reset",say("重置","Reset"));write("rtitle",say("容许变动幅度","Tolerance radius"));
+ write("zero",say("原始要求","Nominal"));write("boundary",say("确认上限","At limit"));write("beyond",say("上限 + 0.01","Limit + 0.01"));
+ write("vtitle",say("逐条请求检查证据","Evidence by request"));
+ write("export",say("导出 CSV","Download CSV"));
+ write("record-title",say("查看逐次计时和投票","Show timings and votes"));
+ write("caption",(cn?[
+  "只有 C 的时限会改变回退选择。保护 C 时，回退 A 还不够。点击“上限 + 0.01”，看看哪两个组合最先失去支持。",
+  "A 和 C 都有时限时必须回退两处。仅保护 A 或 C 其中之一时，可以只回退对应的一处。B 的时限对决策没有影响。",
+  "在确认上限，所有组合都通过了确认。换一批请求后，只回退 B 的四个组合全部失去支持。"
+ ]:[
+  "Only the deadline on C changes the proposed edit. Protecting C calls for both A and C. Move 0.01 pp beyond the limit to find the first two failures.",
+  "Protecting A and C together calls for both edits. Protecting one of them alone calls for its own edit. The deadline on B changes no action.",
+  "At the confirmed limit all eight pass. On fresh requests all four assignments using B alone lose support."
+ ])[index]);
+ el("stages").setAttribute("aria-label",el("choose").textContent);
+ el("stages").innerHTML=job.tasks.map((t,i)=>'<button class="stage" data-stage="'+i+'"><span class="code">'+ABC[1<<i]+'</span><span>'+t+'</span><span class="tick" aria-hidden="true"></span></button>').join("");
+ el("stages").querySelectorAll(".stage").forEach((s,i)=>s.onclick=()=>{selected^=1<<i;update()});
+ write("foot",say("选自 GSO 函数构造的三步作业。每处回退都切换到同一函数的参考实现。选择规则由 3 条试跑请求确定，在 13 条新请求上确认，再用 20 条留出请求评估。图中保留全部八种时限组合，包括未通过的结果。时限与节省门槛以百分点为单位同步向两侧变动。留出结果是样本证据，不能保证未来请求。页面离线计算。",
+  "Three constructed jobs from GSO routines. Each edit restores a reference implementation. Three pilot rows choose the rule, 13 fresh rows confirm it and 20 held-out rows assess it. All eight sets remain visible, including failures. Thresholds vary in both directions in percentage points (pp). Held-out results describe these samples. They cannot guarantee future performance. This page works offline."));
+ update();
+}
+el("language").onclick=()=>{cn=!cn;render()};
+el("reset").onclick=()=>jump(index);
+el("radius").oninput=e=>{r=+e.target.value;update()};
+el("zero").onclick=()=>{r=0;update()};
+el("boundary").onclick=()=>{r=cases[index].radius;update()};
+el("beyond").onclick=()=>{r=Math.min(2000,cases[index].radius+1);update()};
+el("records").ontoggle=()=>{if(el("records").open)records()};
+el("export").onclick=save;
+render();
+</script>
+</body>
+</html>

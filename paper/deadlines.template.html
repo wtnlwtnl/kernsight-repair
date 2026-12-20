@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KernSight · 哪条时限决定第二处回退？</title>
+<style>
+:root{--ink:#0e2b3e;--ink2:#30485d;--sub:#526776;--teal:#006d62;--rust:#ab4213;--blue:#3b628c;--line:#d4dfe2;--mint:#def2ea;--ice:#eef3f6;--sand:#fff0e6;--paper:#fff;--dark:#102e3a;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f3f6f5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{color:inherit;background:transparent;border:0;padding:0;cursor:pointer;line-height:1.4}button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #df851a;outline-offset:3px}button:hover{color:var(--teal)}.mono{font-family:var(--mono);letter-spacing:-.02em}.wrap{max-width:1164px;padding:0 28px;margin:auto}
+header{background:var(--dark);color:#fff}header .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}header .brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;letter-spacing:-.035em}header .piece{border-left:1px solid #476371;padding-left:15px;color:#c0d5d9;font-size:13px;font-weight:500;letter-spacing:.04em}
+#language{font-size:13px;min-width:76px;color:white;border:1px solid #59737d;border-radius:6px;padding:5px 10px}#language:hover{border-color:white}
+.intro{padding:23px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(25px,3.1vw,36px);line-height:1.25;letter-spacing:-.045em}.intro p{color:var(--sub);margin-top:8px;font-size:15px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;background:#e5ecec;border-radius:9px;padding:4px}.tabs button{border-radius:6px;font-size:14px;font-weight:600;padding:8px 12px;white-space:normal}.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #17354b1c;color:var(--teal)}
+.board,section{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}section{margin-top:17px;padding:22px 24px}
+.tape{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 22px;font-size:13px;flex-wrap:wrap}.tape .id{color:var(--teal);font:700 14px var(--mono);background:var(--mint);padding:4px 8px;border-radius:4px}.tape span:last-child{margin-left:auto;color:var(--sub)}.tape strong{font-weight:650}
+.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(345px,1fr)}
+.plate{min-width:0;border-right:1px solid var(--line);padding:19px 23px 15px;display:flex;flex-direction:column}
+.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 15px}h2{font-size:17px;line-height:1.4;letter-spacing:-.02em}.small{font-size:13px;color:var(--sub)}.caption{padding-top:12px;color:var(--sub);border-top:1px solid #e2e9eb;line-height:1.7;font-size:14px}.legend{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}.mini{display:inline-block;height:13px;width:18px;border-radius:3px;border:1px solid var(--blue)}.mini.fill{background:var(--blue)}
+#diagram{width:100%;height:auto;max-height:312px;display:block;margin:8px auto 6px;overflow:visible}.node{cursor:pointer;outline:none}.node text{font:650 17px var(--mono);letter-spacing:.03em;user-select:none;pointer-events:none}.node .halo{stroke:transparent;fill:none}.node[aria-pressed=true] .halo{stroke:var(--ink);stroke-width:2.4}.node:hover .halo,.node:focus-visible .halo{stroke:#d2881f;stroke-width:2.4}.node[aria-pressed=true] text{font-weight:800}
+.controls{padding:19px 23px 16px;min-width:0}.reset{font-size:13px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.labels{display:flex;flex-direction:column;gap:6px;margin-top:12px}.stage{width:100%;display:flex;gap:11px;align-items:center;font-size:14px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;color:var(--ink2);text-align:left}.stage span:nth-child(2){overflow-wrap:anywhere;flex:1}.stage .code{font:700 14px var(--mono);text-align:center;display:inline-grid;place-items:center;border-radius:4px;width:24px;height:23px;background:var(--ice);flex:none}.stage[aria-pressed=true]{border-color:#489788;background:#ebf7f3;color:#004f48}.stage[aria-pressed=true] .code{background:var(--teal);color:white}.stage .tick{display:grid;place-items:center;color:var(--sub);border:1px solid #b7c7cc;flex:none;width:18px;height:18px;border-radius:50%;font:700 13px sans-serif}.stage[aria-pressed=true] .tick{background:var(--teal);color:white;border-color:var(--teal)}
+.radius{margin-top:17px}.radius output{font:700 21px var(--mono);letter-spacing:-.06em;color:var(--teal)}
+input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:4px 0 1px;cursor:pointer;height:26px}.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.links button{color:var(--teal);font-size:13px;border-bottom:1px dotted #71a9a0}.links button:hover{border-bottom-style:solid}
+.limits{margin-top:10px;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+#answer{background:var(--dark);color:white;margin-top:17px;padding:14px 16px;border-radius:8px;line-height:1.55}
+#answer .big{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.3;font-weight:600;font-size:14px}#answer strong{color:#97f4d3;font:700 23px var(--mono);letter-spacing:.01em}#answer p{margin-top:5px;color:#d3e2e4;font-size:13px}#answer.out{background:#6a3826}#answer.out strong{color:#ffd8a6}
+.stats{display:flex;align-items:stretch;background:#f7f9f9;border-top:1px solid var(--line)}
+.stat{flex:1;padding:11px 21px;display:flex;align-items:center;gap:11px;justify-content:space-between}
+.stat+.stat{border-left:1px solid var(--line)}.stat b{color:var(--teal);font-size:18px;white-space:nowrap}.stat.bad b{color:var(--rust)}.stat span{font-size:13px}
+#votes{display:grid;grid-template-columns:1fr 1fr;gap:18px 35px;margin:17px 0 7px}.vote-title{color:var(--sub);font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:5px;border-bottom:1px solid var(--line)}.vote-title b{color:var(--ink)}
+.vote{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(83px,.37fr) minmax(80px,1fr) 54px;margin:9px 0;font-size:14px}.vote strong{font:700 14px var(--mono);text-align:right;color:var(--teal)}.vote.bad strong{color:var(--rust)}.cells{display:flex;gap:2px}.cell{height:16px;flex:1;border-radius:2px;background:#dbe4ea;position:relative;min-width:2px}.cell.hit{background:var(--teal)}.cell:not(.hit):after{content:"";position:absolute;left:45%;height:9px;top:3px;border-left:1px solid #6a818d;transform:rotate(25deg)}
+.note{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.65}.note strong{color:var(--ink)}.note.bad strong{color:var(--rust)}
+details{margin:16px 0 0;border-top:1px solid var(--line);padding-top:13px}summary{cursor:pointer;font-weight:600;font-size:14px}#export{font-size:13px;color:var(--teal);padding:6px 12px;border:1px solid #85b5ad;border-radius:6px}
+.tablewrap{overflow:auto;max-height:396px;margin-top:10px}table{font-size:13px;width:100%;min-width:590px;border-collapse:collapse}th,td{padding:6px 10px;text-align:right;border-bottom:1px solid #e2e9eb}th{position:sticky;top:0;background:#e7eff0}td{font-family:var(--mono)}td:first-child,th:first-child{text-align:left}
+footer{color:var(--sub);font-size:13px;padding:19px 0 35px;line-height:1.75;max-width:940px}
+@media(max-width:930px){.grid{grid-template-columns:1.1fr 1fr}.wrap{padding:0 18px}.plate,.controls,section{padding:17px}.stat{padding:12px}.vote{gap:7px}.cell{height:13px}.stat{align-items:start;flex-direction:column-reverse;gap:2px}}
+@media(max-width:780px){.grid,#votes{grid-template-columns:1fr}.plate{border:0;border-bottom:1px solid var(--line)}.grid{display:flex;flex-direction:column}.tape span:last-child{margin-left:0}.tape{gap:7px;padding:12px 15px}.tabs{gap:3px}.tabs button{font-size:13px;padding:7px 10px}#diagram{max-height:265px}.stats{flex-wrap:wrap}.stat{padding:11px 14px;flex:1 1 140px}.stat+.stat{border:0}.stat:last-child{border-left:1px solid var(--line)}.stat:first-child{flex-basis:100%;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}.intro{gap:15px;padding:19px 0 16px}#votes{gap:14px}}
+@media(max-width:490px){body{font-size:14px}.wrap{padding:0 11px}header .wrap{height:46px}.piece{display:none}header .brand{font-size:16px}h1{font-size:25px;letter-spacing:-.04em}.intro p{font-size:14px}.tape span:last-child{font-size:12px}.plate,.controls,section{padding:14px}.stage span:nth-child(2){font-size:13px}.plate h2,h2{font-size:16px}.caption,.note{font-size:13px}.stat{flex-basis:120px;padding:9px 12px}.stat b{font-size:17px}.vote{grid-template-columns:79px minmax(60px,1fr) 43px;gap:6px;font-size:12px}.cells{gap:1px}.vote strong{font-size:12px}.vote-title,.stat span{font-size:12px}.node text{font-size:19px}.strip{gap:9px}.tabs button{padding:7px 8px}.legend{font-size:11px}.links{gap:6px}}
+@media print{body{background:white}.intro{padding:10px 0}header,#language,#export,details,.reset,.links{display:none}section,.board{break-inside:avoid}html{print-color-adjust:exact}.grid{display:grid;grid-template-columns:1.08fr 1fr}.plate,.controls{padding:12px}.wrap{padding:0}#votes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg aria-hidden="true" width="26" height="28" viewBox="0 0 26 28"><path d="M2 7 13 1 24 7V20L13 26 2 20Z M2 7 13 13 24 7M13 13V26" fill="none" stroke="#94edce" stroke-width="1.8"/></svg>KernSight<span class="piece" id="tag"></span></div><button id="language">English</button></div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="main-title"></h1><p id="intro"></p></div><div class="tabs" id="tabs" role="group"></div></div>
+<div class="board">
+<div class="tape" id="meta"></div>
+<div class="grid">
+<div class="plate">
+<div class="strip"><h2 id="mtitle"></h2><div class="legend"><span class="mini"></span><span id="left"></span><span class="mini fill"></span><span id="right"></span></div></div>
+<svg id="diagram" role="group" viewBox="0 0 496 256"></svg>
+<div class="caption" id="caption"></div>
+</div>
+<div class="controls">
+<div class="strip"><h2 id="choose"></h2><button class="reset" id="reset"></button></div>
+<div class="labels" id="stages" role="group"></div>
+<div class="radius">
+<div class="strip"><label for="radius" id="rtitle"></label><output id="rv" for="radius"></output></div>
+<input id="radius" type="range" min="0" max="2000" step="1">
+<div class="links"><button id="zero"></button><button id="boundary"></button><button id="beyond"></button></div>
+<div class="limits"><span id="savings"></span><span id="ceilings"></span></div>
+</div>
+<div id="answer" role="status"></div>
+</div></div>
+<div class="stats" id="stats"></div>
+</div>
+<section>
+<div class="strip"><h2 id="vtitle"></h2><button id="export"></button></div>
+<div id="votes"></div>
+<div id="explain"></div>
+<details id="records"><summary id="record-title"></summary><p class="note" id="record-note"></p><div class="tablewrap"><table><thead id="heads"></thead><tbody id="data"></tbody></table></div></details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const cases=/*EMBED*/;
+const el=id=>document.getElementById(id);
+const write=(id,t)=>el(id).textContent=t;
+const ABC=["∅","A","B","AB","C","AC","BC","ABC"];
+let cn=true, index=0, selected=4, r=cases[0].radius;
+const say=(zh,en)=>cn?zh:en;
+const percent=x=>(x/100).toFixed(2);
+const dot=(x)=>x.reduce((s,v)=>s+v,0);
+const limit=(row,slot,signed)=>slot<0 ? dot(row)*20000 <= (15000-signed)*dot(cases[index].base2) : row[slot]*20000 <= (15000-signed)*cases[index].base2[slot];
+function timely(t,a,mask,signed){
+  const v=t.elapsed[a];
+  return dot(v)*10000 < (8000-signed)*dot(t.elapsed[0]) && limit(v,-1,signed) && v.every((q,i)=>!(mask&(1<<i))||limit(v,i,signed));
+}
+function count(mask,phase,radius){
+  const job=cases[index], action=job.map[mask];
+  const tests=[action,...[1,2,4].filter(i=>i!==action && (i&action))];
+  const cells=tests.map((a,k)=>job.votes[phase].map(t=>k?!timely(t,a,mask,-radius):timely(t,a,mask,radius)));
+  const votes=cells.map(list=>list.filter(Boolean).length);
+  const k=phase==="held"?11:10;
+  const pass=votes.every(v=>v>=k);
+  if(pass!==(job.ends[phase][mask]>=radius))throw Error("Independent vote checks disagree");
+  return {cells,votes,pass,tests,k};
+}
+function jump(i){
+ index=i;selected=[4,5,3][i];r=cases[i].radius;render();
+}
+function draw(){
+ const data=cases[index];
+ const xy=ABC.map((_,i)=>[64+((i&1)?218:0)+((i&2)?149:0),221-((i&2)?65:0)-((i&4)?118:0)]);
+ const svg=el("diagram");
+ svg.setAttribute("aria-label",say("点击任意一个时限组合","Select a set of deadlines"));
+ let path='<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="#dce5e8"/></pattern></defs><rect width="496" height="256" rx="9" fill="url(#dots)"/>';
+ for(let i=0;i<8;i++){
+  for(const bit of [1,2,4]){
+   if(bit&i)continue;
+   const [x,y]=xy[i],[u,v]=xy[i|bit];
+   const occ=i===2||(i===0&&bit===2),on=i===selected||(i|bit)===selected;
+   path+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+(on?'#365c67':'#9cb1bb')+'" stroke-width="'+(on?2.6:1.5)+'" stroke-dasharray="'+(occ?'5 4':'none')+'"/>';
+  }
+ }
+ for(let i=0;i<8;i++){
+  const [x,y]=xy[i],a=data.map[i],color=a===data.map[7]?'#a84214':(a===1&&index===1?'#3b628c':'#006d62');
+  const status=say("保护 "+ABC[i]+"，回退 "+ABC[a],"Protect "+ABC[i]+", revert "+ABC[a]);
+  path+='<g class="node" tabindex="0" role="button" data-mask="'+i+'" aria-label="'+status+'" aria-pressed="'+(i===selected)+'" transform="translate('+x+' '+y+')">'+
+   '<rect class="halo" x="-59" y="-24" width="118" height="48" rx="9"/><rect x="-54" y="-19" width="108" height="38" fill="white" stroke="'+color+'" stroke-width="1.5" rx="5"/><path d="M2 -19h47q5 0 5 5v28q0 5 -5 5H2Z" fill="'+color+'"/>'+
+   '<text fill="'+color+'" y="6" text-anchor="middle" x="-26">'+ABC[i]+'</text><text fill="white" y="6" text-anchor="middle" x="28">'+ABC[a]+'</text></g>';
+ }
+ svg.innerHTML=path;
+ svg.querySelectorAll(".node").forEach(n=>{
+    const select=()=>{selected=+n.dataset.mask;update()};
+    n.onclick=select;
+    n.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();select();n.focus()}};
+ });
+}
+function table(){
+ const job=cases[index];
+ const out=[];
+ for(const phase of ["confirm","held"]){
+  const v=count(selected,phase,r);
+  job.votes[phase].forEach((row,i)=>{
+   for(const [j,a] of v.tests.entries()){
+    const t=row.elapsed[a], limit=r*(j?-1:1);
+    out.push([phase,i+1,row.id,ABC[selected],ABC[a],j?"miss":"hit",limit,...t,dot(t),dot(row.elapsed[0]),+v.cells[j][i]]);
+   }
+  });
+ }
+ return out;
+}
+function records(){
+ const job=cases[index];
+ write("record-note",say("所有耗时以毫秒计。对照是同一条输入在未修复版本上的总耗时。最后一列标记该行是否支持所需的命题。CSV 保留纳秒值和输入编号。",
+  "Times in milliseconds. The control is the unchanged job on the same input. A check means that the row supports the required hit or miss. The CSV retains nanoseconds and input IDs."));
+ const ms=x=>(x/1e6).toFixed(3);
+ const labels=cn?["批次","序号","回退","目标","A","B","C","总计","对照","支持"]:["Panel","Row","Revert","Test","A","B","C","Total","Control","Vote"];
+ el("heads").innerHTML="<tr>"+labels.map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+ el("data").innerHTML=table().map(([phase,i,token,m,a,kind,s,x,y,z,u,v,hit])=>
+    "<tr>"+[phase==="held"?say("留出","Held"):say("确认","Test"),i,a,kind==="hit"?say("达标","Hit"):say("未达标","Miss"),...[x,y,z,u,v].map(ms),hit?"✓":"–"].map(f=>"<td>"+f+"</td>").join("")+"</tr>"
+ ).join("");
+}
+function save(){
+ const job=cases[index], headings=["panel","row","input_id","protect","revert","test","signed_bp","A_ns","B_ns","C_ns","total_ns","control_ns","vote","base2_A_ns","base2_B_ns","base2_C_ns","control_A_ns","control_B_ns","control_C_ns"];
+ const text=[headings,...table().map(row=>[...row,...job.base2,...job.votes[row[0]][row[1]-1].elapsed[0]])].map(row=>row.join(",")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+text+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ a.download="discovery-"+job.index+"-mask"+selected+"-r"+r+".csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function update(){
+ const job=cases[index], rebound=job.map[selected];
+ el("radius").value=r;
+ write("rv","±"+percent(r)+say(" 个百分点"," pp"));
+ document.querySelectorAll(".stage").forEach((s,i)=>{
+   s.setAttribute("aria-pressed",!!(selected&(1<<i)));
+   s.querySelector(".tick").textContent=selected&(1<<i)?"✓":"";
+ });
+ const active=document.activeElement?.dataset?.mask;
+ draw();
+ if(active!==undefined)el("diagram").querySelector('[data-mask="'+active+'"]').focus({preventScroll:true});
+ const totals={};
+ const fmt=a=>a<0?say("无","none"):percent(a)+say(" 个百分点"," pp");
+ write("savings",say("节省 > ","Saving > ")+percent(2000+r)+"%");
+ write("ceilings",say("时限 ≤ 基准的 ","Cap ≤ ")+percent(15000-r)+"%"+say(""," of reference"));
+ let bars="";
+ for(const phase of ["confirm","held"]){
+  const held=phase==="held", result=count(selected,phase,r), num=job.votes[phase].length;
+  totals[phase]=ABC.reduce((t,_,i)=>t+count(i,phase,r).pass,0);
+  const head=(held?say("留出评估","Held out"):say("独立确认","Confirmation"));
+  const sub=say("每行至少 ","Each row needs ")+result.k+say(" 票"," votes");
+  bars+='<div><div class="vote-title"><b>'+head+'</b><span>'+sub+'</span></div>';
+  result.tests.forEach((a,j)=>{
+   const ok=result.votes[j]>=result.k;
+   const title=ABC[a]+" "+(j?say("未达标","miss"):say("达标","hit"));
+   const dots=result.cells[j].map((yes,i)=>'<span aria-hidden="true" class="cell'+(yes?' hit':'')+'" title="'+(i+1)+' · '+(yes?say("支持","Yes"):say("不支持","No"))+'"></span>').join("");
+   bars+='<div class="vote'+(ok?'':' bad')+'"><span>'+title+'</span><div class="cells">'+dots+'</div><strong>'+result.votes[j]+'/'+num+'</strong></div>';
+  });
+  bars+='</div>';
+ }
+ el("votes").innerHTML=bars;
+ const answer=el("answer"), both=job.ends.confirm[selected]>=r, all=totals.confirm===8, mirrored=job.ends.held[selected]>=r;
+ const msg=all?say("全部组合通过确认。","All eight pass confirmation."):both?say("此组合达标，整条规则未通过确认。","This set passes, but the complete rule fails confirmation."):say("该组合未通过确认。","Confirmation fails for this set.");
+ const check=mirrored?say("留出支持该组合。","Held-out rows support this set."):say("留出不支持该组合。","Held-out rows do not support this set.");
+ answer.className=all&&mirrored?"":"out";
+ answer.innerHTML='<div class="big"><span>'+say("保护 "+ABC[selected]+" 时的候选回退","Proposed rollback for "+ABC[selected])+'</span><strong>'+ABC[rebound]+'</strong></div><p>'+msg+" "+check+"</p>";
+ el("stats").innerHTML=[
+    [say("整条规则的确认上限","Whole-rule limit"),fmt(job.radius),!all],
+    [say("通过确认的组合","Sets confirmed"),totals.confirm+" / 8",!all],
+    [say("有留出支持的组合","Sets supported"),totals.held+" / 8",totals.held<8]
+ ].map(([label,value,bad])=>'<div class="stat'+(bad?' bad':'')+'"><span>'+label+'</span><b>'+value+'</b></div>').join("");
+ el("explain").innerHTML='<p class="note'+(both&&mirrored?'':' bad')+'"><strong>'+say("保护 "+ABC[selected]+" 的上限为 ","Limits for "+ABC[selected]+" are ")+fmt(job.ends.confirm[selected])+say("（确认）和 "," on confirmation and ")+fmt(job.ends.held[selected])+say("（留出）。"," on held-out rows.")+'</strong> '+say("绿色表示有一票支持，斜线表示不支持。同列使用相同输入，逐行计票。","Green cells are votes. Slashes indicate no vote. Columns align matched inputs. Count votes separately in each row.")+'</p><p class="note">'+say("候选回退须在收紧后的要求下达标。若回退两处，单独回退任一处都应在放宽后的要求下仍未达标。控制组与候选输出已通过这些案例的行为检查。空集 ∅ 只保留总耗时和节省要求。","The proposed action must pass tighter bounds. For a two-edit action, each edit alone must still miss relaxed bounds. The displayed runs passed the behavioral checks. With ∅ only total time and saving apply.")+'</p>';
+ if(el("records").open)records();
+}
+function render(){
+ const job=cases[index];
+ document.documentElement.lang=cn?"zh-Hans":"en";
+ write("language",say("English","简体中文"));
+ write("tag",say("性能回退实验","Performance rollback study"));
+ write("main-title",say("哪条时限决定第二处回退？","Which deadlines require a second rollback?"));
+ document.title="KernSight · "+el("main-title").textContent;
+ write("intro",say("选择需要保护的步骤，查看同一次发布中哪些修改需要一起回退。","Select the stages to protect and inspect each proposed set of edits."));
+ el("tabs").setAttribute("aria-label",say("三个发布案例","Three releases"));
+ el("tabs").innerHTML=(cn?["一条时限","三种选择","留出检验失败"]:["One deadline","Three actions","Failed replication"]).map((t,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===index)+'">'+t+'</button>').join("");
+ el("tabs").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{jump(i);el("tabs").children[i].focus({preventScroll:true})});
+ el("meta").innerHTML='<span class="id">Discovery #'+job.index+'</span><strong>'+say("第 "+job.switch+" 次切换版本 · 第 "+job.alarm+" 次报警","Change at job "+job.switch+" · Alarm at "+job.alarm)+'</strong><span>'+say("候选优先级 ","Candidate order ")+job.rank.join(" → ")+"</span>";
+ write("mtitle",say("八种保护范围","Eight deadline sets"));
+ write("left",say("保护","Protect"));write("right",say("回退","Revert"));
+ write("choose",say("哪些步骤有独立时限？","Which stages have a deadline?"));
+ write("reset",say("重置","Reset"));write("rtitle",say("容许变动幅度","Tolerance radius"));
+ write("zero",say("原始要求","Nominal"));write("boundary",say("确认上限","At limit"));write("beyond",say("上限 + 0.01","Limit + 0.01"));
+ write("vtitle",say("逐条请求检查证据","Evidence by request"));
+ write("export",say("导出 CSV","Download CSV"));
+ write("record-title",say("查看逐次计时和投票","Show timings and votes"));
+ write("caption",(cn?[
+  "只有 C 的时限会改变回退选择。保护 C 时，回退 A 还不够。点击“上限 + 0.01”，看看哪两个组合最先失去支持。",
+  "A 和 C 都有时限时必须回退两处。仅保护 A 或 C 其中之一时，可以只回退对应的一处。B 的时限对决策没有影响。",
+  "在确认上限，所有组合都通过了确认。换一批请求后，只回退 B 的四个组合全部失去支持。"
+ ]:[
+  "Only the deadline on C changes the proposed edit. Protecting C calls for both A and C. Move 0.01 pp beyond the limit to find the first two failures.",
+  "Protecting A and C together calls for both edits. Protecting one of them alone calls for its own edit. The deadline on B changes no action.",
+  "At the confirmed limit all eight pass. On fresh requests all four assignments using B alone lose support."
+ ])[index]);
+ el("stages").setAttribute("aria-label",el("choose").textContent);
+ el("stages").innerHTML=job.tasks.map((t,i)=>'<button class="stage" data-stage="'+i+'"><span class="code">'+ABC[1<<i]+'</span><span>'+t+'</span><span class="tick" aria-hidden="true"></span></button>').join("");
+ el("stages").querySelectorAll(".stage").forEach((s,i)=>s.onclick=()=>{selected^=1<<i;update()});
+ write("foot",say("选自 GSO 函数构造的三步作业。每处回退都切换到同一函数的参考实现。选择规则由 3 条试跑请求确定，在 13 条新请求上确认，再用 20 条留出请求评估。图中保留全部八种时限组合，包括未通过的结果。时限与节省门槛以百分点为单位同步向两侧变动。留出结果是样本证据，不能保证未来请求。页面离线计算。",
+  "Three constructed jobs from GSO routines. Each edit restores a reference implementation. Three pilot rows choose the rule, 13 fresh rows confirm it and 20 held-out rows assess it. All eight sets remain visible, including failures. Thresholds vary in both directions in percentage points (pp). Held-out results describe these samples. They cannot guarantee future performance. This page works offline."));
+ update();
+}
+el("language").onclick=()=>{cn=!cn;render()};
+el("reset").onclick=()=>jump(index);
+el("radius").oninput=e=>{r=+e.target.value;update()};
+el("zero").onclick=()=>{r=0;update()};
+el("boundary").onclick=()=>{r=cases[index].radius;update()};
+el("beyond").onclick=()=>{r=Math.min(2000,cases[index].radius+1);update()};
+el("records").ontoggle=()=>{if(el("records").open)records()};
+el("export").onclick=save;
+render();
+</script>
+</body>
+</html>

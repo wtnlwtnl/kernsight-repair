@@ -40,3 +40,43 @@ kernsight deadlines --history "$d/history.csv" --blocks "$d/blocks.csv" --checks
 6. 查看 `review_candidate` 和 `certificate`。用 `--protect none`、`--protect all` 或阶段字母指定时限，用 `--radius-bp` 查询变化半径。后两项只读取同一条已验证规则，不重跑选择。没有候选时应保持当前版本。任何建议都需要评审。该命令不会发布、写数据库或修改文件。
 
 单次确认的 5% 概率界依赖于冻结试跑后对独立同分布的配对请求做检验。更换负载、修改代码、尝试多个协议后选最好的，或把应用切换到不同计时方式，都超出该界的适用范围。功能检查不能证明语义等价。
+
+## Inspect the votes offline
+
+[Download the HTML](../paper/deadlines.html) and open the saved file.
+It uses no network resources. The top right switches between Chinese
+and English. Each vertex pairs a protected set on the left with the
+frozen choice on the right. Edges change one requirement. Use either
+the diagram or the three stage buttons to select a set. Green cells
+show votes for the row label. The two votes against single edits do
+not need to occur on the same input. Clicking a set explores only the
+evidence for that set. Reporting the full rule still requires all eight.
+
+[![Eight deadline choices and their matched votes](../paper/deadlines-preview.png)](../paper/deadlines.html)
+
+* Discovery 4 is the opening example. At 9.26 percentage points,
+  inspect C. Going one basis point further loses a required miss by
+  C alone. This affects C and BC.
+* Discovery 147 illustrates why a single toggle cannot represent
+  every pilot. A, C and AC each appear as an answer.
+* Discovery 446 is a failure at the confirmed radius of 2.96 points.
+  With A and B protected, the B action hits on 10 of 13 confirmation
+  requests and only 5 of 20 assessment requests.
+
+Each CSV row preserves nanoseconds and the exact input identifier.
+Import the identifier as text in spreadsheet software. The last
+columns include twice each reference median to avoid rounding.
+Positive signed basis points tighten the required saving and lower the
+caps for hits. Negative values loosen them for the separate miss test.
+All actions displayed here passed the behavioral checks.
+
+~~~bash
+python paper/atlas.py --verify
+# Optional, with the Playwright Python package and a local Chromium
+python paper/check_atlas.py
+~~~
+
+The first command regenerates the evidence and checks the embedded
+page against it. The second checks the browser implementation for
+all 96,048 combinations of release, deadline set, radius and panel.
+It also exercises keyboard selection, export and layout widths.
