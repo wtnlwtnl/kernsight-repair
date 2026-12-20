@@ -85,3 +85,22 @@ def test_pair_replay(design, damage):
         doc["verdicts"]["separate"]["level"] = -1
     with pytest.raises(ValueError):
         design.parse(doc, spec)
+
+
+def test_crossover(design):
+    study = importlib.import_module("preparation_study")
+    outputs = []
+    for swap in (True, False):
+        spec, doc, replayed = example(design, swap)
+        outputs.append(study.measure(spec, doc, replayed))
+    summary = study.summarize(outputs, 2)
+    assert summary["same"] == 0
+    for mode in design.ORDERS:
+        other = next(x for x in design.ORDERS if x != mode)
+        assert summary[mode]["complete"] == 2
+        assert summary[mode][mode]["complete"] == 2
+        assert summary[mode][other]["complete"] == 0
+        assert summary[mode][mode]["nonconstant"] == 1
+    assert summary["paired"]["separate"]["difference"] == 2
+    assert summary["paired"]["shared"]["difference"] == -2
+    assert summary["paired"]["separate"]["two_sided"] == 0.5
