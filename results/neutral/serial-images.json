@@ -1,0 +1,2269 @@
+{
+  "cohort": "serial-images",
+  "groups": {
+    "forward": {
+      "cases": 20,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 0,
+          "silent": 20,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1280
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 0,
+          "silent": 20,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1280
+        },
+        "revised": {
+          "early": 0,
+          "timely": 0,
+          "silent": 20,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1280
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 20
+          },
+          "changed": []
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 20
+          },
+          "changed": []
+        }
+      }
+    },
+    "mixed": {
+      "cases": 120,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 115,
+          "silent": 5,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 5884
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 115,
+          "silent": 5,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 5768
+        },
+        "revised": {
+          "early": 0,
+          "timely": 115,
+          "silent": 5,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 5786
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 115,
+            "same_timely": 76,
+            "silent/silent": 5
+          },
+          "changed": [
+            65,
+            150,
+            174,
+            29,
+            69,
+            13,
+            97,
+            21,
+            15,
+            87,
+            116,
+            52,
+            169,
+            132,
+            58,
+            25,
+            164,
+            39,
+            24,
+            90,
+            96,
+            37,
+            131,
+            92,
+            10,
+            137,
+            6,
+            114,
+            43,
+            145,
+            27,
+            17,
+            9,
+            76,
+            88,
+            77,
+            68,
+            73,
+            109
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 115,
+            "same_timely": 85,
+            "silent/silent": 5
+          },
+          "changed": [
+            150,
+            174,
+            69,
+            13,
+            97,
+            21,
+            15,
+            116,
+            169,
+            132,
+            58,
+            25,
+            164,
+            39,
+            24,
+            90,
+            96,
+            131,
+            92,
+            137,
+            6,
+            43,
+            145,
+            27,
+            17,
+            9,
+            76,
+            88,
+            68,
+            73
+          ]
+        }
+      }
+    },
+    "reversed": {
+      "cases": 20,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 20,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 950
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 20,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 930
+        },
+        "revised": {
+          "early": 0,
+          "timely": 20,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 932
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 20,
+            "same_timely": 13
+          },
+          "changed": [
+            126,
+            78,
+            79,
+            118,
+            86,
+            74,
+            176
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 20,
+            "same_timely": 14
+          },
+          "changed": [
+            126,
+            78,
+            79,
+            86,
+            74,
+            176
+          ]
+        }
+      }
+    },
+    "sham": {
+      "cases": 20,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 0,
+          "silent": 20,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1280
+        },
+        "immediate": {
+          "early": 1,
+          "timely": 0,
+          "silent": 19,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1268
+        },
+        "revised": {
+          "early": 1,
+          "timely": 0,
+          "silent": 19,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 1268
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 19,
+            "silent/early": 1
+          },
+          "changed": [
+            130
+          ]
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 19,
+            "silent/early": 1
+          },
+          "changed": [
+            130
+          ]
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "index": 154,
+      "group": "mixed",
+      "m": 4,
+      "signs": "....+++-+.-+++++++++++-+",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 65,
+      "group": "mixed",
+      "m": 8,
+      "signs": "...+....++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 15,
+        "revised": 16
+      }
+    },
+    {
+      "index": 150,
+      "group": "mixed",
+      "m": 9,
+      "signs": "..+......++++++++++-++++",
+      "times": {
+        "binary": 17,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 122,
+      "group": "sham",
+      "m": 24,
+      "signs": "---+----..+++--+.----+++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 3,
+      "group": "forward",
+      "m": 4,
+      "signs": ".-....-..........-......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 174,
+      "group": "mixed",
+      "m": 9,
+      "signs": "...-..+..+++++-+++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 22,
+      "group": "mixed",
+      "m": 6,
+      "signs": "+.-.-+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 29,
+      "group": "mixed",
+      "m": 8,
+      "signs": "-.-+--+.+++++++++-++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 15,
+        "revised": 16
+      }
+    },
+    {
+      "index": 69,
+      "group": "mixed",
+      "m": 4,
+      "signs": "++..++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 10,
+        "revised": 10
+      }
+    },
+    {
+      "index": 2,
+      "group": "mixed",
+      "m": 5,
+      "signs": ".+...++-++++++-+++++-+++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 46,
+      "group": "mixed",
+      "m": 4,
+      "signs": "...-++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 126,
+      "group": "reversed",
+      "m": 11,
+      "signs": ".......+...+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 13,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".+....++++++++-+++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 155,
+      "group": "mixed",
+      "m": 4,
+      "signs": "....++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 12,
+      "group": "forward",
+      "m": 9,
+      "signs": "...+...-.......+.--....-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 97,
+      "group": "mixed",
+      "m": 11,
+      "signs": ".-..-..++.++++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 34,
+      "group": "mixed",
+      "m": 4,
+      "signs": ".-..++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 149,
+      "group": "reversed",
+      "m": 5,
+      "signs": "..--.+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 78,
+      "group": "reversed",
+      "m": 5,
+      "signs": "++...+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 19,
+      "group": "mixed",
+      "m": 4,
+      "signs": "....++-+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 21,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..++......+++++++-+++++-",
+      "times": {
+        "binary": 21,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 94,
+      "group": "sham",
+      "m": 24,
+      "signs": "...++.+..........+...-.+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 35,
+      "group": "sham",
+      "m": 24,
+      "signs": "........+..........-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 5,
+      "group": "sham",
+      "m": 24,
+      "signs": ".-..+......++......-.-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 7,
+      "group": "mixed",
+      "m": 6,
+      "signs": "-.....++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 15,
+      "group": "mixed",
+      "m": 5,
+      "signs": ".+...+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 87,
+      "group": "mixed",
+      "m": 7,
+      "signs": "....-+.+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      }
+    },
+    {
+      "index": 23,
+      "group": "mixed",
+      "m": 7,
+      "signs": ".+-....+++++++++++++-+++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 116,
+      "group": "mixed",
+      "m": 10,
+      "signs": "..-.....+.++-+++++++++++",
+      "times": {
+        "binary": 21,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": 56,
+      "group": "mixed",
+      "m": 8,
+      "signs": "-.+..-+-++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 49,
+      "group": "mixed",
+      "m": 8,
+      "signs": "...-....++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 115,
+      "group": "forward",
+      "m": 12,
+      "signs": "+...-..-...-....--.+....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 82,
+      "group": "mixed",
+      "m": 7,
+      "signs": "---..+.++-++++-++++-++++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 125,
+      "group": "mixed",
+      "m": 8,
+      "signs": "..-.....++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 147,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".....-++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 64,
+      "group": "sham",
+      "m": 24,
+      "signs": "................+.......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 161,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".-....++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 52,
+      "group": "mixed",
+      "m": 8,
+      "signs": "..+.....++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 15,
+        "revised": 16
+      }
+    },
+    {
+      "index": 1,
+      "group": "sham",
+      "m": 24,
+      "signs": ".+.+.-+.........+...-.-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 169,
+      "group": "mixed",
+      "m": 9,
+      "signs": "++++.+..+++-++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 102,
+      "group": "sham",
+      "m": 24,
+      "signs": "...-..............-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 110,
+      "group": "mixed",
+      "m": 4,
+      "signs": "+-.+++++++++++++++++++++",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 0,
+      "group": "forward",
+      "m": 8,
+      "signs": "..+.-...+..........-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 91,
+      "group": "mixed",
+      "m": 8,
+      "signs": "-+.-..-.++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 143,
+      "group": "sham",
+      "m": 24,
+      "signs": "........-............-.-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 165,
+      "group": "mixed",
+      "m": 7,
+      "signs": ".-.+.-.+++-+++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 57,
+      "group": "forward",
+      "m": 5,
+      "signs": "..........+.-....-......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 128,
+      "group": "mixed",
+      "m": 11,
+      "signs": "....-....-.+++++++++-+++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 101,
+      "group": "sham",
+      "m": 24,
+      "signs": "+-....+...-..-.---+..+.+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 42,
+      "group": "reversed",
+      "m": 7,
+      "signs": "....-.-++++++++++--+++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 45,
+      "group": "forward",
+      "m": 5,
+      "signs": ".+..+-.....+.....-......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 132,
+      "group": "mixed",
+      "m": 5,
+      "signs": "-..+.+++++++-++++++++++-",
+      "times": {
+        "binary": 16,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 32,
+      "group": "forward",
+      "m": 10,
+      "signs": "..+....-......-......-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 58,
+      "group": "mixed",
+      "m": 11,
+      "signs": "++++-.+.++++-+++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 179,
+      "group": "sham",
+      "m": 24,
+      "signs": "..........-..-.....+.-.-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 172,
+      "group": "mixed",
+      "m": 7,
+      "signs": "--.....++++-++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 38,
+      "group": "reversed",
+      "m": 4,
+      "signs": "....-+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 25,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..+........+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 164,
+      "group": "mixed",
+      "m": 11,
+      "signs": "-..+.+.+-+.+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 83,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".-....-+++++++++-+++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 39,
+      "group": "mixed",
+      "m": 6,
+      "signs": "---+.++++++++++++-++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 167,
+      "group": "mixed",
+      "m": 9,
+      "signs": ".-+.+....-++++++++-+++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 140,
+      "group": "reversed",
+      "m": 8,
+      "signs": ".....-..+++-+++-++++++++",
+      "times": {
+        "binary": 23,
+        "immediate": 23,
+        "revised": 23
+      }
+    },
+    {
+      "index": 24,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..-...+....++++++-++++-+",
+      "times": {
+        "binary": 22,
+        "immediate": 21,
+        "revised": 21
+      }
+    },
+    {
+      "index": 54,
+      "group": "mixed",
+      "m": 10,
+      "signs": "+.++.-...-++++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 178,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".+.-.-++-+++-+++++++-+++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": 62,
+      "group": "sham",
+      "m": 24,
+      "signs": ".............-..........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 90,
+      "group": "mixed",
+      "m": 6,
+      "signs": "...+..++-+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 96,
+      "group": "mixed",
+      "m": 12,
+      "signs": ".-....--+..+++-++++++++-",
+      "times": {
+        "binary": 22,
+        "immediate": 21,
+        "revised": 21
+      }
+    },
+    {
+      "index": 123,
+      "group": "mixed",
+      "m": 7,
+      "signs": "+-.+..--++++++++-+++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 135,
+      "group": "mixed",
+      "m": 9,
+      "signs": "-.+.++.-.+--++++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": 156,
+      "group": "mixed",
+      "m": 8,
+      "signs": "..-.....++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 59,
+      "group": "mixed",
+      "m": 6,
+      "signs": "......++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 151,
+      "group": "mixed",
+      "m": 6,
+      "signs": ".....-++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 71,
+      "group": "mixed",
+      "m": 6,
+      "signs": "+.-+--+++++++++-++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 37,
+      "group": "mixed",
+      "m": 4,
+      "signs": "..+.+++++-++++++-+++++-+",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      }
+    },
+    {
+      "index": 113,
+      "group": "mixed",
+      "m": 4,
+      "signs": "..++++++++++++++-+++++++",
+      "times": {
+        "binary": 10,
+        "immediate": 10,
+        "revised": 10
+      }
+    },
+    {
+      "index": 133,
+      "group": "sham",
+      "m": 24,
+      "signs": "....-.............-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 131,
+      "group": "mixed",
+      "m": 9,
+      "signs": "...+.....+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 98,
+      "group": "mixed",
+      "m": 4,
+      "signs": "-+-+++++++++++++++++++-+",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 92,
+      "group": "mixed",
+      "m": 9,
+      "signs": ".-.+...+.++++-++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 107,
+      "group": "mixed",
+      "m": 4,
+      "signs": "+.--++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 89,
+      "group": "mixed",
+      "m": 4,
+      "signs": "....++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 99,
+      "group": "reversed",
+      "m": 4,
+      "signs": "....++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 103,
+      "group": "sham",
+      "m": 24,
+      "signs": ".........+-+.-.+-+-.-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 10,
+      "group": "mixed",
+      "m": 7,
+      "signs": "-...+..+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      }
+    },
+    {
+      "index": 18,
+      "group": "mixed",
+      "m": 6,
+      "signs": "++++++++++++++++++++++++",
+      "times": {
+        "binary": 8,
+        "immediate": 8,
+        "revised": 8
+      }
+    },
+    {
+      "index": 79,
+      "group": "reversed",
+      "m": 5,
+      "signs": "+...++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 26,
+      "group": "sham",
+      "m": 24,
+      "signs": "+..........--.-......-.+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 40,
+      "group": "mixed",
+      "m": 10,
+      "signs": "+.-.-+--++++++++-+++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 121,
+      "group": "mixed",
+      "m": 8,
+      "signs": "......-.++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 137,
+      "group": "mixed",
+      "m": 5,
+      "signs": "...+.++++++++++++++++++-",
+      "times": {
+        "binary": 13,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 130,
+      "group": "sham",
+      "m": 24,
+      "signs": "+.+.+-..++..+++.+++-.-..",
+      "times": {
+        "binary": null,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 6,
+      "group": "mixed",
+      "m": 5,
+      "signs": ".+...+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 160,
+      "group": "forward",
+      "m": 10,
+      "signs": "...-..-...+.......+.-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 152,
+      "group": "forward",
+      "m": 7,
+      "signs": "..-.+..--..-..-....-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 105,
+      "group": "mixed",
+      "m": 12,
+      "signs": "+--.......--++++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": 50,
+      "group": "mixed",
+      "m": 9,
+      "signs": "-+-...-..+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 173,
+      "group": "mixed",
+      "m": 11,
+      "signs": "...+--.....+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 84,
+      "group": "mixed",
+      "m": 4,
+      "signs": "...++++++++++++++++++-++",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 81,
+      "group": "mixed",
+      "m": 9,
+      "signs": "...-....-+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 53,
+      "group": "forward",
+      "m": 9,
+      "signs": "...-....+...-.....+.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 168,
+      "group": "reversed",
+      "m": 8,
+      "signs": "........++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 36,
+      "group": "mixed",
+      "m": 11,
+      "signs": ".+.......-+++-++++++++++",
+      "times": {
+        "binary": 21,
+        "immediate": 21,
+        "revised": 21
+      }
+    },
+    {
+      "index": 112,
+      "group": "reversed",
+      "m": 6,
+      "signs": "--+++-++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 119,
+      "group": "mixed",
+      "m": 11,
+      "signs": "-.......-.-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 108,
+      "group": "reversed",
+      "m": 7,
+      "signs": ".-.....+++++++++++-+++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 70,
+      "group": "mixed",
+      "m": 7,
+      "signs": ".......+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 114,
+      "group": "mixed",
+      "m": 7,
+      "signs": "-....+.+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      }
+    },
+    {
+      "index": 43,
+      "group": "mixed",
+      "m": 12,
+      "signs": "...+-....+..++++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 72,
+      "group": "sham",
+      "m": 24,
+      "signs": ".-+........++...-..+.+-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 61,
+      "group": "mixed",
+      "m": 8,
+      "signs": "-...-..-++-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 106,
+      "group": "mixed",
+      "m": 10,
+      "signs": "..........++++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 28,
+      "group": "forward",
+      "m": 11,
+      "signs": "..+..+...-+....-.....+..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 141,
+      "group": "mixed",
+      "m": 9,
+      "signs": "-......-.++++++++++++-++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 170,
+      "group": "forward",
+      "m": 8,
+      "signs": ".-.+.--+.-...........-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 41,
+      "group": "mixed",
+      "m": 12,
+      "signs": "+..-.-.-++-+-+++-+++++++",
+      "times": {
+        "binary": 24,
+        "immediate": 24,
+        "revised": 24
+      }
+    },
+    {
+      "index": 162,
+      "group": "mixed",
+      "m": 11,
+      "signs": "-+++--+-++-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 44,
+      "group": "mixed",
+      "m": 4,
+      "signs": "....++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 16,
+      "group": "mixed",
+      "m": 10,
+      "signs": "..-++-++-.+++-++++++++++",
+      "times": {
+        "binary": 21,
+        "immediate": 21,
+        "revised": 21
+      }
+    },
+    {
+      "index": 177,
+      "group": "mixed",
+      "m": 7,
+      "signs": "-++-+-.+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 145,
+      "group": "mixed",
+      "m": 6,
+      "signs": "-++++.++++++++-+++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 10,
+        "revised": 10
+      }
+    },
+    {
+      "index": 27,
+      "group": "mixed",
+      "m": 4,
+      "signs": "..+.+++++++++++-++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 148,
+      "group": "forward",
+      "m": 12,
+      "signs": ".+......+........+......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 17,
+      "group": "mixed",
+      "m": 4,
+      "signs": ".+..++++++++++++-+++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 11,
+        "revised": 11
+      }
+    },
+    {
+      "index": 138,
+      "group": "mixed",
+      "m": 5,
+      "signs": ".-+-++++++++++-+++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 9,
+      "group": "mixed",
+      "m": 11,
+      "signs": "....-+.....+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 30,
+      "group": "mixed",
+      "m": 10,
+      "signs": ".-++-++--.++++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 76,
+      "group": "mixed",
+      "m": 8,
+      "signs": "...+....+++++-+++++-+++-",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 55,
+      "group": "mixed",
+      "m": 10,
+      "signs": "..-++---+-++-++++++++++-",
+      "times": {
+        "binary": 21,
+        "immediate": 21,
+        "revised": 21
+      }
+    },
+    {
+      "index": 146,
+      "group": "sham",
+      "m": 24,
+      "signs": "+..-..+.....-..+-+......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 104,
+      "group": "mixed",
+      "m": 4,
+      "signs": "++--++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 88,
+      "group": "mixed",
+      "m": 8,
+      "signs": "......+.+++++-++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 60,
+      "group": "mixed",
+      "m": 4,
+      "signs": "..-.++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 144,
+      "group": "reversed",
+      "m": 11,
+      "signs": "...........+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 124,
+      "group": "mixed",
+      "m": 4,
+      "signs": ".+++++++++++++++++++++++",
+      "times": {
+        "binary": 9,
+        "immediate": 9,
+        "revised": 9
+      }
+    },
+    {
+      "index": 63,
+      "group": "mixed",
+      "m": 8,
+      "signs": ".-..-...+-+++++++++-++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 66,
+      "group": "forward",
+      "m": 4,
+      "signs": "-++.......-......-------",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 31,
+      "group": "forward",
+      "m": 4,
+      "signs": "..+-..+...-....-....-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 14,
+      "group": "mixed",
+      "m": 7,
+      "signs": "..-.+-.+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 139,
+      "group": "reversed",
+      "m": 6,
+      "signs": "-+.-+++-++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": 77,
+      "group": "mixed",
+      "m": 9,
+      "signs": ".....-+.++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 15,
+        "revised": 16
+      }
+    },
+    {
+      "index": 175,
+      "group": "reversed",
+      "m": 5,
+      "signs": ".....+++++-+++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 129,
+      "group": "mixed",
+      "m": 8,
+      "signs": "....+...++-++++--++++++-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 118,
+      "group": "reversed",
+      "m": 8,
+      "signs": ".-..+...+++++++++++-++++",
+      "times": {
+        "binary": 16,
+        "immediate": 15,
+        "revised": 16
+      }
+    },
+    {
+      "index": 120,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..-+++--+--+-++++-++++++",
+      "times": {
+        "binary": 24,
+        "immediate": 24,
+        "revised": 24
+      }
+    },
+    {
+      "index": 163,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..+-+.-..+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 100,
+      "group": "reversed",
+      "m": 10,
+      "signs": "..........-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 158,
+      "group": "forward",
+      "m": 10,
+      "signs": ".+......+.........-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 67,
+      "group": "mixed",
+      "m": 12,
+      "signs": "...-.....-..++-+++-+++++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 127,
+      "group": "sham",
+      "m": 24,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 157,
+      "group": "mixed",
+      "m": 10,
+      "signs": ".-.-+----+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 85,
+      "group": "mixed",
+      "m": 5,
+      "signs": ".....+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 93,
+      "group": "mixed",
+      "m": 7,
+      "signs": "-++....-+++++++++++++++-",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 166,
+      "group": "mixed",
+      "m": 5,
+      "signs": "...+-+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": 117,
+      "group": "sham",
+      "m": 24,
+      "signs": "..-..+-......--+--++-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 48,
+      "group": "forward",
+      "m": 9,
+      "signs": "..+......+..........-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 47,
+      "group": "forward",
+      "m": 11,
+      "signs": "..+....-......-.......-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 86,
+      "group": "reversed",
+      "m": 9,
+      "signs": ".....+...+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 134,
+      "group": "mixed",
+      "m": 9,
+      "signs": "+-+---++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 68,
+      "group": "mixed",
+      "m": 11,
+      "signs": ".-.......+.++++++++-++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      }
+    },
+    {
+      "index": 73,
+      "group": "mixed",
+      "m": 10,
+      "signs": "......+...++++++++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 74,
+      "group": "reversed",
+      "m": 7,
+      "signs": ".+++...+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 75,
+      "group": "forward",
+      "m": 7,
+      "signs": "...+..+.....-......-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 111,
+      "group": "forward",
+      "m": 9,
+      "signs": "..-.....-.......-.......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 136,
+      "group": "mixed",
+      "m": 8,
+      "signs": "....+-+-+++++++++-++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 153,
+      "group": "sham",
+      "m": 24,
+      "signs": "......................-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 142,
+      "group": "mixed",
+      "m": 11,
+      "signs": "..-.......-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 11,
+      "group": "mixed",
+      "m": 11,
+      "signs": ".......-...+++++++-+++++",
+      "times": {
+        "binary": 22,
+        "immediate": 22,
+        "revised": 22
+      }
+    },
+    {
+      "index": 8,
+      "group": "mixed",
+      "m": 8,
+      "signs": "-....-..++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 4,
+      "group": "mixed",
+      "m": 9,
+      "signs": "..+...+-.+-+++++++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      }
+    },
+    {
+      "index": 51,
+      "group": "reversed",
+      "m": 10,
+      "signs": "..-.+----+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      }
+    },
+    {
+      "index": 80,
+      "group": "mixed",
+      "m": 4,
+      "signs": "-...++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": 20,
+      "group": "mixed",
+      "m": 11,
+      "signs": "--..--+-++--++++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": 159,
+      "group": "mixed",
+      "m": 12,
+      "signs": ".++..-.....-..-+.....++-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 95,
+      "group": "mixed",
+      "m": 12,
+      "signs": "-...+.-...-..........-++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": 171,
+      "group": "mixed",
+      "m": 7,
+      "signs": ".-.....-++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 176,
+      "group": "reversed",
+      "m": 10,
+      "signs": ".......+.+++++++++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 16,
+        "revised": 16
+      }
+    },
+    {
+      "index": 33,
+      "group": "mixed",
+      "m": 4,
+      "signs": "-.-++++++-+++++-++++-+++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": 109,
+      "group": "mixed",
+      "m": 7,
+      "signs": "+......+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      }
+    }
+  ]
+}

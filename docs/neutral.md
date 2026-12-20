@@ -93,3 +93,52 @@ valid single- and two-edit durations.
    Count early signals even when no repair would be recommended.
    The primary theoretical comparison is the 5% probability of any
    early alarm or any false timing assertion on a single release.
+
+## Alarm reanalysis
+
+The comparisons use only periods that were actually observed.
+Old decision counts are left intact. A timely observation with
+the same time takes the original branch and consumes the same
+inputs. An advance is never used to claim a new repair.
+
+|Panel and rule|Early|Timely|Silent|Median delay|Calls|
+|---|---:|---:|---:|---:|---:|
+|Native, binary|0|115|5|8|5,884|
+|Native, immediate|0|115|5|8|5,768|
+|Native, revised|0|115|5|8|5,786|
+|GSO, binary|0|293|43|8|16,558|
+|GSO, immediate|0|299|37|8|16,240|
+|GSO, revised|0|298|38|8|16,262|
+
+* Native denotes 120 mixtures. The revised alarm advanced
+  30 and left 85 timely decisions unchanged. Of 20 fully
+  reversed controls all were timely, with six advances.
+  All 20 forward controls were silent. The immediate and
+  revised rules added one alarm on 20 shams at position 18
+  (setting 130). Its prefix is `+.+.+-..++..+++.++`. There
+  are ten plus signs in the last eleven informative positions.
+  Ignoring quiet readings can have a cost even on real timers.
+* GSO compares 336 mixtures. The earlier study used eight
+  consecutive positive votes. The binary comparator in this
+  table also allows ten of eleven. Each GSO history ended
+  after **12** changed inputs, at m+12. Through that prespecified
+  horizon the revised rule advanced 74 of the binary detections,
+  left 219 unchanged and gained five. All five gains involved a
+  single reversal. The two other groups of 56 (forward and
+  sham) had no alarms on any rule. For the separate question
+  about the full 24 inputs the archive marks 38 binary and
+  34 revised outcomes censored among mixtures. Four of the
+  five observed gains have unknown binary status by 24.
+* Calls sum the 16 reference executions and twice each
+  monitored request through the applicable signal or end.
+  These are per-rule costs, not additional measurements.
+  The [new physical trial](neutral-images.md) is separate.
+
+For [the proof and counterexample](neutral-proof.md) the
+two programs work without timing records. To recompute
+the measured comparisons from the archives run
+
+~~~sh
+python scripts/neutral_study.py --cohort serial-images --verify
+python scripts/neutral_study.py --cohort shadow --verify
+~~~
