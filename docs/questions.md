@@ -140,3 +140,63 @@ assignments and 32,512 completions across those assignments.
 An independent recursion minimizes worst-case tree depth by
 trying every legal next question. The code uses no tree search.
 
+
+## Which switches are indispensable?
+
+In the following table C denotes all complete confirmations,
+and H the complete confirmations also supported on the assessment
+requests. Columns 0, 1, 2 give individual worst-case answer counts
+among H. The last column counts deadline selections where **even
+the best** one-bit rule failed at least one criterion, out of
+all selections in H. Each assessed deployment may choose its own
+best switch after seeing both panels.
+
+|Series|Jobs|C|H|0|1|2|Loss / settings|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|159|156|115|36|5|10 / 1248|
+|Repeat|336|183|179|129|39|11|22 / 1432|
+|One call|336|155|152|104|47|1|2 / 1216|
+|Linked images|120|66|64|43|20|1|2 / 512|
+|Separate images|120|59|58|39|16|3|6 / 464|
+|Required, fresh linked images|120|55|51|34|13|4|8 / 408|
+|Flows|288|20|19|19|0|0|0 / 76|
+|Chinook|512|8|7|6|1|0|0 / 1792|
+|Sakila|960|39|37|33|4|0|0 / 2368|
+|DuckDB|56|2|2|2|0|0|0 / 16|
+|Polars triples|455|0|0|0|0|0|No comparisons|
+
+All the two-question cases missed exactly two of eight choices.
+The same numbers of cases needed two answers when testing only
+confirmation among C. No case required more answers here.
+Ten of the eleven Repeat exceptions also require two group
+questions. In the remaining case a single question about a group
+is enough. No support was lost by allowing two individual questions
+in any of these series.
+
+In Discovery five supported rules involving two edits are impossible
+to cover with one gate. The separately piloted Switch nevertheless
+ties the total supported count. It loses five comparisons and wins
+five others, underlining how the chosen pilot and the expressive
+limit of a one-gate rule can have different effects.
+
+On later linked images, this recount uses Required, with the full
+confirmation horizon for every necessary variant. The adaptive
+Rule period had 53 supported answers and the other adaptive Switch
+period 48. The [physical study](physical.md) recorded seven
+discordances between these two periods. Four of seven involved
+identical advice. There were six discordances just repeating Rule.
+Only the one-table comparison above keeps all execution conditions
+fixed when testing whether a design is even possible.
+
+The result limits the practical magnitude of this benefit. On most
+supported cases a single gate or a constant can express all choices.
+None of the counts is a prevalence estimate for production.
+
+[Ledger](../results/questions/cases.jsonl.gz) ·
+[Counts and individual IDs](../results/questions/study.json)
+
+~~~sh
+python scripts/question_study.py --root results --out results/questions --verify
+python -m pytest tests/test_questions.py
+~~~
+

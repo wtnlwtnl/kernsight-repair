@@ -381,6 +381,7 @@ def main():
         ("refresh_study", "--out", root / "refresh", "--lookup", root / "lookup", "--verify"),
         ("live_study", "--out", root / "live", "--refresh", root / "refresh", "--verify"),
         ("imaging_study", "--out", root / "imaging", "--verify"),
+        ("question_study", "--root", root, "--out", root / "questions", "--verify"),
         ("physical_study", "--out", root / "physical", "--imaging", root / "imaging", "--verify"),
         (
             "interleave_study",

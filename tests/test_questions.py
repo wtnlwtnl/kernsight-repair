@@ -104,3 +104,20 @@ def test_many_pending_without_enumeration():
     answer = q.compile_rule(rule)
     assert q.essential(answer).bit_count() == n
     assert q.compile_rule(rule, 4) == (q.Branch(0, 3, 4),)
+
+
+def test_oracle_gate_scores_actions_not_just_identity(monkeypatch):
+    import importlib
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    study = importlib.import_module("question_study")
+    # Either singleton can pass the empty set. Legal alternatives count as successes.
+    table = [{1, 2}, {1}, {2}, {3}]
+    assert study.best(3, table)["loss"] == 1
+    assert study.best(3, [{1, 2}, {3}, {2}, {3}])["loss"] == 0
+    assert study.best(3, [{3}] * 4)["loss"] == 0
+    assert study.best(3, [{1}, {1}, {1}, {1}])["loss"] == 2
+    assert study.best(3, [{1}, {3}, {3}, {3}])["loss"] == 1
+    assert study.best(1, [{1}] * 4)["loss"] == 0
+    with pytest.raises(ValueError):
+        study.best(1, [{1}] * 5)
