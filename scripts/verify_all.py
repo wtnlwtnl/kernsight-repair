@@ -376,6 +376,7 @@ def main():
         ("pivotal_study", "--out", root / "wide", "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
+        ("full_setup", "--out", root / "full-setup", "--index", root / "index", "--verify"),
         ("lookup_study", "--out", root / "lookup", "--verify"),
         ("refresh_study", "--out", root / "refresh", "--lookup", root / "lookup", "--verify"),
         ("live_study", "--out", root / "live", "--refresh", root / "refresh", "--verify"),

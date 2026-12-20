@@ -1,0 +1,71 @@
+{
+  "machine": {
+    "parent_python": "3.12.14",
+    "interpreter": "84c920f304e265c53096e42d83309c6f7b829988f937a7dd15c24eebcb63f59a",
+    "bwrap": "bubblewrap 0.12.0",
+    "affinity": [
+      2
+    ],
+    "arch": "x86_64",
+    "archive": "6ff05b30931019164ef15def6cd53e7982a7daee3d980fa454cab89663e4bfa5",
+    "overlays": {
+      "files": {
+        "0": "8fc38bef983f59d304c30e2e9f59350e1427fa8dab77c3687733d8fd11468bed",
+        "alternative": "22c07de10e10297c8ff056ea7464de437877b55eefff366bfee4aad2616ca186",
+        "previous": "4c561f0090c8864a39009d50b817a97dd0113d8fc3785ded4461c21e3ce9b547",
+        "1": "4e970680d50f5fec830ac3a57138b82fd665318eb19272233a2221a19d57a2c5",
+        "2": "3130cb9c3f6318e5dddee455f6b48ed19ee9e30459a35e4894dfef9dfcad2a81",
+        "3": "9f713461a5c0dcb5e087162869a10c3ed78a3b2f983b53b6c7009d9c43e13b50"
+      },
+      "scope": {
+        "1": {
+          "insertions": 33,
+          "deletions": 10
+        },
+        "2": {
+          "insertions": 37,
+          "deletions": 1
+        },
+        "3": {
+          "insertions": 39,
+          "deletions": 11
+        }
+      }
+    },
+    "sources": {
+      "chainer_runtime.py": "b977e08b6d924edc06106cc2bd166a0b7070fcdfe156a749ded2f55d1bca2e6f",
+      "chainer_child.py": "9d9b8d74ecdc1c48dceccfedaccc8415ed6846fccb8477cd4f4ee0e920675db0",
+      "chainer-env.txt": "0b4e93dd3d79b301e5ed02b07530a36bb16575d50e7b027cb6cf6b4e28fc70bb"
+    },
+    "index": [
+      "4f73759dbab106a32a456963458d6b77de3aed69114fde35e1ac12bceeaee688",
+      "e55271fb97cf6d7e5a5f929b90b6c89aad37a5ef46e3115f264e1899d919e12b",
+      "6001f6a8035272a50e93e1ee50b5066189ec98533bfb4d045b926663acad33fc",
+      "c7ed5546204d995b77b420776586b88de9248ef292baa795cc4834d2d9ebf53e"
+    ]
+  },
+  "plan": {
+    "seed": 426604824,
+    "ceiling": 3600,
+    "part": "tests/chainer_tests",
+    "sources": {
+      "chainer_trial.py": "2a504dadd587a6e777ce71fd7f32b73d5ff5dacdfe5d0f536e31dc6749e05681",
+      "chainer_runtime.py": "b977e08b6d924edc06106cc2bd166a0b7070fcdfe156a749ded2f55d1bca2e6f",
+      "chainer_child.py": "9d9b8d74ecdc1c48dceccfedaccc8415ed6846fccb8477cd4f4ee0e920675db0",
+      "chainer-env.txt": "0b4e93dd3d79b301e5ed02b07530a36bb16575d50e7b027cb6cf6b4e28fc70bb",
+      "deadlines.py": "bcc013009c39160ea2e7d4a4da0e69cc90fe2ade499e8774cb715712ca137714",
+      "grades.py": "ee81921ffcd2592f32768c3092eb4be06e5b791782cd6ce5fc7a386c263d94bd",
+      "jobs.py": "8d6c730b42761573ea8cbde334516afadc1e317f3b70351874f1a67f3c13a90f",
+      "minimal.py": "694b94f26b38cdddacf5a5fe34c93d9290ab760cd35d2ca150f49cbaa0304f88",
+      "monitor.py": "0101b6e843a04425d238049b04da97c1b3450d368e3461637199b997cb6962aa",
+      "pilot.py": "4cd89179a7a03e9e51dec3cd272acd5e60dd2460df53b90219f1dde2e24208f8",
+      "full_setup.py": "1494c37e1c260e004ed816e8b64b83fb63a2dddf8fb17bfd86fbeeaf9a2c6e20"
+    },
+    "index": [
+      "4f73759dbab106a32a456963458d6b77de3aed69114fde35e1ac12bceeaee688",
+      "e55271fb97cf6d7e5a5f929b90b6c89aad37a5ef46e3115f264e1899d919e12b",
+      "6001f6a8035272a50e93e1ee50b5066189ec98533bfb4d045b926663acad33fc",
+      "c7ed5546204d995b77b420776586b88de9248ef292baa795cc4834d2d9ebf53e"
+    ]
+  }
+}
