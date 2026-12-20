@@ -140,3 +140,65 @@ It is not a way to avoid collecting them.
    retains support at the stated width, keeping the majority
    cutoff and using the original pair. Do not infer serial order
    control or deployment guarantees from retrospective panels.
+
+## What was observed
+
+[Replay output](../results/locality/study.json) compares the same
+3,639 settings. There were 699 pair proposals. Of the 430 that
+failed, 135 needed a stage outside U. Even after passing the
+full-deadline test, 51 of the 114 remaining failures showed this
+obstruction. This explains only a subset of failures. It gives no
+additional approvals. Across all action sizes 746 answers were
+issued and 725 supported at zero.
+
+Here **H alone** excludes two active edits using the bound with
+$I$ eliminated, **H and local** additionally requires at most
+one stage per active edit to reach the threshold, **direct**
+simply checks $|U|\le1$ and **exact** compares U with the
+actual set of essential stages. The width-specific columns
+condition on issuing, and, in the last three rows, additionally
+on retaining assessment support at that width.
+
+|Panel and width|Pairs|No active|Both active|Local|H alone|H and local|Direct|Exact|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Confirmation at zero|269|58|24|268|155|154|244|269|
+|Confirmation at 500|211|49|15|211|151|151|196|211|
+|Confirmation at own endpoint|269|58|24|268|190|189|244|269|
+|Assessment at zero|256|55|25|210|60|53|190|215|
+|Assessment at 500|199|45|14|172|69|63|159|173|
+|Assessment at own endpoint|230|50|20|208|88|84|189|209|
+
+### Why the first three exact counts are inevitable here
+
+If a singleton labels a maximal set M, every stage outside M
+has at least r qualifying rows by the edge argument. Every
+stage inside M has at most $n-h$ since h rows hit there.
+If $2h+m>2n$, then $n-h<r$, so this singleton contributes
+**exactly** the complement of M. If every active edit labels
+some maximal set, the union recovers the essential stages.
+
+At zero the 269 issued pairs used 10 of 13. In 58 constant
+cases no edit alone was active. In 186 switches and one OR
+case there was one active edit, the one actually used. In
+24 crossings both were used. We checked all 1,204 directed
+edges that add a binding deadline and change a single to a
+pair. This is a check of the argument on observed inputs,
+not a prediction experiment. Keeping $I$ gave 243 exclusions
+of simultaneous activity versus 155 after eliminating $I$.
+
+With simple majorities on later measurements even two rows
+can reach r. Among the 256 still supported at zero, 41 had
+extra stages in U. Forty of those had just one active edit.
+In 39 cases the estimate grew from one to two stages and in
+one case from one to three. The remaining case had two active
+edits but needed only a single switch. We never prune a
+deadline from a live policy on the strength of this analysis.
+
+~~~sh
+python scripts/locality_study.py --out results/locality --verify
+~~~
+
+The verifier repeats the full question audit, recomputes
+every vote from integer clocks independently, checks each
+boundary edge and validates the lifted recommendations on
+every set of deadlines.
