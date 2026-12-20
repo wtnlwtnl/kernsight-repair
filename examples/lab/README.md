@@ -114,3 +114,22 @@ python -I -S kernsight-lab.zip receipt serial.json --opposite --protect none
 每次当前随机选择不会提前影响状态。重复运行再挑结果会破坏保证。
 文件可以重算决定，无法证明随机位的来源或计时的真实性。
 
+### 在确认后查询数值范围
+
+先选好 `serial-range` 再执行同一套随机顺序实验。保存后的记录可以离线查询。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial-range --save limits.json
+python -I -S kernsight-lab.zip receipt limits.json --radius-bp 500 --protect returns --explain
+~~~
+
+第二条把允许变化的半径设为 500 个基点。节省要求可以在 15% 到 25% 之间，
+总时限和选中的步骤时限各自在参考时间的 1.45 到 1.55 倍之间。
+`scope.radius_bp` 是本次最多能覆盖的半径。即使某个更大的粗网格点通过，
+它也覆盖更小的半径。没有建议或范围不够都会返回空列表。
+
+半径大于零时，同一个请求必须满足所有命中和排除条件才算一票。
+`confirmation.joint_scores_bp` 保存每次可支持的最大半径，−1 表示连起点也未同时通过。
+`steps_and_votes` 中每一对数值给出步长和票数门槛。
+例如 [500, 20] 表示在 500 的正整数倍上需要 20 票。
+`--opposite` 仍只适用于半径为零的请求。原有 `serial` 记录保留原有范围。

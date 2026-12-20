@@ -122,3 +122,39 @@ def test_singleton():
     assert item["pilot"]["requests"] == 26
     assert item["scope"]["unobserved_orders"]
     assert e.recommend(item, ["second"], opposite=True) == ("a",)
+
+
+def test_expanded_receipt_and_old_record(monkeypatch):
+    # The same scheduled interventions now answer an additional question.
+    monkeypatch.setattr(order_rule.secrets, "randbits", lambda _: 1)
+    old = trial()
+    extended = e.run(
+        LAYOUT, history(8), measured, lambda _: {"ok": True}, seed=4099, detector="serial-range"
+    )
+    assert old["requests"] == extended["requests"]
+    assert old["level"] == 1 and e.recommend(old, [], radius_bp=1) is None
+    assert extended["reversal"]["steps_and_votes"] == [[1, 12]]
+    end = extended["scope"]["radius_bp"]
+    assert end > 0 and extended["level"] == 1 + end
+    assert e.recommend(extended, [], radius_bp=end) == ("a",)
+    assert e.recommend(extended, ["second"], radius_bp=end) == ("a", "b")
+    assert e.recommend(extended, [], opposite=True) == ("a",)
+    with pytest.raises(ValueError):
+        e.recommend(extended, [], radius_bp=1, opposite=True)
+    extended["reversal"]["joint_scores_bp"][0] -= 1
+    with pytest.raises(ValueError):
+        e.replay(extended)
+
+
+def test_expansion_with_behavior_veto():
+    record = e.run(
+        LAYOUT,
+        history(8),
+        measured,
+        lambda edits: {"ok": edits != {"a"}},
+        seed=5,
+        detector="serial-range",
+    )
+    assert record["status"] == "behavior_rejected" and record["level"] == -1
+    assert e.recommend(record, ["first"]) is None
+    assert e.recommend(record, ["first"], radius_bp=5) is None

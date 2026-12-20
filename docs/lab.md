@@ -4,7 +4,7 @@
 
 ## 只下载一个 ZIP
 
-用 [kernsight-lab.zip](../examples/kernsight-lab.zip) 可直接在自己的电脑上重新计时。前提是有标准的 Python 3.10 或更新版本，包含 sqlite3。只使用 Python 标准库，源代码和两份记录都在包内。详见[四条命令的说明](../examples/lab/README.md)。先保存文件，再在下载位置运行。
+用 [kernsight-lab.zip](../examples/kernsight-lab.zip) 可直接在自己的电脑上重新计时。前提是有标准的 Python 3.10 或更新版本，包含 sqlite3。只使用 Python 标准库，源代码和三份记录都在包内。详见[四条命令的说明](../examples/lab/README.md)。先保存文件，再在下载位置运行。
 
 ~~~sh
 python -I -S kernsight-lab.zip sample --protect returns --explain
@@ -12,7 +12,18 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save my-lab.json
 python -I -S kernsight-lab.zip receipt my-lab.json --protect none
 ~~~
 
-这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查五种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查七种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+
+## 担心先后顺序影响耗时，或者需要改阈值
+
+`serial` 逐次随机安排参考版本和待测版本的位置，确认时也随机选择正序或倒序。要在计时后查询不同节省要求和时限，需在**执行前**选择 `serial-range`。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial-range --save timing.json
+python -I -S kernsight-lab.zip receipt timing.json --protect returns --radius-bp 500
+~~~
+
+第二条命令查询节省要求在 15% 至 25%、各时限为参考时间的 1.45 至 1.55 倍时，是否仍有建议。程序可能因没有告警、试跑失败、确认票数或范围不够等原因返回空结果。正半径要求同一请求同时满足全部比较。见[适用条件](serial.md)、[范围证明](order-range-proof.md)和[操作说明](../examples/lab/README.md)。这项检查只针对本次实验实际走到的各个时刻，不能保证下一台机器或未来流量的性能。
 
 ## 先查一份保存的记录
 

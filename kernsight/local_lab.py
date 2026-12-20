@@ -12,9 +12,9 @@ def register(commands, *, bundled=False):
     p.add_argument("--seed", type=int, default=4409)
     p.add_argument(
         "--detector",
-        choices=("two", "three", "rank", "paired", "serial"),
+        choices=("two", "three", "rank", "paired", "serial", "serial-range"),
         default="two",
-        help="Two/three highs, a rank test or paired observations (serial adds random reversals)",
+        help="Paired modes can use random order reversals (serial) and joint ranges (serial-range)",
     )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
@@ -47,7 +47,7 @@ def register(commands, *, bundled=False):
         sub.add_argument(
             "--opposite",
             action="store_true",
-            help="Serial mode only. Also require a majority on the unobserved orders",
+            help="Serial modes at radius zero. Require a majority on the unobserved orders",
         )
         sub.add_argument(
             "--explain",

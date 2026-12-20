@@ -26,6 +26,7 @@ MODULES = (
     "minimal",
     "necessity",
     "order_game",
+    "order_range",
     "order_rule",
     "ordering",
     "pairing",
@@ -108,10 +109,19 @@ def check(src, *, live=False):
                 ("--prune", "rank"),
                 ("--prune", "paired"),
                 ("--opposite", "serial"),
+                ("--radius-bp", "serial-range"),
             ):
                 path = mode[2:] + detector + ".json"
                 first = invoke(
-                    "lab", mode, "--detector", detector, "--save", path, "--protect", "returns"
+                    "lab",
+                    mode,
+                    *(["500"] if mode == "--radius-bp" else []),
+                    "--detector",
+                    detector,
+                    "--save",
+                    path,
+                    "--protect",
+                    "returns",
                 )
                 replay = invoke(
                     "receipt",
@@ -119,11 +129,12 @@ def check(src, *, live=False):
                     "--protect",
                     "returns",
                     *(["--opposite"] if detector == "serial" else []),
+                    *(["--radius-bp", "500"] if detector == "serial-range" else []),
                 )
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
-                if detector in ("paired", "serial"):
+                if detector in ("paired", "serial", "serial-range"):
                     for field in (
                         "monitoring_executions",
                         "required_votes",
@@ -132,7 +143,7 @@ def check(src, *, live=False):
                         if first.get(field) != replay.get(field):
                             raise ValueError(f"Disagreement for {field}")
                 print(mode, detector, replay["status"], replay["decision_executions"])
-    print("Validated included actions for both records under isolated Python.")
+    print("Validated included actions for all three records under isolated Python.")
 
 
 if __name__ == "__main__":

@@ -22,6 +22,8 @@ WARM = 16
 VERSION = "named-rollbacks-1"
 ORDERED_VERSION = "named-rollbacks-ordered-1"
 SERIAL_VERSION = "named-rollbacks-serial-1"
+REVERSALS = ("serial", "serial-range")
+PAIRED = ("paired", *REVERSALS)
 Edits = frozenset[str]
 
 
@@ -213,7 +215,7 @@ def _pairs(layout, history, used, *, allow_gap=False):
 
 
 def _replay_history(data):
-    if data.get("detector") not in ("paired", "serial"):
+    if data.get("detector") not in PAIRED:
         yield from data["history_ns"]
         return
     yield from data["history_ns"][:WARM]
@@ -255,6 +257,8 @@ def run(
     The serial detector needs the same initial conditions and uses
     independently randomized template reversals instead of iid confirmation.
     Its timing target only concerns the histories actually reached.
+    Use serial-range to add a box of numerical requirements using
+    joint votes at positive radii. The opposite target stays at zero.
     No stream can be restarted to extend an error bound.
     """
     return _conduct(
@@ -278,7 +282,7 @@ def _conduct(
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
     if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
         raise ValueError("Ordered answers require at most eight stages and no pruning")
-    flip = detector == "serial"
+    flip = detector in REVERSALS
     if flip:
         from . import order_rule, serial
 
@@ -286,7 +290,7 @@ def _conduct(
             raise ValueError("Serial reversal claims require complete rows and a fixed rule")
     schema = SERIAL_VERSION if flip else ORDERED_VERSION if ordered else VERSION
     used = set()
-    if detector in ("paired", "serial"):
+    if detector in PAIRED:
         if ordered:
             raise ValueError("Paired monitoring uses the coupled confirmation rule")
         prefix, onset, pairs, valid_prefix = _pairs(layout, history, used, allow_gap=flip)
@@ -312,7 +316,7 @@ def _conduct(
         result["detector"] = detector
     if flip:
         result["order_bits"] = []
-    if detector in ("paired", "serial"):
+    if detector in PAIRED:
         result["pairs"] = pairs
         result["monitoring"] = {"reference": WARM, "live": len(pairs), "old": len(pairs)}
         if not valid_prefix:
@@ -440,16 +444,32 @@ def _conduct(
             raise ValueError("A control behavior check failed")
         result["checks"].append([edits, checks])
     if flip:
-        proof = serial.confirm(plan, t, rows, dict.fromkeys(plan.arms, False) | guard, assignments)
+        checked = dict.fromkeys(plan.arms, False) | guard
+        radius = 0
+        if detector == "serial-range":
+            from . import order_range
+
+            expanded = order_range.confirm(plan, t, rows, checked, assignments)
+            proof = expanded.nominal
+            radius = expanded.radius_bp
+            result["reversal"]["joint_scores_bp"] = list(expanded.scores)
+            result["reversal"]["steps_and_votes"] = [
+                list(x) for x in order_range.grid(t, proof.design.columns)
+            ]
+        else:
+            proof = serial.confirm(plan, t, rows, checked, assignments)
         if not proof.level:
             return {**result, "status": "behavior_rejected"}
-        result["level"] = 1
+        result["level"] = 1 + radius
         result["scope"] = {
             "target": "realized_histories",
             "order_average": True,
             "unobserved_orders": proof.level == 2,
-            "radius_bp": 0,
+            "radius_bp": radius,
         }
+        if detector == "serial-range":
+            result["scope"]["positive_radius"] = "joint_order_average"
+            result["scope"]["unobserved_only_at_nominal"] = True
         return {**result, "status": "complete"}
     if sequence:
         # A veto can only shorten the accepted prefix. No extra action
@@ -540,6 +560,8 @@ def recommend(receipt, protected: Iterable[str], *, radius_bp=0, opposite=False)
     level = data["level"]
     if type(opposite) is not bool or opposite and data["schema"] != SERIAL_VERSION:
         raise ValueError("Opposite-order evidence requires a serial reversal trial")
+    if opposite and radius_bp:
+        raise ValueError("Opposite-order claims apply only at the nominal limits")
     if opposite and not (data["scope"] or {}).get("unobserved_orders"):
         return None
     if data["schema"] == ORDERED_VERSION:
