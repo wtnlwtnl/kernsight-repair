@@ -110,3 +110,135 @@ to this bound in real executions. The prior archive can supply
 examples and counterexamples but cannot establish why the
 measured effects occurred.
 
+
+## Archival results
+
+A setting is a release or assigned period, often reusing changes
+and inputs. "Two" counts a crossing as defined above. The table
+includes all nominal confirmations and all later support, and
+separately gives held crossings out of issued crossings at 500 bp
+and at their own maximum. The Required period is the complete
+table for just the necessary alternatives in S42. It is not
+the selective period used for the 53 in the main comparison.
+
+| Series | Settings | Issued | Supported | Two | Two held | At 500 bp | At endpoint |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Discovery | 336 | 159 | 156 | 5 | 5 | 2/2 | 5/5 |
+| Repeat | 336 | 183 | 179 | 10 | 10 | 4/5 | 8/10 |
+| One call | 336 | 155 | 152 | 1 | 1 | 0/0 | 1/1 |
+| Flows | 288 | 20 | 19 | 0 | 0 | 0/0 | 0/0 |
+| Chinook | 512 | 8 | 7 | 0 | 0 | 0/0 | 0/0 |
+| Sakila | 960 | 39 | 37 | 0 | 0 | 0/0 | 0/0 |
+| DuckDB | 56 | 2 | 2 | 0 | 0 | 0/0 | 0/0 |
+| Polars | 455 | 0 | 0 | 0 | 0 | 0/0 | 0/0 |
+| Linked images | 120 | 66 | 64 | 1 | 1 | 1/1 | 1/1 |
+| Separate images | 120 | 59 | 58 | 3 | 3 | 3/3 | 3/3 |
+| Required | 120 | 55 | 51 | 4 | 4 | 4/4 | 2/4 |
+| Total settings | 3,639 | 746 | 725 | 24 | 24 | 14/15 | 20/24 |
+
+Every one of the 24 required two stage choices and lost two
+of eight masks even to the best single switch in hindsight.
+Repeat 513 is the one additional supported multi-question
+case. A single maximal region there makes either of two
+deadlines sufficient to force the pair. No unsupported
+multi-question case occurred in these eleven panels.
+This is conditional on the same all-deadline nomination and
+the same timings. The actual Switch comparator also had gains
+from differences in its pilot choices. These counts do not
+justify a blanket recommendation to replace it.
+
+### Counting the shared rows
+
+"Both jobs" counts simultaneous single-edit job hits with the
+harder saving and cap. "Four" also requires each to hit its
+individual target and miss the joint target on the easier
+corner, as specified above. "Five" adds success of both edits
+together on the hard joint target. A held decision is included
+only at widths where it passed its own separate majority
+check. In particular a policy can pass 500 and fail at its
+larger endpoint. Every panel here contained some simultaneous
+five-condition witnesses, although the requirement is only for
+separate evidence.
+
+| Range | Panel | Rules | Rows | Both jobs | Four | Five | Both jobs with W below R | Both jobs with e below 0 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Nominal | Confirm | 24 | 312 | 266 | 256 | 247 | 266 | 154 |
+| Nominal | Held | 24 | 1,520 | 1,287 | 1,263 | 1,229 | 1,283 | 735 |
+| 500 bp | Confirm | 15 | 195 | 167 | 163 | 160 | 167 | 95 |
+| 500 bp | Held | 14 | 1,320 | 1,083 | 1,070 | 1,040 | 1,079 | 633 |
+| Endpoint | Confirm | 24 | 312 | 227 | 217 | 211 | 227 | 143 |
+| Endpoint | Held | 20 | 1,080 | 785 | 763 | 733 | 784 | 510 |
+
+### Substituting one term at a time
+
+Start only with the simultaneous hits counted above. Each cell
+gives the number still satisfying both inequalities at fixed I
+and the number satisfying just the necessary bound allowing
+any I. Keep the measured imbalance u. These are algebraic
+substitutions on the original witnesses. A changed release
+might have other witnesses and different imbalance.
+
+| Range | Panel | Original | W set to R | e set to zero | Both substitutions |
+|---|---|---:|---:|---:|---:|
+| Nominal | Confirm | 266 | 21 / 154 | 257 / 266 | 12 / 151 |
+| Nominal | Held | 1,287 | 131 / 811 | 1,245 / 1,281 | 49 / 789 |
+| 500 bp | Confirm | 167 | 4 / 30 | 160 / 167 | 0 / 0 |
+| 500 bp | Held | 1,083 | 47 / 175 | 1,030 / 1,070 | 0 / 0 |
+| Endpoint | Confirm | 227 | 8 / 50 | 190 / 225 | 0 / 28 |
+| Endpoint | Held | 785 | 24 / 108 | 711 / 773 | 0 / 50 |
+
+At five points every one of the 15 confirmations needs at least
+seven joint job rows (10 of 13 on each single). Setting W to R
+leaves fewer than seven original witnesses for each policy even
+with free I. Setting e to zero leaves at least seven per policy
+even at measured I. These observations motivated a [controlled
+demand experiment](balance-sql.md). They do not identify a
+particular optimization as the cause.
+
+## Sharpness and the simultaneous witnesses
+
+For $R=10,000$ let baseline stage times be (2,000, 2,000, 6,000)
+and install (6,604, 6,604, 6,000). An edit restores only its own
+coordinate. Each single leaves 14,604, meeting the hard cap
+at 396 bp with equality and the saving condition strictly.
+The unedited stage fails even at the easy corner. Restoring
+both hits all the limits. A single serves the corresponding
+stage alone and either suffices when neither is protected.
+Repeat the row on 13 requests. At 397 bp the cap fails.
+This attains the grid boundary with no interaction and no
+faster pair.
+
+The row intersection bound $2k-n$ can also be attained.
+Take seven balanced rows as above. On three others use
+excesses 6,500 and 2,708 instead of 4,604 twice, then swap
+for the last three. The sum is unchanged, but only the
+larger excess can be restored alone to meet both job criteria.
+All deadline choices retain evidence at 10 of 13. Only seven
+rows support both job hits. For a general count of m conditions
+the common intersection lower bound is $\max(0,mk-(m-1)n)$,
+since the complements total at most $m(n-k)$. The
+[executable examples](../tests/test_balance.py) also attain
+the four- and five-condition bounds at k = 10 through 13
+under unrestricted interaction.
+
+## Recheck
+
+~~~sh
+python -m pytest tests/test_balance.py
+python scripts/balance_study.py --root results --out results/balance --verify
+~~~
+
+See [exact numerical tests](../kernsight/balance.py), the
+[complete roster](../results/balance/cases.jsonl.gz) and
+[summary](../results/balance/study.json). Every prior case
+and all clauses at nominal limits are checked against the
+[archived switch analysis](../results/questions/).
+For an independent check starting at the 24 chosen mappings,
+run `python -I -S scripts/crossing_check.py --csv tickets.csv`
+from the checkout or extracted [standalone pack](../paper/recount.zip).
+The [matched data](../results/balance/crossings.jsonl.gz)
+include the stage durations and validity of the four required
+variants. The second reader recomputes exact signed slack for
+each stage, checks every corner and every one-gate alternative,
+and reports the largest width still supported on new inputs.
+

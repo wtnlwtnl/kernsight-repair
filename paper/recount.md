@@ -1,8 +1,8 @@
 # Recount the main rollback experiment
 
-This package contains six observation files, a standalone Python
-implementation of the nominal three-stage decision, and an interactive
-example. It does not run upstream software, load a model or use a network.
+This package contains six files for the main comparison, a
+separate extract for the two-deadline cases and two independent
+Python readers. It includes an interactive example. It does not run upstream software, load a model or use a network.
 All calculations use the recorded outcomes on this machine.
 
 ## Start
@@ -22,6 +22,41 @@ Open `deadlines.html` locally to inspect three worked examples
 in English or Chinese. It uses embedded data. Switch between protecting
 the whole job and individual stages, then compare the decision and
 assessment counts.
+
+## Check why a single deadline can be insufficient
+
+~~~sh
+python -I -S scripts/crossing_check.py --csv tickets.csv
+~~~
+
+This second check starts from the **24 selected cases** of
+Supplement S75. It does not estimate their prevalence. Cases
+overlap the first check and include additional image settings.
+The data include 312 confirmation and 1,520 assessment tickets
+in results/balance/crossings.jsonl.gz. Each ticket has four
+timing vectors for three stages, their relative execution order
+and validity checks. The release records specify the selected
+map, nominal stage limits and output guards.
+
+At each of the eight stage subsets the reader finds the largest
+permitted numerical variation with exact integer and rational
+arithmetic. It compares each stored endpoint and computes how much
+of the interval still holds later. It tries every constant or
+single-stage switch that keeps the all-deadline nominee. Each
+case necessarily loses two of the eight choices. This says
+nothing about a different pilot nominee.
+
+CSV timing columns I, A, B and W are totals in nanoseconds for
+the installed version, the two single edits ordered by the
+stages that need them, and both together. The reference is the
+sum of pre-release medians. The algebraic residual is
+A + B − I − W and imbalance is the absolute difference between
+A and B. The last three fields give signed slack in basis points
+for both job hits, the four single-edit conditions and then all
+five conditions together including the pair. Negative values
+indicate failure at nominal. A single ticket is never a decision.
+Ticket identifiers are integers. Import them as text in a
+spreadsheet to avoid losing digits.
 
 ## Read the numbers
 

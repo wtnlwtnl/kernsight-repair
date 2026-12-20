@@ -42,6 +42,29 @@ def inspect(source, c):
     record.update(pairs=list(map(list, pairs)), radius=level - 1)
     if pairs:
         record["panels"] = {}
+
+        def copy(blocks):
+            return [
+                {
+                    "id": v.token,
+                    "order": [z for z in v.order if z in fixed.arms],
+                    "times": {a: list(v.elapsed[a]) for a in fixed.arms},
+                    "valid": {a: v.valid[a] for a in fixed.arms},
+                }
+                for v in blocks
+            ]
+
+        record["data"] = {
+            "series": source,
+            "index": base["index"],
+            "choices": base["choices"],
+            "endpoint": level - 1,
+            "k": k,
+            "limits": list(fixed.limits),
+            "guard": {a: c.guard[a] for a in fixed.arms if a},
+            "confirm": copy(rows),
+            "assess": copy(assessment),
+        }
         for radius in sorted({0, level - 1, *([500] if level > 500 else [])}):
             if not panel.complete(k, radius):
                 raise ValueError("Endpoint check failed")
@@ -106,12 +129,15 @@ def summarize(cases):
 
 def run(root, out, verify):
     cases = []
+    crossings = []
     grouped = defaultdict(list)
     with gzip.open(root / "questions/cases.jsonl.gz", "rt") as f:
         for old, row in zip(map(json.loads, f), questions.roster(root, inspect), strict=True):
             if old != row["prior"]:
                 raise ValueError("A verdict from the switch test changed")
             item = {k: v for k, v in row.items() if k not in old}
+            if "data" in item:
+                crossings.append(item.pop("data"))
             grouped[old["series"]].append(item)
             cases.append(item)
     summary = {s: summarize(rows) for s, rows in grouped.items()}
@@ -127,11 +153,20 @@ def run(root, out, verify):
         )
     path = out / "study.json"
     details = out / "cases.jsonl.gz"
+    supplement = out / "crossings.jsonl.gz"
+    records = "".join(
+        json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
+        for x in crossings
+    ).encode()
     raw = "".join(
         json.dumps(r, sort_keys=True, separators=(",", ":")) + "\n" for r in cases
     ).encode()
     if verify:
-        if json.loads(path.read_text()) != summary or gzip.decompress(details.read_bytes()) != raw:
+        if (
+            json.loads(path.read_text()) != summary
+            or gzip.decompress(details.read_bytes()) != raw
+            or gzip.decompress(supplement.read_bytes()) != records
+        ):
             raise ValueError("Changed crossing evidence")
     else:
         out.mkdir(parents=True, exist_ok=True)
@@ -140,6 +175,8 @@ def run(root, out, verify):
             f.write("\n")
         with details.open("xb") as f:
             f.write(gzip.compress(raw, mtime=0))
+        with supplement.open("xb") as f:
+            f.write(gzip.compress(records, mtime=0))
 
 
 if __name__ == "__main__":

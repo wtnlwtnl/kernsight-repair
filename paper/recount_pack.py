@@ -16,6 +16,8 @@ FILES = {
     "README.md": HERE / "recount.md",
     "scripts/recount.py": ROOT / "scripts/recount.py",
     "deadlines.html": HERE / "deadlines.html",
+    "scripts/crossing_check.py": ROOT / "scripts/crossing_check.py",
+    "results/balance/crossings.jsonl.gz": ROOT / "results/balance/crossings.jsonl.gz",
     **{
         "results/" + p: ROOT / "results" / p
         for p in (
@@ -58,6 +60,13 @@ def check(source):
         )
         if len((work / "observed.csv").read_text().splitlines()) != 1129:
             raise ValueError("Missing output rows")
+        subprocess.run(
+            [sys.executable, "-I", "-S", "scripts/crossing_check.py", "--csv", "tickets.csv"],
+            cwd=work,
+            check=True,
+        )
+        if len((work / "tickets.csv").read_text().splitlines()) != 1833:
+            raise ValueError("Missing matched timing rows")
 
 
 if __name__ == "__main__":
