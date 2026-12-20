@@ -401,3 +401,25 @@ for elapsed times and the initial failed source audit. The build,
 timing sweep and first full Tcl run took 2,910, 2,826 and 1,900
 seconds respectively on the shared machine. Process resource
 counters can omit sandboxed descendants.
+
+## Relation to the associated preprint
+
+After completing our runs and source checks we located the
+[November 2026 manuscript](https://arxiv.org/abs/2611.36905v1)
+by Sun and Kan. In Sections 5.1 and 5.2 their acceptance screen
+uses a primary trigger, a negative control, a 5% criterion and
+a fixing revision. It retains 31 of 55 measured families. Their
+evaluation covers 22 of the 31, including 12 SQLite cases. They
+also ask whether the boundary at the later fix explains a
+detector's timing alert, using the change across the fix and
+its first parent. They report reaching seven families with
+the detector configurations, over all four database systems.
+
+Our intervention trial receives both workloads. It tests a different
+hypothesis after the trigger is known. It compares edited programs
+with the installed revision and checks the behavior of the proposed
+edits. Ten timely alarms in twelve SQLite streams cannot be compared
+as a detection rate with their seven of twenty-two. Their fixing
+boundary and a comparison against our later-revision run are also
+different experiments. The cited version is a preprint. Our input
+provenance remains the October archive linked above.
