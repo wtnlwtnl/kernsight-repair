@@ -1,0 +1,780 @@
+{
+  "census": {
+    "counts": {
+      "revision": {
+        "total": 196,
+        "readable": 195,
+        "complete": 195,
+        "title": {
+          "positive": 8,
+          "counts": {
+            "timeout": 93,
+            "stall": 5,
+            "performance": 7,
+            "instability": 2,
+            "failure": 5,
+            "amount": 26,
+            "step": 14
+          },
+          "timeout_with": {
+            "stall": 4,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 19,
+            "step": 11
+          }
+        },
+        "full": {
+          "positive": 26,
+          "counts": {
+            "timeout": 119,
+            "stall": 14,
+            "performance": 21,
+            "instability": 12,
+            "failure": 23,
+            "amount": 40,
+            "step": 24
+          },
+          "timeout_with": {
+            "stall": 12,
+            "performance": 15,
+            "instability": 9,
+            "failure": 16,
+            "amount": 35,
+            "step": 22
+          }
+        }
+      },
+      "repository": {
+        "total": 102,
+        "readable": 101,
+        "complete": 101,
+        "title": {
+          "positive": 6,
+          "counts": {
+            "timeout": 59,
+            "stall": 4,
+            "performance": 7,
+            "instability": 2,
+            "failure": 5,
+            "amount": 21,
+            "step": 12
+          },
+          "timeout_with": {
+            "stall": 3,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 15,
+            "step": 9
+          }
+        },
+        "full": {
+          "positive": 20,
+          "counts": {
+            "timeout": 71,
+            "stall": 10,
+            "performance": 18,
+            "instability": 12,
+            "failure": 19,
+            "amount": 29,
+            "step": 14
+          },
+          "timeout_with": {
+            "stall": 9,
+            "performance": 12,
+            "instability": 9,
+            "failure": 14,
+            "amount": 25,
+            "step": 12
+          }
+        }
+      },
+      "job": {
+        "total": 867,
+        "readable": 866,
+        "complete": 866,
+        "title": {
+          "positive": 27,
+          "counts": {
+            "timeout": 208,
+            "stall": 33,
+            "performance": 17,
+            "instability": 2,
+            "failure": 14,
+            "amount": 67,
+            "step": 36
+          },
+          "timeout_with": {
+            "stall": 23,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 43,
+            "step": 23
+          }
+        },
+        "full": {
+          "positive": 61,
+          "counts": {
+            "timeout": 254,
+            "stall": 43,
+            "performance": 47,
+            "instability": 40,
+            "failure": 55,
+            "amount": 95,
+            "step": 61
+          },
+          "timeout_with": {
+            "stall": 32,
+            "performance": 31,
+            "instability": 36,
+            "failure": 39,
+            "amount": 77,
+            "step": 50
+          }
+        }
+      }
+    },
+    "directions": {
+      "add": {
+        "total": 56,
+        "readable": 56,
+        "complete": 56,
+        "title": {
+          "positive": 3,
+          "counts": {
+            "timeout": 32,
+            "stall": 4,
+            "performance": 3,
+            "instability": 0,
+            "failure": 2,
+            "amount": 7,
+            "step": 8
+          },
+          "timeout_with": {
+            "stall": 3,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 4,
+            "step": 6
+          }
+        },
+        "full": {
+          "positive": 13,
+          "counts": {
+            "timeout": 40,
+            "stall": 10,
+            "performance": 9,
+            "instability": 5,
+            "failure": 9,
+            "amount": 13,
+            "step": 13
+          },
+          "timeout_with": {
+            "stall": 9,
+            "performance": 5,
+            "instability": 5,
+            "failure": 7,
+            "amount": 11,
+            "step": 12
+          }
+        }
+      },
+      "decrease": {
+        "total": 14,
+        "readable": 14,
+        "complete": 14,
+        "title": {
+          "positive": 1,
+          "counts": {
+            "timeout": 5,
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 1,
+          "counts": {
+            "timeout": 6,
+            "stall": 2,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 0,
+            "step": 2
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 0,
+            "step": 2
+          }
+        }
+      },
+      "increase": {
+        "total": 111,
+        "readable": 111,
+        "complete": 111,
+        "title": {
+          "positive": 4,
+          "counts": {
+            "timeout": 53,
+            "stall": 0,
+            "performance": 3,
+            "instability": 2,
+            "failure": 3,
+            "amount": 17,
+            "step": 5
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 14,
+            "step": 5
+          }
+        },
+        "full": {
+          "positive": 11,
+          "counts": {
+            "timeout": 69,
+            "stall": 1,
+            "performance": 10,
+            "instability": 7,
+            "failure": 12,
+            "amount": 24,
+            "step": 8
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 9,
+            "instability": 4,
+            "failure": 8,
+            "amount": 21,
+            "step": 8
+          }
+        }
+      },
+      "mixed": {
+        "total": 7,
+        "readable": 6,
+        "complete": 6,
+        "title": {
+          "positive": 0,
+          "counts": {
+            "timeout": 3,
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 1,
+          "counts": {
+            "timeout": 3,
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 2,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 2,
+            "step": 0
+          }
+        }
+      },
+      "remove": {
+        "total": 8,
+        "readable": 8,
+        "complete": 8,
+        "title": {
+          "positive": 0,
+          "counts": {
+            "timeout": 0,
+            "stall": 0,
+            "performance": 1,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 1
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 0,
+          "counts": {
+            "timeout": 1,
+            "stall": 0,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 1,
+            "step": 1
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          }
+        }
+      }
+    },
+    "timeout_overlap": {
+      "000": 93,
+      "001": 3,
+      "010": 8,
+      "011": 3,
+      "100": 7,
+      "101": 1,
+      "110": 2,
+      "111": 2
+    }
+  },
+  "schema": {
+    "counts": {
+      "revision": {
+        "total": 173,
+        "readable": 172,
+        "complete": 172,
+        "title": {
+          "positive": 8,
+          "counts": {
+            "timeout": 84,
+            "stall": 5,
+            "performance": 7,
+            "instability": 2,
+            "failure": 4,
+            "amount": 24,
+            "step": 13
+          },
+          "timeout_with": {
+            "stall": 4,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 18,
+            "step": 10
+          }
+        },
+        "full": {
+          "positive": 23,
+          "counts": {
+            "timeout": 107,
+            "stall": 13,
+            "performance": 19,
+            "instability": 9,
+            "failure": 21,
+            "amount": 37,
+            "step": 22
+          },
+          "timeout_with": {
+            "stall": 11,
+            "performance": 14,
+            "instability": 6,
+            "failure": 14,
+            "amount": 33,
+            "step": 20
+          }
+        }
+      },
+      "repository": {
+        "total": 93,
+        "readable": 92,
+        "complete": 92,
+        "title": {
+          "positive": 6,
+          "counts": {
+            "timeout": 53,
+            "stall": 4,
+            "performance": 7,
+            "instability": 2,
+            "failure": 4,
+            "amount": 19,
+            "step": 11
+          },
+          "timeout_with": {
+            "stall": 3,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 14,
+            "step": 8
+          }
+        },
+        "full": {
+          "positive": 17,
+          "counts": {
+            "timeout": 64,
+            "stall": 9,
+            "performance": 16,
+            "instability": 9,
+            "failure": 17,
+            "amount": 27,
+            "step": 13
+          },
+          "timeout_with": {
+            "stall": 8,
+            "performance": 11,
+            "instability": 6,
+            "failure": 12,
+            "amount": 24,
+            "step": 11
+          }
+        }
+      },
+      "job": {
+        "total": 705,
+        "readable": 704,
+        "complete": 704,
+        "title": {
+          "positive": 25,
+          "counts": {
+            "timeout": 184,
+            "stall": 31,
+            "performance": 17,
+            "instability": 2,
+            "failure": 13,
+            "amount": 64,
+            "step": 35
+          },
+          "timeout_with": {
+            "stall": 21,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 42,
+            "step": 22
+          }
+        },
+        "full": {
+          "positive": 48,
+          "counts": {
+            "timeout": 219,
+            "stall": 40,
+            "performance": 45,
+            "instability": 29,
+            "failure": 53,
+            "amount": 83,
+            "step": 59
+          },
+          "timeout_with": {
+            "stall": 29,
+            "performance": 30,
+            "instability": 25,
+            "failure": 37,
+            "amount": 67,
+            "step": 48
+          }
+        }
+      }
+    },
+    "directions": {
+      "add": {
+        "total": 49,
+        "readable": 49,
+        "complete": 49,
+        "title": {
+          "positive": 3,
+          "counts": {
+            "timeout": 30,
+            "stall": 4,
+            "performance": 3,
+            "instability": 0,
+            "failure": 1,
+            "amount": 6,
+            "step": 8
+          },
+          "timeout_with": {
+            "stall": 3,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 3,
+            "step": 6
+          }
+        },
+        "full": {
+          "positive": 12,
+          "counts": {
+            "timeout": 37,
+            "stall": 9,
+            "performance": 8,
+            "instability": 4,
+            "failure": 7,
+            "amount": 12,
+            "step": 13
+          },
+          "timeout_with": {
+            "stall": 8,
+            "performance": 5,
+            "instability": 4,
+            "failure": 5,
+            "amount": 10,
+            "step": 12
+          }
+        }
+      },
+      "decrease": {
+        "total": 13,
+        "readable": 13,
+        "complete": 13,
+        "title": {
+          "positive": 1,
+          "counts": {
+            "timeout": 5,
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 1,
+          "counts": {
+            "timeout": 6,
+            "stall": 2,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 0,
+            "step": 2
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 0,
+            "step": 2
+          }
+        }
+      },
+      "increase": {
+        "total": 97,
+        "readable": 97,
+        "complete": 97,
+        "title": {
+          "positive": 4,
+          "counts": {
+            "timeout": 46,
+            "stall": 0,
+            "performance": 3,
+            "instability": 2,
+            "failure": 3,
+            "amount": 16,
+            "step": 4
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 3,
+            "instability": 2,
+            "failure": 0,
+            "amount": 14,
+            "step": 4
+          }
+        },
+        "full": {
+          "positive": 9,
+          "counts": {
+            "timeout": 60,
+            "stall": 1,
+            "performance": 9,
+            "instability": 5,
+            "failure": 12,
+            "amount": 22,
+            "step": 6
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 8,
+            "instability": 2,
+            "failure": 8,
+            "amount": 20,
+            "step": 6
+          }
+        }
+      },
+      "mixed": {
+        "total": 6,
+        "readable": 5,
+        "complete": 5,
+        "title": {
+          "positive": 0,
+          "counts": {
+            "timeout": 3,
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 1,
+          "counts": {
+            "timeout": 3,
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 2,
+            "step": 0
+          },
+          "timeout_with": {
+            "stall": 1,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 2,
+            "step": 0
+          }
+        }
+      },
+      "remove": {
+        "total": 8,
+        "readable": 8,
+        "complete": 8,
+        "title": {
+          "positive": 0,
+          "counts": {
+            "timeout": 0,
+            "stall": 0,
+            "performance": 1,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 1
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 0,
+            "step": 0
+          }
+        },
+        "full": {
+          "positive": 0,
+          "counts": {
+            "timeout": 1,
+            "stall": 0,
+            "performance": 1,
+            "instability": 0,
+            "failure": 1,
+            "amount": 1,
+            "step": 1
+          },
+          "timeout_with": {
+            "stall": 0,
+            "performance": 0,
+            "instability": 0,
+            "failure": 0,
+            "amount": 1,
+            "step": 0
+          }
+        }
+      }
+    },
+    "timeout_overlap": {
+      "000": 84,
+      "001": 2,
+      "010": 8,
+      "011": 2,
+      "100": 7,
+      "101": 0,
+      "110": 2,
+      "111": 2
+    }
+  },
+  "context": {
+    "positive": {
+      "examined": 26,
+      "explained": 23,
+      "tags": {
+        "long_run": 8,
+        "stall": 12,
+        "intermittent": 4,
+        "other": 3,
+        "unclear": 3,
+        "unreadable": 0
+      }
+    },
+    "negative": {
+      "examined": 10,
+      "explained": 1,
+      "tags": {
+        "long_run": 0,
+        "stall": 0,
+        "intermittent": 0,
+        "other": 1,
+        "unclear": 9,
+        "unreadable": 0
+      }
+    }
+  }
+}

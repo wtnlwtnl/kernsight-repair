@@ -1,0 +1,258 @@
+[
+  {
+    "sha": "08a29e7f18d28cae39087ebd2c926b5c4dc30136",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "The performance change concerns a parallel iOS build. Previously unbounded Windows packaging steps receive limits separately."
+  },
+  {
+    "sha": "0d125287296857fc4a931a0c20d0ffcb1f731807",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "Most Windows tests complete within ten minutes. Earlier retries for hung runs outweigh the loss of an unusually long run as a diagnostic signal."
+  },
+  {
+    "sha": "1a937623c02b9e27635d473116e8ac79470f3686",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "Installing pip sometimes requires more time."
+  },
+  {
+    "sha": "1f2e822287e2b3cfefe25a1fdaf6734cb8f9b1a1",
+    "tags": [
+      "intermittent"
+    ],
+    "grounds": "Longer waits and retries aim to reduce flaky CI failures."
+  },
+  {
+    "sha": "27d8ad83f951ac7cadff953e1f4080597a957710",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "After the switch to Detox 18, iOS tests run more slowly and cross the old ten minute limit."
+  },
+  {
+    "sha": "3fb8aca54877b2af6f2caab1396b9d870591fa83",
+    "tags": [
+      "intermittent"
+    ],
+    "grounds": "Fetching a cache occasionally fails."
+  },
+  {
+    "sha": "3fd9cd725d9205b9ebc793b6dee914c2f0a4d0ec",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "The tests take longer and two allowances increase."
+  },
+  {
+    "sha": "51907b0510279f7d482a44ab553f138052eac601",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "The slow synchronization and timeout discussion concerns the application. It does not explain the edited CI allowance."
+  },
+  {
+    "sha": "55eac98b9ad3e5af37006c0e98ff86627da18242",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Benchmark work and the cache timeout increase appear separately."
+  },
+  {
+    "sha": "700b43519254da70b7027af76156e8cb2710342c",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "A health check loop can hang after unsuccessful gateway startup."
+  },
+  {
+    "sha": "71e9920fcd2683bc63ba1f227307560010ce7deb",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "Guard against a stalled Homebrew installation."
+  },
+  {
+    "sha": "776b27e95ce8f46d7def1fd2cd689e12fce8abe3",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "A five minute limit protects against remaining Python deadlocks. Successful runs finish in under two minutes."
+  },
+  {
+    "sha": "78381e5e281f3d329f0bc85f43a2da8a476968a1",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "Three minute limits on C++ steps guard against hangs alongside added progress reporting."
+  },
+  {
+    "sha": "7ae8ea1bcdfadbd6898c64517194e3311d6412bf",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "An integration test normally takes under ten minutes but can hang. A thirty minute step allowance leaves time in the longer job for diagnostic collection."
+  },
+  {
+    "sha": "8a7efdb87601c6384bb31225f845c0a8b6f1ce22",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "Linux tasks that typically take three to six minutes can hang. New and shorter limits reduce waiting."
+  },
+  {
+    "sha": "a1c7a765cef8b9228601a078d6356cb8741e2842",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "Debug builds slowed following an upgrade to Ubuntu Jammy runners."
+  },
+  {
+    "sha": "bbf0db59e0457cead1efb0fcdebd500ec745786c",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "A GUI test hang leaves no logs. A ten minute guard covers a usual duration near six minutes."
+  },
+  {
+    "sha": "bf251369a52355b40c35c32ed4e44248cede0bf8",
+    "tags": [
+      "intermittent",
+      "other"
+    ],
+    "grounds": "Under heavy build demand an image sometimes misses the wait window. The new allowance matches other thirty minute waits."
+  },
+  {
+    "sha": "c33174d42fc8a4a0625b46f1d09f5e79eb2abbf1",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "The described Windows test duration rose from about four to ten minutes following a runner image change."
+  },
+  {
+    "sha": "c7864b75f0232ffe02eba3c0e22c8dfe0fd7d609",
+    "tags": [
+      "stall",
+      "other"
+    ],
+    "grounds": "Hanging macOS runs occupy one of five runner slots. A shorter wait releases scarce capacity."
+  },
+  {
+    "sha": "d620ec67913b2c4be25e7d72f1933f0a8a3e0a2e",
+    "tags": [
+      "long_run",
+      "stall"
+    ],
+    "grounds": "Allow more time for torture tests and limit the cost of runaway tests."
+  },
+  {
+    "sha": "eb1e9236ece3d95a3852ee2ae5b7712bd74b780f",
+    "tags": [
+      "long_run",
+      "stall"
+    ],
+    "grounds": "Bound a hanging Windows Icarus build, remove a Windows test guard and relax a Linux allowance narrowly missed by older Riviera tests."
+  },
+  {
+    "sha": "f26946b8a74f09996d6354003b0de3a6068b5c6d",
+    "tags": [
+      "long_run"
+    ],
+    "grounds": "After a container update the i386 tests need longer than the previous limit."
+  },
+  {
+    "sha": "f6e99d2fa9d031b69f42850390c3a6bdd5a5cc64",
+    "tags": [
+      "intermittent"
+    ],
+    "grounds": "Retrieval from the macOS cache occasionally times out."
+  },
+  {
+    "sha": "f810894dc8bff2323d082d630f7065a87c50a375",
+    "tags": [
+      "stall"
+    ],
+    "grounds": "Guard against a WSL hang."
+  },
+  {
+    "sha": "fcccbb3a131cc8f60025fc7da9b9fdb7a4e3acf7",
+    "tags": [
+      "other"
+    ],
+    "grounds": "A speedup observed locally did not carry over to CI. The shorter limit for MISRA mutation testing is reversed."
+  },
+  {
+    "sha": "022caf9a10fbdbc052035c424f64a91c19dbbde2",
+    "tags": [
+      "other"
+    ],
+    "grounds": "The timeout also occurred on other branches. No specific mechanism is identified."
+  },
+  {
+    "sha": "04c553f5bf3bde31b36bcaba6813f6c56dc61e9b",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Test retries are emphasized without explaining the timeout setting."
+  },
+  {
+    "sha": "08be496c93cb0b1c79caf84b95a2d6a3eeca53c5",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Only a merge is described."
+  },
+  {
+    "sha": "0a10af196ae8f24685984371a480d33b28542782",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "The SDK upgrade and compatibility changes are not tied to the step allowance."
+  },
+  {
+    "sha": "0b980c786ed29fd0d3513fc1a83e2152192fe99c",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Only the addition of limits is reported."
+  },
+  {
+    "sha": "0c5ae079c3c2da7aea3bd69969446b95226f1751",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Only a bootstrap timeout edit is named."
+  },
+  {
+    "sha": "0f1e985f9f84740a4bceeaa8695e0c19f5f51ba2",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Android tests are given more time without an explicit reason."
+  },
+  {
+    "sha": "0f7a04c6b5eafb5184d8f07b572614547c9f31e9",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "The old allowance is described as low without an underlying mechanism."
+  },
+  {
+    "sha": "1014b1c112d769393f7661e542e1e857c9b7c593",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "The message names added setup-python timeouts only."
+  },
+  {
+    "sha": "12c2ca279c60c2404869cba25976f0e4c364a6bf",
+    "tags": [
+      "unclear"
+    ],
+    "grounds": "Only a generated CI matrix update is reported."
+  }
+]

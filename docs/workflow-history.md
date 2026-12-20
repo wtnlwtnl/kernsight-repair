@@ -205,3 +205,7 @@ python scripts/workflow_examples.py --out results/workflow-history --sources dat
 
 The first rechecks reductions and decisions from the derived files.
 Only the second can confirm the line numbers in the original snapshots.
+
+A [separate follow-up](timeout-rationale.md) studies public commit
+descriptions for the 196 revisions after freezing these results.
+It leaves the file-only census unchanged.
