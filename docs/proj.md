@@ -188,3 +188,42 @@ SQLite text is in UTF-8 and reals use binary64 encoding. Review
 hashes and the linked libraries before resuming interrupted
 measurements with --resume on the trial command.
 
+## Results
+
+The [replay](../results/proj/study.json) includes all 470 launches,
+each with the same 1,234 completed, passing cases. In the monitor the
+median sum of suite times rose from 21.366 to 53.062 seconds. Combined
+and total-only alarms both fired at index 24, the second launch after
+the switch. Plan losses ranked the four bits 8, 1, 4, 2 (9, 4, 4, 1
+distinct residual losses). The pilot nominated bits **1+4**. Its most
+frequent symptom was at bit 8, which is absent from that patch.
+
+The 21 pilot and 52 confirmation launches together took 2,978 seconds.
+The following rows all refer to 1+4. Every miss was due to the
+operations group exceeding 9.84825 seconds.
+
+|Phase|Median total (s)|Job hits|All limits|Threshold per condition|
+|---|---:|---:|---:|---:|
+|Confirmation|23.165|13/13|9/13|10|
+|Assessment|24.915|20/20|12/20|11|
+
+**Abstain.** The held-out assessment supports the pair at the anchor
+and the fixed pair over all 32 deadline sets. It does not support
+the particular simplification proposed for eight sets. Thus this
+example exhibits both a missed fixed repair and a reason to distrust
+an unconfirmed rule. Both singletons had zero hits at the anchor.
+For the job alone, bits 1+2 also passed (20/20), but had no hits at
+the anchor. Its second site lay outside the shortlist. Bits 1+2+4
+and all four sites met all limits 20 and 19 times respectively.
+Neither larger patch was minimal. The 320 assessment launches took
+12,828 seconds.
+
+In the separate 40-launch release comparison, the full patch to
+parent ratios (median of five pairs each) were 0.994, 0.355, 0.377
+and 0.970 in release order. The large benefit was localized to
+the two 3.41 releases. These timings describe one host, one program,
+one test suite and the database shipped with it.
+
+~~~bash
+python scripts/proj_study.py --out results/proj --verify
+~~~

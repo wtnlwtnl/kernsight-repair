@@ -159,6 +159,8 @@ def test_explicit_assessment(trial, guard, kind):
         assert comparison["omitted_at_anchor"] == [2]
         assert result["cost"] == 21 and "mask" not in result
     else:
+        assert result["confirmation_nominee"]["all_hits"] == result["n"]
+        assert result["assessment_nominee"]["over_limit"] == [0] * 5
         assert result["pipeline_supported"]
         assert result["methods"]["fixed"]["supported"] == (kind == "single")
         assert comparison["anchor"] == [result["mask"]]

@@ -46,6 +46,20 @@ def evaluate_decision(data, checks):
     assessment = ds.assessment(plan, held, checks, record["level"])
     d = pc.Counts(confirmation, target, plan.arms[1:])
     h = pc.Counts(held, target, plan.arms[1:])
+
+    # Report the observed success count separately from the critical value.
+    def nominee(rows, counts):
+        a = plan.rule.default
+        return {
+            "n": len(rows),
+            "job_hits": counts.table[a].hits[0],
+            "all_hits": counts.table[a].hits[ALL],
+            "ms": median(sum(r.elapsed[a]) for r in rows),
+            "over_limit": [
+                sum(r.elapsed[a][j] > b for r in rows) for j, b in enumerate(target.limits)
+            ],
+        }
+
     methods = {}
     for name, mapping in pc.proposals(pilot, target, rank, allow_open=False).items():
         issued = bool(mapping and d.confirms(mapping, plan.design.k, checks))
@@ -65,6 +79,8 @@ def evaluate_decision(data, checks):
         **info,
         **assessment,
         "methods": methods,
+        "confirmation_nominee": nominee(confirmation, d),
+        "assessment_nominee": nominee(held, h),
         "exact_supported": record["level"] >= 1 and assessment["held_level"] >= record["level"],
         "pipeline_supported": timely and methods["boundary"]["supported"],
     }
