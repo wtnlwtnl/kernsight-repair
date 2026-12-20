@@ -2030,6 +2030,458 @@ def batch_yield(out):
     p.save(out, "batch-yield")
 
 
+def balance_limit(out):
+    """Analytical ceiling on simultaneous success and every observed endpoint."""
+    from fractions import Fraction
+
+    p = Plate(513, 173)
+    p.text(0, 8, "a   Both single edits meet the job limits", 9.5, bold=True)
+    p.text(263, 8, "b   All 24 two-deadline cases", 9.5, bold=True)
+    p.line(253, 1, 253, 171, LINE, 0.65)
+    p.text(1, 26, "H / R", 9, GRAY)
+    for j, label in enumerate(("Nominal", "Five points")):
+        x = 81 + 76 * j
+        color = (NAVY, TEAL)[j]
+        p.line(x, 26, x + 14, 26, color, 1.6, ls="--" if j else "-")
+        p.text(x + 18, 26, label, 8.6, color, bold=True)
+
+    def left(x):
+        return 28 + (x - 1.10) * 149
+
+    def height(y):
+        return 139 - 112 * (y - 0.40)
+
+    for v in (0.4, 0.6, 0.8, 1, 1.2):
+        p.text(21, height(v), f"{v:.1f}", 8.25, GRAY, align="right")
+        p.line(
+            27, height(v), left(2.5), height(v), RUST if v == 1 else LINE, 0.85 if v == 1 else 0.5
+        )
+    for x in (1.25, 1.50, 1.75, 2, 2.25, 2.50):
+        p.mid(left(x), 149, f"{x:.2f}", 8.25, GRAY)
+    p.mid(131, 166, "Installed time / reference", 8.7, GRAY)
+    for j in (0, 1):
+        a = Fraction(4 + j, 20)
+        c = Fraction(30 - j, 20)
+        top = c / (1 - a)
+        h = top * (1 - 2 * a)
+        x0, x1, x2 = map(left, (1.1, float(top), 2.5))
+        y0, y1, y2 = map(height, (float(1 - 2 * a) * 1.1, float(h), float(2 * c) - 2.5))
+        color = (NAVY, TEAL)[j]
+        ls = "--" if j else "-"
+        p.line(x0, y0, x1, y1, color, 1.4, ls=ls)
+        p.line(x1, y1, x2, y2, color, 1.4, ls=ls)
+        p.dot(x1, y1, WHITE, 4.9, outline=color, lw=1)
+        p.mid(x1, y1 + (-10 if j == 0 else 16), f"{float(h):.3f}", 8.7, color, bold=True)
+    p.text(31, height(1) - 8, "Exact return", 8.3, RUST, bold=True)
+    p.line(28, height(1), 28, height(0.4), LINE, 0.5)
+    with gzip.open(DATA / "balance/cases.jsonl.gz", "rt") as f:
+        cases = [u for u in map(json.loads, f) if u.get("pairs")]
+    assert len(cases) == 24 and sum(u["radius"] >= 500 for u in cases) == 15
+    p.dot(271, 26, TEAL, 5.3)
+    p.text(278, 26, "Held at endpoint", 8.5, TEAL, bold=True)
+    p.dot(388, 26, RUST, 5, "s")
+    p.text(395, 26, "Fell short there", 8.5, RUST, bold=True)
+    x = 289
+    for v in (0, 5, 10, 15):
+        y = 139 - v * 6
+        p.text(278, y, v, 8.25, GRAY, align="right")
+        p.line(
+            284,
+            y,
+            512,
+            y,
+            NAVY if v == 5 else LINE,
+            0.75 if v == 5 else 0.55,
+            ls="--" if v == 5 else "-",
+        )
+    x = 289
+    for name, expected in (("First", 5), ("Repeat", 10), ("1", 1), ("Images", 8)):
+        label = {"discovery": "First", "original": "Repeat", "one": "1"}
+        group = [u for u in cases if label.get(u["prior"]["series"], "Images") == name]
+        assert len(group) == expected
+        start = x
+        for u in sorted(group, key=lambda r: r["radius"]):
+            width = u["radius"]
+            kept = "held" in u["panels"][str(width)]
+            y = 139 - width * 0.06
+            p.line(x, 139, x, y, LINE, 1.15)
+            p.dot(x, y, TEAL if kept else RUST, 5.2, "o" if kept else "s")
+            x += 8.62
+        p.mid((start + x - 8.62) * 0.5, 150, name, 8.45, NAVY, bold=True)
+        x += 6
+    p.mid(398, 166, "Reported radius (percentage points)", 8.7, GRAY)
+    p.save(out, "balance-limit")
+
+
+def flag_replay(out):
+    """Average the exact stopping distributions, weighting each program equally."""
+    from fractions import Fraction
+
+    data = read("flag-runs/study")
+    archive = read("flag-runs/input")["programs"]
+    with gzip.open(DATA / "flag-runs/paths.json.gz", "rt") as f:
+        counts = json.load(f)["counts"]
+    assert len(counts) == 600
+
+    def sample(program, policy, h=12):
+        row = counts[f"first/{policy}/{h}/{program}"]
+        total = sum(row)
+        return (
+            Fraction(sum(row[1 : h + 1]), total),
+            Fraction(sum(row[h + 1 :]), total),
+            Fraction(row[0], total),
+        )
+
+    p = Plate(513, 176)
+    p.line(274, 1, 274, 173, LINE, 0.7)
+    p.text(0, 9, "a   First stop across six programs", 9.6, bold=True)
+    p.text(284, 9, "b   Timely alarms by program", 9.6, bold=True)
+    fills = (RUST, TEAL, LINE)
+    for u, c, label in zip((0, 62, 132), fills, ("Early", "Timely", "Silent"), strict=True):
+        p.box(u, 22, 11, 7, c)
+        p.text(u + 15, 25.5, label, 8.5, GRAY)
+    p.text(266, 25.5, "Timely", 8.4, GRAY, align="right")
+    names = (
+        ("first", "First flag"),
+        ("two", "Two flags"),
+        ("paired_shape", "8 or 10/11"),
+        ("joint", "Greedy"),
+        ("minimax", "Minimax"),
+        ("band19", "Band 19"),
+    )
+    for j, (policy, label) in enumerate(names):
+        y = 44 + 19 * j
+        means = [
+            sum(v) / len(archive) for v in zip(*(sample(k, policy) for k in archive), strict=True)
+        ]
+        assert (
+            sum(means) == 1
+            and abs(float(means[1]) - data["means"]["first"][policy]["12"]["timely"]) < 1e-8
+        )
+        p.text(0, y, label, 8.6)
+        x = 58
+        for v, c in zip(means, fills, strict=True):
+            dx = 174 * float(v)
+            p.box(x, y - 5.3, dx, 10.6, c)
+            x += dx
+        p.text(266, y, f"{float(means[1]) * 100:.1f}", 8.7, TEAL, bold=True, align="right")
+    for x, label in ((58, "0"), (145, "50"), (232, "100%")):
+        p.line(x, 149, x, 153, GRAY, 0.65)
+        p.mid(x, 163, label, 8.4, GRAY)
+    p.line(58, 149, 232, 149, GRAY, 0.65)
+
+    legend = (
+        (289, "joint", "Greedy", NAVY, "s"),
+        (359, "minimax", "Minimax", TEAL, "o"),
+        (438, "band19", "Band 19", RUST, "^"),
+    )
+    for u, _, name, c, marker in legend:
+        p.dot(u, 25.5, c, 5.3, marker)
+        p.text(u + 7, 25.5, name, 8.5, c, bold=True)
+
+    def xx(v):
+        return 342 + 155 * float(v)
+
+    for j in range(5):
+        x = xx(j / 4)
+        p.line(x, 34, x, 149, LINE, 0.65)
+        p.mid(x, 163, str(25 * j) + ("%" if j == 4 else ""), 8.4, GRAY)
+    labels = {
+        "curl": "cURL",
+        "openssl": "OpenSSL",
+        "sqlite": "SQLite",
+        "zstd": "Zstandard",
+        "jq": "jq",
+        "ffmpeg": "FFmpeg",
+    }
+    order = sorted(archive, key=lambda k: sample(k, "joint")[1], reverse=True)
+    for j, program in enumerate(order):
+        y = 44 + j * 19
+        p.text(284, y, labels[program], 8.6)
+        for dy, (_, key, _, color, marker) in zip((-4.4, 0, 4.4), legend, strict=True):
+            x = xx(sample(program, key)[1])
+            p.dot(x, y + dy, color, 5.0, marker, outline=WHITE, lw=0.35)
+    p.save(out, "flag-replay")
+
+
+def local_votes(out):
+    """Joint job-hit and stage-miss counts in approvals and their reassessments."""
+    from collections import Counter
+
+    panels = [[], []]
+    with gzip.open(DATA / "locality/cases.jsonl.gz", "rt") as fh:
+        for x in map(json.loads, fh):
+            if x.get("radius", -1) < 0:
+                continue
+            a = x["audit"]["0"]
+            panels[0].append(a["decision"])
+            if "held" in a:
+                panels[1].append(a["held"])
+    assert list(map(len, panels)) == [269, 256]
+    p = Plate(513, 166)
+    p.text(1, 8, "How many job hits also miss the stage deadline?", 9.7, bold=True)
+    p.text(511, 8, "Counts of stage–rule pairs", 8.7, GRAY, align="right")
+    x0 = 136
+    dx = 26
+    for j in range(15):
+        p.mid(x0 + j * dx, 26, str(j) if j < 14 else "≥14", 8.7, GRAY)
+    for i, items in enumerate(panels):
+        rows = (Counter(), Counter())
+        k = 7 if not i else 2
+        for entry in items:
+            s = entry["screen"]
+            assert s["threshold"] == k
+            for j in range(len(s["singles"][0]["late"])):
+                count = max((t["late"][j] for t in s["singles"] if t["active"]), default=0)
+                rows[s["required"] >> j & 1][min(14, count)] += 1
+        if not i:
+            assert [sum(t.values()) for t in rows] == [593, 236]
+        else:
+            assert sum(v for j, v in rows[0].items() if j >= k) == 42
+        y = 48 + 64 * i
+        p.text(1, y - 3, ("Confirm", "Later")[i], 9, bold=True)
+        p.text(1, y + 12, ("10 of 13", "Majority")[i], 8.6, GRAY)
+        p.line(1, y - 14, 512, y - 14, LINE, 0.65)
+        for it, t in enumerate(rows):
+            color = (STEEL, TEAL)[it]
+            p.text(62, y + it * 22, ("Unneeded", "Essential")[it], 8.4, color, bold=True)
+            for j in range(15):
+                v = t[j]
+                yy = y + it * 22
+                x = x0 + j * dx
+                e = color if j < k or it else RUST
+                p.box(
+                    x - 11.6,
+                    yy - 9.5,
+                    23.2,
+                    19,
+                    SOFT if not v else (HONEY if e == RUST else MINT if it else "#E1E9F1"),
+                    r=1,
+                )
+                if v:
+                    p.mid(x, yy, v, 9, e, bold=True)
+                else:
+                    p.mid(x, yy, "·", 9, GRAY)
+        xi = x0 + (k - 0.5) * dx
+        p.line(xi, y - 11, xi, y + 35, NAVY, 1.25)
+        p.line(xi, y + 35, xi + 46, y + 35, NAVY, 0.85)
+        p.text(xi + 50, y + 35, f"At least {k}", 8.25, NAVY, bold=True)
+    p.save(out, "local-votes")
+
+
+def copy_columns(out):
+    """Clock-by-order comparison in the upstream copy benchmark."""
+    data = {r["name"]: r for r in read("copy-phases/study")["conditions"]}
+    col = (STEEL, TEAL, NAVY)
+    p = Plate(513, 198)
+    p.text(1, 8, "Driver and flags", 9.2, bold=True)
+    p.text(112, 8, "Internal saving (%)", 9.2, bold=True)
+    for i, action in enumerate(("S", "L", "SL")):
+        y = 8
+        p.dot(229 + 32 * i, y, col[i], 5, ("s", "o", "^")[i])
+        p.text(235 + 32 * i, y, action, 8.6, col[i], bold=True)
+    p.mid(374, 8, "All stages", 9.2, bold=True)
+    p.mid(467, 8, "Full launch", 9.2, bold=True)
+    for x in (374, 467):
+        for k, label in enumerate(("S", "L", "SL")):
+            p.mid(x + (k - 1) * 29, 25, label, 8.55, col[k], bold=True)
+
+    def xp(v):
+        return 108 + (v + 12) * 2.09
+
+    rows = ("debug/stock", "debug/checked", "opt/stock", "opt/checked")
+    for j, key in enumerate(rows):
+        if j % 2 == 0:
+            p.box(0, 33 + 40 * j, 511, 40, SOFT)
+    for v in (0, 20, 40, 60, 80):
+        x = xp(v)
+        p.mid(x, 25, v, 8.5, RUST if v == 20 else GRAY)
+        p.line(x, 33, x, 193, RUST if v == 20 else LINE, 0.7, ls="--" if v == 20 else "-")
+    for j, key in enumerate(rows):
+        c = data[key]
+        y = 53 + 40 * j
+        name = ("Debug", "Debug", "−O2", "−O2")[j]
+        p.text(2, y - 7, name, 8.9, bold=True)
+        p.text(2, y + 7, key.split("/")[-1], 8.6, GRAY)
+        for side in (0, 1):
+            t = c["clock"]["orders"][side]["by_arm"]
+            yy = y + 8.5 * (2 * side - 1)
+            p.text(96, yy, ("First", "Last")[side], 8.4, GRAY, align="right")
+            for k, action in enumerate(("S", "L", "SL")):
+                x = xp(100 * t[action]["median_saving"])
+                p.dot(x, yy + (k - 1) * 4.2, col[k], 4.1, ("s", "o", "^")[k])
+                votes = c["assessment"][side]["hits"][action][-1]
+                for pos, n in ((374, votes), (467, t[action]["elapsed_job"])):
+                    p.mid(pos + (k - 1) * 29, yy, n, 8.8, col[k], bold=n >= 11)
+    p.line(326, 2, 326, 193, LINE)
+    p.line(420, 2, 420, 193, LINE)
+    p.line(0, 33, 511, 33, NAVY, 0.75)
+    p.line(0, 193, 511, 193, NAVY, 0.75)
+    p.save(out, "copy-columns")
+
+
+def flag_stages(out):
+    """First-exhausted stage on all native mixtures, including silence."""
+    s = read("flag-images/study")["mixed"]
+    p = Plate(513, 180)
+    colors = (RUST, "#becbd3", "#8da4bb", STEEL, TEAL)
+    for label, x, c in zip(
+        ("Early", "Silent", "No proposal", "Rejected", "Supported"),
+        (1, 75, 157, 267, 380),
+        colors,
+        strict=True,
+    ):
+        p.box(x, 2, 11, 10, c)
+        p.text(x + 16, 7, label, 9, c if c in (RUST, STEEL, TEAL) else NAVY, bold=True)
+    p.text(1, 28, "Alarm rule", 9, bold=True)
+    for x, j in ((382, "Early"), (419, "Lag"), (459, "Kept"), (498, "±5")):
+        p.mid(x, 28, j, 9, bold=True)
+    start, unit = 117, 1.93
+    for v in (0, 30, 60, 90, 120):
+        x = start + v * unit
+        p.mid(x, 28, v, 8.65, GRAY)
+        p.line(x, 35, x, 174, LINE, 0.56, z=0)
+    keys = ("joint", "minimax", "band19", "late", "unpriced", "simple", "filtered", "clock_band19")
+    labels = (
+        "Low count first",
+        "Minimax",
+        "Floor 19",
+        "Floor 24",
+        "No price",
+        "Two high flags",
+        "Paired, filtered",
+        "Chronological 19",
+    )
+    for i, (k, label) in enumerate(zip(keys, labels, strict=True)):
+        r = s["procedures"][k]
+        y = 44 + i * 17 + 4 * (i >= 4) + 4 * (i == 7)
+        if i in (4, 7):
+            p.line(0, y - 10, 512, y - 10, LINE, 0.65)
+        p.text(1, y, label, 8.85, TEAL if i == 2 else NAVY, bold=i == 2)
+        held = r["tests"]["bsds"]["both"]
+        parts = (
+            r["early"],
+            r["silent"],
+            r["timely"] - r["nominated"],
+            r["nominated"] - r["issued"],
+            held,
+        )
+        assert sum(parts) == s["n"] == 120
+        at = start
+        for count, c in zip(parts, colors, strict=True):
+            if not count:
+                continue
+            w = count * unit
+            p.box(at, y - 6, w - 0.45, 12, c)
+            if w > 19:
+                p.mid(
+                    at + w / 2 - 0.25,
+                    y,
+                    count,
+                    8.1,
+                    WHITE if c in (STEEL, TEAL, RUST) else NAVY,
+                    bold=c == TEAL,
+                )
+            at += w
+        for x, v in (
+            (382, r["early"]),
+            (419, f"{r['median_lag']:g}"),
+            (459, held),
+            (498, r["five"]),
+        ):
+            p.mid(
+                x,
+                y,
+                v,
+                8.9,
+                TEAL if x == 459 else RUST if x == 382 and v else NAVY,
+                bold=x == 459 or i == 2,
+            )
+    p.save(out, "flag-stages")
+
+
+def sql_crossings(out):
+    """Necessary bound and the 28 paired index settings at all six profiles."""
+    p = Plate(513, 176)
+    p.text(1, 7, "a   Both edits can hit alone", 9.45, bold=True)
+    p.text(174, 7, "b   Simultaneous job hits in 13 requests at 500 bp", 9.45, bold=True)
+    x = lambda v: 24 + 67 * (v - 1)
+    y = lambda s: 149 - 81 * s
+    for val in (0, 0.5, 1, 1.5):
+        p.line(x(1), y(val), x(2.9), y(val), LINE, 0.6)
+        p.text(19, y(val), f"{val:g}", 8.5, RUST if val == 1 else GRAY, align="right")
+    for val in (1, 1.5, 2, 2.5):
+        p.line(x(val), y(0), x(val), y(1.5), LINE, 0.6)
+        p.mid(x(val), 159, f"{val:g}", 8.5, GRAY)
+    p.text(5, 21, "H / R", 8.45, bold=True)
+    p.mid(89, 170, "Installed time  I / R", 8.45, bold=True)
+    apex = 29 / 15
+    p.ax.fill([x(1), x(apex), x(2.9), x(1)], [y(0.5), y(29 / 30), y(0), y(0)], color=MINT, zorder=0)
+    p.line(x(1), y(0.5), x(apex), y(29 / 30), TEAL, 1.5, "--")
+    p.line(x(apex), y(29 / 30), x(2.9), y(0), TEAL, 1.5)
+    p.line(x(1), y(1), x(2.9), y(1), RUST, 1.05)
+    p.dot(x(apex), y(29 / 30), WHITE, 4, "o", TEAL, 1)
+    p.mid(90, 44, "Pair at reference", 8.4, RUST, bold=True)
+    p.mid(90, 55, "with equal, additive gains", 7.7, RUST)
+    p.mid(76, 112, "Both job", 8.4, TEAL, bold=True)
+    p.mid(76, 123, "tests pass", 8.4, TEAL, bold=True)
+    p.line(x(1), y(0), x(2.9), y(0), GRAY, 0.9)
+    p.line(x(1), y(0), x(1), y(1.5), GRAY, 0.9)
+    p.line(163, 19, 163, 168, LINE, 0.7)
+    cells = {}
+    with gzip.open(DATA / "balance-sql" / "audit.jsonl.gz", "rt") as f:
+        for doc in map(json.loads, f):
+            s = doc["spec"]
+            if s["control"]:
+                continue
+            q = doc["wall"]
+            r = q["alternatives"].get("boundary", {})
+            cells[s["bonus"], s["skew"], s["pair"]] = (
+                q["known"]["500"]["jobs"],
+                r.get("crossing_map") and r["kept_five"],
+            )
+    assert len(cells) == 168
+
+    def style(count):
+        return (
+            SOFT
+            if count == 0
+            else "#cedce4"
+            if count < 3
+            else "#90aec0"
+            if count < 7
+            else STEEL
+            if count < 10
+            else TEAL
+        )
+
+    p.text(175, 26, "Skew", 8.7, bold=True)
+    p.mid(354, 26, "Index pair in schema order", 8.65, GRAY)
+    p.mid(500, 26, "Total", 8.55, bold=True)
+    for i in range(2):
+        p.text(174, 41 + i * 60, ("No third gain", "Target gain of 30%")[i], 8.7, bold=True)
+        for j, z in enumerate((0, 25, -25)):
+            cy = 55 + 14 * j + i * 60
+            p.text(175, cy, ("0", "+.25", "−.25")[j], 8.4, bold=not j)
+            tot = 0
+            for col in range(28):
+                cx = 210 + 9.81 * col
+                count, kept = cells[30 * i, z, col]
+                tot += count
+                p.box(cx - 4.4, cy - 6, 8.8, 12, style(count))
+                if kept:
+                    p.dot(cx, cy, WHITE, 4.7, "D")
+            p.mid(500, cy, tot, 8.7, bold=not j)
+    for k, label in enumerate(("0", "1–2", "3–6", "7–9", "10–13")):
+        at = 175 + k * 46
+        p.box(at, 158, 9, 10, style([0, 1, 3, 7, 10][k]))
+        p.text(at + 13, 163, label, 8.15)
+    p.box(418, 157, 10, 12, TEAL)
+    p.dot(423, 163, WHITE, 4.7, "D")
+    p.text(432, 163, "Rule supported", 8.15, TEAL, bold=True)
+    p.save(out, "sql-crossings")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -2064,6 +2516,12 @@ def make(out, *, plots=True):
         package_limits(out)
         fresh_signs(out)
         batch_yield(out)
+        balance_limit(out)
+        flag_replay(out)
+        local_votes(out)
+        copy_columns(out)
+        flag_stages(out)
+        sql_crossings(out)
 
 
 if __name__ == "__main__":

@@ -48,20 +48,66 @@ pdfauthor={},pdfsubject={Proofs, sensitivity analyses and replication details}}
 \renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\vspace{1.75pt}{\@dottedtocline{1}{0em}{2.45em}{#1}{#2}}\fi}
 \makeatother
 \raggedbottom
+\newcommand{\go}[1]{\hyperlink{section.#1}{\textsf{\bfseries S#1}}}
+\newcommand{\route}[3]{%
+  \par\vfill{\color{rulegrey}\hrule height 0.6pt}\vspace{4pt}%
+  \noindent{\sffamily\large\bfseries\color{ink}#1}\hfill#2\par
+  \vspace{-2pt}\noindent#3\par}
 \begin{document}
 \thispagestyle{empty}
-\pdfbookmark[1]{Guide}{guide}
-{\sffamily\bfseries\color{sea}\large Supplementary material\par}
-{\sffamily\bfseries\color{ink}\fontsize{26}{31}\selectfont Which Deadlines Require\\a Second Rollback?\par}
+\pdfbookmark[1]{Reading guide}{guide}
+{\sffamily\bfseries\color{sea}\large Supplementary material\hfill
+ \hyperlink{contents.1}{\normalsize Full index on page 2}\par}
+\medskip
+{\sffamily\bfseries\color{ink}\fontsize{28}{32}\selectfont Which Deadlines Require\\a Second Rollback?\par}
 \medskip
 {\color{ink}\hrule height 1pt}
-\medskip
-Start with S1 for a worked example. For evidence on a real
-change see S51, S52 and S58. To follow a single error bound
-from the first alarm to the final report, see S48, S59 and S61.
-\medskip
+\smallskip
+Start with the eight lrzip configurations in \go{1}. Ask first whether a change
+meets the job deadline, then whether a smaller change could do the same.
+The links below trace each question to a one-page experiment or proof.
+
+\route{Do maintainers change stage limits?}{\go{35}\quad\go{46}\quad\go{57}\quad\go{69}}{Follow changes to workflow files and the reasons recorded in commits.
+Then inspect how a successful suite can mask a slower test.
+A slow test by itself need not prompt a deadline change.}
+
+\route{When does a single switch fail?}{\go{5}\quad\go{10}\quad\go{76}\quad\go{80}\quad\go{83}}{Find the smallest set of deadlines requiring both edits. A one-stage
+switch often matches the full rule. The timing inequalities in \go{75}
+show how little room there can be for an exception. See \go{82} for recovery from counts.}
+
+\route{Does finding the change earlier help?}{\go{16}\quad\go{41}\quad\go{72}\quad\go{77}\quad\go{79}}{Count from the first alarm and retain the losses from early warnings
+and silence. Use the MongoDB history for detection and executable
+releases for decisions about what to keep.}
+
+\route{Do earlier runs affect the comparison?}{\go{42}\quad\go{59}\quad\go{61}\quad\go{63}}{An earlier execution can affect the next one. Randomization
+lets us test claims about the states reached. New inputs, including
+larger photographs, provide a separate test of transfer.}
+
+\route{Can a faster rollback break behavior?}{\go{24}\quad\go{43}\quad\go{52}\quad\go{58}\quad\go{81}}{Inspect a missing test hook, a forward source patch and a set of
+historical database regressions. Two reversals that met the timing
+goals changed correct query answers.}
+
+\route{What can be chosen after measuring?}{\go{64}\quad\go{65}\quad\go{67}\quad\go{73}}{Trace the cost of selecting a range on the same measurements used
+to report it. Compare a preferred question, a whole range and the
+fraction of incorrect reports across a batch.}
+
+\vfill
 {\color{rulegrey}\hrule height 0.6pt}
-\begingroup\setlength{\parskip}{0pt}\sffamily\fontsize{9.1}{10.6}\selectfont\color{ink}
+\smallskip
+{\sffamily\small\color{ash}
+Paths refer to the companion repository. A row can represent a release,
+an assigned period, a request or a timing comparison. Studies reuse
+inputs and edits. Their counts cannot be pooled to estimate prevalence.\par}
+
+\clearpage
+\thispagestyle{empty}
+\pdfbookmark[1]{Section index}{contents}
+{\sffamily\bfseries\color{sea}\large Supplementary material\hfill
+\hyperlink{guide.1}{\normalsize Reading guide on page 1}\par}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont Section index\par}
+\smallskip
+{\color{rulegrey}\hrule height 0.6pt}
+\begingroup\setlength{\parskip}{0pt}\sffamily\fontsize{9.2}{10.8}\selectfont\color{ink}
 \setlength{\columnsep}{18pt}\setlength{\multicolsep}{8pt}
 \begin{multicols}{2}
 \makeatletter\renewcommand{\@tocrmarg}{1.5em}\renewcommand{\@pnumwidth}{1.35em}
@@ -72,9 +118,8 @@ from the first alarm to the final report, see S48, S59 and S61.
 {\color{rulegrey}\hrule height 0.6pt}
 \smallskip
 {\sffamily\small\color{ash}
-All file paths refer to the companion repository. The numbered tables and figures
-here have their own S prefix. The experimental unit changes between sections.
-Counts from different studies should not be added to estimate a population rate.\par}
+Follow a title or select a bookmark. Figures and tables have separate
+numbering from the paper.\par}
 
 \pg{A repair with different witnesses}
 On the thirteen workloads below, look for a minimal timing repair
@@ -4035,5 +4080,528 @@ Choosing the more favorable detector afterward loses the guarantee.
 \source{\path{docs/batch.md}, \path{results/batch/} and
 \path{scripts/batch_intervals.py}. Simulations use independent
 slots, while the S73 guarantee permits arbitrary dependence.}
+
+\pg{A limit on two-deadline repairs}
+Suppose either deadline on its own permits a single edit but
+together they require both. At $3k>2n$ the two maximal sets
+permitting single edits must have different labels. Conversely
+two incomparable maxima give such a case. Pick one deadline
+in each set outside the other. This case defeats every switch
+looking at only one stage, even in hindsight.
+
+\panel{balance-limit}{(a) A simultaneous job hit lies below
+the rising line and on or below the falling line. The red line
+is a lower bound on $H/R$ if both edits restore the reference
+and their effects add. (b) Confirmation endpoints in the first
+three routine panels (1 denotes One call) and three image
+panels of the switch audit. The dashed line marks five points.}
+
+\key{Why a wide range can be impossible.}
+Use totals $I,A,B,W$ for the installed version, each single
+and the pair. Write $R$ for the reference sum, $e=A+B-I-W$
+and $H=W+e+|A-B|$. At least $2k-n$ of the same requests
+must support both single edits on the job. At the hard corner
+$g=0.2+r$, $c=1.5-r$, since $I+H=2\max(A,B)$, each requires
+\[
+ H<(1-2g)I,\qquad H\le 2cR-I,\qquad
+ H/R<c(1-2g)/(1-g).
+\]
+The last inequality follows by maximizing the smaller bound
+over $I$. For $e=0$ and $W=R$, $r<(13-\sqrt{149})/20$.
+On our grid 396 bp is attainable but 397 is impossible.
+
+\key{Where did wider ranges come from?}
+Of 725 supported rules among 3,639 settings, 24 required
+two deadlines together. One more required two status checks
+for a different reason (Repeat 513). Fifteen covered 500 bp
+and 14 held there. At this radius $H/R<29/30$ is necessary.
+In the 167 simultaneous confirmation hits, $W<R$ every time.
+Replacing $W$ by $R$ leaves only four of these hits at measured
+$I$. Removing $e$ alone leaves 160. The residual can reflect
+timing noise as well as interactions. Settings share edits
+and inputs.
+
+\key{Example on the grid.} Before release take times
+$(2000,2000,6000)$. Change both 2000s to 6604.
+Each rollback restores its own coordinate. Either alone
+leaves 14604, hitting the hard job cap exactly at 396 bp.
+The saving still clears its threshold strictly. Both are
+needed if the first two stages have deadlines. At 397 bp
+neither can satisfy the hard job cap by itself.
+
+\source{See \path{docs/balance.md} for the extremal constructions.
+Run \path{scripts/crossing_check.py} from the offline recount
+package to inspect all 1,832 matched tickets.}
+
+\pg{When is one switch enough?}
+Call an edit active if it passes the output check and hits
+the hard job target on at least $k>n/2$ of the $n$ requests.
+For each stage count the active edit's hard job hits on
+which that stage exceeds its \emph{easy} limit. Take the larger
+count if both edits are active, and zero if neither is active.
+
+\panel{local-votes}{Each stage of each issued pair contributes
+once to the top panel. Below, repeat the count on later
+measurements for the 256 pairs still supported. The line
+marks the necessary count. Amber cells cover 42 unneeded
+stages across 41 rules. Votes are within a stage, cells
+count stages and a rule can involve multiple stages.}
+
+\key{Which deadlines can matter?}
+Say a deadline is essential if adding it to some set changes
+a single edit to a pair. Then the single edit hits at least
+$k$ times before the addition and misses at least $k$
+times after. On at least $2k-n$ common requests the stage
+just added must be responsible. Keep the set $U$ of stages
+reaching that threshold. If a rule covers all choices, we can
+always protect every stage outside $U$. The need for the pair
+cannot change, and a single edit that hits with the extra
+requirements still hits without them.
+
+\key{Sufficient conditions.}
+If each active edit has at most one stage reaching $2k-n$ and
+fewer than $2k-n$ rows pass the last inequality of S75, then at
+most one edit is active and $|U|\le1$. A single switch or a
+constant suffices. The numerical condition alone cannot rule
+out a single edit leaving two stages slow (Repeat 513).
+
+\key{Checks on 699 proposals.}
+Of 430 failures, 135 needed stages outside $U$. At confirmation
+all 269 approvals used every active edit on a maximal set.
+The stages in that set contribute at most $n-k<2k-n$ for the
+edit. Those outside are all essential. Thus $U$ must be exact
+here. With later majorities the strict inequality fails.
+The direct size bound certified 244 fixed or one-switch
+answers on confirmation, and 190 of 256 on assessment.
+
+\key{Seven witnesses can suffice.}
+Take $(100,100,100)$ as reference and $(300,t,t)$ installed.
+Let $t$ be 160 on seven requests, 100 on three and 230 on
+three. Edit A resets stage one, B resets both others.
+At 500 bp A alone hits the job ten times. On the seven
+requests with $t=160$ it misses both easy stage deadlines.
+When $t=230$ even the easy job fails. Thus protecting either
+later stage forces AB. B alone always fails the job. All
+effects add and AB always restores the reference.
+
+\source{See \path{docs/locality.md} for unequal cutoffs
+and the check of all 1,204 transitions.}
+
+\pg{How long should a binary alarm wait?}
+A classifier emits one flag per execution. Keep 24 healthy
+predictions for calibration, then monitor up to 24 new ones.
+Before any change, assume the panel and healthy prefix together
+are exchangeable. Later flags may be arbitrary. For $c$ flags
+in the panel, require an alarm by the end of any run of $d(c)$
+flags or any $d(c)+3$ consecutive positions with at most one
+gap. Use nondecreasing delays. The value 25 means silence.
+
+\key{Prices.}
+Use S65 for a subsequent randomized repair, charging band 8
+also for earlier alarms. Let $b(t)$ be its nonincreasing
+conditional error bound. For any fixed number $h$ of healthy
+monitored positions, charge one on an early alarm and $b(t)$
+on a timely one. Silence costs zero. For each surviving prefix
+append only flags. This forces the earliest possible stop,
+hence the highest remaining cost. Let $E(d,h,s)$ sum charges
+over healthy words of length $h$ with $s$ flags, using zero
+outside that range. Track just $s$ and the last two run lengths.
+The gap rule combines the two runs separated by the latest zero.
+
+\key{Exact constraints.}
+Condition on the total $K$ of flags among all $24+h$ healthy
+positions. Uniformity within this count gives 925 checks,
+one per $0\le h\le24$, $0\le K\le24+h$.
+\[
+  \sum_{c=0}^{24}\binom{24}{c} E(d(c),h,K-c)
+  \ \le\ 0.05\binom{24+h}{K}.
+\]
+Stopping at the first required crossing minimizes each charge.
+Any detector meeting the same deadlines must stop by then. A
+violation therefore rules out those deadlines under the given
+prices. This necessity concerns the envelope. An independent
+erroneous claim with probability $b(t)$ could spend it in full.
+The actual test may spend less.
+
+\key{Two objectives.}
+For the lexicographically smallest table, try the shortest delay
+at each $c$ while reserving silence for larger counts. Shortening
+a reserved delay can only increase costs. The first three entries
+are 2, 3 and 15. This prioritizes very clean panels.
+
+Instead minimize the largest excess over each count's own shortest
+feasible delay $a(c)$. To find $a(c)$, try a common delay on counts
+through $c$ and silence above it. This is the cheapest completion
+for that entry. For a loss cap $L$, the cheapest simultaneous
+table is $\min(25,a(c)+L)$. At $L=1$ its charge reaches
+5.145\% for $h=8,K=9$. Two suffices. Shorten lexicographically
+while reserving these latest delays. The table starts 4, 4, 5
+and costs at most 4.999\%. The first objective loses up to 12.
+
+\tab{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{20}{r}@{}}
+\toprule
+Flags $c$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19\\
+\midrule
+Individual & 2 & 3 & 3 & 4 & 4 & 5 & 5 & 5 & 6 & 6 & 7 & 8 & 9 & 10 & 11 & 13 & 15 & 17 & 21 & 22\\
+Greedy & 2 & 3 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 15 & 17 & 21 & 23\\
+Minimax & 4 & 4 & 5 & 6 & 6 & 6 & 6 & 6 & 6 & 6 & 9 & 10 & 11 & 12 & 12 & 13 & 15 & 17 & 21 & 23\\
+Band 19 & 2 & 3 & 3 & 4 & 4 & 4 & 5 & 6 & 9 & 11 & 11 & 11 & 11 & 11 & 11 & 14 & 15 & 17 & 21 & 23\\
+\bottomrule
+\end{tabular*}\fin
+\key{Using the table.}
+Each entry is $d(c)$. The first row collects separate optima and
+is infeasible as a single policy. All four rows give silence
+when $c\ge20$. Greedy and Minimax use the original prices.
+Band 19 uses the greedy objective but applies at least band 19
+to confirmation, even when the alarm arrives sooner.
+
+\source{Full tables, integer recursion and exhaustive checks on
+short streams in \path{docs/flag-runs.md} and
+\path{tests/test_flag_runs.py}. No guarantee under arbitrary
+drift in the healthy orders.}
+
+\pg{What does a high F1 buy at the first alarm?}
+Shahedi et al.\ combine critical paths, resources, behavior
+patterns and performance bounds to detect regressions
+(ASE 2026, \href{https://doi.org/10.1145/3832783.3834426}{doi:10.1145/3832783.3834426}).
+Their archived classifier flags 2,089 of 2,525 executions
+with injections and 206 of 2,513 ordinary executions.
+We recover F1 of 0.867. A team able to investigate only the
+first flag could still exhaust its opportunity too soon.
+
+\panel{flag-replay}{One draw per input within each class.
+Take 24 healthy inputs for calibration, then 12 healthy and
+12 with injections. Average first-stop probabilities (\%)
+equally over programs. Greedy favors clean panels. Band 19
+uses the same objective with tougher confirmation (S77).}
+
+\key{Reorder predictions, keep the classifier.}
+Keep the earliest available iteration of each input in
+each class, 847 ordinary and 2,525 injected. Draw uniformly
+without replacement within a program and class. Count all
+binary orders, carrying the two runs across the switch.
+After seeing $s$ flags among the first $u$ positions of a
+roster with $K$ flags among $N$ entries, each such prefix
+represents $\binom{N-u}{K-s}$ completions. We never join
+inputs on their names across classes. This models a shift
+in the mixture. Injections can affect different functions.
+
+\key{A missed opportunity.}
+Acting on the first flag triggers 57.19\% of the time before
+the shift. The first three controls all lack the joint
+error guarantee of S77. Two consecutive flags catch
+92.67\% in time but give 14.24\% false alarms on a separate
+24-input healthy window. The corresponding healthy rates
+are 1.51\%, 0.04\% and 1.98\% for the three calibrated rules
+in (b). SQLite favors Greedy over Minimax. With the last
+iteration per input, timely rates average 41.91\%, 84.36\%
+and 95.37\% respectively.
+
+\key{What did the price buy?}
+Band 19 applies at least the confirmation cutoffs for position
+19 at any earlier signal. It flags 88.90\% within eight changed
+inputs versus 67.54\% for Minimax. The archive does not contain
+the versions needed to establish a successful intervention.
+
+\key{Changing the mix.} Timely stops (\%) by healthy and
+injected counts after the calibration panel. With only six
+injections, the two-flag control leads all three priced methods.
+
+\tab{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Healthy / injected & First & Two & 8 or 10/11 & Greedy & Minimax & Band 19\\
+\midrule
+0 / 24 & 100.0 & 100.0 & 81.7 & 64.4 & 97.4 & 99.6\\
+6 / 18 & 63.3 & 96.5 & 70.3 & 59.3 & 93.9 & 98.6\\
+12 / 12 & 42.8 & 92.7 & 52.0 & 46.9 & 84.4 & 95.4\\
+18 / 6 & 30.8 & 87.2 & 0.2 & 43.3 & 51.9 & 80.1\\
+\bottomrule
+\end{tabular*}\fin
+
+\source{RQ2 predictions at revision \texttt{ed7fc95}, data
+attribution in \path{results/flag-runs/NOTICE.md}. See
+\path{docs/flag-runs.md} for all five onset positions.}
+
+\pg{What did an earlier alarm cost?}
+Use six native image edits and the exact pixel checks of S12.
+Freeze stage medians on 16 old full images. Flag a job if its
+total exceeds 1.25 times the reference sum or any stage exceeds
+1.5 times its reference. The monitor then gets 24 old
+inputs for calibration, followed by 12 old and 12 deployed calls.
+The 36 old calls were randomly permuted after collection.
+Each original block of 12 used four crops of $64\times64$ pixels
+and eight full images. Uniform permutation protects the
+unchanged prefix against drift. Repeating the calculation in
+measured order drops this protection.
+
+\panel{flag-stages}{All 120 mixed changes. Bars count releases
+by the first reason for abstention or a supported rule.
+Lag is the median number of changed inputs to a timely signal.
+Kept requires nominal confirmation and support in both orders on
+200 new test photographs. The last column counts confirmations
+at 500 bp before reassessment. Chronological 19 uses floor 19
+with the actual order of old inputs.}
+
+\key{First signal versus final repair.}
+Apply the four policies of S77. Floor 19 makes 98 timely
+detections versus 65 for minimax. It gains 16 supported rules
+where minimax was silent and loses one at confirmation.
+It wins on eleven of twenty underlying triples, ties on eight
+and loses on one. Freezing the same alarm, pilot, assignment
+and times but dropping the price would add two decisions.
+That comparison lacks the joint guarantee. Floor 24 ties at
+49 but loses three of 36 opposite-order claims.
+
+\key{A faster alternative.}
+Two consecutive flags yield three more decisions on 9,150
+monitoring and trial calls versus 12,421. They also give
+twenty more early alarms and five extra triggers in 20 unchanged
+controls. No procedure issues a rule in these controls, the
+20 all-forward releases or the 20 all-reversed ones.
+
+\key{Where did the advantage come from?} The filtered rule
+reuses calibration images as unmatched partners for the 24
+live images. It achieves 47. Floor 19 gains four where that
+rule stays silent, but loses two to silence. Thus only two
+of the 15 net gains over minimax remain against this stronger
+comparison. The floor-19 ranking places every reversed kernel
+among the first two for all 98 timely signals. Of 64 nominees
+32 are pairs. Nomination and testing cost 5,386 invocations.
+
+Of the 49 reports with floor 19, eleven sometimes retain an
+edit. All 49 survive both orders on 100 larger DIV2K photographs
+with per-pixel limits. With absolute limits all still save enough
+time, 15 meet the job test and none meet every stage test.
+\source{See \texttt{docs/flag-images.md}. The 154,049 physical invocations
+include complete histories, comparisons, vetoes and both assessment sets.}
+
+\pg{Can a third gain make two deadlines matter?}
+Change the indexes behind direct Chinook reports in private
+SQLite databases. Remove A and B and add C. Each stage runs a
+batch of queries for one key column. Append a fourth query family
+D to stage C. D stays unindexed. Test all 28 choices of A and B,
+one stable assignment of the remaining columns per pair. Apply
+the rule to the first alarm. Check answers against independently
+computed counts and sums on each invocation.
+
+\panel{sql-crossings}{(a) At 25\% required saving, a strict saving
+test and total limit $1.45R$ give the two lines of S75. The peak
+$29/30$ lies below the red line. (b) Each column keeps the same
+two dropped indexes. Count requests where both single edits hit
+the hard job requirements, even without an alarm. A two-deadline
+crossing needs at least seven such requests. Diamonds show crossings
+that also passed confirmation and reassessment at 500 bp.}
+
+\key{Workload.}
+Before the experiment, time indexed and unindexed batches
+to choose call counts for an 8 ms reference. Target an installed
+time of $1.9R$. For gain $h$ on C and skew $z$, set the excesses
+of A and B to $(0.45+h/2\pm z)R$. Use $h=0$ by omitting calls
+to C, leaving D in its stage. Keep all settings, including 13
+with insufficient room for the planned D batch. In balanced
+settings median $W/R$ fell from 1.007 to 0.713. The query
+counts changed with the gain, limiting attribution.
+
+\key{Decisions and diagnostic.}
+Use all seven versions on three pilot, 26 confirmation and
+32 assessment requests. Charge each procedure only its chosen
+calls. When a proposal is a pair, use 13 of the 26 requests
+for confirmation. For the diagnostic in the plot evaluate
+those first 13 requests on A and B for every profile, even
+after an early alarm. A shaded cell alone makes no repair claim.
+
+\key{Outcomes.}
+Of 168 changed settings 138 signaled in time. The first two ranks
+recovered both removed indexes on 133. The rule retained support on
+55 of 56 reports in 32 later requests. Switch retained 50 of 50 and
+Fixed one of one. Against Switch there were seven gains requiring
+both statuses and two losses. The two losses each followed a
+single edit hitting on two of three pilot requests but only three
+of thirteen confirmation requests.
+
+In the balanced comparison, adding the third gain gave six new
+crossings and lost one at nominal limits. At 500 bp it gained
+three and lost none. Using thread time gave four gains and no
+losses on the same jobs. No skewed profile gave a supported
+crossing at 500 bp.
+\source{See \texttt{docs/balance-sql.md} for 84,182 physical calls,
+including 28 additional unchanged controls. See S75 for $I,H,R,W$.}
+
+\pg{Reducing one upstream optimization}
+Can the same C++ source edit be split into useful parts?
+The snmalloc optimization \texttt{c73846e4} changes short
+copies and the architecture hook for long copies in one
+file. Build its parent, its child SL, S with only the short
+path through 16 bytes, and L with the long path from 512
+bytes. The intermediate versions share some refactoring.
+Use the archive's Debug settings with GCC 14 and no debug
+symbols. All versions passed the upstream functional check
+and separate byte, return value and boundary checks at
+1,105 lengths. Keep runtime checks enabled when adding
+\texttt{-O2}.
+
+\panel{copy-columns}{Twenty later blocks with the parent
+first and twenty with it last. Dots show median relative
+savings for S, L and SL within blocks. The dashed line marks
+20\%. Counts on the right require the saving and either all
+internal limits or the separate full launch cap. Bold entries
+meet the majority threshold. No launches are shared between
+driver and flag combinations.}
+
+\key{Which clock?} Each invocation of \texttt{perf-memcpy-check}
+measures 1,000 copies per reading at 178 sizes, ten times per
+size. The second data column calls the changed implementation.
+The first does a check followed by a platform copy. Sum the
+second column in three size groups separated after 16 and 511
+bytes. In the checked driver substitute the existing checked
+wrapper in that column. Set limits from 16 child runs. After a
+hidden number of unchanged pairs, replace SL in the live slot
+by the parent. Neither the release nor the limits came from
+a reported performance incident.
+
+\key{Advice.}
+Both Debug alarms arrived on the eighth changed request.
+L ranked first at each alarm. Both pilots chose L alone for all
+eight choices. Both had at least 23 hits per choice on
+26 confirmation blocks. The later votes agreed. Fixed
+and Switch returned the same advice. In the stock driver
+the parent took a median 6.15 and 6.12 seconds per launch
+across orders, versus 3.19 and 3.07 with L alone.
+
+At \texttt{-O2} neither run signaled. The later diagnostic
+panels supported no action in both orders, even without stage
+limits. This is a reduction in one build mode, with no
+evidence that a conditional rule would help on this example.
+
+\source{See \path{docs/copy-phases.md} for four conditions on one
+upstream change, the initial launcher failure and all 1,048
+subsequent timed invocations.}
+
+\pg{Can we forget the identities of the runs?}
+An operator keeps aggregate counts after testing one pair $AB$.
+Suppose some complete answer passed with $AB$ at $D$. Can
+we recover which deadline sets force the pair if even the
+rule itself was lost? We need only that region. Several
+choices of label may work elsewhere.
+
+On $n$ matched requests require $h$ hard hits and $m$ easy
+misses, with $r=h+m-n>0$ and $\delta=2h+m-2n>0$. For
+each single edit keep the valid hard job hit total. Add
+the following valid hard counts. Distance is the largest
+absolute difference between any corresponding counters.
+
+\tab{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcrr@{}}
+\toprule
+& Counts retained per arm & Least distance & 10 of 13 & Error allowed\\
+\midrule
+Separate & Timely on each stage & $\lceil\delta/2\rceil$ & 2 & 0\\
+Linked & Job and stage for each stage & $\delta$ & 4 & 1\\
+Pairs & Linked plus job and both stages
+  & $r$ & 7 & 3\\
+\bottomrule
+\end{tabular*}
+\fin
+
+\key{Decoding.}
+Use intervals covering the true counts with diameter
+strictly below the stated distance. Accept a count if its
+upper end reaches $h$. For Separate or Linked, keep the
+mask of accepted stages of each arm whose job passes.
+A single edit suffices exactly for subsets of such masks.
+
+To see this, a maximal set $M$ served by a single edit
+cannot share its edit with another maximal set. Their union
+would retain $2h-n>n-m$ hits, excluding $m$ misses.
+Every stage within $M$ passes. Adding any stage outside
+$M$ requires the pair. At least $r$ rows hit on $M$ and
+miss on addition, so the new stage is timely at most
+$n-r=h-\delta$ times for that arm. The mask is exact.
+
+With no maximal set both job counts are at most $n-m$.
+With one $M$, the other arm might be unused. For a stage
+outside $M$ the other arm's Linked count cannot exceed $n-m$.
+Its Separate job and stage totals sum to at most $2n-m$ by
+inclusion--exclusion. Thus at least one is no more than
+$h-\lceil\delta/2\rceil$. It cannot enlarge the region.
+
+For Pairs, test every deadline set of size at most two.
+Either some simultaneous count reaches $h$, or both are
+at most $n-m$. Every larger choice forcing the pair has
+a subset of size at most two doing so, by taking one stage
+outside each maximal set. These decoders prove the lower
+bounds. Errors of size $e$ have interval diameter at most $2e$.
+
+\key{Tight example at 10 of 13.}
+Let B meet $j$ but miss $i$. First let A meet both on the
+first ten rows only. Then keep its ten hits on $i$, but meet
+$j$ on the first three and last three. Jobs always pass.
+Now $\{i,j\}$ forces the pair. Linked changes by four at
+most, Pairs by seven. Halfway observations can hide a
+difference when the error reaches half the distance.
+\source{All tight constructions, including Separate, are in
+\texttt{docs/counters.md}. Recovery assumes an approval. S83 drops that promise.}
+
+\pg{Testing a rule with aggregated votes}
+A proposed rule may be wrong. Keep the guard verdicts, the hard
+hit count for the pair on $D$ and each single edit's hard
+hits on its entire label. A collection of single-stage counts
+does not generally supply these. Reject insufficient hits or
+the same edit on two distinct maximal labels, using S82.
+
+\key{What is left to check?}
+For each singleton, the pair needs $m$ easy misses on each
+minimal set requiring both edits. With no labels test
+job misses. With one label $M$, test each stage outside
+$M$ with the job. With two labels $M,N$, first test stages
+outside both, then the pairs crossing
+$X=M\setminus N$ with $Y=N\setminus M$.
+
+For the arm labeling $M$, let $V$ be its number of valid rows
+and $b$ its valid job misses. Let $E_i$ mark valid job hits
+failing stage $i$. Thus $f_i=b+|E_i|$ and
+$f_{ij}=b+|E_i\cup E_j|$. For $u=\min_{i\in X}f_i$ and
+$v=\min_{j\in Y}f_j$,
+\[
+  \max(u,v)\ \le\ \min_{i\in X,j\in Y} f_{ij}
+  \ \le\ \min(V,u+v-b).
+\]
+These bounds are sharp for binary tables with the given
+margins and the fact that the $M$ hit count passed.
+Nest all sets starting at the same end of the $V-b$ rows
+for the lower bound. Nest the groups from opposite ends for
+the upper. Stages in $M$ can nest with $X$ since $f_i\le V-h$
+there. Repeat for the other arm. If either upper limit falls
+short reject. If both lower bounds suffice, no extra counts
+are needed.
+
+\key{Requesting only some pair counts.}
+Each query gives a dot product between binary columns,
+$E_i^\top E_j=f_i+f_j-b-f_{ij}$. The $X$ columns reside on
+at most $V-b-h$ rows because the $M$ hit requirement passed.
+Scan them in order, asking for each column's products with
+a growing basis. Its squared length is $f_i-b$. Solve the
+Gram system exactly. Append a column precisely when its
+residual squared length is positive. Request the products of
+each $Y$ column with just the final basis. Linearity gives
+the rest. For final rank $s$ we need at most
+\[
+ s(|X|+|Y|)-s(s+1)/2,\qquad s\le\min(|X|,V-b-h)
+\]
+queries. Direct enumeration can cost less. This concerns the
+aggregator's interface. None of these summaries is a method for
+reconstructing paired observations from unpaired clocks.
+
+\key{When did this matter?}
+On 699 original pair nominations the tests for repeated labels
+ruled out eight, guards or hit counts another 312. Job or
+single-stage counts resolved 94 and 260. Of the 25 remaining
+cases the lower bounds confirmed 24 and the upper bounds
+rejected one. All 269 approvals and 430 rejections were
+recovered without requesting a single extra pair count.
+\source{See \texttt{kernsight/counters.py} for integer and rational checks.
+For costs and a matching order lower bound see \texttt{docs/counters.md}.}
 
 \end{document}

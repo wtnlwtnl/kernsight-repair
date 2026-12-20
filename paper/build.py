@@ -109,10 +109,10 @@ def check_toc(content, sections, pages):
             content,
         )
     ]
-    expected = [(i, i + 1) for i in range(1, sections + 1)]
-    if not entries or entries != expected or pages != sections + 1:
+    expected = [(i, i + 2) for i in range(1, sections + 1)]
+    if not entries or entries != expected or pages != sections + 2:
         return [
-            f"Expected cover and {sections} self-contained sections, got {pages} pages, {entries}"
+            f"Expected guide, index and {sections} self-contained sections, got {pages} pages, {entries}"
         ]
     return []
 
