@@ -1,8 +1,15 @@
 # 英文研究稿
 
-**[阅读 PDF](main.pdf)** · [LaTeX 源文件](main.tex) · [参考文献](refs.bib)
+**[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
 
 面向 [ICSME 2027 Research Papers](https://conf.researchr.org/track/icsme-2027/icsme-2027-papers) 准备。《Which Deadlines Require a Second Rollback?》研究总耗时达标时，哪些步骤的时限仍要求撤回第二项改动。正文包括变点告警、定位与干预、成本界和实测反例。材料尚待作者审阅，未投稿。请勿在双匿名期内公开投稿标题或这个私人仓库。
+
+## 怎么读
+
+- 第一页和图 1 至 3 展示一个真实计时的组合发布和完整决策。用[网页例子](deadlines.html)可逐个切换约束。主文按 IEEE 双栏排版，8 幅图、2 张表，正文在第 10 页结束。
+- 主文两张表与复核包统一写作“复测支持数 / 发出数”。0/0 表示未发出建议。表 I 检查所有时限组合，Images 为固定记录回放，Executed 为随机分配运行顺序的实测。表 II 检查一组指定的要求。
+- [补充材料](supplement.pdf)按问题组织，目录可以点击，每节一页。S1 至 S9 给出实例与推导，S10 至 S19 比较策略、告警与定位，S20 至 S34 检查试验调度、行为及统计假设。S35 起包含项目中的时限修改、使用者选择、MongoDB 分诊、随机顺序区间及 PROJ 的实测。它是一份独立的复现实验材料，不计入主文。投稿时应按当届开放科学规则单独提供。
+- [中文研究定位](../docs/positioning.md)列出具体改进和证据边界。精确的离线计数可以用标准库[复核](recount.md)。全量实验复算和重新测量见[分层指南](../docs/reproduce.md)。
 
 ## 生成
 
@@ -14,7 +21,7 @@ python -m pip install --no-deps -e .
 python paper/build.py
 ```
 
-脚本第一次从 CTAN 下载 IEEEtran.cls 与 IEEEtran.bst，只有 SHA-256 校验通过才会使用。二者和中间文件均在 paper/build/。离线重建时可将同样的两个文件预先放入该目录。用于出图的全部数据均在 results/。使用 --proof 只在中间目录生成校样。表内数值由 [rows.py](rows.py) 读取存档，[案例与决策过程](rollbacks.py)、[时限格图](policies.py)和[实验对照图](outcomes.py)均导出为带文本的矢量图。构建时检查正文末页标签、总页数、纸张、交叉引用和内容越界。修改实验结果时，需要逐项审阅正文的数字和分析。
+脚本第一次从 CTAN 下载 IEEEtran.cls 与 IEEEtran.bst，只有 SHA-256 校验通过才会使用。二者和中间文件均在 paper/build/。离线重建时可将同样的两个文件预先放入该目录。用于出图的全部数据均在 results/。默认构建两份 PDF。可用 `--only main` 或 `--only supplement` 单独构建，用 `--proof` 只在中间目录生成校样，用 `--offline` 禁止下载。表内数值由 [rows.py](rows.py) 读取存档，[案例与决策过程](rollbacks.py)、[时限格图](policies.py)和[实验对照图](outcomes.py)均导出为带文本的矢量图。补充图表由 [corroboration.py](corroboration.py) 与 [transfer.py](transfer.py) 生成。构建时检查正文末页标签、总页数、纸张、交叉引用和内容越界。修改实验结果时，需要逐项审阅正文的数字和分析。
 
 ## 投稿前
 

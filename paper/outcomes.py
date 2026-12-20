@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
 from rollbacks import (
     COL,
+    DATA,
     FULL,
     GRAY,
     HONEY,
@@ -133,203 +135,326 @@ def targets(out):
 
 
 def detectors(out):
-    a = Plate(COL, 151)
-    a.text(1, 6, "First alarm", 7.3, bold=True)
+    a = Plate(COL, 179)
     for x, c, s in (
-        (68, TEAL, "Supported"),
-        (127, "#9fb4c3", "Other"),
-        (166, LINE, "Silent"),
+        (0, TEAL, "Complete"),
+        (55, "#83c9b4", "Anchor only"),
+        (122, "#97adc0", "Other"),
+        (163, "#e9eef0", "Silent"),
         (209, RUST, "Early"),
     ):
         a.box(x, 3.1, 6.0, 6, c)
-        a.text(x + 8, 6, s, 7.15)
-    a.line(0, 14, 251, 14, NAVY)
-    names = (("hunter", "Otava"), ("bayes", "Bayesian"), ("cusum", "CUSUM"), ("time", "Two highs"))
-    x0, width = 64, 162
+        a.text(x + 8, 6, s, 7.1)
+    a.line(0, 14, COL, 14, NAVY)
+    names = (
+        ("hunter", "Otava"),
+        ("bipec", "BIPeC"),
+        ("bayes", "Bayesian"),
+        ("cusum", "CUSUM"),
+        ("cholesky10", "Correlation"),
+        ("time", "Two highs"),
+    )
+    extra = read("bipec/study")
+    x0, width = 60, 151
     for pos, x in enumerate((0, 84, 168, 252, 336)):
-        a.mid(x0 + width * pos / 4, 144, x, 7.0, GRAY)
+        a.mid(x0 + width * pos / 4, 172, x, 7.0, GRAY)
     for run, (key, _) in enumerate(PROFILES):
-        report = read("otava/" + key)["groups"]["standard/local"]
+        report = read("alarm-rules/" + key)["groups"]["standard"]
         for i, (rule, name) in enumerate(names):
-            values = report[rule]
+            values = extra[key]["groups"]["standard"][rule] if rule == "bipec" else report[rule]
             assert values["timely"] + values["early"] + values["absent"] == 336
-            yes = values["supported"]
-            y = 21 + 30 * i + 8.5 * run
+            yes = values["anchor"]
+            complete = values["boundary"]
+            assert complete <= yes <= values["timely"]
+            y = 20 + 25.0 * i + 7.25 * run
             if not run:
-                a.text(1, y + 8.5, name, 7.2, bold=True)
-            a.text(56, y, "DRO"[run], 6.8, GRAY, align="right")
+                a.text(0, y + 7.25, name, 7.0, bold=True)
+            a.text(55, y, "DRO"[run], 6.9, GRAY, align="right")
             left = x0
             for num, col in (
-                (yes, TEAL),
-                (values["timely"] - yes, "#9fb4c3"),
+                (complete, TEAL),
+                (yes - complete, "#83c9b4"),
+                (values["timely"] - yes, "#97adc0"),
                 (values["absent"], "#e9eef0"),
                 (values["early"], RUST),
             ):
-                a.box(left, y - 3.5, num / 336 * width, 7, col)
+                a.box(left, y - 3, num / 336 * width, 6, col)
                 left += num / 336 * width
-            a.text(250, y, yes, 7.0, TEAL, bold=True, align="right")
-    a.line(x0, 137, x0 + width, 137, NAVY, 0.6)
+            a.text(229, y, complete, 7.2, TEAL, bold=True, align="right")
+            a.text(251, y, yes, 7.2, align="right")
+    a.line(x0, 165, x0 + width, 165, NAVY, 0.6)
     for j in (1, 2, 3):
-        a.line(x0 + width * j / 4, 17, x0 + width * j / 4, 134, WHITE, 0.4, (0, (1.2, 1.4)))
+        a.line(x0 + width * j / 4, 17, x0 + width * j / 4, 161, WHITE, 0.4, (0, (1.2, 1.4)))
     a.save(out, "detectors")
 
 
 def fixture(out):
+    """Compare an earlier proposal with the two settings in which it misses the goal."""
     data = packed("index/observations")["calls"]
     summary = read("index/study")["large"]
-    a = Plate(COL, 138)
-    labels = ("unittest", "mixed")
-    left, span = 59, 149
-    names = {0: "Current", 1: "D", 2: "E", 3: "D + E"}
-    for pos, key in enumerate(labels):
-        y0 = 6 + 64 * pos
-        rec = summary[key]
-        goal = rec["early"]["limit_ns"]
-        a.text(1, y0, "(a)  unittest" if not pos else "(b)  Mixed", 7.4, bold=True)
-        a.text(88, y0, f"Ceiling  {goal / 1e9:.3f} s", 7.1, GRAY)
-        a.text(250, y0, "Hits", 7.1, bold=True, align="right")
-        a.line(0, y0 + 7, COL, y0 + 7, NAVY)
-        sample = {}
+    full = read("full-setup/study")
+    calls = [
+        json.loads(row) for row in (DATA / "full-setup/launches.jsonl").read_text().splitlines()
+    ]
+    sets = []
+    for key in ("unittest", "mixed"):
+        s = summary[key]["early"]
+        times = {}
         for record in data:
-            mode, index, config = record["task"]
+            mode, idx, config = record["task"]
             if (
-                mode != "large"
-                or index < 29
-                or config[0] != "early"
-                or config[3] != key
-                or config[1] == "alternative"
+                mode == "large"
+                and idx >= 29
+                and config[0] == "early"
+                and config[3] == key
+                and config[1] in range(4)
             ):
-                continue
-            sample[index, config[1]] = record["answer"]["ns"]
-        for m, name in names.items():
-            y = y0 + 14 + 11.5 * m
-            hits = 0
-            for j in range(20):
-                after = sample[29 + j, m]
-                before = sample[29 + j, 0]
-                hit = after <= goal and 5 * after < 4 * before
-                hits += hit
-                x = left + (j + 0.5) * span / 20
-                if hit:
-                    a.box(x - 3.1, y - 3.9, 6.2, 7.8, TEAL)
-                else:
-                    a.box(x - 3.1, y - 3.9, 6.2, 7.8, HONEY)
-                    a.line(x - 1.6, y + 1.65, x + 1.6, y - 1.65, RUST, 0.72)
-            assert hits == rec["early"]["held"][str(m)]["hits"]
-            chosen = hits > 10 and m == 2
-            a.text(1, y, name, 7.2, TEAL if chosen else NAVY, bold=chosen)
-            a.text(
-                250,
-                y,
-                f"{hits} / 20",
-                7.2,
-                TEAL if hits > 10 else GRAY,
-                align="right",
-                bold=hits > 10,
+                times[idx - 29, config[1]] = record["answer"]["ns"] / 1e9
+        sets.append((s["limit_ns"] / 1e9, times, [s["held"][str(a)]["hits"] for a in range(4)]))
+    real = {
+        (r["spec"][1], r["spec"][3]): sum(r["result"]["ns"][:2]) / 1e9
+        for r in calls
+        if r["spec"][0] == "comparison"
+    }
+    sets.append(
+        (
+            sum(full["limits_s"]),
+            real,
+            [full["comparison"][v]["hits"][3] for v in ("Installed", "D", "E", "DE")],
+        )
+    )
+    a = Plate(COL, 174)
+    names = ("Current", "D", "E", "DE")
+    left, dx = 43, 30
+
+    def xpos(v):
+        return left + dx * np.log2(2 * v)
+
+    a.text(0, 5, "Version", 7.0, GRAY)
+    a.mid(105, 5, "Time / job limit", 7.0, GRAY)
+    a.text(217, 5, "Median (s)", 6.9, GRAY, align="right")
+    a.text(250, 5, "Hits", 7.0, GRAY, align="right")
+    for j, (label, col) in enumerate(zip(("unittest", "Mixed", "Chainer"), sets, strict=True)):
+        goal, points, hits = col
+        n = len(points) // 4
+        height = 13 + j * 49
+        a.box(0, height - 2, COL, 9.5, SOFT)
+        a.text(3, height + 2.7, f"({chr(j + 97)})  {label}", 7.1, bold=True)
+        a.text(
+            249,
+            height + 2.7,
+            f"{n} runs per version     Limit {goal:.2f} s",
+            6.95,
+            GRAY,
+            align="right",
+        )
+        for tick in (0.5, 1, 2, 4, 8):
+            a.line(
+                xpos(tick),
+                height + 8.4,
+                xpos(tick),
+                height + 46,
+                TEAL if tick == 1 else LINE,
+                0.88 if tick == 1 else 0.45,
             )
-    for j in (1, 5, 10, 15, 20):
-        a.mid(left + (j - 0.5) * span / 20, 131, j, 6.95, GRAY)
-    a.text(1, 131, "Request", 7.0, GRAY)
+        for m, name in enumerate(names):
+            y = height + 13 + 9.3 * m
+            selected = m == 2
+            values = np.array([points[i, m] for i in range(n)])
+            mask = [5 * t < 4 * points[i, 0] and t <= goal for i, t in enumerate(values)]
+            if j == 2:
+                for r in calls:
+                    if r["spec"][0] == "comparison" and r["spec"][3] == m:
+                        i = r["spec"][1]
+                        mask[i] &= all(
+                            v / 1e9 <= c
+                            for v, c in zip(r["result"]["ns"][:2], full["limits_s"], strict=True)
+                        )
+            assert sum(mask) == hits[m]
+            color = TEAL if hits[m] * 2 > n else RUST
+            a.text(1, y, name, 7.35, NAVY, bold=selected)
+            for i, t in enumerate(values):
+                x = xpos(t / goal)
+                assert 34 < x < 173
+                a.dot(
+                    x,
+                    y + ((i % 5) - 2) * 0.84,
+                    TEAL if mask[i] else RUST,
+                    2.45,
+                    "o" if mask[i] else "x",
+                    TEAL if mask[i] else RUST,
+                    0.64,
+                )
+            center = xpos(np.median(values) / goal)
+            a.line(center, y - 3.7, center, y + 3.7, NAVY, 1.1, z=6)
+            a.text(
+                217,
+                y,
+                f"{np.median(values):.3f}" if j < 2 else f"{np.median(values):.1f}",
+                7.05,
+                NAVY,
+                align="right",
+            )
+            a.text(250, y, str(hits[m]), 7.1, color, align="right", bold=hits[m] * 2 > n)
+    for tick, label in zip((0.5, 1, 2, 4, 8), ("0.5", "1", "2", "4", "8"), strict=True):
+        a.mid(xpos(tick), 165, label, 6.95, TEAL if tick == 1 else GRAY, bold=tick == 1)
+    a.dot(183, 165, TEAL, 3.15)
+    a.text(188, 165, "Hit", 7)
+    a.dot(217, 165, RUST, 3.6, "x", RUST, 0.85)
+    a.text(223, 165, "Miss", 7)
     a.save(out, "fixture")
 
 
 def context(out):
-    report = read("context/study")["all"]
-    a = Plate(FULL, 123)
-    a.text(1, 6, "(a)   One full panel and two small panels", 7.5, bold=True)
-    a.text(250, 24, "Supported patterns", 7.1, align="right")
-    a.line(1, 14, 251, 14, NAVY)
-    for j, name in enumerate(("Full", "Small 1", "Small 2")):
-        a.mid(15 + j * 36, 24, name, 7.1)
-    patterns = report["statement"]["counts_full_first_second"]
+    a = Plate(FULL, 126)
+    a.text(1, 6, "(a)   Adding other variants", 7.6, bold=True)
+    a.line(1, 14, 146, 14, NAVY)
+    for x, label in zip((14, 46, 79, 143), ("Full", "Small 1", "Small 2", "Jobs")):
+        a.text(x, 24, label, 7.0, GRAY, align="center" if x < 140 else "right")
+    patterns = read("context/study")["all"]["statement"]["counts_full_first_second"]
     items = sorted(patterns.items(), key=lambda x: (-x[1], x[0]))
     assert sum(patterns.values()) == 195 and len(items) == 5
     for i, (pattern, n) in enumerate(items):
-        y = 37 + i * 13.7
+        y = 37 + i * 13.6
         if pattern == "011":
-            a.box(0, y - 6.4, 251, 12.9, HONEY)
+            a.box(0, y - 6.4, 146, 12.9, HONEY)
         flags = [v == "1" for v in pattern]
         if sum(flags) > 1:
             a.line(
-                15 + 36 * flags.index(True),
+                14 + 32.5 * flags.index(True),
                 y,
-                15 + 36 * (2 - flags[::-1].index(True)),
+                14 + 32.5 * (2 - flags[::-1].index(True)),
                 y,
                 TEAL,
                 1.15,
             )
         for j, v in enumerate(flags):
-            a.dot(15 + j * 36, y, TEAL if v else WHITE, 5.8, "o", TEAL if v else GRAY, 0.72)
-        a.box(120, y - 3.6, 97 * n / 175, 7.2, RUST if pattern == "011" else STEEL)
-        a.text(250, y, n, 7.4, RUST if pattern == "011" else NAVY, bold=True, align="right")
-    a.dot(7, 110, TEAL, 5.6)
-    a.text(14, 110, "Supported", 7.1)
-    a.dot(76, 110, WHITE, 5.4, "o", GRAY, 0.7)
-    a.text(83, 110, "Not supported", 7.1)
-    a.text(250, 110, "195 actions", 7.1, GRAY, align="right")
-    a.line(258, 1, 258, 121, LINE, 0.6)
-    a.text(266, 6, "(b)   Same calls in two different orders", 7.5, bold=True)
-    a.line(266, 14, 512, 14, NAVY)
-    g = read("grouping/study")["all"]
-    report = g["statement"]
-    a.text(266, 24, "Period", 7.1, bold=True)
-    a.mid(403, 24, "Time / dedicated", 7.1, bold=True)
-    a.text(512, 24, "Disagree", 7.1, align="right", bold=True)
+            a.dot(14 + j * 32.5, y, TEAL if v else WHITE, 5.8, "o", TEAL if v else GRAY, 0.72)
+        a.box(96, y - 3.6, 26 * n / 175, 7.2, RUST if pattern == "011" else STEEL)
+        a.text(143, y, n, 7.4, RUST if pattern == "011" else NAVY, bold=True, align="right")
+    a.dot(5, 108, TEAL, 5.4)
+    a.text(11, 108, "Supported", 7.1)
+    a.dot(66, 108, WHITE, 5.2, "o", GRAY, 0.7)
+    a.text(72, 108, "Not supported", 7.1)
+    a.text(1, 121, "Chinook, 195 actions", 7.05, GRAY)
+    a.line(153, 2, 153, 123, LINE, 0.7)
 
-    def pos(x):
-        return 357 + 198 * (x - 1)
+    chin, sak = (read(x + "/study")["all"] for x in ("grouping", "schedule"))
+    a.text(161, 6, "(b)   Regrouping equal work", 7.6, bold=True)
+    a.line(161, 14, 339, 14, NAVY)
+    a.text(161, 24, "Database", 7.1, GRAY)
+    a.mid(222, 24, "Visit", 7.1, GRAY)
+    a.mid(288, 24, "Time / dedicated", 7.1, GRAY)
+    a.text(349, 6, "(c)   Disagreement with dedicated", 7.6, bold=True)
+    a.line(349, 14, 512, 14, NAVY)
+    a.text(350, 24, "Share of decisions", 7.1, GRAY)
+    a.mid(478, 24, "Job", 7.1, GRAY)
+    a.text(512, 24, "Report", 7.1, GRAY, align="right")
+
+    def tpos(x):
+        return 244 + 191 * (x - 1)
+
+    def dpos(x):
+        return 350 + 514 * x
 
     for val in (1, 1.15, 1.30, 1.45):
-        a.line(pos(val), 31, pos(val), 86, LINE if val > 1 else GRAY, 0.6)
-        a.mid(pos(val), 92, f"{val:.2f}", 6.65, GRAY)
-    for idx, (name, label) in enumerate(
+        a.line(tpos(val), 31, tpos(val), 105, LINE if val > 1 else GRAY, 0.55)
+        a.mid(tpos(val), 110.7, f"{val:.2f}", 6.75, GRAY)
+    for val in (0, 0.1, 0.2):
+        a.line(dpos(val), 31, dpos(val), 105, LINE if val > 0 else GRAY, 0.55)
+        a.mid(dpos(val), 110.7, f"{val:.0%}", 6.75, GRAY)
+
+    a.text(161, 36.7, "Chinook", 7.2, bold=True)
+    a.text(161, 48.3, "195 actions", 6.85, GRAY)
+    a.line(161, 55, 512, 55, LINE, 0.7)
+    a.text(161, 62.4, "Sakila", 7.2, bold=True)
+    a.text(161, 74.2, "579 actions", 6.85, GRAY)
+    for i, (g, key, batch) in enumerate(
         (
-            ("small_i", "Small, interleaved"),
-            ("small_g", "Small, grouped"),
-            ("full_i", "38, interleaved"),
-            ("full_g", "38, grouped"),
+            (chin, "full_i", 1),
+            (chin, "full_g", 8),
+            (sak, "full1", 1),
+            (sak, "full2", 2),
+            (sak, "full4", 4),
+            (sak, "full8", 8),
         )
     ):
-        y = 37 + idx * 14.2
-        if idx == 2:
-            a.box(265, y - 6.9, 248, 13.9, HONEY)
-        a.text(266, y, label, 7.05, NAVY, bold=idx >= 2)
-        timing = g["ratios"][name]
-        left, right = pos(timing["current"]), pos(timing["nominee"])
-        a.line(left, y, right, y, STEEL, 1.15)
-        a.dot(left, y, STEEL, 5.2, outline=WHITE, lw=0.5)
-        a.dot(right, y, TEAL, 5.3, "D", WHITE, 0.48)
-        a.text(
-            509,
-            y,
-            report["disagreement"][name],
-            7.55,
-            RUST if idx == 2 else NAVY,
-            align="right",
-            bold=True,
-        )
-    a.dot(270, 105, STEEL, 5.4)
-    a.text(278, 105, "Current", 7.1)
-    a.dot(327, 105, TEAL, 5.2, "D")
-    a.text(335, 105, "Edit", 7.1)
-    a.text(511, 105, "Same 195 decisions", 7.0, GRAY, align="right")
-    a.text(266, 117, "38 variants in groups of eight", 7.05)
-    a.text(
-        512,
-        117,
-        f"{report['corrected']} gained, {report['broken']} lost",
-        7.1,
-        TEAL,
-        bold=True,
-        align="right",
-    )
+        y = 36.7 + i * 11.65 + (2.5 if i > 1 else 0)
+        if batch == 1:
+            a.box(212, y - 5.5, 301, 11.1, HONEY)
+        a.mid(222, y, batch, 7.15, bold=True)
+        timing = g["ratios"][key]
+        lft, rgt = tpos(timing["current"]), tpos(timing["nominee"])
+        a.line(lft, y, rgt, y, STEEL, 1.1)
+        a.dot(lft, y, STEEL, 5.3, outline=WHITE, lw=0.45)
+        a.dot(rgt, y, TEAL, 5.7, "D", WHITE, 0.42)
+        den = g["statement"]["eligible"]
+        base, endpoint = (g[k]["disagreement"][key] for k in ("anchor", "statement"))
+        a.box(350, y - 3.2, dpos(endpoint / den) - 350, 6.4, RUST if batch == 1 else STEEL)
+        a.dot(dpos(base / den), y, WHITE, 4.85, "s", NAVY, 0.65)
+        a.mid(478, y, base, 7.05)
+        a.text(511, y, endpoint, 7.3, RUST if batch == 1 else NAVY, align="right", bold=True)
+    a.dot(165, 121, STEEL, 5.3)
+    a.text(172, 121, "Installed", 7.05)
+    a.dot(221, 121, TEAL, 5.3, "D")
+    a.text(229, 121, "Repair", 7.05)
+    a.dot(353, 121, WHITE, 4.85, "s", NAVY, 0.65)
+    a.text(360, 121, "Initial goal", 7.05)
+    a.box(413, 118.5, 9, 5, STEEL)
+    a.text(426, 121, "Reported level", 7.05)
     a.save(out, "context")
+
+
+def assignments(out):
+    table = read("assignment/study")
+    a = Plate(COL, 105)
+
+    def x(p):
+        return 71 + (p + 10) * 2.57
+
+    def num(p):
+        return f"{p:.1f}".replace("-", "−")
+
+    a.text(0, 5, "Comparison", 7.3, bold=True)
+    a.mid(122, 5, "Percentage points", 7.2, bold=True)
+    a.text(250, 5, "Gain [95% interval]", 7.1, bold=True, align="right")
+    a.line(0, 12, COL, 12, NAVY, 0.65)
+    for tick in range(-10, 31, 10):
+        a.mid(x(tick), 20, str(tick).replace("-", "−"), 6.9, GRAY)
+        a.line(x(tick), 26, x(tick), 103, GRAY if tick == 0 else LINE, 0.75 if tick == 0 else 0.4)
+    a.line(0, 69, 251, 69, LINE, 0.65, "--")
+    for i, (tag, label, y) in enumerate(
+        [
+            ("rule_fixed", "Rule vs. fixed", 32),
+            ("rule_switch", "vs. switch", 47),
+            ("rule_repeat", "vs. repeat", 62),
+            ("chinook", "Chinook", 79),
+            ("sakila", "Sakila", 95),
+        ]
+    ):
+        color = TEAL if i < 3 else STEEL
+        g = table[tag]
+        a.text(1 if i not in (1, 2) else 17, y, label, 7.2, bold=i not in (1, 2))
+        gain = g["net"] * 100 / g["trials"]
+        for k in ["99", "95"]:
+            v = g["intervals"][k]
+            lo, hi = (100 * v[r] / v["denominator"] for r in ("lower", "upper"))
+            assert -10 <= lo <= gain <= hi <= 30
+            a.line(x(lo), y, x(hi), y, color, 0.64 if k == "99" else 2.45, z=3)
+            if k == "99":
+                for t in [lo, hi]:
+                    a.line(x(t), y - 2, x(t), y + 2, color, 0.65)
+        a.dot(x(gain), y, color, 5.9, "o" if i < 3 else "s", WHITE, 0.7)
+        a.text(193, y, num(gain), 7.1, color, align="right", bold=True)
+        a.text(250, y, f"[{num(lo)}, {num(hi)}]", 7, align="right")
+    a.save(out, "assignments")
 
 
 def make(out):
     font()
     targets(out)
     detectors(out)
+    assignments(out)
     fixture(out)
     context(out)
 

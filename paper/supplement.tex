@@ -1,0 +1,2344 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx}
+\usepackage[left=1.03in,right=1.03in,top=0.99in,bottom=0.92in,
+  headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{xcolor,titlesec,enumitem,fancyhdr,caption,tabularx,multicol}
+\usepackage[hyphens]{url}
+\definecolor{ink}{HTML}{152F45}
+\definecolor{sea}{HTML}{006D62}
+\definecolor{ash}{HTML}{4F6271}
+\definecolor{rulegrey}{HTML}{C5D2DB}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Which Deadlines Require a Second Rollback? Supplement},
+pdfauthor={},pdfsubject={Proofs, sensitivity analyses and replication details}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.7pt minus 0.6pt}
+\setlist{leftmargin=1.9em,topsep=3pt,itemsep=2pt,parsep=1pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{ink}\small\bfseries Which Deadlines Require a Second Rollback?}
+\fancyhead[R]{\sffamily\color{sea}\small Supplement}
+\fancyfoot[L]{\sffamily\color{ash}\small\nouppercase{\leftmark}}
+\fancyfoot[R]{\sffamily\color{ink}\small\bfseries \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height 0.6pt\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{\textcolor{sea}{\thesection}}{0.72em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{}{0em}{}
+\titlespacing{\section}{0pt}{0pt}{5pt}
+\titlespacing{\subsection}{0pt}{8pt}{1pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\captionsetup{hypcap=false,font={small},labelfont={bf,sf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\newcommand{\key}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\source}[1]{\par\vfill{\color{rulegrey}\hrule height 0.6pt}\smallskip
+  {\raggedright\small\sffamily\color{ash}\textbf{Reconstruction}\quad #1\par}}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\tab}[1]{\begingroup\setlength{\tabcolsep}{#1}\small\centering\renewcommand{\arraystretch}{1.09}}
+\newcommand{\fin}{\par\endgroup}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\noindent\includegraphics[width=\linewidth]{#1.pdf}\par
+   \captionof{figure}{#2}\par\endgroup}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\makeatletter
+\let\readrows\@@input
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\vspace{2.3pt}{\@dottedtocline{1}{0em}{2.45em}{#1}{#2}}\fi}
+\makeatother
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Guide}{guide}
+{\sffamily\bfseries\color{sea}\large Supplementary material\par}
+{\sffamily\bfseries\color{ink}\fontsize{26}{31}\selectfont Which Deadlines Require\\a Second Rollback?\par}
+\medskip
+{\color{ink}\hrule height 1pt}
+\medskip
+A repair can satisfy the job target while an individual step still runs too
+slowly. Use this guide to trace a decision, compare alternatives or audit a
+particular experiment. Each section ends with the relevant artifact paths.
+
+\medskip
+{\sffamily\small
+\key{Decision and proof}\quad S1--S9 give examples, cost bounds and error calculations.\\[2pt]
+\key{Alternatives}\quad S10--S19 separate changes to the rule, alarm and search.\\[2pt]
+\key{Measurement}\quad S20--S34 examine scheduling, behavior and replication.\\[2pt]
+\key{Transfer}\quad From S35 onward, check the application assumptions and real cases.\par}
+\medskip
+{\color{rulegrey}\hrule height 0.6pt}
+\begingroup\setlength{\parskip}{0pt}\sffamily\fontsize{9.35}{11.55}\selectfont\color{ink}
+\setlength{\columnsep}{18pt}\setlength{\multicolsep}{8pt}
+\begin{multicols}{2}
+\makeatletter\renewcommand{\@tocrmarg}{1.5em}\renewcommand{\@pnumwidth}{1.35em}
+\@starttoc{toc}\makeatother
+\end{multicols}
+\endgroup
+\vfill
+{\color{rulegrey}\hrule height 0.6pt}
+\smallskip
+{\sffamily\small\color{ash}
+All file paths refer to the companion repository. The numbered tables and figures
+here have their own S prefix. The experimental unit changes between sections.
+Counts from different studies should not be added to estimate a population rate.\par}
+
+\pg{A repair with different witnesses}
+On the thirteen workloads below, look for a minimal timing repair
+of an existing configuration of lrzip. Configuration 55 is installed.
+Set any of three options A, B and C to their values in configuration
+146. Keep all other options unchanged. The published measurements
+supply durations, without a functional check. This example therefore
+concerns timing alone. A workload has weight $1/13$.
+
+\panel{cube}{Each vertex represents one configuration. The installed
+configuration cannot save time over itself. A dot marks a saving strictly
+above 20\% and a duration at most 1.5 times the reference duration on
+that input. Diamonds mark a hit by BC and simultaneous misses by B and C.}
+
+\subsection{Why there are two different answers}
+For a majority target, a sufficient action has to achieve seven hits.
+To establish that BC is minimal we additionally require seven misses each
+for B and C. BC hits ten times. B hits six times and C never hits.
+The smallest of the three witness counts is seven. Only workloads 2, 4,
+7 and 11 witness the three conditions together. Requiring a joint
+majority would discard this action. Starting a reduction from ABC
+and requiring an initial hit would discard it as well.
+
+In general, let $X_{ij}$ mark evidence on request $i$ for condition
+$j$ among $m$ conditions, and put $x_j=\sum_i X_{ij}$. Then
+\[
+  \max\!\left(0,\sum_j x_j-(m-1)n\right)
+       \ \le\ \sum_i\min_j X_{ij}\ \le\ \min_j x_j .
+\]
+Here the lower bound is attained. With ten votes per condition
+in thirteen requests one can have exactly four simultaneous
+witnesses for a pair, even if all three counts reach ten.
+
+\subsection{Two uses of a table}
+The rows here exhaust the population for the assumed weights.
+In the next example the horizontal axis is the \emph{order of
+requests in a trial}. Ten of thirteen is a confirmation threshold
+for fresh draws. Replacing the trial by a census of thirteen equally
+weighted cases changes the question.
+
+\source{See \path{docs/workloads.md}, \path{paper/rollbacks.py}
+and the rotatable configuration view in \path{paper/explorer.html}.}
+\pg{What the verifier actually has to read}
+Take one proposal BC from a pilot. First ask for the same action
+at every target. At level 0 require the anchor. Level 1 makes
+every stage limit optional. With radius $r$ basis points at
+level $1+r$, move required savings and each time multiplier
+independently by at most $r/10\,000$. Check BC at the hardest
+target and B and C at the easiest. A single mismatch by BC vetoes
+the decision. In a row for B or C, an invalid result supplies no vote.
+
+\panel{vote_path}{One fixed-pair trial. Cells give the largest supported
+radius in percentage points, rounded for display. A cross means the
+condition fails even at the initial target. A slash marks a skipped run.
+All 13 controls and all 13 BC outputs are required.}
+
+\subsection{The largest common level}
+For request $i$ and condition $j$, let $s_{ij}\in\{-1,0,\ldots,L\}$
+be the last level with a vote. Use $-1$ for no vote. With $k$
+required in every column, write $s_{(k)j}$ for its $k$th largest
+value. Subject to the veto, the reported level is
+\[
+       a=\min_j s_{(k)j}.
+\]
+Each column has at least $k$ votes at every level through $a$.
+At least one has fewer at $a+1$ if that level exists. Here the
+pair decides the answer. It has eight full-range hits, two
+partial hits and three failures. The lower partial hit determines
+the radius. The ten observed misses of each singleton survive
+all the way to $L$. This trial saves six calls over full measurement.
+
+\subsection{Why a higher result would require extra assumptions}
+Fix the pilot. Consider deterministic procedures on these ordinal
+scores that are invariant under a common row permutation, respect
+the veto, are nondecreasing in each score and control any overstatement
+at $\alpha$ for every independent, identically distributed row law.
+Use $k$ from the one-sided binomial test at $1/2$. Assume no veto.
+If a procedure grants level $\ell$ on some matrix where a column
+has just $x<k$ votes, raise all other columns to $L$. Raise this
+column's voting scores to $L$ and its remaining scores to $\ell-1$.
+The procedure must still grant $\ell$, including on any permutation
+and with any additional votes. Now generate that column with a fair
+coin choosing between $L$ and $\ell-1$, all other entries $L$.
+Level $\ell$ is false, yet reported with probability at least
+$\Pr\{\Bin(n,1/2)\ge x\}>\alpha$. This proves the converse for
+the stipulated score model. Physical constraints on possible tables
+could change the result.
+
+\source{\path{examples/range/}, \path{kernsight/ranges.py},
+\path{docs/optimality.md}. For a change of action between targets, see S4.}
+
+\pg{Compulsory calls in a fixed order}
+Assume a fixed table in the score model of S2. Use its requests once
+each, in order. A control is mandatory on every nonempty request.
+Choose the arms before observing anything on that request. The answer,
+including abstention, must agree with reading the entire table on
+\emph{every} completion. Only the nominee can veto the fixed proposal.
+
+\subsection{A verifier that reads only compulsory cells}
+Fill all unread scores with $-1$ or with $L$ to obtain lower and upper
+bounds $b_j,u_j$ on each $k$th statistic. Set $u=\min_j u_j$.
+If $u<0$ or a veto is known, abstain. Otherwise take the control,
+nominee and precisely those subsets with $b_j<u$. Update after
+the request. At the horizon return the minimum lower bound.
+
+The lower bounds never decrease, and $u$ never increases. A skipped
+column already has $k$ votes at least as high as any possible answer.
+Every column still requested has been read on every preceding request.
+Revealing all the skipped past cells cannot reduce $u$ because their
+columns have lower bound at least $u$. Two indistinguishability
+arguments now apply even if a competing verifier knows that past.
+\begin{enumerate}
+\item When the procedure is live, fill the unseen scores with $L$,
+all outputs valid. This admits a nonnegative decision. Replacing
+the next nominee entry with a veto forces abstention. A verifier
+that omits the nominee cannot distinguish these two completions.
+\item For a requested subset $j$, put $h=b_j+1\le u$. Let $s$ be its
+past votes reaching $h$. Then $s<k$ and enough rows remain to supply
+$k-s$ votes. Put precisely $k-s-1$ votes at $L$ in the rows of $j$
+\emph{after} the next one, with every other such score $-1$.
+Complete the other columns favorably. Giving the next cell of $j$
+either $L$ or $-1$ now decides whether $h$ can be reported.
+\end{enumerate}
+Thus this schedule reads a smallest number of cells on \emph{each}
+table in the model. A different order, or inspection of the control
+before choosing arms, changes the argument.
+
+\subsection{A tight comparison with the initial target}
+Collapse all nonnegative scores to zero for the anchor check.
+Both schedules stop at the same first impossibility at the anchor
+and read the same nominee entries. Every subset the anchor check
+needs is also needed for the range. Each can cost at most $n-k$
+more calls since the anchor needs at least $k$ rows before dropping it.
+
+To attain the bound at a 20\% saving, let control and proposal take
+100 and 50 time units, with a nonbinding absolute limit. Each subset
+takes 100 for the first $k-1$ requests, then 80. Exactly 80 still
+fails the strict anchor but succeeds as soon as the required saving
+decreases. One more duration of 100 in any remaining row could
+raise a subset's bound. The range schedule reads every row.
+
+\source{\path{docs/optimality.md} also gives a hindsight lower bound with
+arbitrary access to the table. \path{docs/deadline-cost.md} covers changes
+of action.}
+\pg{When a different edit may be recommended}
+Now let the proposal $S$ be a pair. Write $\mathcal M$ for the
+inclusion-maximal sets of protected stages that the pilot can
+serve with one edit, with a fixed priority and a singleton label
+on each. Write $D$ for all stages. Use the pair on any $J$ outside
+all these families. This allows one test of all targets. There is
+a cost to checking a possible second recommendation.
+
+\subsection{Algorithm for one confirmation stream}
+\begin{enumerate}
+\item Check the anchor. For each required condition, temporarily
+supply every unread entry as a vote. Treat each unread output
+as valid. Stop immediately if a known veto or the resulting
+optimistic counts rule out the anchor.
+\item Use the same optimistic convention at positive levels.
+Use all stages for the pair hit. Use the entire labeled set for
+each singleton hit. For singleton misses check the uncovered
+choices by the mask procedure below. An invalid observation for
+a singleton that is recommended anywhere blocks every positive
+level. Find the highest still possible level $U$ by binary search,
+using zero if only the anchor is possible.
+\item Take the control and proposal in the next row. Include any
+singleton still recommended at $U$. Include every other singleton
+unless it already has its $k$ votes on each required miss at $U$,
+this time supplying \emph{no} votes for unread entries.
+\item After the final request check the highest attained level.
+Additional behavioral tests may remove the rule entirely or reduce
+it to the anchor. Never upgrade it by changing the singleton labels.
+\end{enumerate}
+
+\subsection{How to check a partial table}
+Suppose $t$ entries have actually been read for a given singleton.
+At a positive level, intersect deadline masks from its valid job
+hits at the easy corner. Include a full mask $D$ for each invalid
+entry. Omit valid job misses. If $z$ more votes are required from
+the $t$ entries, a shortfall exists exactly if some intersection
+of $t-z+1$ masks lies in no member of $\mathcal M$. Take $z=k-(n-t)$
+in step 2 and $z=k$ in step 3. Values $z\le0$ require no test,
+while $z>t$ is impossible when at least one miss test is required.
+An empty recorded mask can still witness a failure at the empty
+deadline choice.
+
+\subsection{Sharp cost over the anchor}
+Let the three absolute limits be 30 with job limit 90. Use installed
+times $(120,10,80)$ and paired times $(10,10,10)$. Let the two
+singletons take $(10,10,60)$ and $(60,10,10)$ respectively on
+every request, all outputs valid. Either can serve some protected
+sets, but neither meets all limits. After $k$ rows, both have enough
+misses for the anchor. Both still need every remaining output check
+for the full rule. The extra cost reaches $2(n-k)$. This argument
+does not show pointwise minimum cost for the conditional rule.
+
+\source{\path{kernsight/deadline_trial.py}, \path{scripts/deadline_cost.py}
+and \path{tests/test_deadline_trial.py}.}
+
+\pg{Which deadlines matter?}
+\subsection{Two different questions for the same team}
+A set $J$ of protected stages requires the pair if it lies outside
+every pilot label in the confirmed rule. To find a shortest
+explanation, associate with each deadline $d\in J$ the set
+$B_d=\{M\in\mathcal M:d\notin M\}$. Find a smallest subset of
+$J$ whose $B_d$ sets cover $\mathcal M$. Keep a table indexed by
+the covered labels. Start with distance zero for the empty set,
+infinity elsewhere. For each deadline, either skip it, or take it
+and replace each covered set $A$ by $A\cup B_d$ at cost one
+more. Use only the preceding table to form the next one. Keep
+counts and a predecessor at each minimum. At most
+$|J|2^{|\mathcal M|}$ transitions of the second type are needed.
+
+A different question asks which limits the team would have to
+\emph{waive} to retain one change. To be served by a label $M$
+one must remove at least $J\setminus M$. Removing exactly that set
+suffices, possibly activating an earlier label. Discard duplicates
+and strict supersets. This yields all inclusion-minimal waivers.
+If $\mathcal M$ is empty the job alone forces the pair, and no
+waiver can simplify the action. If $\varnothing$ is the sole label,
+all nonempty choices require both edits and dropping every limit
+does allow a singleton.
+
+\subsection{Why complete answers matter for the bound}
+Let $n=13$ and $k=10$. Let A miss a different deadline on each
+of the first ten requests, meeting the other nine and the job.
+On the last three it meets everything. Let B always miss the job,
+and AB meet all requirements on every input. All ten deadlines
+are necessary for ten A misses. Deleting one gives A only four
+hits. There is no verified simpler answer after that deletion.
+The size bound in the paper needs a positive alternative at each
+deletion, as supplied by a complete rule.
+
+\subsection{What happens exactly at two thirds?}
+Take six deadlines and three rows with two votes required.
+The job always passes. On row $i$, A misses only deadline $i$,
+B only deadline $i+3$, and AB always hits. Protecting at most
+one of the first three deadlines allows A. The last three play
+the same role for B. There are six distinct maximal labels.
+To require both edits, one must protect two deadlines from each
+group. Each of the nine smallest such choices has size four.
+Using the durations from the paper's sharpness construction gives
+these votes with additive total times.
+
+Our checks enumerated 761,485 multisets of up to five requests
+on one to three stages. For one possible alternative there were
+6,844,239 eligible combinations of table and hit and miss cutoffs.
+In every stratum the predicted maximum, capped by the available
+number of deadlines, was attained. These are mathematical checks.
+
+\source{\path{kernsight/explain.py}, \path{kernsight/necessity.py},
+\path{docs/structure.md}, \path{docs/wide.md} and \path{results/wide/}.}
+
+\pg{Error control and a backup policy}
+\subsection{What is fixed at the first false level?}
+Condition on everything up to the end of the pilot, including
+whether there is a test at all. Let $P$ be the common law of a
+fresh matched row. The nominated edits, the order of levels
+and the rule assigning labels are now fixed. For each level
+there is a fixed collection of population inequalities. A
+false inequality means its vote probability is at most its null
+boundary $p$. At the first false level choose one such condition
+by a deterministic ordering, independently of the confirmation
+observations. Any overstatement must pass this particular count
+test. This explains why no factor for the number of levels,
+corners or deadline choices is required. A recommendation
+veto cannot create a higher report.
+
+For independent rows the count is binomial, with upper tail
+increasing in the vote probability. Even without independence
+the tail bound holds if this \emph{same} implicated vote has
+conditional probability at most $p$ at every step given the
+entire past. Indeed with $t$ draws left and $x$ votes still
+required, the candidate upper bound is $\Pr\{\Bin(t,p)\ge x\}$.
+After a success the next bound is at least as large as after a
+failure. Maximizing over the allowed next probabilities gives the
+ordinary binomial recursion. This argument does not give a
+stationary meaning to the timing claim under arbitrary drift.
+
+\subsection{A fixed fallback and its price}
+A pair can pass at the anchor, then fail as a rule because an
+exception promises too much. A possible fallback keeps the pair
+for every set of deadlines. For $q=1/2$ let $p(n,k)$ be the fair
+binomial upper tail starting at $k$. Without weakening the primary
+test, take the smallest $k'$ with
+\[
+       p(n,k)+p(n,k')\le0.05 .
+\]
+Use the fallback only after primary timing acceptance at the
+anchor alone. At nominal numbers require $k'$ misses by each
+singleton with no protected stages. At positive radii require
+$k'$ on every fallback condition. Do not try it after a behavioral
+veto. A false anchor always needs the original anchor test.
+Otherwise a false fallback has a first false condition subject
+to the stricter cutoff. A union bound suffices.
+
+For a tight example make the pair perfect, one singleton always
+slow, and the other equiprobably fast enough for the job alone
+or too slow even for the job. Require the primary to recommend
+that singleton when the only limiting stage is unprotected.
+Either complete choice is false at the exact tie. Among $2^{13}$
+equiprobable sequences, disjoint tails for cutoffs $(10,10)$,
+$(10,11)$ and $(10,12)$ include 756, 470 and 392 sequences.
+Only the last clears the 5\% limit. The corrected fallback added
+no reports in the three routine series. The uncorrected version
+added one in the repeat, without independent support.
+
+\source{\path{kernsight/backup.py}, \path{docs/deadline-cost.md}
+and \path{results/deadline-cost/}.}
+\pg{When the required saving can move freely}
+The reported range expands around a fixed target. An alternative
+question allows \emph{any} interval of relative savings at fixed
+absolute and auxiliary limits. A repair may meet a stricter saving
+cutoff yet cease to be minimal at a looser one. The following rule
+addresses this different use of the observations.
+
+\subsection{Two ends, two opportunities for error}
+For a fixed proposal use a grid of 0 to 9,999 basis points. Each
+valid execution of the proposal supplies its largest passing saving
+threshold, or a value below the grid. Each proper nonempty subset
+supplies its first failing threshold, or a value above the grid.
+An invalid result cannot support its associated claim. Use the
+$k$th largest pass limit as the upper end and the largest across
+subsets of their $k$th smallest first failure as the lower end.
+Intersect with the grid. Return nothing if the bounds cross.
+
+False restoration claims occupy a suffix. Overstating the upper end
+requires passing the test at its first element. False minimality
+claims due to any particular subset occupy a prefix. The subset
+with the longest such prefix, fixed by the population, must pass at
+its last element to overstate the lower end. Thus for a pair use
+the cutoff for $\alpha/2$ on both sides. A singleton needs just one
+tail. This is a different design from the primary nested search.
+
+For example, consider equiprobable requests yielding percentage
+savings for AB, A and B of $(25,5,0)$ or $(35,15,0)$. Assume
+valid outputs and no absolute failures. Both cases favor AB
+at 20\%. At 10\% the A miss rate is exactly one half, and at
+30\% the AB hit rate is exactly one half. Declaring either goal
+with ten of thirteen votes uses disjoint tails of the same fair
+count, giving a joint error probability of $756/8192=9.23\%$.
+
+\medskip
+\begin{minipage}[c]{.51\linewidth}
+\includegraphics[width=\linewidth]{free_error.pdf}
+\captionof{figure}{All seven orientations exceeding 5\%
+with a single pointwise cutoff. IDs are within a system.
+Both methods use the same population of pilot outcomes.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.456\linewidth}
+\key{A check with published costs}\par\smallskip
+Across 127,884 constructed comparisons, 4,158 admitted a
+single or paired repair at 20\%. We summed over all pilot
+and confirmation draws with replacement. The worst error
+was 3.841\% for both the anchored procedure and the corrected
+free search. With one tail it reached 7.663\% in jump3r.
+That setting contains duplicate option vectors, aggregated
+by their median. The Z3 rows use unique vectors.
+\end{minipage}
+
+\source{\path{docs/ranges.md}, \path{kernsight/range_exact.py},
+\path{results/workloads/ranges.json}. The finite populations assign equal
+weights to the listed workloads of each system.}
+
+\pg{How often must the repair succeed?}
+At a service goal $q$ the nominee needs a hit probability
+above $q$. To rule out each proper subset we need a valid miss
+probability above $1-q$. The event is joint across time limits
+on the same request. Taking separate percentiles of the control
+and proposal times would answer a different question.
+
+\subsection{How small can a useful budget be?}
+Let $h(p)$ be the least positive integer with $p^{h(p)}\le
+\alpha$. For $s$ edits and $q\ge1/2$, the smallest fixed
+confirmation budget admitting any positive anchor decision
+by a deterministic monotone rule on matched votes is
+\[
+       2h(q)+(2^s-2)h(1-q).
+\]
+The rule must accept a perfect table if it accepts anything.
+Make all conditions but one perfect and draw independent votes
+on the remaining condition at its null boundary $p$. With
+unrestricted interactions this is possible by varying just one
+duration. Acceptance has probability at least $p$ raised to the
+number of observations of that condition. Each nominee draw
+also requires a control. Requiring unanimity and sharing controls
+attains the bound. Power may be low. A true 95\% hit rate produces
+29 of 29 hits only 22.6\% of the time.
+
+\medskip
+\begin{minipage}[c]{.52\linewidth}
+\includegraphics[width=\linewidth]{minimum.pdf}
+\captionof{figure}{Confirmation cost, excluding the pilot.
+Downward steps occur as proof of a subset miss becomes
+easier. Each line counts mandatory controls.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.438\linewidth}
+\key{DuckDB on 56 changed jobs}\par\smallskip
+For $q=0.90$, a pair needs at least 62 confirmation calls.
+A two-request pilot costs 14, leaving 66. Require both
+pilot hits and at least one miss per subset, then 29 of 29
+hits and two of three misses. On the job alone five repairs
+were retained. Four met the new assessment of 116 hits
+and 13 misses per subset on 128 requests. One obtained
+115 hits. None survived on 14 unchanged jobs.
+\end{minipage}
+
+\subsection{Unequal allocation}
+Early termination and skipping used 1,263 of 2,900 scheduled
+decision calls. On separate common tables, equal-length confirmation
+yielded one return without support versus three with two supported
+under the unequal design. At $q=0.95$ and a budget of 160, the
+unequal design required 59 hits in 59 and three misses in 14.
+The counts were zero versus two, one supported. The majority policy
+yielded 14 returns, 12 supported at 50\% and five at 90\%. The
+small differences in counts cannot establish a general advantage.
+
+\source{\path{docs/quantiles.md}, \path{kernsight/service_levels.py},
+\path{results/duck/}. See \path{docs/limits.md} for limits on power.}
+\pg{Where the complete reports disappear}
+\begingroup
+\captionof{table}{From a changed job to a claim. In every slash pair,
+the first count is supported on assessment and the second
+counts all returns. At end counts complete reports supported through
+their own largest reported radius.}
+\tab{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+Series & Jobs & Timely & Pilot & Anchor & Full & Vary & Gate & Adj. & Ends & At end\\
+\midrule
+\readrows extent_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+\subsection{Reading the columns}
+\key{Timely} includes only first alarms at or after the known
+change, with no use of the switch time by the detector.
+\key{Pilot} counts nonempty nominations using all deadlines.
+\key{Anchor} asks only for that starting target.
+\key{Full} requires all deadline choices at the original numbers.
+Two columns describe selected subsets of the latter. \key{Vary}
+counts the nonconstant rules. Of these, \key{Gate} counts rules
+expressible by the presence of one particular protected stage.
+This describes the fitted rule after confirmation. It does not
+tell us whether a heuristic would have picked the correct stage
+before confirmation.
+
+\key{Adj.} keeps the nomination but divides the 5\% level by
+the number of choices. \key{Ends} keeps the entire nomination yet
+checks only the job alone and all deadlines. We judge each returned
+mapping on \emph{every} choice in the assessment. The shortcut can
+increase both the useful and the unsupported counts. In discovery
+it increases total reports by 20, of which the net increase in
+supported ones is eight.
+
+\subsection{Keeping the denominators}
+Sakila is an example of substantial loss before the main comparison.
+Of 960 jobs, 99 no longer have a timely alarm, 737 more have
+no pilot action, and a further 83 fail at the anchor. Only two of
+41 anchor reports fail to become complete reports. The margin for
+improving an already confirmed decision is therefore small even
+when an alternative to the fixed action can be useful.
+
+On the Polars triples, 172 nominations yield only one anchor
+decision. A different label generator alone cannot solve this
+loss. The first question for these workloads is whether the measured
+times reliably distinguish versions on the same request. The
+reanalysis in the paper holds the primary alarm fixed to study
+input preparation.
+
+\source{\path{paper/rows.py} reads \path{results/deadlines/},
+\path{results/engine/}, \path{results/policies/} and
+\path{results/deadline-cost/}.}
+
+\pg{Can a simpler adaptive method do as well?}
+\begingroup
+\captionof{table}{Sensitivity to the confirmation horizon. A slash
+separates supported from all issued reports. The cap of 80
+includes pilot work. The common alternative fixes seven of eight
+votes on every condition. A dash means missing measurements.}
+\tab{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Series & Design & Fixed & Switch & Restricted & Open & Rule\\
+\midrule
+\readrows comparison_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+\subsection{Comparable choices}
+All columns use the same pilot. Fixed uses the anchor action $S$
+under every choice. Switch chooses the first eligible singleton
+in $S$ on the job alone, using it only if a particular stage lacks
+a deadline. Remove one stage at a time and pick the removal with
+most pilot hits for that singleton, in stage order on a tie.
+Restricted enumeration takes the first eligible nonempty subset
+of $S$ separately at every choice. Open enumeration uses any
+singleton or pair among the top three edits. Every required
+measurement must fit in budget. We exclude the open search on
+Polars because unselected variants were absent from confirmation.
+A missing choice defeats an entire enumerated rule.
+
+For three candidates the pilot costs 21. With two through seven
+distinct bindings required per request, the confirmation counts are
+respectively 18/26, 13/18, 10/13, 9/11, 7/8 and 7/8. Here the
+notation is \emph{votes required out of requests}. We maximize the
+single-condition probability of acceptance at a true vote probability
+of 0.8 and cap the available length at 26.
+
+\subsection{What the ties mean}
+In the three routine series enumeration and the compact rule yield
+the same count of supported decisions even on a common short
+panel. With all eight choices readily accessible, enumeration is
+a credible alternative. In contrast, testing only the two ends
+of this same small set can leave a gap in the evidence (S9).
+The compact method gives an explanation and avoids listing every
+set of protected stages as their number grows.
+
+\source{\path{docs/policy-controls.md}, \path{scripts/policy_study.py}
+and \path{kernsight/policy_controls.py}.}
+\pg{Costs under fixed observations}
+\begingroup
+\captionof{table}{Charge one execution per version and input.
+All totals include pilot calls, even where no action was selected.
+Monitoring, functional checks and assessment are separate.}
+\tab{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Series & Picks & Early & Dense & Anchor & Rule & Extra & Paying & Six\\
+\midrule
+\readrows decision_cost_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+Picks counts proposals. Early counts proposals for which a decision
+to abstain could be made before the horizon, where recorded.
+Dense measures all required bindings on every request. Anchor
+prunes only for the initial decision. Rule prunes for the full
+policy and its largest radius. Paying counts jobs where this
+requires extra calls. Six counts jobs paying the maximum six.
+All results concern a fixed response table.
+
+\subsection{Do numerical ranges alone cost as much?}
+\begingroup
+\captionof{table}{Keep one fixed nominee for all deadlines.
+S starts with every stage protected, J with the job alone, and B with
+the time and size limits on compressed data.}
+\tab{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Series & Start & Dense & Anchor & Range & Hindsight & Extra & Paying\\
+\midrule
+\readrows cost_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+Hindsight asks for the smallest set of cells forcing the exact
+range and veto verdict on this particular table. It may choose
+cells after seeing their values and ignore the request order.
+For a reported level $z$, the nominee and control are required on
+every request. Each subset needs $k$ scores at least $z$.
+Unless $z$ is the maximum or the nominee already prevents any
+higher level, some subset must also show $n-k+1$ scores at most
+$z$. With $e$ values exactly at $z$, both counts can be certified
+by $\max(k,n-k+1,n+1-e)$ observations in that column. Use a
+cheapest binding subset. For abstention it is enough to show one
+veto or $n-k+1$ negative scores in one column, with the associated
+controls. This lower bound is for the fixed-action question only.
+
+\source{\path{results/deadline-cost/}, \path{results/ranges/},
+\path{results/imaging/} and \path{docs/optimality.md}.}
+
+\pg{What changed in the native pipelines?}
+The six switches use the code immediately before and after a
+sequence of changes to Pillow-SIMD. The six targeted operations
+each changed once. Two additional edits in the interval affect
+different operations. We compiled the two sets of C routines in
+separate shared libraries and passed their compatible image
+structures between them. Our adapter times each actual kernel
+including its internal allocations, excluding input creation,
+Python dispatch and comparisons.
+
+\begingroup
+\captionof{table}{Each row omits all linked mixed trials involving
+one operation. Entries count supported complete reports in the
+remaining 60. Time ratios refer to the \emph{omitted} trials,
+switching only this operation to compare optimized and earlier code.}
+\tab{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Operation & Change & Fixed & Switch & Rule & Time ratio\\
+\midrule
+\readrows omit_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+Each operation appears in ten triples with six deployment directions
+apiece. The ratios are medians over the test images and then
+over those 60 trials. A gain over a fixed choice survives every
+deletion. A gain over one switch disappears on three deletions.
+
+\subsection{One changed pixel is enough}
+Exactly half of the 120 mixed releases include bicubic resampling.
+Changing only that operation produced unequal bytes on all 100 test
+photos in each of those 60 cases. The four additional guard images
+caught a difference in 54 cases. Across 96,000 combinations of
+test input and variant, including controls, 24,000 were unequal.
+At one unit of permissible difference per channel, 144 still failed
+in the linked series. None failed in the separate series. Neither
+the existence of a difference nor its size tells us whether an
+application would accept it.
+
+\subsection{A necessary exception and an unnecessary one}
+In linked case 165, restore blur alone with no protected deadlines.
+If the lookup has a limit and blur does not, restore just the
+lookup. If both have limits, restore both. The sharpener can
+remain optimized. The eight choices held through the reported
+8.69 points. In case 136 the pilot suggested the lookup alone
+could meet a relaxed requirement. That suggestion failed both
+confirmation and assessment. A constant pair succeeded.
+These cases were identified after analysis.
+
+\source{\path{manifests/imaging.json}, \path{experiments/imaging/runner.c},
+\path{docs/imaging.md} and \path{results/imaging/}.}
+
+\pg{Running only the requested variants}
+We returned to the linked pipelines with 200 disjoint test images
+from BSDS500. We checked identifiers and decoded pixels against all
+300 earlier photos. A fresh sequence from the 200 original training
+images served each trial up to confirmation. Among 120 mixed
+releases 15 alarmed prematurely. Of 105 timely alarms 65 produced
+a proposal, including 33 pairs. No proposal arose in the 60 controls
+and uniform-direction settings.
+
+For each proposal, run six confirmation periods in random order with
+common inputs and variant priorities. Repeat measures the rule again.
+Required keeps every necessary binding to the horizon. Eight runs
+all combinations regardless of need, exceeding the budget.
+Afterwards make one common assessment of each required binding on
+all 200 test inputs, requiring at least 101 votes per condition.
+
+\begingroup
+\captionof{table}{The first two counts are reports. The next three
+require support at nominal numbers, through five points or through
+the reported endpoint. Calls include 2,205 pilot executions per
+method. Seconds cover confirmation alone on one CPU.}
+\tab{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Period & Anchor & Complete & Supported & Five & End & Calls & Seconds\\
+\midrule
+\readrows period_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup\smallskip
+
+\panel{periods}{Each mark is a release on which exactly one period
+produced a supported complete report. An open circle means both
+procedures proposed the very same actions for all deadline choices.
+A square means that their proposals differed.}
+
+\subsection{What changed under random assignment?}
+The primary comparison fixed before measurement was Rule versus
+Fixed. Condition on their unordered positions and all other
+assignments. If exchanging the two never affects any outcome, each
+discordance has a fair, independent sign. Exactly two of $2^{18}$
+assignments are at least as extreme. This inference concerns the
+measurement procedures on these releases. Of 42 identical proposals
+two gave different outcomes. The remaining 16 gains came from 23
+different proposals. In the exploratory comparison with Switch, only
+four proposals differed. The three gains on those four are fewer
+than the six disagreements with Repeat.
+
+\source{\path{results/physical/}, \path{scripts/physical_study.py}
+and the prior design in \path{docs/physical.md}.}
+
+\pg{How much of an advantage recurs?}
+Match each deployment by three source changes and the subset that
+went backwards. Align both the recommendations and deadlines to
+the same source order. Compare Discovery with each repeated run
+and with both together. In the last row compare the original
+linked image study and the new measurement on BSDS500.
+
+\begingroup
+\captionof{table}{Complete supported decisions common to the runs.
+Same requires agreement at all eight deadline sets. The last two
+columns count decisions varying with the deadlines in each run,
+then those with the same variation and choices.}
+\tab{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparison & In common & Same & All vary & Same and vary\\
+\midrule
+\readrows repeat_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup\smallskip
+For example, the three runs agreed on all 64 common anchor actions
+but on only 506 of their 512 decisions. Many deployments disappear
+before one can make this comparison. Of 64 original successes on
+images, 11 failed at detection on remeasurement, three at selection,
+three at confirmation and three at assessment. Nine new ones emerged.
+
+\panel{split}{Divide eight source changes into two disjoint sets of
+four. For each half count the net increase in supported complete
+reports over a comparator on its 24 mixed releases. Each cell
+counts partitions with those two gains. In the first panel, three
+partitions gained two in one half and four in the other. Green
+requires two positive gains.}
+Across the 35 partitions every comparison with Fixed avoided a
+negative half. Against Switch, Discovery had two partitions losing
+in both halves. In One call, 25 partitions tied in both. These
+overlapping views cannot be treated as independent samples.
+Even disjoint halves share dependencies, design and machine.
+
+\source{\path{results/consistency.json}, \path{scripts/consistency.py}
+and \path{docs/consistent.md}.}
+
+\pg{A case for keeping a fixed repair}
+In the published SQLite measurements of Huang, Mao and Li
+(ISSTA 2025), take the first ten costs from fillseq through
+readseq, excluding memory, write and special 100K columns. Each of
+4,096 oriented samples per option count had positive costs for all
+corners, operations and ten workload names. These samples touched
+48,445 configurations in total. Hold other options fixed and treat
+the opposite corner as the reference. Use original column order
+for ranking. There is no alarm or behavioral evidence.
+
+\subsection{How much room is there to simplify?}
+Sample one workload name uniformly per request. Use its ten
+costs together under all 1,024 deadline sets. Add costs
+with equal counts or normalize each by its own reference before
+adding, rounding each ratio to the nearest millionth, ties up.
+Use original decimals for individual deadlines. These sums are
+constructed indices. We have no observed elapsed time for a request
+running all ten operations.
+
+\begingroup
+\captionof{table}{Number of sampled comparisons admitting some
+anchor, any complete assignment, one switch or fixed, and a constant
+action, at the true probabilities of the finite distribution.}
+\tab{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Weights & Options & Anchor & Complete & Switch or fixed & Fixed\\
+\midrule
+\readrows op_room.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup\smallskip
+Of 371 comparisons with a suitable anchor in the first row, only
+111 admit any complete rule. Without exact ties a pair works at
+every easier choice and a singleton can replace it wherever that
+singleton works on a majority. If no singleton wins a majority but
+one is tied at five of ten, neither retaining both nor dropping one
+has adequate evidence. Of the 111, just three require flexibility.
+
+\subsection{Loss due to selection and confirmation}
+\begingroup
+\captionof{table}{Expected true and false complete reports, summed
+over 4,096 comparisons. The fixed approach also makes more errors.}
+\tab{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Weights & Options & Fixed & Switch & Rule\\
+\midrule
+\readrows op_counts.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup\smallskip
+We counted all $10^3$ ordered pilots with replacement. For each
+proposal, group workloads by their vector of votes. In a recurrence
+on the remaining failure allowances, prune a branch if any count
+exceeds $n-k$. Insert perfect observations in the remaining
+positions with their binomial multiplicity. Divide by $10^n$
+to get conditional confirmation probabilities. A pilot can suggest
+an unnecessary exception that is harder to confirm than a constant.
+
+\source{\path{results/operations/}, \path{kernsight/workload_rules.py},
+\path{docs/multi-operation.md}. Source DOI \url{https://doi.org/10.1145/3728954}.}
+
+\pg{Counting from the first observable alarm}
+Every detector sees the full sequence one arrival at a time.
+Chinook and DuckDB lack intervention panels on missed alarms.
+\begingroup
+\captionof{table}{D, R and O cover 336 releases each with stage
+and job limits. S covers 960 unshifted Sakila deployments under a
+job limit. Lag is the median number of requests after deployment
+among timely alarms. Pick, Keep and Hold count nominations, fixed
+reports and those supported at the start. Calls cover decisions.}
+\tab{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+& Detector & Early & Silent & Timely & Lag & Pick & Keep & Hold & Calls\\
+\midrule
+\readrows detector_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+\subsection{A split can predate the alarm}
+Call Apache Otava on the available prefix at each arrival after
+reference. Its defaults use a window of 50, split threshold 0.01,
+significance threshold 0.001 and minimum magnitude zero. Accept an
+upward change with at least 16 observations to its left. A split at 20 first
+visible on request 24 spends the alarm at 24. A second 5\% change filter left supported counts unchanged. The two
+prefix loops including controls used 111,464 and 162,127 calls to
+the change-point function, including those after the first alarm.
+This online adaptation has no sequential calibration.
+
+Retain all run lengths in a multivariate Student predictive
+update with prior mean zero,
+unit scale and strength and $d+1$ degrees of freedom for $d$
+stage channels. Map constant dimensions to zero on rescaling.
+CUSUM uses independent calibration series, 224 on routine jobs
+and 256 on Sakila. The last row also sees query plans.
+
+\source{\path{results/otava/}, \path{manifests/otava.json},
+\path{kernsight/bayes.py}, \path{docs/otava.md} and \path{docs/monitors.md}.}
+
+\pg{When the alarm must lead to a rule}
+At the first timely alarm, recompute the ranking. Require a
+supported action for every choice of local deadlines. Count all
+decision calls, including failures. Reuse the 2,552 streams in S16.
+This comparison is exploratory.
+
+\begingroup
+\captionof{table}{Supported/issued rules and calls. Runs as in S16. The last
+two rows retain the plan alarm.}
+\tab{1.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{D} & \multicolumn{2}{c}{R} & \multicolumn{2}{c}{O} & \multicolumn{2}{c}{S}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Alarm & Rules & Calls & Rules & Calls & Rules & Calls & Rules & Calls\\
+\midrule
+\readrows alarm_boundary.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+\key{BIPeC.} Count the first arrival reporting an upward split
+after reference. The final partial chunk runs at penalty ten on
+these short prefixes. None of 273,591 calls failed.
+
+\subsection{What a correlation alarm sees}
+We adapt the score of Deng et al.\ (CIKM 2025, Sec.~3). For each
+window of stage ratios, mix its correlation matrix with $10^{-8}I$,
+giving the original matrix weight $1-10^{-8}$. Vectorize either
+its Cholesky factor with logged diagonal or its symmetric matrix
+logarithm. Given these coordinates $x_j$, put
+$c_t=\sum_{j<t}x_j/(t-1)$. After reference, for $t>1$, accumulate
+\[
+ H_t=\max\{0,H_{t-1}+\|x_t-c_t\|_2-\max_{j<t}\|x_j-c_t\|_2\}.
+\]
+From zero, slide one request at a time. Alarm at the first
+crossing of the $\lceil0.95(n+1)\rceil$th smallest maximum
+over $n$ separate steady streams of the same length. With
+log-Cholesky and ten requests, early/silent counts are 3/171,
+8/158, 7/170 and 31/87.
+
+\key{Complete rules.} The Bayesian alarm gains 20 and loses ten
+against two highs on Discovery, then 15/14 and 8/9. Plan alignment
+adds 64 supported job actions but only six complete rules.
+No detector yields a supported rule on the controls.
+
+\source{\path{results/alarm-rules/}, \path{docs/bipec.md} and \path{docs/alarms-to-rules.md}.}
+
+\pg{Which change is worth trying?}
+Chinook offers eight optional indexes. Each query reports a
+count and an integer aggregate for a uniformly selected key.
+A direct report uses one table. In joined mode, e.g., count
+albums and aggregate tracks for an artist. A different table's
+index can explain the increase. Sakila has six reports on film
+casts, inventories, rentals, customers and payments. Four index
+settings change. The list of changed indexes is available to the
+ranker once the alarm has fired.
+
+\subsection{From query plans to an intervention}
+Record named indexes used in each query plan on each request.
+In Sakila let $B_j$ be the intersection of these sets in the first
+16 requests and $P_{j,t}$ the set at time $t$. The missing
+indexes used in the alarm are
+\[
+       L_j=B_j\setminus(P_{j,t-1}\cup P_{j,t}).
+\]
+Require some nonempty $L_j$ with a simultaneous two-reading
+excess on $j$ or the job. Credit each index in $L_j$ with
+$\max(0,w_j)$, using the paper's projected time score. Sum
+over queries. Break ties on the signed score of the corresponding
+slot and then by position. This can give several indexes credit
+for the same symptom. Intervention is essential.
+
+\begingroup
+\captionof{table}{Job-only decisions on common measurements.
+The first four methods pilot the three highest-ranked edits. First
+only tests the leading plan-and-time candidate. Keep counts reports.
+Hold and Five count supported reports at the initial goal and through
+five points, respectively.}
+\tab{2.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Chinook, 512}&\multicolumn{4}{c}{Sakila, 960}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Order& Keep & Hold & Five & Calls & Keep & Hold & Five & Calls\\
+\midrule
+\readrows rank_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+Plan and timing ranked a sufficient edit first on 504 Sakila assignments. The pilot
+gained 75 decisions over testing the leading edit and lost three,
+at a cost of 14,307 more calls. Timing alone ranked a sufficient
+singleton first in 318 cases. Counting lost uses achieved 414.
+On Chinook, testing the leading edit reduced calls by 4,724 while
+gaining one supported action in aggregate.
+
+\subsection{An early filter has a price}
+On Sakila, a known change marker with the two-reading timing
+alarm reached exactly the same 558 supported decisions. Any
+persistent plan change did so as well. It triggered 960 trials
+at 52,216 calls. Plan loss plus timing avoided 99 trials.
+In 64 demand shifts, requiring loss as well as timing yielded
+37 supported actions against 35. Neither of the two groups of
+64 controls yielded one. Inspecting plans took 1.352 seconds
+over 34,659 observations against 111.154 seconds for the queries.
+
+\source{\path{results/catalog/study.json}, \path{results/paths/study.json},
+\path{kernsight/access_paths.py}, \path{docs/catalog.md} and \path{docs/access-paths.md}.}
+
+\pg{Selection under a fixed execution budget}
+\subsection{What do the policy baselines see?}
+Number the 30 decision requests in order. A pilot sees 1--3.
+On the routine data, a singleton then uses 5--30 and a pair uses
+8--10 and 21--30. These schedules reuse observations across
+procedures for comparison, never between a pilot and its own
+confirmation. The support panel is distinct throughout. For a
+pair the pilot and 13 full confirmation rows cost $21+52=73$.
+This leaves seven calls. An additional request can increase the
+critical vote count enough to \emph{decrease} power at the design
+alternative.
+
+\begin{itemize}
+\item \key{Pass only} tests recovery of the selected action without
+requiring subset failures. It can take 26 confirmation rows even
+for a pair. \key{Joint votes} requires all witnesses on each
+counted row. It can be conservative when the witnesses differ.
+\item \key{Direct} selects among the top two suspects by the two
+alarm readings alone. Use the final 30 or 18 observations,
+according to action size. \key{Same draws} retains direct
+nomination with the pilot method's confirmation rows for the
+resulting action size.
+\item \key{Test three} takes the first 18 requests, four versions
+each. \key{Test six} takes the first 11 requests, seven versions
+each. Charge the error budget once per candidate, giving
+14 and 10 votes, respectively. All witnesses of a candidate
+must pass. Select the first acceptable candidate in priority order.
+\item \key{Medians} uses two panels, 1--10 and 21--30, of all four
+versions formed from the top two choices. Use the median paired
+relative change and each applicable median time. A median of each
+quantity can come from entirely different requests.
+\end{itemize}
+
+\subsection{What is an unsupported action worth?}
+Give a supported decision one unit, abstention zero and an
+unsupported return $-c$. Ignore measurement costs for this
+illustration. Against the pilot under all stage limits, Medians
+adds 34, 27 and 28 supported decisions and 14, ten and 12
+unsupported. The break-even values of $c$ are 2.43, 2.70 and 2.33.
+This comparison provides no estimate of the actual cost.
+
+\subsection{Why can a reduction fail at the start?}
+In Discovery a pilot solution existed on 238 timely trials, yet
+the full reversal failed on 146. A classical reduction requires
+a working starting point. Trying the three pairs in rank order as
+seeds, then any untried singletons, avoids this dependence. With
+a cached pilot on fixed observations, the pair-first and size-first searches used
+14,840 and 14,591 calls versus 6,770 for
+reduction from a full reversal alone. This analysis treats a
+subset tie as no success for that subset, unlike the main table.
+
+\source{\path{results/ranges/policies.json}, \path{results/mixed/search.json},
+\path{docs/replication.md} and \path{docs/search.md}.}
+
+\pg{Does scheduling change the answer?}
+In Chinook, 195 reports survived selection and confirmation. We
+retest the same report in each period, using its original radius,
+reference and action. The small panel has two or four variants.
+The large panel includes all 38 variants. All periods of a given
+experiment share the same 128 fresh inputs in the same order.
+Support requires 65 votes for each claim and the behavioral checks.
+
+\subsection{Experiment 1. Adding alternatives}
+Run two small periods and one large. Within a request use a
+common order restricted to the variants present. Choose the
+position of the large period independently and uniformly per
+case. It came first, second and last 61, 70 and 64 times. For
+observed binary verdicts $Y_{ij}$ and position $Z_i$, let
+$C_i=3Y_{iZ_i}-\sum_{j=1}^3Y_{ij}$. Twice the difference in
+counts between large and mean small is $\sum_i C_i=-24$.
+
+Under the sharp null that no assignment affects any verdict, fix
+each row of outcomes and choose each position in turn. Start at
+mass one at zero. Convolve the resulting 195 distributions, keeping
+multiplicities as integers. The fraction of the $3^{195}$ assignments
+with absolute sum at least 24 is $0.00003924$. In 175 cases all
+three periods supported the report and in four none did. On 12
+only the large period failed. The small periods disagreed four times.
+
+\panel{visits}{Same work and same relative order for each input.
+X3 runs the installed version on input three. Both SQL experiments
+with grouped visits use a random permutation per block. Chinook
+tests groups of one and eight. Sakila adds two and four.}
+
+\subsection{Experiment 2. Reordering equal work}
+Randomize five periods per case on new inputs. Compare each
+period with a dedicated run of all inputs at each required binding.
+The small panel disagreed three times with visits of one and twice
+with eight. The large panel disagreed 16 and seven times. Grouping
+restored agreement in five direct queries and six joins, and broke
+it on two direct queries. Only 13 comparisons contribute to the
+paired test ($p=0.02246$). All 1,050,880 and 2,050,560 executions
+matched their expected outputs in experiments 1 and 2 respectively.
+
+\source{\path{results/context/}, \path{results/grouping/}, \path{docs/context.md}
+and \path{docs/grouping.md}. Both experiments use a single SQLite build.}
+\pg{Will the same batch size work again?}
+The second database, Sakila, has different tables, plans and
+queries on the same engine. Freeze the 579 actions retained among
+960 changes, including unsupported actions. Reuse the exact
+reference and stated level for each, including the job goal alone
+at level zero. The primary comparison concerns support at this
+level. Require 33 of 64 new requests on every claim. Check each
+result and four additional edge inputs.
+
+\subsection{A repeated reference and four visit lengths}
+Randomize eight period positions per case, using the same requests
+throughout a case. Dedicated and Replicate run the minimum panel
+of two or four versions. Serve the entire stream at one binding
+before switching, using independent orders. For each of the other
+periods take the same random permutation per block of eight,
+restricted to the panel. Serve the specified number of requests
+at each binding before switching, as in S20. The large panel has
+all 16 bindings. Keep the four large periods at equal work.
+
+\begingroup
+\captionof{table}{Support and disagreement with Dedicated, on
+579 original reports and the 142 reaching five points. Rep.\ counts
+disagreements at the original level using Replicate as target.
+Times are median ratios to Dedicated across cases, comparing
+within-period median times on the same inputs.}
+\tab{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Period & Job & Report & Five points & Rep. & Installed & Repair\\
+\midrule
+\readrows schedule_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+\subsection{Keeping one comparison primary}
+Condition on the six other assignments per case and compare visits of
+one and eight in the large panel. Apply the same sharp null test as
+in S20 with Dedicated as reference.
+
+Grouping restored agreement on 90 actions and broke it on 12. The
+difference is 13.47 percentage points. The absolute contrast was
+at least this large on $2\sum_{j=0}^{12}\binom{102}{j}$ of $2^{102}$
+assignments of the discordant cases ($p=6.13\cdot10^{-16}$).
+All 2,690,560 executions matched the oracle.
+
+The result depends on the endpoint and action. At the job goal,
+both full panels supported 556. At exactly five points, full-panel
+support rose from 44 to 120. All 142 eligible actions were single
+edits. At the original reported level the 535 single edits account
+for 86 gains and seven losses. Among 44 pairs the direction reverses
+by one, four gains and five losses. Replicate disagreed with Dedicated
+42 times overall, close to the 43 for Full 8. These counts establish
+neither equivalence nor an optimum.
+
+\source{\path{results/schedule/}, \path{scripts/schedule_study.py}
+and \path{docs/schedule-transfer.md}.}
+\pg{Do measurements favor the later variant?}
+Polars materializes three queries per job. With one shared input,
+a proposal met the initial deadlines and saving goal more
+frequently when it ran after the installed version. We kept all
+455 migration cases and 91 controls. We froze the initial alarms
+and rankings and took every timely case into a new experiment,
+including ones with no proposal in the original study.
+
+\panel{preparation}{Original decisions and two new decision periods.
+Counts condition on a proposal. One edit receives 26 confirmation
+requests, two edits receive 13. Other bindings can run between control
+and repair. The figure concerns the proposed variant's own performance.
+It does not require that smaller actions fail.}
+
+\subsection{Randomized preparation}
+On 304 changes and 12 controls, use the same fresh inputs and relative
+order of variants on each request. In one period prepare inputs once
+and check results after the group. In the other prepare from the
+same seed for each variant and check its results immediately outside
+the timer. Randomize period order by case. Rerun the full pilot and
+confirmation in each. Assess both decisions against 64 new inputs,
+using separate preparation as the primary assessment.
+
+Shared preparation produced 145 proposals, separate preparation
+68. Only 19 changed cases picked the same action twice. The order
+gap shrank, but even the groups being compared changed. Two complete
+reports under shared preparation both failed assessment. The one
+complete report under separate preparation held, with a constant
+response and radius 0.31 percentage points. Repeating assessment
+with shared inputs supported exactly the same counts. The primary
+paired comparison had one discordance ($p=1$).
+
+\subsection{Two edits shared by fifteen queries}
+On larger jobs, 37 of 64 changes and two of 16 controls reached a
+timely alarm. Neither protocol returned a complete rule. Shared
+and separate periods spent 139.8 and 248.4 seconds on the timely
+changes, including input generation and worker communication.
+These results provide little information about equivalence.
+
+\source{\path{results/preparation/}, \path{results/suite-order/},
+\path{docs/engine-order.md} and \path{docs/suite-order.md}.}
+
+\pg{What do passing timing checks miss?}
+We studied 13 historical workloads drawn from 12 issue reports in
+SymPy, pytest and xarray. These were selected for reproducibility
+and evidence of a specific change. Use the forward direction from
+the parent to the version introducing the regression. No injected
+delays. These earlier trials concern the job as a whole. They
+motivate the output veto and do not evaluate deadline selection.
+
+\subsection{When the first checks are too weak}
+In a fresh process run the reported or adapted operation. Use a
+16-call reference, the two-high trigger, a saving over 20\% and a
+1.5 multiplier. On a timely alarm, rank changed definitions by
+profile excess. Form A by restoring one definition or file. When
+possible, try the complementary restoration and the whole parent P.
+On each of two separate batches of ten, require nine hits with
+simultaneous failure of every smaller action on the counted requests.
+Keep at most the first proposal. Recheck on 20 further requests.
+
+\begingroup
+\captionof{table}{The eight proposals among 13 jobs. Screen and
+Check count joint votes out of ten. Times are assessment medians in
+ms. Hits count timing successes out of 20. Lost gives losses among
+initial behavioral checks passed by the installed version.}
+\tab{2.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrllrrrrrl@{}}
+\toprule
+Project & Issue & Case & Pick & Screen & Check & Installed & Edit & Hits & Lost\\
+\midrule
+\readrows report_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+Two cases stayed silent (20234, 6492). Three more yielded no
+proposal (14674, 7516, 12608). All seven passing timing confirmation
+also had a majority of timing hits on assessment. Four lost behavior,
+and one had no eligible check at all. Both remaining cases relied on
+just one check each. Expanded checks later eliminated both rollbacks.
+
+\subsection{Why an invalid intervention matters}
+On pytest 12608, undoing the complete change was fast and preserved
+the checked outputs. Both smaller source transplants failed to yield
+valid observations. A strategy returning the first action to work
+would have kept the parent. No paired measurement here supports the
+claim that either smaller valid edit would be too slow.
+
+\source{\path{manifests/reports.json}, \path{results/reports/}
+and \path{docs/reports.md}. The 1,955 calls include profiling and
+additional behavioral checks. Several operations were reduced for replay.}
+
+\pg{A fast collection with missing hooks}
+In pytest 4824 the rollback in S23 removes six lines of
+\texttt{UnitTestCase.collect}. It skips registering setup
+and teardown fixtures after the old machinery has gone away.
+The first check used a plain class. In the expanded 2019 panel
+the action lost four of 285 stable passes. Four of six lifecycle
+probes observed the wrong calls even though the tests were green.
+
+\subsection{Preserve registrations and accelerate lookup}
+D stores registration positions for autouse names. E stores
+positions of fixture definitions. Each lookup merges the
+postings for eligible prefixes in original position order. D
+uses the autouse predicate. E splits the final path component
+on double colons under the older node rule. Rebuild on a late
+insertion out of order. We tested equal names, late plugins,
+punctuation, bracketed identifiers and list replacement.
+In-place edits to previously registered keys can leave stale
+postings. A plugin overriding the old private scan can also
+observe a change.
+
+\begingroup
+\captionof{table}{Three 3,000-test collections. Times in seconds,
+medians on 20 held invocations with hits in parentheses. The third
+column is the total ceiling. Pick is the retained split decision.
+Sim.\ applies the simultaneous comparator. A dash means abstention.}
+\tab{1.65pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrcc@{}}
+\toprule
+Classes & Year & Cap & Installed & D & E & DE & Pick & Sim.\\
+\midrule
+\readrows fixtures_rows.tex
+\bottomrule
+\end{tabular*}
+\fin\endgroup
+
+\subsection{A separate collection-only design}
+Use the same alarm and ceiling from 2019 in both eras. The 2020
+rows check transfer. On three matched pilot invocations try both
+edits with D first, then their combination. Require 18 of 26 fresh
+rows for a singleton or 12 of 16 for both edits. The alternative
+tests all three actions directly with a split error budget,
+requiring 14 of 18. In the mixed 2019 case the pilot failed to
+nominate DE even though on the held sample it met the target
+every time and neither individual change did so often enough.
+
+Each index retained 285 and 329 stable passes in the two eras.
+On ordinary collections of project tests the median paired ratios
+of E to installed were 1.025 and 0.935 on 12 calls each. Benefits
+on 1,000 classes do not imply a gain on a smaller collection.
+
+\source{\path{results/fixtures/}, \path{results/index/},
+\path{docs/fixtures.md} and \path{docs/fixture-index.md}.}
+
+\pg{What does a green test miss?}
+\label{sec:static}
+In \href{https://github.com/pytest-dev/pytest/issues/9478}{pytest 9478}
+the developer removed a cache that stored a plugin manager as part
+of its lookup key. Putting that line back is a tempting rollback.
+It is fast and all the observed passing tests still pass. The
+original motivation for removal gives us a different oracle.
+Create eight managers, discard references and collect garbage
+twice. Repeat up to 160 managers. Count live objects via weak
+references, in two independent processes per version.
+
+\panel{manager}{The same 400 tests in a nested directory.
+Bars show median summed time on 20 fresh invocations.
+Hits require both stage limits. Two separate lifetime probes
+agreed, as did the file probes. The last column was a diagnostic
+outside the static specification.}
+
+\subsection{Two assumptions to separate}
+A manager-local LRU avoids a global reference. Its entries can
+still go stale. D reuses the existing directory map, including empty
+hits, following the idea in
+\href{https://github.com/pytest-dev/pytest/pull/9484}{PR 9484}.
+F remembers the distinction between a file and a directory. Each
+starts from the version at 614f539. Other edits in the figure
+undo the changes outside the rollback. Manager LRU, D and DF
+still returned an empty result even after a new
+configuration appeared, as did the parent and the rollback.
+
+\subsection{Static decision}
+A fresh process per invocation runs 400 tests. Use independent
+hash seeds between invocations and common seeds across variants.
+On nested, empty and 80-file layouts, D alone was chosen after
+alarm positions 21, 22 and 22 (deployment at index 21).
+It hit on 14, 14 and 16 of 16 confirmations and 15, 19 and 20
+of 20 assessments. Each decision needed 44 calls. The archived
+839 launches include monitoring, alternative bindings, probes
+and two runs of six historical test modules per build. Of their
+400 items, 393 passed twice on the installation. Two failed, two
+failed as expected and three were skipped.
+
+\source{\path{results/lookup/}, \path{scripts/lookup_study.py}
+and \path{docs/path-cache.md}. The edited location is known.
+There is no new blind localization experiment here.}
+
+\pg{Repairing a lookup on a changing tree}
+
+\key{If the file system changes, what can the repair remember?}
+The failing example in S25 led to two further experiments.
+Each started again from pytest at 614f539. Each had a new
+schedule, new processes and a new reference. We saw the previous
+outcomes before designing the next experiment. In both, the
+primary question was whether the nested layout yielded a repair
+for both stages that survived assessment.
+
+\subsection{What changes between lookups?}
+First allow a file to be added, removed or replaced between
+calls. Keep directory links fixed. Edit L stores candidate
+names per manager and cutoff, traversing them anew on each call.
+K reuses resolved keys for ordinary absolute paths. Both use
+bounded tables of 256 entries. In addition to the former probes,
+check late files, siblings, cutoffs, leaf links and eviction.
+L, K and LK preserved the 393 stable test passes and met these
+requirements. Retargeting a directory link broke K and LK in
+both diagnostic checks.
+
+Then require correct behavior on this change too. P prepares
+native path strings and checks for each file again. V validates
+components below a canonical project root, falling back to full
+resolution on links or ambiguous paths. P, V and PV passed
+the expanded panel twice, including links to a common inode in
+different directories. LK failed on this new case too. These
+checks assume a fixed root, Linux paths and no concurrent writes.
+They preserve pytest's existing behavior for already imported
+modules.
+
+\subsection{Can either pair be recommended?}
+\tab{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Assessment median (ms)}
+& \multicolumn{3}{c}{Hits for the pair}\\
+\cmidrule(lr){4-7}\cmidrule(l){8-10}
+Layout& Pair & Pick & Base & First & Last & Pair & /3 & /16 & /20\\
+\midrule
+\readrows live_rows.tex
+\bottomrule
+\end{tabular*}
+\captionof{table}{Time includes collection and the test loop.
+Base denotes the installation. First and last use the indicated letter
+alone. The final columns count hits for both deadlines on pilot,
+confirmation and assessment inputs, including unused variants.}
+\fin
+
+All six runs alarmed at index 22 after replacement at 21.
+\key{None returned a repair.} On nested, PV satisfied the job
+on two pilot draws but the two deadlines together only once.
+A later median of 440\,ms versus 1,110\,ms does not reverse that
+decision. On spread, P was early enough on all three pilot draws
+but only four of 16 confirmations. The unused PV arm would have
+had 13 hits, then just four on the 20 assessment runs.
+
+\source{Each of \path{results/refresh/} and \path{results/live/}
+contains 663 sessions. See \path{docs/refresh.md} and
+\path{docs/live-path.md} for the two protocols and individual probes.}
+
+\pg{How sensitive is a short confirmation?}
+Take the 65 mixed proposals from S13, keeping the initial mapping
+even on an unsuccessful confirmation. Treat the measurements on
+the 200 later test photographs as a fixed population. Imagine that
+only $n$ of these rows were available to judge the proposal. What
+fraction of all draws would lead to acceptance? We use 10 votes
+in 13 draws for a pair, 18 in 26 for a singleton. Keep the additional
+behavior checks. Each draw takes all measurements of a photograph
+together. No original confirmation value enters this calculation.
+
+\subsection{Counting all possible batches}
+Let $F_b$ contain the IDs failing to supply a vote for condition
+$b$. A sample must include at most $n-k$ IDs from each $F_b$.
+Remove vetoed rows from consideration, retaining the original
+denominator. Drop any failure set contained in another. Group
+remaining rows by the vector of failure indicators. Start with
+zero rows and failures. At a group of size $m$ and a state with
+$u$ draws, choosing $j$ new rows multiplies the count by
+\[
+ \binom m j\ \text{without replacement},\qquad
+ \binom{u+j}j m^j\ \text{with replacement}.
+\]
+Update the failure counts, discarding states over budget. Sum
+over paths reaching $n$. The second expression interleaves the new
+draws in every possible way. Induction over groups counts each
+eligible subset or ordered sequence exactly once. Use the total
+of $\binom{200}n$ or $200^n$, respectively. Counting common
+acceptances of two rules simply concatenates the conditions.
+
+\tab{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Panel & Pass & Both & Five & IID & Disagree\\
+\midrule
+\readrows redraw_rows.tex
+\bottomrule
+\end{tabular*}
+\captionof{table}{Expected counts over 120 releases.
+Panel is the number of supported proposals using all 200 photos.
+Pass requires the sampled confirmation and Both also requires Panel.
+Five repeats Both at five points. IID repeats Both with replacement
+at nominal values. Disagree counts two independent confirmations
+of the same rule with different verdicts.}
+\fin
+
+Rule and Switch disagree on 3.23 common draws in expectation
+versus 5.99 independent draws. The difference for Rule and
+Fixed is smaller, 15.65 versus 17.06. On the 579 Sakila choices
+from S21, draw the same short subsets from each 64-row period,
+testing the original reported level. Expected disagreements with
+the dedicated period fall from 138.52 to 69.90 with visits of
+eight. Another dedicated period gives 61.25. But two independent
+draws from \emph{one} full schedule disagree 12.71 times with
+single visits and 23.22 with groups of eight. Agreement with
+a reference and repeatability are distinct.
+
+\source{\path{kernsight/redraw.py}, \path{results/redraw/}
+and \path{docs/redraw.md}. These sums concern fixed tables.
+They do not predict the measurements of a fresh execution.}
+
+\pg{Are the two periods interchangeable?}
+If the vote rows were exchangeable conditional on the pilot,
+which $n$ appeared in confirmation would be uniform given
+the pooled rows. We checked this model retrospectively on five
+studies with complete observations. A conflict means a complete
+nominal confirmation without later support. Keep the original
+proposals and cutoffs. For each failure set $F_b$ from S27, also
+impose a cap of $|F_b^c|-h$ on rows drawn from its complement
+to leave $h$ votes for assessment. Count partitions passing both
+tests and subtract from the short-batch pass count. A veto on any
+row rules out passing both.
+
+\tab{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Study & Jobs & Picks & Both & Later only & Conflict & Expected\\
+\midrule
+\readrows split_rows.tex
+\bottomrule
+\end{tabular*}
+\captionof{table}{Both counts simultaneous passes, Later only the
+opposite disagreement. Expected counts conflicts under a uniform
+partition. Sakila uses the dense stage-aware study. Linked uses
+the unpruned Required period of S13.}
+\fin
+
+\panel{timeline}{Linked job 27. The rule always restores the
+blur kernel. On the 200 subsequent photographs the stage meets
+the deadline 98 times. The two axes use different request scales.}
+
+Assign the probability of conflict as a $p$-value on conflict
+and 1 otherwise. This is super-uniform under the conditional
+model. In job 27 the all-stage vote determines every decision.
+Of 124 successes, confirmation needs 18 and must take at least
+24 to leave at most 100. The probability is
+\[
+ \sum_{j=24}^{26}\binom{124}j\binom{102}{26-j}\bigg/\binom{226}{26}
+ = 0.00001620.
+\]
+This alone survives Holm correction across 2,088 opportunities
+($p=0.0338$). Without independence across jobs, Markov's bound
+for at least 16 conflicts overall is only $4.9214/16=0.308$.
+There is evidence against exchangeability in one setting. Photo
+identity, timing drift and surrounding work remain confounded.
+
+\source{\path{results/split/}, \path{docs/split-audit.md}.
+Within-audit correction cannot account for choosing this question
+after inspecting the earlier comparisons.}
+
+\pg{Can consecutive runs replace a sample?}
+
+Take a fixed panel of $N$ matched requests. Consider one timing
+condition with at most $a=\lfloor N/2\rfloor$ votes. A sampling
+design picks exactly $n$ distinct rows before seeing the votes.
+We use the same $k$-of-$n$ decision under every design.
+
+\subsection{A worst-case comparison}
+No design can make its largest false-pass probability over such
+columns smaller than
+\[
+ H(a,k)=\binom{N}{n}^{-1}
+ \sum_{j=k}^{n}\binom{a}{j}\binom{N-a}{n-j}.
+\]
+To see this, average over all placements of exactly $a$ votes.
+For each realized sample the average is $H(a,k)$. The worst
+placement costs at least this much. A uniform $n$-subset attains
+the bound for every placement of $a$ votes, and deleting votes
+can only help. This elementary argument targets the \emph{whole}
+table. For a nested rule, also fix one deficient column at its
+first unsupported level. The same upper bound applies.
+
+\subsection{Ordinary and circular windows}
+Take the original assessment tables, including all eight Sakila
+periods. Use the supported level under investigation in S27,
+regardless of whether the short sample passes. Count starts from
+1 to $N-n+1$, or wrap around and use all $N$. A circular window
+gives each row inclusion probability $n/N$. Its joint inclusion
+probabilities can be very different.
+
+\tab{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & & No majority & \multicolumn{3}{c}{Expected passes without a majority} & Runs\\
+\cmidrule(lr){4-6}
+Rows & Panels & on panel & Uniform & Consecutive & Circular & flagged\\
+\midrule
+Native & 65 & 8 & 0.027 & 0.763 & 0.830 & 11\\
+Sakila & 4,632 & 597 & 0.606 & 8.564 & 9.172 & 139\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Each panel contributes a probability to each
+expectation. Sakila rows are aligned by request index across
+versions. Some versions were timed in separate passes.}
+\fin
+
+Five of eight and 47 of 597 deficient panels passed more than
+5\% of ordinary windows. No such uniform probability exceeded
+5\%. In job 27, 34 of 175 ordinary and 56 of 200 circular windows
+passed versus a uniform probability of 0.0220.
+
+For each panel take the column with fewest votes, resolving ties
+without using order. Count runs of like votes. We tested too few
+runs under a uniform permutation conditional on vote count,
+using the exact lower tail (\href{https://doi.org/10.1214/aoms/1177731909}
+{Wald and Wolfowitz}) and Holm correction across all 4,697 panels.
+We chose this diagnostic after inspecting job 27. The 139 flags
+span 82 Sakila releases.
+
+\source{\path{scripts/window_votes.py}, \path{results/window-votes/}.
+The comparison holds all measured responses fixed.}
+
+\pg{What about requests left unmeasured?}
+
+Consider a fixed roster of $N=n+m$ requests after selection.
+A maintainer can inspect $n$ of them, chosen uniformly without
+replacement. Can the timing claims fail on the \emph{other}
+$m$? The identity of the first unsupported level now depends
+on the draw. Neither the whole-table argument nor the i.i.d. proof
+directly addresses this question. Potential responses, including
+the within-row execution order, must be fixed independently of
+the draw. A sealed table qualifies. Carryover may invalidate
+this model for measurements made on demand.
+
+\subsection{A bound for a chain of decisions}
+Use $B$ boundary conditions. For a pair these are a hit at all
+deadlines, a hit per maximal label and two misses per minimal
+uncovered set. At the anchor, pad the extra hits with ones and
+replace the misses by their all-deadline counterparts. For a
+singleton use one hit. In each column the voters can only
+disappear as the level rises. Write $u=\lfloor m/2\rfloor$.
+Require $k$ votes in every sampled column of a reported level.
+For any $s$ between $u+k$ and $u+n$ the probability of reporting
+\emph{any} level with a missing majority in the complement is at
+most
+\[
+ H(s,k)+(B-1)H(s+1,s+1-u),
+\]
+where $H$ is the tail in S29. Minimize over $s$, then take the
+smallest feasible $k$ at 5\%, all before sampling.
+
+\key{Proof.} Order each column's rows by decreasing last level at
+which they vote. Its voter sets are prefixes in this order. Take
+the first level $L$ at which some column $A$ has at most $s$
+voters, appending a fictitious empty level if needed. Both $L$
+and $A$ can be fixed without the draw. A report at or above $L$
+requires $k$ sampled rows among the first $s$ of $A$. Below $L$,
+a deficient majority in $A$ implies the same event, since at most
+$u$ of those $s$ rows remain and $s-u\ge k$. Each other column
+with a deficient majority below $L$ requires $s+1-u$ sampled
+rows among its first $s+1$. Add the probabilities. Vetoes cannot
+increase the level. This concerns timing, with no guarantee on
+unseen program behavior. \hfill$\square$
+
+\subsection{A counterexample to using one column}
+For one column the sharp bound is $H(u+k,k)$. For two columns
+take $n=24$, $m=3$, $k=22$. A has two nonvoters at both levels.
+B starts with none and gains four disjoint from A's. The first
+level always passes and fails on the remainder if both of A's
+nonvoters remain (25 triples). The second passes and fails there
+if at least two of B's remain (142 triples). The events are
+disjoint, hence $167/2925>0.05$, although the single-column
+bound is only $142/2925$. This example concerns arbitrary nested
+votes outside the main trial budget.
+
+\source{\path{kernsight/remaining.py}, \path{tests/test_remaining.py}.
+Small exhaustive tables and the counterexample check the bound.}
+
+\pg{When does the finite-roster bound help?}
+
+Repartition the 933 post-pilot tables in S28. Compare the
+optimized bound in S30 with the better of two simple bounds,
+$B H(u+k,k)$ and $H(u+n,k)$. The latter sets $s=u+n$.
+Use only design constants for this choice. For each confirmation
+size count all subsets that pass the nominal rule and divide by
+the number of possible draws. Count support on the uninspected
+rows, which vary with the draw. Sum the probabilities across
+tables. All recommended outputs on these tables were valid.
+
+\tab{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Simple}&\multicolumn{2}{c}{Optimized}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Design & Pair / single $n$ & Supported & Other & Supported & Other\\
+\midrule
+Original size & 13 / 26 & 447.57 & 0.594 & 447.57 & 0.594\\
+Two below cap & 12 / 27 & 462.90 & 0.554 & 462.90 & 0.554\\
+One below cap & 13 / 28 & 454.56 & 0.799 & 454.56 & 0.799\\
+At cap & 14 / 29 & 456.84 & 0.690 & 501.38 & 0.925\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Expected numbers of reports at equal cost within
+each row. Other means the complement lacks a majority. The 21-call
+pilot leaves up to 59 calls. The denominator of the majority changes
+across rows. For instance 19 remaining rows require ten votes and
+20 require eleven.}
+\fin
+
+\panel{budget}{All 376 pairs with $N=33$. The two methods agree
+through 13 requests. At 14, the optimized bound (circle) and the
+simple bound (square) diverge. At sizes below five neither can
+issue a report. The panels use different vertical scales.}
+
+For 320 of these pairs $B$ is three or four. With 14 draws and
+four conditions use $s=21$. Twelve votes cost at most 0.04804,
+where both simpler cutoffs require 13. Eleven can fail with
+probability 0.07194 even for one column. The lower cutoff
+improved expected supported returns on 180 tables. All gains
+came from the three controlled software runs. Neither the Sakila
+nor the native measurements benefited.
+
+We examined the budget after seeing the equality at the original
+sizes. Under the original chronological split and the S30 cutoff
+at those sizes, eight of 468 complete reports lacked majority
+support at nominal values. Only 439 held at the reported radius.
+The uniform-partition expectation cannot describe that split
+without an additional sampling assumption.
+
+\source{\path{results/remaining/}, \path{results/remaining-budget/}.
+The scripts record every feasible horizon, including zero-return designs.}
+
+\pg{Does it matter which photographs run first?}
+The discrepancy in S28 could arise if some photographs are harder,
+if execution conditions move with time, or both. We ran a new
+experiment on the same 65 mixed image jobs that nominated an
+edit. Each job kept its action, limits and output checks. The $n$
+original confirmation photographs ($n=13$ or 26) form one group
+and the 200 later images form the other. Ignore earlier timings.
+
+\key{Intervention.} For each job independently, permute all
+$n+200$ photos. Choose a separate random order of versions per
+photo and hold it across periods. Also select a second, uniform
+group of $n$ photos. Randomize the positions of four periods.
+\begin{enumerate}
+\item Move the original $n$ to the front, keeping order within groups.
+\item Move the second $n$ to the front in the same way.
+\item Use the original permutation without grouping.
+\item Repeat period type 3 with identical inputs and order.
+\end{enumerate}
+The versions do the same work in each period. Before each block
+of eight photos, measure a separate, fixed photo on each version,
+in mask order. No probe contributes a vote. The reference group
+can affect earlier measurement through period assignment.
+
+\key{Primary endpoint.} For each required hit or valid miss $b$
+at nominal values, let $s_b$ and $\ell_b$ count votes on the
+original short and long groups. Use $D=\max_b|s_b/n-\ell_b/200|$.
+Compare period types 1 and 3 with the same group labels.
+Condition on the two occupied positions in every job. Under
+the sharp null of no effects of these swaps, including carryover,
+the signed differences have 65 independent fair sign assignments.
+Convolve their absolute magnitudes times 2,600, each with both
+signs, to test the sum in both directions including ties.
+
+\panel{interleave}{Original groups measured consecutively or mixed.
+Panel (b) shows all 116 probe calls on the nominated version, in execution
+order. New and old first give priority to the random and original short
+sets respectively. Periods 3 and 4 here repeat the same input order.}
+
+Mean $D$ fell from 9.28 to 6.37 percentage points
+($p=0.02490$ for 4,917 scaled units). Both periods retained 52 rules
+after both checks. Four disappeared and four others took their place.
+The random grouping gave 9.30 versus 6.80 points. Two mixed runs differed
+by 5.21 points on average in absolute value with original labels.
+In case 27 the earlier 26/26 became 1/26 versus 37/200 when grouped.
+Interleaving gave 5/26 versus 48/200. Neither repeated the earlier pattern.
+The probe's 90th to 10th percentile ratio exceeded 1.5 in 86 of 260
+periods. These changes cannot be attributed to different probe photos.
+\source{\path{docs/interleaving.md} and \path{scripts/interleave_study.py}.
+Only the contrast of period types 1 and 3 was primary.}
+
+\pg{How much do paired observations buy?}
+If request identifiers disappear, a file can still say which
+\emph{whole vectors} were observed on each variant. Freeze the
+pilot. Within each phase allow every bijection to controls. Never
+split a vector across requests. Our question is whether the same
+rule still has enough votes for \emph{every} such alignment.
+Output vetoes remain in force.
+
+\panel{matching}{DaCapo laptop timings from S34. Each cell compares one
+measurement under a two-setting change with one installed measurement.
+Both panels order the margins by duration, placing ineligible rows
+last. Marks choose one cell per row and column. The count can fall
+below the cutoff without changing a single time.}
+
+\subsection{Sharp bounds from a sorted comparison}
+Write $c_j$ for the $j$th smallest installed total times $1-g$,
+and $u_i$ for the $i$th smallest edited total, replacing invalid
+or over-limit observations by $\max_j c_j$. A hit requires
+$u_i<c_j$. Set $b_j=\#\{i:u_i<c_j\}$. A counting form of the
+\href{https://doi.org/10.1137/1126086}{fixed marginal bounds}
+gives exact extrema
+\[
+ L=\max_j(b_j-j+1),\qquad U=\min_j(b_j+n-j).
+\]
+At most $j-1$ of the $b_j$ can avoid a hit on earlier controls,
+and at most $b_j$ hits can come from the first $j$. For sharpness
+assign $u_{j+L}$ to $c_j$ for $j\le n-L$. All fail since
+$b_j<j+L$. Conversely assign $u_i$ to $c_{n-U+i}$ for $i\le U$.
+All hit since $b_{n-U+i}\ge i$. Complete either bijection arbitrarily.
+With $v$ valid rows the minimum number of valid misses is $v-U$.
+Each condition can use its own worst witness because the claim
+is universal. Add extrema across disjoint matching strata.
+
+\source{\path{kernsight/pairing.py}. Independent linear assignment
+verified all 47,947 comparisons of previously paired observations.}
+
+\pg{What if repetitions share only an ordinal?}
+\key{Known pairs.} On the original 336 changes, requiring all
+pairings in both phases retained 123 of 156 complete rules.
+Fifteen lost support in confirmation only, three in assessment
+only and 15 in both. A further 27 had a smaller tolerance.
+Repeat and One call went from 179 and 152 to 147 and 119.
+These losses reflect weaker information. The original matches
+were available and needed no replacement.
+
+\key{No shared identifiers.}
+\href{https://doi.org/10.1145/3838807}{Stanojevi\'c et al.}
+provide timings across configurations. We took 66 programs in five
+suites, seven configurations and five environments, retaining 100
+repetitions after five warmups. Sum times at equal positions within
+each suite. These are constructed jobs. We know neither outputs
+nor which ambient conditions coincide across settings.
+
+Compare pinning and hyperthreading in one four-corner design,
+turbo and governor settings in another. Each corner serves once
+as installed, opposite its reference. Treat changes as bundles
+because commands can differ. Use positions 1--23 from the
+reference and 24--35 from the installation to monitor, 36--38 to
+nominate, 39--54 to confirm (12 votes), and 55--100 for assessment
+(24 votes). Keep the original ordinal pilot throughout.
+
+\tab{6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Environment & Stable & Early & Timely & Pilot & Ordinal & Every & Fixed & Switch\\
+\midrule
+Laptop    &1&1&20&15&12&8&7&8\\
+Idle UMA  &2&2&18&13&11&11&11&11\\
+Busy UMA  &26&23&11&4&1&1&1&1\\
+Idle NUMA &0&0&17&8&7&6&6&6\\
+Busy NUMA &28&31&4&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Stable counts alarms among 35 unchanged streams.
+All other columns count cases out of 40 per row. Ordinal requires
+support in both phases. The last three columns require it for
+every pairing. UMA and NUMA refer to memory access architectures.}
+\fin
+
+\subsection{Dependence on a single benchmark}
+Only one laptop rule varied with the deadline set. Switch also
+found it. Its decisive benchmark, Jacobi-1D, had a median of
+70.298\,ms under one setting and 0.299--0.553\,ms elsewhere.
+This 235-fold range was the largest of 330 program--environment
+combinations. We kept all measurements. A subsequent omission
+study found a constant rule on the other 29 programs and a
+conditional rule after every other omission in this contrast.
+The archive cannot explain the outlier.
+
+
+For comparison, rerun the procedure with one benchmark at a time.
+This removes the interaction of stage requirements. All three
+methods agree. These reuse the same readings as the suite study.
+
+\tab{6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Environment & Stable & Early & Timely & Pilot & Ordinal & Every\\
+\midrule
+Laptop    &5&3&149&144&137&134\\
+Idle UMA  &5&5&129&126&108&103\\
+Busy UMA  &73&57&132&110&55&44\\
+Idle NUMA &4&1&124&118&104&98\\
+Busy NUMA &89&71&138&101&60&46\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Individual programs. The first count uses 462 unchanged
+streams per environment. Each remaining count uses 528 changes.}
+\fin
+
+\source{\path{results/pairing/}, \path{results/bench/} and
+\path{results/bench-omit/}. See \path{docs/benchmark-transfer.md}
+for the ten missing command files, precision audit and all 2,640 omissions.}
+
+\pg{Do step limits change on their own?}
+The pilot in \path{docs/ci-timeouts.md} used ranked results. We repeated the question
+on the May 2026 update of Cardoen et al.'s workflow histories
+(\href{https://doi.org/10.5281/zenodo.20340547}{archive}).
+The original MSR 2024 paper and the JSS 2026 study of workflow
+evolution use different snapshots. The sampling frame favors active,
+established projects with at least 100 stars and 300 commits.
+
+\key{File links.} Compare both ends of each recorded modification or
+rename with distinct file hashes and both paths in the workflow
+directory. Collapse repeated links. Only pairs containing the literal
+\texttt{timeout-minutes} on both sides can qualify. Parse data only.
+Exclude oversized files, ambiguous structures, duplicate keys, merges
+and aliases. Require a trigger and a jobs mapping.
+
+\key{Matched jobs.} Require the same job key, a step sequence and a
+common positive integer job limit. Compare the complete jobs after
+removing timeout keys from steps. Ignore mapping order, retain step
+order and keep conditions, commands, inputs and environment. Every
+changed timeout must move between absence and a positive integer, or
+between two different positive integers. Each present value must be
+strictly below the job limit and at most 360 minutes. An expression
+is never coded as missing. A second check matches steps by literal
+ID or name with unchanged command or action and inputs. It can
+tolerate other job changes and miss steps without names.
+
+\tab{3pt}
+\captionof{table}{Results on 4,195,710 versions from 52,956 repositories.
+The schema filter concerns the current file only.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Selection & Job pairs & Repositories \\
+\midrule
+Stable outer limit & 1,086,665 & 6,699\\
+Isolated edit & 867 & 102\\
+\quad File also matches after dropping numeric step limits & 629 & 91\\
+\quad Current version marked schema-valid & 705 & 93\\
+\quad Both restrictions & 578 & 83\\
+\quad At least one step gains or loses a limit & 204 & 53\\
+Alternative name or ID match & 950 & 117\\
+\bottomrule
+\end{tabular*}\fin
+
+\key{Concentration.} We counted 309 additions, 15 removals,
+769 increases and 54 decreases. Of 867 job pairs, 155 changed
+multiple steps. There were 725 distinct edit patterns and 196
+distinct commit hashes. Just seven revisions of \texttt{armbian/os}
+contributed 480 pairs. Excluding it leaves 387 of 1,031,507 pairs
+and 101 of 6,698 eligible repositories. Six of ten earlier example
+projects supplied 918 eligible pairs with no matches.
+
+\key{Source checks.} For each direction take the first example by
+repository and revision passing both extra filters. In minutes, a
+limit of 15 appeared within 60, 20 disappeared within 60, 3 became
+6 within 7 and 30 became 15 within 60. The last case includes
+six decreases in the file. All four pairs matched the archived
+lines. \texttt{examples.json} records the exact revisions and positions.
+% CHECK-RESULT
+\source{\path{docs/workflow-history.md} and \path{results/workflow-history/}.
+The ledger distinguishes jobs, files, commits and repositories.}
+
+\pg{A longer step in a successful job}
+A maintainer can remove a limit that was rarely binding. We asked
+whether a real step \emph{at the revision that relaxed its limit}
+ran for longer than the old number, inside an unchanged job limit.
+We joined S35 to \href{https://doi.org/10.5281/zenodo.23458821}{GHARuns},
+the October 2026 release of the dataset described by Bardsiri et al.
+at ICSME 2026. Its event and job coverage differ, including the
+exclusion of pull requests from job and step details.
+
+\key{Linkage.} Use all edited steps in S35 with a higher or removed
+limit. Require revision and execution start between 1 February
+and 26 March 2026 inclusive in UTC. Match repository, commit and
+workflow path to completed first-attempt pushes. Resolve the suite
+ID, the literal job name or unnamed job's key, then an explicit
+static step name. Require unique observed matches and discard
+ambiguous suites. Do not expand matrix expressions. For a weaker
+check allow the ID or name comparison of S35, retaining identical
+literal step names.
+
+\key{Witness.} Require completed, successful job and step records.
+Step timestamps must be nested in the job timestamps. Use elapsed
+seconds. Require at least two seconds over the old step limit and
+at least two seconds under the job limit. A step may have several
+matched runs. Count edited steps with any such run. Keep unmatched
+steps in the denominator and show successful timings separately.
+Even a witness only establishes a numerical conflict. It cannot
+establish intent or how a previous execution ended.
+
+\key{Missing timings.} The strict set spanned 12 file revisions
+in eight repositories. It contained 27 increases, six additions
+and one decrease. No strict relaxation had a matched step.
+The wider check identified one removal with a usable timing.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+ &\multicolumn{2}{c}{Strict}&\multicolumn{2}{c}{Wider}\\
+Retained steps&All&Relaxed&All&Relaxed\\
+\midrule
+Source edit&34&27&39&32\\
+Run at the revision&29&23&31&25\\
+Completed push&8&3&9&4\\
+Unambiguous suite&8&3&9&4\\
+Unique job name&4&2&5&3\\
+Unique step name&2&0&4&2\\
+Successful timing&1&0&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were two distinct successful observations. A newly bounded
+step took 36 of 300 seconds in a 55-second job (limit 600).
+The removal in the wider set concerned a 168-second step with a
+former limit of 900 seconds. Its job took 179 of 1,200 seconds.
+This single comparison cannot establish how often relaxations
+matter. A check of the raw records caught a case mismatch in
+the child status fields. Both enum spellings were accepted on
+the same records before computing this table.
+\source{\path{docs/observed-timeouts.md} and \path{results/observed-timeouts/}.
+We read selected Parquet ranges, checking footer and byte-range identities.
+We did not validate whole-file digests for those tables.}
+
+\pg{How many stage owners need to answer?}
+Two deadlines can certify the need for a pair. Identifying a
+repair for an \emph{unknown} selection can take many more questions.
+Keep a confirmed mapping at $3k>2n$. A maximal label $M$ supplies
+a singleton if none of $B=D\setminus M$ is protected. Stop at the
+first such label. The remaining action is the pair. There are at
+most two labels, with different singleton actions if there are two.
+
+Remove labels contradicted by already protected steps and restrict
+each $B$ to undecided steps. Delete a later test containing an earlier
+one, since reaching it precludes success there. Stop at the first
+empty test, including the unconditional fallback. Every retained
+branch is reachable. For each earlier test require one step outside
+the current test. All remaining undecided steps can be waived.
+
+\key{Optimal cost.} Write $r$ for the size of the union of the
+remaining tests. The worst number of individual answers required
+by an adaptive deterministic procedure is exactly $r$. Reading all
+those bits suffices. A tree of depth $t$ represents each output
+indicator by a multilinear polynomial of degree at most $t$. Sum
+the products of the answers or their complements on paths to that
+output, ignoring repeated questions. The multilinear representation
+is unique by induction on the last variable. Put
+$P(B)=\prod_{i\in B}(1-x_i)$ for the protection bits $x_i$.
+For a single test or two tests with $C\subset B$, the first output
+indicator $P(B)$ has degree $r$. For incomparable tests $B,C$,
+the default indicator $1-P(B)-P(C)+P(B\cup C)$ has degree $r$.
+The constant case takes zero. Asking about groups costs at most
+two binary answers, optimal for three outputs.
+
+\key{Allow any one-stage switch.} Before partial answers the
+pair indicator alone has this degree. Its value is forced by the
+hit and miss thresholds, independent of singleton ties. Check
+all possible gates even allowing both confirmation and assessment
+to guide the selection. Whenever the gate is active use the original
+nomination, otherwise any one fixed nonempty subset of it. Recheck
+each assignment on both tables with the same votes and output checks.
+
+\panel{gates}{Example switches. Letters in column headers are
+deadlines and letters in cells are edits. The last two columns give
+optimal worst-case question counts with individual or grouped queries.
+The displayed best gates on the last two rows use the pair if A is protected.}
+
+Five of 156 supported Discovery rules needed two individual answers,
+11 of 179 on Repeat and one of 152 on One call. Count 1/64 on linked
+images, 3/58 on separate inputs and 4/51 in the new Required period.
+Each such best gate missed two choices out of eight. Repeat 513
+needs two individual answers but only one group question.
+No supported rule required two individual answers on Flows, Chinook,
+Sakila or DuckDB. The result concerns the fixed nomination and
+observed panels, without a distribution over user requirements.
+\source{\path{docs/questions.md}, \path{kernsight/questions.py} and
+\path{scripts/question_study.py}. This is an explanatory upper bound.}
+
+\pg{What can an alarm alone establish?}
+In preliminary work we replayed a five-step monitor. It classified
+time bins, ranked metrics, checked residuals, assembled evidence
+and issued reports. It did not time a proposed edit. We retained
+the pipeline and added past-only contrasts to test how many events
+can reach the right first diagnosis. Do not use the following
+diagnostic yields as estimates of successful repair.
+
+\subsection{Counting overlapping alerts}
+AMTrace's 9,716 held-out one-minute-resolution events have
+metric-derived labels. The original overlap measure credited
+6,677 of 8,165 predicted segments and 8,141 of 9,716 events,
+giving F1 of 82.77\%. A one-to-one overlap assignment gives
+5,653 matches and 63.23\% F1. Requiring the alert to begin in
+the event reduces that to 4,079 and 45.62\%. The original
+downstream path sees selected segments and can use later bins.
+Of 6,573 reports, 4,160 agreed with their original assigned
+label. Rematching gives 2,868 correct first reports, of which
+1,965 have a segment ending by the event's end.
+
+\tab{7pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Detector and ranking & Alerts & Matched & F1 (\%) & First right & Yield (\%)\\
+\midrule
+Original and reports & 8,165 & 4,079 &45.62&2,868&29.52\\
+Original and contrasts & 8,165 & 4,079 &45.62&3,319&34.16\\
+Retuned and contrasts & 9,046 & 5,105 &54.42&4,221&43.44\\
+Static and static &10,216&4,538&45.53&3,227&33.21\\
+Contrasts and static &9,180&5,764&61.01&4,434&45.64\\
+Contrasts and contrasts &9,180&5,764&61.01&4,633&47.68\\
+\bottomrule
+\end{tabular}
+\captionof{table}{First alerts within an event, fixed original node splits.
+Yield takes all 9,716 as denominator. Retuning selects on validation.
+Contrasts include 1-, 3- and 6-bin changes against past observations.
+None of these experiments independently establishes a causal metric.}
+\fin
+
+\subsection{Counting early alarms and propagation}
+On 735 RCAEval injection records we held out each application
+in turn. Reference 180 s, stop at the first alarm and allow 120 s
+after injection. Adding peer information to multi-window signals
+gave 194 early alarms, 347 timely and 194 late or silent records.
+The injected service ranked first on 318 of 347 timely alarms,
+or 43.27\% of all records. Without peers the count was 304.
+
+On 1,422 Train Ticket recordings from the extended artifact of
+\href{https://doi.org/10.1145/3797100}{Fang et al.}, adding local
+waiting times, linked duration contrasts and error disagreements
+improved first-service yield from 45.64 to 51.41\% on held-out
+fault types. Equal weighting of types reduced the gain to about
+2.2 points. Neither archive supplies timed counterfactual edits.
+\source{\path{docs/protocol.md}, \path{docs/propagation.md}, \path{results/legacy.json},
+\path{results/amtrace.json}, \path{results/rcaeval.json} and \path{results/propagation/}.}
+
+\pg{Can the owner settle the deadlines first?}
+An owner who chooses the required stages before collecting any votes
+can pay for just one question. To estimate that benefit, treat each
+choice in turn as the \emph{only} one asked. Start at the original
+first alarm. Choose the first pilot-eligible action for that choice,
+including changes outside the all-stage nomination. A singleton gets
+26 fresh inputs, a pair 13. Require 18 or ten votes, respectively.
+Retain all output checks. A release can contribute answers even if
+it offered no all-stage repair. These separate trials do not provide
+a simultaneous guarantee.
+
+\panel{owners}{Share of choices with an answer supported on assessment.
+For each number $b$ of waived deadlines the denominator is
+$n\binom{|D|}{b}$, including trials lost at the alarm. Left and middle use
+the same vertical scale. The right panel extends to zero. The original
+procedure can answer just the all-stage question when the complete
+rule fails. Pilot order (S40) also allows partial reports.}
+
+\key{How much does deferral cost?}
+On Discovery the all-stage choice gave 187 supported answers
+under both the original rule and known requirements. At the other
+seven choices, keeping the question open lost 348 supported answers
+and gained two. An owner who asked for just the job got a supported
+answer in 234 of 336 trials when asking in advance. The corresponding
+counts were 158 with complete rules and 194 using pilot order.
+Having exactly the same total budget need not mean that two singleton
+decisions use the same inputs. One can be tested on its own and
+the other as part of a proposed pair.
+
+\key{Can a smaller number of waivers help?}
+Insert intermediate levels between the anchor and the complete
+report. At level $b$, require every choice waiving at most $b$
+deadlines. Keep the original pilot and error test. A label needs
+to pass only when its maximal set is eligible. A shortfall of misses
+within the level is equivalent to an uncovered intersection of
+$n-k+1$ non-miss masks eligible at the same level. The intersection
+contains the witness and so can only need fewer waivers. The same
+argument permits preassigned positive waiver weights.
+
+Across the 2,264 trials in S40, 109 had a confirmed all-stage choice
+without a complete report. \emph{Every one} failed at the first
+additional level. In 62, a smaller repair did not supply enough misses.
+In 47, a proposed singleton did not supply enough hits. Thus even a
+team willing to waive just one unknown deadline could get no
+additional assurance from this change to the procedure.
+\source{\path{docs/waivers.md}, \path{kernsight/waivers.py},
+\path{results/waivers/} and \path{results/ordering/}.}
+
+\pg{Testing a useful part of the rule}
+\key{New exploratory procedure.}
+After observing the zero gain in S39 we tried a different question.
+Which \emph{specific} choices can the same trial cover? Keep the
+original pilot rule if one exists. Test its all-stage choice first.
+Order remaining choices by the smallest pilot vote count across
+their obligations, then by the largest numerical radius retaining
+two votes per obligation. Put larger scores first, with inseparable
+ties. Confirm the groups in order at the nominal thresholds until
+the first failure. Only a complete report can proceed to numerical
+radii. Original decisions survive by construction.
+
+Only if the all-stage \emph{pilot} finds no action, try nominating
+for the job alone, using the same three inputs. Test this choice
+first and keep this action for choices it passed in the pilot.
+Use the same order for them. Never change proposals after a failed
+confirmation. Conditional on selection the first false group is
+fixed and reporting it requires a specific false obligation to pass.
+The paper's argument therefore still applies to one such list.
+
+\tab{4pt}
+\captionof{table}{Individual choices with / without assessment support.
+A deployment contributes eight opportunities, or 64 in Sakila.
+Nominal comparisons on dense tables.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Series & Known first & Original & Pilot order & Score first & Holm\\
+\midrule
+Discovery &1,634/22 &1,288/15 &1,442/19 &1,504/20 &1,458/10\\
+Repeat &1,818/26 &1,477/16 &1,613/16 &1,698/16 &1,658/2\\
+One call &1,538/22 &1,261/10 &1,395/10 &1,450/10 &1,394/8\\
+Sakila &10,106/356 &2,474/24 &6,754/146 &7,754/192 &7,366/74\\
+DuckDB &78/11 &20/1 &46/3 &64/0 &47/2\\
+Linked photos &588/10 &525/8 &568/8 &568/8 &566/8\\
+Separate photos &562/4 &474/4 &517/4 &536/4 &538/0\\
+\bottomrule
+\end{tabular*}\fin
+
+\key{Priorities.}
+Score first removes the first-choice priority. Holm applies step-down
+correction across the frozen choices to the largest binomial tail per
+choice (one for a veto). On Discovery they preserved 181 and 164
+supported all-stage decisions compared with 187 for pilot order.
+Holm preserved 138 supported complete reports versus 156. Ascending
+mask order after the first choice gave 1,401 supported and 17
+unsupported individual answers. No result permits trying several
+orders on the same fresh data and selecting the one with most answers.
+
+\key{Costs.}
+On Discovery, 92 of the 154 extra supported answers used the original
+nomination. The other 62 cost 1,040 more executions. In Sakila 4,217
+of 4,280 gains came from the 526 job-only nominations. Calls rose
+from 24,529 to 51,881. Among 491 Sakila trials returning a list, 472
+had support for every offered answer. Only 37 had support for all
+64 choices. These additional partial answers help if an owner can
+work with incomplete coverage.
+\source{\path{docs/ordering.md}, \path{kernsight/ordering.py},
+\path{scripts/ordering_study.py} and \path{results/ordering/}.}
+
+\pg{Can a short window corroborate a triaged alert?}
+The \href{https://doi.org/10.5281/zenodo.5138516}{MongoDB performance
+dataset} records changes already selected for possible review. Of
+15,796 labeled candidates we could link 8,079 to positive throughput
+or latency series with 24 results before the change and 12 starting
+at it. These cover 929 revisions. Each entry represents one alert
+on a measurement, not necessarily one code fault. The original
+operators could inspect a longer history and other evidence.
+
+\key{Retrospective comparison.} Give BIPeC and Otava an entire
+36-point window without marking the candidate. Count a returned
+change in either direction within two observations. For the job
+rule use the start of a run of two highs, also checking reciprocals.
+Keep the first 16 for reference. Try floors of 25\% and 5\%.
+For the final three rows give the method the candidate position.
+Compare medians of the nearest 12 points on each side at the two
+cutoffs and use the two-sided asymptotic rank sum at 0.05 with
+tie and continuity corrections. This is a filter on selected data.
+
+\panel{mongo}{Compute rates within each label and revision before
+averaging over revisions. Balanced accuracy is one half plus half
+the difference in rates. Drop 5 removes the five most frequent
+revisions. TP and FP count confirmed and dismissed alerts passing
+the filter. Panel (b) gives balanced accuracy for two history lengths.}
+
+\key{Aggregation.} Only 113 revisions have a confirmation. Of
+these, 66 also include dismissals. BIPeC passes fewer alerts
+of both classes than Otava. Their balanced scores are close.
+Exact matches are impossible at position 24 on the five-point
+PELT grid. All 2,140 matches are at 25. The last 400-point
+chunk of the longer series starts at 12. All 447 matches are
+at 402, two observations late.
+
+\key{First decision.} On the 3,977 reported drops in rate or
+rises in latency we instead replay cost increases from prefix
+17 onward. BIPeC, Otava and two highs at 25\% and 5\% fire
+early 0, 715, 95 and 269 times. They fire within the final
+12 observations 1,035, 2,961, 1,260 and 2,065 times. Respective
+median lags there are 10, 0, 1 and 1. The lower floor favors
+agreement with triage. There are no repair outcomes.
+
+\source{\path{docs/mongo.md}, \path{results/mongo/} and
+\path{scripts/mongo_study.py}. Other summaries include exact splits,
+revision-level votes and field and project strata.}
+
+\pg{How much is due to assignment order?}
+\key{A finite contrast.} In the physical image experiment, swapping two
+periods may change which method confirms its rule, even when both
+methods chose identical edits. Hold their unordered positions and
+all other assignments fixed. Let $d_i$ be Rule's binary support
+less its comparator's on release $i$, and $d'_i$ the difference
+in the opposite order, still subtracting the same method. Neither
+is forced to equal the other. Set both to zero for 55 releases
+that reached no proposal. In the two grouping experiments subtract
+agreement with a dedicated run at one request per visit from
+agreement at eight. The reference result can also depend on order.
+
+For $N$ trials estimate $\theta=\sum_i(d_i+d'_i)/(2N)$ by
+$\sum_i d_i/N$. Each randomized order is a fair coin. We require
+that swapping in one trial does not affect any other trial.
+Thermal or contention effects persisting between trials threaten
+this assumption. Within a trial we allow carryover to later periods,
+including assessment. The contrast concerns these assignments on
+these jobs. It cannot estimate the effect in a new project.
+
+\subsection{Enumerating the unobserved orders}
+Invert tests on possible tables following
+\href{https://arxiv.org/abs/2305.09906}{Aronow et al., Sec.~1},
+using the two orders instead of complete randomization across jobs.
+For a completion put $R=\sum_i(d_i-d'_i)$. Let $a,b$ count
+absolute differences of two and one, respectively. On rerandomizing,
+$R$ has the distribution of a sum of $a$ fair signs times two
+and $b$ more fair signs. The count at $2j-2a-b$ is the coefficient
+of $x^j$ in $(1+x^2)^a(1+x)^b$. Keep the table if the two-sided
+inclusive tail at $|R|$ exceeds $\alpha$. Report the span of
+$(2\sum_i d_i-R)/(2N)$ among surviving tables. Noncoverage requires
+rejection of the true table, with probability at most $\alpha$.
+
+Let $w,l,z$ be observed wins, losses and ties among randomized
+trials. Of $a$ reversals let $u$ be wins. Put $r=\min(z,b)$ and
+$c=b-r$. We may assign $r$ unit changes to ties since an unused tie
+can always take a unit change of either sign from a non-tie. Among
+the $c$ others let $v$ be wins. For fixed $a,b,u$, all residuals
+in steps of two between the following bounds are attainable by
+varying $v$ and the number $t$ of ties contributing $+1$.
+\[
+ R=4u+2(v+t)-2a-b,\quad
+ \max(0,c-l+a-u)\le v\le\min(c,w-u),\quad 0\le t\le r.
+\]
+Intersect with the acceptance region and repeat for all feasible
+$a,b,u$. This follow-up uses known outcomes. The five individual 99\%
+intervals give at least 95\% simultaneous coverage by the union bound.
+In Chinook the 95\% interval includes zero despite the sharp-null
+test result. Opposing effects can cancel.
+
+\source{\path{docs/assignment.md}, \path{kernsight/assignment.py}
+and \path{results/assignment/study.json}. Tests enumerate small tables.}
+
+\pg{A forward patch for the PROJ test suite}
+In \href{https://github.com/OSGeo/PROJ/issues/3629}{PROJ issue 3629}
+a SQLite update slowed the upstream C++ tests. We split the fixed
+SQL definitions at commit \texttt{d76b48e} by view, A for
+coordinate operations, B for their union with conversions,
+C for coordinate reference systems and D for the object catalog.
+We knew this patch before designing the test. All four views
+returned the same sorted records with column names and storage
+types under all 16 combinations and four SQLite releases.
+Declared affinities can change behavior on other queries.
+
+\panel{proj}{Five test groups, one CPU. (a) Median and interquartile range
+over 20 blocks. Hit counts include the required 20\% saving and
+total limit. The last column adds five group limits. Shading marks at least 11
+votes. (b) Launches in time order. (c) Median of five paired ratios
+in separate blocks. The dashed line is parity.}
+
+\key{Alarms and edits.} With identical data, run 23 launches on
+3.40.0 and 12 on 3.41.0. Total time rose from 21.4 to 53.1 seconds.
+Both alarms fired on the second affected run. Counts of sources
+losing indexed searches in keyed probes, excluding losses in
+dependencies, were 4, 1, 4 and 9. Keep D, A and C.
+The pilot proposed AC, allowing A in eight deadline sets.
+AC missed only on the operation group. It fell one vote short
+in confirmation. In assessment, A alone had only nine job
+hits. AB was unavailable to the pilot. It passed every job-only
+test but never met all five deadlines.
+
+\key{Portability.} Holding the upstream suite fixed, the large benefit
+of all four edits was specific to 3.41.0 and 3.41.2. On both 3.40.0
+and 3.42.0 the median paired saving was under 3\%. The planner
+version matters even when the application is identical.
+
+\key{Cost.} All 470 measured launches passed 1,234 tests each.
+Pilot and confirmation consumed 73 launches (2,978 seconds).
+Assessment required 320 (12,828 seconds). Before timing,
+seven tests failed with TIFF disabled. We enabled TIFF throughout,
+retaining every test. This is one application and one upgrade.
+
+\source{\path{docs/proj.md}, \path{results/proj/} and
+\path{scripts/proj_study.py}. Physical time can differ from the
+sum of GoogleTest suite times used here.}
+
+\end{document}

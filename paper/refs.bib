@@ -1,3 +1,9 @@
+@IEEEtranBSTCTL{authorlist,
+  CTLuse_forced_etal = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal = "3"
+}
+
 @inproceedings{howfar,
   author = {Pham, Luan and Ha, Huong and Zhang, Hongyu},
   title = {{Root Cause Analysis for Microservice System based on Causal Inference: How Far Are We?}},
@@ -62,7 +68,7 @@
 }
 
 @inproceedings{hunter,
-  author = {Fleming, Matt and Kolaczkowski, Piotr and Kumar, Ishita and others},
+  author = {Fleming, Matt and Kolaczkowski, Piotr and Kumar, Ishita and Das, Shaunak and McCarthy, Sean and Pattabhiraman, Pushkala and Ingo, Henrik},
   title = {{Hunter: Using Change Point Detection to Hunt for Performance Regressions}},
   booktitle = {Proc. ICPE},
   year = {2023},
@@ -231,7 +237,7 @@
 }
 
 @inproceedings{sweperf,
-  author = {He, Xinyi and Liu, Qian and Du, Mingzhe and others},
+  author = {He, Xinyi and Liu, Qian and Du, Mingzhe and Yan, Lin and Fan, Zhijie and Huang, Yiming and Zheng, Yin and Yuan, Zejian and Ma, Zejun},
   title = {{{SWE}-Perf: Can Language Models Optimize Code Performance on Real-World Repositories?}},
   booktitle = {Proc. ICML},
   year = {2026},
@@ -321,7 +327,7 @@
 }
 
 @inproceedings{duet,
-  author = {Bulej, Lubomir and Horky, Vojtech and Tuma, Petr},
+  author = {Bulej, Lubomir and Horky, Vojtech and T{\r u}ma, Petr},
   title = {{Initial Experiments with Duet Benchmarking: Performance Testing Interference in the Cloud}},
   booktitle = {Proc. MASCOTS},
   year = {2019}, pages = {249--255}, doi = {10.1109/mascots.2019.00035}
@@ -400,7 +406,7 @@
 }
 
 @inproceedings{peacerepair,
-  author = {Ren, Xiaoxue and Wan, Jun and Peng, Yun and others},
+  author = {Ren, Xiaoxue and Wan, Jun and Peng, Yun and Liu, Zhongxin and Liang, Ming and Chen, Dajun and Jiang, Wei and Li, Yong},
   title = {{PEACE: Towards Efficient Project-Level Efficiency Optimization via Hybrid Code Editing}},
   booktitle = {Proc. ASE},
   year = {2025},
@@ -436,7 +442,7 @@
 }
 
 @inproceedings{inferr,
-  author = {Liao, Lizhi and Eismann, Simon and Li, Heng and others},
+  author = {Liao, Lizhi and Eismann, Simon and Li, Heng and Bezemer, Cor-Paul and Costa, Diego Elias and van Hoorn, Andr{\'e} and Shang, Weiyi},
   title = {{Early Detection of Performance Regressions by Bridging Local Performance Data and Architectural Models}},
   booktitle = {Proc. ICSE},
   year = {2025},
@@ -454,7 +460,7 @@
 }
 
 @inproceedings{fbdetect,
-  author = {Yoon, Dong Young and Wang, Yang and Yu, Miao and others},
+  author = {Yoon, Dong Young and Wang, Yang and Yu, Miao and Huang, Elvis and Jones, Juan Ignacio and Kukkadapu, Abhinay and Kocas, Osman and Wiepert, Jonathan and Goenka, Kapil and Chen, Sherry and Lin, Yanjun and Huang, Zhihui and Kong, Jocelyn and Chow, Michael and Tang, Chunqiang},
   title = {{FBDetect: Catching Tiny Performance Regressions at Hyperscale through In-Production Monitoring}},
   booktitle = {Proc. SOSP},
   year = {2024},
@@ -463,7 +469,7 @@
 }
 
 @inproceedings{duetfull,
-  author = {Bulej, Lubom{\'i}r and Hork{\'y}, Vojt{\v e}ch and Tuma, Petr and Farquet, Fran{\c c}ois and Prokopec, Aleksandar},
+  author = {Bulej, Lubom{\'i}r and Hork{\'y}, Vojt{\v e}ch and T{\r u}ma, Petr and Farquet, Fran{\c c}ois and Prokopec, Aleksandar},
   title = {{Duet Benchmarking: Improving Measurement Accuracy in the Cloud}},
   booktitle = {Proc. ICPE},
   year = {2020},
@@ -481,7 +487,7 @@
 }
 
 @inproceedings{reme,
-  author = {Zhang, Lingzhe and Zhai, Yunpeng and Jia, Tong and others},
+  author = {Zhang, Lingzhe and Zhai, Yunpeng and Jia, Tong and He, Minghua and Duan, Chiming and Liu, Zhaoyang and Ding, Bolin and Li, Ying},
   title = {{E2E-REME: Towards End-to-End Microservices Auto-Remediation via Experience-Simulation Reinforcement Fine-Tuning}},
   booktitle = {Proc. FSE Companion},
   year = {2026},
@@ -796,4 +802,137 @@
   title = {Adjusting the health and overall duration tests in {k6}},
   year = {2026},
   howpublished = {\url{https://github.com/sishui198/ETAP-AI-WORK-/commit/cff5df627382db2971f5435528ebc0c3e42257fc}}
+}
+@misc{drop20,
+  author = {{Loki Mode contributors}},
+  title = {Remove a step timeout tighter than the job limit},
+  howpublished = {Change a6b98c1 in tier-a.yml},
+  year = {2026},
+  url = {https://github.com/asklokesh/loki-mode/commit/a6b98c12e43ab25c29518f361232e40a83ca23c4}
+}
+@misc{add30,
+  author = {{pdn-soundmodem contributors}},
+  title = {Set a step limit for the release test},
+  howpublished = {Change 808f72c in release.yml},
+  year = {2026},
+  url = {https://github.com/packet-net/pdn-soundmodem/commit/808f72c4ab059c126902210a6d2363dae77635ba}
+}
+@inproceedings{borders,
+  author = {Mohamed-Bachir Belaid and Christian Bessiere and Nadjib Lazaar},
+  title = {Constraint programming for mining borders of frequent itemsets},
+  booktitle = {Proc. IJCAI},
+  pages = {1064--1070},
+  year = {2019},
+  doi = {10.24963/ijcai.2019/149}
+}
+@inproceedings{bsds,
+  author = {David Martin and Charless Fowlkes and Doron Tal and Jitendra Malik},
+  title = {A database of human segmented natural images and its application to evaluating segmentation algorithms and measuring ecological statistics},
+  booktitle = {Proc. ICCV},
+  volume = {2},
+  pages = {416--423},
+  year = {2001},
+  doi = {10.1109/ICCV.2001.937655}
+}
+@misc{projissue,
+  author={{PROJ contributors}},
+  title={{SQLite} planner regression in the {PROJ} test suite},
+  howpublished={Issue 3629 and patch d76b48e},
+  year={2023},
+  url={https://github.com/OSGeo/PROJ/issues/3629}
+}
+@misc{pathissue,
+  author={{pytest contributors}},
+  title={Slowdown after a change to configuration lookup},
+  howpublished={Issue 9478, change 614f539 and pull requests 9484 and 9532},
+  url={https://github.com/pytest-dev/pytest/issues/9478}
+}
+@misc{timeoutdoc,
+  author={{GitHub}},
+  title={Workflow syntax for {GitHub Actions}},
+  howpublished={Job and step timeout settings},
+  url={https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax}
+}
+@article{bsds500,
+ author={P. Arbel{\'a}ez and M. Maire and C. Fowlkes and J. Malik},
+ title={Contour Detection and Hierarchical Image Segmentation},
+ journal={IEEE Trans. Pattern Anal. Mach. Intell.},
+ year={2011}, volume={33}, number={5}, pages={898--916},
+ doi={10.1109/TPAMI.2010.161}
+}
+
+@inproceedings{looprepair,
+ author={Omar I. Al-Bataineh},
+ title={A formal treatment of performance bugs},
+ booktitle={Proc. ASE},year={2024},pages={2220--2224},doi={10.1145/3691620.3695288}
+}
+
+@inproceedings{riocpd,
+ author={Chengyuan Deng and Zhengzhang Chen and Xujiang Zhao and Haoyu Wang and Junxiang Wang and Jie Gao and Haifeng Chen},
+ title={Correlation-aware online change point detection},
+ booktitle={Proc. CIKM},year={2025},pages={520--530},doi={10.1145/3746252.3761021}
+}
+
+@inproceedings{bipec,
+ author={Zhan Lyu and Thomas Bach and Yong Li and Nguyen Minh Le and Lars Hoemke},
+ title={{BIPeC}: A combined change-point analyzer to identify performance regressions in large-scale database systems},
+ booktitle={Proc. ICSME},year={2024},pages={808--819},doi={10.1109/ICSME58944.2024.00084}
+}
+
+@inproceedings{workflowhistory,
+ author={Guillaume Cardoen and Tom Mens and Alexandre Decan},
+ title={A dataset of {GitHub Actions} workflow histories},
+ booktitle={Proc. MSR},year={2024},pages={677--681},doi={10.1145/3643991.3644867}
+}
+
+@article{workflowchanges,
+ author={Pooya {Rostami Mazrae} and Alexandre Decan and Tom Mens and Mairieli Wessel},
+ title={An empirical study of the evolution of {GitHub Actions} workflows},
+ journal={J. Syst. Softw.},volume={236},pages={112824},year={2026},doi={10.1016/j.jss.2026.112824}
+}
+
+@inproceedings{gharuns,
+ author={Bardsiri, Aref Talebzadeh and Tom Mens and Alexandre Decan},
+ title={{GHARuns}: A large dataset of {GitHub Actions} workflow execution metadata},
+ booktitle={Proc. ICSME},year={2026},pages={897--901},doi={10.1109/ICSME67971.2026.00100}
+}
+
+@inproceedings{scalpel,
+ author={Jinze Si and Xiaoqian Ma and Mingyu Wu and Haibo Chen},
+ title={Understanding and detecting performance regressions in modern open-source server applications},
+ booktitle={Proc. ATC},year={2026},pages={1862--1877},doi={10.1145/3828523.3857106}
+}
+
+@article{moptime,
+ author={Nils Japke and Martin Grambow and Christoph Laaber and David Bermbach},
+ title={{$\mu$OpTime}: Statically reducing the execution time of microbenchmark suites using stability metrics},
+ journal={ACM Trans. Softw. Eng. Methodol.},year={2025},volume={34},number={8},pages={1--26},doi={10.1145/3715322}
+}
+
+@inproceedings{smelly,
+  author = {{Di Meglio}, Sergio and Pontillo, Valeria and Starace, Luigi Libero Lucio and Martins, Luana and {Di Nucci}, Dario and Palomba, Fabio},
+  title = {Smelly bad practices in performance system tests: Detection, prevalence, and lifetime},
+  booktitle = {Proc. IEEE Int. Conf. Software Maintenance and Evolution (ICSME)},
+  pages = {133--144},
+  year = {2026},
+  doi = {10.1109/ICSME67971.2026.00021}
+}
+
+@inproceedings{daly,
+  author = {David Daly},
+  title = {Creating a Virtuous Cycle in Performance Testing at {MongoDB}},
+  booktitle = {Proc. ICPE},
+  pages = {33--41},
+  year = {2021},
+  doi = {10.1145/3427921.3450234}
+}
+
+@article{randci,
+  author = {Aronow, P. M. and Chang, Haoge and Lopatto, Patrick},
+  title = {Fast computation of exact confidence intervals for randomized experiments with binary outcomes},
+  journal = {J. Econometrics},
+  volume = {251},
+  pages = {106056},
+  year = {2025},
+  doi = {10.1016/j.jeconom.2025.106056}
 }
