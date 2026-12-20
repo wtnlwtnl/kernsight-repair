@@ -135,3 +135,56 @@ OS variation and temporal correlation limit distributional claims.
 This is **one** historical application episode, regardless of how
 many launches it requires.
 
+
+## Preflight amendment before the first measured block
+
+The first unmodified **reference warmup** failed. The initial build
+disabled optional TIFF support, and upstream tests unconditionally
+use TIFF grids. Six GridTest cases could not create a grid and
+one C API test for a TIFF filename threw on a null pointer.
+[The seven names](../results/proj/preflight.json) remain in the
+record. A total of 1,227 of 1,234 tests passed. No measured launch
+was recorded and no affected-release test invocation had run.
+At this point we had the source, plans, diagnostic ordering and
+all engine row checks. All 64 combinations of release and schema
+matched all four reference view outputs.
+
+Reconfigure the same sources with **TIFF enabled** for every
+invocation and check its library digest along with libproj and
+libsqlite3. No test filter, no source patch and no change to
+thresholds. Keep the entire existing schema and plan panel, verified
+by digest. Repeat warmup and require every upstream test to pass.
+On the measurement host, Debian 13 on x86-64, the installed runtime
+was libtiff6 4.7.0-3+deb13u3. We unpacked the
+[matching development headers](https://deb.debian.org/debian/pool/main/t/tiff/libtiff-dev_4.7.0-3+deb13u3_amd64.deb)
+locally. The package SHA-256 is
+06b5847f751423fa8dfe1a05dca9bdf1e6deb51fee254c5d2407ed4e32bb0a17.
+
+### Rebuild and remeasure
+
+The archived replay only needs the research dependencies. To run
+new measurements, first review the pinned historical software.
+Use an isolated Linux environment with Python 3.12, a GCC toolchain,
+CMake 3.31.6, Ninja, a dynamic libtiff with headers and a system
+Python (here 3.13.5) dynamically linked to libsqlite3. Use the
+optional --tiff-include and --tiff-library arguments for nonstandard
+locations. All variants are built under the local root. Select
+one available CPU number for collection. The build needs no
+system-wide installation.
+
+~~~bash
+python scripts/proj_build.py
+python scripts/proj_runtime.py
+taskset -c 0 python scripts/proj_trial.py
+python scripts/proj_study.py
+~~~
+
+Use --offline on the build with already downloaded, checksum-matching
+archives. The runtime builds each binding from a separate copy
+of the same upstream database. It replaces only the four named view
+definitions, checks the SQL, then compares the unordered multisets
+of full records as hashes, retaining storage types and column order.
+SQLite text is in UTF-8 and reals use binary64 encoding. Review
+hashes and the linked libraries before resuming interrupted
+measurements with --resume on the trial command.
+

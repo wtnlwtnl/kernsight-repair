@@ -73,7 +73,7 @@ def unpack(root):
             f.extractall(root)
 
 
-def build(root, jobs):
+def build(root, jobs, tiff_include=None, tiff_library=None):
     def run(*cmd):
         subprocess.run([str(c) for c in cmd], cwd=root, check=True)
 
@@ -126,7 +126,9 @@ def build(root, jobs):
         "-B",
         "build",
         *flags,
-        "-DENABLE_TIFF=OFF",
+        "-DENABLE_TIFF=ON",
+        *([f"-DTIFF_INCLUDE_DIR={tiff_include.resolve()}"] if tiff_include else []),
+        *([f"-DTIFF_LIBRARY_RELEASE={tiff_library.absolute()}"] if tiff_library else []),
         "-DENABLE_CURL=OFF",
         "-DBUILD_APPS=OFF",
         "-DBUILD_TESTING=ON",
@@ -146,10 +148,12 @@ if __name__ == "__main__":
     cli.add_argument("--root", type=Path, default=Path("runs/proj-env"))
     cli.add_argument("--jobs", type=int, default=1)
     cli.add_argument("--offline", action="store_true")
+    cli.add_argument("--tiff-include", type=Path, help="Optional path to TIFF headers")
+    cli.add_argument("--tiff-library", type=Path, help="Optional path to libtiff.so")
     args = cli.parse_args()
     if args.jobs < 1 or args.jobs > len(os.sched_getaffinity(0)):
         cli.error("Choose a positive number of workers within the assigned CPUs")
     args.root.mkdir(parents=True, exist_ok=True)
     inputs(args.root, not args.offline)
     unpack(args.root)
-    build(args.root.resolve(), args.jobs)
+    build(args.root.resolve(), args.jobs, args.tiff_include, args.tiff_library)

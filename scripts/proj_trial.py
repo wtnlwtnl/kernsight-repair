@@ -226,6 +226,7 @@ def read(out):
         or set(meta["links"]) != set(rt.build.ENGINES)
         or any(r["libsqlite3.so"] != guard["libraries"][v] for v, r in meta["links"].items())
         or len({r["libproj.so"] for r in meta["links"].values()}) != 1
+        or len({r["libtiff.so"] for r in meta["links"].values()}) != 1
     ):
         raise ValueError("Changed runtime, sources or test population")
     with gzip.open(out / ARCHIVE, "rt") as f:

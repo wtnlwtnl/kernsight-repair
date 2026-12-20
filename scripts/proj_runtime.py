@@ -143,13 +143,14 @@ def linkage(root):
         data = subprocess.check_output(["ldd", binary(root)], text=True, env=env(root, v, 0))
         linked = {
             key: Path(line.split("=>")[1].split()[0]).resolve()
-            for key in ("libsqlite3.so", "libproj.so")
+            for key in ("libsqlite3.so", "libproj.so", "libtiff.so")
             for line in data.splitlines()
             if line.strip().startswith(key) and "=>" in line
         }
         if (
             linked.get("libsqlite3.so") != root / f"sqlite-amalgamation-{v}/libsqlite3.so"
             or linked.get("libproj.so", root).parent != root / "build/lib"
+            or "libtiff.so" not in linked
         ):
             raise RuntimeError("Incorrect linkage")
         release[v] = {k: build.digest(path) for k, path in linked.items()}
