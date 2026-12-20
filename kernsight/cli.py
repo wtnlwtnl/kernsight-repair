@@ -74,6 +74,9 @@ def main(argv=None):
     )
     p.add_argument("--protect", default="all", help="all, none, or the protected stage letters")
     p.add_argument("--radius-bp", type=int, default=0, help="Common tolerance in basis points")
+    p.add_argument(
+        "--explain", action="store_true", help="Identify sufficient deadlines and minimal waivers"
+    )
     p = commands.add_parser("range", help="review an alarm and request the next matched executions")
     p.add_argument("--history", type=Path, required=True)
     p.add_argument("--slots", type=int, choices=(2, 3), default=3)
@@ -175,6 +178,11 @@ def main(argv=None):
     replay.add_argument("source", type=Path)
     for sub in (p, replay):
         sub.add_argument(
+            "--explain",
+            action="store_true",
+            help="Identify sufficient deadlines and minimal waivers",
+        )
+        sub.add_argument(
             "--protect",
             nargs="+",
             default=["all"],
@@ -239,6 +247,10 @@ def main(argv=None):
                     "replayed": True,
                     "executed": False,
                 }
+            if args.explain:
+                from . import explain
+
+                summary["explanation"] = explain.receipt(data, goals, radius_bp=args.radius_bp)
             print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
         except (OSError, ValueError, TypeError) as exc:
             parser.error(str(exc))
@@ -262,6 +274,7 @@ def main(argv=None):
                     checks=args.checks,
                     pin=args.pin,
                     protect=args.protect,
+                    explain=args.explain,
                     radius_bp=args.radius_bp,
                 )
             else:

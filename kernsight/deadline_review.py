@@ -67,7 +67,9 @@ def certificate(panel, k, level):
     return mapping
 
 
-def review(history, *, d=3, blocks=None, checks=None, pin=None, protect="all", radius_bp=0):
+def review(
+    history, *, d=3, blocks=None, checks=None, pin=None, protect="all", radius_bp=0, explain=False
+):
     """Do not return a recommendation without all checks. No operation changes software."""
     if type(radius_bp) is not int or not 0 <= radius_bp <= ranges.GAIN:
         raise ValueError("Request a symmetric radius between 0 and 2000 basis points")
@@ -160,6 +162,12 @@ def review(history, *, d=3, blocks=None, checks=None, pin=None, protect="all", r
     )
     action = decision.recommend(selected, radius_bp)
     report["review_candidate"] = io.ARMS[action] if action else None
+    if explain:
+        from .explain import explain as describe
+
+        report["explanation"] = describe(
+            decision, selected, stages=io.LABELS[:d], edits=io.LABELS[:d], radius_bp=radius_bp
+        )
     if not flags[fixed.rule.default]:
         report["status"] = "behavior_loss"
     elif timing.level != decision.level:
