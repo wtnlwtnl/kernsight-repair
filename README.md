@@ -20,6 +20,11 @@ python -I -S kernsight-lab.zip receipt local.json --protect all
 `--detector paired` 会随机安排每一对新旧版本的执行顺序。
 它[按首次报警的时间决定需要多少确认票](docs/shadow.md)。额外的监控会增加开销，短暂的变化可能漏报。
 
+若担心前一次执行影响后一次，可以去掉 `--prune`，加 `--detector serial`。
+这个[顺序随机试验](docs/serial.md)在确认时逐个请求抽签决定版本顺序。
+它的结论只针对实验中实际经过的状态。运行
+`python -I -S kernsight-lab.zip sample --serial`，可复核一例双索引足够快、仍然拒绝推荐的真实记录。
+
 ## 按图查数
 
 下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、15 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。

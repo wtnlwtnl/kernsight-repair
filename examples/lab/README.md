@@ -87,3 +87,30 @@ assignment must leave the joint distribution of physical slot
 times unchanged given prior history. Confirmation still needs
 independent identically distributed rows. Intermittent changes
 can be missed. Replaying the receipt uses the saved order.
+
+## 测量顺序会改变结果时
+
+~~~sh
+python -I -S kernsight-lab.zip sample --serial
+python -I -S kernsight-lab.zip lab --detector serial --save serial.json --protect returns
+python -I -S kernsight-lab.zip receipt serial.json --opposite --protect none
+~~~
+
+首条复核一次真实的拒绝。第 32 个请求已经报警，试跑提出两个索引一起建。
+3 个必要条件中最弱的只有 4 票，需要 11 票。即便所有受测输出都一致，
+也不能排除少建一个索引已经足够。记录的 64 次执行包括 12 次试跑和
+52 次确认，监测的 48 次另计。计数不含建库、索引准备或额外行为检查。
+
+第二条重新做一次实验。先用 16 次旧版本运行确定参考值，此后最多 24 次
+把新旧版本以随机顺序各跑一遍。连续 8 次异常，或 11 次里有 10 次异常才报警。
+确认时同一请求上的所有版本共用一次随机选择，按预定顺序或完全倒序运行。
+不兼容提前跳过、部分回答、改变数值范围或事后重排请求。
+
+第三条只读取第二条的文件。默认询问的是，在确认实验实际经过的每个状态，
+把两种可能顺序的票合在一起，是否每个条件都能得到严格多数。
+加 --opposite 还要求只看每次未执行的另一种顺序也能得到严格多数。
+实际只能观测其中一种，因而这里的结论有出错风险。它不预测重新跑一轮或未来的流量。
+上界依赖变更前相同代码的两次执行不受标签分配影响，确认前的随机位独立，
+每次当前随机选择不会提前影响状态。重复运行再挑结果会破坏保证。
+文件可以重算决定，无法证明随机位的来源或计时的真实性。
+

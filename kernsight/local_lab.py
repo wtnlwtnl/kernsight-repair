@@ -12,9 +12,9 @@ def register(commands, *, bundled=False):
     p.add_argument("--seed", type=int, default=4409)
     p.add_argument(
         "--detector",
-        choices=("two", "three", "rank", "paired"),
+        choices=("two", "three", "rank", "paired", "serial"),
         default="two",
-        help="Two/three highs, a short rank test, or matched old/live tests (paired)",
+        help="Two/three highs, a rank test or paired observations (serial adds random reversals)",
     )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
@@ -35,11 +35,20 @@ def register(commands, *, bundled=False):
     )
     clients = [p, replay]
     if bundled:
-        sample = commands.add_parser("sample", help="Inspect one of the two included records")
-        sample.add_argument("--ordered", action="store_true", help="Use the ordered record")
+        sample = commands.add_parser("sample", help="Inspect a bundled record")
+        sample_set = sample.add_mutually_exclusive_group()
+        sample_set.add_argument("--ordered", action="store_true", help="Use the ordered record")
+        sample_set.add_argument(
+            "--serial", action="store_true", help="Use the reversal trial that abstained"
+        )
         sample.set_defaults(pairing=False)
         clients.append(sample)
     for sub in clients:
+        sub.add_argument(
+            "--opposite",
+            action="store_true",
+            help="Serial mode only. Also require a majority on the unobserved orders",
+        )
         sub.add_argument(
             "--explain",
             action="store_true",
@@ -69,7 +78,13 @@ def execute(args, parser):
             if args.task == "sample":
                 from importlib.resources import files
 
-                name = "ordered.json" if args.ordered else "receipt.json"
+                name = (
+                    "serial.json"
+                    if args.serial
+                    else "ordered.json"
+                    if args.ordered
+                    else "receipt.json"
+                )
                 source = files("kernsight").joinpath(name)
             else:
                 source = args.source
@@ -97,6 +112,7 @@ def execute(args, parser):
                 prune=args.prune,
                 ordered=args.ordered,
                 detector=args.detector,
+                opposite=args.opposite,
                 radius_bp=args.radius_bp,
             )
             if args.save:
@@ -105,13 +121,17 @@ def execute(args, parser):
                     json.dump(data, f, indent=2, ensure_ascii=False, allow_nan=False)
                     f.write("\n")
         elif args.pairing:
+            if args.opposite:
+                raise ValueError("Cannot combine pairing diagnostics and reversal claims")
             from . import pairing
 
             summary = pairing.receipt(data, goals, radius_bp=args.radius_bp, explain=args.explain)
             print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
             return
         else:
-            chosen = experiment.recommend(data, goals, radius_bp=args.radius_bp)
+            chosen = experiment.recommend(
+                data, goals, radius_bp=args.radius_bp, opposite=args.opposite
+            )
             summary = {
                 "status": data["status"],
                 "decision_executions": data["observed"],
@@ -132,10 +152,17 @@ def execute(args, parser):
         if data.get("sequence"):
             summary["job_only_fallback"] = data["sequence"]["job_only_fallback"]
             summary["covered_stage_sets"] = data["sequence"]["covered"]
+        if data["schema"] == experiment.SERIAL_VERSION:
+            summary["require_unobserved"] = args.opposite
+            summary["confirmation"] = data.get("reversal")
         if args.explain:
             from . import explain
 
-            summary["explanation"] = explain.receipt(data, goals, radius_bp=args.radius_bp)
+            summary["explanation"] = (
+                explain.receipt(data, goals, radius_bp=args.radius_bp)
+                if summary["suggested_edits"]
+                else None
+            )
         print(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, TypeError) as exc:
         parser.error(str(exc))

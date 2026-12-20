@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("serial_proof", "--out", root / "serial", "--verify"),
         ("key_layout", "--root", root / "dbregress", "--out", root / "guarded", "--verify"),
         ("guarded_build", "--root", root / "dbregress", "--out", root / "guarded", "--verify"),
         ("guarded_tests", "--root", root / "dbregress", "--out", root / "guarded", "--verify"),

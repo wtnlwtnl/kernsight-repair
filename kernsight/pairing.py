@@ -285,6 +285,8 @@ def receipt(data, protected, *, radius_bp=0, groups=None, explain=False):
         raise TypeError("Use a list of protected stage names")
     selected = list(protected)
     observed = experiment.recommend(data, selected, radius_bp=radius_bp)
+    if data["schema"] == experiment.SERIAL_VERSION:
+        raise ValueError("Serial reversal claims require their assigned orders and pairings")
     if data["schema"] == experiment.ORDERED_VERSION:
         raise ValueError("Reassignment is not defined for ordered receipts")
     if data["prune"] or "pilot" not in data:

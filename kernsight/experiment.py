@@ -21,6 +21,7 @@ WARM = 16
 
 VERSION = "named-rollbacks-1"
 ORDERED_VERSION = "named-rollbacks-ordered-1"
+SERIAL_VERSION = "named-rollbacks-serial-1"
 Edits = frozenset[str]
 
 
@@ -166,7 +167,7 @@ def _rank(layout, prefix, base, reference):
     }
 
 
-def _pairs(layout, history, used):
+def _pairs(layout, history, used, *, allow_gap=False):
     from . import shadow
 
     items = iter(history)
@@ -174,6 +175,10 @@ def _pairs(layout, history, used):
     ref = shadow.Reference.from_times(prefix)
     witness = []
     consecutive = 0
+    if allow_gap:
+        from .serial import Watch
+
+        trigger = Watch()
     for entry in items:
         if len(witness) >= shadow.HORIZON:
             raise ValueError("Paired monitoring stops after 24 requests")
@@ -199,7 +204,8 @@ def _pairs(layout, history, used):
         if not all(ok for _, ok in slots):
             return prefix, None, witness, False
         consecutive = consecutive + 1 if vote else 0
-        if consecutive == shadow.RUN:
+        fired = trigger.add(vote) is not None if allow_gap else consecutive == shadow.RUN
+        if fired:
             base = tuple(b / 2 for b in ref.twice)
             _, onset = _rank(layout, prefix, base, fsum(base))
             return prefix, onset, witness, True
@@ -207,7 +213,7 @@ def _pairs(layout, history, used):
 
 
 def _replay_history(data):
-    if data.get("detector") != "paired":
+    if data.get("detector") not in ("paired", "serial"):
         yield from data["history_ns"]
         return
     yield from data["history_ns"][:WARM]
@@ -246,18 +252,44 @@ def run(
     horizon. The paired option requires 16 warm vectors followed by at most
     24 Pair objects. The caller supplies independent fair order, fresh matching
     inputs and the invariance and confirmation conditions in docs/shadow.md.
+    The serial detector needs the same initial conditions and uses
+    independently randomized template reversals instead of iid confirmation.
+    Its timing target only concerns the histories actually reached.
     No stream can be restarted to extend an error bound.
     """
+    return _conduct(
+        layout,
+        history,
+        execute,
+        validate,
+        seed=seed,
+        prune=prune,
+        detector=detector,
+        ordered=ordered,
+        available=available,
+        replay_bits=None,
+    )
+
+
+def _conduct(
+    layout, history, execute, validate, *, seed, prune, detector, ordered, available, replay_bits
+):
     if type(seed) is not int or seed < 0 or type(prune) is not bool:
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
     if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
         raise ValueError("Ordered answers require at most eight stages and no pruning")
-    schema = ORDERED_VERSION if ordered else VERSION
+    flip = detector == "serial"
+    if flip:
+        from . import order_rule, serial
+
+        if prune or ordered:
+            raise ValueError("Serial reversal claims require complete rows and a fixed rule")
+    schema = SERIAL_VERSION if flip else ORDERED_VERSION if ordered else VERSION
     used = set()
-    if detector == "paired":
+    if detector in ("paired", "serial"):
         if ordered:
             raise ValueError("Paired monitoring uses the coupled confirmation rule")
-        prefix, onset, pairs, valid_prefix = _pairs(layout, history, used)
+        prefix, onset, pairs, valid_prefix = _pairs(layout, history, used, allow_gap=flip)
     else:
         prefix, onset = _onset(layout, history, detector=detector)
     request_rng = random.Random(f"{schema}/input/{seed}")
@@ -278,7 +310,9 @@ def run(
     }
     if detector != "two":
         result["detector"] = detector
-    if detector == "paired":
+    if flip:
+        result["order_bits"] = []
+    if detector in ("paired", "serial"):
         result["pairs"] = pairs
         result["monitoring"] = {"reference": WARM, "live": len(pairs), "old": len(pairs)}
         if not valid_prefix:
@@ -292,13 +326,28 @@ def run(
     if not result["available"]:
         return {**result, "status": "no_editable_snapshot"}
 
-    def block(arms):
+    assignments = []
+
+    def block(arms, *, reverse=False):
         token = request_rng.getrandbits(52)
         while token in used:
             token = request_rng.getrandbits(52)
         used.add(token)
         order = sorted(arms)
-        order_rng.shuffle(order)
+        if reverse:
+            others = order[1:]
+            order_rng.shuffle(others)
+            template = (0, *others)
+            assignment = (
+                order_rule.Orientation.draw(template)
+                if replay_bits is None
+                else order_rule.Orientation(template, next(replay_bits))
+            )
+            assignments.append(assignment)
+            result["order_bits"].append(assignment.bit)
+            order = assignment.order
+        else:
+            order_rng.shuffle(order)
         elapsed, valid = {}, {}
         records = []
         for a in order:
@@ -326,6 +375,11 @@ def run(
         plan = _design(deadlines.plan(probe, target, rank), detector, onset)
     if plan is None:
         return {**result, "status": "no_nominee"}
+    if flip:
+        t = onset["position"] - WARM
+        plan = serial.prepare(plan, t)
+        if plan is None:
+            return {**result, "status": "incompatible_exceptions"}
     result["pilot"] = {
         "primary": layout.names(plan.rule.default),
         "exceptions": [
@@ -335,7 +389,18 @@ def run(
         "requests": plan.design.n,
         "maximum_executions": plan.cost,
     }
-    if sequence:
+    if flip:
+        rows = [block(plan.arms, reverse=True) for _ in range(plan.design.n)]
+        proof = serial.confirm(plan, t, rows, dict.fromkeys(plan.arms, True), assignments)
+        result["reversal"] = {
+            "conditions": proof.design.columns,
+            "average_votes": proof.design.average,
+            "opposite_votes": proof.design.opposite,
+            "minimum_with_validity": proof.minimum,
+            "outputs_valid": proof.valid,
+        }
+        level = 1 if proof.level else -1
+    elif sequence:
         result["sequence"] = {
             "job_only_fallback": sequence.fallback,
             "pilot_groups": [[layout.deadlines(j) for j in group] for group in sequence.groups()],
@@ -374,6 +439,18 @@ def run(
         if a == 0 and not guard[a]:
             raise ValueError("A control behavior check failed")
         result["checks"].append([edits, checks])
+    if flip:
+        proof = serial.confirm(plan, t, rows, dict.fromkeys(plan.arms, False) | guard, assignments)
+        if not proof.level:
+            return {**result, "status": "behavior_rejected"}
+        result["level"] = 1
+        result["scope"] = {
+            "target": "realized_histories",
+            "order_average": True,
+            "unobserved_orders": proof.level == 2,
+            "radius_bp": 0,
+        }
+        return {**result, "status": "complete"}
     if sequence:
         # A veto can only shorten the accepted prefix. No extra action
         # can first become eligible upon failing an independent check.
@@ -406,7 +483,11 @@ def run(
 
 def replay(receipt):
     """Reconstruct the decision from observed calls. Does not attest to data provenance."""
-    if not isinstance(receipt, dict) or receipt.get("schema") not in (VERSION, ORDERED_VERSION):
+    if not isinstance(receipt, dict) or receipt.get("schema") not in (
+        VERSION,
+        ORDERED_VERSION,
+        SERIAL_VERSION,
+    ):
         raise ValueError("Expected a named experiment receipt")
     try:
         layout = Layout(tuple(receipt["stages"]), tuple((k, tuple(v)) for k, v in receipt["sites"]))
@@ -425,7 +506,7 @@ def replay(receipt):
                 raise ValueError("Wrong validation binding")
             return answers
 
-        output = run(
+        output = _conduct(
             layout,
             _replay_history(receipt),
             call,
@@ -435,6 +516,7 @@ def replay(receipt):
             detector=receipt.get("detector", "two"),
             ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
+            replay_bits=iter(receipt.get("order_bits", [])),
         )
 
         def canonical(data):
@@ -447,7 +529,7 @@ def replay(receipt):
     return output
 
 
-def recommend(receipt, protected: Iterable[str], *, radius_bp=0):
+def recommend(receipt, protected: Iterable[str], *, radius_bp=0, opposite=False):
     """Return a tuple of named edits, or None for a request outside the evidence."""
     if type(radius_bp) is not int or not 0 <= radius_bp <= 2000 or isinstance(protected, str):
         raise ValueError("Use a list of stage names and an integer radius in 0..2000")
@@ -456,6 +538,10 @@ def recommend(receipt, protected: Iterable[str], *, radius_bp=0):
     if (goals and not _names(goals)) or not set(goals) <= set(data["stages"]):
         raise ValueError("Unknown or repeated deadline")
     level = data["level"]
+    if type(opposite) is not bool or opposite and data["schema"] != SERIAL_VERSION:
+        raise ValueError("Opposite-order evidence requires a serial reversal trial")
+    if opposite and not (data["scope"] or {}).get("unobserved_orders"):
+        return None
     if data["schema"] == ORDERED_VERSION:
         covered = data.get("sequence", {}).get("covered", [])
         if not any(set(labels) == set(goals) for labels in covered):

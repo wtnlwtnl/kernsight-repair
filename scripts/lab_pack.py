@@ -24,6 +24,9 @@ MODULES = (
     "index_demo",
     "local_lab",
     "minimal",
+    "necessity",
+    "order_game",
+    "order_rule",
     "ordering",
     "pairing",
     "pilot",
@@ -31,6 +34,7 @@ MODULES = (
     "rank_alarm",
     "resources",
     "shadow",
+    "serial",
     "verification",
 )
 
@@ -45,6 +49,7 @@ def sources():
             "__main__.py": b"from kernsight.local_lab import main\nmain(bundled=True)\n",
             "kernsight/receipt.json": (lab / "receipt.json").read_bytes(),
             "kernsight/ordered.json": (lab / "ordered.json").read_bytes(),
+            "kernsight/serial.json": (lab / "serial.json").read_bytes(),
             "README.md": (lab / "README.md").read_bytes(),
         }
     )
@@ -85,6 +90,14 @@ def check(src, *, live=False):
                 demo = invoke("sample", *extra, "--protect", key)
                 if demo["suggested_edits"] != expected or not demo["replayed"] or demo["executed"]:
                     raise ValueError(demo)
+        veto = invoke("sample", "--serial", "--opposite")
+        if (
+            veto["suggested_edits"]
+            or veto["confirmation"]["minimum_with_validity"] != 4
+            or veto["required_votes"] != 11
+            or veto["decision_executions"] != 64
+        ):
+            raise ValueError("Different reversal receipt")
         if list(Path(tmp).iterdir()):
             raise ValueError("Reading a sample wrote files")
         if live:
@@ -94,16 +107,23 @@ def check(src, *, live=False):
                 ("--prune", "three"),
                 ("--prune", "rank"),
                 ("--prune", "paired"),
+                ("--opposite", "serial"),
             ):
                 path = mode[2:] + detector + ".json"
                 first = invoke(
                     "lab", mode, "--detector", detector, "--save", path, "--protect", "returns"
                 )
-                replay = invoke("receipt", path, "--protect", "returns")
+                replay = invoke(
+                    "receipt",
+                    path,
+                    "--protect",
+                    "returns",
+                    *(["--opposite"] if detector == "serial" else []),
+                )
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
-                if detector == "paired":
+                if detector in ("paired", "serial"):
                     for field in (
                         "monitoring_executions",
                         "required_votes",

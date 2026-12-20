@@ -121,13 +121,26 @@ class Shop:
             yield result.durations_ns
 
 
-def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0, detector="two"):
+def demo(
+    *,
+    seed=4409,
+    goals=STAGES,
+    prune=False,
+    ordered=False,
+    radius_bp=0,
+    detector="two",
+    opposite=False,
+):
     """Switch a disposable local binding, validate it, and restore before exit."""
+    if type(opposite) is not bool or opposite and detector != "serial":
+        raise ValueError("Opposite-order evidence requires --detector serial")
+    if detector == "serial" and radius_bp:
+        raise ValueError("Serial measurements are only calibrated for the nominal target")
     with ExitStack() as stack:
         shop = Shop(stack)
         receipt = experiment.run(
             LAYOUT,
-            shop.history(seed, paired=detector == "paired"),
+            shop.history(seed, paired=detector in ("paired", "serial")),
             shop.execute,
             shop.checks,
             seed=seed,
@@ -136,7 +149,7 @@ def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0, de
             detector=detector,
             available=lambda: shop.live == NONE,
         )
-        edits = experiment.recommend(receipt, goals, radius_bp=radius_bp)
+        edits = experiment.recommend(receipt, goals, radius_bp=radius_bp, opposite=opposite)
         initial = shop.live
         outcome = "no_recommendation"
         try:
