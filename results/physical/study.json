@@ -1,0 +1,735 @@
+{
+  "mixed": {
+    "n": 120,
+    "timely": 105,
+    "silent": 0,
+    "picks": 65,
+    "pairs": 33,
+    "invalid": {
+      "pilot": 486,
+      "eight": 1872
+    },
+    "checks": 784,
+    "assessment": 39200,
+    "methods": {
+      "rule": {
+        "anchor": 62,
+        "complete": 58,
+        "support": 53,
+        "five": 42,
+        "endpoint": 47,
+        "changed": 23,
+        "pruned": 5471,
+        "voters": 65,
+        "calls": 5471,
+        "wall_ns": 12663617687,
+        "work_ns": 12004114695,
+        "supported_changed": 16,
+        "nominees_lost": 0,
+        "by_position": {
+          "5": 10,
+          "2": 11,
+          "1": 13,
+          "6": 9,
+          "4": 11,
+          "3": 11
+        }
+      },
+      "repeat": {
+        "anchor": 60,
+        "complete": 57,
+        "support": 53,
+        "five": 47,
+        "endpoint": 43,
+        "changed": 23,
+        "pruned": 5434,
+        "voters": 65,
+        "calls": 5434,
+        "wall_ns": 12714940239,
+        "work_ns": 12064388241,
+        "supported_changed": 18,
+        "nominees_lost": 0,
+        "by_position": {
+          "2": 14,
+          "6": 6,
+          "5": 19,
+          "3": 7,
+          "4": 11,
+          "1": 8
+        }
+      },
+      "fixed": {
+        "anchor": 60,
+        "complete": 38,
+        "support": 35,
+        "five": 34,
+        "endpoint": 32,
+        "changed": 0,
+        "pruned": 5313,
+        "voters": 65,
+        "calls": 5313,
+        "wall_ns": 12462646984,
+        "work_ns": 11827207092,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {
+          "3": 13,
+          "4": 12,
+          "6": 15,
+          "2": 9,
+          "5": 5,
+          "1": 11
+        }
+      },
+      "switch": {
+        "anchor": 58,
+        "complete": 52,
+        "support": 48,
+        "five": 40,
+        "endpoint": 39,
+        "changed": 23,
+        "pruned": 5348,
+        "voters": 65,
+        "calls": 5348,
+        "wall_ns": 12687645025,
+        "work_ns": 12030496347,
+        "supported_changed": 12,
+        "nominees_lost": 0,
+        "by_position": {
+          "1": 9,
+          "4": 11,
+          "6": 16,
+          "3": 12,
+          "2": 7,
+          "5": 10
+        }
+      },
+      "required": {
+        "anchor": 59,
+        "complete": 55,
+        "support": 51,
+        "five": 46,
+        "endpoint": 43,
+        "changed": 23,
+        "pruned": 5372,
+        "voters": 65,
+        "calls": 5585,
+        "wall_ns": 13711545559,
+        "work_ns": 12963760626,
+        "supported_changed": 17,
+        "nominees_lost": 0,
+        "by_position": {
+          "4": 13,
+          "1": 12,
+          "6": 11,
+          "5": 7,
+          "3": 7,
+          "2": 15
+        }
+      },
+      "eight": {
+        "anchor": 60,
+        "complete": 55,
+        "support": 52,
+        "five": 40,
+        "endpoint": 46,
+        "changed": 23,
+        "pruned": 5424,
+        "voters": 65,
+        "calls": 12293,
+        "wall_ns": 54556789212,
+        "work_ns": 52832183575,
+        "supported_changed": 18,
+        "nominees_lost": 0,
+        "by_position": {
+          "6": 8,
+          "5": 14,
+          "3": 15,
+          "2": 9,
+          "1": 12,
+          "4": 7
+        }
+      }
+    },
+    "rule_vs": {
+      "repeat": {
+        "left_only": 3,
+        "right_only": 3,
+        "both": 50,
+        "neither": 64,
+        "same": 65,
+        "discord_same": 6,
+        "median_ratio": 1.0086025593290944
+      },
+      "fixed": {
+        "left_only": 18,
+        "right_only": 0,
+        "both": 35,
+        "neither": 67,
+        "same": 42,
+        "discord_same": 2,
+        "median_ratio": 1.0239094246916376
+      },
+      "switch": {
+        "left_only": 6,
+        "right_only": 1,
+        "both": 47,
+        "neither": 66,
+        "same": 61,
+        "discord_same": 4,
+        "median_ratio": 0.9949861449014844
+      },
+      "required": {
+        "left_only": 3,
+        "right_only": 1,
+        "both": 50,
+        "neither": 66,
+        "same": 65,
+        "discord_same": 4,
+        "median_ratio": 0.9478130134521313
+      },
+      "eight": {
+        "left_only": 4,
+        "right_only": 3,
+        "both": 49,
+        "neither": 64,
+        "same": 65,
+        "discord_same": 7,
+        "median_ratio": 0.2392357638928648
+      }
+    },
+    "new_vs_old_rule": {
+      "left_only": 9,
+      "right_only": 20,
+      "both": 44,
+      "neither": 47
+    },
+    "primary": {
+      "improved": 18,
+      "worsened": 0,
+      "difference": 18,
+      "extreme": 2,
+      "possible": 262144,
+      "two_sided": 7.62939453125e-06
+    },
+    "omit": {
+      "AlphaComposite": {
+        "fixed": 14,
+        "switch": 20,
+        "rule": 23
+      },
+      "ColorLUT": {
+        "fixed": 15,
+        "switch": 21,
+        "rule": 23
+      },
+      "Filter": {
+        "fixed": 14,
+        "switch": 19,
+        "rule": 21
+      },
+      "BoxBlur": {
+        "fixed": 21,
+        "switch": 27,
+        "rule": 28
+      },
+      "Resample": {
+        "fixed": 22,
+        "switch": 30,
+        "rule": 35
+      },
+      "Reduce": {
+        "fixed": 19,
+        "switch": 27,
+        "rule": 29
+      }
+    }
+  },
+  "forward": {
+    "n": 20,
+    "timely": 0,
+    "silent": 19,
+    "picks": 0,
+    "pairs": 0,
+    "invalid": {},
+    "checks": 0,
+    "assessment": 0,
+    "methods": {
+      "rule": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "repeat": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "fixed": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "switch": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "required": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "eight": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 0,
+        "voters": 0,
+        "calls": 0,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      }
+    },
+    "rule_vs": {
+      "repeat": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "fixed": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "switch": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "required": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "eight": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      }
+    },
+    "new_vs_old_rule": {
+      "left_only": 0,
+      "right_only": 0,
+      "both": 0,
+      "neither": 20
+    }
+  },
+  "reversed": {
+    "n": 20,
+    "timely": 18,
+    "silent": 0,
+    "picks": 0,
+    "pairs": 0,
+    "invalid": {
+      "pilot": 81
+    },
+    "checks": 0,
+    "assessment": 0,
+    "methods": {
+      "rule": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "repeat": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "fixed": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "switch": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "required": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "eight": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 378,
+        "voters": 0,
+        "calls": 378,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      }
+    },
+    "rule_vs": {
+      "repeat": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "fixed": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "switch": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "required": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "eight": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      }
+    },
+    "new_vs_old_rule": {
+      "left_only": 0,
+      "right_only": 0,
+      "both": 0,
+      "neither": 20
+    }
+  },
+  "sham": {
+    "n": 20,
+    "timely": 3,
+    "silent": 17,
+    "picks": 0,
+    "pairs": 0,
+    "invalid": {
+      "pilot": 18
+    },
+    "checks": 0,
+    "assessment": 0,
+    "methods": {
+      "rule": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "repeat": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "fixed": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "switch": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "required": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      },
+      "eight": {
+        "anchor": 0,
+        "complete": 0,
+        "support": 0,
+        "five": 0,
+        "endpoint": 0,
+        "changed": 0,
+        "pruned": 63,
+        "voters": 0,
+        "calls": 63,
+        "wall_ns": 0,
+        "work_ns": 0,
+        "supported_changed": 0,
+        "nominees_lost": 0,
+        "by_position": {}
+      }
+    },
+    "rule_vs": {
+      "repeat": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "fixed": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "switch": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "required": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      },
+      "eight": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 0,
+        "neither": 20,
+        "same": 0,
+        "discord_same": 0,
+        "median_ratio": null
+      }
+    },
+    "new_vs_old_rule": {
+      "left_only": 0,
+      "right_only": 0,
+      "both": 0,
+      "neither": 20
+    }
+  }
+}

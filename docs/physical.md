@@ -107,3 +107,116 @@ or conclusions when more versions are physically run. Preserve
 all failures. A failed process may be resumed on the same machine
 with the same build and journal. Retry only an incomplete setting.
 Do not silently replace missing images or a failed program.
+
+## Recorded outcomes
+
+The two official archives contained 500 distinct file identifiers
+and 500 distinct RGBA buffers. We reused the 200 training items for
+fresh monitoring, pilot and confirmation requests. The 100 former
+test items were not used. Each new assessment covered the additional
+200 images, with no numerical tolerance. On 120 mixed settings the
+new first alarm triggered prematurely 15 times, leaving 105 trials.
+The pilot produced 65 nominations, 33 pairs. Each of the 65 took
+all six periods, even when two procedures proposed the same mapping.
+
+|Procedure|Anchor|Complete|Supported|At five points|At own end|Calls|Confirmation s|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Rule|62|58|53|42|47|5,471|12.66|
+|Repeat|60|57|53|47|43|5,434|12.72|
+|Fixed|60|38|35|34|32|5,313|12.46|
+|Switch|58|52|48|40|39|5,348|12.69|
+|Required|59|55|51|46|43|5,585|13.71|
+|Eight|60|55|52|40|46|12,293|54.56|
+
+The third count requires simultaneous support at nominal numbers.
+The next two require support through five points or through each
+reported endpoint on a returned complete rule. Every procedure was
+charged 2,205 pilot calls, including those with no proposal. Seconds
+sum elapsed times of the 65 confirmation periods only, including
+dispatch, checks of intermediate results and decision overhead, and
+excluding the pilot, standalone behavioral probes, independent
+cross-checking and assessment. The 784 additional guard executions
+and 39,200 assessment executions were common. The six procedures are
+compared, never selected by looking at these totals.
+
+### Randomized primary comparison
+
+**18** mixed settings were supported only under Rule, **zero** only
+under Fixed, 35 under both, 67 neither. The gain is 15.0 percentage
+points. Of 262,144 possible relative assignments on the discordant
+pairs, two were as extreme in absolute value. The exact two-sided
+probability under the specified sharp null is **0.00000763**.
+This is a contrast of actual procedures under their measurement
+schedules on a fixed sample. Among 23 proposals with different
+mappings, 16 were supported only under Rule. Two further gains
+arose among the 42 identical mappings, where different timings
+can be decisive. No difference in repair logic can account for
+those two gains.
+
+### Secondary comparisons
+
+|Other procedure|Only Rule|Only other|Both|Neither|Disagreements with identical mapping|
+|---|---:|---:|---:|---:|---:|
+|Repeat|3|3|50|64|6 of 65|
+|Fixed|18|0|35|67|2 of 42|
+|Switch|6|1|47|66|4 of 61|
+|Required|3|1|50|66|4 of 65|
+|Eight|4|3|49|64|7 of 65|
+
+Twenty-three nominations included an exception. The primary procedure
+retained 16 supported nonconstant rules. Only four proposals differed
+from the switch. The three gains with a different mapping occurred on
+settings 8, 67 and 165, with no reverse discordance among these four.
+The net advantage over the switch is comparable to noise in the
+decisions. Even repeating the very same procedure on identical inputs
+gave different verdicts on six proposals.
+
+Pruning the observed Required or Eight matrices by hiding cells
+gave exactly their own final answers at 5,372 or 5,424 decision
+calls, respectively. Running the Rule period actually took 5,471
+calls. The six-extra-call bound compares an anchor and its conditional
+extension on one fixed table. It does not compare these three periods.
+The median across nominations of elapsed Rule over Eight was 0.239.
+A singleton requires two bindings including the control. Eight adds
+six variants on each such request and four per pair request.
+
+In the mixed group the pilot observed 486 variant executions with
+an output mismatch. The Eight periods observed 1,872. The required
+confirmation cells, common guards and assessments had none. The
+20 all-forward, 20 all-reversed and 20 unchanged settings produced
+zero proposals. The previous and new mixed sets had 44 supported
+complete reports in common. All 44 gave the identical advice after
+index alignment. Of the 20 previous successes without current support,
+11 were lost at the alarm, three at the pilot, three at confirmation
+and three at assessment. Nine new ones were supported. See the
+[repeated-deployment analysis](consistent.md).
+
+### Reproduce
+
+From an installed environment the first command works offline. We
+also [checked the arithmetic](../scripts/physical_study.py) separately
+for all eight choices on the raw durations. For each claim omit
+all votes not observed and require every recommended output check.
+For the next larger claim allow each unobserved cell to help every
+one of its obligations, ruling out that larger claim even under
+this optimistic bound. Test both sides of the behavioral veto.
+
+For new measurements first build the two libraries and obtain
+the training inputs as in [the original protocol](imaging.md).
+Review third-party code and data terms before running. The
+additional [Berkeley test archive](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/BSR/BSR_bsds500.tgz)
+is checked against SHA-256 of the decompressed tar file. No images
+are included in this repository. Our single-CPU measurement and
+replay took 349 seconds, with a peak individual process size of
+509 MiB. A shared host is a source of timing variability.
+
+~~~bash
+python scripts/physical_study.py --out results/physical --verify
+python scripts/physical_trial.py --fetch --check
+taskset -c 0 python scripts/physical_trial.py
+python scripts/physical_study.py
+~~~
+
+[Schedule and measurements](../results/physical) ·
+[Implementation](../scripts/physical_trial.py) ·
+[Tests](../tests/test_physical.py)
