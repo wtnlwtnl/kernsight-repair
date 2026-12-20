@@ -342,6 +342,7 @@ def main():
         ("study", "--results", root),
         ("gate_audit",),
         ("scoped_gates",),
+        ("ci_timeouts",),
         ("compare_sets", "--out", root / "mixed", "--verify"),
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),
