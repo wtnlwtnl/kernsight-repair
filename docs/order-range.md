@@ -128,3 +128,48 @@ No claim about future inputs, latency outside the recorded
 process, ranking accuracy, or unobserved functional behavior
 follows. These calculations do not authorize trying the three
 procedures and publishing the most favorable report on a run.
+
+## Stronger checks added after the first image analysis
+
+The first image trial has been analyzed as specified. The two
+paired trials are still running. On BSDS, at five points, 35
+adaptive and 34 fixed-only reports had support. The single
+difference was setting 10. That comparison reserved exactly the
+adaptive procedure's upper charge (0.049312), even for the
+standalone trial. This matters. Spending the full 0.05 on a
+single prespecified timing procedure would let that competitor
+accept 12 instead of 13 votes there. Do not use this one
+difference as evidence of an advantage.
+
+Keep the original results. Add the following comparisons, all
+without new measurements.
+
+* For a rule that preserves both nominal conclusions, allow the
+  first timing band a full 0.05 instead of the adaptive rule's
+  charge. Keep the other three bands fixed. Verify the monitoring
+  bound again. Run both the 2,000-way union and the fixed five
+  point comparison with this larger allocation.
+* A maintainer could ask just one question, through **five points**,
+  giving up both the opposite assertion and the option of a
+  nominal fallback. With the same alarm and pilot require the
+  joint event at five points only. The sharp one-column cutoff
+  with the full applicable timing envelope is 11 on 13 or 19 on
+  26. Check all timed proposals including those originally
+  unissued. These cutoffs exceed two thirds, so no incompatible
+  rule excluded before confirmation can pass the joint test.
+* Separately, ask for only the nominal order-average assertion
+  on **joint** rows and every smaller radius through a selectable
+  endpoint. To allow the strongest valid comparable procedure
+  that has no opposite claim, apply the sign-count bound to
+  the whole grid including zero. Keep the original average
+  cutoff for joint votes at zero, then try the smallest common
+  **constant** positive-radius cutoff passing that bound, starting
+  at the nominal joint cutoff. A nominal pass is needed for a
+  positive report. Give the same enlarged envelope to all
+  additional methods. No varying the method after observation.
+
+For each method compare five-point and positive endpoints where
+applicable, reassess the same joint claim in each order, and
+separately give up-to-endpoint support. The stronger methods
+give up some original answers. Count these losses too. These
+checks are exploratory for the first study.
