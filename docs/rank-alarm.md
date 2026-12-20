@@ -189,3 +189,49 @@ python scripts/rank_study.py --out results/rank --verify
 python -m pytest tests/test_rank_alarm.py tests/test_experiment.py tests/test_portable_lab.py
 ~~~
 
+
+## Three live alarms on the same seeds
+
+We ran three new private stores per seed under balanced order
+(commit 9c82cab, Python 3.12.14, SQLite 3.53.1, one logical CPU
+of a shared server). This is a real execution of a deliberately
+large index change. There is no independent timing assessment
+in this separate demonstration.
+
+|First alarm|Early|Silent|Timely|Median changed requests to alarm|Complete and validated|Decision executions|
+|---|---:|---:|---:|---:|---:|---:|
+|Two highs|24|0|96|2|96|6,912|
+|Three highs|8|0|112|3|110|8,002|
+|Rank, with size|3|1|116|3|116|8,352|
+
+For rank versus two highs, 23 seeds succeeded only under rank,
+three only under two, 93 in both and one in neither. Against
+three highs the corresponding counts are 10, 4, 106 and 0.
+Most additional calls pay for acting on more opportunities.
+By physical position, the successes out of 40 are 35/32/29 for
+two highs, 34/39/37 for three and 40/39/37 for rank.
+[Complete archive](../results/rank-live) includes the order,
+input tokens, times, outputs from the checks and the decisions.
+
+~~~sh
+python scripts/rank_live.py --out results/rank-live --verify
+taskset -c 2 python scripts/rank_live.py --out runs/my-first-alarm
+~~~
+
+### Additional order check
+
+After observing the counts, test all three pairs for the binary
+endpoint above. Report two-sided conditional randomization values
+and a Holm adjustment for the three tests. Within each comparison
+hold the third method's assigned position fixed for every seed.
+The two remaining methods were assigned to their positions in
+balanced groups of 20 and 20 for each fixed position of the third.
+Under a sharp null preserving every position outcome when swapping
+these assigned methods, enumerate the difference in successes by
+sampling 20 of 40 positions without replacement in each stratum.
+Include ties in the tail comparison. The null rules out timing
+spillovers that alter another position's outcome. Independent
+fair swaps would be the wrong reference here. This is a check
+on one randomized, controlled workload after a pilot. It is
+not inference on a population of deployments.
+

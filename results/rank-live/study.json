@@ -1,0 +1,164 @@
+{
+  "totals": {
+    "two": {
+      "n": 120,
+      "early": 24,
+      "silent": 0,
+      "complete": 96,
+      "success": 96,
+      "reverted": 0,
+      "cost": 6912,
+      "timely": 96,
+      "median_changed_requests": 2.0
+    },
+    "three": {
+      "n": 120,
+      "early": 8,
+      "silent": 0,
+      "complete": 110,
+      "success": 110,
+      "reverted": 0,
+      "cost": 8002,
+      "timely": 112,
+      "median_changed_requests": 3.0
+    },
+    "rank": {
+      "n": 120,
+      "early": 3,
+      "silent": 1,
+      "complete": 116,
+      "success": 116,
+      "reverted": 0,
+      "cost": 8352,
+      "timely": 116,
+      "median_changed_requests": 3.0
+    }
+  },
+  "slots": {
+    "two": [
+      {
+        "n": 40,
+        "early": 5,
+        "silent": 0,
+        "complete": 35,
+        "success": 35,
+        "reverted": 0,
+        "cost": 2520,
+        "timely": 35,
+        "median_changed_requests": 2
+      },
+      {
+        "n": 40,
+        "early": 8,
+        "silent": 0,
+        "complete": 32,
+        "success": 32,
+        "reverted": 0,
+        "cost": 2304,
+        "timely": 32,
+        "median_changed_requests": 2.0
+      },
+      {
+        "n": 40,
+        "early": 11,
+        "silent": 0,
+        "complete": 29,
+        "success": 29,
+        "reverted": 0,
+        "cost": 2088,
+        "timely": 29,
+        "median_changed_requests": 2
+      }
+    ],
+    "three": [
+      {
+        "n": 40,
+        "early": 5,
+        "silent": 0,
+        "complete": 34,
+        "success": 34,
+        "reverted": 0,
+        "cost": 2518,
+        "timely": 35,
+        "median_changed_requests": 3
+      },
+      {
+        "n": 40,
+        "early": 1,
+        "silent": 0,
+        "complete": 39,
+        "success": 39,
+        "reverted": 0,
+        "cost": 2808,
+        "timely": 39,
+        "median_changed_requests": 3
+      },
+      {
+        "n": 40,
+        "early": 2,
+        "silent": 0,
+        "complete": 37,
+        "success": 37,
+        "reverted": 0,
+        "cost": 2676,
+        "timely": 38,
+        "median_changed_requests": 3.0
+      }
+    ],
+    "rank": [
+      {
+        "n": 40,
+        "early": 0,
+        "silent": 0,
+        "complete": 40,
+        "success": 40,
+        "reverted": 0,
+        "cost": 2880,
+        "timely": 40,
+        "median_changed_requests": 3.0
+      },
+      {
+        "n": 40,
+        "early": 1,
+        "silent": 0,
+        "complete": 39,
+        "success": 39,
+        "reverted": 0,
+        "cost": 2808,
+        "timely": 39,
+        "median_changed_requests": 3
+      },
+      {
+        "n": 40,
+        "early": 2,
+        "silent": 1,
+        "complete": 37,
+        "success": 37,
+        "reverted": 0,
+        "cost": 2664,
+        "timely": 37,
+        "median_changed_requests": 3
+      }
+    ]
+  },
+  "paired": {
+    "two_vs_three": {
+      "first_only": 6,
+      "second_only": 20,
+      "both": 90,
+      "neither": 4
+    },
+    "two_vs_rank": {
+      "first_only": 3,
+      "second_only": 23,
+      "both": 93,
+      "neither": 1
+    },
+    "three_vs_rank": {
+      "first_only": 4,
+      "second_only": 10,
+      "both": 106,
+      "neither": 0
+    }
+  }
+}
