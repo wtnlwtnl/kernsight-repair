@@ -414,6 +414,10 @@ def main():
         )
         for name in ("discovery", "original", "one", "pipelines", "catalog", "duck")
     ]
+    steps += [
+        ("policy_study", "--root", root, "--out", root / "policies", "--source", name, "--verify")
+        for name in ("discovery", "original", "one", "catalog", "duck")
+    ]
     steps += [(name, "--out", root / subdir, "--verify") for subdir, name in REPLAY.items()]
     for step, *flags in steps:
         result = subprocess.run(

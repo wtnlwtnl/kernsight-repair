@@ -84,3 +84,49 @@ even if some decisions happen to use the same subset. Never use
 the assessment panel to fill a missing measurement. Keep that
 panel for the independent availability calculations already fixed
 in the [engine protocol](engine-change.md).
+
+For the secondary Polars **pairs** the two available candidates
+give only three options. Keep their physical 12-execution pilot
+and 12-of-16 confirmation, and the same seven-of-eight diagnostic.
+All primary comparisons have three candidates.
+
+## Exploratory comparisons
+
+The jobs are counted once per deployment. Entries give supported
+complete answers with the normal budget and, after the slash, on
+the same eight confirmations. Held inputs are unchanged.
+
+|Series|N|Fixed|One switch|Restricted|Open|Boundary|
+|---|---:|---:|---:|---:|---:|---:|
+|Discovery|336|115 / 92|156 / 118|156 / 121|156 / 121|156 / 121|
+|Repeat|336|129 / 115|169 / 145|179 / 150|179 / 150|179 / 150|
+|One call|336|104 / 89|152 / 126|152 / 127|152 / 127|152 / 127|
+|Chinook|512|6 / 3|7 / 3|7 / 3|7 / 3|7 / 3|
+|DuckDB|56|2 / 1|2 / 1|2 / 1|2 / 1|2 / 1|
+
+* The boundary rule and one switch made different supported
+  decisions on ten, twelve and two historical releases respectively.
+  Gains/losses for the boundary rule were 5/5, 11/1 and 1/1. The
+  first and third totals tie despite different survivors. On the
+  repeat the two procedures reported 183 and 173 complete rules,
+  respectively. Both had four unsupported returns.
+* Relative to the boundary rule, restricted enumeration made only
+  one different pilot assignment over the three historical series.
+  Open enumeration made one, two and zero different assignments,
+  with only two substitutions outside S across all three studies.
+  Neither changed which releases had supported complete answers.
+  In these small jobs these alternatives are competitive. The
+  boundary representation primarily saves enumeration and states
+  which constraints change the answer. It does not claim to
+  maximize the number of accepted jobs.
+* Neither enumeration approach changed the results on Chinook
+  or DuckDB. None of the historical stress and control deployments
+  or Chinook controls received a complete report. The one
+  previously noted DuckDB sham did, with all policies.
+
+[Implementation](../kernsight/policy_controls.py) ·
+[Summary and compressed pilot mappings](../results/policies/)
+
+~~~bash
+python scripts/policy_study.py --source discovery --out results/policies --verify
+~~~

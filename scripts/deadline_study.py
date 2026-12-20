@@ -134,7 +134,8 @@ def assessment(fixed, rows, guard, report):
     }
 
 
-def observations(root, source):
+def panels(root, source):
+    """Yield recorded schedules and disjoint assessments for external replays."""
     if source in ("discovery", "original", "one"):
         for spec, (trace, rows, held) in _source(root, source):
             st = Stream.from_records(trace)
@@ -143,8 +144,16 @@ def observations(root, source):
             rank = st.rank(t) if active else ()
             limits = (1.5 * st.expected[t]).tolist() if active else ()
             group = "standard" if spec["kind"] in original.PRIMARY else spec["kind"]
-            yield _matched(
-                spec, group, active, limits, rank, rows, dict.fromkeys(range(8), True), held, True
+            yield (
+                spec,
+                group,
+                active,
+                limits,
+                rank,
+                rows,
+                dict.fromkeys(range(8), True),
+                held,
+                True,
             )
     elif source == "pipelines":
         with gzip.open(root / "pipelines/pipelines.jsonl.gz", "rt") as f:
@@ -154,7 +163,7 @@ def observations(root, source):
                 first, last, held = ([original.block(r) for r in group] for group in batches)
                 group = "standard" if s["rep"] < 4 else "sham"
                 # The recorded actions are indexed by projection rank, not absolute stage.
-                yield _matched(
+                yield (
                     s,
                     group,
                     enabled,
@@ -170,13 +179,13 @@ def observations(root, source):
             active = alarm.alarm is not None and alarm.alarm >= s["change"]
             rank = alarm.orders["plan"][:3] if active else ()
             group = "sham" if s["sham"] else s["mode"]
-            yield _matched(s, group, active, alarm.limits, rank, rows, guard, held)
+            yield (s, group, active, alarm.limits, rank, rows, guard, held)
     elif source == "duck":
         for s, _, (t, rank, target, _, rows, edge, held) in duck_trial.stream(root / source):
             active = t is not None and t >= s["change"]
             guard = {m: all(r.valid[m] for r in edge) for m in range(7)}
             group = "sham" if s["sham"] else "standard"
-            yield _matched(s, group, active, target.limits, rank, rows, guard, held)
+            yield (s, group, active, target.limits, rank, rows, guard, held)
     elif source == "paths":
         for s, _, _, guard, (chart, _, rows, held, _) in path_trial.stream(root / source):
             t = chart.first("aligned")
@@ -187,9 +196,14 @@ def observations(root, source):
                 if s["sham"]
                 else ("hot" if s["hot"] else "standard")
             )
-            yield _matched(s, group, active, chart.limits, rank, rows, guard, held)
+            yield (s, group, active, chart.limits, rank, rows, guard, held)
     else:
         raise ValueError("Unknown source")
+
+
+def observations(root, source):
+    for args in panels(root, source):
+        yield _matched(*args)
 
 
 def summary(rows):
