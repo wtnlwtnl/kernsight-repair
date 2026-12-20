@@ -6,375 +6,1147 @@
 \usepackage{url}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Which Changes Should We Roll Back After a Performance Alarm?},
-pdfsubject={Reversible performance repairs on matched workload replays},
-pdfauthor={},pdfkeywords={change detection, diagnosis, rollback}}
-
-\newcommand{\Y}{\ensuremath{Y_1}}
-\newcommand{\med}{\operatorname{med}}
+\hypersetup{pdftitle={Which Deadlines Require a Second Rollback?},pdfauthor={},pdfsubject={Software maintenance and evolution}}
 \newcommand{\Ind}{\mathbf{1}}
-\newcommand{\researchQ}[1]{\textbf{RQ#1}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\Kth}{\operatorname{kth}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\studyQ}[2]{\subsection{RQ#1. #2}}
 \newcommand{\tbl}{\centering\footnotesize\setlength{\tabcolsep}{3.4pt}}
-\hyphenation{re-gress-ion micro-service micro-services work-loads data-sets}
+\newtheorem{result}{Proposition}
+\hyphenation{micro-service micro-services work-loads data-sets}
 \makeatletter
 \let\readrows\@@input
 \makeatother
-\begin{document}
 
-\title{Which Changes Should We Roll Back\\After a Performance Alarm?}
+\begin{document}
+\title{Which Deadlines Require a Second Rollback?}
 \author{}
 \maketitle
 
 \begin{abstract}
-A release can slow several components. Reverting one may restore aggregate latency while leaving a second regression in place. Conversely, reverting both may take credit for a recovery that required only one change. We study how to decide what to roll back when an operator can replay matched requests and change at most two component bindings. We count the first timely diagnosis against all incidents, then test a proposed rollback against an unchanged copy and each constituent against the same configuration with that constituent removed. In a host-disjoint study of 9,716 weakly labelled events, changing the detector with the ranker held fixed raises timely top-one agreement from 43.4\% to 47.7\%. Results vary across applications and incident durations. In 480 controlled releases using code from eight NumPy and pandas changes, an aggregate check retains 23 incomplete and one overbroad intervention. The component checks with adaptive fallback retain none of either kind, but also recover two fewer exact sets overall. A separate trial shows why late functional checks matter. These results support explicit testing of rollback scope on replayable workloads, subject to the coverage of the replay and its output checks.
+A release slows down two stages of a job. Reverting one change
+can restore total latency while leaving the other stage too slow.
+Which deadlines actually require the second rollback? We propose
+one experiment that answers this question for every subset of
+stage deadlines. A three-request pilot chooses one or two edits
+and specifies when a single edit suffices. Fresh matched requests
+test the complete rule and bound how far time limits can move.
+When each claim needs more than two thirds of the votes, every
+requirement for two edits can be explained by at most two
+deadlines, regardless of the number of stages. Under independent, identically distributed rows,
+the probability of any false timing claim is at most 5\% per trial.
+On a fixed response table, the complete rule costs at most six
+additional executions over an optimized check at the starting
+requirements in our main design. Among 336 controlled releases
+of historical routines, 156 rules received independent support
+under all deadline choices, compared with 115 fixed repairs.
+A one-deadline heuristic tied on the total and lost ten decisions
+on a repeat. On ten operations from published SQLite measurements
+the fixed approach did better. Finally, two randomized experiments
+show how a successful repair can fail reassessment when unrelated
+variants enter the timing loop.
 \end{abstract}
+
 \begin{IEEEkeywords}
-software maintenance, performance regression, change detection, root cause analysis, rollback
+performance regression, rollback, fault localization, software
+maintenance, benchmarking
 \end{IEEEkeywords}
 
 \section{Introduction}
+A release slows down a grouping routine and a duplicate check.
+Reverting the grouping change recovers the end-to-end deadline.
+The duplicate check is still slow. Should its new implementation
+be kept? An owner of the whole job and a team responsible for
+individual stages can disagree even with identical timing data.
+Each unnecessary rollback can discard useful work.
 
-Consider a release of a serial data processing job. The median runtime on held-out requests drops from 13.63 to 4.59\,ms after restoring worker A. Its 5.81\,ms health limit is met. An operator watching just this number would have little reason to investigate further. Yet worker B still takes 0.97\,ms, above its individual limit of 0.67\,ms. Restoring both reduces B to 0.45\,ms. Figure~\ref{fig:case} shows the actual comparisons. The difficulty is deciding whether to stop when the largest symptom disappears.
-
-
-
-Release engineers already use change detectors to narrow a performance regression to a range of builds~\cite{hunter,monc}, diagnostic tools to prioritize components~\cite{baro,dejavu}, and deployment policies to decide when to halt a rollout~\cite{gandalf,panacea}. These decisions consume different evidence. A service can be easy to rank once the incident interval is supplied and still be missed by the first alarm. A correctly ranked service can have multiple plausible edits, including a change that breaks a rarely exercised input. Even a successful action can appear necessary merely because another action in the same release dominates the measured improvement.
-
-We study the boundary between diagnosis and intervention in the particular setting of a replayable performance regression. An operator has a known previous configuration, a finite change set and a means to run copies of the application. Examples include a batch pipeline with versioned components and a test farm that can execute two snapshots. The operator needs a decision within a small experimental budget. Some incidents, including changes in load alone, warrant no rollback. The design makes abstention and reversal observable outcomes.
-
-We use three questions to connect detection, ranking and execution.
-
-\begin{itemize}
-\item \researchQ{1}. How often does the first eligible alarm identify a labelled cause when every incident counts? How much of the difference survives recalibration and a common ranker?
-\item \researchQ{2}. How much do premature alarms, late decisions and incorrect ranks cost when the monitored system changes?
-\item \researchQ{3}. How does checking each component under a two-proposal budget affect the frequency of incomplete, excessive and successful repairs?
-\end{itemize}
+Fig.~\ref{fig:contract} shows the problem in a job we assembled
+from three historical pandas changes in GSO~\cite{gso}. Two changes
+reverse optimizations, to counting distinct values in groups (A)
+and detecting duplicates (C). A third speeds up finding the last
+valid index (B). Require over 20\% savings and a total time at most
+1.5 times the pre-release reference. Restoring A suffices on 19
+of 20 assessment requests. With a limit of 1.5 times reference
+on each stage, A alone never suffices. AC succeeds on 19 requests.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{release.pdf}
-\caption{A controlled release with two regressions. Each row identifies the restored workers. Dots show ten fresh audit requests matched across four configurations. The dashed lines mark limits fixed before intervention. A alone meets the job limit while B remains slow.}
-\label{fig:case}
+\includegraphics[width=\columnwidth]{contracts.pdf}
+\caption{Keeping C in a controlled pandas release. Dots and lines show
+medians and interquartile ranges on 20 new inputs. Dashed lines mark
+time limits. Both count columns require the relative saving and total
+limit. The last also checks every stage.}
+\label{fig:contract}
 \end{figure}
 
-Our first contribution is a decision-time audit of an existing five-stage diagnosis pipeline~\cite{upstream}. It distinguishes overlapping segments, unique incidents, rankings available at an alarm and late reports. We use source-only deployment and separate target calibration to examine the limits of comparisons on supplied incident windows.
+Detection can locate an onset~\cite{hunter,fbdetect} and diagnosis
+can implicate a method or option~\cite{diagconfig,holmes}.
+An experiment can then establish that AC works. Evidence that
+\emph{both} changes are needed requires more. We must show that
+A and C individually fall short. A noisy comparison with no
+clear winner is poor evidence for discarding another change.
 
-Our second contribution is a bounded rollback procedure. It uses the estimated time a component could save at the current workload to order interventions. A matched comparison tests recovery against an unchanged execution. For a compound proposal, deletion comparisons test the contribution of each member while the others remain restored. A fresh audit can undo the local commit. We derive a conditional error bound for accepting an ineffective proposal and an exact rule for abandoning futile probes on fixed observations.
+Performance requirements also evolve. Of 37 distinct commits in
+four searches for changes to benchmark thresholds, six changed
+numbers and eight added or removed checks, including repeated
+workflow edits. One project tightened
+a CPU time limit from 170 to 160 million units~\cite{swiftgate}.
+Another raised an alert ratio from 120\% to 150\%~\cite{moovgate}.
+SimpleETL added separate limits for operations and input
+sizes~\cite{etlgates}. A second audit of 33 commits mentioning
+k6 tests found 13 with new or changed local limits alone and
+two copies of a patch changing both pooled and health-check
+latency~\cite{k6health}. We found no clear instance of changing
+a stage limit within a persisting end-to-end time limit. These
+audits motivate studying local requirements but give no estimate
+of how often a team would revisit a repair.
 
-Finally, we evaluate the procedure on executable releases, including functional failures that are invisible during screening, independently measured verification costs, and regressions formed by reversing real optimizations. We report how often each configuration was actually committed. The telemetry archives and executable experiments answer distinct questions. Multiplying their success rates would have no operational interpretation.
+We study a maintainer who can compose a few reversible edits and
+replay requests on disposable copies. The team may later decide
+which deadlines to enforce, or adjust the required saving. We
+freeze a \emph{rule} before confirmation. For the example it says
+to restore AC exactly when C has a deadline, and A otherwise.
+The team can use any covered requirement after seeing the report.
 
-\section{Related work}
+We show that, under our voting rule, any need for two edits
+has a short explanation. The job alone, one deadline or two
+deadlines together can force that choice, however many stages
+the job has. We give a compact test of the entire rule, bound
+its error and prove how many executions it can add to a check
+at the initial target on a fixed table. Finally, we follow
+decisions from the first alarm through diagnosis, intervention
+and reassessment. Randomized trials show when running more
+variants together changes the verdict and test whether a change
+of loop order helps at equal work.
 
-\subsection{Performance changes and incident localization}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{onset.pdf}
+\caption{From an alarm to a conditional rollback in Fig.~\ref{fig:contract}.
+(a) C spikes at request 18. After the switch at 26, consecutive highs trigger
+at 27. (b) The pilot tests the current program and six actions per request.
+The job-only and all-stage targets would nominate A and AC, respectively.
+(c) Confirming the conditional choice at the reported radius requires
+ten votes per applicable row. C alone has exactly ten valid misses for
+deadline choices C and BC.}
+\label{fig:onset}
+\end{figure*}
 
-Sequential monitoring includes Page's cumulative sum (CUSUM)~\cite{page}, functional pruning of candidate change points~\cite{focus} and Bayesian filtering of run length~\cite{adams,robustbayes}. Hunter~\cite{hunter} and the MongoDB study~\cite{monc} connect change points to performance histories. Kim et al.~\cite{kim} show how point adjustment can inflate anomaly detection metrics. We examine a different accounting problem. Several reports may refer to one incident, a segment can intersect more than one incident, and the information used to rank can arrive after the first decision.
-
-BARO~\cite{baro} integrates a multivariate Bayesian change detector with robust metric scoring. EventADL~\cite{eventadl} connects anomaly detection and localization for service events. Comparative work~\cite{howfar} and RCAEval~\cite{rcaeval} motivate strong statistical controls alongside learned models. We separate rankings on a common alarm, rankings at a known injection and the yield obtained by each detector's own first decision. Our comparisons use a streaming adaptation of Bayesian detection and isolate the robust ranking step.
-
-PyRCA~\cite{pyrca} provides metric-based analyzers. CIRCA~\cite{circa} models interventions in causal mechanisms. DéjàVu~\cite{dejavu} uses recurring failures, while Nezha~\cite{nezha}, Chain-of-Event~\cite{coe} and TORAI~\cite{torai} exploit multiple sources or event relationships. These approaches motivate our observability check with call spans. We hold back traces whose file availability discloses an incident. The resulting localization experiment has a known time window.
-
-\subsection{Testing hypotheses and taking action}
-
-Speculative root cause analysis~\cite{icse26} and HERO~\cite{hero} organize diagnosis around competing hypotheses. Gao et al.~\cite{active} address multiple roots through hierarchical reinforcement learning and predictions of fault scenarios under intervention. EffiHolmes~\cite{holmes} profiles different workload scales and uses paths and model reasoning to identify source locations. We use the same request across different versions and directly execute the proposed change set and its immediate subsets. The quantity of interest is whether a specific restoration contributes measurable benefit in the presence of its companions.
-
-Prior work spans mitigation recommendations~\cite{microsoft}, counterfactual debugging in Sage~\cite{sage}, resource management in FIRM~\cite{firm}, and deployment decisions at fleet scale~\cite{gandalf,panacea}. AIOpsLab~\cite{aiopslab} and ITBench~\cite{itbench} provide environments for executing operational tasks. STRATUS~\cite{stratus} explicitly considers transaction semantics and undo. We narrow the action space to reversible bindings. This allows testing an untreated control and auditing each member's performance relative to deleting it from a fixed proposal. Undo alone cannot identify which members produced the gain.
-
-GSO~\cite{gso} and SWE-Perf~\cite{sweperf} connect performance to real software changes and correctness checks. We use published optimizations as available actions. This evaluates selection and validation, leaving patch generation outside the claim. Our protocol draws on concerns about measurement bias~\cite{mytk}, repeated measurements~\cite{kalibera13}, paired comparisons under interference~\cite{duet}, and experiment cost~\cite{perfcost}. We distinguish logical equivalence on a recorded sequence from agreement when a shorter experiment changes the state of the machine.
-
-\section{Decision protocol}
-\label{sec:protocol}
-
-\subsection{When a diagnosis counts}
-
-Let $x_t$ be the telemetry for a completed sampling interval. At time $t$ a monitor can consume only $x_{1:t}$, frozen model parameters and already observed release metadata. A decision is an alarm time and an ordered list $L_t$ of candidate causes. The evaluator has $N$ reference incidents with disjoint windows $[s_i,e_i]$ per stream and sets $R_i$ of acceptable causes. It takes the earliest alarm $a_i$ issued inside each window. Let $D_i$ indicate that such an alarm exists. If there are $M$ alarms, $H=\sum_i D_i$ distinct hits give an event F1 of $2H/(M+N)$. We define the timely top-$k$ yield as
+\section{What does a minimal repair mean?}
+\label{sec:question}
+\subsection{A timing contract and its witnesses}
+Write $0$ for the installed program and $S$ for a nonempty set of
+edits to it. Each subset must be executable. Let $t(S)$ and $t_j(S)$
+denote total and stage times on a copy of a request also run on
+$0$. Write $b_j$ for the pre-release reference at that request's
+call count. A target $a$ specifies a required saving $g$, deadline
+multipliers $c,c_j$ and a set $J$ of protected stages from $D$.
+The timing conditions are
 \begin{equation}
- Y_k=\frac{1}{N}\sum_{i:D_i=1}
- \Ind\{L_{a_i}[1\!:\!k]\cap R_i\ne\varnothing\}.
- \label{eq:yield}
+\begin{aligned}
+t(S)&<(1-g)t(0), &t(S)&\le c\textstyle\sum_j b_j,\\
+t_j(S)&\le c_j b_j &&(j\in J).
+\end{aligned}
+\label{eq:contract}
 \end{equation}
-An absent ranking contributes zero. We average over uniformly broken score ties in service localization. For $H>0$, $Y_k$ equals the product of detection recall and conditional hit rate on \emph{those same} $H$ incidents. Selecting incidents with completed reports changes the denominator again. In single-injection recordings, we allow only one decision. An alarm before injection exhausts the opportunity. In continuous monitoring an early alarm counts against precision and a later, distinct alarm can still cover an event.
-
-Consider windows $[4,8]$, $[12,16]$, and $[22,26]$, with two predicted segments $[2,14]$ and $[23,25]$. Every segment and every window has an overlap. One-to-one overlap matching gives two hits and F1 of 0.8. Only one segment starts inside a reference window, giving F1 of 0.4. The three scores answer different operational questions. We use alarm issue time because a rollback cannot use a future overlap to decide when to start an investigation.
-
-\subsection{Forming a shortlist from a prefix}
-
-For a candidate horizon $h$, compare the latest $h$ observations with up to $W$ samples ending at $t-h$. Let $\bar x_{t,h}$ be the recent mean and $(\mu_{t,h},\sigma_{t,h})$ the preceding population mean and standard deviation of a channel. Define
-\begin{align}
- z_{t,h}&=\frac{\bar x_{t,h}-\mu_{t,h}}
- {\max\{10^{-8},\sigma_{t,h}+\lambda|\mu_{t,h}|\}},\label{eq:z}\\
- p_t&=\max(0,\min_h z_{t,h})+\min(0,\max_h z_{t,h}).\label{eq:p}
-\end{align}
-Clip $z$ at $\pm10^4$ and return zero with fewer than two preceding samples or an incomplete recent window. Forward fill only within a stream for the short contrasts. A positive $p_t$ means that every horizon supports an increase, with magnitude given by the least favorable horizon. Opposing signs yield zero. Prefix sums of values, squares and counts suffice for~(\ref{eq:z}). The implementation processes matrices for offline replay. A bounded buffer of $W+\max h$ observations per channel suffices for these statistics in a live monitor.
-
-\paragraph{Host data}
-We preserve the 30 raw inputs of KernSight~\cite{upstream}. For the seven candidate metrics plus instructions per cycle and maximum memory latency, compute $z$ at $h\in\{1,3,6\}$, $p$, the difference $z_{t,1}-z_{t,6}$ and the distance to the preceding 240-bin median divided by the interquartile range (IQR). The last statistic requires eight observations and an IQR floor of $10^{-8}$. Apply signed $\log(1+|x|)$ to these 54 derived features. Here $W=120$ and $\lambda=0.005$. Restart history at each host or gap. A histogram gradient boosting classifier~\cite{adaboost} estimates onset from the resulting 84 features. Only the first labelled bin is positive. A second classifier fitted on training onsets ranks root metrics. Both are evaluated at bucket completion. Any reference to an exact onset below means the same bucket, with up to a bucket of acquisition latency.
-
-We issue an alert on entering a high run, merging high bins separated by at most $g$ low minutes. A validation search maximizes strict F1 over 65 score quantiles from 0.65 to 0.999 and $g\in\{0,1,2,4\}$, breaking ties in favor of higher thresholds and smaller gaps. No future low bin is needed to announce a high bin. This arrangement allows reusing the same ranker with alarms from other detectors.
-
-\paragraph{Service data}
-We use completed five-second blocks and a shared binary classifier across services. At each block it scores each service as a candidate. A service must exceed the threshold on two consecutive blocks after 36 warm blocks. Its score is the minimum of the two scores. The first trigger fixes both the alarm and all ranks. The multiscale view includes channel levels, the three shifts, $p$ and the short--long difference with $W=36$. The peer view adds the deviation of $z_{t,3}$ from the across-service median and a margin between $|p|$ and the largest competing value. During training, each eligible post-injection block supplies the affected service, up to five sampled competitors and six sampled normal service-blocks.
-
-For each calibration recording, take the maximum sustained score over all services before injection. With $n$ such maxima, use their $\lceil(n+1)(1-\alpha)\rceil$-th order statistic and a strict exceedance, or infinity if the index exceeds $n$. We set $\alpha=0.10$ as a target per recording. A different application may have different normal extremes. We check the observed frequency rather than assuming calibration transfers.
-
-\paragraph{Executable workloads}
-The observable unit can also be a timed worker in a serial job. For worker $j$ let $b_j$ be the median time per call on the first 16 reference requests. Current durations and call counts are $t_j,c_j$, with total $T=\sum_j t_j$ and expected time $B=\sum_j c_j b_j$. Require $T/B$ above $\max(1.25,1+4d)$ twice consecutively, where $d$ is 1.4826 times the median absolute deviation (MAD) of warm ratios. Given a required reduction $\rho=0.20$ and a health limit $1.5 B$, the order for probing workers is descending in
+A hit $H_a(S)$ requires a valid output and timely execution.
+A miss $F_a(S)$ requires a valid output and a timing failure.
+An invalid output helps neither claim. For a required fraction
+$q$ we ask for
 \begin{equation}
- P_j=\min_{u\in\{a-1,a\}}
- \frac{t_{ju}-c_{ju}b_j}{\max\{\rho T_u,T_u-1.5B_u\}} .
- \label{eq:proj}
+\Pr(H_a(S))>q,\quad
+\Pr(F_a(T))>1-q\quad(\varnothing\ne T\subsetneq S).
+\label{eq:scope}
 \end{equation}
-The denominator is the reduction required to reach both targets for that observation, ignoring a strict inequality at the margin. The numerator estimates recoverable time under the previous cost per call. This accounts for legitimate increases in volume. Shared delays, nonlinearity and noisy counts can invalidate that estimate. No rank suffices for authorization.
+The probabilities include variation in requests and timing. A miss
+rules out a hit on that request. Every such $T$ thus has hit
+probability below $q$. The installed program cannot improve on
+itself for $g\ge0$. This is sufficient evidence of inclusion
+minimality. A smaller action elsewhere in the release may work.
+We make no claim of a unique fault or minimum edit count.
 
-\subsection{Checking a proposal and its constituents}
+The conditions can have different witnesses. For instance, on 13
+published lrzip workloads~\cite{bectl}, take configuration 55 as
+installed and 146 as reference, varying three binary options.
+At $g=0.2$, $c=1.5$ and $J=\varnothing$, BC hits on ten workloads.
+B misses on seven and C on all thirteen. With equal workload
+weights BC satisfies~\eqref{eq:scope} for $q=1/2$. Only four inputs
+show all three facts together. The full change ABC never hits.
+These constructed comparisons concern time alone. The table has
+no output oracle.
 
-Let $S$ be a proposed restoration from a known change set. A trial block runs the same input with the current release $\varnothing$ and with $S$. We prepare equivalent inputs before timing and randomize the order of the configurations within a block. Our implementation changes only process-local configurations. Let $T_b(S)$ and $t_{jb}(S)$ denote total and local durations in block $b$. We use ten fresh blocks per test. A total win requires
+\subsection{The question after selection}
+Start with all deadlines $J=D$, $g=0.20$ and $c=c_j=1.5$.
+Call this target the \emph{anchor}. Level 0 asserts~\eqref{eq:scope}
+there. Level 1 gives a minimal action for every $J\subseteq D$.
+For level $1+r$, $0\le r\le 2000$, also allow independent movement
+of $g,c$ and each applicable $c_j$ by up to $r/10\,000$ in either
+direction. Thus $r=500$ covers 15--25\% savings and multipliers
+of 1.45--1.55, with any subset of stage limits. Each box includes
+all intermediate values. The grid discretizes only the reported
+radius, expressed as $r/100$ percentage points.
+
+For a given $J$ the same action must work throughout the box.
+Its hit probability is lowest at the largest saving and smallest
+multipliers. Each subset's miss probability is lowest at the
+opposite corner. Both corners belong to the box, so testing these
+extremes suffices and is necessary. The order concerns requirements.
+Edits can interact arbitrarily.
+
+
+\section{From the first alarm to a decision rule}
+\label{sec:nominate}
+\subsection{Estimate the onset and rank changes}
+For a serial job, estimate each $b_j$ by the median time per call
+in 16 warm requests times the observed call count. Monitor the
+ratios $t_j(0)/b_j$ and $t(0)/\sum_j b_j$. For each channel use
+the larger of a fixed threshold (1.5 per stage, 1.25 overall)
+and one plus four scaled median absolute deviations of its warm
+ratios, with scale 1.4826. Trigger on two consecutive post-warm
+readings above the same channel's threshold. Only the evaluator
+knows when deployment occurred. An early first alarm or no alarm
+in the window consumes the opportunity.
+
+For the last two requests $i$ rank stages by their smaller
+projected contribution $w_j$ toward the required recovery,
 \begin{equation}
- T_b(S)<(1-\rho)T_b(\varnothing).
- \label{eq:total}
+\begin{aligned}
+d_i&=\max\{0.2t_i(0),\ t_i(0)-1.5\textstyle\sum_j b_{ij}\},\\
+w_j&=\min_i\{(t_{ij}(0)-b_{ij})/d_i\}.
+\end{aligned}
+\label{eq:rank}
 \end{equation}
-To pass the aggregate check, at least nine blocks must win, every observed output must satisfy an application-specific check, and median edited time must meet the limit fixed at the alarm. For a job the limit is $\sum_j L_j$, with $L_j=1.5c_jb_j$. For a scalar service we use its warm latency envelope. The margin is a declared intervention cost threshold. It excludes small but potentially valuable optimizations.
+A high rank suggests sustained excess that could be removed by
+returning to baseline. With a shared setting, e.g., a missing
+database index, we use plan information to associate excess
+with a change. This is a hypothesis. Only physical interventions
+can supply the measurements for confirmation.
 
-We add two tests of scope. First require $\med_b\,t_{jb}(S)\le L_j$ for \emph{every} worker, including those left alone. This guards against the hidden regression in Fig.~\ref{fig:case}. Second, for every restored worker $j\in S$, require nine local wins
+\subsection{Choose one proposal and its exceptions}
+Consider the three highest-ranked changes, or both in a two-change
+job. On each of three pilot requests, run every singleton and
+pair plus the installed version. At the anchor, take the first
+action $S$ with valid outputs throughout and at least two votes
+on each condition of~\eqref{eq:scope}. Order actions by size and
+then lexicographic rank. Abstain if none qualifies.
+In Fig.~\ref{fig:onset} the projections for A, C and B are
+3.20, 0.28 and $-1.93$. AC qualifies first.
+
+A singleton remains the recommendation for all $J$. For a pair
+$S$ ask where either singleton $T\subset S$ would suffice.
+Require its three outputs to be valid. On any pilot input where
+$T$ hits the job goal, record the set of stage deadlines it meets.
+The choice $J$ has two hits precisely if it is contained in the
+intersection of two such sets. Pool these intersections from
+both singletons. Keep only inclusion-maximal sets $M$, labeled
+by the singleton producing them. Prefer the earlier-ranked
+singleton on a tie. The rule is
 \begin{equation}
- t_{jb}(S)<(1-\rho)t_{jb}(S\setminus\{j\})
- \label{eq:delete}
+f(J)=\begin{cases}
+T & \text{first label }(M,T)\text{ with }J\subseteq M,\\
+S & \text{if there is no such label}.
+\end{cases}
+\label{eq:action}
 \end{equation}
-and valid outputs from both arms relative to the control. This comparison keeps the other restorations fixed. It rejects including an idle edit in a successful bundle. It tests a local benefit at this margin. Substitutes may exist, and a change may improve a different worker without affecting its own timing. Neither global minimality nor arbitrary functional equivalence follows.
+Order labels by rank, then bit mask. No label covers $D$ since
+a qualifying singleton would have been chosen first.
 
-\paragraph{Choosing a second proposal}
-Let A and B be the two highest ranked workers. Start with A. If it passes, stop. If its outputs differ or its median within-pair local reduction is at most $\rho$, try B alone. Otherwise, if B's untreated median in the first screen exceeds $L_B$, try A and B together. In the remaining case retry A once. This last decision avoids expanding scope in response to an isolated noisy measurement. Every second candidate, including a retry, uses fresh evidence. Its identity is fixed before collecting that evidence. For comparison of policies we execute all four subsets of A and B in each second block. Looking at the four outcomes and then selecting a favorite would invalidate the procedure.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{lattice.pdf}
+\caption{A case requiring three different actions. In a job combining
+pandas multi-index lookup (A), NumPy membership (B) and equality (C),
+the pilot labels BC with C and AB with A. Each edge adds a deadline.
+C has priority where both labels apply. AC is the smallest uncovered
+set of deadlines. The five tests at right establish all eight decisions
+at the reported radius. A single gate cannot express this rule.}
+\label{fig:lattice}
+\end{figure*}
 
-A passing screen changes the dispatch table of the local application. Ten new blocks rerun the checks after this change. Failure, exception or output disagreement restores the previous binding. There is no further attempt after failed confirmation. Comparators are evaluated on the same measurements unless otherwise stated. We count a successful repair when the retained action matches the entire intended set in a repairable episode. This strict outcome recognizes that a helpful partial change and a complete repair have different operational value.
+\begin{result}
+At most six labels are needed, and no representation of the
+same pilot region by tests $J\subseteq M$ can use fewer than
+the number retained.
+\end{result}
+\begin{IEEEproof}
+There are at most $2\binom{3}{2}$ intersections. Smaller sets
+can be removed since a surviving superset still supplies an
+eligible action. Every maximal $M$ needs a test covering $M$
+itself. A larger test would also cover an unqualified choice.
+The bound of six is attainable with six deadlines if each of
+the six singleton runs passes the job and misses a different
+deadline. Each intersection then omits a distinct pair.
+\end{IEEEproof}
 
-\subsection{What the win condition controls}
-\label{sec:bound}
+In Fig.~\ref{fig:onset}, A satisfies AB on the pilot. The
+rule restores A unless C is protected. In Fig.~\ref{fig:lattice},
+two labels are needed. Deciding among all eligible actions
+independently at each $J$ might break ties differently. Our
+representation fixes one choice. Freeze this rule, the workload,
+targets, sample sizes and output checks before confirmation.
 
-For a proposed set fixed given the preceding history, consider the null that at least one required comparison has conditional win probability at most $1/2$ at every block. This must hold for a fixed null comparison given earlier blocks and all information used to choose the proposal. The past may include a previous failed screen. Ties are losses.
 
-\emph{Claim.} Under this conditional null, the probability of admitting any such proposal during an alarm with at most two attempts is at most $22/1024$.
+\section{Testing the complete rule}
+\label{sec:test}
+\subsection{Which witnesses are needed?}
+Use new, matched requests. Within a request run the necessary
+variants and control in random order. A wrong result vetoes any
+report that recommends that variant. Keep the anchor alone if
+a secondary recommendation fails but the anchor still qualifies.
+An invalid subset cannot supply a miss. A failed behavior check
+after timing can also withdraw an action. We never try a new
+proposal on the same trigger.
 
-\emph{Argument.} For a true null comparison let $q_b$ be its conditional probability of a win. Generate a binary outcome by thresholding a fresh independent uniform variate at $q_b$, with the remaining evidence generated conditionally on that outcome. Using the same variate with threshold $1/2$ can only add wins. Thus the probability of at least nine wins is at most
+Call $J$ \emph{uncovered} if it lies in no labeled set. For
+a complete report at radius $r$, check the following conditions.
+\begin{enumerate}
+\item Require $S$ to hit at $D$ and each singleton label to hit
+at its own $M$, at the hard numerical corner.
+\item For every inclusion-minimal uncovered $J$, require each
+singleton of the pair to miss at the easy corner.
+\end{enumerate}
+These conditions are necessary. Only its own label serves a
+maximal $M$, and $S$ serves both $D$ and every uncovered $J$.
+They suffice because hits persist on smaller protected sets and
+misses on larger ones. This is a boundary description on a
+Boolean lattice~\cite{dual}. In Fig.~\ref{fig:lattice} it reduces
+the test to three hits and two misses, each measured over a
+sample of requests.
+
+\subsection{Why two deadlines suffice to explain a pair}
+\label{sec:two}
+The pilot can describe six maximal sets. Which descriptions can
+survive confirmation? Consider \emph{any} assignment to A, B and AB
+that uses AB at $D$, including a table chosen separately for each $J$.
+
+\begin{result}
+\label{res:two}
+If a complete assignment passes on the same $n$ requests with
+$3k>2n$, at most two maximal deadline sets use a single edit.
+Every choice requiring AB contains a choice of at most two
+deadlines already requiring AB.
+\end{result}
+\begin{IEEEproof}
+A single edit hitting $k$ times at $M$ still hits at every
+$J\subseteq M$. It cannot have $k$ misses there. Hence all such
+$J$ must use a single edit. If A serves two distinct maximal
+sets $M,N$, it hits on at least $2k-n$ common rows, and thus on
+their union on those rows. The union requires AB. But A has at
+most $2(n-k)<k$ misses there, a contradiction. The same argument
+applies to B. To force the pair, take one deadline outside each
+maximal set from the given choice. If there are no sets, the
+job requirement alone suffices.
+\end{IEEEproof}
+
+The strict inequality matters. Take six deadlines and three
+rows. A misses only deadline $i$ on row $i$, B misses only
+$i+3$, and AB always hits. For example, use a limit of 150,
+a time of 180 for late stages, 20 for timely ones, and 300
+per stage when installed. All edits meet the job goal.
+At $k=2$, A serves choices with at most one of the first
+three deadlines, B those with at most one of the last three.
+There are six maximal single-edit choices. Forcing AB takes
+two deadlines from \emph{each} group. In contrast, 10/13 and
+12/16 satisfy the strict condition. Two deadlines are necessary
+in Fig.~\ref{fig:lattice}.
+
+This also yields a diagnostic upper bound. For each eligible
+singleton take the deadlines it meets individually with the
+job on $k$ rows each. If it serves a maximal set, that set
+must equal this list. Any extra deadline gives the same
+union contradiction. If it serves no maximal set, the other
+singleton must cover its whole list whenever it hits the job
+on $k$ rows. Thus retain the maximal lists, check joint hits
+on each and check misses outside. This determines if any
+assignment could pass on these data. We never recommend an
+action from this retrospective calculation.
+
+
+\subsection{Check all choices without listing them}
+Suppose a miss condition needs $k$ votes in $n$ requests.
+For a given singleton record the mask of met deadlines on each
+job hit at the easy corner. A valid job miss contributes no mask.
+An invalid output contributes $D$ since it cannot prove a miss
+anywhere. The mask of an eligible input can be empty.
+\begin{result}
+\label{res:intersections}
+A required miss count falls short somewhere if and only if some
+intersection of $n-k+1$ recorded masks is uncovered.
+\end{result}
+\begin{IEEEproof}
+A shortfall at an uncovered $J$ gives at least $n-k+1$ masks
+containing it. Their intersection still contains $J$ and therefore
+is uncovered. Conversely such an intersection is itself a choice
+with fewer than $k$ valid misses.
+\end{IEEEproof}
+For ten votes in thirteen requests, only four-way intersections
+matter, at most 715 per singleton irrespective of $|D|$. Our
+implementation merges equal intersections and drops covered
+ones, since additional intersections only remove deadlines.
+Bit operations still depend on $|D|$. In general the number of
+distinct intersections can be exponential in the sample size.
+
+\subsection{How far do the results extend?}
+For a required probability $p$, use $p=q$ on hits and $p=1-q$
+on misses. In $n$ fresh observations require
 \begin{equation}
- \Pr\{\mathrm{Bin}(10,1/2)\ge 9\}=(10+1)/2^{10}.
+k=\min\{i:\Pr[\Bin(n,p)\ge i]\le\alpha\},\qquad\alpha=0.05,
+\label{eq:cut}
 \end{equation}
-Admission requires \emph{all} comparisons to pass. Its event is contained in the rejection event for the fixed null comparison. This intersection--union argument needs no independence between total and local wins. Conditional on reaching either attempt the same bound applies to an ineffective proposal. The union bound gives the stated result. The discrete cutoff is the smallest count meeting a one-sided level of $0.05/2$. Confirmation can only remove admissions.
+taking $n+1$ if needed. Test the anchor and then the complete
+rule. Binary search gives the largest supported radius in at
+most eleven further checks. All use the same observations.
 
-Randomized order reduces systematic order bias. Under a sharp null with no carryover, for fixed first and second potential durations at most one order can beat a positive margin. Under interference, a missing functional case, correlated load or heterogeneous weak effects, the conditional assumption may fail. The bound concerns one alarm and one fixed policy. It does not control a sequence of releases, choosing among policies after evaluation, or the probability of breaking software.
+\begin{result}
+Conditional on selection, if fresh matched rows are independent
+and identically distributed, the probability of reporting any
+false level in this trial is at most $\alpha$.
+\end{result}
+\begin{IEEEproof}
+Fix the population law. If a first false level exists, some
+fixed condition there has vote probability at most $p$.
+Reporting that level or any larger one requires its count
+to reach $k$. The probability is bounded by~\eqref{eq:cut}.
+A veto can only remove a report.
+\end{IEEEproof}
+This combines a one-sided tolerance calculation~\cite{wilks},
+an intersection-union test~\cite{iut} and a fixed sequence
+\cite{bauer,ltt}. All dependence within a row is allowed.
+The bound concerns any false timing claim in one trial,
+including after choosing deadlines from a reported range.
+It does not bound the error fraction among returned actions
+or cover trying different procedures and picking a winner.
 
-\paragraph{Stopping for futility}
-For a fixed stream with $w$ wins and $r$ pairs remaining, reject if an output differs, if $w+r<9$, or if padding remaining edited durations with zeros already gives a median above the limit. Positivity makes the padded median a lower bound. Each condition makes acceptance impossible under any continuation. The rule preserves the decision on the same stream and never accepts early. Skipping work can change caches and scheduling. We therefore measure agreement again in fresh executions.
+\subsection{How many executions does the rule add?}
+\label{sec:skip}
+Use a common $n,k$ and $q=1/2$. First consider a fixed action
+tested only at the anchor. Before each request stop if a veto
+occurred or even perfect remaining votes cannot reach $k$ for
+some condition. Otherwise run the control and $S$, checking
+all of its outputs. Run each proper subset until it has $k$
+valid misses. On an arbitrary table of binary votes, every one
+of these readings is necessary to reproduce the full answer
+in the same request order. The next output of $S$ could veto.
+For a subset with $x<k$ misses so far, assign exactly $k-x-1$
+misses in later rows and make all other conditions succeed.
+The next vote alone decides the outcome. This argument assumes
+actions are chosen before seeing any part of the next row.
 
-\section{Study design}
+For the full rule, find the highest possible level $U$ by crediting
+every unread cell as favorable on each obligation separately.
+This gives an upper bound even if the votes cannot occur together.
+While $U\ge1$ retain every recommended action for output checks.
+Omit a subset only when it can no longer veto a possible report
+and its observed votes already suffice through $U$. The bound
+can only fall, so the subset never needs to return.
 
-\subsection{Evidence available at each stage}
+\begin{result}
+On any fixed response table this procedure reproduces the dense
+report. A pair costs at most $2(n-k)$ more executions than the
+optimal anchor check above. A singleton costs no more.
+\end{result}
+\begin{IEEEproof}
+An omitted cell cannot change any attainable level. At the
+horizon all obligations are either measured or settled. Both
+schedules stop on the same first impossibility of the anchor
+and read the same controls and $S$. When the anchor can drop a
+subset, it has observed at least $k$ requests, leaving at most
+$n-k$ for that subset. The bound is tight if both singletons
+are recommended on some deadlines, the rule succeeds and
+both always miss at the anchor. Each remaining output could
+veto the complete rule.
+\end{IEEEproof}
+This is an information cost. Changing the loop can change the
+responses themselves. We test that distinction experimentally.
 
-We distinguish three sources of evidence. The first contains metric-derived labels, the second provides injected or annotated faults, and the third allows interventions. Only the third supplies comparisons of executed actions. We specify the populations and conditioning events so that a reader can determine where a reported success rate applies.
+\subsection{Can a higher service goal fit?}
+\label{sec:floor}
+Let $h(p)$ be the smallest positive integer with $p^{h(p)}\le
+\alpha$. For $s=|S|$ and $q\ge1/2$ the smallest fixed confirmation
+budget admitting \emph{any} positive anchor decision by a
+deterministic monotone rule on matched binary votes is
+\begin{equation}
+ 2h(q)+(2^s-2)h(1-q).
+\label{eq:floor}
+\end{equation}
+Such a rule must accept a perfect table if it accepts anything.
+Make all conditions but one perfect and draw independent votes
+on the remaining one at its null boundary $p$. With arbitrary
+interactions this is possible by varying just one duration.
+Acceptance then has probability at least $p$ to the power of
+the draws on that condition. Each nominee draw also needs a
+control. Requiring unanimity and sharing controls attains the
+bound. Power may be low. Even a true 95\% hit rate produces 29
+of 29 hits only 22.6\% of the time.
 
-\paragraph{Host histories}
-We reconstructed AMTrace-v2 Complex from the historical release of KernSight~\cite{upstream}. The audited snapshot contains 1,625,426 one-minute rows from 1,050 nodes and 65,239 labelled intervals. Hosts are disjoint across the supplied train, validation and test sets, which contain 1,153,273, 233,757 and 238,396 rows respectively. All 9,716 test incidents on 154 hosts count. The seven labels identify a frequency ratio, cycles per instruction, cache misses per thousand instructions, memory bandwidth, mean memory latency and two socket imbalance measures. The labelling rules use related measurements. Accuracy here measures recovery of weak labels, with a substantial risk of learning the rules themselves.
+\section{Evaluation design}
+\label{sec:design}
+We ask how often deadline choices require different repairs
+(RQ1), how onset detection and localization affect recovery
+(RQ2), what the guarantees cost (RQ3), and when a repair
+fails reassessment (RQ4). We count a job crossing a release
+once, including early alarms, silence and rejection. A job
+execution runs one version on one input. Different jobs share
+changes. Our contrasts describe each design separately.
 
-We reran the original detector, PyRCA scoring and reranking, lagged residual check, chain construction and template reporting. Statistical scoring runs without the optional domain graph. We did not invoke an optional language model. We made dependency and data-loading changes for CPU execution and kept the shipped score and segment rules. Those rules merge gaps and cap segment lengths. We rescore their actual segments and separately recalibrate their point scores on validation under our matching rule. A common ranker controls one important source of variation. The onset and root classifiers use 100 and 90 boosting iterations, respectively, up to 31 leaves, learning rate 0.09, and a minimum of 32 observations per leaf. We balance classes only for detection. Neither model receives IDs, event boundaries, derived label scores or split identifiers as features.
+\subsection{Jobs and interventions}
+\paragraph{Discovery and repetition}
+We selected eight CPU-runnable historical pandas and NumPy
+optimizations from GSO~\cite{gso} that could share dependencies.
+For each unordered triple, reverse one or two optimizations
+and advance the rest, giving $56\times6=336$ mixed releases.
+The method sees no directions. No delays are injected. Include
+56 releases reversing all three and 168 advancing all three
+with unchanged, increased or unobserved extra work.
 
-\paragraph{Services and transfer}
-We use all 735 recordings in RCAEval~\cite{rcaeval}, 245 each for Online Boutique (OB), Sock Shop (SS) and Train Ticket (TT). In each of three folds we hold out a complete application. For each dataset in the other two, we sort the families defined by dataset, service and fault by a deterministic hash. Roughly a quarter of the families form calibration data. Training uses 369 or 370 recordings and calibration 121 or 120. The models use 80 iterations, at most 15 leaves, minimum leaf size 40 and learning rate 0.08. We share these settings across feature sets. The evaluation window is from injection through 120 seconds after injection. No injection schedule, absolute clock, recording length or service identity enters a classifier.
+After exploring these jobs, we repeated the 336 changes with
+new inputs and orders, then with exactly one call per routine
+to change load shares. Each repetition adds 56 all-forward
+and 56 unchanged controls. These runs reuse the same edits.
+Six linked producer--consumer jobs let one stage transfer
+work to another. Crossing four initial settings with three
+input mixes and four repetitions gives 288 changes plus 72
+controls. We also ran 360 changes of Brotli version, quality
+and window, with 60 controls. Here a hit requires valid decoding
+and at most 5\% byte growth over the installed output.
 
-We average one-second observations in completed blocks, align CPU, memory, disk, socket, latency percentiles, workload and error channels, and represent absent channels by zero. The initial comparisons use service observations and statistical baselines on a common reference. We also test a multivariate Bayesian online detector adapted from BARO~\cite{baro}. It uses available latency and error channels, warm-only range scaling, a Student-$t$ predictive density, constant hazard $1/50$ and up to 32 run-length states. We compare a jump of more than one in the most probable run length with calibrated log odds of recent runs. At an alarm we rank by the maximum robust deviation over the last six blocks. These implementation and input choices preclude a direct comparison to published BARO numbers.
+\paragraph{Query plans and rewrites}
+On SQLite we switched all eight optional indexes in the
+Chinook database~\cite{chinook}, from all 256 states for each
+of two workloads, with 64 further unchanged controls. Each
+workload runs eight queries, with or without joins. Attribute
+positive excess on a query to indexes that disappear from its
+plan. In a second database, Sakila~\cite{sakila}, we wrote six
+reports on a numeric projection. Switching four of six indexes
+from each of 64 states yields 960 changes. Add 64 changes
+with a demand shift and 128 controls. Here we require a query
+to lose the same index on both high readings, with timing
+excess on that query or the job. This cannot detect regressions
+with stable plans.
 
-We add two chronological stress tests. On four DéjàVu datasets~\cite{dejavu}, A1, A2, B and C, the first half of the observations fits candidate classifiers, the next quarter tunes alarms and the final quarter tests them. A1 and A2 are kept separate. C consists of separated windows. We credit any labelled root in the first 120 seconds following onset. In Nezha~\cite{nezha}, we apply the RCAEval model trained without the corresponding application to all available minute samples on four days. We allow an earlier day per application for threshold calibration and test on the later day, using a three-minute window. We do not claim the source methods' published results with these different inputs and tasks.
+For a DuckDB upgrade from 1.5.6 to 2.0.0 we adapted eight query
+patterns from issue reports~\cite{duckissues} and wrote a forward
+SQL edit per query. We used all 56 triples and 14 controls.
+These databases run in memory. Check each result against a
+Python oracle and each retained action on four boundary inputs.
 
-\paragraph{Order export service}
-A read-only SQLite catalog contains 24,000 rows. The service retrieves, renders and encodes results. Six settings affect key lookup, sorting, JSON formatting, whitespace handling, Base64 encoding and compression. Every release changes all six settings. The input determines which paths matter. We vary workload size, switch the configuration at a random index from 20 to 32, and stop on the first alarm or after twelve changed requests. Four preheating calls precede the trace. Using 16 warm measurements, we set a limit of the larger of $1.5$ times median latency and the median plus six scaled MADs. Two consecutive breaches must also have $p>1$ for wall and thread CPU times at horizons 1, 2 and 3. We rank stages by positive excess duration times $\log(1+\max(0,p))$ and try the first two available reverts in stage order.
+\paragraph{A change to a production default}
+Polars 2.0.0 changed the default engine for lazy collection
+from in-memory to streaming~\cite{polarsguide}. Pinning
+individual queries to the old engine keeps the new package.
+We implemented all ten grouping and five join tasks from
+the H2O.ai benchmark~\cite{h2obench} on the current lazy API,
+adapting schemas and scales to one CPU. From 1.44.2 to 2.0.0
+run every triple, giving 455 jobs on 8,192-row batches. Run
+every pair at this scale, on 65,536 rows, and with 2.2.0 at
+the original scale. Add 154 unchanged controls. Compare full
+output multisets with independent NumPy calculations and run
+four additional boundary tests. These are constructed jobs on
+one migration, including queries that may never slow down.
+In a separate study we run all 15 queries together with just
+two editable sites, one per operation family. Cross the two
+new releases and two batch sizes with 16 changes and four
+unchanged controls per cell.
 
-Two shuffled batches give 60 episodes for each of 13 scenarios. Six single regressions define the 360 repairable episodes. The remaining 420 cover steady operation, persistent load, a transient burst, two incompatible edits, a delayed output incompatibility and a compound regression with no designated one-edit solution. The two proposals are fixed together before collecting any pairs. They share inputs with independently randomized order per comparison. Fresh audit inputs are held back. The order service compares decoded logical results, including whitespace and lookup results. We record both candidates to permit paired policy replay. Only the selected action enters the guarded application state.
+\subsection{Timing, controls and assessment}
+After warmup, record 20--28 pre-release requests including
+the 16 for reference and 12 installed requests. Use only the
+first alarm prefix. Draw fresh matched requests for the pilot
+and confirmation. The 80-execution decision cap excludes
+monitoring, functional probes and assessment. For $q=0.5$,
+maximize single-condition power at 0.8 over available horizons
+using~\eqref{eq:cut}. With three candidates, subtract 21 pilot
+executions and use at most 26 fresh requests. Require 18 of
+26 for a singleton or 10 of 13 per condition for a pair, at
+most 73 executions. With two candidates, pay 12 for the pilot
+and require 12 of 16, at most 76 executions.
 
-\paragraph{Versioned jobs}
-We identified eight GSO~\cite{gso} changes in NumPy and pandas whose affected Python routines could run without rebuilding native dependencies. We fixed the file hashes and workloads before timing. The study extracts the definitions and uses shared installed dependencies with compatibility bindings. We first check each change independently, then create eight three-worker jobs, permuting worker positions per episode. Each worker executes a batch of calls on every request. The assignment of revisions to regressions is controlled. We reverse an optimization by binding a worker to its predecessor. The rollback restores the optimized version. An unchanged worker has identical code in the two bindings. Reverting it is excess scope, even if it causes no measurable harm.
+Reassess on distinct matched inputs, 20 for routines, linked
+jobs and Brotli, 100 for Chinook, 64 each for Sakila and
+Polars, 128 for DuckDB. A report is \emph{supported} if each
+recommended action passes output checks and each condition
+exceeds its specified empirical fraction. A tie is inconclusive.
+Test the corners of a reported range and all applicable sets of
+deadlines. We distinguish support at stated values from support
+through the exact endpoint. Neither is population truth.
 
-Each job has five conditions. One worker regresses, one regresses while a healthy worker triples its call count, two regress, only volume changes, or the release is steady. The switch is uniformly placed at indices 20 through 28. The monitor has at most twelve subsequent observations including the switch. We first ran eight repeats per cell, then fixed the deletion protocol after inspecting the failures. The second study uses twelve new repeats per cell. Inputs are recreated separately for every arm using matched seeds. All returned arrays, tabular results or scalars must pass the workload's equivalence check. In both studies inference uses durations, counts and opaque positions. The evaluator alone knows which positions regressed.
+We developed the conditional rule after the routine, linked
+and Chinook experiments. We fixed its comparison with a
+constant action before examining DuckDB and Sakila outcomes.
+We then specified a physical test on Polars before running
+any queries. Other studies replay the rule on complete tables,
+charging only the calls it would read. The databases also
+have separate physical runs for job-only goals. The two
+settings may differ in both inputs and timing context.
 
-\subsection{Analysis and execution}
-
-Local design notes precede the main comparisons. These are dated development records without external registration. The longer-history ablations, alternative calibration, Bayesian comparison, additional cohorts, and deletion study followed earlier observations. We mark them as exploratory. We report results even if a simpler control does as well. For paired differences we use 5,000 percentile bootstrap draws, resampling hosts, fault families within each held-out application, or repair scenarios as appropriate. Bounds describe sensitivity to the observed groups. Training and calibration are fixed across draws. The three target systems and the overlapping job templates do not support population-wide inference.
-
-All executions use a Linux CPU environment limited to four virtual CPUs and 16\,GiB of memory, without a GPU or a model service. In a clean Python 3.12 rerun with two OpenMP threads and one BLAS thread, the five-stage path took 1,094\,s, with 4.47\,GiB peak individual process RSS. The host study including three new model pairs and common-ranker checks took 149\,s and 2.74\,GiB. The work differs, so these are feasibility measurements. The baseline, host models, ablation and two service evaluations regenerated the same five summary files. Timings, including downstream interventions, can vary on a different CPU.
+\paragraph{Adaptive comparators}
+Keep the same alarm, pilot, nominee $S$ and assessment. A
+\emph{switch} uses the first singleton in $S$ qualifying on
+job time alone, whenever one particular stage is unprotected.
+Choose the stage whose removal gives that singleton the most
+pilot hits, breaking ties by position. Otherwise use $S$.
+\emph{Enumeration} selects separately at every $J$, in pilot
+order, among subsets of $S$ or among all six actions. Confirm
+all choices together within 80 calls, reducing the horizon
+if the union of required variants grows. No outside actions
+were timed in Polars confirmation. We defined these competitors
+before inspecting Sakila and Polars verdicts.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{targets.pdf}
+\caption{(a) Recheck the same action on assessment inputs after
+dropping or adding stage limits. A contradiction is a sufficient
+subset (top) or an insufficient nominee (bottom). (b) Reports
+supported across the indicated range. At A, require only the
+initial target. From zero onward cover every choice of deadlines.
+The rule and the fixed stage decision coincide at A. A job-only
+start can select different actions.}
+\label{fig:targets}
+\end{figure*}
 
 \section{Results}
 
-\subsection{RQ1. From reports to timely diagnoses}
-
 \begin{table}[t]
-\caption{Three scoring rules on the same 8,165 shipped segments and 9,716 events. Counts identify which predicted segments and true events receive credit. Rates are percentages.}
-\label{tab:matching}
+\caption{Complete reports / supported complete reports. Fixed,
+one switch and our rule at the original numbers, followed by
+our rule allowing five points of variation. A dash marks an
+unevaluated comparator.}
+\label{tab:rules}
 \tbl
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Rule & Segments & Events & P & R & F1\\
+Series & $N$ & Fixed & Switch & Rule & $\pm5$\\
 \midrule
-\readrows matching.tex 
+\readrows rule_rows.tex
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\paragraph{What the original score measures}
-We recover the published overlap F1 of 82.8\%. Table~\ref{tab:matching} changes only the matching rule. Many-to-many overlap allows a segment to receive credit for several later events. One-to-one matching lowers F1 to 63.2\%. Requiring an issued alarm inside the event gives 45.6\%. The last rule gives no credit for an alarm already active before the event, even if it might still be useful to an operator. An early warning task would require its own lead-time window.
+\studyQ{1}{Which deadlines change the decision?}
+\paragraph{How often a second change is excessive}
+On discovery the procedure returned 190 actions at the anchor.
+Assessment supported 187, including 83 pairs. When we dropped
+the stage limits, a singleton sufficed in 66 of these 83.
+One tied, leaving 16 supported pairs. Conversely, starting
+with just the job limit and then adding stage limits defeated
+91 of 213 supported singletons (Fig.~\ref{fig:targets}a).
+The largest loss in support for a fixed action occurred when
+making deadlines optional. Allowing another five points of
+numerical variation cost only eight more decisions.
 
-The ranking path received 6,677 matched segment rows and produced 6,573 reports. Under the shipped assignment, these covered 5,310 distinct events. Of the reports, 4,160 identified the labelled root (63.3\%). Crediting the original report at the start of each segment, the first-issue rule changed 628 assignments with report IDs and gave 2,868 correct first diagnoses across 9,716 incidents (29.5\%). This is a retrospective credit. A segment's final report can use later evidence. Requiring the selected segment also to end inside the incident leaves 1,965 correct cases. Neither estimate measures original reporting latency.
+\paragraph{When a rule helps}
+The complete rule gained 41, 50 and 48 supported decisions
+over keeping $S$, losing none across the three runs
+(Table~\ref{tab:rules}). Even with five points of variation
+the gains in total were 30, 38 and 37. At their own reported
+endpoints, 141 of 159, 167 of 183 and 139 of 155 complete
+rules still had support. In Fig.~\ref{fig:onset} the radius is
+9.26 points. One basis point further, C alone yields just nine
+valid misses with only deadline C, so we can no longer rule
+out keeping A's new implementation.
 
-\begin{table}[t]
-\caption{Host-disjoint performance. Hits are unique events. F1 and yields are percentages. The first row uses retrospective report credit. The last group is exploratory.}
-\label{tab:hosts}
-\tbl
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule
-Detector and ranking & Alerts & Hits & F1 & \Y & $Y_3$\\
-\midrule
-\readrows amtrace.tex 
-\bottomrule
-\end{tabular*}
-\end{table}
+Among the 52 supported complete rules starting with a pair in
+discovery, the job alone forced both edits in 11. One deadline
+sufficed to force the pair in 36, leaving five requiring two
+together. On the repeat these counts were 15, 40 and ten, and
+on the one-call run 13, 47 and one. A short explanation need
+not mean a small concession. For example, in repeat 513 either A
+or B forces both edits. A maintainer must waive both deadlines
+to keep a change.
 
-\paragraph{How much comes from detection?}
-The multiscale model recovers 5,764 events and identifies 4,633 roots (Table~\ref{tab:hosts}). Of these, 4,058 diagnoses are correct in the first labelled bucket. Its conditional hit rate of 80.4\% yields 47.7\% over all incidents. The increase over retrospective reports is 18.2 percentage points (95\% host interval 16.5 to 19.9). This difference includes changes to the ranking method and supervision.
+The switch heuristic won five cases and lost five against
+the full procedure. It won one and lost eleven on the repeat,
+then split two discordances on the one-call run. Both forms
+of enumeration matched the supported cases of our rule in
+all three runs. Only twice did open enumeration substitute
+an edit outside $S$. The compact representation saves testing
+each assignment separately. On small jobs explicit search
+is competitive.
 
-A stricter control applies the new ranker to both detectors. Recalibrating the original point score raises yield from 34.2\% to 43.4\%. The remaining advantage of the new detector is 4.24 points (2.09 to 6.38), with 134 more alarms and 659 more distinct detections. Conditional precision of the top-ranked cause actually favors recalibration, 82.7\% against 80.4\%. The increase in incident coverage offsets that decline. Keeping the new detector and replacing its ranker with the current-value model lowers yield to 45.6\%.
+A shortcut tests the rule at $J=\varnothing$ and $J=D$,
+then accepts it everywhere. On discovery it produced 164
+supported decisions and 15 unsupported, compared with 156
+and three. Changing the assigned action between endpoints
+can hide a failure. Conversely, dividing $\alpha$ by the eight
+assignments produced only 124 supported decisions.
 
+\paragraph{Pilot error or uncertain evidence?}
+Holding the nominee and votes fixed, the calculation in
+Section~\ref{sec:two} allows 167, 188 and 157 complete rules
+in hindsight. The procedure confirmed 159, 183 and 155.
+Thus of the 190 discovery anchors, only eight could have
+gained a complete decision through better labeling. In 23
+even an exhaustive search over assignments would fail.
+We checked feasibility independently by trying each legal
+action at each set of deadlines.
+
+\paragraph{Transfer}
+No linked job retained a pair at the all-stage anchor.
+Chinook yielded only 26 nominations and one additional supported
+decision. On DuckDB, six anchor actions were supported but
+only two complete rules, both constant. Although a pair
+can satisfy all deadlines, simplifying it reliably without
+some deadlines is a separate problem.
+
+Our prespecified Sakila comparison yielded a smaller gain.
+Starting with all six deadlines, only 124 of 960 deployments
+produced a proposal and 39 had a supported anchor, six of
+them pairs. The rule supported 37 complete answers versus
+33 with a fixed action, four gains and no losses. A single
+switch matched all four. Just one of the 64 hot deployments
+and neither set of 64 shams yielded a complete answer.
+
+On Polars no complete report survived confirmation on the
+455 triples. One passed at the anchor. Only three complete
+reports emerged across the pair studies, all constant. The
+retrospective calculation gave zero on the triples. Nor did
+we confirm a complete rule on any 15-query job, even with a
+known release marker. With 2.0.0 and small batches, 11 of
+16 such jobs had some action supported on new inputs at
+every deadline choice. We investigate this discrepancy in RQ4.
+
+\paragraph{When a fixed action does better}
+For an external check we took the first ten operation costs
+on ten named workloads in the SQLite tables of Huang et
+al.~\cite{issta25}. Use their sum per workload and protect any
+of the ten terms. On 4,096 sampled two-option contrasts,
+take opposite configurations as reference and installed,
+drawing workloads uniformly with replacement. We integrated
+over every pilot and confirmation outcome by grouping identical
+votes. Across 1,024 choices of deadlines, expected true
+complete answers summed to 9.69 fixed, 8.18 switch and 8.17
+with our rule. With three options and another 4,096 draws the
+counts were 12.94, 12.90 and 12.90. A small pilot can select
+an unnecessary exception. These are exact sampling calculations
+on fixed costs, without output checks.
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{duration.pdf}
-\caption{Change in top-one yield from retrospective first-report credit to the multiscale pair, by true duration in minutes. Bars show paired host bootstrap intervals. The detector has no access to these durations.}
-\label{fig:duration}
+\includegraphics[width=\columnwidth]{detectors.pdf}
+\caption{The effect of the first alarm on 336 controlled releases per
+run. D, R, O indicate discovery, repeat and one call. Other denotes a
+timely alarm without a supported decision. Silent means no alarm.
+Numbers at right count supported stage-constrained actions.}
+\label{fig:detect}
 \end{figure}
 
-\paragraph{Where the gain disappears}
-Single-bin cases account for 3,877 events. Correct diagnoses rise from 746 to 1,621. For the 889 events lasting at least 16 bins they fall from 608 to 495 (Fig.~\ref{fig:duration}). The negative difference remains with the common ranker on shipped alarms. A loss concentrated on the first bin of training events can underweight ongoing evidence. Duration itself is available only to the evaluator. The aggregate result is also affected by class imbalance. Macro-averaging the seven root-specific yields gives 33.8\%. Restriction to the 9,521 events in the two primary label quality groups gives 48.0\%.
+\studyQ{2}{Which alarm and which proposal?}
+\paragraph{An alarm is an opportunity to intervene}
+We replayed Apache Otava 0.8.1~\cite{otava,hunter} on every growing
+prefix using default settings. We took the first upward split
+after the reference on any channel, charged at the time it became
+visible. We also used multivariate Bayesian online detection adapted
+from BARO~\cite{baro}. On each prefix we rescaled stage ratios to
+$[0,1]$, used a hazard of $1/50$ and signaled on a change in modal
+run length exceeding one in absolute value. A CUSUM~\cite{page}
+accumulated positive excursions of robustly standardized log ratios
+with drift 0.5. We calibrated it on maxima from 224 separate steady
+traces at the 95th percentile. Each detector gets the same proposal
+and confirmation procedure at its own first alarm.
 
-Removing the pair of derived features $p$ and $z_{t,1}-z_{t,6}$ barely changes yield, as does removing the long reference alone. The largest difference is between the full feature set and a single recent contrast. The ablation supports combining temporal information, with little evidence that every feature must be retained.
-
-\subsection{RQ2. Failure modes under transfer}
+Fig.~\ref{fig:detect} shows the cost of signaling early. On discovery,
+Otava and the Bayesian detector both had median delay zero among
+timely alarms. But Otava signaled prematurely on 121 releases and
+the Bayesian detector on 29. They led to 140 and 199 supported
+actions. The Bayesian rule recovered 24 actions missed by two
+consecutive highs and lost 12. These discordant counts were 18
+versus 17 and nine versus 15 on the new runs. CUSUM minimized
+early alarms but had a median delay of three and missed more
+opportunities. The online use of a batch detector on noisy short
+runs is specific to this comparison.
 
 \begin{table}[t]
-\caption{First decisions on 735 held-out application recordings. E is early, H is timely, M is late or missed. C is conditional top-one accuracy on H. C and yields are percentages. The second and third groups are exploratory. Only the last uses target calibration.}
-\label{tab:services}
-\tbl\setlength{\tabcolsep}{2.9pt}
+\caption{Changing only the decision policy after the same alarm.
+Each cell splits the returned actions into supported/other, out of
+336 changes in each run. D, R, O as in Fig.~\ref{fig:detect}.}
+\label{tab:policies}
+\tbl
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Method & E & H & M & C & \Y & $Y_3$\\
+&\multicolumn{3}{c}{Stage and job}&\multicolumn{3}{c}{Job only}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & D & R & O & D & R & O\\
 \midrule
-\readrows services.tex 
+\readrows policy_rows.tex
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\paragraph{Ranking is easier with a given time}
-With a known injection and 60 seconds of follow-up, robust scoring from BARO, standard deviation scoring and the peer model give 77.6\%, 79.9\% and 81.9\% top-one accuracy. On the 347 timely peer alarms, the three rankers give 77.2\%, 82.4\% and 91.6\%. This latter comparison favors a population selected by the peer detector. The peer model's own yield is 43.3\%. Table~\ref{tab:services} explains the gap. It alarms early on 194 recordings and misses the deadline on another 194. Its improvement over the multiscale model is 1.90 points (family interval $-0.40$ to 4.12). That interval includes zero.
+\paragraph{Which steps are worth paying for?}
+Hold the two-reading alarm fixed. Table~\ref{tab:policies} compares
+anchor decisions under the same 80-call cap. First, ignoring subset
+evidence (Pass only) often recovers useful actions but also admits
+more unsupported ones. Requiring all witnesses on the same requests
+(Joint votes) costs little here. The three routines share no data.
 
-Alarms are sensitive to scaling. A direct maximum of clipped shifts saturates at the calibration ceiling and never fires. The robust peak ranks correctly on 97.0\% of timely alarms but has only 67 such alarms. The Bayesian jump rule fires early 358 times. Its calibrated alternative produces only 68 timely alarms. In a numerical check on 1,320 prefix steps the retained-state approximation agrees with the full run-length mode throughout. This checks implementation behavior on those prefixes. Scaling, input selection, the prior and the decision rule all differ from alternatives a practitioner might choose.
+Second, nominate directly the top two stages exceeding 1.5 times
+their baselines on both readings, taking just the qualifying stages
+or the top one if neither qualifies. Spend the saved calls on
+confirmation, up to 30 inputs for a singleton or 18 for a pair.
+This gives 12, eight and two \emph{more} supported actions with stage
+limits but 89, 97 and 81 \emph{fewer} under a job budget alone.
+The directional contrast persists when holding confirmation
+inputs fixed (Same draws). If reverting other changes cannot affect
+an untouched stage, and that stage misses its limit at least half
+the time, every successful majority edit must include it. A job
+budget breaks this implication. In the repeat, removing all
+combinations containing any one historical edit leaves a deficit
+of 55--65 job repairs among 210 releases.
+
+Third, test all three actions on the top two or all six on the top
+three using a Bonferroni split over actions. Select the first
+success in the same order. This costs up to 72 or 77 calls with
+cutoffs of 14 of 18 or 10 of 11. Testing three is competitive.
+Finally, require the median paired ratio and all applicable median
+durations to meet their limits on two successive ten-request panels
+on the top two. On discovery with stage limits this recovers 34
+more supported actions at a cost of 14 additional unsupported ones.
+At zero utility for abstention, equal positive value for a supported
+repair and no measurement charge, the break-even penalty is
+$34/14=2.43$ supported repairs per unsupported return. Medians
+offer greater reach when an erroneous return costs little.
+
+\paragraph{Does the search need a working full reversal?}
+On discovery with stage limits the whole reversal missed
+the pilot target in 146 of 238 cases with a pilot solution.
+Running ddmin~\cite{ddmin} from that reversal with the same
+three-request predicates yielded 71 empirically minimal
+returns. Seeding with pairs when needed raised the count to
+187, matching size-first search. Here we only require each
+subset to lack a strict assessment majority. The full-start
+method spent 10,934 calls versus 17,060 for size first. A
+smaller search can save calls by passing up opportunities.
+
+\paragraph{Does plan attribution help?}
+In Chinook, time can accrue in a query whose \emph{own} index is
+unrelated to the missing lookup. On the same separate dense trial
+inputs, crediting excess to lost indexes supported 181 returns,
+ranking by time alone 163, counting plan losses 157 and using schema
+order 21. Plan plus time won 20 discordant comparisons and lost two
+against time alone, all involving joins. On joined jobs the first
+ranked singleton alone was sufficient in 125 versus 14 cases.
+Testing just the first plan candidate, without a pilot, yielded
+182 supported returns across both workloads. This provides a
+cheap alternative on that workload.
+
+On Sakila, timing alone consumed 115 of 960 chances early.
+Requiring a persistent access-path loss as well eliminated
+all 115 early alarms, gaining 64 supported job decisions and
+losing none (558 vs.\ 494), at 5,758 more decision calls.
+CUSUM gave 541, Bayesian detection 471 and Otava on any
+channel 199, with 569 early alarms for the last.
+Recording plans cost 1.22\% of monitored query time.
+Loss alone and a timing monitor restarted at a known release
+matched all 558. With the same aligned alarm, projecting from
+time alone gave 500 and counting plan losses 548. Allowing
+three edits with a one-input pilot gave 568, gaining 26 and
+losing 16. Neither sham cohort produced a retained action.
+\studyQ{3}{What does the extra assurance cost?}
+\paragraph{Calls}
+On discovery the full schedule needs 18,214 decision
+executions. The optimal anchor check reads 16,701 and the
+conditional procedure reads 16,936. Of 336 trials, 57 pay
+extra, 22 paying all six. On repeat and one-call releases
+the extra counts were 304 and 239 over 18,335 and 16,892.
+The output check matters. A singleton that has missed ten
+times at the anchor may still be a recommended repair under
+other deadlines. For a fixed action no such check is needed.
+Then reporting the full range on discovery costs only 14
+more executions than the anchor.
+On Sakila only eight proposals paid extra, 29 calls in total
+above 22,688 for the anchor. Replaying every variant required
+by each decision, including those that would fail early, costs
+24,529 calls. These counts exclude independent assessments.
+
+\paragraph{Computing a verdict}
+For all 20 proposals in a marked-onset analysis of the 15-query
+jobs, we compared our test with a vectorized integer reference
+that counts votes at all 32,768 choices. Median times across
+proposals, taking the median of seven repetitions per proposal,
+were 0.456 and 1.612 ms on one CPU. Both methods agreed.
+Computing the decision costs little compared with obtaining
+the inputs. The 80 jobs took 2,324 seconds to measure.
+
+\paragraph{What the error bound buys}
+The worst probability of a false report given a pilot in
+the ten-operation study was 4.615\% across both designs.
+Yet if two-option cases were drawn uniformly the error
+fraction \emph{among} complete returns would be about
+14.8\%. Most trials abstain.
+
+The ordering of levels also matters. We examined 127,884
+oriented comparisons of configurations differing in two or
+three binary settings in nine published systems~\cite{bectl}.
+Hold all other options fixed, merge duplicate measurements by
+median, and sample published workloads uniformly. For job time
+alone, sum over all pilot and confirmation draws using a
+recurrence on remaining allowed misses. The maximum chance
+of a false extension from the starting saving was 3.841\%.
+Searching freely for an interval of acceptable savings with the
+same point cutoff exceeded 5\% seven times, reaching 7.66\%.
+Charging both tails at 2.5\% reduced that case to 2.13\%.
+
+\paragraph{Beyond a median}
+By~\eqref{eq:floor} a pair needs at least 62 confirmation
+executions for $q=0.9$. Dropping one pilot request leaves 66.
+On DuckDB require both pilot hits and at least one miss per
+subset, then 29 hits in 29 and two misses in three.
+On job time alone the physical test retained five repairs.
+Four passed assessment. The fifth achieved 115 hits on 128
+inputs, one short. Early rejection and skipping used 1,263
+executions out of 2,900 scheduled. No unchanged control
+returned an action.
+
+On separate matched data, equal confirmation lengths for
+all conditions yielded one return without support, versus
+three returns with two supported under the unequal design.
+At 95\%, using 59 of 59 and three of 14 under 160 calls,
+the counts were zero versus two, one supported. The majority
+policy yielded 14 returns, 12 with majority support and five
+supported at 90\%. These small counts illustrate the cost
+of demanding more frequent success.
+\studyQ{4}{What fails after a repair is chosen?}
+\paragraph{Fresh inputs and the number of alternatives}
+In the live Chinook trial, 433 of 512 changed jobs had a
+one- or two-edit option supported by the fresh inputs. We lost
+147 opportunities to the first alarm and a further 12 to the
+shortlist. Of 195 actions retained, 190 received support at
+the anchor and 179 at the largest reported level. Only seven
+of 14 five-point reports survived. No unchanged control yielded
+an action. Although limiting attention to the 14 positive
+claims precludes a coverage interpretation, this discrepancy
+raises a practical question. Could evaluating all alternatives
+alter the answer?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{context.pdf}
+\caption{Two randomized assessments of 195 fixed SQLite decisions.
+(a) Support across three periods. Small periods are in chronological
+order. (b) A new experiment with five periods. Compare four
+schedules with serving the entire input stream per binding.
+Times are median ratios across cases of within-period medians.
+Disagree counts differences in support at the original endpoint.}
+\label{fig:context}
+\end{figure*}
+
+We froze the 195 choices and their original reports and drew
+128 new inputs per case. Each input stream ran three times.
+One period measured all 38 variants per request. Two measured
+only the control, proposal and nonempty proper subsets, two
+or four variants in total. We restricted the same random order
+of variants on each request and assigned the full comparison
+uniformly to one of three positions independently in each case.
+The primary outcome was support for the original reported
+endpoint, requiring 65 votes on each condition.
+
+The full comparison supported 177 actions versus 189 in each
+small period (Fig.~\ref{fig:context}a). The small periods
+disagreed four times. For binary verdicts $Y_{it}$ and assigned
+position $Z_i$, our prespecified contrast was
+$\sum_i(3Y_{iZ_i}-\sum_t Y_{it})/2=-12$.
+Under the sharp null that assignment affects no verdict, including
+through carryover, we convolved the three equiprobable contributions
+per case. The two-sided probability of an absolute difference at
+least this large was $0.0000392$. Median ratios of full to mean
+small period times across cases were 1.154 for controls and 1.304
+for actions, using within-period medians. All 14 five-point reports
+held in each small period, nine in the full period. The experiment
+identifies an effect of the schedule. It cannot identify a particular
+hardware mechanism.
+
+\paragraph{Can loop order restore agreement?}
+We ran the same 195 decisions again with 128 new inputs and
+five randomly ordered periods per case. A dedicated period
+ran the entire stream at one binding before switching. Take
+this period as a specified reference, itself noisy. Cross the
+two panel sizes with two loop orders. For each group of eight
+requests, draw a common random order of bindings. Either
+interleave all bindings on each input, or let each binding
+handle all eight before switching. This preserves the inputs,
+work and relative order for each input.
+
+The dedicated period supported 191 decisions. The full panel
+disagreed with it 16 times when interleaved, seven when grouped
+(Fig.~\ref{fig:context}b). Grouping restored agreement in 11
+cases and broke it in two, reducing disagreement by 4.62
+percentage points. Conditional on the two full-panel positions,
+their assignment is a fair flip. Under the sharp null that swapping
+them affects no outcome, 184 of $2^{13}$ assignments of discordant
+cases are at least as extreme in either direction
+($p=0.02246$). The result concerns agreement at one group size.
+It suggests running each candidate in short uninterrupted batches
+when a large comparison cannot be avoided.
+
+% SAKILA-TRANSFER
+
+\paragraph{Input preparation}
+On Polars triples, a proposed pair met the anchor goal on
+66.8\% of confirmation requests when run after the control
+and 25.6\% otherwise. Input preparation was shared. We
+froze each original alarm and repeated selection and
+confirmation on new inputs under shared preparation and
+under fresh preparation per variant, in random order.
+Both decisions used the same separate-preparation assessment.
+On 455 changes, the supported total rose from zero to one
+($p=1$, two-sided paired assignment test). The order gap
+narrowed to 43.4\% versus 39.6\% with fresh preparation, but
+the procedures also chose different actions. Of 304 timely
+changes only 19 produced the same nonempty proposal in both.
+Repeating the experiment with the two shared edits on the
+15-query jobs gave no complete reports in either condition.
+Among 37 timely changes the time for decision periods rose
+from 140 to 248 seconds.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{applications.pdf}
-\caption{Outcomes for 245 cases per target application. Right and wrong are timely service ranks. Numbers denote the percentage correct among all cases. Local calibration uses other target families' reference prefixes.}
-\label{fig:systems}
+\includegraphics[width=\columnwidth]{fixture.pdf}
+\caption{A forward repair to historical pytest. Each tile is a
+separate assessment invocation on a 3,000-test collection. Green
+requires a valid output, the stated time limit and over 20\% savings
+on that request. A slash indicates failure.}
+\label{fig:pytest}
 \end{figure}
 
-\paragraph{Responding to scale shift}
-Of 194 early peer alarms, 187 occur on TT (Fig.~\ref{fig:systems}). We therefore explored an alternative without absolute levels. We map each nonnegative channel to $\log(1+x/f)$ with fixed positive unit floors $f$ and compute contrasts on these values plus one with $\lambda=0.02$. The relative model uses three shifts and $p$. The envelope variant adds the difference of the latest three-block mean from its previous mean, a peer-relative version, signed distance outside earlier extrema, and a warm IQR score. It excludes the entire three-block recent window from the extrema.
+\paragraph{Actual maintenance work}
+In pytest issue 4824~\cite{fixtureissue}, collection slowed
+following a change in fixture handling. Undoing collection code
+can skip expected hooks even on passing tests. We implemented two
+alternative indexes for the 2019 installation, D for autouse
+names and E for matching factory definitions. They preserve the
+registration order but have different ancestor predicates. A
+single profile charged 3.44 seconds to matching factories and 0.40
+to looking up autouse names.
 
-At the original source calibration target, the relative model reaches 59.0\% yield and a median timely delay of 24 seconds. The gain over its one-scale variant is 6.80 points (3.86 to 9.92). It leads the envelope variant by 3.81 points (0.67 to 6.90). The ordering reverses at a source target of 20\%, with 53.9\% and 58.1\% respectively. On the RE3 code fault suite, source-relative yield is 54.4\%. A scaled peak improves on the clipped baseline but remains at 26.9\% overall.
+On collections of 1,000 unittest classes the procedure retained E
+alone. The median on 20 new invocations fell from 3.065 to 1.128
+seconds and E met the target 18 times (Fig.~\ref{fig:pytest}).
+Both edits together are faster still at 0.937 seconds. The extra
+change is unnecessary for this target. E preserved the observed
+names, order and 285 stable test passes. On a mixed collection
+neither edit alone sufficed. The combination hit on all 20 inputs,
+yet the pilot missed it. On smaller project collections, E alone
+had a median time ratio of 1.025. The case supports a particular
+workload and inspected registration paths. A plugin rewriting
+private keys in place can invalidate the index.
 
-For a retrospective sensitivity test, we partition target families into four groups by hash. For each group we change only the threshold, using pre-injection maxima from the other three groups. The envelope model improves from 55.2\% to 69.5\%, a 14.29-point increase (9.21 to 19.25). This calculation needs label-bounded normal prefixes and the true family grouping for evaluation. It does not describe a cold deployment or a chronological rollout. Changes to service identity, sampling and the definition of a healthy prefix can dominate the choice of ranker.
+\section{Related work}
+\paragraph{Detection and localization}
+Change-point detection locates regressions in build
+histories~\cite{chgci,hunter}. Sequential tests can monitor
+deployment effects under repeated inspection~\cite{rapidtest}.
+BARO~\cite{baro} couples online detection and diagnosis.
+DiagConfig~\cite{diagconfig} relates performance violations
+to options through static propagation. Liao et
+al.~\cite{inferr} combine local measurements and architectural
+models to anticipate system-level regressions.
+Our contribution begins when a maintainer can act on such
+hypotheses. For the same candidate edits, different performance
+obligations can call for different repairs. We measure the
+downstream consequence of a first alarm or a particular ranking.
 
-\paragraph{Independent time periods}
-In the 116 held-out DéjàVu events, moving from one to multiple scales changes the count of correct first diagnoses from 6.3 to 4 on A1, 10 to 11 on A2, 10 to 12 on B, and 5 to 4 on C. A1 includes fractional tie credit. These small samples show no consistent advantage. In Nezha, with earlier-day calibration, the transferred envelope model gets 12 of 32 OB incidents and 1 of 17 TT incidents correct. These minute-level inputs expose only four channels. We use textual UTC fields because one pod's numeric clock is offset by 200 million seconds and 24 injection times on an earlier day disagree by about eight hours. Scoring the later days against the numeric injection fields leaves these two counts unchanged.
+\paragraph{Repair and configuration tuning}
+Debugging configurable systems involves both explaining and fixing
+a slowdown~\cite{episodes}. Prior work localizes time inefficiencies
+in repositories~\cite{holmes}, optimizes interacting functions
+\cite{peacerepair} and verifies recovery after acting on a
+diagnosis~\cite{reme}. GSO~\cite{gso} and SWE-Perf~\cite{sweperf}
+test speed alongside behavior. We need their candidates to be
+separable to ask which parts to keep. Chen and Li~\cite{aspire}
+study when performance aspirations should enter the search.
+CoTune~\cite{cotune} co-evolves an auxiliary requirement to
+guide tuning. Our pilot uses the starting target, then fixes
+a mapping whose validity a maintainer can query at decision
+time. Dubslaff et al.~\cite{cfgcause} characterize causes
+by partial configurations, considering other completions.
+Our unedited settings stay at one installation.
 
-In twelve eligible TT network incidents the affected pod's server P90 never exceeds its preceding six-sample maximum during the inspected interval. A delay between endpoints can be invisible at the server. As a diagnostic we inspect 303 incident-selected trace files. Their presence discloses incident timing, so they never feed a detector. For cross-pod calls with one child, subtract the child's duration from its parent and clip negative residuals to zero. Compare pre- and post-injection medians in the available portion of $[-60,120]$ seconds. In the 23 network incidents on later days, individual span-time shifts give zero top-one credit. Assigning residual shifts to the receiving endpoint gives 17 and fitting a common incident-edge shift to each candidate gives 14. These results justify instrumenting boundaries, with no evidence here that trace collection alone would improve online detection.
+\paragraph{Smaller tests and explanations}
+Dependencies between changes~\cite{c2d2}, reduction
+weights~\cite{wdd} and probabilistic ordering~\cite{ddbetter}
+affect how quickly a failing example can be reduced. Valle
+et al.~\cite{valle} consider preserving a failure under flaky
+executions. We require positive evidence against \emph{every}
+nonempty proper subset. For a pair this is exactly the two single
+deletions. For larger actions even a perfect single-deletion
+oracle~\cite{ddmin} can miss a smaller repair. In complete
+configurations of~\cite{bectl} with at least three switches,
+434 full reversals met the timing goal with every immediate
+deletion failing. In 126 a still smaller change met the goal.
+These overlapping comparisons illustrate interactions also
+observed in configuration landscapes~\cite{issta25}.
 
-\subsection{RQ3. Which interventions survive verification?}
+\paragraph{Coverage and risk}
+Krupke et al.~\cite{lowcan} minimize configuration samples
+for interaction coverage. Our coverage ranges over requirements
+on already selected configurations. The pilot region is a
+union of downward closed sets. In frequent itemset
+terms~\cite{charm}, a violation in Proposition~\ref{res:intersections} is an
+uncovered set with enough supporting transactions. We use
+this connection to check both success and necessity under
+a frozen action assignment. Learn then test~\cite{ltt},
+Pareto testing~\cite{pareto} and quantile risk
+control~\cite{qltt} separate search and validation. The
+distributional argument uses established tests. The execution
+bound asks which measurements are compulsory for this answer
+on a given table, following instance optimality~\cite{middleware}
+with a different access model.
 
-\begin{table}[t]
-\caption{Order service, 780 episodes. A counts admitted edits, S counts audited successes among 360 repairable cases and U is A minus S. O and T count subsequent output and timing failures. The lower group uses post-hoc admission rules.}
-\label{tab:trials}
-\tbl
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule
-Admission rule & A & S & U & O & T\\
-\midrule
-\readrows trials.tex 
-\bottomrule
-\end{tabular*}
-\end{table}
+\paragraph{Measurement}
+Uncertainty in estimated performance~\cite{robust}, imperfect
+replay~\cite{imperf}, replication~\cite{kalibera13} and paired
+benchmarking~\cite{duetfull} all matter when an experiment
+changes which variants run together. Jangali et
+al.~\cite{batchbench} group microbenchmarks with similar
+coverage to address execution overhead. We hold the work and
+order within each request fixed and randomize the loop nesting.
+The outcome is agreement on the repair a maintainer would retain.
 
-\paragraph{Attributing recovery}
-In the order service 330 of 360 single regressions cause timely alarms. All 330 rank the correct stage first. This deliberately simple stage structure leaves two possible settings. Blindly choosing the first gets 152 successes. Table~\ref{tab:trials} compares the rules using a common confirmation criterion. The full procedure succeeds on 305 of 360 (84.7\%), with a median held-out reduction of 78.1\% among successes. Of 370 real commits, 63 are reversed and 307 retained. The two retained actions outside the successful group are partial improvements on compound incidents.
+\section{Limitations and reproducibility}
+\paragraph{Selection}
+We selected replayable changes, designed SQL rewrites and
+constructed releases to observe interactions. Shared code,
+plans and inputs limit diversity. A 20\% saving requires
+a 25\% regression if a full rollback merely restores baseline.
+These jobs underrepresent small regressions of interest in
+production~\cite{fbdetect}. The threshold audit used ranked
+results and one reader. It establishes neither demand for
+ranges nor a typical radius. Removing a deadline and relaxing
+every deadline can have different operational costs.
 
-An edited copy can look healthy after a transient overload disappears. The rule checking only health and outputs accepts 57 of 60 burst episodes. The paired rule accepts zero. Across all scenarios this reduces wrong or unverified admissions from 129 to 65, with only two additional successes. A median within-pair gain rule achieves the same 305 successes with 68 wrong or unverified admissions. The stricter win condition has a conditional interpretation, but little empirical advantage over this simpler comparison here. Omitting the health limit admits enough extra actions to reach 313 successes while increasing unverified admissions to 124. The choice depends on the cost of a failed commit.
+\paragraph{Evidence}
+Serial dependence, drift, processor contention or changing the
+panel can violate the assumption of fresh, independent and
+identically distributed matched rows. A finite assessment can
+disagree by chance. The crossover tests address sharp
+assignment nulls on a fixed set of jobs. Other comparisons are
+descriptive. The single-trial guarantee cannot justify choosing
+the best of several methods on the same evidence. A new
+proposal needs fresh confirmation.
 
-Fifty reversals expose a functional mismatch first observable on the audit workload. An indexed lookup and a conversion of an integer key to text agree on plain decimal inputs but can differ on a padded string. A timing-only comparison cannot identify the discrepancy. Even an output check on the initial inputs misses it. Thirteen additional reversals fail timing checks. The post-check protects only the tested contract. A service with irreversible effects would need an isolated substitute before any such execution.
+\paragraph{Deployment}
+We require executable subsets, a reference, replayable inputs
+and a validity check. We count executions, ignoring heterogeneous
+duration, builds, semantic review and state migration. We measure
+no concurrent production traffic. Both a target workload and a
+test suite can miss behavior changes.
 
-\paragraph{The cost of rejecting}
-A sequential simulation stopping at the first passing candidate consumes 11,400 recorded screening pairs. Futility checks reduce the count to 5,672 without changing any decisions. To test actual timing we retained the candidate lists and limits for the 671 alarms with probes, drew new inputs, and ran both procedures in randomized procedure order. This time includes decision logic and executions but excludes detection, preparation and confirmation. Total elapsed time falls from 37.68 to 15.86\,s (57.9\%, scenario interval 42.2 to 68.6). Median time falls from 39.95 to 18.06\,ms. The two executions disagree on nine choices. Saved executions on a fixed log and saved time in a running process are distinct claims.
-
-\paragraph{From functions to jobs}
-In five repetitions per GSO change, all 40 isolated proposals pass screening and 38 pass a second set of pairs. Seven changes confirm five times each and one confirms three times. None of 40 unchanged-code comparisons passes. These are eight revisions tested repeatedly. We use the measured routines to make diagnosis and the scope of a rollback consequential.
-
-\begin{table}[t]
-\caption{Initial jobs, 64 releases per condition. E and H are early and post-switch alarms. T, X, P and V count the correct first worker ranked by time, excess, persistent contrast and volume-adjusted projection. R counts exact retained sets. Controls have no affected workers.}
-\label{tab:jobs}
-\tbl
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
-\toprule
-Condition & E & H & T & X & P & V & R\\
-\midrule
-\readrows jobs.tex 
-\bottomrule
-\end{tabular*}
-\end{table}
-
-In the first 320 jobs (Table~\ref{tab:jobs}), all workers run and a large absolute duration can reflect work volume alone. With a regression plus a concurrent load increase, the projection ranks the correct worker first 46 times, compared with 44 for raw duration and 36 for the persistent contrast. In doubles all four methods succeed at including one affected worker first on every timely alarm. Identifying \emph{one} of two roots is weak evidence of complete recovery. Seventeen of 61 detected doubles would already pass the aggregate screen on the first action. The worker health check prevents these incomplete repairs, but five retained sets include an additional worker in single-root cases. This motivated the next experiment.
-
-\begin{table}[t]
-\caption{Fresh factorial trial, 288 regressions and 192 controls. A counts admissions, W wrong proposed sets, K retained sets, P partial sets, X extra scope, and R exact retained sets. C counts exact proposals passing a common aggregate audit. Only Adaptive changes the live dispatch table.}
-\label{tab:factorial}
-\tbl
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
-\toprule
-Rule & A & W & K & P & X & R & C\\
-\midrule
-\readrows factorial.tex 
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\paragraph{Is every selected worker contributing?}
-Table~\ref{tab:factorial} compares four policies on 480 new episodes. All try B alone if A fails to produce a local signal. Otherwise the first three propose the pair on failure. Total checks only aggregate time and outputs. Workers adds individual health limits. Delete also demands the local contrasts in~(\ref{eq:delete}). Adaptive uses the same checks and the second-proposal rule in Section~\ref{sec:protocol}. Each rule repeats its own checks during confirmation. Column C also gives a common, weaker evaluation using only aggregate confirmation and exact scope. This separates the choice of set from the cost of checking it twice.
-
-There are 241 post-switch alarms among 288 regressions. In the 192 controls, 20 alarms arrive early and 14 after the switch. No policy retains a control edit. Total retains 23 partial sets on doubles and one unnecessary expansion on singles. Workers reduces the count of partial sets to zero but retains four expansions. Delete rejects these expansions and loses eight exact recoveries relative to Workers. The adaptive recheck recovers three, for 189 exact sets. Of its 208 commits, 19 fail independent confirmation. Its 189 successes comprise 64 of 96 singles, 56 of 96 mixed cases and 69 of 96 doubles. The two strictest policies make zero wrong-set proposals, a count that excludes failures of subsequent benefit.
-
-This is a trade-off. Relative to Total, Adaptive gains 20 exact recoveries and loses 22 on paired episodes. Its net change of $-2$ has a template-resampled interval from $-32$ to $+32$ recoveries. There are few templates and they share revisions. The data support reporting fewer retained scope errors in this experiment. They do not establish improved overall repair yield. The shared audit gives 201 exact successes to both Workers and Adaptive. The stronger policy declines some marginal evidence even though its overall audit passes. Both policies use the same factorial measurements in this comparison.
-
-\paragraph{External performance evidence}
-SWE-Perf~\cite{sweperf} supplies 20 recorded timing rows for each of 140 selected optimization tasks. Taking the first listed efficiency test per task, 21 clear the nine-win margin in both halves of the archived records. Summing the listed tests in each row gives 24 such tasks. Pairing here uses only row position. These data were selected using performance measurements and lack a randomized order guarantee. The calculation illustrates how restrictive the deployment margin is relative to a benchmark of code optimizations. It cannot validate a repair.
-
-\section{Implications and validity}
-
-\paragraph{Separate reporting from acting}
-The most consequential decision in the host analysis is often the definition of a hit. Existing overlap reports can be useful for retrospective triage. For a controller, an operator also needs the time of the first credible decision, the rate of early alarms and the number of missed events. A ranker with high conditional accuracy may have very little useful coverage. A site with different sampling intervals or heterogeneous service baselines should collect representative normal histories and evaluate the first alarm before deploying a transferred threshold.
-
-\paragraph{Choose a claim that the evidence can support}
-The order service shows that eventual recovery is insufficient evidence of contribution. The jobs extend this problem to aggregate recovery under several actions. With a bounded replay budget, checking the removed member asks a precise question about that member's local time. If only global latency matters, the worker limits can reject useful changes. If a delayed regression matters, total-only success is insufficient. An operator should declare which outcome is required before observing the candidate timings.
-
-\paragraph{Construct and internal validity}
-Metric-derived host labels and injected faults need not identify the physical cause of a production incident. Clock ambiguity in Nezha, incomplete channels and absent service data can induce errors. Supervision and information budgets differ from those of unsupervised baselines. Common alarms and shared rankers reduce only some of these differences. The exploratory methods were designed after inspecting earlier scores. Fixed protocols before follow-up runs limit some choices but do not undo that dependence. The many comparisons and bootstrap intervals are descriptive. Overlapping hosts in time, shared training folds and repeated workloads can induce dependencies not captured by resampling.
-
-\paragraph{External validity}
-A controlled reversion of an optimization is a constructed incident. The eight functions were selected for compatibility, and the same release can be replayed with little external state. The health limits, 20\% margin, number of probes and replay inputs all restrict which improvements count. Output agreement on a finite sample leaves untested semantics, side effects and rare workloads. A second test run can share environmental biases with the first. The study does not cover migrations, irreversible writes, full dependency upgrades in a cluster, or production repair rates. Real incident records with version identifiers, untreated or canary observations, the action taken, and later recurrence would enable stronger tests of those claims.
+\paragraph{Artifact}
+The companion materials include request generators or tickets,
+within-request orders, observations, vetoes and scripts to
+reconstruct decisions and figures on a CPU. Remeasurement is
+separate. The protocols list historical builds, data sources and
+interruptions. We keep failed cases.
 
 \section{Conclusion}
-
-An incident-level denominator exposes losses that are hidden by conditional ranking accuracy. A matched untreated execution exposes apparent improvements caused by spontaneous recovery. For a compound release, deleting each proposed change in turn further distinguishes useful scope from an unnecessary expansion. On our controlled workloads this last check removes observed scope errors at a measurable cost in exact recoveries. The practical lesson is to state the required outcome, preserve the evidence for each comparison, and keep the ability to undo an action after its first success.
-
-\section*{Data and artifact availability}
-The data sources and baseline are identified in~\cite{upstream,rcaeval,dejavu,nezha,gso,sweperf}. A private research package contains pinned acquisition manifests, code, per-event credits, randomized order and timing logs, and scripts that reconstruct the tables. The starting runtime has no repository-wide redistribution license. An unrestricted archive of that derivative and its input data is therefore withheld pending rights review. The primary measurements and experimental procedures are reported here without requiring access to that archive.
+A job can recover while a stage remains slow. The decision
+to roll back that stage depends on whose deadlines apply.
+For two edits we can check the alternatives in one experiment
+and report exactly which deadlines call for the second edit.
+On small releases a single switch often suffices. Larger
+comparisons also change the measurement environment. Before
+keeping a repair, check it under the execution schedule in
+which it will run.\label{end:body}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

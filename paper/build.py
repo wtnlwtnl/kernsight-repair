@@ -72,12 +72,15 @@ def main():
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797638400", FORCE_SOURCE_DATE="1", TZ="UTC")
     if not args.skip_figures:
         os.environ.update({key: env[key] for key in ("SOURCE_DATE_EPOCH", "TZ")})
-        from figures import make
+        import outcomes
+        import policies
+        import rollbacks
 
-        make(WORK)
-    from tables import make as render_tables
+        for source in (rollbacks, policies, outcomes):
+            source.make(WORK)
+    from rows import make
 
-    render_tables(WORK)
+    make(WORK)
     tex = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "main.tex"]
     cmd(tex, env)
     cmd(["bibtex", "main"], env)
@@ -93,16 +96,26 @@ def main():
     pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
     text = cmd(["pdftotext", "-layout", "main.pdf", "-"], env)
     bodies = text.split("\f")[:pages]
-    print("Page count", pages, "words per page", [len(x.split()) for x in bodies])
+    aux = (WORK / "main.aux").read_text()
+    last = re.search(r"\\newlabel\{end:body\}\{\{[^}]*\}\{(\d+)\}", aux)
+    body_page = int(last.group(1)) if last else None
+    print(
+        "Page count",
+        pages,
+        "body ends",
+        body_page,
+        "words per page",
+        [len(x.split()) for x in bodies],
+    )
     print("\n".join(warnings))
     if args.proof:
         return
-    if any("undefined" in w.lower() or "Overfull" in w for w in warnings):
-        raise RuntimeError("Unresolved references or content overflow")
-    if pages > 12 or "REFERENCES" not in " ".join(bodies[:11]).upper().replace(
-        "R EFERENCES", "REFERENCES"
-    ):
+    if warnings:
+        raise RuntimeError("Resolve the typesetting warnings before publication")
+    if body_page is None or body_page > 10 or pages > 12:
         raise RuntimeError("Check page limits")
+    if "Page size:       612 x 792 pts (letter)" not in info:
+        raise RuntimeError("Use US Letter paper")
     shutil.copyfile(WORK / "main.pdf", HERE / "main.pdf")
 
 
