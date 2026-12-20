@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("order_range_proof", "--out", root / "order-range", "--verify"),
         ("order_bounds", "--out", root / "order-game", "--verify"),
         ("order_study", "--out", root / "order-game", "--verify"),
         ("downstream_study", "--out", root / "downstream", "--root", root, "--verify"),
