@@ -1,0 +1,1584 @@
+{
+  "physical": {
+    "warm": 588,
+    "monitor": 7154,
+    "guard": 4704,
+    "pilot": 3528,
+    "confirm": 30576,
+    "held": 37632
+  },
+  "flagged": 13,
+  "flags": {
+    "D-infeasible": 13
+  },
+  "wall": {
+    "groups": {
+      "base/balanced": {
+        "timely": 23,
+        "early": 5,
+        "silent": 0,
+        "exact": 21,
+        "monitor": 709,
+        "median_delay": 1,
+        "nominated": 14,
+        "methods": {
+          "fixed": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1211
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1211
+          },
+          "boundary": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1211
+          },
+          "restricted": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1211
+          },
+          "open": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1211
+          }
+        },
+        "known": {
+          "anchor": 15,
+          "cross_anchor": 15,
+          "issued": 3,
+          "cross_issued": 3,
+          "supported": 3,
+          "cross_supported": 3,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 2,
+          "cross_kept_end": 2,
+          "loss": 6
+        },
+        "boundary": {
+          "anchor": 10,
+          "cross_anchor": 2,
+          "issued": 1,
+          "cross_issued": 1,
+          "supported": 1,
+          "cross_supported": 1,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 1,
+          "cross_kept_end": 1,
+          "loss": 2
+        },
+        "realized": {
+          "installed": 1.9290012998247947,
+          "both": 1.0066602629249743,
+          "skew": -0.005648055875931503,
+          "gap": 0.09075404488488731,
+          "residual": 0.004225485605456384,
+          "abs_residual": 0.147269183926355
+        },
+        "0": {
+          "jobs": 147,
+          "free": 209
+        },
+        "500": {
+          "jobs": 41,
+          "free": 98
+        }
+      },
+      "base/left": {
+        "timely": 21,
+        "early": 7,
+        "silent": 0,
+        "exact": 20,
+        "monitor": 705,
+        "median_delay": 1,
+        "nominated": 17,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1325
+          },
+          "switch": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1325
+          },
+          "boundary": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1325
+          },
+          "restricted": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1325
+          },
+          "open": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1325
+          }
+        },
+        "known": {
+          "anchor": 16,
+          "cross_anchor": 16,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 12,
+          "cross_anchor": 0,
+          "issued": 12,
+          "cross_issued": 0,
+          "supported": 12,
+          "cross_supported": 0,
+          "covers_five": 10,
+          "cross_covers_five": 0,
+          "kept_five": 10,
+          "cross_kept_five": 0,
+          "kept_end": 11,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.908276440041163,
+          "both": 0.9908142530489367,
+          "skew": 0.24871700016045575,
+          "gap": 0.4974340003209115,
+          "residual": 0.002084179363003394,
+          "abs_residual": 0.05673828154626506
+        },
+        "0": {
+          "jobs": 14,
+          "free": 65
+        },
+        "500": {
+          "jobs": 11,
+          "free": 46
+        }
+      },
+      "base/right": {
+        "timely": 25,
+        "early": 3,
+        "silent": 0,
+        "exact": 23,
+        "monitor": 720,
+        "median_delay": 1,
+        "nominated": 18,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1461
+          },
+          "switch": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1461
+          },
+          "boundary": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1461
+          },
+          "restricted": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1461
+          },
+          "open": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1461
+          }
+        },
+        "known": {
+          "anchor": 19,
+          "cross_anchor": 19,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 14,
+          "cross_anchor": 0,
+          "issued": 14,
+          "cross_issued": 0,
+          "supported": 14,
+          "cross_supported": 0,
+          "covers_five": 11,
+          "cross_covers_five": 0,
+          "kept_five": 11,
+          "cross_kept_five": 0,
+          "kept_end": 10,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.9087312950652469,
+          "both": 1.009834385798979,
+          "skew": -0.2579416886780794,
+          "gap": 0.5200659414572226,
+          "residual": 0.007145652381457029,
+          "abs_residual": 0.06028625953086328
+        },
+        "0": {
+          "jobs": 10,
+          "free": 44
+        },
+        "500": {
+          "jobs": 6,
+          "free": 29
+        }
+      },
+      "benefit/balanced": {
+        "timely": 23,
+        "early": 5,
+        "silent": 0,
+        "exact": 23,
+        "monitor": 712,
+        "median_delay": 1,
+        "nominated": 17,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1367
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1367
+          },
+          "boundary": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          },
+          "restricted": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          },
+          "open": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          }
+        },
+        "known": {
+          "anchor": 20,
+          "cross_anchor": 20,
+          "issued": 8,
+          "cross_issued": 8,
+          "supported": 7,
+          "cross_supported": 7,
+          "covers_five": 4,
+          "cross_covers_five": 4,
+          "kept_five": 3,
+          "cross_kept_five": 3,
+          "kept_end": 6,
+          "cross_kept_end": 6,
+          "loss": 14
+        },
+        "boundary": {
+          "anchor": 12,
+          "cross_anchor": 11,
+          "issued": 7,
+          "cross_issued": 7,
+          "supported": 6,
+          "cross_supported": 6,
+          "covers_five": 4,
+          "cross_covers_five": 4,
+          "kept_five": 3,
+          "cross_kept_five": 3,
+          "kept_end": 5,
+          "cross_kept_end": 5,
+          "loss": 12
+        },
+        "realized": {
+          "installed": 1.96542081342283,
+          "both": 0.713329250930659,
+          "skew": 0.0009336059280817329,
+          "gap": 0.05204897557697398,
+          "residual": 0.005785488645006738,
+          "abs_residual": 0.09072609608875187
+        },
+        "0": {
+          "jobs": 227,
+          "free": 290
+        },
+        "500": {
+          "jobs": 201,
+          "free": 265
+        }
+      },
+      "benefit/left": {
+        "timely": 24,
+        "early": 4,
+        "silent": 0,
+        "exact": 24,
+        "monitor": 715,
+        "median_delay": 1.0,
+        "nominated": 21,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1596
+          },
+          "switch": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1596
+          },
+          "boundary": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1596
+          },
+          "restricted": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1596
+          },
+          "open": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1596
+          }
+        },
+        "known": {
+          "anchor": 17,
+          "cross_anchor": 17,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 16,
+          "cross_anchor": 2,
+          "issued": 11,
+          "cross_issued": 0,
+          "supported": 11,
+          "cross_supported": 0,
+          "covers_five": 7,
+          "cross_covers_five": 0,
+          "kept_five": 5,
+          "cross_kept_five": 0,
+          "kept_end": 7,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.9397854567957333,
+          "both": 0.7086235566133678,
+          "skew": 0.25077438493561566,
+          "gap": 0.5015487698712313,
+          "residual": 0.004565678261504144,
+          "abs_residual": 0.10120269782077417
+        },
+        "0": {
+          "jobs": 53,
+          "free": 136
+        },
+        "500": {
+          "jobs": 28,
+          "free": 103
+        }
+      },
+      "benefit/right": {
+        "timely": 22,
+        "early": 6,
+        "silent": 0,
+        "exact": 22,
+        "monitor": 721,
+        "median_delay": 1.0,
+        "nominated": 17,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1346
+          },
+          "switch": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1346
+          },
+          "boundary": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          },
+          "restricted": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          },
+          "open": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          }
+        },
+        "known": {
+          "anchor": 18,
+          "cross_anchor": 18,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 14,
+          "cross_anchor": 2,
+          "issued": 11,
+          "cross_issued": 0,
+          "supported": 11,
+          "cross_supported": 0,
+          "covers_five": 3,
+          "cross_covers_five": 0,
+          "kept_five": 2,
+          "cross_kept_five": 0,
+          "kept_end": 8,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.8895214249913637,
+          "both": 0.7161326536975553,
+          "skew": -0.25358462983179736,
+          "gap": 0.5118487659844703,
+          "residual": 0.00883180942297704,
+          "abs_residual": 0.06601640477379783
+        },
+        "0": {
+          "jobs": 32,
+          "free": 104
+        },
+        "500": {
+          "jobs": 19,
+          "free": 67
+        }
+      },
+      "control": {
+        "timely": 0,
+        "early": 9,
+        "silent": 19,
+        "exact": 0,
+        "monitor": 914,
+        "median_delay": null,
+        "nominated": 0,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "boundary": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "restricted": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "open": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          }
+        },
+        "known": {
+          "anchor": 0,
+          "cross_anchor": 0,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 0,
+          "cross_anchor": 0,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        }
+      }
+    },
+    "paired": {
+      "boundary/supported": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 1,
+          "neither": 21,
+          "gain": 6
+        }
+      },
+      "boundary/kept_five": {
+        "ids": [
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "neither": 25,
+          "gain": 3
+        }
+      },
+      "boundary/kept_end": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 1,
+          "neither": 22,
+          "gain": 5
+        }
+      },
+      "known/supported": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "loss",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "both",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 2,
+          "neither": 19,
+          "gain": 6,
+          "both": 1
+        }
+      },
+      "known/kept_five": {
+        "ids": [
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "neither": 25,
+          "gain": 3
+        }
+      },
+      "known/kept_end": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "loss",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 2,
+          "neither": 20,
+          "gain": 6
+        }
+      }
+    }
+  },
+  "thread": {
+    "groups": {
+      "base/balanced": {
+        "timely": 23,
+        "early": 5,
+        "silent": 0,
+        "exact": 22,
+        "monitor": 710,
+        "median_delay": 1,
+        "nominated": 15,
+        "methods": {
+          "fixed": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1263
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1263
+          },
+          "boundary": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1263
+          },
+          "restricted": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1263
+          },
+          "open": {
+            "issued": 1,
+            "supported": 1,
+            "calls": 1263
+          }
+        },
+        "known": {
+          "anchor": 15,
+          "cross_anchor": 15,
+          "issued": 3,
+          "cross_issued": 3,
+          "supported": 3,
+          "cross_supported": 3,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 2,
+          "cross_kept_end": 2,
+          "loss": 6
+        },
+        "boundary": {
+          "anchor": 10,
+          "cross_anchor": 2,
+          "issued": 1,
+          "cross_issued": 1,
+          "supported": 1,
+          "cross_supported": 1,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 1,
+          "cross_kept_end": 1,
+          "loss": 2
+        },
+        "realized": {
+          "installed": 1.9288772639490994,
+          "both": 1.0075313252525915,
+          "skew": -0.005914417929725161,
+          "gap": 0.06600762327850238,
+          "residual": 0.005334730079978953,
+          "abs_residual": 0.12417014833058083
+        },
+        "0": {
+          "jobs": 155,
+          "free": 219
+        },
+        "500": {
+          "jobs": 43,
+          "free": 97
+        }
+      },
+      "base/left": {
+        "timely": 23,
+        "early": 5,
+        "silent": 0,
+        "exact": 20,
+        "monitor": 712,
+        "median_delay": 1,
+        "nominated": 18,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1419
+          },
+          "switch": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1419
+          },
+          "boundary": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1419
+          },
+          "restricted": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1419
+          },
+          "open": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1419
+          }
+        },
+        "known": {
+          "anchor": 16,
+          "cross_anchor": 16,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 12,
+          "cross_anchor": 0,
+          "issued": 12,
+          "cross_issued": 0,
+          "supported": 12,
+          "cross_supported": 0,
+          "covers_five": 10,
+          "cross_covers_five": 0,
+          "kept_five": 10,
+          "cross_kept_five": 0,
+          "kept_end": 11,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.9087320135816903,
+          "both": 0.9907371932607705,
+          "skew": 0.24853863819539077,
+          "gap": 0.49707727639078153,
+          "residual": 0.0009948733445570453,
+          "abs_residual": 0.053485482027831724
+        },
+        "0": {
+          "jobs": 14,
+          "free": 62
+        },
+        "500": {
+          "jobs": 11,
+          "free": 44
+        }
+      },
+      "base/right": {
+        "timely": 25,
+        "early": 3,
+        "silent": 0,
+        "exact": 23,
+        "monitor": 718,
+        "median_delay": 1,
+        "nominated": 19,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1513
+          },
+          "switch": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1513
+          },
+          "boundary": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1513
+          },
+          "restricted": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1513
+          },
+          "open": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1513
+          }
+        },
+        "known": {
+          "anchor": 20,
+          "cross_anchor": 20,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 15,
+          "cross_anchor": 0,
+          "issued": 14,
+          "cross_issued": 0,
+          "supported": 14,
+          "cross_supported": 0,
+          "covers_five": 11,
+          "cross_covers_five": 0,
+          "kept_five": 11,
+          "cross_kept_five": 0,
+          "kept_end": 10,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.9086208332418397,
+          "both": 1.0105170224649562,
+          "skew": -0.25990281965672163,
+          "gap": 0.5198056393134433,
+          "residual": 0.006048503917679051,
+          "abs_residual": 0.06010627604242917
+        },
+        "0": {
+          "jobs": 9,
+          "free": 42
+        },
+        "500": {
+          "jobs": 6,
+          "free": 26
+        }
+      },
+      "benefit/balanced": {
+        "timely": 23,
+        "early": 5,
+        "silent": 0,
+        "exact": 23,
+        "monitor": 714,
+        "median_delay": 1,
+        "nominated": 17,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1367
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1367
+          },
+          "boundary": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          },
+          "restricted": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          },
+          "open": {
+            "issued": 7,
+            "supported": 6,
+            "calls": 1367
+          }
+        },
+        "known": {
+          "anchor": 19,
+          "cross_anchor": 19,
+          "issued": 9,
+          "cross_issued": 9,
+          "supported": 8,
+          "cross_supported": 8,
+          "covers_five": 6,
+          "cross_covers_five": 6,
+          "kept_five": 4,
+          "cross_kept_five": 4,
+          "kept_end": 5,
+          "cross_kept_end": 5,
+          "loss": 16
+        },
+        "boundary": {
+          "anchor": 12,
+          "cross_anchor": 11,
+          "issued": 7,
+          "cross_issued": 7,
+          "supported": 6,
+          "cross_supported": 6,
+          "covers_five": 6,
+          "cross_covers_five": 6,
+          "kept_five": 4,
+          "cross_kept_five": 4,
+          "kept_end": 4,
+          "cross_kept_end": 4,
+          "loss": 12
+        },
+        "realized": {
+          "installed": 1.970621485804084,
+          "both": 0.7130384822137226,
+          "skew": 0.0005492033658770857,
+          "gap": 0.05087289852936931,
+          "residual": 0.007908617953081,
+          "abs_residual": 0.07191160104500495
+        },
+        "0": {
+          "jobs": 240,
+          "free": 298
+        },
+        "500": {
+          "jobs": 212,
+          "free": 272
+        }
+      },
+      "benefit/left": {
+        "timely": 24,
+        "early": 4,
+        "silent": 0,
+        "exact": 24,
+        "monitor": 717,
+        "median_delay": 1.0,
+        "nominated": 21,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1596
+          },
+          "switch": {
+            "issued": 14,
+            "supported": 14,
+            "calls": 1596
+          },
+          "boundary": {
+            "issued": 13,
+            "supported": 13,
+            "calls": 1596
+          },
+          "restricted": {
+            "issued": 13,
+            "supported": 13,
+            "calls": 1596
+          },
+          "open": {
+            "issued": 13,
+            "supported": 13,
+            "calls": 1596
+          }
+        },
+        "known": {
+          "anchor": 18,
+          "cross_anchor": 18,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 17,
+          "cross_anchor": 2,
+          "issued": 13,
+          "cross_issued": 0,
+          "supported": 13,
+          "cross_supported": 0,
+          "covers_five": 7,
+          "cross_covers_five": 0,
+          "kept_five": 5,
+          "cross_kept_five": 0,
+          "kept_end": 10,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.9348651261026024,
+          "both": 0.7056606674622599,
+          "skew": 0.2506112748655971,
+          "gap": 0.5012225497311942,
+          "residual": 0.006527152070382708,
+          "abs_residual": 0.06865365349089518
+        },
+        "0": {
+          "jobs": 49,
+          "free": 124
+        },
+        "500": {
+          "jobs": 26,
+          "free": 86
+        }
+      },
+      "benefit/right": {
+        "timely": 22,
+        "early": 6,
+        "silent": 0,
+        "exact": 22,
+        "monitor": 721,
+        "median_delay": 1.0,
+        "nominated": 17,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 1346
+          },
+          "switch": {
+            "issued": 12,
+            "supported": 12,
+            "calls": 1346
+          },
+          "boundary": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          },
+          "restricted": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          },
+          "open": {
+            "issued": 11,
+            "supported": 11,
+            "calls": 1346
+          }
+        },
+        "known": {
+          "anchor": 18,
+          "cross_anchor": 18,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 14,
+          "cross_anchor": 2,
+          "issued": 11,
+          "cross_issued": 0,
+          "supported": 11,
+          "cross_supported": 0,
+          "covers_five": 3,
+          "cross_covers_five": 0,
+          "kept_five": 2,
+          "cross_kept_five": 0,
+          "kept_end": 8,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "realized": {
+          "installed": 1.8894607803220662,
+          "both": 0.714569103355412,
+          "skew": -0.2559192281666516,
+          "gap": 0.5118384563333032,
+          "residual": 0.011613961352494467,
+          "abs_residual": 0.05288297599884985
+        },
+        "0": {
+          "jobs": 31,
+          "free": 98
+        },
+        "500": {
+          "jobs": 18,
+          "free": 52
+        }
+      },
+      "control": {
+        "timely": 0,
+        "early": 9,
+        "silent": 19,
+        "exact": 0,
+        "monitor": 914,
+        "median_delay": null,
+        "nominated": 0,
+        "methods": {
+          "fixed": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "switch": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "boundary": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "restricted": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          },
+          "open": {
+            "issued": 0,
+            "supported": 0,
+            "calls": 0
+          }
+        },
+        "known": {
+          "anchor": 0,
+          "cross_anchor": 0,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        },
+        "boundary": {
+          "anchor": 0,
+          "cross_anchor": 0,
+          "issued": 0,
+          "cross_issued": 0,
+          "supported": 0,
+          "cross_supported": 0,
+          "covers_five": 0,
+          "cross_covers_five": 0,
+          "kept_five": 0,
+          "cross_kept_five": 0,
+          "kept_end": 0,
+          "cross_kept_end": 0,
+          "loss": 0
+        }
+      }
+    },
+    "paired": {
+      "boundary/supported": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 1,
+          "neither": 21,
+          "gain": 6
+        }
+      },
+      "boundary/kept_five": {
+        "ids": [
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "neither": 24,
+          "gain": 4
+        }
+      },
+      "boundary/kept_end": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 1,
+          "neither": 23,
+          "gain": 4
+        }
+      },
+      "known/supported": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "loss",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "both",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 2,
+          "neither": 18,
+          "gain": 7,
+          "both": 1
+        }
+      },
+      "known/kept_five": {
+        "ids": [
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "neither": 24,
+          "gain": 4
+        }
+      },
+      "known/kept_end": {
+        "ids": [
+          "loss",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "neither",
+          "neither",
+          "neither",
+          "gain",
+          "loss",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither",
+          "neither"
+        ],
+        "count": {
+          "loss": 2,
+          "neither": 21,
+          "gain": 5
+        }
+      }
+    }
+  }
+}

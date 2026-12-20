@@ -145,3 +145,92 @@ parameters, with no claim that a timing residual identifies
 causal interactions or that indexed reports represent arbitrary
 release changes.
 
+
+## Observations
+
+[All decisions](../results/balance-sql/audit.jsonl.gz) and
+[paired counts](../results/balance-sql/study.json) retain all 196
+settings. The primary wall-clock comparison gave **three gains
+and zero losses**. Both single edits could support the job separately
+while the combination of deadlines required the pair through five
+points in settings 67, 81 and 146 (zero-based). The balanced
+profile without C's benefit gave zero, with neither outcome in
+the other 25 matched pairs. At nominal limits the paired result
+was six gains and one loss. At the exact declared endpoints there
+were five gains and one loss. The thread-clock check at five points
+added setting 123, for four gains and zero losses. These clocks
+measure the same queries on the same host.
+
+|Target benefit|Skew|Timely / 28|Correct top two|Nominated|Fixed|Switch|Rule|Crossing|At 500|Matched job hits / 364|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|0|23|21|14|1|0|1|1|0|41|
+|0|+.25|21|20|17|0|12|12|0|0|11|
+|0|−.25|25|23|18|0|14|14|0|0|6|
+|.30|0|23|23|17|0|0|6|6|3|201|
+|.30|+.25|24|24|21|0|12|11|0|0|28|
+|.30|−.25|22|22|17|0|12|11|0|0|19|
+
+Above, supported counts refer to complete answers at zero.
+“At 500” further requires a supported crossing at 500 bp.
+The last column counts confirmation rows in which A and B both
+hit the hard job requirements at 500 bp on the same request,
+independent of any alarm. It uses 13 blocks for each of 28
+settings. These rows are not independent incidents. Insisting on
+the predetermined mapping with no alarm or selection gave the
+same three gains and no losses at that width. The other profiles
+produced no such gains. All seven supported nominal crossings
+forced at least two wrong or unsupported single-switch answers
+among the eight choices, even allowing the switch to see all votes.
+
+**Controls and costs.** Nine of 28 unchanged jobs signaled. Thirty
+changed jobs signaled early. The 138 timely alarms recovered both
+dropped indexes in the first two ranks in 133 cases. Each method
+used 5,196 monitor calls to stop or exhaust its prefix and 8,306
+calls for nomination and confirmation. These totals use 21 pilot
+calls even for a failed nomination. The actual dense archive also
+contains unused measurements. It took 84,182 version invocations
+excluding calibration, including 588 warm, 7,154 monitored, 4,704
+edge, 3,528 pilot, 30,576 confirmation and 37,632 assessment calls.
+
+**Comparison.** The rule supported 55 of 56 issued reports, against
+one of one for Fixed and 50 of 50 for Switch. It gained 55 and lost
+one to Fixed. It gained seven and lost two to Switch. Both enumerated
+procedures returned the same supported cases. At 500 bp 31 of 35
+had support, counting all shapes. At their exact endpoints 42 of
+56 had support. Under the thread clock the corresponding numbers
+are 57/58 at nominal, 32/37 at 500 and 44/58 at endpoints. Switch
+supported 52/52. Two clocks are not two replications.
+
+**What was manipulated?** In the balanced profiles the median
+installed ratios were 1.929 and 1.965. Median W/R fell from
+1.007 to 0.713. In the skewed profiles the measured signed skews
+were close to the targets (within 0.009). Thirteen settings had
+insufficient room for the desired D workload. Three were controls,
+three balanced with benefit and seven right-skewed with benefit.
+We kept all thirteen. None of the eight issued crossings had this
+flag. C changes the allocated work as well as the speed of the
+third stage. The profile comparison is therefore suggestive about
+how spare time can help, without isolating the effect of one index.
+
+**Post hoc explanation of two losses.** In settings 179 and 183
+the original pilot allowed a second single edit to serve two choices
+that Switch assigned to the pair. It hit on two of three requests
+in each pilot, then on just three of 13 in each confirmation and
+on eight and eleven of 32 in assessment respectively. Both full
+anchor checks passed. The initial nomination overextended the
+region of a single edit. Replacing it after confirmation would
+reuse the same evidence and is not permitted.
+
+~~~sh
+python scripts/balance_sql_study.py --out results/balance-sql --verify
+~~~
+
+A fresh run uses the pinned unmodified Chinook database from the
+[catalog trial](catalog.md), one logical CPU and a new output folder.
+The read-only database on disk is copied into private in-memory
+sessions.
+
+~~~sh
+taskset -c 0 python scripts/balance_sql_trial.py --data data/retail
+python scripts/balance_sql_study.py
+~~~
