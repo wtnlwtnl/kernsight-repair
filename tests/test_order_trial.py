@@ -108,3 +108,42 @@ def test_window_contiguous(trial):
             assert p[end : end + 4] == raw[origin : origin + 4]
     with pytest.raises(ValueError):
         trial.window(768, 512, b"")
+
+
+def test_diagnostic_has_no_vote(trial, spec):
+    study = import_module("order_study")
+    results = []
+    for f in (Fake(), Fake("full")):
+        doc = trial.record(spec, f)
+        results.append(study.audit(trial.replay(spec, doc)))
+    before, after = (r["policies"]["rule"] for r in results)
+    assert all(before["issued"].values()) and before["issued"] == after["issued"]
+    assert all(before["assess"][name]["both"] for name in ("bsds", "window", "full"))
+    # Loosening the limits can remove necessity by making a smaller edit sufficient.
+    scaled = before["assess"]["scaled"]["first"]
+    assert scaled["valid"] and scaled["votes"][0] == 24 and min(scaled["votes"]) == 0
+    assert not before["assess"]["scaled"]["both"]
+    assert not after["assess"]["full"]["both"] and not after["assess"]["scaled"]["both"]
+    assert after["assess"]["window"]["both"]
+    duo = study.group(results)
+    assert duo["policies"]["rule"]["average"]["full"]["both"] == 1
+    assert duo["average_minus"]["sum"]["bsds"] == {"gain": [], "loss": []}
+    assert len(duo["average_minus"]["fixed"]["window"]["gain"]) == 2
+
+
+def test_thresholds(trial):
+    study = import_module("order_study")
+    assert study.thresholds(26, 1) == {
+        "ordinary": 18,
+        "parity": 21,
+        "average": 19,
+        "sum": 20,
+        "opposite": 22,
+    }
+    assert study.thresholds(13, 4) == {
+        "ordinary": 10,
+        "parity": 12,
+        "average": 11,
+        "sum": 12,
+        "opposite": 13,
+    }
