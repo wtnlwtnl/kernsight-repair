@@ -70,3 +70,108 @@ and post-confirmation support. Also record cases where a
 smaller intervention fails, no action saves enough time
 or the library patch could have been reduced in hindsight.
 A change of target cannot create a nomination after rejection.
+## Release and execution sequence fixed before measurements
+
+We have now selected the 160 names and checked metadata. Combined
+downloads are a project ranking, not an estimate of the number
+of users of each particular archive. The web and snapshot lists
+agree on the 100 names. Some selected packages contain many small
+files and some are large single binaries. Code is never loaded
+from the tested package. Use the same CPython 3.8 development build
+and sandbox as the [upstream experiment](language.md). Driver
+setup and reference checking are outside the timing interval.
+
+### Actual library edits
+
+Keep the no-size `_Stream.read` correction A in all versions.
+The reference is the upstream fix ABC. At a hidden transition
+remove just the two performance changes, leaving A. This simulates
+a regression using real edits in the same upstream patch. It
+is not a failure witnessed on a production rollout. Action 1
+restores the raw reader C, action 2 the decompressing loop B.
+Action 3 restores both and equals the patched upstream module.
+The operating system and all other interpreter files stay fixed.
+Keep the separate upstream regression-suite gate. Passing the gate
+cannot show that a smaller version is safe for every caller.
+
+In a fresh process open the original bytes via `tarfile.open`
+with mode `r|`. Consume every regular file by calling
+`extractfile(member).read()` once. Then open the returned
+`data.tar.gz` bytes with mode `r|gz` and repeat. Use default
+buffering. The first step calls the raw reader. The second can
+use both paths. Stage times include stream parsing and building
+the in-memory list of names and contents. Outside these timings
+check the ordered records of **every** file. The application is
+a model of a distribution inventory operation. Its two steps,
+two candidate edits and data dependency have a direct source
+interpretation. Measured times do not include network or disk
+latency or content hashing.
+
+### Single-use experiment
+
+* Shuffle releases with public seed 80202026. For every fifth
+  input within each of the seven groups add a separate sham.
+  Change after a uniform 4 to 12 monitored inputs. Include
+  every group member and count exclusions before any timing.
+* Take 16 reference invocations and then **actually stop** on
+  the first paired signal (eight in a row or ten in eleven)
+  or at 24 pairs. No other alarm gets a second chance. Create a
+  fresh process for each invocation. Rebuild no software between
+  slots. A new fair bit from the operating system assigns the
+  live slot on every pair. Count an alarm before the change as
+  a failure and terminate that attempt. No proposals for an
+  unchanged control, a premature signal or silence.
+* At a timely alarm rank the stages by the original two-row
+  projection on live times. Map outer to C and inner to B as a
+  heuristic. Use all four bindings on three new requests, in a
+  random order, to choose a proposal. Require the usual strict
+  20% saving and deadlines at 1.5 times reference. Set all
+  deadlines at the anchor. Keep the pilot, costs and common
+  confirmation procedure of the [serial test](serial.md).
+  A pilot costs 12 executions. For a singleton use just two
+  bindings on 26 requests, for a pair four on 13 requests.
+  A fresh fair bit selects a control-first template or its
+  reversal on each request. Randomize the remainder within
+  the template independently of that bit. The nominal cutoffs
+  and radius are those of the [range protocol](order-range.md).
+  These are the primary decisions. Compare fixed and one-switch
+  mappings from the same pilot at their own applicable cutoffs.
+  If a mapping is structurally impossible before confirmation,
+  do not charge it for data collected only for other mappings.
+* Separately and after all decisions, on **every eligible
+  non-sham archive** including those with no recommendation,
+  take 20 new four-version trials in both orders. Use a fresh
+  random template per trial and randomize which of the two
+  orders goes first. Assess all recommendations at nominal and
+  at the reported endpoint with the same separate and joint
+  criteria respectively as in the paired image study. Assess
+  each ordering separately and require both. Repeated trials
+  concern repeatability on the same input. There is no held-out
+  package or unseen caller behind such a claim.
+* Cap each invocation at 120 seconds. Log an error, invalid
+  output or timeout, stop the affected experiment and never
+  substitute another archive, extrapolate a missing time or
+  treat failure as evidence of a timing miss. Assessment
+  failure does not retract an already issued decision.
+
+### Diagnostics
+
+Compare all targets against always restoring both edits. Report
+how often the full patch is fast enough and whether a smaller
+intervention also meets the limits. Report after-the-fact
+support for any possible full mapping. These counts are not
+outcomes from a decision procedure. In addition to the paired
+comparison record cases needing different actions across the
+four deadline choices. Separate issuance, support, and support
+through five percentage points after the decision.
+
+Which single edit should be tried first? At timely signals compare
+the projected first rank against the longer live stage, source
+order (B first) and the larger sum of squared member sizes
+(outer to C, inner to B, breaking ties by outer). Squared sizes
+are a proxy for repeated concatenation of growing buffers, not a
+model of actual allocation time. Count all-stage and job-only
+singletons supported on both assessment orders. Check whether the
+first predicted edit gives the larger median saving over the
+40 trials when considering singletons only. A timing difference
+between these two actions is not an independent root-cause label.
