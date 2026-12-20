@@ -169,3 +169,97 @@ error guarantee.
    exhibit the ambiguity of two observations. Repeating a
    candidate, profile, or period does not create independent
    software faults.
+
+## Measured comparison
+
+Each row below uses the **same** first alarms and assessment
+inputs across methods. The first two columns count all settings
+and those with a usable first alarm. An entry x/y is the number
+of complete issued rules supported on assessment and the number
+issued without that support. Pair gains and losses compare the
+pooled proposal with raw on the same setting. The remaining
+columns count supported complete decisions. "Across" pools
+each stage within a version over requests. "Rotated" associates
+each stage with the wrong edit within a request. "Fixed" and
+"Switch" use the proposed pooling for their own pilot.
+
+|Series|All|Eligible|Raw|Pool|Gains|Losses|Across|Rotated|Fixed|Switch|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|278|156/3|169/4|15|2|159|12|124|165|
+|Original|336|292|179/4|178/4|7|8|177|4|127|167|
+|One|336|286|152/3|157/4|7|2|150|11|110|156|
+|Linked|120|112|64/2|65/2|1|0|61|26|45|64|
+|Separate|120|110|58/1|58/1|0|0|58|21|40|55|
+|DuckDB|56|49|2/0|4/1|2|0|3|0|3|4|
+|Chinook direct|256|157|1/0|1/0|0|0|1|0|1|1|
+|Chinook joined|256|170|6/1|0/0|0|6|6|0|0|0|
+|Sakila|960|861|37/2|15/0|1|23|40|2|15|15|
+|Calibration|168|138|55/1|58/1|6|3|56|0|1|51|
+|Unchanged controls|28|0|0/0|0/0|0|0|0|0|0|0|
+
+The control row fixes eligibility to zero. The detector still
+runs on controls. Use the separate [alarm counts](balance-sql.md)
+for false positives. Some negative control assignments inherit
+the original pilot because of its behavior check. In particular,
+56 linked and 55 separate pilots had invalid outcomes. No other
+three-way pilot required this fallback.
+
+**The original two errors.** In trials 179 and 183 the extra
+exception disappeared. The pair and the other exception were
+retained. The resulting complete rules cover 17 and 115 basis
+points respectively in confirmation and at least as much in
+assessment. Two earlier successes (13 and 102) were no longer
+nominated. At 123 an exception needed on later inputs was lost.
+At 500 bp the two initial gains do not count. The calibration
+score there went from 31 to 30. At the nominal target seven
+supported maps still required more than one status and all
+seven beat Switch under identical pooled predictions. There
+were no losses to Switch in this comparison. Of these seven,
+121 replaced 123.
+
+**Separate diagnostic.** 304 of 455 Polars triples were eligible.
+Raw nominated 172, of which 54 passed direct assessment. Pooling
+nominated **fewer**, 131, of which 90 passed. It gained 54 and
+lost 18 relative to raw. Across-request medians gave 57. Pooled
+Fixed and Switch also gave 90. At 500 bp only two raw and five
+pooled nominations held. There was no new physical confirmation
+of these alternatives. The numbers measure selection only.
+
+### More candidates at the same maximum budget
+
+Totals below are supported decisions in the original
+denominators. Each cell gives complete local rules followed by
+job-only actions, for different requirements. The last two
+columns show different 28-call pilots. Neither used unmeasured
+outcomes to count votes in confirmation.
+
+|Series|Raw 3|Pool 3|Pool 4|Pool 5|Once 5|
+|---|---:|---:|---:|---:|---:|
+|Direct|1 / 78|1 / 83|2 / 85|2 / 83|1 / 83|
+|Joined|6 / 103|0 / 20|0 / 9|0 / 10|0 / 8|
+|Sakila|37 / 558|15 / 298|16 / 263|—|—|
+
+The wider design reached the tight cost bound. Its error model
+was a poor description of the joining queries. Even three-way
+pooling eliminated all 25 raw local nominations on joined
+Chinook, including six supported decisions. It would be
+misleading to attribute this to the shorter five-way schedule.
+An index can alter the plan of another query. We do not
+recommend stage-based pooling on these inputs. The next test
+should first determine which stages really share a state.
+
+Complete choices, exception masks, actual measured confirmation
+levels, assessment levels and charged scheduled lengths are in
+[cases.jsonl.gz](../results/stage-pilot/cases.jsonl.gz). A
+candidate abstention costs only its pilot. A release without
+a timely trigger costs zero post-alarm calls. For Polars only the
+pilot is counted. At a full decision the three, four and five
+way designs use 73, 77 and 80 executions per release respectively.
+There is no cost claim for assembling the larger dense archive.
+None of the arms in this retrospective study change the timing
+history that produced the archive. Selective execution could do so.
+
+~~~sh
+python -m pytest -q tests/test_stage_pilot.py
+python scripts/stage_study.py --out results/stage-pilot --verify
+~~~
