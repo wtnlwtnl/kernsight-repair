@@ -278,11 +278,79 @@ def _generate_weight_grid(grid_step):
     return weights
 
 
-def _tune_weights(records, grid_step, top_k):
+def _validation_batch(records, top_k):
+    """Cache tie order and score columns for this validation set only.
+
+    The objective needs the rank of one metric per OK event. It never
+    reads per-root summaries or scores of the other metrics. Reconstruct
+    those for the winning setting with the normal, label-blind ranker.
+    """
+    valid = [record for record in records if record["status"] == "ok"]
+    if not valid or top_k <= 0:
+        return None
+    n = len(valid)
+    width = max(len(record["candidates"]) for record in valid)
+    if width > 128 or n * width > 2_000_000:
+        return None
+
+    scores = np.zeros((len(SIGNALS), n, width), dtype=np.float64)
+    size = np.empty(n, dtype=np.int64)
+    target = np.full(n, -1, dtype=np.int64)
+    for row, record in enumerate(valid):
+        candidates = record["candidates"]
+        if not candidates or len(set(candidates)) != len(candidates):
+            return None
+        fallback = record["fallback_rank"]
+        order = sorted(candidates, key=lambda m: (fallback.get(m, len(fallback)), m))
+        root = _canonical_metric(record["root_metric"])
+        size[row] = len(order)
+        for col, metric in enumerate(order):
+            if metric != _canonical_metric(metric):
+                return None
+            if metric == root:
+                target[row] = col
+            for idx, name in enumerate(SIGNALS):
+                scores[idx, row, col] = record["signal_scores"][name].get(metric, 0.0)
+    if not np.isfinite(scores).all() or np.min(scores) < 0.0 or np.max(scores) > 1.0:
+        return None
+
+    cols = np.arange(width)[None, :]
+    present = cols < size[:, None]
+    earlier = cols < target[:, None]
+    rows = np.arange(n)
+    reciprocal = np.array([0.0] + [1.0 / k for k in range(1, width + 1)])
+    dcg = np.array([0.0] + [
+        1.0 / math.log2(k + 1) if k <= 5 else 0.0 for k in range(1, width + 1)
+    ])
+
+    def evaluate(weights):
+        weight_sum = max(1e-12, sum(float(weights.get(name, 0.0)) for name in SIGNALS))
+        values = np.zeros((n, width), dtype=np.float64)
+        # No dot product or reassociation. Even a one-ulp change can break ties.
+        for name, matrix in zip(SIGNALS, scores):
+            values += (float(weights.get(name, 0.0)) / weight_sum) * matrix
+        truth = values[rows, target][:, None]
+        ahead = (values > truth) | ((values == truth) & earlier)
+        ranks = 1 + np.count_nonzero(present & ahead, axis=1)
+        found = (target >= 0) & (ranks <= top_k)
+        ranks[~found] = 0
+        out = {"events_ok": n}
+        for k in (1, 3, 5):
+            out[f"RootMetric Hit@{k}"] = float(np.mean(found & (ranks <= k)))
+        out["MRR"] = float(np.mean(reciprocal[ranks]))
+        out["NDCG@5"] = float(np.mean(dcg[ranks]))
+        return out
+
+    return evaluate
+
+
+def _tune_weights(records, grid_step, top_k, *, reference=False):
+    grid = _generate_weight_grid(grid_step)
+    batch = None if reference else _validation_batch(records, top_k)
     results = []
     best = None
-    for weights in _generate_weight_grid(grid_step):
-        summary = _evaluate_records(records, weights, top_k)
+    for weights in grid:
+        summary = batch(weights) if batch else _evaluate_records(records, weights, top_k)
         item = {
             **{f"weight_{name}": weights[name] for name in SIGNALS},
             **{key: summary.get(key) for key in ("RootMetric Hit@1", "RootMetric Hit@3", "RootMetric Hit@5", "MRR", "NDCG@5")},
@@ -297,6 +365,11 @@ def _tune_weights(records, grid_step, top_k):
     for rank, item in enumerate(results, start=1):
         item["objective_rank"] = rank
         del item["_objective"]
+    if batch:
+        full = _evaluate_records(records, best["weights"], top_k)
+        if any(full[key] != value for key, value in best["summary"].items()):
+            raise ArithmeticError("Validation rank summaries disagree.")
+        best["summary"] = full
     return best, results
 
 
