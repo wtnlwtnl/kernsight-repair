@@ -340,6 +340,7 @@ def main():
     steps = [
         ("study", "--results", root),
         ("gate_audit",),
+        ("scoped_gates",),
         ("compare_sets", "--out", root / "mixed", "--verify"),
         ("search_trial", "--out", root / "mixed", "--verify"),
         ("monitor_study", "--out", root / "monitors", "--verify"),

@@ -1,0 +1,313 @@
+{
+  "queries": [
+    "k6 \"per-endpoint thresholds\" is:public committer-date:2025-01-01..2026-10-31",
+    "k6 \"group_duration\" thresholds is:public committer-date:2025-01-01..2026-10-31",
+    "k6 \"thresholds\" remove is:public committer-date:2025-01-01..2026-10-31",
+    "k6 \"http_req_duration\" relax is:public committer-date:2025-01-01..2026-10-31"
+  ],
+  "order": "best-match",
+  "hits": [
+    {
+      "id": "A1",
+      "url": "https://github.com/rizvihiqrar/qa-automation-platform/commit/871b6f3c2b42527184a3d7b8e567e263172c043d",
+      "code": "Scoped",
+      "comment": "New file. List products, get product and login acquire distinct p95 limits.",
+      "after": {
+        "path": "packages/k6-performance/k6/load.js",
+        "sha256": "0750a0561fc9284cadc35467b2a1cd6dc4edb87afeac93a72466d0f695159804"
+      }
+    },
+    {
+      "id": "A2",
+      "url": "https://github.com/kimutaiwycliff/kejasha/commit/b3b98b86a560b8fcdc21bb86f9f3fd87e03146c6",
+      "code": "Scoped",
+      "comment": "New script adds p95 limits for all HTTP calls and mapped operation names.",
+      "after": {
+        "path": "infra/load/k6.js",
+        "sha256": "d78015b87e6059cd355c765af64d86f6e2dab020b8ace1a7590dbe0567e55bb0"
+      }
+    },
+    {
+      "id": "A3",
+      "url": "https://github.com/Mayank-Rawat-1708/poolside/commit/59fb383076226f11a3a41d0655a1756d979f0751",
+      "code": "Scoped",
+      "comment": "New common requirements include create order at 1000 ms and get order at 200 ms.",
+      "after": {
+        "path": "load/lib/common.js",
+        "sha256": "388520d84cc65b9f86c6f2be69a2c9d514debd0ac5b30983ff4170e87c3335a4"
+      }
+    },
+    {
+      "id": "A4",
+      "url": "https://github.com/amaobiobikobe/k6-github-actions-performance-regression/commit/b69f425cd5841604cbd39050f58fc88c238492f3",
+      "code": "Scoped",
+      "comment": "New test sets p95 for the population and specific signup and login calls.",
+      "after": {
+        "path": "k6/02-user-journey.js",
+        "sha256": "de444917a08cedf05e1409f5ddd9f482608acb0a036b69ede10c47f375e57636"
+      }
+    },
+    {
+      "id": "A5",
+      "url": "https://github.com/victorex27/k6-load-test-api-with-login/commit/7644bda73a55aa5c67ba5826d3411c2d72507f66",
+      "code": "Scoped",
+      "comment": "Initial test adds the same overall and named sign-up and login requirements as A4. Distinct commits share content.",
+      "after": {
+        "path": "k6/02-user-journey.js",
+        "sha256": "15c4b04b1a192b5ea41510120f734d2e7499f5b688bb489a0d4075016ecdfc98"
+      }
+    },
+    {
+      "id": "A6",
+      "url": "https://github.com/miqui/ga-food-scores/commit/5b70ad419dcdd44b44e65d1fa57fc14398d3e02b",
+      "code": "Scoped",
+      "comment": "New test includes an overall p95 under 300 ms and facilities under 200 ms.",
+      "after": {
+        "path": "k6/02-load.js",
+        "sha256": "aa8274ba26ab204ab9d3b5af66d90ad94cb481db253aee97cce0786696fe3170"
+      }
+    },
+    {
+      "id": "A7",
+      "url": "https://github.com/alphagov/govuk-dgu-charts/commit/01ba3db2f640744b488559b21a2cef5356e9b7e7",
+      "code": "Other",
+      "path": "charts/ndl-load-test/templates/job.yaml",
+      "comment": "Deletes unused environment variables. No evidence of changes to the active per-operation thresholds."
+    },
+    {
+      "id": "A8",
+      "url": "https://github.com/saylikendole/roomly-api-quality/commit/98c1b716c161f7ee59f21297b97e402a70399050",
+      "code": "Scoped",
+      "comment": "New load profile includes p95 under 400 ms for creating a booking alongside a pooled 300 ms bound.",
+      "after": {
+        "path": "perf/scenarios/load.ts",
+        "sha256": "b64a2d6e8748c01d375350c50006a7fb93b647a0c823ea3f986d863a4eb3335f"
+      }
+    },
+    {
+      "id": "A9",
+      "url": "https://github.com/lucaswilliameufrasio/lambda-nodejs-sqlite3-efs/commit/de8f6213eb3c1d0fc95ec22d480c63b4be72f070",
+      "code": "Scoped",
+      "comment": "New script checks the root, users list and user creation separately.",
+      "after": {
+        "path": "benchmarks/k6/mixed.js",
+        "sha256": "9bfec326b62c7cf4a2dd3ac8db41097b3a765f844929bebe82bf32ed7cc67b52"
+      }
+    },
+    {
+      "id": "A10",
+      "url": "https://github.com/victorex27/k6-github-actions-performance-regression/commit/b69f425cd5841604cbd39050f58fc88c238492f3",
+      "same_as": "A4"
+    },
+    {
+      "id": "B1",
+      "url": "https://github.com/tedmax100/o11y_lab_for_dummies/commit/37f3790faed76d15744401a2eab8f710a048372b",
+      "code": "Other",
+      "path": "tutorials/k6-performance-testing.md",
+      "comment": "Tutorial and transcript. No executable testing script changed."
+    },
+    {
+      "id": "B2",
+      "url": "https://github.com/mwimpelberg28/k6-playground/commit/1679d205bdb490e6ca6d043e373fd48425bc223d",
+      "code": "Scoped",
+      "comment": "New group duration bounds include homepage under 500 ms on average. The old tests/smoke/smoke.js and the new config both require HTTP p95 under 2000 ms, a different quantity from pooling group durations. No parent group or iteration limit found.",
+      "after": {
+        "path": "k6-boutique/src/config/smoke.config.json",
+        "sha256": "624ce1c6f9b35be3748686914e74162c54b086a6cfa9a33794c7a64319f53731"
+      },
+      "before": {
+        "path": "k6-boutique/tests/smoke/smoke.js",
+        "sha256": "2d7d05f294c666737dc0a0ec7ca151376cb197cc2f8478c713fa9dd862ad1d1e"
+      }
+    },
+    {
+      "id": "B3",
+      "url": "https://github.com/transmitworks/tropel/commit/6385016d1d3eefd3f11d7487015168f34b2be496",
+      "code": "Other",
+      "comment": "Changes group attribution by the test driver. No new time limits."
+    },
+    {
+      "id": "B4",
+      "url": "https://github.com/mongoemon/testweb-e2e/commit/d65d79031d31717a2e57f0c6582a22ac49116995",
+      "code": "Scoped",
+      "comment": "New transaction script introduces authentication and product p95 limits.",
+      "after": {
+        "path": "k6/transactions.js",
+        "sha256": "cbebdd27767ca80d580ead68faaceddf6b662f6ec309dd702d0dd31f240f15f5"
+      }
+    },
+    {
+      "id": "B5",
+      "url": "https://github.com/transmitworks/tropel-sdk/commit/6f5061c65b1058e662e512e4892fb22da682fbe8",
+      "code": "Other",
+      "comment": "Duration unit handling in the metrics implementation."
+    },
+    {
+      "id": "B6",
+      "url": "https://github.com/transmitworks/tropel/commit/8c1a2e10ed075ff922149d783801cd216233f894",
+      "code": "Other",
+      "comment": "Metrics and runtime implementation. Similar to B5, with a different SHA."
+    },
+    {
+      "id": "C1",
+      "url": "https://github.com/rifandani/be-monorepo/commit/6fd9bbd2571116c46b982c64ad2a271f395f4213",
+      "code": "Scoped",
+      "comment": "New tests generate duration checks for each route along with the overall duration check. Ignore commented examples.",
+      "after": {
+        "path": "packages/load/src/profiles.ts",
+        "sha256": "c4d683dfbb519a62a688d921076eace93e35618d8b7d19f3a83e54c0afd9a530"
+      }
+    },
+    {
+      "id": "C2",
+      "url": "https://github.com/apipana-esrodrnav/quickpizza-fork/commit/c3cc067a3d3c1fb1f48373aa04bce494b8273fc4",
+      "code": "Other",
+      "path": "k6/02-load.js",
+      "comment": "An edited percentile on pizza calories is not a timing condition. Existing HTTP duration limits in smoke and spike tests stay the same."
+    },
+    {
+      "id": "C3",
+      "url": "https://github.com/johnqtcg/awesome-skills/commit/817c23dbf15976980d591e38851c63ffcad8eb7f",
+      "code": "Other",
+      "comment": "Validation for empty filters and examples for the validator."
+    },
+    {
+      "id": "C4",
+      "url": "https://github.com/Xoulomon/Scavenger/commit/fc74137edfddec0025ef56860a00f77fad475731",
+      "code": "Other",
+      "path": "performance/k6-common.js",
+      "comment": "Creates shared profiles with overall limits. No distinct duration gates per named operation in a profile."
+    },
+    {
+      "id": "C5",
+      "url": "https://github.com/AYOMIDE6828/GreenTrace/commit/fc74137edfddec0025ef56860a00f77fad475731",
+      "same_as": "C4"
+    },
+    {
+      "id": "C6",
+      "url": "https://github.com/SentinelOps-CI/provability-fabric/commit/042d59139e5a1857ed9aaa9b2e560c63161b75fe",
+      "code": "Other",
+      "path": ".github/workflows/slo-gates.yaml",
+      "comment": "Removes invalid CLI flags, with active limits in a separate script."
+    },
+    {
+      "id": "C7",
+      "url": "https://github.com/VIVPM/document-retrieval-system/commit/bfa590443e902b1ff9ecc9b4a0b0b12afd9cf6cb",
+      "code": "Scoped",
+      "comment": "New script checks individual API trends, including health at p95 below 2000 ms.",
+      "after": {
+        "path": "backend/load_test_k6.js",
+        "sha256": "f545ef492f4e7a5b286205884c4c00a749bf436ad10af4d9a75866ac67c55f84"
+      }
+    },
+    {
+      "id": "C8",
+      "url": "https://github.com/KimDoubleB/grafana-k6-skills/commit/ee3097fb96f919ee2a768a41a01811d1c4ec2c5c",
+      "code": "Other",
+      "comment": "Documentation of version compatibility and scenarios."
+    },
+    {
+      "id": "C9",
+      "url": "https://github.com/mairie360/Administrator_Web_Service/commit/ff21a93c4ac952247e495e78ae2af23a18c391bd",
+      "code": "Other",
+      "path": "load-test.js",
+      "comment": "Removes a request for a missing page without changing a threshold."
+    },
+    {
+      "id": "C10",
+      "url": "https://github.com/ididu-commits/Proyecto-Testing/commit/99cd018e21bff4445d25cbb7e45607fb46369851",
+      "code": "Other",
+      "path": "script.js",
+      "comment": "Removes the overall HTTP p95 limit."
+    },
+    {
+      "id": "D1",
+      "url": "https://github.com/miguel-luis636/qa.k6.workshop/commit/011288ca25767bdf9e7dba3347a5baa0a3787573",
+      "code": "Other",
+      "path": "__test__/fakestoreAPI/getAllStore.js",
+      "comment": "The existing script changes an aggregate p95. Added overall waiting and connection bounds are unfiltered by operation. Individual request checks are not thresholds."
+    },
+    {
+      "id": "D2",
+      "url": "https://github.com/ClementV78/CloudRadar/commit/c5e9c9859df0a9ee45cafccb82d283c126343265",
+      "code": "Other",
+      "path": "tests/perf/k6-baseline.js",
+      "comment": "Overall HTTP duration bound only."
+    },
+    {
+      "id": "D3",
+      "url": "https://github.com/prassaaa/itemly-backend/commit/996ac48090826f28392cbc44c14263b54f09d8f2",
+      "code": "Other",
+      "path": "k6/auth_load.js",
+      "comment": "Overall HTTP duration bound only."
+    },
+    {
+      "id": "D4",
+      "url": "https://github.com/omdeshpande09012005/formbridge/commit/e3436f684765f44ae8e7ccd1a60e97dccdb86319",
+      "code": "Other",
+      "path": "loadtest/submit_smoke.js",
+      "comment": "Aggregate duration bounds and filtered failure rates. The latter do not measure duration."
+    },
+    {
+      "id": "D5",
+      "url": "https://github.com/maglez/eop-threat-modeling/commit/75e9da934b260583e8ecb4a6861258db7d368862",
+      "code": "Other",
+      "path": "test/k6/config/options-ci.js",
+      "comment": "Overall duration bounds in a CI configuration."
+    },
+    {
+      "id": "D6",
+      "url": "https://github.com/deefex/performance-testing-demo/commit/f99994d4ac6ca3dff5b343838cb152cf98c5437a",
+      "code": "Scoped",
+      "comment": "Changes a pooled p95 at 500 ms into a limit only for expected responses. The original broad check does not persist.",
+      "after": {
+        "path": "k6/lib/options.js",
+        "sha256": "a1d3be0e607066176f02179d317da8f50b823981ccdda008aedddace5e752669"
+      },
+      "before": {
+        "path": "k6/lib/options.js",
+        "sha256": "f98203d62f82c317df6529e340ed64433f8f1f45b8acb64dc6c015a4bfe483b7"
+      }
+    },
+    {
+      "id": "D7",
+      "url": "https://github.com/agnaldo4j/kanban-vision-api-kt/commit/5e0dc38e10acf52ded984a1dbc7d087c77958ea6",
+      "code": "Other",
+      "path": "load/simulation-journey.js",
+      "comment": "Keeps the baseline per-endpoint limits and adds overload profiles with a pooled time limit only."
+    },
+    {
+      "id": "D8",
+      "url": "https://github.com/sishui198/ETAP-AI-WORK-/commit/cff5df627382db2971f5435528ebc0c3e42257fc",
+      "code": "Pooled",
+      "comment": "HTTP p95 limit changes from 500 to 2000 ms. Health p95 changes from 200 to 500 ms. The health trend uses response timings in both versions. Request mix also changes.",
+      "after": {
+        "path": "k6-load-test.js",
+        "sha256": "31e52491df3efa04807446e2ed18f02a3d591410a74be815ba6bea66ecfd2264"
+      },
+      "before": {
+        "path": "k6-load-test.js",
+        "sha256": "76ee6704e94a93807b14ab5f7c444e83e6a087a2463eb476420eaaefbd086d56"
+      }
+    },
+    {
+      "id": "D9",
+      "url": "https://github.com/ahmdelbaz28-ux/ETAP-AI-WORK-/commit/cff5df627382db2971f5435528ebc0c3e42257fc",
+      "same_as": "D8"
+    },
+    {
+      "id": "D10",
+      "url": "https://github.com/fossabot/ETAP-AI-WORK-/commit/a794a0397caa3e158c89724454d4846f1a377a0a",
+      "code": "Pooled",
+      "comment": "The same patch and file contents as D8 with another SHA. The two p95 changes are one example of a pooled check and health calls.",
+      "after": {
+        "path": "k6-load-test.js",
+        "sha256": "31e52491df3efa04807446e2ed18f02a3d591410a74be815ba6bea66ecfd2264"
+      },
+      "before": {
+        "path": "k6-load-test.js",
+        "sha256": "76ee6704e94a93807b14ab5f7c444e83e6a087a2463eb476420eaaefbd086d56"
+      }
+    }
+  ]
+}
