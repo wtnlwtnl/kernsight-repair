@@ -148,3 +148,43 @@ def test_sham_and_pair(trial):
     doc["log"].pop()
     with pytest.raises(ValueError, match="Missing scheduled"):
         trial.parse(doc, doc["spec"])
+
+
+def test_exhaustive_independent_assessment(trial):
+    study = importlib.import_module("engine_study")
+    doc, x = example(trial)
+    record = study.evaluate(doc["spec"], doc, x)
+    assert record["held"] == {"supported": 8}
+    assert record["held_constant"] == 0
+    assert record["held_level"] == record["subset"]["held_level"] == record["level"]
+    summary = study.describe([record])
+    assert summary["anchor"]["unneeded"] == 1
+    assert summary["anchor"]["excess"] == 1
+    assert summary["anchor"]["top"] == 0
+    assert summary["anchor"]["required"] == 1
+    assert summary["whole_job"]["excess"] == 2
+    assert summary["whole_job"]["top"] == 1
+    assert summary["gate_actual"] == 1
+    assert summary["contrast"]["gain"] == 1
+    assert study.paired([record])["nominal"]["complete"]["both"] == 1
+    # Remove all support for the second edit on new requests only. The
+    # decision stays put while the independent judgment changes.
+    for row in x.held:
+        row.elapsed[1] = (20, 20, 20)
+    changed = study.evaluate(doc["spec"], doc, x)
+    assert changed["level"] == record["level"]
+    assert changed["held"]["smaller"] == 4
+    assert changed["held_level"] < 0
+    assert study.paired([changed])["nominal"]["complete"]["small_only"] == 1
+
+
+def test_ineligible_and_veto_audit(trial):
+    study = importlib.import_module("engine_study")
+    for params in ({"sham": True}, {"veto": 1}, {"veto": 5}, {"group": "pairs"}):
+        doc, x = example(trial, **params)
+        row = study.evaluate(doc["spec"], doc, x)
+        if params.get("sham"):
+            assert study.describe([row])["silent"] == 1
+        if "veto" in params:
+            assert study.describe([row])["anchor"]["invalid_jobs"] == 1
+        assert "subset" not in row
