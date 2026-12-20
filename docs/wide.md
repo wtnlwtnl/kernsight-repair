@@ -135,3 +135,62 @@ The pilot and labels must be frozen before confirmation.
   on overlapping data, not fresh trials or a way to pick the
   strongest looking analysis.
 
+
+## Checks and results
+
+The [finite check](../scripts/pivotal_study.py) covers all multisets
+of 1 through 5 paired mask observations on 1 through 3 deadlines
+(761,485 tables). A row stores the hard hit mask and easy nonmiss
+mask, either of which can allow no choice. These 36 possibilities
+at three deadlines include invalid outputs. For every h and m with
+h + m > n, among tables showing m misses we computed the largest
+number of distinct single deletions with h hits. This gave 6,844,239
+eligible table and cutoff pairs. In every stratum the maximum equaled
+the smaller of the width and the predicted integer bound. There
+are 27 positive-duration constructions with one, two or three edits,
+including both orders of unequal cutoffs. These are proof checks,
+never additional measured software releases.
+
+The empirical study uses the joint tables in [Discovery](mixed.md)
+and [Sakila](access-paths.md). The first three ranked edits are
+examined. In Sakila one of the four switches is consequently
+excluded. All existing single and pair proposals and their
+confirmations agree between the specialized and general tests.
+Counts below are the **increments** due to triples, over all listed
+changes. Each cell under a decision type gives the number reported
+and, after the slash, the number also supported on fresh requests.
+Extra cost counts pilot and confirmation executions beyond the
+original dense rule, including jobs where no triple is proposed.
+
+|Changes|Cap|Proposals|Anchor|All choices|Constant|Extra cost|
+|---|---:|---:|---:|---:|---:|---:|
+|Discovery mixed, 336|80|4|0/0|0/0|0/0|994|
+|Discovery mixed, 336|128|4|0/0|0/0|0/0|1,250|
+|Discovery all reversed, 56|80|33|8/8|2/1|2/1|1,452|
+|Discovery all reversed, 56|128|33|18/18|9/8|4/4|3,564|
+|Sakila, 960|80|25|2/1|1/0|0/0|3,583|
+|Sakila, 960|128|25|2/1|1/0|0/0|5,183|
+
+The wider search showed no additional supported complete rule on
+the mixed releases or Sakila. It cost another 72 calls in Discovery
+with unobserved extra work and 165 with shifted demand in Sakila.
+No triple was proposed on either, the other improvements or
+unchanged controls. With three reversed changes and the 128 cap,
+four of the nine reported complete rules always used the triple.
+Four needed a single protected stage to force the triple. In one
+case two stages were needed together, and this case failed to
+receive support. The sole Sakila triple report also required two
+deadlines together and lost support. A sharp upper bound does
+not imply observed explanations are long. Discovery mixes are
+constructed and share operations. No inference treats them as
+independent samples from change histories.
+
+Run the offline checks from the repository root.
+
+~~~bash
+python scripts/pivotal_study.py --out results/wide --verify
+for table in discovery paths
+do
+    python scripts/wide_study.py --source "$table" --out results/wide --verify
+done
+~~~

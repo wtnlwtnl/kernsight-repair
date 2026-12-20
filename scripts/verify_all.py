@@ -367,6 +367,7 @@ def main():
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),
         ("support_study", "--root", root, "--verify"),
         ("structure_study", "--root", root, "--out", root / "structure", "--verify"),
+        ("pivotal_study", "--out", root / "wide", "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
         ("range_example", "--root", root, "--verify"),
@@ -429,6 +430,10 @@ def main():
             "--verify",
         )
         for name in ("discovery", "original", "one", "pipelines", "catalog", "paths", "duck")
+    ]
+    steps += [
+        ("wide_study", "--root", root, "--out", root / "wide", "--source", name, "--verify")
+        for name in ("discovery", "paths")
     ]
     steps += [
         ("policy_study", "--root", root, "--out", root / "policies", "--source", name, "--verify")
