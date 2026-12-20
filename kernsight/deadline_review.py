@@ -79,12 +79,15 @@ def review(
     explain=False,
     roster=None,
     draw=None,
+    full_budget=False,
 ):
     """Do not return a recommendation without all checks. No operation changes software."""
     if type(radius_bp) is not int or not 0 <= radius_bp <= ranges.GAIN:
         raise ValueError("Request a symmetric radius between 0 and 2000 basis points")
     if (roster is None) != (draw is None):
         raise ValueError("Provide both the request roster and the saved draw path")
+    if type(full_budget) is not bool or (full_budget and roster is None):
+        raise ValueError("Full budget is an option for a fixed roster only")
     selected = protected(protect, d)
     onset = io.alarm(history, d)
     if onset is None:
@@ -97,6 +100,8 @@ def review(
 
         requests = sampling.load(roster)
         context.extend([sampling.VERSION, requests])
+        if full_budget:
+            context.append("full_budget")
     payload = json.dumps(context, sort_keys=True).encode()
     ident = hashlib.sha256(payload).hexdigest()
     if pin is not None and pin != ident:
@@ -130,24 +135,25 @@ def review(
                     need = ()
                 else:
                     need = fixed.arms
+                    horizon = (80 - fixed.screening) // len(need) if full_budget else fixed.design.n
                     report["frozen_pilot"] = {
                         "all_stages": io.ARMS[fixed.rule.default],
                         "first_matching_subset_of": [
                             {"stages": labels(g), "action": io.ARMS[m]} for g, m in fixed.rule.cases
                         ],
-                        "requests": fixed.design.n,
+                        "requests": horizon,
                         "votes_per_condition": fixed.design.k,
                     }
         else:
             fresh.append(x)
-            if len(fresh) == fixed.design.n:
+            if len(fresh) == horizon:
                 need = ()
     if roster is not None:
         if not fixed:
             raise ValueError("Start a fixed roster only after three eligible pilot rows")
         if need and checks:
             raise ValueError("Only supply checks after a completed, positive trial")
-        trial, record = sampling.draw_once(ident, requests, draw, screen, fixed, fresh)
+        trial, record = sampling.draw_once(ident, requests, draw, screen, fixed, fresh, horizon)
         report["finite_roster"] = record
         report["frozen_pilot"]["votes_per_condition"] = trial.k
         if not trial.possible:
@@ -168,7 +174,10 @@ def review(
     def confirm():
         if roster is None:
             return fixed.confirm(fresh, flags)
-        return dd.Report(fixed.rule, dd.Panel(fixed, fresh, flags).level(k), fixed.cost)
+        cost = fixed.screening + len(fixed.arms) * horizon
+        if len(fresh) != horizon or cost > 80:
+            raise ValueError("Unexpected roster horizon")
+        return dd.Report(fixed.rule, dd.Panel(fixed, fresh, flags).level(k), cost)
 
     timing = confirm()
     if timing.cost != report["observed_executions"]:

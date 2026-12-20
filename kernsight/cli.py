@@ -81,6 +81,11 @@ def main(argv=None):
     p.add_argument(
         "--draw", type=Path, help="Create once after the pilot or replay the saved roster draw"
     )
+    p.add_argument(
+        "--full-budget",
+        action="store_true",
+        help="For a fixed roster, fit as many complete requests as possible in 80 calls",
+    )
     p = commands.add_parser("range", help="review an alarm and request the next matched executions")
     p.add_argument("--history", type=Path, required=True)
     p.add_argument("--slots", type=int, choices=(2, 3), default=3)
@@ -288,6 +293,7 @@ def main(argv=None):
                     args.history,
                     roster=args.roster,
                     draw=args.draw,
+                    full_budget=args.full_budget,
                     d=args.slots,
                     blocks=args.blocks,
                     checks=args.checks,

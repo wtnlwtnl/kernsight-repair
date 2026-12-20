@@ -63,3 +63,62 @@ difficulty across different sizes.
   compare with the scalar lower bound. The nominal cutoff is used
   for all levels, even though only one is analyzed here.
 
+
+## Equal-cost result
+
+[5e85e89](https://github.com/wtnlwtnl/kernsight-repair/commit/5e85e89)
+precedes the new counts. The original sizes agreed exactly with
+[the fixed-size curves](remaining.md). Each contribution is an
+expectation over one draw. See [the complete curves and integer
+counts](../results/remaining-budget). "Other" means unsupported at
+nominal values on the complement. Costs are scheduled calls for
+these 933 proposed trials including their pilot. Neither evaluation
+of all signals nor the separate assessment itself is charged as a
+confirmation call. No measurements were added.
+
+|Method and design|Proposed trial calls|Supported|Other|At scalar lower cutoff|
+|---|---:|---:|---:|---:|
+|Simple, full|72,787|456.837|0.690|506|
+|Optimized, full|72,787|501.384|0.925|826|
+|Both, one below|70,001|454.562|0.799|557|
+|Both, two below|67,215|462.895|0.554|557|
+|Simple, power|66,217|487.509|1.026|933|
+|Optimized, power|71,337|505.764|1.056|933|
+
+The optimized cutoff at capacity is lower on 320 of 933 rosters.
+Supported returns increase on 180 (19.3%) and never decline for
+that comparison. Expected additional supported reports total
+44.55. Unsupported reports also rise by 0.24. Both cases matter.
+At less than full capacity the two adjacent controls agree. The
+power choices use different budgets and complement sizes.
+
+All differences at capacity arise in the 376 controlled software
+pairs with N = 33. For B = 3 and 4, the new cutoff is 12 of 14
+compared with 13 of 14 for Simple. At B = 4 and s = 21 the
+bound is 0.0480353. Even a single unrestricted column can fail
+with probability 0.0719444 at 11 of 14. At B = 5 or 6 both
+procedures require 13. These effects are discrete. Spending
+more calls can lower power when the required votes rise too.
+The bound cannot improve the cutoff for singletons beyond the
+one-column calculation. It also produced no gains on the Sakila
+or native rosters at their larger sizes.
+
+|Cohort|Simple, supported at cap|Optimized, supported at cap|
+|---|---:|---:|
+|Discovery|115.436|127.482|
+|Repeat|143.233|158.547|
+|One call|114.551|131.739|
+|Sakila|33.754|33.754|
+|Native|49.863|49.863|
+
+Run the [fixed roster example](remaining.md#software) with
+an unused draw path and the additional option `--full-budget`
+to request this design. The flag must stay the same throughout.
+Under a three-edit pilot the protocol uses 21 + 4 × 14 = 77
+calls for a pair or 21 + 2 × 29 = 79 for a singleton.
+
+~~~sh
+python scripts/remaining_budget.py --out results/remaining-budget --verify
+python -m pytest tests/test_remaining.py tests/test_roster.py
+~~~
+

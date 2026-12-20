@@ -130,3 +130,24 @@ def test_cli_draw(tmp_path, capsys):
         ]
     )
     assert json.loads(capsys.readouterr().out) == review(HISTORY, **a)
+
+
+def test_full_budget_draw_is_distinct_and_cannot_be_reinterpreted(tmp_path):
+    args = inputs(tmp_path)
+    report = review(HISTORY, **args, full_budget=True)
+    draw = report["finite_roster"]
+    assert (draw["sample_size"], draw["remaining"], draw["votes_per_condition"]) == (14, 19, 12)
+    with pytest.raises(ValueError, match="Draw does not match"):
+        review(HISTORY, **args)
+    with pytest.raises(ValueError, match="fixed roster only"):
+        review(HISTORY, full_budget=True)
+    # Repeat one valid response for this parser test, under distinct IDs.
+    # No claim that these rows model a live queue.
+    raw = BLOCKS.read_text().splitlines()[22:26]
+    with args["blocks"].open("a") as f:
+        for token in draw["requests"]:
+            for line in raw:
+                f.write(f"{token}," + line.split(",", 1)[1] + "\n")
+    done = review(HISTORY, **args, full_budget=True)
+    assert done["observed_executions"] == 77
+    assert done["status"] in ("needs_checks", "insufficient")

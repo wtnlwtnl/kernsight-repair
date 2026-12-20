@@ -31,12 +31,11 @@ def _record(body):
     return {**body, "draw_sha256": _digest(body)}
 
 
-def draw_once(ident, requests, path, screen, fixed, fresh):
+def draw_once(ident, requests, path, screen, fixed, fresh, n):
     """The digest detects accidental edits. A replay cannot prove randomness or prevent retries."""
     ids = set(requests)
     if ids & fixed.tokens or len(requests) != len(ids):
         raise ValueError("The roster must exclude pilot requests and duplicates")
-    n = fixed.design.n
     if n >= len(ids):
         raise ValueError(f"Need a roster of at least {n + 1} post-pilot requests")
     trial = remaining.design(n, len(ids) - n, remaining.obligations(fixed.rule))
