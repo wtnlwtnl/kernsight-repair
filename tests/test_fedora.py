@@ -116,3 +116,97 @@ def test_only_ordinary_files_under_one_prefix(trial, tmp_path, unsafe):
         archive.addfile(member, io.BytesIO(b""))
     with pytest.raises(ValueError):
         trial.rt.data.extract(tar, {"root": "root"}, tmp_path / "dst")
+
+
+def evaluate(trial, change=None):
+    analysis = import_module("fedora_study")
+    assert len(analysis.selection()) == 32
+
+    def launch(spec):
+        _, stage, i, arm = spec
+        phase = sample(200 if arm == "installed" else 70 if arm == "D" else 100)
+        if change:
+            return change(stage, i, arm, phase)
+        return phase
+
+    val = trial.episode("case", sample(), launch)
+    guards = {a: a != "D" for a in trial.rt.ASSESS}
+    return analysis.judge(val, guards)
+
+
+def test_unavailable_and_static_control(trial):
+    result = evaluate(trial)
+    assert result["launches"] == 23 + 4 * 19 + 5 * 20
+    assert result["decision"]["mask"] == 1
+    assert result["decision"]["cost"] == 44
+    assert result["primary_supported"] and result["complete_supported"]
+    assert result["assess"]["D"]["package_only"] == list(range(4))
+    assert not result["assess"]["D"]["live"]
+    assert not result["assess"]["PV"]["live"]
+    analysis = import_module("fedora_study")
+    eligible = analysis.eligibility(
+        {"status": "eligible", "records": {"previous": sample(), "installed": sample()}}
+    )
+    summary = analysis.totals([eligible | result, {"status": "unusable"}])
+    assert summary["selected"] == 2
+    assert summary["eligible"] == summary["primary_supported"] == 1
+    assert summary["reasons"] == {"supported": 1, "unusable": 1}
+
+
+@pytest.mark.parametrize(
+    ("missing", "reason"),
+    [
+        ("monitor", "interrupted"),
+        ("pilot", "incomplete"),
+        ("confirm", "incomplete"),
+        ("assess", "incomplete assessment"),
+    ],
+)
+def test_missing_duration_is_never_imputed(trial, missing, reason):
+    def timeout(stage, i, arm, original):
+        if stage == missing and i == 0:
+            return {"failure": "timeout", "elapsed": 1000}
+        return original
+
+    result = evaluate(trial, timeout)
+    assert result["reason"] == reason and not result["primary_supported"]
+    if missing == "monitor":
+        assert result["monitor"] == 1
+    else:
+        row = result["timing"][missing]["P"]
+        assert row["errors"] == {"timeout": 1}
+        assert row["measured"] == trial.BLOCKS[missing] - 1
+        # Incomplete panels never receive votes.
+        assert missing not in result
+
+
+def test_vote_and_correctness_cannot_compensate(trial):
+    def swapped(stage, i, arm, original):
+        if (stage, i, arm) == ("confirm", 0, "P"):
+            return original | {"events": "a" * 64}
+        return original
+
+    result = evaluate(trial, swapped)
+    assert result["reason"] == "confirmation"
+    assert result["held_level"] >= 1
+    assert result["confirm"]["P"]["hits"] == [15] * 4
+    assert not result["confirm"]["P"]["live"]
+
+
+def test_held_control_and_diagnostic_do_not_choose(trial):
+    def late(stage, i, arm, original):
+        return sample(180) if stage == "assess" and arm == "P" else original
+
+    result = evaluate(trial, late)
+    assert result["decision"] == evaluate(trial)["decision"]
+    assert result["reason"] == "assessment" and result["confirmed"]
+
+
+def test_no_alarm_but_possible_action(trial):
+    def silent(stage, i, arm, original):
+        return sample() if stage == "monitor" else original
+
+    result = evaluate(trial, silent)
+    assert result["reason"] == "silent" and not result["confirmed"]
+    assert result["assess"]["P"]["live"] == list(range(4))
+    assert "decision" not in result and result["launches"] == 133
