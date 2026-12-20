@@ -92,3 +92,22 @@ def test_width():
     ]:
         with pytest.raises(ValueError):
             boxes.endpoint(s, m)
+
+
+def test_protect_one_threshold():
+    from kernsight.priority import Priority
+
+    choice = Priority(500)
+    trial = data([640] * 11 + [180, -1])
+    old = boxes.confirm(*trial)
+    new = choice.confirm(*trial)
+    assert old.nominal == new.nominal and old.radius_bp == 180
+    assert new.radius_bp == 500
+    assert new.recommend(3, 500) == 3 and not new.recommend(3, 501)
+    trial[3][3] = False
+    assert choice.confirm(*trial) == boxes.confirm(*trial)
+    # At t = 24, 11 observed passes on one nominal condition are insufficient.
+    late = data([640] * 11 + [-1, -1], t=24)
+    assert not choice.confirm(*late).nominal.level
+    assert not choice.confirm(*late).radius_bp
+    assert choice.confirm(*data([640] * 11 + [0, 0], t=24)).radius_bp == 500

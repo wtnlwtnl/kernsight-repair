@@ -28,11 +28,11 @@ def compare(text, proof):
     return seen
 
 
-def run():
+def run(source=SOURCE):
     with TemporaryDirectory(prefix="order-tree-") as tmp:
         exe = Path(tmp) / "game"
         subprocess.run(
-            ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-pedantic", SOURCE, "-o", exe],
+            ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-pedantic", source, "-o", exe],
             check=True,
         )
         return subprocess.run([exe], stdout=subprocess.PIPE, text=True, check=True).stdout

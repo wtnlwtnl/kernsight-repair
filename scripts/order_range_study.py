@@ -18,7 +18,7 @@ from statistics import median
 from kernsight import order_game, order_range, order_rule, range_game, serial
 
 METHODS = ("adaptive", "union", "fixed5", "naive")
-COHORTS = ("order-game", "serial-images", "serial-packages")
+COHORTS = ("order-game", "serial-images", "serial-packages", "gems")
 AREA = 481 * 321
 
 
@@ -375,6 +375,57 @@ def packages(root):
         yield rec
 
 
+def gems(root):
+    import gem_trial as trial
+
+    path = root / "gems"
+    stats = json.loads((path / "study.json").read_text())["records"]
+    stream = trial.stream(path, root / "language")
+    for (i, job, case, _), ref in zip(stream, stats, strict=True):
+        if ref["id"] != i or ref["name"] != job[0]["name"] or ref["sham"] != job[1]:
+            raise ValueError("Different nested-archive trial")
+        if ref["sham"]:
+            if case and case.results:
+                raise ValueError("Sham with a decision")
+            continue
+        group = ref["group"]
+        rec = {
+            "id": ref["name"],
+            "group": "popular" if group == "popular" else "bands",
+            "stratum": group,
+        }
+        if case is None:
+            rec["excluded"] = ref["excluded"]
+        elif "rule" in case.results:
+            plan = case.plans["rule"]
+            guards = dict.fromkeys(plan.arms, True)
+            policy = ref["methods"]["rule"]
+            src = {k: policy[k] for k in ("issued", "opposite")}
+            src["tests"] = "orders" in policy and all(s["separate"] > 10 for s in policy["orders"])
+            held = case.held
+            if any(len(rows) != 20 for rows in held):
+                # Incomplete assessments count as unsupported in both orders.
+                held = [[None] * 20 for _ in range(2)]
+            rec.update(
+                inspect(
+                    plan,
+                    case.alarm,
+                    case.rows,
+                    guards,
+                    case.assignments,
+                    {"tests": (held, None)},
+                    src,
+                )
+            )
+            if policy["radius"] != rec.get("radii", {}).get("adaptive", 0):
+                raise ValueError("Different original nested-archive endpoint")
+        elif case.failure:
+            rec["excluded"] = "interrupted"
+        if bool(rec.get("level")) != ref.get("methods", {}).get("rule", {}).get("issued", False):
+            raise ValueError("Different nested-archive decision")
+        yield rec
+
+
 def kept(item, panel, r, weak=False):
     key = "separate" if not r or weak else "joint"
     return all(x["valid"] and x[key] >= r for x in item["held"][panel])
@@ -444,7 +495,11 @@ def summarize(rows, panels):
 
 
 def study(root, cohort):
-    if cohort == "serial-packages":
+    if cohort == "gems":
+        records = list(gems(root))
+        sizes = {"popular": 100, "bands": 60}
+        panels = ["tests"]
+    elif cohort == "serial-packages":
         records = list(packages(root))
         sizes = {"high": 13, "near": 12}
         panels = ["tests"]

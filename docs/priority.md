@@ -91,3 +91,10 @@ same held orders and panel-specific limits. For the first image
 study use t = 8 for timing only. No early-alarm protection
 applies to that original study. Do not count repeated inputs
 or multiple reports as independent release changes.
+
+## Outcome
+
+The [two counting programs](priority-proof.md) and [image
+reassessment](priority-results.md) are available. The first
+specification needed the wide-case correction above. The revised
+method meets the three stated properties.
