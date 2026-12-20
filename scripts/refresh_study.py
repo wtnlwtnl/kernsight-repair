@@ -69,18 +69,18 @@ def changed_checks(output):
     return {"failed": missed, "directory": extra}
 
 
-def behavior(rows):
+def behavior(rows, *, protocol=trial):
     def samples(phase, arm):
         return [rows[phase, "", i][arm] for i in (0, 1)]
 
     controls = samples("suite", "installed")
     stable = set.intersection(*(original.passing(v) for v in controls))
     if not stable or any(
-        not any(x.startswith(name + "::") for x in stable) for name in trial.rt.PANEL
+        not any(x.startswith(name + "::") for x in stable) for name in protocol.rt.PANEL
     ):
         raise ValueError("Expected a stable behavioral witness per module")
     outputs = {}
-    for role in trial.ALL:
+    for role in protocol.ALL:
         suites = samples("suite", role)
         probes = samples("probe", role)
         live = [changed_checks(x) for x in samples("mutation", role)]
@@ -110,7 +110,7 @@ def behavior(rows):
     return {"stable": len(stable), "outcomes": outputs}
 
 
-def panel(rows, layout):
+def panel(rows, layout, *, protocol=trial):
     first = rows["monitor", layout, 0]["previous"]
     roster = first.get("order", "")
     if not re.fullmatch("[0-9a-f]{64}", roster):
@@ -126,10 +126,10 @@ def panel(rows, layout):
 
     history = []
     tickets = {}
-    for phase, i, group, seed, _ in trial.schedule():
+    for phase, i, group, seed, _ in protocol.schedule():
         if group == layout:
             tickets[phase, i] = seed
-    phases = trial.historical.PHASES
+    phases = protocol.historical.PHASES
     if len(set(tickets.values())) != sum(n for _, n in phases):
         raise ValueError("Incomplete or overlapping requests")
     for i in range(phases[0][1]):
@@ -142,7 +142,7 @@ def panel(rows, layout):
     def point(phase, i):
         elapsed, valid = {}, {}
         for role, v in rows[phase, layout, i].items():
-            pos = trial.ASSESS.index(role)
+            pos = protocol.ASSESS.index(role)
             elapsed[pos], valid[pos] = unpack(v)
         return pilot.Block(tickets[phase, i], tuple(elapsed), elapsed, valid)
 
@@ -151,12 +151,12 @@ def panel(rows, layout):
     )
 
 
-def timing(rows, layout, outcomes):
-    series, screen, fresh, held = panel(rows, layout)
+def timing(rows, layout, outcomes, *, protocol=trial):
+    series, screen, fresh, held = panel(rows, layout, protocol=protocol)
     alarm = series.first("combined", "contract", 1)
-    timely = alarm is not None and alarm >= trial.historical.CHANGE
+    timely = alarm is not None and alarm >= protocol.historical.CHANGE
     target = minimal.Target(tuple(map(float, 1.5 * series.expected[0])), (0, 1))
-    guard = {i: outcomes[k]["guard"] for i, k in enumerate(trial.ASSESS)}
+    guard = {i: outcomes[k]["guard"] for i, k in enumerate(protocol.ASSESS)}
     decision, plan = ds.decision(screen + fresh, target, (0, 1), guard, False)
     raw, other = ds.decision(screen + fresh, target, (0, 1), dict.fromkeys(guard, True), False)
     if plan != other:
@@ -180,7 +180,7 @@ def timing(rows, layout, outcomes):
         counts = Counts(data, target, tuple(a for a in data[0].order if a))
         arm_details = {}
         for a in sorted(data[0].order):
-            arm = trial.ASSESS[a]
+            arm = protocol.ASSESS[a]
             times = [p.elapsed[a] for p in data]
             observed = {
                 "collection_ms": median(x[0] for x in times) / 1e6,

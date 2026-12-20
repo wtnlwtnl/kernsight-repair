@@ -65,4 +65,3 @@ earlier trials to certify this one.
 4. Treat a follow-up on new unmodified project modules as a separate
    transfer experiment. Do not select a layout or adjust the saving
    requirement after inspecting the new results.
-
