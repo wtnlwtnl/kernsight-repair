@@ -18,7 +18,7 @@ from kernsight import deadlines, grades, minimal, pilot, redraw
 SIZES = {"discovery": 336, "original": 336, "one": 336, "paths": 960, "physical": 120}
 
 
-def count(index, limits, assignment, guard, short, long, before, after):
+def count(index, limits, assignment, guard, short, long, before, after, *, fixed=None):
     plan = grades.design(21, 1 << assignment[-1].bit_count(), 26)
     n, k, h = plan.n, plan.k, len(long) // 2 + 1
     if (
@@ -70,7 +70,7 @@ def count(index, limits, assignment, guard, short, long, before, after):
     }
 
 
-def software(root, source):
+def software(root, source, evaluate=count):
     with gzip.open(root / "deadlines" / (source + ".json.gz"), "rt") as handle:
         reference = json.load(handle)
     for vals, doc in zip(earlier.panels(root, source), reference, strict=True):
@@ -105,12 +105,20 @@ def software(root, source):
         if set(p.tokens) & {x.token for x in fresh + held}:
             raise ValueError("Pilot information reused")
         assignment = [p.rule.lookup(mask) for mask in range(1 << len(limits))]
-        yield count(
-            index, limits, assignment, guard, fresh, held, doc["level"] >= 1, doc["held_level"] >= 1
+        yield evaluate(
+            index,
+            limits,
+            assignment,
+            guard,
+            fresh,
+            held,
+            doc["level"] >= 1,
+            doc["held_level"] >= 1,
+            fixed=p,
         )
 
 
-def native(root):
+def native(root, evaluate=count):
     for r in physical_trial.stream(root / "physical"):
         case, d = r["case"], r["decision"]
         if case["group"] != "mixed":
@@ -121,11 +129,11 @@ def native(root):
             continue
         arms = {0, *pilot.subsets(d["mask"])}
         guard = dict.fromkeys(arms, True)
-        data = {"required": [], "held": []}
+        data = {"required": [], "held": [], "pilot": []}
         for tag, (token, order, times, delta) in r["log"]:
-            if tag not in ("edge", "required", "held"):
+            if tag not in ("edge", "required", "held", "pilot"):
                 continue
-            if set(order) != arms:
+            if tag != "pilot" and set(order) != arms:
                 raise ValueError("Incomplete nominal comparison")
             valid = {a: not any(v) for a, v in zip(order, delta, strict=True)}
             if tag == "edge":
@@ -134,7 +142,12 @@ def native(root):
                 ns = dict(zip(order, map(tuple, times), strict=True))
                 data[tag].append(pilot.Block(token, tuple(order), ns, valid))
         info = d["reports"]["required"]
-        yield count(
+        rank = tuple(d["rank"])
+        target = minimal.Target(tuple(d["limits"]), rank[:2])
+        plan = deadlines.plan(data["pilot"], target, rank)
+        if not plan or [plan.rule.lookup(j) for j in range(8)] != info["choices"]:
+            raise ValueError("Native pilot changed")
+        yield evaluate(
             i,
             d["limits"],
             info["choices"],
@@ -143,6 +156,7 @@ def native(root):
             data["held"],
             info["level"] >= 1,
             r["held"]["required"] >= 1,
+            fixed=plan,
         )
 
 

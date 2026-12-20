@@ -77,6 +77,10 @@ def main(argv=None):
     p.add_argument(
         "--explain", action="store_true", help="Identify sufficient deadlines and minimal waivers"
     )
+    p.add_argument("--roster", type=Path, help="Fixed CSV of distinct post-pilot request IDs")
+    p.add_argument(
+        "--draw", type=Path, help="Create once after the pilot or replay the saved roster draw"
+    )
     p = commands.add_parser("range", help="review an alarm and request the next matched executions")
     p.add_argument("--history", type=Path, required=True)
     p.add_argument("--slots", type=int, choices=(2, 3), default=3)
@@ -282,6 +286,8 @@ def main(argv=None):
 
                 report = deadline_review.review(
                     args.history,
+                    roster=args.roster,
+                    draw=args.draw,
                     d=args.slots,
                     blocks=args.blocks,
                     checks=args.checks,

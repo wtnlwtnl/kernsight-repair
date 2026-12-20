@@ -133,3 +133,80 @@ vetoes and guards. The new comparison is exploratory.
    A lower k for any competing rule must be evaluated on its
    own terms. No changes to previous experimental outcomes.
 
+
+## Results at the original sample sizes
+
+[0157a74](https://github.com/wtnlwtnl/kernsight-repair/commit/0157a74)
+fixed the comparisons. The recomputation matched the earlier integer
+partition counts in every case. Of 2,088 opportunities, 933 yielded
+a pilot proposal. All required actions were valid on these pooled
+tables. No conflict was due solely to a missed veto. The quantities
+below are expected counts under uniform partitions. Each table makes
+one contribution to each method even if its number of possible
+partitions is much larger than that of another table.
+
+|Method|Discovery|Repeat|One call|Sakila|Native|Total supported|Unsupported|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Original binomial|152.37|182.66|153.11|38.13|50.22|576.50|4.921|
+|Union over B|103.10|124.13|97.39|32.60|44.51|401.73|0.453|
+|Use s = u+n|88.99|124.39|94.70|27.40|47.67|383.16|0.250|
+|Minimize over s|112.27|141.26|112.33|33.68|48.03|447.57|0.594|
+
+For a pair the new k is 12/13 with m = 20, then 11/13 with
+64 or 200. For a single edit it is 21/26, 19/26 and 18/26.
+An important control is to choose the smaller k of the two
+simple bounds **for each design** before sampling. This costs no
+extra error. It matches the optimized threshold in all 16 cells
+of the [design table](../results/remaining/study.json). Thus these
+data alone show no advantage of an interior s over that combination.
+
+|Method on original split|All nominal|Supported nominal|Supported at maximum level|Anchor only|Supported there|
+|---|---:|---:|---:|---:|---:|
+|Original binomial|591|575|524|97|96|
+|Union over B|409|402|387|78|78|
+|Use s = u+n|394|390|378|98|97|
+|Minimize over s|468|460|439|98|97|
+
+These are realized counts on the existing chronological batches.
+The last row has eight nominal disagreements versus an expectation
+below one under randomized partitions. It **does not** correct
+carryover or distribution shift. The probability claim is conditional
+on the sampling design above, for an individual fixed rule. No rate
+conditional on the 468 accepted rules is controlled.
+
+## Software
+
+The ordinary CLI is unchanged if both additional arguments are
+omitted. Run from the repository root with the package installed.
+This small example draws IDs only. It makes no performance claim.
+
+~~~sh
+mkdir -p runs
+head -n 22 examples/deadlines/blocks.csv > runs/first-three.csv
+python -c 'print("request", *range(4,37), sep="\n")' > runs/queue.csv
+kernsight deadlines --history examples/deadlines/history.csv \
+  --blocks runs/first-three.csv --roster runs/queue.csv --draw runs/draw.json
+~~~
+
+Supply the roster of unused request IDs with the three pilot
+requests. Record the draw once. Save the entire output and draw
+with the inputs. Append only complete matched blocks to the trial,
+in the printed request order. For each step repeat the same command,
+adding the requested check CSV only after the timing step asks
+for it. A changed roster, pilot, alarm history, inconsistent draw
+record or reordered prefix fails. The digest catches accidental
+changes. It cannot rule out user manipulation, repeated draws or
+selection of a favorable roster. Do not redraw on unfavorable results.
+
+~~~sh
+python scripts/remaining_study.py --out results/remaining --verify
+python -m pytest tests/test_remaining.py tests/test_roster.py tests/test_deadline_review.py
+~~~
+
+The counter uses exact integers and rational probabilities.
+The tests enumerate all two-column two-level monotone tables
+on four rows, with repeated columns covered by the single-column
+test, and three distinct columns at three levels on three rows.
+They also check the error counterexample, an explicit boundary
+enumeration, the monotonicity of the cutoff search and the CLI.
+

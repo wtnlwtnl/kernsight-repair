@@ -68,18 +68,36 @@ def certificate(panel, k, level):
 
 
 def review(
-    history, *, d=3, blocks=None, checks=None, pin=None, protect="all", radius_bp=0, explain=False
+    history,
+    *,
+    d=3,
+    blocks=None,
+    checks=None,
+    pin=None,
+    protect="all",
+    radius_bp=0,
+    explain=False,
+    roster=None,
+    draw=None,
 ):
     """Do not return a recommendation without all checks. No operation changes software."""
     if type(radius_bp) is not int or not 0 <= radius_bp <= ranges.GAIN:
         raise ValueError("Request a symmetric radius between 0 and 2000 basis points")
+    if (roster is None) != (draw is None):
+        raise ValueError("Provide both the request roster and the saved draw path")
     selected = protected(protect, d)
     onset = io.alarm(history, d)
     if onset is None:
-        if blocks or checks or pin:
+        if blocks or checks or pin or roster:
             raise ValueError("No alarm for this history")
         return {"status": "no_alarm", "warmup": jobs.WARM, "modified_software": False}
-    payload = json.dumps([VERSION, d, onset], sort_keys=True).encode()
+    context = [VERSION, d, onset]
+    if roster is not None:
+        from . import roster as sampling
+
+        requests = sampling.load(roster)
+        context.extend([sampling.VERSION, requests])
+    payload = json.dumps(context, sort_keys=True).encode()
     ident = hashlib.sha256(payload).hexdigest()
     if pin is not None and pin != ident:
         raise ValueError("Prefix or contract changed")
@@ -124,6 +142,19 @@ def review(
             fresh.append(x)
             if len(fresh) == fixed.design.n:
                 need = ()
+    if roster is not None:
+        if not fixed:
+            raise ValueError("Start a fixed roster only after three eligible pilot rows")
+        if need and checks:
+            raise ValueError("Only supply checks after a completed, positive trial")
+        trial, record = sampling.draw_once(ident, requests, draw, screen, fixed, fresh)
+        report["finite_roster"] = record
+        report["frozen_pilot"]["votes_per_condition"] = trial.k
+        if not trial.possible:
+            report["status"] = "insufficient_roster"
+            return report
+        if need:
+            report["next_request"] = record["requests"][len(fresh)]
     if need or not fixed:
         if checks:
             raise ValueError("Only supply checks after a completed, positive trial")
@@ -132,7 +163,14 @@ def review(
         return report
 
     flags = dict.fromkeys(fixed.arms, True)
-    timing = fixed.confirm(fresh, flags)
+    k = report["frozen_pilot"]["votes_per_condition"]
+
+    def confirm():
+        if roster is None:
+            return fixed.confirm(fresh, flags)
+        return dd.Report(fixed.rule, dd.Panel(fixed, fresh, flags).level(k), fixed.cost)
+
+    timing = confirm()
     if timing.cost != report["observed_executions"]:
         raise ValueError("Incomplete trial")
     if timing.level < 0:
@@ -156,10 +194,8 @@ def review(
         io.ARMS[m]: {"count": len(t), "lost": sorted(key for key, ok in t.items() if not ok)}
         for m, t in sorted(tested.items())
     }
-    decision = fixed.confirm(fresh, flags)
-    report["certificate"] = certificate(
-        dd.Panel(fixed, fresh, flags), fixed.design.k, decision.level
-    )
+    decision = confirm()
+    report["certificate"] = certificate(dd.Panel(fixed, fresh, flags), k, decision.level)
     action = decision.recommend(selected, radius_bp)
     report["review_candidate"] = io.ARMS[action] if action else None
     if explain:
