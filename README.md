@@ -98,4 +98,4 @@ python -m kernsight repair --repeats 30 --seed 77213 --out runs/replay-2
 python -m pytest
 ```
 
-[计分审计](results/legacy.json) · [AMTrace 主结果](results/amtrace.json) · [跨应用结果](results/rcaeval.json) · [探索性校准](results/shift.json) · [受限修复验证](docs/trials.md) · [原版加速与一致性](docs/legacy-speed.md)
+[计分审计](results/legacy.json) · [AMTrace 主结果](results/amtrace.json) · [跨应用结果](results/rcaeval.json) · [探索性校准](results/shift.json) · [受限修复验证](docs/trials.md) · [原版加速与一致性](docs/legacy-speed.md) · [用原项目自身验证告警、定位与修复](docs/self-study.md)

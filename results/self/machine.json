@@ -1,0 +1,331 @@
+{
+  "identity": {
+    "sources": {
+      "self_trial.py": "b6f2a4eab68d753c24aa29bdef45d7d976b0cedc92aa7c94060ed0d5dfbe6bc5",
+      "self_runtime.py": "5b8d26ace3916e7eefcc20e834d3f34b7305b7473bf22af940a960c2f84c5dbf",
+      "legacy_pairs.py": "cbcec91317ed1f06d13b56f7c4e2eaf23dde2c97d9a8c69c8ec7be3766c99529",
+      "legacy_speed.py": "280d122c27f1a2fa11fe72276c83f869ef68aea3f23534d023fbeb0347e3bef5"
+    },
+    "runtime": {
+      "versions": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "sfr-pyrca": "1.0.1"
+      },
+      "inputs": {
+        "unified_event_inputs.csv": {
+          "bytes": 10553525,
+          "sha256": "8da85f946f3d2f33f77397e6ba6bd0875140ac0cd0059efcc2dfcb86bc33b684"
+        },
+        "amtrace_kernel_metrics_1min_audited.csv.gz": {
+          "bytes": 380933877,
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45"
+        }
+      },
+      "roles": {
+        "val": {
+          "count": 6607,
+          "alerts": "9c98f2a4a660e080f6abcae0b36b67bc0de8829917bc29372d0c2ad37caa8600",
+          "nodes": 151,
+          "sensor_rows": 233757
+        },
+        "test": {
+          "count": 6677,
+          "alerts": "0b1e5547d0dcd99ab9ad267e95d5250d61f4d004092e65d43d4ec99f1ae571ed",
+          "nodes": 154,
+          "sensor_rows": 238396
+        }
+      }
+    },
+    "affinity": [
+      1
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "seed": 48159926,
+    "records": {
+      "val": 6607,
+      "test": 6677
+    }
+  },
+  "batch": "7c73899b7f6e4bf675762bfead4f3451b25672dea200446bbf96f334d1e31e73",
+  "checks": [
+    {
+      "path": 0,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          448734561,
+          199437885,
+          90611940
+        ],
+        "cpu": [
+          204510167,
+          104104217,
+          45994603
+        ]
+      }
+    },
+    {
+      "path": 1,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          1394475588,
+          122038344,
+          81050686
+        ],
+        "cpu": [
+          756020912,
+          72056385,
+          40945420
+        ]
+      }
+    },
+    {
+      "path": 2,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          315540384,
+          450764138,
+          52479293
+        ],
+        "cpu": [
+          179309739,
+          238269669,
+          32844437
+        ]
+      }
+    },
+    {
+      "path": 3,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          1515877167,
+          494423374,
+          86017021
+        ],
+        "cpu": [
+          818336879,
+          275920945,
+          45605532
+        ]
+      }
+    },
+    {
+      "path": 4,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          408465528,
+          176026354,
+          287622470
+        ],
+        "cpu": [
+          214406677,
+          95490569,
+          143829676
+        ]
+      }
+    },
+    {
+      "path": 5,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          1473011090,
+          145387288,
+          114911239
+        ],
+        "cpu": [
+          822988236,
+          91273067,
+          70894936
+        ]
+      }
+    },
+    {
+      "path": 6,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          433643222,
+          451808274,
+          139914843
+        ],
+        "cpu": [
+          247329865,
+          246916553,
+          83687485
+        ]
+      }
+    },
+    {
+      "path": 7,
+      "observation": {
+        "output": [
+          "5036e8aeb5381521bcde0641271224a93abbb980030f2675b244a33928a1106b",
+          "851fc01ad31e18b148a8dc2b9a3cd6b462f00a2d1f96e7018ea4cb020b428f9c",
+          "52aaf06eb918f134116fd33a52746d880612b3fab0642f1ce3242f5910dd4b94"
+        ],
+        "weights": "30d27d9c29e5ff7dba19f3ebe166d923471b56248d68205b7a216f74eede1f47",
+        "status": {
+          "val": {
+            "ok": 8
+          },
+          "test": {
+            "skipped": 2,
+            "ok": 6
+          },
+          "lagged": {
+            "skipped": 2,
+            "ok": 6
+          }
+        },
+        "wall": [
+          1753254245,
+          454057600,
+          149686515
+        ],
+        "cpu": [
+          855758031,
+          223438382,
+          81795467
+        ]
+      }
+    }
+  ]
+}

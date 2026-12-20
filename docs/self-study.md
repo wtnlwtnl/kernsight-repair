@@ -93,3 +93,88 @@ store raw alerts in the artifact.
   majority voting at 11/20 per condition for that assessment.
   No statement about the original fault labels follows from time
   savings. No automatic deployment or edits to production inputs.
+
+## Linked results
+
+The [unchanged decision logic](../scripts/self_study.py) followed
+all eight transitions through 672 requests and 3,184 executions.
+Every matched request preserved the **output digests** of the
+unmodified installed path, including weight selection and skipped
+events. This allows a skip in both arms. Over executions, 391
+validation and 410 test event instances were skipped in ranking.
+The lagged step skipped 410 test event instances. Requests used
+178 distinct weight signatures. The cost of all measured executions
+summed to 2,243 s elapsed and 1,660 s of process CPU. The host ran
+other bounded experiments concurrently. Wall time matters here
+even where CPU time tells a different story.
+
+A, B and C denote PyRCA ranking, grid search and lagged analysis.
+Delay counts deployed requests through the first alarm, starting at
+one. Order lists all three projected stages. Time is the assessment
+median in milliseconds, split by installed path and restoring all
+fast paths. Y in a decision column means confirmation succeeded,
+with the second letter indicating assessment support. A dash means
+no decision reached confirmation. The last column requires all
+eight choices of protected stages.
+
+| Slower paths | Delay | Order | Installed / all fast | Proposal | All protected | Whole rule |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| None | silent | | 422 / 473 | | – | – |
+| A | 2 | ABC | 1,004 / 361 | A | YY | YY |
+| B | 2 | BAC | 671 / 420 | B | YY | YY |
+| AB | 2 | ABC | 1,512 / 433 | AB | YY | NN |
+| C | 5 | CBA | 461 / 407 | AC | NN | NN |
+| AC | 2 | ACB | 1,506 / 481 | A | YN | YN |
+| BC | 2 | BCA | 660 / 368 | BC | YN | NN |
+| ABC | 2 | ABC | 1,560 / 414 | | – | – |
+
+The detector signaled on all seven controlled slowdowns. With the
+true number of switches used only for scoring, the corresponding
+prefix recovered every one of the 12 changed positions. Yet only
+three proposals had subsequent support for the all-stage target.
+Two also had support across all requirements. All six nominations
+were constant across deadlines on elapsed time. An initial AC
+proposal for C alone involved a no-op A. The pilot made no
+proposal for ABC. There, among all seven alternatives, only the
+triple had majority evidence for the all-stage target. The weakest
+of its seven obligations had 18 votes.
+
+AC is a useful counterexample. A alone met every timing condition
+on 18 of 26 confirmation requests, exactly enough to issue it.
+On assessment A passed the job-only target 19 times and the
+all-stage target just seven times. The median lagged cost after A
+was 134 ms against a 123 ms limit. The AC pair had at least 13 of
+20 votes per obligation with all stages protected. We did not
+substitute that pair. Retrospectively selecting on these 20 rows
+would turn the assessment into another pilot.
+
+Process CPU time gave four all-stage confirmations, three with
+assessment support. The two varying nominations in this replay,
+on AB and AC, both failed whole-rule confirmation. Two constant
+rules were confirmed and supported. This experiment shows an
+end-to-end implementation and failure modes. It gives no evidence
+of better anomaly or root-cause predictions on AMTrace, of utility
+under genuine traffic changes or of a varying rule improving this
+particular application.
+
+## Reproduction
+
+Follow the [full-run comparison](legacy-speed.md) through the
+legacy setup and the fast run, leaving all AMTrace inputs available.
+The new runs refer to the committed full-run inventory in
+`results/legacy-speed`. Choose one allowed CPU.
+
+~~~sh
+export MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 0 python scripts/self_trial.py --preflight
+taskset -c 0 python scripts/self_trial.py
+python scripts/self_study.py
+~~~
+
+To check the [stored records](../results/self) without PyRCA or
+the AMTrace data, run the following in the ordinary project environment.
+
+~~~sh
+python scripts/self_study.py --out results/self --verify
+python -m pytest tests/test_self*.py
+~~~
