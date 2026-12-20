@@ -1,0 +1,1885 @@
+{
+  "cohort": "serial-packages",
+  "groups": {
+    "high": {
+      "all": {
+        "cases": 13,
+        "confirmed": 8,
+        "issued": 3,
+        "opposite": 3,
+        "methods": {
+          "adaptive": {
+            "positive": 3,
+            "median": 537,
+            "sum": 1749,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 1,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 1,
+            "median": 0,
+            "sum": 455,
+            "through": {
+              "100": 1,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 2,
+            "median": 500,
+            "sum": 1000,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 3,
+            "median": 878,
+            "sum": 2757,
+            "through": {
+              "100": 3,
+              "500": 3,
+              "1000": 1,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 1,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "tomli-w"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 3,
+            "positive": 1,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "tomli-w"
+              ],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "full_fixed": {
+            "issued": 3,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "only_five": {
+            "issued": 3,
+            "positive": 3,
+            "five": 3,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "joint_grid": {
+            "issued": 3,
+            "positive": 3,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          }
+        }
+      },
+      "26": {
+        "cases": 6,
+        "confirmed": 6,
+        "issued": 3,
+        "opposite": 3,
+        "methods": {
+          "adaptive": {
+            "positive": 3,
+            "median": 537,
+            "sum": 1749,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 1,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 1,
+            "median": 0,
+            "sum": 455,
+            "through": {
+              "100": 1,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 2,
+            "median": 500,
+            "sum": 1000,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 3,
+            "median": 878,
+            "sum": 2757,
+            "through": {
+              "100": 3,
+              "500": 3,
+              "1000": 1,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 1,
+              "exact": 1,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 1,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "tomli-w"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "tomli-w",
+              "node-semver",
+              "pathvalidate"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 3,
+            "positive": 1,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "tomli-w"
+              ],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "full_fixed": {
+            "issued": 3,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "only_five": {
+            "issued": 3,
+            "positive": 3,
+            "five": 3,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          },
+          "joint_grid": {
+            "issued": 3,
+            "positive": 3,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 1,
+              "positive": 1
+            }
+          }
+        }
+      },
+      "13": {
+        "cases": 2,
+        "confirmed": 2,
+        "issued": 0,
+        "opposite": 0,
+        "methods": {
+          "adaptive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "only_five": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "joint_grid": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          }
+        }
+      }
+    },
+    "near": {
+      "all": {
+        "cases": 12,
+        "confirmed": 1,
+        "issued": 0,
+        "opposite": 0,
+        "methods": {
+          "adaptive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "only_five": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "joint_grid": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          }
+        }
+      },
+      "26": {
+        "cases": 1,
+        "confirmed": 1,
+        "issued": 0,
+        "opposite": 0,
+        "methods": {
+          "adaptive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "only_five": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "joint_grid": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          }
+        }
+      },
+      "13": {
+        "cases": 0,
+        "confirmed": 0,
+        "issued": 0,
+        "opposite": 0,
+        "methods": {
+          "adaptive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "only_five": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "joint_grid": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "dotenv",
+      "group": "near"
+    },
+    {
+      "id": "pyelectro",
+      "group": "near"
+    },
+    {
+      "id": "tomli",
+      "group": "high"
+    },
+    {
+      "id": "html2text",
+      "group": "near"
+    },
+    {
+      "id": "pybtex-docutils",
+      "group": "near"
+    },
+    {
+      "id": "resultsdb_api",
+      "group": "near"
+    },
+    {
+      "id": "allpairspy",
+      "group": "near"
+    },
+    {
+      "id": "flask-sqlalchemy",
+      "group": "near"
+    },
+    {
+      "id": "tomli-w",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1670,
+        -1,
+        1983,
+        2000,
+        2000,
+        455,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        1588,
+        1285,
+        2000,
+        924,
+        2000,
+        1903,
+        1265,
+        596,
+        71,
+        2000,
+        1127,
+        2000,
+        1171
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 455,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 1127
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 1729,
+            "separate": 1729
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 1908,
+            "separate": 1908
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1127,
+        "union": 455,
+        "naive": 1265,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "keyrings-alt",
+      "group": "near",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 16,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 4,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        1223,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1931,
+        -1,
+        -1,
+        -1,
+        986,
+        -1,
+        -1,
+        -1,
+        255,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 2,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 0,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pytest-subprocess",
+      "group": "near"
+    },
+    {
+      "id": "node-semver",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 15,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1239,
+        1767,
+        537,
+        2000,
+        2000,
+        1611,
+        2000,
+        1740,
+        -1,
+        1250,
+        2000,
+        1133,
+        1580,
+        887,
+        1657,
+        877,
+        1898,
+        404,
+        1753,
+        1798,
+        -1,
+        -1,
+        878,
+        2000,
+        519,
+        1097
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 537
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 10,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 537,
+        "union": 0,
+        "naive": 878,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "validators",
+      "group": "high",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 5,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 10,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "niaclass",
+      "group": "near"
+    },
+    {
+      "id": "managesieve",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 16,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        689,
+        281,
+        -1,
+        869,
+        -1,
+        1027,
+        184,
+        1532,
+        550,
+        -1,
+        -1,
+        -1,
+        -1,
+        28,
+        -1,
+        232,
+        1960,
+        990,
+        -1,
+        516,
+        1680,
+        635,
+        -1,
+        898,
+        1859
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 11,
+            "joint": 347,
+            "separate": 347
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 12,
+            "joint": 126,
+            "separate": 126
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleach",
+      "group": "high",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 6,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        546,
+        -1,
+        -1,
+        38,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rangeparser",
+      "group": "high"
+    },
+    {
+      "id": "pathvalidate",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 22,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        0,
+        998,
+        732,
+        -1,
+        -1,
+        1776,
+        2000,
+        942,
+        976,
+        1511,
+        1513,
+        1742,
+        134,
+        1423,
+        786,
+        1091,
+        620,
+        2000,
+        704,
+        85,
+        1352,
+        614,
+        1428,
+        884,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": 500,
+          "joint_grid": 85
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 85,
+        "union": 0,
+        "naive": 614,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "tinyrpc",
+      "group": "high"
+    },
+    {
+      "id": "tinycss2",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 20,
+      "k": 19,
+      "opposite": 23,
+      "minimum": 18,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        1848,
+        -1,
+        -1,
+        -1,
+        1625,
+        31,
+        -1,
+        1279,
+        -1,
+        1443,
+        -1,
+        885,
+        329,
+        1484,
+        933,
+        -1,
+        1154,
+        1480,
+        1334,
+        674,
+        388,
+        851,
+        806,
+        1382,
+        -1,
+        985
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 22
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 524,
+            "separate": 524
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 583,
+            "separate": 583
+          }
+        ]
+      }
+    },
+    {
+      "id": "colorzero",
+      "group": "high"
+    },
+    {
+      "id": "zipp",
+      "group": "near"
+    },
+    {
+      "id": "portend",
+      "group": "near"
+    },
+    {
+      "id": "flake8-import-order",
+      "group": "high",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 14,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 8,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        458,
+        -1,
+        -1,
+        1652,
+        1609,
+        -1,
+        343,
+        -1,
+        444,
+        -1,
+        595,
+        -1,
+        -1,
+        1175,
+        310,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 6,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "uamqp",
+      "group": "high"
+    }
+  ],
+  "extra_bound": "1/20"
+}

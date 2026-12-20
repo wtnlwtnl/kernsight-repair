@@ -102,3 +102,41 @@ def test_later_failure_cannot_modify_issuance(implementation):
     for name in study.METHODS:
         first = good["plans"][name]
         assert {**first, "supported": False, "supported_strong": False} == bad["plans"][name]
+
+
+@pytest.mark.parametrize("failure", ["warm", "monitor", "pilot", "assess"])
+def test_secondary_monitor_guard(implementation, monkeypatch, tmp_path, failure):
+    from scripts import immediate_study, neutral_study
+
+    trial, study = implementation
+    case = simulation(trial, failure=failure)
+    metadata = {"projects": {"example": {"group": "near"}}}
+    monkeypatch.setattr(trial, "stream", lambda *a: [case])
+    monkeypatch.setattr(trial, "panel", lambda *a: (None, None, metadata))
+    (row,) = neutral_study.records("serial-packages", tmp_path)
+    if failure in ("warm", "monitor"):
+        assert neutral_study.classify(row, "binary") == "missing"
+        assert immediate_study.comparison(row) == {"missing": True}
+    else:
+        assert row["times"]["binary"] == study.analyze(case)["plans"]["serial"]["alarm"]
+        assert "missing" not in immediate_study.comparison(row)
+
+
+def test_eligibility_and_boundaries_in_audit(implementation):
+    audit = import_module("serial_package_audit")
+    assert not audit.split([4, 4], [5, 5], [4, 4])["saving"]
+    limits = [4, 4]
+    a = audit.split([1, 6], [5, 5], limits)
+    assert a["saving"] and a["job"] and a["collection"]
+    assert not a["execution"] and not a["both"]
+    assert audit.split([4, 4], [5, 6], limits)["both"]
+    with pytest.raises(ValueError):
+        audit.split([4, 4], [5, 6], [4])
+    trial, _ = implementation
+    case = simulation(trial)
+    for panel in case.assessment:
+        info = audit.describe(panel, case.plan, case.target.limits, 11)
+        assert info["pass"] and info["minimum"] == 20 and info["n"] == 20
+        assert info["arms"]["1"]["masks"] == [20, 20, 0, 0]
+        with pytest.raises(ValueError):
+            audit.describe([None, *panel], case.plan, case.target.limits, 11)

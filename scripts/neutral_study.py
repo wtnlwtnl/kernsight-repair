@@ -93,6 +93,17 @@ def records(cohort, results):
 
         data = packages.panel(results)[2]["projects"]
         for trial in packages.stream(source, results):
+            # As in serial_packages_study, a failed behavior check invalidates
+            # the whole monitoring panel. It cannot count as a minus or tie.
+            if any(f[1] in ("warm", "monitor") for f in trial.failures):
+                yield {
+                    "index": trial.name,
+                    "group": data[trial.name]["group"],
+                    "m": trial.change,
+                    "unavailable": True,
+                    "failure": "invalid_monitoring_panel",
+                }
+                continue
             yield compare(
                 trial.name,
                 data[trial.name]["group"],

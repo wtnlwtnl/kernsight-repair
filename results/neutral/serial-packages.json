@@ -1,0 +1,450 @@
+{
+  "cohort": "serial-packages",
+  "groups": {
+    "high": {
+      "cases": 13,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 11,
+          "silent": 2,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 632
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 11,
+          "silent": 2,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 622
+        },
+        "revised": {
+          "early": 0,
+          "timely": 11,
+          "silent": 2,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 622
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 11,
+            "same_timely": 8,
+            "silent/silent": 2
+          },
+          "changed": [
+            "bleach",
+            "flake8-import-order",
+            "uamqp"
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 11,
+            "same_timely": 8,
+            "silent/silent": 2
+          },
+          "changed": [
+            "bleach",
+            "flake8-import-order",
+            "uamqp"
+          ]
+        }
+      }
+    },
+    "near": {
+      "cases": 12,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 1,
+          "silent": 10,
+          "missing": 1,
+          "censored": 0,
+          "lag": 8,
+          "calls": 688
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 1,
+          "silent": 10,
+          "missing": 1,
+          "censored": 0,
+          "lag": 6,
+          "calls": 684
+        },
+        "revised": {
+          "early": 0,
+          "timely": 1,
+          "silent": 10,
+          "missing": 1,
+          "censored": 0,
+          "lag": 8,
+          "calls": 688
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 10,
+            "timely/timely": 1,
+            "undetermined": 1
+          },
+          "changed": [
+            "keyrings-alt"
+          ]
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 10,
+            "timely/timely": 1,
+            "same_timely": 1,
+            "undetermined": 1
+          },
+          "changed": []
+        }
+      }
+    },
+    "nonsham": {
+      "cases": 25,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 12,
+          "silent": 12,
+          "missing": 1,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 1320
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 12,
+          "silent": 12,
+          "missing": 1,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 1306
+        },
+        "revised": {
+          "early": 0,
+          "timely": 12,
+          "silent": 12,
+          "missing": 1,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 1310
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 12,
+            "timely/timely": 12,
+            "same_timely": 8,
+            "undetermined": 1
+          },
+          "changed": [
+            "keyrings-alt",
+            "bleach",
+            "flake8-import-order",
+            "uamqp"
+          ]
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 12,
+            "timely/timely": 12,
+            "same_timely": 9,
+            "undetermined": 1
+          },
+          "changed": [
+            "bleach",
+            "flake8-import-order",
+            "uamqp"
+          ]
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "index": "dotenv",
+      "group": "near",
+      "m": 5,
+      "signs": "-............++.........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "pyelectro",
+      "group": "near",
+      "m": 12,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "tomli",
+      "group": "high",
+      "m": 5,
+      "signs": ".....+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": "html2text",
+      "group": "near",
+      "m": 10,
+      "signs": ".......-...........-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "pybtex-docutils",
+      "group": "near",
+      "m": 11,
+      "signs": "..........+.............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "resultsdb_api",
+      "group": "near",
+      "m": 12,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "allpairspy",
+      "group": "near",
+      "m": 5,
+      "signs": ".-.......+-.-.+-++--.--+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "flask-sqlalchemy",
+      "group": "near",
+      "m": 8,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "tomli-w",
+      "group": "high",
+      "m": 5,
+      "signs": ".....+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": "keyrings-alt",
+      "group": "near",
+      "m": 8,
+      "signs": "...+.+..++++++++++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 14,
+        "revised": 16
+      }
+    },
+    {
+      "index": "pytest-subprocess",
+      "group": "near",
+      "m": 5,
+      "signs": ".......+................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "node-semver",
+      "group": "high",
+      "m": 7,
+      "signs": ".......+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": "validators",
+      "group": "high",
+      "m": 8,
+      "signs": ".......+++++++++++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      }
+    },
+    {
+      "index": "niaclass",
+      "group": "near",
+      "m": 5,
+      "unavailable": true,
+      "failure": "invalid_monitoring_panel"
+    },
+    {
+      "index": "managesieve",
+      "group": "high",
+      "m": 5,
+      "signs": ".....+++++++++++++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": "bleach",
+      "group": "high",
+      "m": 5,
+      "signs": "....++++.++++++++.++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": "rangeparser",
+      "group": "high",
+      "m": 4,
+      "signs": ".....+.++...........+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "pathvalidate",
+      "group": "high",
+      "m": 4,
+      "signs": "....++++++++++++++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      }
+    },
+    {
+      "index": "tinyrpc",
+      "group": "high",
+      "m": 8,
+      "signs": "+........+++....++....+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "tinycss2",
+      "group": "high",
+      "m": 12,
+      "signs": "....-.......+++++++++-++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      }
+    },
+    {
+      "index": "colorzero",
+      "group": "high",
+      "m": 6,
+      "signs": "......++++++++++++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      }
+    },
+    {
+      "index": "zipp",
+      "group": "near",
+      "m": 7,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "portend",
+      "group": "near",
+      "m": 8,
+      "signs": "...+..-....+......-..++-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      }
+    },
+    {
+      "index": "flake8-import-order",
+      "group": "high",
+      "m": 4,
+      "signs": "....+.+++++++++.++.+++++",
+      "times": {
+        "binary": 14,
+        "immediate": 13,
+        "revised": 13
+      }
+    },
+    {
+      "index": "uamqp",
+      "group": "high",
+      "m": 6,
+      "signs": ".........+++.+++++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 18,
+        "revised": 18
+      }
+    }
+  ]
+}
