@@ -343,6 +343,14 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        (
+            "workflow_validation",
+            "--history",
+            root / "workflow-history",
+            "--out",
+            root / "workflow-validation",
+            "--verify",
+        ),
         ("proj_study", "--out", root / "proj", "--verify"),
         ("workflow_history", "--out", root / "workflow-history", "--verify"),
         (

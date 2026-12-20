@@ -53,3 +53,19 @@ A matching per-project count is weaker than equality of the underlying set.
 Positive records include both the full link identifier and the job digest.
 Only those positives can be matched one by one. The data and projections
 use the [same attribution](../results/workflow-history/NOTICE.md).
+## Comparison
+
+The [audit](../results/workflow-validation/study.json) agrees exactly
+on all 867 transitions (file link, job, outer minutes, edited step
+positions and limits before and after). Neither implementation has
+a positive the other missed. Both report 1,086,665 eligible job
+pairs across 6,699 repositories with zero sum of absolute differences
+in repository counts.
+
+There is a discrepancy one level earlier. The Go parser admits
+455,375 linked workflow pairs before applying job eligibility.
+Python admits 455,374. These totals alone cannot tell us whether
+the differences cancel. A supplementary audit therefore compares
+the actual set of file pairs and a separate digest of **every**
+eligible job set at each link, ordered by job-key digest and including
+the fixed outer limit. The original extractions remain unchanged.
