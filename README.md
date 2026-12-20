@@ -1,6 +1,53 @@
 # KernSight-Repair
 
-面向系统性能故障的变点检测、根因定位和受限修复实验。保留 [KernSight-RCA Agent](UPSTREAM.md) 的五阶段基线。新路径只从已到达的指标计算证据，单独评估干预效果。
+一次发布让两处代码都变慢。回退第一处，作业总耗时就能回到限额内。**什么时候值得再回退第二处？** 这个项目把变点检测、原因排序和实际干预接起来。它用同一批新请求检验哪些单项或双项修改足够，哪些更小的修改达不到目标。只在证据覆盖的要求和数值范围内给出建议。
+
+[英文论文](paper/main.pdf) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
+
+## 在自己的电脑上复核
+
+下载 [约 10 MB 的 ZIP](paper/recount.zip) 解压，或者直接在仓库根目录用 Python 3.10 以上版本运行。无需 GPU、网络或第三方包。
+
+~~~sh
+python -I -S scripts/recount.py
+python -I -S scripts/recount.py --csv cases.csv
+~~~
+
+脚本从原始计时重新判定报警、排序、试跑提议、确认和独立复测，逐项核对 1,128 次试验。第二条命令只在新路径写入明细。也可以打开包内的 `deadlines.html`，在三个案例里切换需保护的阶段。详见[字段释义与范围](paper/recount.md)。
+
+## 哪些比较最重要
+
+表内分数为在独立复测中得到支持的完整方案数 / 发出的完整方案数。**所有试验**列包含过早报警、未报警、无候选和确认失败的情况。完整指覆盖三个阶段时限的全部八种选择，数值要求维持初始设置。
+
+|测量|所有试验|固定操作|看一个阶段做选择|按时限组合选择|
+|---|---:|---:|---:|---:|
+|历史函数组合，首次运行|336|115/116|156/159|156/159|
+|同样调用次数，重新运行|336|129/130|169/173|179/183|
+|每个阶段调用一次|336|104/106|152/155|152/155|
+|原生图像处理，新照片复测|120|35/38|48/52|53/58|
+
+前三行使用相同八个历史例程的不同组合，不能当作 1,008 个独立故障。单阶段判断在两组中追平了完整规则。图像试验在随机安排的时段分别运行三种方案，即使规则相同也可能得到不同结论。完整规则也有代价和失败场景，详见[策略对照](docs/policy-controls.md)、[实机运行](docs/physical.md)与[适用范围](docs/positioning.md)。
+
+## 从告警走到修复
+
+- **检测**按实际可见的时刻记首个报警。提前报警也会消耗机会。[多种检测方法](docs/alarms-to-rules.md)在后续步骤共享同一套试跑和判断流程。
+- **定位**用时长变化或数据库查询计划给候选排序。排名只决定先试什么。只有实际干预能检验这次修改在特定负载上是否有效。
+- **修复**在副本上比较当前程序、候选和更小的改动。每个方案要通过行为检查和独立计时。[PROJ 真实工单](docs/proj.md)中，两个视图的修改在确认阶段总耗时 13 次全达标，但只有 9 次满足全部时限，未达到 10 次的门槛，因此没有发出建议。
+- **证据边界**区分已知补丁的缩减、可回放的版本切换和未知缺陷的发现。这里的干预不会自动部署。历史告警、弱标签、候选排序和解释文本本身均不能证明线上故障已经修好。
+
+## 实验和代码入口
+
+| 想核查什么 | 直接入口 |
+|---|---|
+| 一次运行如何生成可查询的修复建议 | [本地运行](docs/lab.md) · [命令行](docs/deadline-cli.md) · [核心判定](kernsight/deadlines.py) |
+| 一个阶段的判断何时不够 | [反例与证明](docs/structure.md) · [策略比较](docs/policy-controls.md) · [测量开销](docs/deadline-cost.md) |
+| 换一个检测器会改变多少最终建议 | [报警到修复](docs/alarms-to-rules.md) · [BIPeC](docs/bipec.md) · [MongoDB 人工处置](docs/mongo.md) |
+| 性能恢复能否与功能正确区分 | [真实工单](docs/reports.md) · [pytest 夹具](docs/fixture-index.md) · [资源检查](docs/live-path.md) |
+| 离线复核、重新计时、训练原模型需要什么 | [分层复现指南](docs/reproduce.md) · [论文与图](paper/README.md) · [原始数据接口](docs/native.md) |
+
+## 原有五阶段路径
+
+保留 [KernSight-RCA Agent](UPSTREAM.md) 的五阶段基线。新路径只从已到达的指标计算证据，单独评估干预效果。
 
 - [评测协议](docs/protocol.md) 固定了主机划分、跨应用测试、首告警计分和修复验证方式。
 - [原始代码入口](run_kernsight_rca.py) 保留 `--stage all` 的五阶段流程。
@@ -10,14 +57,14 @@
 
 ```bash
 python -m pip install -e '.[test]'
-python -m kernsight repair --out runs/demo
+python -m kernsight demo --out runs/example
 python scripts/fetch_data.py both
 python scripts/fetch_data.py both --verify-only
 ```
 
 AMTrace 使用指标规则生成的弱标签。RCAEval 的注入记录可以评估定位，但两者都没有真实修复结果。修复结论需要独立运行实验。未经确认原始代码发布许可前，请保持本仓库私有。
 
-## 实验入口
+### 基线和扩展实验
 
 在仓库根目录运行。原有的五模块流程与研究路径相互独立。
 
