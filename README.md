@@ -42,7 +42,7 @@ python -I -S scripts/recount.py --csv cases.csv
 | 一次运行如何生成可查询的修复建议 | [本地运行](docs/lab.md) · [命令行](docs/deadline-cli.md) · [核心判定](kernsight/deadlines.py) |
 | 一个阶段的判断何时不够 | [反例与证明](docs/structure.md) · [策略比较](docs/policy-controls.md) · [测量开销](docs/deadline-cost.md) |
 | 换一个检测器会改变多少最终建议 | [报警到修复](docs/alarms-to-rules.md) · [BIPeC](docs/bipec.md) · [MongoDB 人工处置](docs/mongo.md) |
-| 性能恢复能否与功能正确区分 | [真实工单](docs/reports.md) · [pytest 夹具](docs/fixture-index.md) · [资源检查](docs/live-path.md) |
+| 性能恢复能否与功能正确区分 | [真实工单](docs/reports.md) · [pytest 夹具](docs/fixture-index.md) · [资源检查](docs/live-path.md) · [32 个下游包](docs/fedora.md) |
 | 离线复核、重新计时、训练原模型需要什么 | [分层复现指南](docs/reproduce.md) · [论文与图](paper/README.md) · [原始数据接口](docs/native.md) |
 
 ## 原有五阶段路径

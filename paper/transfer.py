@@ -620,6 +620,58 @@ def mongo(out):
     p.save(out, "mongo")
 
 
+def fedora(out):
+    projects = read("fedora/study")["projects"]
+    p = Plate(513, 245)
+    names = {
+        "unusable": "Excluded",
+        "pilot": "No fit",
+        "silent": "Silent",
+        "confirmation": "Rejected",
+        "assessment": "Lost",
+        "supported": "Retained",
+    }
+    for g, title, x in (
+        ("high", "a   More than doubled", 0),
+        ("near", "b   Within 5% of the original time", 263),
+    ):
+        rows = sorted(((v["pair"], k, v) for k, v in projects.items() if v["group"] == g))
+        assert [i for i, k, v in rows] == list(range(16))
+        p.text(x + 1, 6, title, 9.7, bold=True)
+        p.text(x + 1, 23, "Package", 8.4, bold=True)
+        p.mid(x + 103, 23, "Δ %", 8.4, bold=True)
+        p.text(x + 126, 23, "Outcome", 8.4, bold=True)
+        p.mid(x + 215, 23, "Hits out of 20", 8.4, bold=True)
+        p.line(x, 31, x + 249, 31, NAVY, 0.75)
+        for n in (0, 11, 20):
+            z = x + 184 + n * 3
+            p.line(z, 32, z, 230, GRAY if n == 11 else LINE, 0.6, "--" if n == 11 else "-")
+            p.mid(z, 238, str(n), 8.3, GRAY)
+        for i, k, v in rows:
+            y = 38 + i * 12.3
+            reason = v.get("reason", "unusable")
+            c = {"unusable": GRAY, "assessment": RUST, "supported": TEAL}.get(reason, NAVY)
+            if reason in ("supported", "assessment"):
+                p.box(x, y - 5.7, 173, 11.4, MINT if reason == "supported" else HONEY)
+            p.text(x + 1, y, k, 8.25, GRAY if reason == "unusable" else NAVY)
+            p.text(
+                x + 116,
+                y,
+                f"{float(v['reported']['change_pct']):.1f}".replace("-", "−"),
+                8.25,
+                GRAY,
+                align="right",
+            )
+            p.text(x + 126, y, names[reason], 8.25, c, bold=reason in ("supported", "assessment"))
+            if reason == "unusable":
+                continue
+            d, a = (x + 184 + 3 * v["assess"][b]["hits"][-1] for b in ("D", "P"))
+            p.line(a, y, d, y, GRAY, 0.9)
+            p.dot(d, y, "white", 5.4, "s", GRAY, 0.9)
+            p.dot(a, y, TEAL, 3.4 if a == d else 4.6)
+    p.save(out, "fedora")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -632,6 +684,7 @@ def make(out, *, plots=True):
         owners(out)
         proj(out)
         mongo(out)
+        fedora(out)
 
 
 if __name__ == "__main__":

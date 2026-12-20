@@ -1,0 +1,7159 @@
+{
+  "ledger": {
+    "launches": 4330,
+    "recorded_ns": 12204729250667
+  },
+  "checks": {
+    "installed": true,
+    "P": true,
+    "V": true,
+    "PV": true,
+    "D": false
+  },
+  "projects": {
+    "bleach": {
+      "pair": 0,
+      "group": "high",
+      "reported": {
+        "package": "python-bleach",
+        "old_s": "0.73",
+        "new_s": "1.47",
+        "change_s": "0.74",
+        "change_pct": "101.37"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 401,
+          "unique": 401,
+          "steps": {
+            "setup/passed": 401,
+            "call/passed": 394,
+            "teardown/passed": 401,
+            "call/xskipped": 7
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 401,
+          "unique": 401,
+          "steps": {
+            "setup/passed": 401,
+            "call/passed": 394,
+            "teardown/passed": 401,
+            "call/xskipped": 7
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 23,
+      "active": true,
+      "interrupted": false,
+      "monitor": 24,
+      "launches": 200,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 420.593795,
+            "test_ms": 904.330704,
+            "sum_ms": 1324.924499,
+            "pytest_ms": 1407.796446,
+            "elapsed_ms": 1845.319279
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 369.873296,
+            "test_ms": 587.694639,
+            "sum_ms": 957.567935,
+            "pytest_ms": 1031.782471,
+            "elapsed_ms": 1426.122837
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 361.348912,
+            "test_ms": 904.133834,
+            "sum_ms": 1344.565228,
+            "pytest_ms": 1484.596157,
+            "elapsed_ms": 1911.186867
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 372.336022,
+            "test_ms": 645.635514,
+            "sum_ms": 1017.971536,
+            "pytest_ms": 1092.94272,
+            "elapsed_ms": 1478.788627
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 420.5771095,
+            "test_ms": 1019.9897035,
+            "sum_ms": 1420.677446,
+            "pytest_ms": 1492.006236,
+            "elapsed_ms": 2027.9697425
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 387.9639015,
+            "test_ms": 718.7605995,
+            "sum_ms": 1100.087315,
+            "pytest_ms": 1173.571288,
+            "elapsed_ms": 1670.7968085
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 421.031891,
+            "test_ms": 1026.6168985,
+            "sum_ms": 1463.75909,
+            "pytest_ms": 1553.8330215,
+            "elapsed_ms": 2092.9328145
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 382.256045,
+            "test_ms": 703.5534335,
+            "sum_ms": 1087.917665,
+            "pytest_ms": 1175.967517,
+            "elapsed_ms": 1642.860395
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 444.29888,
+            "test_ms": 1009.2185425,
+            "sum_ms": 1459.805397,
+            "pytest_ms": 1538.337619,
+            "elapsed_ms": 2053.639229
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 400.948814,
+            "test_ms": 751.889686,
+            "sum_ms": 1148.248864,
+            "pytest_ms": 1229.3102415,
+            "elapsed_ms": 1734.7038705
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 414.4615875,
+            "test_ms": 1042.241222,
+            "sum_ms": 1476.2190945,
+            "pytest_ms": 1542.600579,
+            "elapsed_ms": 2022.556008
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 391.6876205,
+            "test_ms": 712.1812875,
+            "sum_ms": 1119.623735,
+            "pytest_ms": 1192.327249,
+            "elapsed_ms": 1650.8459035
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 369.3995835,
+            "test_ms": 651.4448855,
+            "sum_ms": 1033.6460245,
+            "pytest_ms": 1111.5739165,
+            "elapsed_ms": 1617.3352905
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "confirmation",
+      "reference_ms": [
+        354.939415,
+        580.4799445
+      ],
+      "limits_ms": [
+        532.4091225,
+        870.71991675
+      ],
+      "reference_sum_ms": 958.128261,
+      "pilot": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            13,
+            13,
+            11,
+            11
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            13,
+            13,
+            12,
+            12
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            16,
+            15,
+            16,
+            15
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": -1,
+        "constant": -1,
+        "endpoints": false,
+        "bonferroni": false,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 152,
+      "held_constant": 152,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {}
+    },
+    "keyrings-alt": {
+      "pair": 0,
+      "group": "near",
+      "reported": {
+        "package": "python-keyrings-alt",
+        "old_s": "0.72",
+        "new_s": "0.72",
+        "change_s": "0.00",
+        "change_pct": "0.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 217,
+          "unique": 217,
+          "steps": {
+            "setup/passed": 68,
+            "call/skipped": 41,
+            "teardown/passed": 217,
+            "setup/skipped": 149,
+            "call/passed": 27
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 217,
+          "unique": 217,
+          "steps": {
+            "setup/passed": 68,
+            "call/skipped": 41,
+            "teardown/passed": 217,
+            "setup/skipped": 149,
+            "call/passed": 27
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 343.494609,
+            "test_ms": 347.102021,
+            "sum_ms": 690.59663,
+            "pytest_ms": 756.928614,
+            "elapsed_ms": 1189.081146
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 331.773479,
+            "test_ms": 258.12973,
+            "sum_ms": 599.586121,
+            "pytest_ms": 675.63745,
+            "elapsed_ms": 1114.127563
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 348.030435,
+            "test_ms": 308.591203,
+            "sum_ms": 629.074171,
+            "pytest_ms": 712.795397,
+            "elapsed_ms": 1176.668009
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 314.942185,
+            "test_ms": 211.361921,
+            "sum_ms": 531.393622,
+            "pytest_ms": 604.828576,
+            "elapsed_ms": 1016.982088
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 281.3156085,
+            "test_ms": 317.937972,
+            "sum_ms": 608.7089505,
+            "pytest_ms": 666.28636,
+            "elapsed_ms": 1016.0955145
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 254.1363695,
+            "test_ms": 223.2529575,
+            "sum_ms": 488.055555,
+            "pytest_ms": 556.5099645,
+            "elapsed_ms": 910.324347
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 275.4388295,
+            "test_ms": 248.8422525,
+            "sum_ms": 535.8449845,
+            "pytest_ms": 592.9618965,
+            "elapsed_ms": 969.907129
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 246.783556,
+            "test_ms": 192.187277,
+            "sum_ms": 444.850059,
+            "pytest_ms": 509.492643,
+            "elapsed_ms": 871.629381
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 313.7803455,
+            "test_ms": 332.349028,
+            "sum_ms": 637.8051955,
+            "pytest_ms": 693.413505,
+            "elapsed_ms": 1074.7915935
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 279.400555,
+            "test_ms": 242.136716,
+            "sum_ms": 504.8022255,
+            "pytest_ms": 590.339102,
+            "elapsed_ms": 986.317268
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 293.9740315,
+            "test_ms": 273.653987,
+            "sum_ms": 569.4587995,
+            "pytest_ms": 636.418589,
+            "elapsed_ms": 1046.20687
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 261.675895,
+            "test_ms": 192.446069,
+            "sum_ms": 462.9759395,
+            "pytest_ms": 529.7507005,
+            "elapsed_ms": 906.318733
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 264.917783,
+            "test_ms": 172.0401275,
+            "sum_ms": 435.1277365,
+            "pytest_ms": 503.2459,
+            "elapsed_ms": 917.2190665
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "confirmation",
+      "reference_ms": [
+        316.553506,
+        176.4109135
+      ],
+      "limits_ms": [
+        474.830259,
+        264.61637025
+      ],
+      "reference_sum_ms": 495.987264,
+      "pilot": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            11,
+            11,
+            9,
+            9
+          ],
+          "package_only": [
+            0,
+            1
+          ],
+          "live": [
+            0,
+            1
+          ]
+        },
+        "V": {
+          "hits": [
+            5,
+            5,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "package_only": [
+            2,
+            3
+          ],
+          "live": [
+            2,
+            3
+          ]
+        },
+        "D": {
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 3,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 76,
+        "level": -1,
+        "constant": -1,
+        "endpoints": false,
+        "bonferroni": false,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 0,
+      "held_constant": 0,
+      "eligible": 4,
+      "held": {
+        "smaller": 2,
+        "supported": 2
+      },
+      "held_at_report": {}
+    },
+    "tinyrpc": {
+      "pair": 1,
+      "group": "high",
+      "reported": {
+        "package": "python-tinyrpc",
+        "old_s": "1.11",
+        "new_s": "2.25",
+        "change_s": "1.14",
+        "change_pct": "102.70"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 697,
+          "unique": 697,
+          "steps": {
+            "setup/passed": 642,
+            "call/passed": 642,
+            "teardown/passed": 697,
+            "setup/skipped": 55
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 697,
+          "unique": 697,
+          "steps": {
+            "setup/passed": 642,
+            "call/passed": 642,
+            "teardown/passed": 697,
+            "setup/skipped": 55
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 26,
+      "active": true,
+      "interrupted": false,
+      "monitor": 27,
+      "launches": 203,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 724.675434,
+            "test_ms": 1976.539947,
+            "sum_ms": 2654.900875,
+            "pytest_ms": 2717.127877,
+            "elapsed_ms": 3161.998219
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 745.395193,
+            "test_ms": 1566.012351,
+            "sum_ms": 2311.407544,
+            "pytest_ms": 2368.266691,
+            "elapsed_ms": 2837.420698
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 731.528206,
+            "test_ms": 1956.254112,
+            "sum_ms": 2687.782318,
+            "pytest_ms": 2747.769992,
+            "elapsed_ms": 3188.711213
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 744.507437,
+            "test_ms": 1545.723211,
+            "sum_ms": 2290.230648,
+            "pytest_ms": 2356.388174,
+            "elapsed_ms": 2810.089187
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 902.213071,
+            "test_ms": 2138.2893835,
+            "sum_ms": 3007.1209835,
+            "pytest_ms": 3078.377081,
+            "elapsed_ms": 3587.598529
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 829.848766,
+            "test_ms": 1783.4429005,
+            "sum_ms": 2617.9012665,
+            "pytest_ms": 2697.9162345,
+            "elapsed_ms": 3227.466615
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 837.5165875,
+            "test_ms": 2097.66698,
+            "sum_ms": 2908.546298,
+            "pytest_ms": 2969.2559755,
+            "elapsed_ms": 3445.081024
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 804.3185845,
+            "test_ms": 1688.242037,
+            "sum_ms": 2416.0290285,
+            "pytest_ms": 2477.6235415,
+            "elapsed_ms": 2972.918463
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 943.0346985,
+            "test_ms": 2284.824839,
+            "sum_ms": 3338.319131,
+            "pytest_ms": 3413.8484285,
+            "elapsed_ms": 4012.683475
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 918.6188135,
+            "test_ms": 1820.579847,
+            "sum_ms": 2747.958612,
+            "pytest_ms": 2814.914411,
+            "elapsed_ms": 3396.0754375
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 938.0610055,
+            "test_ms": 2249.0978735,
+            "sum_ms": 3244.90957,
+            "pytest_ms": 3320.996819,
+            "elapsed_ms": 3904.588165
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 876.675276,
+            "test_ms": 1762.1587545,
+            "sum_ms": 2644.205875,
+            "pytest_ms": 2716.168318,
+            "elapsed_ms": 3269.8370805
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 919.891899,
+            "test_ms": 1683.8332765,
+            "sum_ms": 2522.7694775,
+            "pytest_ms": 2605.6622285,
+            "elapsed_ms": 3203.475266
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        804.4560295,
+        1304.5678325
+      ],
+      "limits_ms": [
+        1206.68404425,
+        1956.85174875
+      ],
+      "reference_sum_ms": 2137.912597,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            9,
+            9,
+            8,
+            8
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            11,
+            11,
+            10,
+            10
+          ],
+          "package_only": [
+            0,
+            1
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "contextily": {
+      "pair": 1,
+      "group": "near",
+      "reported": {
+        "package": "python-contextily",
+        "old_s": "1.12",
+        "new_s": "1.16",
+        "change_s": "0.04",
+        "change_pct": "3.57"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 20,
+          "unique": 20,
+          "steps": {
+            "setup/passed": 20,
+            "call/failed": 14,
+            "teardown/passed": 20,
+            "call/passed": 6
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 20,
+          "unique": 20,
+          "steps": {
+            "setup/passed": 20,
+            "call/failed": 14,
+            "teardown/passed": 20,
+            "call/passed": 6
+          },
+          "collection": {}
+        }
+      }
+    },
+    "managesieve": {
+      "pair": 2,
+      "group": "high",
+      "reported": {
+        "package": "python-managesieve",
+        "old_s": "0.18",
+        "new_s": "0.37",
+        "change_s": "0.19",
+        "change_pct": "105.56"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 118,
+          "unique": 118,
+          "steps": {
+            "setup/passed": 118,
+            "call/passed": 118,
+            "teardown/passed": 118
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 118,
+          "unique": 118,
+          "steps": {
+            "setup/passed": 118,
+            "call/passed": 118,
+            "teardown/passed": 118
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 57.535608,
+            "test_ms": 215.511214,
+            "sum_ms": 273.046822,
+            "pytest_ms": 355.181515,
+            "elapsed_ms": 764.763838
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 61.406178,
+            "test_ms": 143.039654,
+            "sum_ms": 204.445832,
+            "pytest_ms": 305.570587,
+            "elapsed_ms": 808.508716
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 59.230008,
+            "test_ms": 258.776981,
+            "sum_ms": 317.624462,
+            "pytest_ms": 440.323617,
+            "elapsed_ms": 985.165048
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 52.77159,
+            "test_ms": 247.733845,
+            "sum_ms": 300.505435,
+            "pytest_ms": 401.058048,
+            "elapsed_ms": 936.568257
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 65.543923,
+            "test_ms": 339.4879585,
+            "sum_ms": 407.2485395,
+            "pytest_ms": 511.3027775,
+            "elapsed_ms": 1074.617325
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 64.672831,
+            "test_ms": 235.574819,
+            "sum_ms": 293.5970435,
+            "pytest_ms": 414.5723575,
+            "elapsed_ms": 974.257677
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 69.0751135,
+            "test_ms": 329.83449,
+            "sum_ms": 407.1018665,
+            "pytest_ms": 519.4081305,
+            "elapsed_ms": 1072.5924905
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 71.264399,
+            "test_ms": 231.602976,
+            "sum_ms": 302.375494,
+            "pytest_ms": 413.8775915,
+            "elapsed_ms": 998.9253045
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 68.3173095,
+            "test_ms": 309.3078835,
+            "sum_ms": 381.616038,
+            "pytest_ms": 485.6918215,
+            "elapsed_ms": 1018.589511
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 62.3007175,
+            "test_ms": 218.5756505,
+            "sum_ms": 276.0227335,
+            "pytest_ms": 410.1044015,
+            "elapsed_ms": 947.4572355
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 71.5533365,
+            "test_ms": 315.203261,
+            "sum_ms": 381.673897,
+            "pytest_ms": 486.584605,
+            "elapsed_ms": 1018.0765815
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 58.959861,
+            "test_ms": 226.3443575,
+            "sum_ms": 276.8862655,
+            "pytest_ms": 373.6018645,
+            "elapsed_ms": 961.581485
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 56.92778,
+            "test_ms": 183.1828415,
+            "sum_ms": 238.8153675,
+            "pytest_ms": 333.6791965,
+            "elapsed_ms": 902.7821795
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        47.9613825,
+        151.277142
+      ],
+      "limits_ms": [
+        71.94207375,
+        226.915713
+      ],
+      "reference_sum_ms": 203.9764105,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            8,
+            6,
+            6,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            7,
+            6,
+            6,
+            5
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "pybtex-docutils": {
+      "pair": 2,
+      "group": "near",
+      "reported": {
+        "package": "python-pybtex-docutils",
+        "old_s": "0.20",
+        "new_s": "0.20",
+        "change_s": "0.00",
+        "change_pct": "0.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 23,
+          "unique": 23,
+          "steps": {
+            "setup/passed": 23,
+            "call/passed": 23,
+            "teardown/passed": 23
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 23,
+          "unique": 23,
+          "steps": {
+            "setup/passed": 23,
+            "call/passed": 23,
+            "teardown/passed": 23
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 258.342761,
+            "test_ms": 138.8640915,
+            "sum_ms": 396.004556,
+            "pytest_ms": 471.29753,
+            "elapsed_ms": 913.6833025
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 239.6770725,
+            "test_ms": 122.8650415,
+            "sum_ms": 370.462882,
+            "pytest_ms": 439.3781565,
+            "elapsed_ms": 881.5785735
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 246.2816415,
+            "test_ms": 140.1376705,
+            "sum_ms": 386.088925,
+            "pytest_ms": 451.987941,
+            "elapsed_ms": 902.073787
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 250.444869,
+            "test_ms": 121.115334,
+            "sum_ms": 371.070977,
+            "pytest_ms": 440.7681165,
+            "elapsed_ms": 885.614669
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 247.6145065,
+            "test_ms": 117.837465,
+            "sum_ms": 369.0882235,
+            "pytest_ms": 441.0921925,
+            "elapsed_ms": 926.535065
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        264.257847,
+        134.0806205
+      ],
+      "limits_ms": [
+        396.3867705,
+        201.12093075
+      ],
+      "reference_sum_ms": 407.5505295,
+      "assess": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "validators": {
+      "pair": 3,
+      "group": "high",
+      "reported": {
+        "package": "python-validators",
+        "old_s": "0.47",
+        "new_s": "0.98",
+        "change_s": "0.51",
+        "change_pct": "108.51"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 489,
+          "unique": 489,
+          "steps": {
+            "setup/passed": 489,
+            "call/passed": 489,
+            "teardown/passed": 489
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 489,
+          "unique": 489,
+          "steps": {
+            "setup/passed": 489,
+            "call/passed": 489,
+            "teardown/passed": 489
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 309.210226,
+            "test_ms": 906.694196,
+            "sum_ms": 1282.475514,
+            "pytest_ms": 1340.572756,
+            "elapsed_ms": 1908.387362
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 309.848339,
+            "test_ms": 683.59327,
+            "sum_ms": 993.441609,
+            "pytest_ms": 1090.709077,
+            "elapsed_ms": 1690.801778
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 282.468226,
+            "test_ms": 973.141376,
+            "sum_ms": 1262.853077,
+            "pytest_ms": 1318.932995,
+            "elapsed_ms": 1873.864873
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 293.088144,
+            "test_ms": 730.639097,
+            "sum_ms": 1023.727241,
+            "pytest_ms": 1120.670296,
+            "elapsed_ms": 1690.694826
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 367.4661805,
+            "test_ms": 1030.041896,
+            "sum_ms": 1386.9207005,
+            "pytest_ms": 1480.14849,
+            "elapsed_ms": 2160.7253055
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 304.0668315,
+            "test_ms": 760.0828555,
+            "sum_ms": 1084.2743735,
+            "pytest_ms": 1161.3533615,
+            "elapsed_ms": 1844.3400995
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 372.5927055,
+            "test_ms": 1055.867318,
+            "sum_ms": 1414.140415,
+            "pytest_ms": 1511.6322495,
+            "elapsed_ms": 2163.1787785
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 328.98141,
+            "test_ms": 759.453024,
+            "sum_ms": 1077.4086135,
+            "pytest_ms": 1169.933956,
+            "elapsed_ms": 1744.3498715
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 352.777647,
+            "test_ms": 1049.149712,
+            "sum_ms": 1403.4361215,
+            "pytest_ms": 1517.085811,
+            "elapsed_ms": 2154.5148435
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 310.86539,
+            "test_ms": 759.7745155,
+            "sum_ms": 1088.069975,
+            "pytest_ms": 1184.693749,
+            "elapsed_ms": 1841.3281315
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 352.9338405,
+            "test_ms": 1020.938809,
+            "sum_ms": 1363.627804,
+            "pytest_ms": 1477.0179065,
+            "elapsed_ms": 2077.6609945
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 329.2402985,
+            "test_ms": 775.3271635,
+            "sum_ms": 1109.3013545,
+            "pytest_ms": 1220.2139305,
+            "elapsed_ms": 1878.2534795
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 309.648573,
+            "test_ms": 604.3958925,
+            "sum_ms": 935.6404785,
+            "pytest_ms": 1014.4771645,
+            "elapsed_ms": 1632.88577
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        287.973318,
+        485.546514
+      ],
+      "limits_ms": [
+        431.959977,
+        728.319771
+      ],
+      "reference_sum_ms": 766.4697825,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            7,
+            7,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            5,
+            5,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            9,
+            9,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            9,
+            9,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            17,
+            17,
+            16,
+            16
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "zipp": {
+      "pair": 3,
+      "group": "near",
+      "reported": {
+        "package": "python-zipp",
+        "old_s": "0.50",
+        "new_s": "0.51",
+        "change_s": "0.01",
+        "change_pct": "2.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 32,
+          "unique": 32,
+          "steps": {
+            "setup/passed": 32,
+            "call/passed": 32,
+            "teardown/passed": 32
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 32,
+          "unique": 32,
+          "steps": {
+            "setup/passed": 32,
+            "call/passed": 32,
+            "teardown/passed": 32
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 2731.4528745,
+            "test_ms": 591.331758,
+            "sum_ms": 3311.188322,
+            "pytest_ms": 3385.025028,
+            "elapsed_ms": 3825.9587495
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 2708.535414,
+            "test_ms": 565.155723,
+            "sum_ms": 3179.4755095,
+            "pytest_ms": 3248.395734,
+            "elapsed_ms": 3804.2804255
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 2659.7137675,
+            "test_ms": 539.993142,
+            "sum_ms": 3218.978643,
+            "pytest_ms": 3285.5904445,
+            "elapsed_ms": 3740.776447
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 2672.5473805,
+            "test_ms": 619.526115,
+            "sum_ms": 3258.1317385,
+            "pytest_ms": 3323.258276,
+            "elapsed_ms": 3759.1614125
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 2671.8994435,
+            "test_ms": 565.329687,
+            "sum_ms": 3304.279442,
+            "pytest_ms": 3373.186432,
+            "elapsed_ms": 3884.0585995
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        2444.029468,
+        505.641263
+      ],
+      "limits_ms": [
+        3666.044202,
+        758.4618945
+      ],
+      "reference_sum_ms": 2963.5301915,
+      "assess": {
+        "P": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "flake8-import-order": {
+      "pair": 4,
+      "group": "high",
+      "reported": {
+        "package": "python-flake8-import-order",
+        "old_s": "0.51",
+        "new_s": "1.07",
+        "change_s": "0.56",
+        "change_pct": "109.80"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 381,
+          "unique": 381,
+          "steps": {
+            "setup/passed": 381,
+            "call/passed": 381,
+            "teardown/passed": 381
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 381,
+          "unique": 381,
+          "steps": {
+            "setup/passed": 381,
+            "call/passed": 381,
+            "teardown/passed": 381
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 336.795484,
+            "test_ms": 945.341716,
+            "sum_ms": 1255.152631,
+            "pytest_ms": 1353.326567,
+            "elapsed_ms": 1883.427095
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 392.20915,
+            "test_ms": 869.619641,
+            "sum_ms": 1262.359033,
+            "pytest_ms": 1361.268849,
+            "elapsed_ms": 2132.073611
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 404.519791,
+            "test_ms": 1025.020552,
+            "sum_ms": 1333.110215,
+            "pytest_ms": 1412.48552,
+            "elapsed_ms": 2062.358968
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 414.248973,
+            "test_ms": 700.363655,
+            "sum_ms": 1183.82522,
+            "pytest_ms": 1285.06538,
+            "elapsed_ms": 1869.043404
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 347.43659,
+            "test_ms": 841.955976,
+            "sum_ms": 1178.694215,
+            "pytest_ms": 1258.40795,
+            "elapsed_ms": 1816.0312745
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 301.035685,
+            "test_ms": 638.4277655,
+            "sum_ms": 962.513668,
+            "pytest_ms": 1040.212117,
+            "elapsed_ms": 1501.864045
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 313.412363,
+            "test_ms": 784.5930225,
+            "sum_ms": 1107.9854405,
+            "pytest_ms": 1193.2045085,
+            "elapsed_ms": 1714.3528915
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 339.053756,
+            "test_ms": 633.1156345,
+            "sum_ms": 983.5826235,
+            "pytest_ms": 1056.779833,
+            "elapsed_ms": 1595.579635
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 303.1494285,
+            "test_ms": 755.17228,
+            "sum_ms": 1066.5033655,
+            "pytest_ms": 1128.1941095,
+            "elapsed_ms": 1585.8293435
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 279.433704,
+            "test_ms": 598.729409,
+            "sum_ms": 881.2492945,
+            "pytest_ms": 980.76442,
+            "elapsed_ms": 1498.2805845
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 306.935581,
+            "test_ms": 862.370838,
+            "sum_ms": 1131.6356,
+            "pytest_ms": 1208.0218935,
+            "elapsed_ms": 1687.911889
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 296.42815,
+            "test_ms": 590.8011885,
+            "sum_ms": 895.6364275,
+            "pytest_ms": 991.9145195,
+            "elapsed_ms": 1555.6423835
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 284.8771535,
+            "test_ms": 521.3348695,
+            "sum_ms": 822.036416,
+            "pytest_ms": 891.193504,
+            "elapsed_ms": 1379.9359195
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "confirmation",
+      "reference_ms": [
+        378.2178555,
+        654.3606875
+      ],
+      "limits_ms": [
+        567.32678325,
+        981.54103125
+      ],
+      "reference_sum_ms": 1035.9624085,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 3,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 76,
+        "level": -1,
+        "constant": -1,
+        "endpoints": false,
+        "bonferroni": false,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": -1,
+      "held_constant": -1,
+      "eligible": 0,
+      "held": {
+        "insufficient": 4
+      },
+      "held_at_report": {}
+    },
+    "flask-sqlalchemy": {
+      "pair": 4,
+      "group": "near",
+      "reported": {
+        "package": "python-flask-sqlalchemy",
+        "old_s": "0.54",
+        "new_s": "0.56",
+        "change_s": "0.02",
+        "change_pct": "3.70"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 73,
+          "unique": 73,
+          "steps": {
+            "setup/passed": 71,
+            "call/passed": 71,
+            "teardown/passed": 73,
+            "setup/skipped": 2
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 73,
+          "unique": 73,
+          "steps": {
+            "setup/passed": 71,
+            "call/passed": 71,
+            "teardown/passed": 73,
+            "setup/skipped": 2
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 246.685525,
+            "test_ms": 703.1111555,
+            "sum_ms": 946.19622,
+            "pytest_ms": 2217.622271,
+            "elapsed_ms": 2961.153105
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 248.9166255,
+            "test_ms": 682.2312005,
+            "sum_ms": 926.8517755,
+            "pytest_ms": 2374.8428665,
+            "elapsed_ms": 3022.491296
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 288.260804,
+            "test_ms": 683.6997505,
+            "sum_ms": 979.8639155,
+            "pytest_ms": 2530.9984745,
+            "elapsed_ms": 3311.9875655
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 259.44251,
+            "test_ms": 619.144066,
+            "sum_ms": 905.2619005,
+            "pytest_ms": 2236.651991,
+            "elapsed_ms": 3038.363948
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 258.4128245,
+            "test_ms": 669.262981,
+            "sum_ms": 916.7682035,
+            "pytest_ms": 2150.183648,
+            "elapsed_ms": 2864.698765
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        223.0623075,
+        498.230786
+      ],
+      "limits_ms": [
+        334.59346125,
+        747.346179
+      ],
+      "reference_sum_ms": 740.620729,
+      "assess": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "yarl": {
+      "pair": 5,
+      "group": "high",
+      "reported": {
+        "package": "python-yarl",
+        "old_s": "2.66",
+        "new_s": "5.86",
+        "change_s": "3.20",
+        "change_pct": "120.30"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 1008,
+          "unique": 1008,
+          "steps": {
+            "setup/passed": 1008,
+            "call/passed": 1000,
+            "teardown/passed": 1008,
+            "call/xskipped": 2,
+            "call/failed": 6
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 1008,
+          "unique": 1008,
+          "steps": {
+            "setup/passed": 1008,
+            "call/passed": 1000,
+            "teardown/passed": 1008,
+            "call/xskipped": 2,
+            "call/failed": 6
+          },
+          "collection": {}
+        }
+      }
+    },
+    "html2text": {
+      "pair": 5,
+      "group": "near",
+      "reported": {
+        "package": "python-html2text",
+        "old_s": "2.67",
+        "new_s": "2.80",
+        "change_s": "0.13",
+        "change_pct": "4.87"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 168,
+          "unique": 168,
+          "steps": {
+            "setup/passed": 168,
+            "call/passed": 168,
+            "teardown/passed": 168
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 168,
+          "unique": 168,
+          "steps": {
+            "setup/passed": 168,
+            "call/passed": 168,
+            "teardown/passed": 168
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 23,
+      "active": true,
+      "interrupted": false,
+      "monitor": 24,
+      "launches": 200,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 86.685428,
+            "test_ms": 5442.057712,
+            "sum_ms": 5523.967933,
+            "pytest_ms": 5586.255673,
+            "elapsed_ms": 5992.390048
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 75.661343,
+            "test_ms": 5276.882521,
+            "sum_ms": 5363.149838,
+            "pytest_ms": 5426.183518,
+            "elapsed_ms": 5764.865005
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 89.014973,
+            "test_ms": 5384.31859,
+            "sum_ms": 5473.333563,
+            "pytest_ms": 5528.393956,
+            "elapsed_ms": 5892.820178
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 62.211243,
+            "test_ms": 5719.038223,
+            "sum_ms": 5781.249466,
+            "pytest_ms": 5845.375976,
+            "elapsed_ms": 6215.319976
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 96.8544815,
+            "test_ms": 5992.383844,
+            "sum_ms": 6095.240676,
+            "pytest_ms": 6178.4434115,
+            "elapsed_ms": 6616.8540175
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 78.081414,
+            "test_ms": 5943.824063,
+            "sum_ms": 6020.856557,
+            "pytest_ms": 6090.136894,
+            "elapsed_ms": 6531.953937
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 95.498938,
+            "test_ms": 6130.2484365,
+            "sum_ms": 6226.300991,
+            "pytest_ms": 6299.12679,
+            "elapsed_ms": 6751.8759945
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 79.4205755,
+            "test_ms": 5817.0176575,
+            "sum_ms": 5901.081366,
+            "pytest_ms": 5968.00854,
+            "elapsed_ms": 6424.8553215
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 90.8498365,
+            "test_ms": 5798.068255,
+            "sum_ms": 5884.3543065,
+            "pytest_ms": 5955.978851,
+            "elapsed_ms": 6390.660156
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 81.975503,
+            "test_ms": 5746.951032,
+            "sum_ms": 5821.847349,
+            "pytest_ms": 5889.756116,
+            "elapsed_ms": 6322.746703
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 94.66744,
+            "test_ms": 5912.537699,
+            "sum_ms": 6014.52321,
+            "pytest_ms": 6090.0966625,
+            "elapsed_ms": 6526.2546975
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 79.54308,
+            "test_ms": 6016.3886665,
+            "sum_ms": 6095.0322965,
+            "pytest_ms": 6171.782326,
+            "elapsed_ms": 6625.2470775
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 75.1782555,
+            "test_ms": 5917.9913725,
+            "sum_ms": 5990.9089835,
+            "pytest_ms": 6068.7185185,
+            "elapsed_ms": 6487.6648065
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        71.1238105,
+        5303.3722615
+      ],
+      "limits_ms": [
+        106.68571575,
+        7955.05839225
+      ],
+      "reference_sum_ms": 5382.365297,
+      "pilot": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "dbfread": {
+      "pair": 6,
+      "group": "high",
+      "reported": {
+        "package": "python-dbfread",
+        "old_s": "0.07",
+        "new_s": "0.16",
+        "change_s": "0.09",
+        "change_pct": "128.57"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 18,
+          "unique": 18,
+          "steps": {
+            "setup/passed": 18,
+            "call/passed": 16,
+            "teardown/passed": 18,
+            "call/failed": 2
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 18,
+          "unique": 18,
+          "steps": {
+            "setup/passed": 18,
+            "call/passed": 16,
+            "teardown/passed": 18,
+            "call/failed": 2
+          },
+          "collection": {}
+        }
+      }
+    },
+    "allpairspy": {
+      "pair": 6,
+      "group": "near",
+      "reported": {
+        "package": "python-allpairspy",
+        "old_s": "0.08",
+        "new_s": "0.08",
+        "change_s": "0.00",
+        "change_pct": "0.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 6,
+          "unique": 6,
+          "steps": {
+            "setup/passed": 6,
+            "call/passed": 6,
+            "teardown/passed": 6
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 6,
+          "unique": 6,
+          "steps": {
+            "setup/passed": 6,
+            "call/passed": 6,
+            "teardown/passed": 6
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 48.506512,
+            "test_ms": 38.940023,
+            "sum_ms": 91.7582105,
+            "pytest_ms": 184.912102,
+            "elapsed_ms": 756.1541465
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 40.436324,
+            "test_ms": 50.698161,
+            "sum_ms": 87.6445335,
+            "pytest_ms": 178.7118605,
+            "elapsed_ms": 731.283411
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 43.72121,
+            "test_ms": 40.651604,
+            "sum_ms": 84.3006815,
+            "pytest_ms": 188.2566425,
+            "elapsed_ms": 757.7412205
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 41.853911,
+            "test_ms": 41.640004,
+            "sum_ms": 82.655523,
+            "pytest_ms": 175.7964155,
+            "elapsed_ms": 663.7086205
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 49.6700985,
+            "test_ms": 34.5319045,
+            "sum_ms": 89.9264315,
+            "pytest_ms": 180.859691,
+            "elapsed_ms": 682.6014585
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        34.35094,
+        37.552939
+      ],
+      "limits_ms": [
+        51.52641,
+        56.3294085
+      ],
+      "reference_sum_ms": 79.10184,
+      "assess": {
+        "P": {
+          "hits": [
+            7,
+            7,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            8,
+            7,
+            7,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            6,
+            3,
+            6,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "tinycss2": {
+      "pair": 7,
+      "group": "high",
+      "reported": {
+        "package": "python-tinycss2",
+        "old_s": "1.23",
+        "new_s": "2.88",
+        "change_s": "1.65",
+        "change_pct": "134.15"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 479,
+          "unique": 479,
+          "steps": {
+            "setup/passed": 479,
+            "call/passed": 479,
+            "teardown/passed": 479
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 479,
+          "unique": 479,
+          "steps": {
+            "setup/passed": 479,
+            "call/passed": 479,
+            "teardown/passed": 479
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 102.953738,
+            "test_ms": 947.918559,
+            "sum_ms": 1050.872297,
+            "pytest_ms": 1131.397475,
+            "elapsed_ms": 1567.284095
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 68.099672,
+            "test_ms": 710.239528,
+            "sum_ms": 778.3392,
+            "pytest_ms": 852.101119,
+            "elapsed_ms": 1307.04986
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 83.482933,
+            "test_ms": 982.844568,
+            "sum_ms": 1066.327501,
+            "pytest_ms": 1136.470238,
+            "elapsed_ms": 1603.267051
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 80.467,
+            "test_ms": 562.582076,
+            "sum_ms": 643.049076,
+            "pytest_ms": 727.281978,
+            "elapsed_ms": 1243.923763
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 106.920056,
+            "test_ms": 1013.075446,
+            "sum_ms": 1114.857277,
+            "pytest_ms": 1185.1461615,
+            "elapsed_ms": 1653.015339
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 82.727768,
+            "test_ms": 684.35177,
+            "sum_ms": 769.3902225,
+            "pytest_ms": 856.5281445,
+            "elapsed_ms": 1322.6386085
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 103.283703,
+            "test_ms": 1048.6656635,
+            "sum_ms": 1155.334212,
+            "pytest_ms": 1251.832427,
+            "elapsed_ms": 1733.564534
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 86.0085815,
+            "test_ms": 687.7378285,
+            "sum_ms": 770.721613,
+            "pytest_ms": 863.398104,
+            "elapsed_ms": 1325.414751
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 109.788678,
+            "test_ms": 1053.2721665,
+            "sum_ms": 1166.8718125,
+            "pytest_ms": 1255.241238,
+            "elapsed_ms": 1752.6616785
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 87.425523,
+            "test_ms": 743.0047525,
+            "sum_ms": 831.3540915,
+            "pytest_ms": 909.6072945,
+            "elapsed_ms": 1443.537956
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 114.3552585,
+            "test_ms": 1074.041142,
+            "sum_ms": 1189.246143,
+            "pytest_ms": 1290.9969485,
+            "elapsed_ms": 1732.2409035
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 86.634787,
+            "test_ms": 751.8080175,
+            "sum_ms": 837.827076,
+            "pytest_ms": 931.7700025,
+            "elapsed_ms": 1466.836863
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 87.427819,
+            "test_ms": 642.9838745,
+            "sum_ms": 731.030997,
+            "pytest_ms": 835.5057505,
+            "elapsed_ms": 1343.103755
+          }
+        }
+      },
+      "confirmed": true,
+      "primary_supported": true,
+      "complete": true,
+      "complete_supported": true,
+      "reason": "supported",
+      "reference_ms": [
+        78.128521,
+        573.9806705
+      ],
+      "limits_ms": [
+        117.1927815,
+        860.97100575
+      ],
+      "reference_sum_ms": 653.3554905,
+      "pilot": {
+        "P": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            13,
+            13,
+            13,
+            13
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            15,
+            14,
+            15,
+            14
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 239,
+        "constant": 239,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 481,
+      "held_constant": 481,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    },
+    "missingno": {
+      "pair": 7,
+      "group": "near",
+      "reported": {
+        "package": "python-missingno",
+        "old_s": "1.24",
+        "new_s": "1.23",
+        "change_s": "-0.01",
+        "change_pct": "-0.81"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 25,
+          "unique": 25,
+          "steps": {
+            "setup/passed": 25,
+            "call/passed": 21,
+            "teardown/passed": 25,
+            "call/failed": 4
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 25,
+          "unique": 25,
+          "steps": {
+            "setup/passed": 25,
+            "call/passed": 21,
+            "teardown/passed": 25,
+            "call/failed": 4
+          },
+          "collection": {}
+        }
+      }
+    },
+    "tomli-w": {
+      "pair": 8,
+      "group": "high",
+      "reported": {
+        "package": "python-tomli-w",
+        "old_s": "0.49",
+        "new_s": "1.21",
+        "change_s": "0.72",
+        "change_pct": "146.94"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 265,
+          "unique": 265,
+          "steps": {
+            "setup/passed": 265,
+            "call/passed": 263,
+            "teardown/passed": 265,
+            "call/xskipped": 2
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 265,
+          "unique": 265,
+          "steps": {
+            "setup/passed": 265,
+            "call/passed": 263,
+            "teardown/passed": 265,
+            "call/xskipped": 2
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 316.98395,
+            "test_ms": 601.121057,
+            "sum_ms": 918.105007,
+            "pytest_ms": 1009.837891,
+            "elapsed_ms": 1596.426776
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 135.155085,
+            "test_ms": 390.022377,
+            "sum_ms": 514.100574,
+            "pytest_ms": 624.94486,
+            "elapsed_ms": 1032.568606
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 256.041405,
+            "test_ms": 517.442223,
+            "sum_ms": 754.761574,
+            "pytest_ms": 827.579981,
+            "elapsed_ms": 1249.592374
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 141.469204,
+            "test_ms": 343.876145,
+            "sum_ms": 485.345349,
+            "pytest_ms": 558.780901,
+            "elapsed_ms": 999.720757
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 258.346626,
+            "test_ms": 522.563141,
+            "sum_ms": 773.265835,
+            "pytest_ms": 842.091318,
+            "elapsed_ms": 1270.7794575
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 127.472284,
+            "test_ms": 351.5049335,
+            "sum_ms": 474.7933875,
+            "pytest_ms": 557.5024775,
+            "elapsed_ms": 946.3843065
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 238.393034,
+            "test_ms": 499.6970685,
+            "sum_ms": 760.196585,
+            "pytest_ms": 841.539034,
+            "elapsed_ms": 1265.317583
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 123.055791,
+            "test_ms": 350.6222975,
+            "sum_ms": 472.8517915,
+            "pytest_ms": 555.7411895,
+            "elapsed_ms": 975.914325
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 280.232138,
+            "test_ms": 512.320082,
+            "sum_ms": 802.729512,
+            "pytest_ms": 895.5230125,
+            "elapsed_ms": 1360.498437
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 134.675448,
+            "test_ms": 379.845175,
+            "sum_ms": 506.6625815,
+            "pytest_ms": 590.82325,
+            "elapsed_ms": 1041.2824295
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 291.05895,
+            "test_ms": 521.2312415,
+            "sum_ms": 818.8682245,
+            "pytest_ms": 898.6597,
+            "elapsed_ms": 1351.285461
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 137.177758,
+            "test_ms": 408.9687735,
+            "sum_ms": 559.115815,
+            "pytest_ms": 649.443946,
+            "elapsed_ms": 1117.6404585
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 106.2572945,
+            "test_ms": 362.563575,
+            "sum_ms": 471.913505,
+            "pytest_ms": 553.019689,
+            "elapsed_ms": 1001.8840655
+          }
+        }
+      },
+      "confirmed": true,
+      "primary_supported": true,
+      "complete": true,
+      "complete_supported": true,
+      "reason": "supported",
+      "reference_ms": [
+        129.841328,
+        308.804664
+      ],
+      "limits_ms": [
+        194.761992,
+        463.206996
+      ],
+      "reference_sum_ms": 434.358323,
+      "pilot": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            14,
+            13,
+            14,
+            13
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            20,
+            20,
+            19,
+            19
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            16,
+            15,
+            16,
+            15
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 1304,
+        "constant": 1304,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 1570,
+      "held_constant": 1570,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    },
+    "jupyter-packaging": {
+      "pair": 8,
+      "group": "near",
+      "reported": {
+        "package": "python-jupyter-packaging",
+        "old_s": "0.54",
+        "new_s": "0.55",
+        "change_s": "0.01",
+        "change_pct": "1.85"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 66,
+          "unique": 66,
+          "steps": {
+            "setup/passed": 65,
+            "call/passed": 49,
+            "teardown/passed": 66,
+            "call/failed": 16,
+            "setup/skipped": 1
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 66,
+          "unique": 66,
+          "steps": {
+            "setup/passed": 65,
+            "call/passed": 49,
+            "teardown/passed": 66,
+            "call/failed": 16,
+            "setup/skipped": 1
+          },
+          "collection": {}
+        }
+      }
+    },
+    "systemd": {
+      "pair": 9,
+      "group": "high",
+      "reported": {
+        "package": "python-systemd",
+        "old_s": "0.14",
+        "new_s": "0.35",
+        "change_s": "0.21",
+        "change_pct": "150.00"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 2,
+          "n": 0,
+          "unique": 0,
+          "steps": {},
+          "collection": {
+            "failed": 3
+          }
+        },
+        "installed": {
+          "exit": 2,
+          "n": 0,
+          "unique": 0,
+          "steps": {},
+          "collection": {
+            "failed": 3
+          }
+        }
+      }
+    },
+    "resultsdb_api": {
+      "pair": 9,
+      "group": "near",
+      "reported": {
+        "package": "python-resultsdb_api",
+        "old_s": "0.14",
+        "new_s": "0.14",
+        "change_s": "0.00",
+        "change_pct": "0.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 9,
+          "unique": 9,
+          "steps": {
+            "setup/passed": 9,
+            "call/passed": 9,
+            "teardown/passed": 9
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 9,
+          "unique": 9,
+          "steps": {
+            "setup/passed": 9,
+            "call/passed": 9,
+            "teardown/passed": 9
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 468.592144,
+            "test_ms": 87.670651,
+            "sum_ms": 559.1277775,
+            "pytest_ms": 661.364055,
+            "elapsed_ms": 1257.5405815
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 475.622649,
+            "test_ms": 82.910251,
+            "sum_ms": 555.951939,
+            "pytest_ms": 666.422935,
+            "elapsed_ms": 1315.230515
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 456.8671475,
+            "test_ms": 83.5527925,
+            "sum_ms": 537.7644,
+            "pytest_ms": 654.389009,
+            "elapsed_ms": 1318.340656
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 497.5018785,
+            "test_ms": 77.631149,
+            "sum_ms": 590.206112,
+            "pytest_ms": 690.8457665,
+            "elapsed_ms": 1376.923322
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 484.207088,
+            "test_ms": 79.2304065,
+            "sum_ms": 565.801011,
+            "pytest_ms": 683.304014,
+            "elapsed_ms": 1296.9451305
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        505.271769,
+        78.6164155
+      ],
+      "limits_ms": [
+        757.9076535,
+        117.92462325
+      ],
+      "reference_sum_ms": 588.935485,
+      "assess": {
+        "P": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "tomli": {
+      "pair": 10,
+      "group": "high",
+      "reported": {
+        "package": "python-tomli",
+        "old_s": "0.82",
+        "new_s": "2.42",
+        "change_s": "1.60",
+        "change_pct": "195.12"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 469,
+          "unique": 469,
+          "steps": {
+            "setup/passed": 469,
+            "call/passed": 467,
+            "teardown/passed": 469,
+            "call/xskipped": 2
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 469,
+          "unique": 469,
+          "steps": {
+            "setup/passed": 469,
+            "call/passed": 467,
+            "teardown/passed": 469,
+            "call/xskipped": 2
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 711.980588,
+            "test_ms": 784.461947,
+            "sum_ms": 1496.442535,
+            "pytest_ms": 1580.56353,
+            "elapsed_ms": 2063.26975
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 316.047616,
+            "test_ms": 513.424166,
+            "sum_ms": 829.471782,
+            "pytest_ms": 911.186496,
+            "elapsed_ms": 1428.320415
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 775.854485,
+            "test_ms": 857.570141,
+            "sum_ms": 1636.861971,
+            "pytest_ms": 1720.658666,
+            "elapsed_ms": 2203.796932
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 302.7236,
+            "test_ms": 494.339463,
+            "sum_ms": 797.063063,
+            "pytest_ms": 876.065889,
+            "elapsed_ms": 1378.796712
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 729.027079,
+            "test_ms": 844.439911,
+            "sum_ms": 1588.5110735,
+            "pytest_ms": 1666.933675,
+            "elapsed_ms": 2125.0363785
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 315.8273405,
+            "test_ms": 513.040529,
+            "sum_ms": 854.074136,
+            "pytest_ms": 933.984856,
+            "elapsed_ms": 1437.9187225
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 730.251912,
+            "test_ms": 823.326769,
+            "sum_ms": 1641.170851,
+            "pytest_ms": 1720.6485955,
+            "elapsed_ms": 2162.347142
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 336.6191335,
+            "test_ms": 533.876968,
+            "sum_ms": 883.9913975,
+            "pytest_ms": 962.2105115,
+            "elapsed_ms": 1445.1134255
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 792.2500575,
+            "test_ms": 868.710102,
+            "sum_ms": 1681.5102675,
+            "pytest_ms": 1772.1456555,
+            "elapsed_ms": 2252.0629105
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 335.2436535,
+            "test_ms": 553.364624,
+            "sum_ms": 902.1526395,
+            "pytest_ms": 995.3440675,
+            "elapsed_ms": 1497.167462
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 777.6300525,
+            "test_ms": 871.4647695,
+            "sum_ms": 1656.789435,
+            "pytest_ms": 1741.2110825,
+            "elapsed_ms": 2235.655077
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 345.374014,
+            "test_ms": 559.8860875,
+            "sum_ms": 920.4653995,
+            "pytest_ms": 1015.0748735,
+            "elapsed_ms": 1505.065062
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 245.5445025,
+            "test_ms": 484.762485,
+            "sum_ms": 731.580639,
+            "pytest_ms": 817.6316425,
+            "elapsed_ms": 1323.8844465
+          }
+        }
+      },
+      "confirmed": true,
+      "primary_supported": true,
+      "complete": true,
+      "complete_supported": true,
+      "reason": "supported",
+      "reference_ms": [
+        397.0694505,
+        431.592434
+      ],
+      "limits_ms": [
+        595.60417575,
+        647.388651
+      ],
+      "reference_sum_ms": 818.963708,
+      "pilot": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            16,
+            16,
+            13,
+            13
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            20,
+            20,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            19,
+            19,
+            16,
+            16
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            20,
+            20,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 1745,
+        "constant": 1745,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 1827,
+      "held_constant": 1827,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "supported": 4
+      }
+    },
+    "pyelectro": {
+      "pair": 10,
+      "group": "near",
+      "reported": {
+        "package": "python-pyelectro",
+        "old_s": "0.80",
+        "new_s": "0.81",
+        "change_s": "0.01",
+        "change_pct": "1.25"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 4,
+          "unique": 4,
+          "steps": {
+            "setup/passed": 4,
+            "call/passed": 4,
+            "teardown/passed": 4
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 4,
+          "unique": 4,
+          "steps": {
+            "setup/passed": 4,
+            "call/passed": 4,
+            "teardown/passed": 4
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 1173.6912725,
+            "test_ms": 278.180216,
+            "sum_ms": 1430.7763985,
+            "pytest_ms": 1503.1916095,
+            "elapsed_ms": 1987.618601
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 1127.043429,
+            "test_ms": 301.6054615,
+            "sum_ms": 1445.750044,
+            "pytest_ms": 1500.4091535,
+            "elapsed_ms": 1957.123711
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 1133.9041025,
+            "test_ms": 282.262939,
+            "sum_ms": 1391.629043,
+            "pytest_ms": 1464.5785695,
+            "elapsed_ms": 1933.4963505
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 1070.041989,
+            "test_ms": 305.4810385,
+            "sum_ms": 1344.317419,
+            "pytest_ms": 1404.464612,
+            "elapsed_ms": 1885.746285
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 1066.1838505,
+            "test_ms": 287.0940945,
+            "sum_ms": 1333.974159,
+            "pytest_ms": 1400.5148595,
+            "elapsed_ms": 1851.0559375
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        1045.7939455,
+        272.9149345
+      ],
+      "limits_ms": [
+        1568.69091825,
+        409.37240175
+      ],
+      "reference_sum_ms": 1339.537102,
+      "assess": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "rangeparser": {
+      "pair": 11,
+      "group": "high",
+      "reported": {
+        "package": "python-rangeparser",
+        "old_s": "0.01",
+        "new_s": "0.03",
+        "change_s": "0.02",
+        "change_pct": "200.00"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 6,
+          "unique": 6,
+          "steps": {
+            "setup/passed": 6,
+            "call/passed": 6,
+            "teardown/passed": 6
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 6,
+          "unique": 6,
+          "steps": {
+            "setup/passed": 6,
+            "call/passed": 6,
+            "teardown/passed": 6
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 31,
+      "active": true,
+      "interrupted": false,
+      "monitor": 32,
+      "launches": 208,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 43.521705,
+            "test_ms": 10.176734,
+            "sum_ms": 53.698439,
+            "pytest_ms": 131.584997,
+            "elapsed_ms": 557.14386
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 37.675809,
+            "test_ms": 7.90656,
+            "sum_ms": 50.512465,
+            "pytest_ms": 124.304875,
+            "elapsed_ms": 549.449223
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 41.278116,
+            "test_ms": 10.813682,
+            "sum_ms": 51.075413,
+            "pytest_ms": 124.220409,
+            "elapsed_ms": 557.508891
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 39.42888,
+            "test_ms": 8.21208,
+            "sum_ms": 47.502962,
+            "pytest_ms": 116.219136,
+            "elapsed_ms": 533.859823
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 39.830127,
+            "test_ms": 9.9536035,
+            "sum_ms": 49.997021,
+            "pytest_ms": 123.6176675,
+            "elapsed_ms": 563.526951
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 39.9574125,
+            "test_ms": 7.739284,
+            "sum_ms": 47.6966965,
+            "pytest_ms": 125.326808,
+            "elapsed_ms": 602.4332235
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 44.568971,
+            "test_ms": 11.3486695,
+            "sum_ms": 56.141153,
+            "pytest_ms": 135.957938,
+            "elapsed_ms": 599.835334
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 42.4006625,
+            "test_ms": 8.715695,
+            "sum_ms": 50.6700525,
+            "pytest_ms": 129.259108,
+            "elapsed_ms": 601.00568
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 39.1730425,
+            "test_ms": 9.482338,
+            "sum_ms": 48.8966685,
+            "pytest_ms": 122.248755,
+            "elapsed_ms": 540.6872625
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 36.699034,
+            "test_ms": 7.6890545,
+            "sum_ms": 44.5135595,
+            "pytest_ms": 118.685199,
+            "elapsed_ms": 552.8651335
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 38.6558295,
+            "test_ms": 9.2115225,
+            "sum_ms": 48.1604635,
+            "pytest_ms": 120.130176,
+            "elapsed_ms": 556.69326
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 37.966781,
+            "test_ms": 7.766152,
+            "sum_ms": 45.646981,
+            "pytest_ms": 118.208316,
+            "elapsed_ms": 548.460986
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 39.2015015,
+            "test_ms": 6.469392,
+            "sum_ms": 45.858927,
+            "pytest_ms": 119.281844,
+            "elapsed_ms": 558.955415
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        38.2471125,
+        6.08801
+      ],
+      "limits_ms": [
+        57.37066875,
+        9.132015
+      ],
+      "reference_sum_ms": 44.6207575,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            4,
+            4,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "colcon-argcomplete": {
+      "pair": 11,
+      "group": "near",
+      "reported": {
+        "package": "python-colcon-argcomplete",
+        "old_s": "0.01",
+        "new_s": "0.01",
+        "change_s": "0.00",
+        "change_pct": "0.00"
+      },
+      "status": "unusable",
+      "qualification": {
+        "previous": {
+          "exit": 1,
+          "n": 5,
+          "unique": 5,
+          "steps": {
+            "setup/passed": 5,
+            "call/passed": 4,
+            "teardown/passed": 5,
+            "call/failed": 1
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 1,
+          "n": 5,
+          "unique": 5,
+          "steps": {
+            "setup/passed": 5,
+            "call/passed": 4,
+            "teardown/passed": 5,
+            "call/failed": 1
+          },
+          "collection": {}
+        }
+      }
+    },
+    "pathvalidate": {
+      "pair": 12,
+      "group": "high",
+      "reported": {
+        "package": "python-pathvalidate",
+        "old_s": "3.46",
+        "new_s": "10.39",
+        "change_s": "6.93",
+        "change_pct": "200.29"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 3442,
+          "unique": 3442,
+          "steps": {
+            "setup/passed": 3428,
+            "call/passed": 3424,
+            "teardown/passed": 3442,
+            "setup/skipped": 14,
+            "call/skipped": 4
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 3442,
+          "unique": 3442,
+          "steps": {
+            "setup/passed": 3428,
+            "call/passed": 3424,
+            "teardown/passed": 3442,
+            "setup/skipped": 14,
+            "call/skipped": 4
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 826.063119,
+            "test_ms": 7189.371078,
+            "sum_ms": 8015.434197,
+            "pytest_ms": 8091.178642,
+            "elapsed_ms": 8852.032866
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 625.292486,
+            "test_ms": 3666.872215,
+            "sum_ms": 4182.58722,
+            "pytest_ms": 4250.397835,
+            "elapsed_ms": 4929.165877
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 1060.708398,
+            "test_ms": 7381.676392,
+            "sum_ms": 8442.38479,
+            "pytest_ms": 8565.326899,
+            "elapsed_ms": 9608.018459
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 638.289899,
+            "test_ms": 4850.774176,
+            "sum_ms": 5489.064075,
+            "pytest_ms": 5581.176501,
+            "elapsed_ms": 6460.78535
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 884.526035,
+            "test_ms": 6851.393099,
+            "sum_ms": 7818.3303605,
+            "pytest_ms": 7898.2547905,
+            "elapsed_ms": 8718.8316295
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 704.8029645,
+            "test_ms": 4200.451394,
+            "sum_ms": 4843.8193365,
+            "pytest_ms": 4944.011055,
+            "elapsed_ms": 5764.110129
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 872.102366,
+            "test_ms": 6561.193052,
+            "sum_ms": 7443.5712775,
+            "pytest_ms": 7527.6133495,
+            "elapsed_ms": 8315.229872
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 771.285889,
+            "test_ms": 4275.729063,
+            "sum_ms": 5046.388644,
+            "pytest_ms": 5124.4816945,
+            "elapsed_ms": 5887.6182095
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 841.2058745,
+            "test_ms": 6560.51548,
+            "sum_ms": 7391.802001,
+            "pytest_ms": 7473.8436485,
+            "elapsed_ms": 8208.6649355
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 682.604581,
+            "test_ms": 4203.554061,
+            "sum_ms": 4855.9204915,
+            "pytest_ms": 4948.138604,
+            "elapsed_ms": 5744.8616735
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 896.615468,
+            "test_ms": 6611.379863,
+            "sum_ms": 7453.3739995,
+            "pytest_ms": 7537.67729,
+            "elapsed_ms": 8422.810493
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 707.5336555,
+            "test_ms": 4119.8452365,
+            "sum_ms": 4835.030794,
+            "pytest_ms": 4911.5316,
+            "elapsed_ms": 5574.716242
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 699.901315,
+            "test_ms": 3607.801322,
+            "sum_ms": 4363.1415555,
+            "pytest_ms": 4447.8822005,
+            "elapsed_ms": 5256.816196
+          }
+        }
+      },
+      "confirmed": true,
+      "primary_supported": true,
+      "complete": true,
+      "complete_supported": true,
+      "reason": "supported",
+      "reference_ms": [
+        727.2232745,
+        3491.1049215
+      ],
+      "limits_ms": [
+        1090.83491175,
+        5236.65738225
+      ],
+      "reference_sum_ms": 4258.031582,
+      "pilot": {
+        "P": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            18,
+            18,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            20,
+            20,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 1351,
+        "constant": 1351,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 1344,
+      "held_constant": 1344,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {
+        "hit_tie": 4
+      }
+    },
+    "niaclass": {
+      "pair": 12,
+      "group": "near",
+      "reported": {
+        "package": "python-niaclass",
+        "old_s": "3.48",
+        "new_s": "3.57",
+        "change_s": "0.09",
+        "change_pct": "2.59"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 5,
+          "unique": 5,
+          "steps": {
+            "setup/passed": 5,
+            "call/passed": 5,
+            "teardown/passed": 5
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 5,
+          "unique": 5,
+          "steps": {
+            "setup/passed": 5,
+            "call/passed": 5,
+            "teardown/passed": 5
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 53.50371,
+            "test_ms": 1930.2503015,
+            "sum_ms": 1983.7540115,
+            "pytest_ms": 7574.216787,
+            "elapsed_ms": 8436.3440755
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 53.6436855,
+            "test_ms": 2060.959783,
+            "sum_ms": 2129.3696675,
+            "pytest_ms": 7810.5652255,
+            "elapsed_ms": 8642.1147465
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 57.066907,
+            "test_ms": 2028.154228,
+            "sum_ms": 2096.0032725,
+            "pytest_ms": 7744.9349355,
+            "elapsed_ms": 8574.114879
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 55.5508955,
+            "test_ms": 2013.1562355,
+            "sum_ms": 2070.839246,
+            "pytest_ms": 7665.0037035,
+            "elapsed_ms": 8541.15603
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 49.746254,
+            "test_ms": 1988.967138,
+            "sum_ms": 2047.916288,
+            "pytest_ms": 7581.754806,
+            "elapsed_ms": 8456.302068
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        51.56182,
+        2099.8020215
+      ],
+      "limits_ms": [
+        77.34273,
+        3149.70303225
+      ],
+      "reference_sum_ms": 2149.4336865,
+      "assess": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "uamqp": {
+      "pair": 13,
+      "group": "high",
+      "reported": {
+        "package": "python-uamqp",
+        "old_s": "0.96",
+        "new_s": "2.90",
+        "change_s": "1.94",
+        "change_pct": "202.08"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 44,
+          "unique": 44,
+          "steps": {
+            "setup/passed": 44,
+            "call/passed": 44,
+            "teardown/passed": 44
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 44,
+          "unique": 44,
+          "steps": {
+            "setup/passed": 44,
+            "call/passed": 44,
+            "teardown/passed": 44
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 177.32192,
+            "test_ms": 64.225308,
+            "sum_ms": 237.041459,
+            "pytest_ms": 326.127176,
+            "elapsed_ms": 1062.864276
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 168.855322,
+            "test_ms": 37.49337,
+            "sum_ms": 205.458933,
+            "pytest_ms": 286.012325,
+            "elapsed_ms": 944.801593
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 172.082857,
+            "test_ms": 57.557114,
+            "sum_ms": 230.298297,
+            "pytest_ms": 323.074728,
+            "elapsed_ms": 1056.549043
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 182.210896,
+            "test_ms": 42.179125,
+            "sum_ms": 224.390021,
+            "pytest_ms": 319.546618,
+            "elapsed_ms": 1026.385944
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 171.876841,
+            "test_ms": 61.982953,
+            "sum_ms": 238.9101045,
+            "pytest_ms": 333.05158,
+            "elapsed_ms": 1079.869474
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 169.2722405,
+            "test_ms": 41.9817615,
+            "sum_ms": 210.523481,
+            "pytest_ms": 298.620011,
+            "elapsed_ms": 1008.011489
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 193.2204035,
+            "test_ms": 61.8959955,
+            "sum_ms": 260.1779755,
+            "pytest_ms": 362.7628605,
+            "elapsed_ms": 1082.2111205
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 164.8531405,
+            "test_ms": 39.1221365,
+            "sum_ms": 203.766636,
+            "pytest_ms": 293.6765985,
+            "elapsed_ms": 1012.942988
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 188.016103,
+            "test_ms": 61.0528235,
+            "sum_ms": 248.0636905,
+            "pytest_ms": 334.3230405,
+            "elapsed_ms": 1049.4286325
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 181.257925,
+            "test_ms": 40.9658875,
+            "sum_ms": 224.6075555,
+            "pytest_ms": 309.7911975,
+            "elapsed_ms": 1037.2426855
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 188.7193485,
+            "test_ms": 62.253709,
+            "sum_ms": 248.218643,
+            "pytest_ms": 339.0404025,
+            "elapsed_ms": 1035.671902
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 172.203178,
+            "test_ms": 40.531058,
+            "sum_ms": 216.792621,
+            "pytest_ms": 306.825669,
+            "elapsed_ms": 1017.9374185
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 181.9261675,
+            "test_ms": 36.0677855,
+            "sum_ms": 217.8471855,
+            "pytest_ms": 310.318259,
+            "elapsed_ms": 988.038198
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "pilot",
+      "reference_ms": [
+        170.633761,
+        34.015748
+      ],
+      "limits_ms": [
+        255.9506415,
+        51.023622
+      ],
+      "reference_sum_ms": 204.0196695,
+      "pilot": {
+        "P": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "decision": {
+        "cost": 12
+      }
+    },
+    "portend": {
+      "pair": 13,
+      "group": "near",
+      "reported": {
+        "package": "python-portend",
+        "old_s": "0.97",
+        "new_s": "1.00",
+        "change_s": "0.03",
+        "change_pct": "3.09"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 14,
+          "unique": 14,
+          "steps": {
+            "setup/passed": 14,
+            "call/passed": 14,
+            "teardown/passed": 14
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 14,
+          "unique": 14,
+          "steps": {
+            "setup/passed": 14,
+            "call/passed": 14,
+            "teardown/passed": 14
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 77.49758,
+            "test_ms": 857.0716625,
+            "sum_ms": 936.0989955,
+            "pytest_ms": 1039.7176345,
+            "elapsed_ms": 1706.8274285
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 70.2130475,
+            "test_ms": 855.5401655,
+            "sum_ms": 923.603422,
+            "pytest_ms": 1024.2000795,
+            "elapsed_ms": 1639.2467015
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 75.1087735,
+            "test_ms": 858.5136685,
+            "sum_ms": 930.6844455,
+            "pytest_ms": 1052.2960005,
+            "elapsed_ms": 1667.283094
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 76.5131185,
+            "test_ms": 853.729389,
+            "sum_ms": 933.482296,
+            "pytest_ms": 1041.7660335,
+            "elapsed_ms": 1679.976498
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 75.3788055,
+            "test_ms": 851.839532,
+            "sum_ms": 930.085059,
+            "pytest_ms": 1038.3562125,
+            "elapsed_ms": 1663.464052
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        76.2618045,
+        866.849939
+      ],
+      "limits_ms": [
+        114.39270675,
+        1300.2749085
+      ],
+      "reference_sum_ms": 935.3990705,
+      "assess": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "colorzero": {
+      "pair": 14,
+      "group": "high",
+      "reported": {
+        "package": "python-colorzero",
+        "old_s": "3.77",
+        "new_s": "11.69",
+        "change_s": "7.92",
+        "change_pct": "210.08"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 2705,
+          "unique": 2705,
+          "steps": {
+            "setup/passed": 2705,
+            "call/passed": 2705,
+            "teardown/passed": 2705
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 2705,
+          "unique": 2705,
+          "steps": {
+            "setup/passed": 2705,
+            "call/passed": 2705,
+            "teardown/passed": 2705
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 512.998516,
+            "test_ms": 4005.517898,
+            "sum_ms": 4518.516414,
+            "pytest_ms": 4592.132327,
+            "elapsed_ms": 5089.78453
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 402.066861,
+            "test_ms": 2601.459302,
+            "sum_ms": 2968.727963,
+            "pytest_ms": 3031.934877,
+            "elapsed_ms": 3611.860243
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 534.665358,
+            "test_ms": 4127.124468,
+            "sum_ms": 4674.553561,
+            "pytest_ms": 4750.801569,
+            "elapsed_ms": 5394.261542
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 372.969977,
+            "test_ms": 2301.42056,
+            "sum_ms": 2819.849873,
+            "pytest_ms": 2879.305785,
+            "elapsed_ms": 3397.017207
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 513.311979,
+            "test_ms": 3939.531364,
+            "sum_ms": 4494.58584,
+            "pytest_ms": 4567.90414,
+            "elapsed_ms": 5088.746135
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 406.639286,
+            "test_ms": 2384.649363,
+            "sum_ms": 2781.5598895,
+            "pytest_ms": 2851.3501465,
+            "elapsed_ms": 3406.949203
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 493.9444495,
+            "test_ms": 3962.7399915,
+            "sum_ms": 4496.7217865,
+            "pytest_ms": 4566.869563,
+            "elapsed_ms": 5087.1234505
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 410.0523515,
+            "test_ms": 2408.1478805,
+            "sum_ms": 2818.537086,
+            "pytest_ms": 2917.8864535,
+            "elapsed_ms": 3475.2636285
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 704.233532,
+            "test_ms": 6041.4662795,
+            "sum_ms": 6775.110274,
+            "pytest_ms": 6873.2459845,
+            "elapsed_ms": 7715.734203
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 565.1131835,
+            "test_ms": 3853.7944285,
+            "sum_ms": 4413.8399435,
+            "pytest_ms": 4516.170288,
+            "elapsed_ms": 5401.591674
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 709.227519,
+            "test_ms": 6033.7727095,
+            "sum_ms": 6788.777461,
+            "pytest_ms": 6904.751745,
+            "elapsed_ms": 7802.4215395
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 552.3102625,
+            "test_ms": 3786.55936,
+            "sum_ms": 4311.4776355,
+            "pytest_ms": 4407.5425685,
+            "elapsed_ms": 5334.13829
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 517.9131065,
+            "test_ms": 3332.672673,
+            "sum_ms": 3842.30115,
+            "pytest_ms": 3948.546786,
+            "elapsed_ms": 4933.0220635
+          }
+        }
+      },
+      "confirmed": true,
+      "primary_supported": false,
+      "complete": true,
+      "complete_supported": false,
+      "reason": "assessment",
+      "reference_ms": [
+        314.8673705,
+        1874.620908
+      ],
+      "limits_ms": [
+        472.30105575,
+        2811.931362
+      ],
+      "reference_sum_ms": 2183.5407835,
+      "pilot": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            3,
+            2,
+            3,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            14,
+            13,
+            14,
+            13
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            15,
+            14,
+            14,
+            13
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": 843,
+        "constant": 843,
+        "endpoints": true,
+        "bonferroni": true,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": -1,
+      "held_constant": -1,
+      "eligible": 0,
+      "held": {
+        "insufficient": 4
+      },
+      "held_at_report": {
+        "insufficient": 4
+      }
+    },
+    "pytest-subprocess": {
+      "pair": 14,
+      "group": "near",
+      "reported": {
+        "package": "python-pytest-subprocess",
+        "old_s": "3.71",
+        "new_s": "3.82",
+        "change_s": "0.11",
+        "change_pct": "2.96"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 112,
+          "unique": 112,
+          "steps": {
+            "setup/passed": 108,
+            "call/passed": 108,
+            "teardown/passed": 112,
+            "setup/skipped": 4
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 112,
+          "unique": 112,
+          "steps": {
+            "setup/passed": 108,
+            "call/passed": 108,
+            "teardown/passed": 112,
+            "setup/skipped": 4
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 257.7706805,
+            "test_ms": 6419.3543895,
+            "sum_ms": 6675.1997735,
+            "pytest_ms": 6854.717191,
+            "elapsed_ms": 7385.2359755
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 226.436953,
+            "test_ms": 6272.940014,
+            "sum_ms": 6482.373799,
+            "pytest_ms": 6650.2190215,
+            "elapsed_ms": 7164.6778965
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 238.8376455,
+            "test_ms": 6350.133863,
+            "sum_ms": 6595.11066,
+            "pytest_ms": 6750.1294455,
+            "elapsed_ms": 7291.2901455
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 233.680554,
+            "test_ms": 6246.1579735,
+            "sum_ms": 6526.1547885,
+            "pytest_ms": 6691.6611315,
+            "elapsed_ms": 7262.429853
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 222.104298,
+            "test_ms": 6225.866316,
+            "sum_ms": 6441.9946615,
+            "pytest_ms": 6626.268804,
+            "elapsed_ms": 7136.907955
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        226.531304,
+        6229.333574
+      ],
+      "limits_ms": [
+        339.796956,
+        9344.000361
+      ],
+      "reference_sum_ms": 6483.354047,
+      "assess": {
+        "P": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    },
+    "node-semver": {
+      "pair": 15,
+      "group": "high",
+      "reported": {
+        "package": "python-node-semver",
+        "old_s": "1.09",
+        "new_s": "3.78",
+        "change_s": "2.69",
+        "change_pct": "246.79"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 1136,
+          "unique": 1136,
+          "steps": {
+            "setup/passed": 1132,
+            "call/passed": 1132,
+            "teardown/passed": 1136,
+            "setup/skipped": 4
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 1136,
+          "unique": 1136,
+          "steps": {
+            "setup/passed": 1132,
+            "call/passed": 1132,
+            "teardown/passed": 1136,
+            "setup/skipped": 4
+          },
+          "collection": {}
+        }
+      },
+      "alarm": 22,
+      "active": true,
+      "interrupted": false,
+      "monitor": 23,
+      "launches": 199,
+      "timing": {
+        "pilot": {
+          "installed": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 515.539043,
+            "test_ms": 3580.412892,
+            "sum_ms": 3950.502146,
+            "pytest_ms": 4012.771385,
+            "elapsed_ms": 4718.942156
+          },
+          "P": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 275.536656,
+            "test_ms": 2107.399963,
+            "sum_ms": 2350.363046,
+            "pytest_ms": 2428.141145,
+            "elapsed_ms": 3272.493324
+          },
+          "V": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 377.825125,
+            "test_ms": 3729.399782,
+            "sum_ms": 4107.224907,
+            "pytest_ms": 4216.881387,
+            "elapsed_ms": 4836.853224
+          },
+          "PV": {
+            "launches": 3,
+            "valid": 3,
+            "measured": 3,
+            "errors": {},
+            "collection_ms": 365.670744,
+            "test_ms": 2004.119044,
+            "sum_ms": 2458.200351,
+            "pytest_ms": 2588.962723,
+            "elapsed_ms": 3300.03661
+          }
+        },
+        "confirm": {
+          "installed": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 447.4590185,
+            "test_ms": 3792.0902105,
+            "sum_ms": 4285.442077,
+            "pytest_ms": 4399.533643,
+            "elapsed_ms": 5134.463145
+          },
+          "P": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 372.177902,
+            "test_ms": 2223.4472845,
+            "sum_ms": 2615.945095,
+            "pytest_ms": 2782.5396265,
+            "elapsed_ms": 3510.3845345
+          },
+          "V": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 438.279107,
+            "test_ms": 3751.209142,
+            "sum_ms": 4218.292695,
+            "pytest_ms": 4308.347089,
+            "elapsed_ms": 5052.9444795
+          },
+          "PV": {
+            "launches": 16,
+            "valid": 16,
+            "measured": 16,
+            "errors": {},
+            "collection_ms": 330.6337565,
+            "test_ms": 2097.9079165,
+            "sum_ms": 2435.632845,
+            "pytest_ms": 2536.95883,
+            "elapsed_ms": 3223.466514
+          }
+        },
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 460.624041,
+            "test_ms": 3840.2153705,
+            "sum_ms": 4300.9369755,
+            "pytest_ms": 4412.452073,
+            "elapsed_ms": 5151.7023705
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 359.946687,
+            "test_ms": 2175.6968145,
+            "sum_ms": 2523.7004695,
+            "pytest_ms": 2666.169186,
+            "elapsed_ms": 3438.44225
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 422.488664,
+            "test_ms": 3664.7960595,
+            "sum_ms": 4119.6431305,
+            "pytest_ms": 4228.762316,
+            "elapsed_ms": 5028.3793045
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 336.290453,
+            "test_ms": 2140.6427405,
+            "sum_ms": 2484.727424,
+            "pytest_ms": 2592.037163,
+            "elapsed_ms": 3356.525996
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 329.299897,
+            "test_ms": 1752.4737545,
+            "sum_ms": 2078.26128,
+            "pytest_ms": 2198.253648,
+            "elapsed_ms": 2924.586648
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "confirmation",
+      "reference_ms": [
+        336.7955555,
+        1548.1079545
+      ],
+      "limits_ms": [
+        505.19333325,
+        2322.16193175
+      ],
+      "reference_sum_ms": 1916.023657,
+      "pilot": {
+        "P": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "confirm": {
+        "P": {
+          "hits": [
+            13,
+            12,
+            11,
+            10
+          ],
+          "package_only": [
+            0,
+            1
+          ],
+          "live": [
+            0,
+            1
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "package_only": [],
+          "live": []
+        }
+      },
+      "assess": {
+        "P": {
+          "hits": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            17,
+            17,
+            16,
+            16
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            19,
+            19,
+            18,
+            18
+          ],
+          "package_only": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "live": []
+        }
+      },
+      "decision": {
+        "mask": 1,
+        "cases": [],
+        "single_gate": 0,
+        "goals": 4,
+        "simplified": 0,
+        "n": 16,
+        "k": 12,
+        "cost": 44,
+        "level": -1,
+        "constant": -1,
+        "endpoints": false,
+        "bonferroni": false,
+        "bonferroni_k": 13
+      },
+      "held_k": 11,
+      "held_level": 912,
+      "held_constant": 912,
+      "eligible": 4,
+      "held": {
+        "supported": 4
+      },
+      "held_at_report": {}
+    },
+    "dotenv": {
+      "pair": 15,
+      "group": "near",
+      "reported": {
+        "package": "python-dotenv",
+        "old_s": "1.07",
+        "new_s": "1.11",
+        "change_s": "0.04",
+        "change_pct": "3.74"
+      },
+      "status": "eligible",
+      "qualification": {
+        "previous": {
+          "exit": 0,
+          "n": 135,
+          "unique": 135,
+          "steps": {
+            "setup/passed": 135,
+            "call/passed": 135,
+            "teardown/passed": 135
+          },
+          "collection": {}
+        },
+        "installed": {
+          "exit": 0,
+          "n": 135,
+          "unique": 135,
+          "steps": {
+            "setup/passed": 135,
+            "call/passed": 135,
+            "teardown/passed": 135
+          },
+          "collection": {}
+        }
+      },
+      "alarm": null,
+      "active": false,
+      "interrupted": false,
+      "monitor": 33,
+      "launches": 133,
+      "timing": {
+        "assess": {
+          "installed": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 261.743365,
+            "test_ms": 2570.263664,
+            "sum_ms": 2843.869167,
+            "pytest_ms": 2985.5771735,
+            "elapsed_ms": 3730.192127
+          },
+          "P": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 254.2326735,
+            "test_ms": 2578.471723,
+            "sum_ms": 2842.5204365,
+            "pytest_ms": 2970.068193,
+            "elapsed_ms": 3753.439531
+          },
+          "V": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 262.732111,
+            "test_ms": 2650.9456095,
+            "sum_ms": 2874.147386,
+            "pytest_ms": 2993.4056255,
+            "elapsed_ms": 3782.6683825
+          },
+          "PV": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 237.1586185,
+            "test_ms": 2372.1166215,
+            "sum_ms": 2701.0017275,
+            "pytest_ms": 2901.6310435,
+            "elapsed_ms": 3535.976615
+          },
+          "D": {
+            "launches": 20,
+            "valid": 20,
+            "measured": 20,
+            "errors": {},
+            "collection_ms": 232.4946295,
+            "test_ms": 2332.330034,
+            "sum_ms": 2558.4560145,
+            "pytest_ms": 2704.2692395,
+            "elapsed_ms": 3455.2381365
+          }
+        }
+      },
+      "confirmed": false,
+      "primary_supported": false,
+      "complete": false,
+      "complete_supported": false,
+      "reason": "silent",
+      "reference_ms": [
+        236.707591,
+        2470.6535375
+      ],
+      "limits_ms": [
+        355.0613865,
+        3705.98030625
+      ],
+      "reference_sum_ms": 2726.7267475,
+      "assess": {
+        "P": {
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "V": {
+          "hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "PV": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        },
+        "D": {
+          "hits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "package_only": [],
+          "live": []
+        }
+      }
+    }
+  },
+  "groups": {
+    "high": {
+      "selected": 16,
+      "eligible": 13,
+      "tests": 10632,
+      "passed": 10544,
+      "trials": 2601,
+      "reasons": {
+        "confirmation": 3,
+        "pilot": 5,
+        "unusable": 3,
+        "supported": 4,
+        "assessment": 1
+      },
+      "nominees": 8,
+      "procedural_cost": 444,
+      "active": 13,
+      "confirmed": 5,
+      "primary_supported": 4,
+      "complete": 5,
+      "complete_supported": 4,
+      "held_evaluable": 13,
+      "package_only": {
+        "P": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "V": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PV": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "D": [
+          10,
+          10,
+          9,
+          9
+        ]
+      },
+      "live_available": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "invalid_launches": 0
+    },
+    "near": {
+      "selected": 16,
+      "eligible": 12,
+      "tests": 798,
+      "passed": 602,
+      "trials": 1729,
+      "reasons": {
+        "confirmation": 1,
+        "unusable": 4,
+        "silent": 10,
+        "pilot": 1
+      },
+      "nominees": 1,
+      "procedural_cost": 88,
+      "active": 2,
+      "confirmed": 0,
+      "primary_supported": 0,
+      "complete": 0,
+      "complete_supported": 0,
+      "held_evaluable": 12,
+      "package_only": {
+        "P": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "V": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PV": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "D": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "live_available": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "invalid_launches": 0
+    }
+  }
+}

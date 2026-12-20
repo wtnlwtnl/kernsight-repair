@@ -5,7 +5,7 @@
 ## 三条复现路线
 
 1. **只核对论文主表的四组实测。** 下载[独立复核包](../paper/recount.zip)，解压后运行 `python -I -S scripts/recount.py`。只需 Python 3.10 或更新版本。它从计时重新计算 1,128 次试验的决策，范围见[随包说明](../paper/recount.md)。
-2. **核对全部研究存档。** 在仓库副本中安装下节的研究依赖并运行 `scripts/verify_all.py`。这包括许多未放进主文的对照，不需要下载原始数据。可单独核对[检测](bipec.md)、[修复选择](policy-controls.md)、[原生图像处理](imaging.md)、[输入顺序](interleaving.md)和[真实工单](proj.md)。
+2. **核对全部研究存档。** 在仓库副本中安装下节的研究依赖并运行 `scripts/verify_all.py`。这包括许多未放进主文的对照，不需要下载原始数据。可单独核对[检测](bipec.md)、[修复选择](policy-controls.md)、[原生图像处理](imaging.md)、[输入顺序](interleaving.md)、[下游迁移](fedora.md)和[真实工单](proj.md)。
 3. **重新计时或训练。** 优先从[本地订单案例](lab.md)开始。只有验证历史实验时才需要其各自环境、下载和隔离步骤，分见[函数组合](jobs.md)、[时限变化](deadlines.md)、[查询计划](access-paths.md)、[真实包](packages.md)和下文。图表用固定存档绘制，非实时计时。
 
 URL 和版本在相应研究的文档或 `manifests/` 清单中。若上游变更，先核对版本与许可。哈希不符时不要直接拿不同数据替换。

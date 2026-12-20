@@ -2341,4 +2341,46 @@ retaining every test. This is one application and one upgrade.
 \path{scripts/proj_study.py}. Physical time can differ from the
 sum of GoogleTest suite times used here.}
 
+\pg{One pytest change across downstream packages}
+The public table on \href{https://github.com/pytest-dev/pytest/issues/9478}{issue
+9478} lists times on 933 Fedora packages. Take all 16 whose
+reported time more than doubled. In order of increasing change
+match each to a distinct Python package within 5\% change by
+closest prior time. Use the latest stable packages before 6 January
+2022 (22 source distributions, ten tags) and full test directories
+on Python 3.10.22. Neither group supplies known labels here.
+
+Require identical ordered test IDs and outcomes, at least one pass
+and no collection or execution failures on both versions.
+Thirteen and twelve qualified, totaling 11,430 tests. Exclusions
+include native and network requirements. Keep both groups intact.
+
+\panel{fedora}{Matched pairs by row. Historical relative changes at
+left within each group. Dots show fresh all-stage hits with P,
+squares with static D, even for rejected proposals. Dashed lines
+mark 11 votes. Shading identifies the five recommendations.}
+
+P reuses paths and checks file existence on each lookup.
+V avoids full resolution after checking for links. Try P before V.
+The guard excludes D because it can miss newly added files.
+Use 21 reference and up to 12 affected invocations. Monitor
+collection and test execution. After a timely alarm use three
+pilot blocks and require 12 of 16 votes per condition to confirm.
+
+Of 13 timely changes in (a), eight yielded proposals, five
+were issued and four held in 20 new blocks. All five used P alone.
+On node-semver, P hit 13 job targets but only ten with both stages.
+On colorzero, 13 hits became four of 20. In (b) there were two
+alarms and one rejected proposal. These 4,330 launches measure
+transfer of a common edit to different tests for one issue.
+
+On keyrings-alt, PV fell short by one vote. In the new blocks
+P sufficed for the job (11 hits). Protecting execution reduced
+P to nine, compared with one for V and 17 for PV. This difference
+would justify a conditional rule in hindsight. It cannot rescue
+the rejected proposal.
+
+\source{\path{docs/fedora.md}, \path{results/fedora/} and
+\path{docs/live-path.md}. The original Fedora invocations differ.}
+
 \end{document}

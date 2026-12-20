@@ -169,3 +169,85 @@ these particular thresholds. Library setup, optional features, network
 isolation, actual package versions, hash order and platform all differ
 from the Fedora measurements. No comparison here establishes the
 statistical false alarm rate on unchanged installations.
+
+## Outcomes on the fixed sample
+
+|Barrier|Over 100%|Within 5%|
+|---|---:|---:|
+|Selected|16|16|
+|Both versions qualified|13|12|
+|Collected tests in those packages|10,632|798|
+|Timely signals|13|2|
+|Proposed|8|1|
+|Issued|5|0|
+|Supported with both stages|4|0|
+|Supported complete rules|4|0|
+
+All 4,330 timed sessions had valid observations. Seven packages
+failed qualification. We saw native and remote dependencies
+(systemd, contextily), a style test (colcon-argcomplete), an
+incompatible fixture (dbfread), dependency or platform behavior
+(yarl, missingno) and an installation test (jupyter-packaging).
+The qualification logs and final exclusion flags precede the
+timing panel. The numbered passes and smoke run are compatibility
+history. They carry no votes.
+
+Four recommendations for tinycss2, tomli, tomli-w and pathvalidate
+survived. All five issued P alone. Colorzero dropped from 13/16 in
+confirmation to 4/20 in the last blocks. After the decision, two
+more large-change packages had at least 11/20 all-stage hits with
+P, bleach and node-semver. For node-semver, P went from 13/16 at the
+job target to 10/16 with both stages. This stopped the decision.
+It had 15/20 all-stage hits on the unused blocks. Median installed
+time fell from 4.301 s to 2.524 s with P. Static D reached 2.078 s.
+D met the timing and package checks on nine of the 13, but can
+miss new configuration files. It is ineligible under the global
+guard. Timing enough workloads cannot repair that defect.
+
+Keyrings-alt was the only proposal from the matched group. PV
+obtained 11/16 votes, one short. In assessment, P achieved 11/20
+at the job target and 9/20 when protecting execution. V achieved
+1/20 with both stages and PV achieved 17/20. A conditional rule
+would have been useful for these observed counts. We keep the
+initial rejection. This is a retrospective observation on the same
+package. It does not validate a detector on unchanged software.
+
+## Replay
+
+[Offline summary](../results/fedora/study.json) and
+[package selection](../results/fedora/selection.json) need no
+Fedora installation.
+
+~~~sh
+python scripts/fedora_select.py --verify
+python scripts/fedora_study.py --out results/fedora --verify
+python -m pytest tests/test_fedora.py
+~~~
+
+For a new experiment use the [historical pytest
+sources and modern interpreter](reports.md#compatibility-log-and-execution)
+with the default locations. From the main Python 3.12 environment
+in a fresh copy, set up the additional locked dependencies in
+separate trees. Use Linux x86-64, bubblewrap with unprivileged
+namespaces and a free logical CPU. Choose a different CPU if
+needed. Earlier compatibility passes are unnecessary.
+
+~~~sh
+python scripts/fedora_data.py --fetch
+for b in core numeric extra legacy compat console
+do
+    uv pip install --python runs/report-env/modern/bin/python \
+        --no-deps --require-hashes --only-binary :all: \
+        --target data/fedora/$b -r manifests/fedora/$b.lock
+done
+python scripts/fedora_data.py --verify
+taskset -c 0 python scripts/fedora_trial.py --qualify --logs runs/fedora/logs
+taskset -c 0 python scripts/fedora_trial.py
+python scripts/fedora_study.py
+~~~
+
+Keep the source, environment and affinity fixed for a trial
+resumed with `--resume`. To check the archived source identities
+without restarting the study, use the same setup and
+`python scripts/fedora_trial.py --out results/fedora --verify-source`.
+
