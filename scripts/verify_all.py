@@ -352,6 +352,7 @@ def main():
         ("operation_study", "--out", root / "operations", "--verify"),
         ("engine_study", "--out", root / "engine", "--verify"),
         ("suite_study", "--out", root / "suite", "--verify"),
+        ("suite_order_study", "--out", root / "suite-order", "--suite", root / "suite", "--verify"),
         (
             "preparation_study",
             "--out",

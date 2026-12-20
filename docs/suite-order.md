@@ -65,3 +65,56 @@ Preserve all original outcomes. Do not switch between return policies
 on seeing the results, or reinterpret the two methods as a combined
 test. An effect is for the preparation and checking protocol as a
 whole. It does not identify any individual cache or hardware cause.
+
+## Result
+
+All 39 paired trials completed on one CPU. We observed no incorrect
+outputs. These costs include preparing inputs and the workers'
+communications, with all four bindings measured regardless of
+the pilot. Counts in the last four columns pair shared preparation
+first with separate preparation second, independently of execution
+order.
+
+|Installed, rows|Changes|Timely|Shared ran first|Any held option at every set|Nominations|Pairs|Anchor claims|Complete claims|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|2.0.0, 8,192|16|13|7|3|5 / 6|5 / 6|0 / 0|0 / 0|
+|2.0.0, 65,536|16|7|5|0|1 / 1|1 / 0|0 / 0|0 / 0|
+|2.2.0, 8,192|16|13|5|0|5 / 3|5 / 3|1 / 0|0 / 0|
+|2.2.0, 65,536|16|4|3|0|0 / 0|0 / 0|0 / 0|0 / 0|
+|All changes|64|37|20|3|11 / 10|11 / 9|1 / 0|0 / 0|
+|All unchanged|16|2|2|0|0 / 0|0 / 0|0 / 0|0 / 0|
+
+The only anchor claim failed assessment. No complete decision
+was issued by any of the six policies for either preparation mode.
+Consequently the main paired difference is **zero** with no
+discordances. The exact two-sided probability is 1 by convention.
+There is no precision to argue for equivalence. No five-point
+claim was possible. Only six changes produced the same nonempty
+pilot choice both times.
+
+For pairs with shared preparation, anchor hits numbered 58/92
+with the control earlier and 30/84 with the action earlier.
+With separate preparation the corresponding counts are 36/79
+and 25/65. This is a descriptive decomposition after selection.
+Across all 37 changed trials, shared and separate decision periods
+took 139.8 and 248.4 seconds (median 1.40 and 2.38 seconds),
+respectively. The latter is also the preparation used in the single
+assessment period, which took 838.6 seconds. The two policies would
+charge 1,148 and 1,052 decision executions with full confirmation
+schedules, or 887 and 790 with pruning. The complete collection with
+controls consumed 1,341 seconds with peak individual process RSS
+of 221 MiB.
+
+The original suite measurements and this new assessment differ
+in input streams and preparation. Their differing counts of available
+options do not isolate preparation effects.
+
+[Paired data and full counts](../results/suite-order/) ·
+[Scheduler](../scripts/suite_order_trial.py) · [Checker](../scripts/suite_order_study.py)
+
+~~~bash
+python scripts/suite_order_study.py --out results/suite-order --verify
+# Remeasure after installing the historical Polars environments
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 python scripts/suite_order_trial.py
+python scripts/suite_order_study.py
+~~~
