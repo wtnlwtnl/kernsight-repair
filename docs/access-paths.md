@@ -134,3 +134,41 @@ statistical target pertains to an individual triggered decision,
 not to the conditional fraction of retained choices that replicate.
 No confidence generalization over databases follows from crossing
 many assignments on the same six reports.
+
+### Implementation and preflight
+
+The [query code](../kernsight/sakila.py) builds a 663,552-byte
+projection. There are 997, 16, 958, 4,580, 599 and 599 keys,
+respectively. The ordinary and hot development requests with ticket
+945110 and all four edge requests matched the independent answers on
+all 64 states. Schema enforcement, prefix blindness and replay were
+also checked on a tiny database and a mock whose first query depends
+on slot D. Use Python 3.12.14 linked with SQLite 3.53.1 here.
+
+The [chart](../kernsight/access_paths.py) computes its first alarm
+from the full recorded stream for all policies. Every position uses
+only that prefix. The live intervention follows completion of the
+monitoring trace, so detection lag is measured in jobs and excludes
+trial latency. For a gained path, require absence on the entire
+reference and presence on both recent requests. The marked timing
+comparator ignores readings until two installed requests are
+available. For the monitored arms, compare a rejected early alarm
+with a missed alarm separately. The code issues the same read-only
+explain calls on calibration traces. The independent matched panels
+start after reset of the private binding.
+
+For larger-edit comparisons report the least cardinality with a
+qualifying action, inclusion-minimal sets by size, and observed
+actions with only immediate deletions failing to reveal a qualifying
+proper subset. Use the complete-cube primary comparison, the
+stage-constrained anchor, and the strict and relaxed corners of the
+five-point box defined in [ranges](ranges.md). Do not select the
+main target using these results.
+
+~~~bash
+# To measure again, in a fresh output directory on an available core
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 2 python scripts/path_trial.py --fetch
+python scripts/path_trial.py --verify-source
+# Archived data need neither SQLite access nor a specific planner
+python scripts/path_trial.py --out results/paths --verify
+~~~
