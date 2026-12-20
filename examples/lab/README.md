@@ -34,6 +34,12 @@ python -I -S kernsight-lab.zip receipt local.json --protect all --explain
 要试用允许部分回答的模式，将第一条命令中的 `--prune` 换成
 `--ordered`，另选一个新的输出路径。决定使用哪种模式后再开始计时。
 
+默认在同一通道连续两次超阈值时报警。可以在第一条命令中加
+`--detector three`，要求连续三次。也可以加 `--detector rank`，
+同时检查读数相对历史的排名。后一种方法只监控预热后的最多 24 次请求。
+它的误报上界要求未变更的读数可交换，负载漂移、时间相关等都可能破坏这个条件。
+过早报警会中断这次实验。比较时请保留每次运行的记录。
+
 ## English
 
 Run the ZIP directly with CPython 3.10 or later. The first set of
@@ -45,3 +51,11 @@ record again to compare requirements on the same observations.
 Empty advice means the requested choice is unsupported. No external
 database or network is involved. The only persistent output is the
 new file requested with `--save`. Runtime observations may differ.
+
+Use `lab --detector three` for three consecutive high readings on
+one channel. `lab --detector rank` requires both large and unusually
+high-ranked readings. This finite-horizon mode requires exchangeability
+under no change for its false-alarm bound. Workload drift and temporal
+dependence can invalidate the bound. The default is still `two`.
+An early signal stops the experiment. Do not retry until a desired
+answer appears. Keep all attempts if comparing detectors.

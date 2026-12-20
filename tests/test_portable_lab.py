@@ -101,3 +101,52 @@ def test_balanced_cost_schedule():
         assert len(rows) == 12 and len(set(rows)) == 6
         for order in set(rows):
             assert sorted(order) == sorted(lab_cost.VARIANTS) and rows.count(order) == 2
+
+
+def test_balanced_rank_schedule():
+    from scripts import rank_live
+
+    rows = rank_live.schedule()
+    assert [i for i, _ in rows] == list(range(864001, 864121))
+    orders = [row for _, row in rows]
+    assert len(set(orders)) == 6
+    for row in set(orders):
+        assert set(row) == {"two", "three", "rank"}
+        assert orders.count(row) == 20
+
+
+def test_silence_and_pre_change_are_separate():
+    from kernsight import index_demo
+    from scripts import rank_live
+
+    for mode in ("rank", "two", "three"):
+        for changed in (False, True):
+            trace = [[100] * 4] * 36
+            if changed:
+                trace[18:24] = [[600] * 4] * 6
+            r = experiment.run(
+                index_demo.LAYOUT,
+                trace,
+                None,
+                None,
+                seed=443,
+                prune=True,
+                available=lambda: False,
+                detector=mode,
+            )
+            summary = {
+                "status": r["status"],
+                "request": (r["alarm"] or {}).get("position"),
+                "ranked": (r["alarm"] or {}).get("ranked", []),
+                "decision_executions": 0,
+                "scope": None,
+                "protected": ["returns"],
+                "radius_bp": 0,
+                "suggested_edits": [],
+                "disposable_check": "interrupted_before_change" if changed else "no_recommendation",
+                "binding_restored": True,
+            }
+            obs = rank_live.classify(443, mode, r, summary)
+            assert not obs["success"] and obs["early"] == changed and obs["silent"] != changed
+            with pytest.raises(ValueError):
+                rank_live.classify(443, mode, r, {**summary, "disposable_check": "validated"})

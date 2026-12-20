@@ -307,3 +307,33 @@ def test_archived_ordered_example():
     assert e.recommend(data, []) == ("order_index",)
     assert e.recommend(data, ["returns"]) == ("order_index", "return_index")
     assert len(data["sequence"]["covered"]) == 16
+
+
+@pytest.mark.parametrize(("detector", "n"), [("two", 2), ("three", 3), ("rank", 3)])
+def test_selected_detector_keeps_the_same_decision_and_stops(detector, n):
+    def history():
+        yield from TRACE
+        if n == 3:
+            yield TRACE[-1]
+        raise AssertionError("examined post-alarm history")
+
+    v = e.run(LAYOUT, history(), measure, valid, seed=0, prune=True, detector=detector)
+    assert v["alarm"]["position"] == 16 + n
+    assert v["status"] == "complete"
+    assert ("detector" in v) == (detector != "two")
+    assert e.replay(v) == v
+    v["detector"] = "two" if n == 3 else "three"
+    with pytest.raises(ValueError):
+        e.replay(v)
+
+
+def test_rank_limited_to_fixed_horizon_and_can_ignore_three_high():
+    trace = [TRACE[-1]] + TRACE[:15] + [TRACE[-1]] * 3
+    assert e._onset(LAYOUT, trace, detector="rank")[1] is None
+    assert e._onset(LAYOUT, trace, detector="three")[1]["position"] == 19
+    with pytest.raises(ValueError):
+        e._onset(LAYOUT, TRACE, detector="unknown")
+    with pytest.raises(ValueError):
+        e._onset(LAYOUT, [TRACE[0]] * 41, detector="rank")
+    one = e.run(LAYOUT, [TRACE[0]] * 40, measure, valid, seed=72, detector="rank")
+    assert e.replay(one)["status"] == "no_alarm"

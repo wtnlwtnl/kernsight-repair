@@ -28,6 +28,7 @@ MODULES = (
     "pairing",
     "pilot",
     "ranges",
+    "rank_alarm",
     "resources",
     "verification",
 )

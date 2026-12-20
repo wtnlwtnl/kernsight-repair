@@ -1,6 +1,6 @@
 """Exercise a complete named repair on private in-memory SQLite databases.
 
-This is a runnable illustration, not part of any evaluation cohort.
+Only the local demonstrations measure this controlled, synthetic workload.
 The sampler knows neither the keys to repair nor the deployment marker.
 """
 
@@ -112,7 +112,7 @@ class Shop:
             yield result.durations_ns
 
 
-def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0):
+def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0, detector="two"):
     """Switch a disposable local binding, validate it, and restore before exit."""
     with ExitStack() as stack:
         shop = Shop(stack)
@@ -124,6 +124,7 @@ def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0):
             seed=seed,
             prune=prune,
             ordered=ordered,
+            detector=detector,
             available=lambda: shop.live == NONE,
         )
         edits = experiment.recommend(receipt, goals, radius_bp=radius_bp)

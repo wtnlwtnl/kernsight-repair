@@ -10,6 +10,12 @@ from pathlib import Path
 def register(commands, *, bundled=False):
     p = commands.add_parser("lab", help="try a conditional repair on disposable SQLite snapshots")
     p.add_argument("--seed", type=int, default=4409)
+    p.add_argument(
+        "--detector",
+        choices=("two", "three", "rank"),
+        default="two",
+        help="Two or three high readings, or a rank signal in at most 24 monitored rows",
+    )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
     mode.add_argument(
@@ -90,6 +96,7 @@ def execute(args, parser):
                 goals=goals,
                 prune=args.prune,
                 ordered=args.ordered,
+                detector=args.detector,
                 radius_bp=args.radius_bp,
             )
             if args.save:
@@ -115,6 +122,8 @@ def execute(args, parser):
                 "replayed": True,
                 "executed": False,
             }
+        if "detector" in data:
+            summary["detector"] = data["detector"]
         if data.get("sequence"):
             summary["job_only_fallback"] = data["sequence"]["job_only_fallback"]
             summary["covered_stage_sets"] = data["sequence"]["covered"]

@@ -95,7 +95,9 @@ def _calibrate(prefix):
     return base, reference, gates
 
 
-def _onset(layout, history):
+def _onset(layout, history, *, detector="two"):
+    if detector not in ("two", "three", "rank"):
+        raise ValueError("Choose detector two, three or rank")
     # Never consume observations beyond the first alarm. Use fixed call counts.
     prefix = []
     recent = None
@@ -105,12 +107,27 @@ def _onset(layout, history):
         if len(prefix) <= WARM:
             if len(prefix) == WARM:
                 base, reference, gates = _calibrate(prefix)
+                if detector == "rank":
+                    from .rank_alarm import Monitor
+
+                    monitor = Monitor([sum(row), *row] for row in prefix)
+                elif detector == "three":
+                    prior = None
             continue
         current = [
             ratio / gate > 1
             for ratio, gate in zip(_channels(ns, base, reference), gates, strict=True)
         ]
-        if recent is not None and any(a and b for a, b in zip(current, recent, strict=True)):
+        if detector == "rank":
+            if "rank" in monitor.add([sum(ns), *ns], current):
+                break
+        elif detector == "three":
+            if prior is not None and any(
+                a and b and c for a, b, c in zip(current, recent, prior, strict=True)
+            ):
+                break
+            prior = recent
+        elif recent is not None and any(a and b for a, b in zip(current, recent, strict=True)):
             break
         recent = current
     else:
@@ -142,6 +159,7 @@ def run(
     *,
     seed: int,
     prune: bool = False,
+    detector: str = "two",
     ordered: bool = False,
     available: Callable[[], bool] | None = None,
 ) -> dict:
@@ -150,13 +168,15 @@ def run(
     Validation must return the same nonempty named panel of boolean
     outcomes for the current binding and each proposed action. An exception
     aborts the trial. Never interpret missing observations as confirmations.
+    The rank option accepts at most 24 post-warm observations. Use a fixed
+    horizon. No stream can be restarted to extend an error bound.
     """
     if type(seed) is not int or seed < 0 or type(prune) is not bool:
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
     if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
         raise ValueError("Ordered answers require at most eight stages and no pruning")
     schema = ORDERED_VERSION if ordered else VERSION
-    prefix, onset = _onset(layout, history)
+    prefix, onset = _onset(layout, history, detector=detector)
     request_rng = random.Random(f"{schema}/input/{seed}")
     order_rng = random.Random(f"{schema}/order/{seed}")
     used = set()
@@ -174,6 +194,8 @@ def run(
         "level": -1,
         "scope": None,
     }
+    if detector != "two":
+        result["detector"] = detector
     if onset is None:
         return {**result, "status": "no_alarm"}
 
@@ -323,6 +345,7 @@ def replay(receipt):
             validate,
             seed=receipt["seed"],
             prune=receipt["prune"],
+            detector=receipt.get("detector", "two"),
             ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
         )

@@ -129,3 +129,7 @@ python -m pytest tests/test_portable_lab.py
 Relevant source revisions are 68a0cfe (protocol), 7f5fee4 (commands and
 measurements) and 81b800d (direct numerical checks). The three-variant
 experiment concerns one example only.
+
+The [selectable detectors](rank-alarm.md) were added later. For
+the identical ZIP and startup measurements use revision 7f5fee4.
+The current example can still replay the original records.
