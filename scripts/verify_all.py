@@ -343,18 +343,21 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
-        (
-            "scale_study",
-            "--panel",
-            "routines",
-            "--root",
-            root,
-            "--out",
-            root / "scale-parts",
-            "--parts",
-            "--verify",
+        *(
+            (
+                "scale_study",
+                "--panel",
+                panel,
+                "--root",
+                root,
+                "--out",
+                root / folder,
+                *option,
+                "--verify",
+            )
+            for panel in ("routines", "stress")
+            for folder, option in (("scale", ()), ("scale-parts", ("--parts",)))
         ),
-        ("scale_study", "--panel", "routines", "--root", root, "--out", root / "scale", "--verify"),
         ("fedora_select", "--out", root / "fedora", "--verify"),
         (
             "fedora_study",

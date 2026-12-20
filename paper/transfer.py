@@ -672,6 +672,60 @@ def fedora(out):
     p.save(out, "fedora")
 
 
+def scales(out):
+    base = read("scale/routines")
+    parts = read("scale-parts/routines")
+    p = Plate(513, 218)
+    p.text(0, 7, "Requirements", 9.4, bold=True)
+    for i, col in enumerate(("Alarm", "Limits", "Saving")):
+        p.mid(16 + 43 * i, 25, col, 8.2, bold=True)
+    for i, (name, title) in enumerate(
+        (("discovery", "Discovery"), ("original", "Repeat"), ("one", "One call"))
+    ):
+        x = 132 + 130 * i
+        p.text(x, 7, title, 9.4, bold=True)
+        primary = base[name + "/standard"]["settings"]
+        cells = parts[name + "/standard"]["settings"]
+        assert primary["25/25"] == cells["25/25"]
+        assert primary["25/5"] == cells["5/5"]
+        step = 88 / 300
+        for v in (0, 100, 200, 300):
+            p.mid(x + step * v, 25, str(v), 8, GRAY)
+            p.line(x + step * v, 34, x + step * v, 195, LINE, 0.55)
+        for j, (alert, ceiling, saving) in enumerate(
+            ((25, 25, 25), (5, 25, 25), (25, 25, 5), (25, 5, 25), (25, 5, 5), (5, 5, 5))
+        ):
+            cell = cells[f"{ceiling}/{saving}"] if alert == 25 else primary[f"{alert}/{ceiling}"]
+            assert alert == 25 or ceiling == saving
+            y = 47 + 27 * j
+            if i == 0:
+                p.mid(16, y, f"{alert}%", 8.9)
+                p.mid(59, y, f"{1 + ceiling / 50:.2f}×", 8.9)
+                p.mid(102, y, "> 1/5" if saving == 25 else "> 1/21", 8.9)
+                if j in (1, 3):
+                    p.line(0, y + 13, 512, y + 13, LINE, 0.55)
+            fixed = cell["supported"]["fixed"]
+            retained = cell["supported"]["rule"]
+            issued = cell["issued"]["rule"]
+            p.box(x, y - 4.7, step * cell["nominees"], 9.4, MINT)
+            p.box(x, y - 4.7, step * retained, 9.4, TEAL)
+            p.line(x + fixed * step, y - 6.8, x + fixed * step, y + 6.8, NAVY, 1.45, z=3)
+            p.text(x + 122, y, str(retained), 9.8, TEAL, bold=True, align="right")
+            assert fixed <= retained <= issued <= cell["nominees"]
+    p.line(0, 33, 512, 33, NAVY, 0.8)
+    for x, c, text in (
+        (80, MINT, "Nominated"),
+        (197, TEAL, "Supported rule"),
+        (338, NAVY, "Supported fixed action"),
+    ):
+        if c == NAVY:
+            p.line(x + 5, 202, x + 5, 214, NAVY, 1.5)
+        else:
+            p.box(x, 204, 11, 8, c)
+        p.text(x + 17, 208, text, 8.6)
+    p.save(out, "scales")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -685,6 +739,7 @@ def make(out, *, plots=True):
         proj(out)
         mongo(out)
         fedora(out)
+        scales(out)
 
 
 if __name__ == "__main__":

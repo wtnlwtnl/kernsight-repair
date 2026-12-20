@@ -9,17 +9,21 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 
+import alarm_rules
 import dbregress_study as db
 import grade_study
 import language_study as language
 import otava_study
 import otava_trial
+import pilot_study as ps
+import repeat_mixed
 
 from kernsight.component_rules import Row
+from kernsight.monitor import Stream
 from kernsight.scales import Scale
 
 PRIMARY = "25/25"
-PANELS = ("routines", "dbregress", "language")
+PANELS = ("routines", "stress", "dbregress", "language")
 NAMES = ("anchor", "rule", "fixed")
 GRID = {
     f"{100 // alert}/{100 // target}": (Scale(alert), Scale(target))
@@ -99,36 +103,79 @@ def routines(root, grid=GRID):
             for (spec, st, (_, rows, held)), old in zip(
                 population, map(json.loads, f), strict=True
             ):
-                group = "standard" if spec["kind"] in otava_study.PRIMARY else spec["kind"]
-                record = {
-                    "source": source,
-                    "index": spec["index"],
-                    "group": group,
-                    "switch": spec["change"],
-                    "grid": {},
-                }
-                data = blocks(rows)
-                test = blocks(held)
+                yield routine_case(source, spec, st, rows, held, old, grid)
 
-                def confirm(n, data=data):
-                    return grade_study.schedule(n, data[:10], data[10:-10], data[-10:])
 
-                for key, (alarm, target) in grid.items():
-                    first = signal(st, alarm, spec["change"])
-                    order = st.rank(first["at"]) if first["status"] == "timely" else ()
-                    record["grid"][key] = decide(
-                        first,
-                        target,
-                        st,
-                        order,
-                        2,
-                        data[:3],
-                        confirm,
-                        lambda test=test: test,
+def routine_case(source, spec, st, rows, held, old, grid):
+    group = "standard" if spec["kind"] in otava_study.PRIMARY else spec["kind"]
+    record = {
+        "source": source,
+        "index": spec["index"],
+        "group": group,
+        "switch": spec["change"],
+        "grid": {},
+    }
+    data = blocks(rows)
+    test = blocks(held)
+
+    def confirm(n):
+        return grade_study.schedule(n, data[:10], data[10:-10], data[-10:])
+
+    for key, (alarm, target) in grid.items():
+        first = signal(st, alarm, spec["change"])
+        order = st.rank(first["at"]) if first["status"] == "timely" else ()
+        record["grid"][key] = decide(
+            first,
+            target,
+            st,
+            order,
+            2,
+            data[:3],
+            confirm,
+            lambda: test,
+            dict.fromkeys(range(8), True),
+        )
+    compare_legacy(record, old)
+    return record
+
+
+def stress(root, grid=GRID):
+    """The published detector alignment omits the out-of-budget all-reversed group."""
+    count = 0
+    with gzip.open(root / "mixed/mixed.jsonl.gz", "rt") as f:
+        for spec, line in zip(ps.mixed.schedule(), f, strict=True):
+            if spec["kind"] != "triple":
+                continue
+            trace, batches = ps.mixed.inspect_record(json.loads(line), spec)
+            st = Stream.from_records(trace)
+            a, b, c, held = ([ps.block(r).restrict(repeat_mixed.ARMS) for r in g] for g in batches)
+            rows = a + b + c
+            # No pre-existing detector file for these 56 cases. Re-apply
+            # the original alarm and selector before comparing against the grid.
+            at = st.first("combined", "contract", 1)
+            order = st.rank(at) if at is not None and at >= spec["change"] else ()
+            ref = {"at": at, "rank": list(order)}
+            if order:
+                ref.update(
+                    alarm_rules.decision(
+                        rows,
+                        held,
                         dict.fromkeys(range(8), True),
+                        order,
+                        tuple((1.5 * st.expected[0]).tolist()),
+                        True,
                     )
-                compare_legacy(record, old)
-                yield record
+                )
+            old = {
+                "group": "triple",
+                "index": spec["index"],
+                "switch": spec["change"],
+                "algorithms": {"time": ref},
+            }
+            yield routine_case("discovery", spec, st, rows, held, old, grid)
+            count += 1
+    if count != 56:
+        raise ValueError("Incomplete triple stress group")
 
 
 def source_panel(folder, panel):
@@ -280,11 +327,11 @@ def main():
     grid = PARTS if args.parts else GRID
     if args.out is None:
         args.out = Path("runs/scale-parts" if args.parts else "runs/scale")
-    rows = list(
-        routines(args.root, grid)
-        if args.panel == "routines"
-        else upstream(args.root, args.panel, grid)
-    )
+    if args.panel in ("routines", "stress"):
+        generator = routines if args.panel == "routines" else stress
+        rows = list(generator(args.root, grid))
+    else:
+        rows = list(upstream(args.root, args.panel, grid))
     if args.parts:
         primary = args.primary or (args.root / "scale")
         if args.out.resolve() == primary.resolve():

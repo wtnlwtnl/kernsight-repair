@@ -2383,4 +2383,48 @@ the rejected proposal.
 \source{\path{docs/fedora.md}, \path{results/fedora/} and
 \path{docs/live-path.md}. The original Fedora invocations differ.}
 
+\pg{Which threshold drives the decision?}
+Suppose an installation takes $1+d$ times as long as its
+predecessor. Exact reversal saves $d/(1+d)$ of installed time.
+Thus a 5\% regression reversed exactly saves only $1/21$, which
+still fails a strict requirement to save more than that fraction.
+We use the same denominator at all settings.
+
+\key{Two coupled scales.} Set $d=1/4$ or $1/20$. The alarm
+requires two readings exceeding a floor of $1+d$ for the job
+or $1+2d$ for the same stage. Keep the four-deviation noise
+threshold when higher. Independently, set the recovery limits
+to $1+2d$ and require savings above $d/(1+d)$. Repeat all decisions
+on the same records, including the rank at the first signal and
+the pilot. Hold the ranking formula, budgets, confirmation and
+assessment blocks fixed.
+
+\panel{scales}{Paired comparisons on 336 releases per run.
+Values count supported complete rules. Thin marks count fixed
+actions for the same proposals. Each row starts over from the
+same recorded history. No selection among rows.}
+
+Changing only the alarm (row 2) added 25, 20 and 20 early
+signals. Changing both scales (row 6) gained 18 and lost 89
+supported rules on Discovery, gained 27 and lost 97 on Repeat
+and gained 18 and lost 91 on One call. On 56 unchanged controls
+in each of the latter two runs, signals rose from 11 to 19
+and 13 to 20 respectively. No complete rule was supported on those controls.
+
+On 56 additional all-reversed triples, 44 triggered in time under
+the original settings. One yielded a proposal. None confirmed, in
+any setting. The pilot can undo only two of the three changes.
+
+\key{Separating the two recovery conditions.} The larger loss
+on row 5 than on row 2 motivated rows 3 and 4. Reducing just
+the required saving gained 17 to 26 supported rules on balance.
+Tightening just the limits cost 74 to 78. Between 63 and 78 fewer
+cases even reached confirmation. No row lost more than seven
+complete rules at the final assessment. The traces target large
+changes and do not measure power on 5\% regressions.
+
+\source{\path{docs/scale.md}, \path{scripts/scale_study.py},
+\path{results/scale/} and \path{results/scale-parts/}. Exact checks
+of the original 1,400 decisions plus the separate 56-case stress test.}
+
 \end{document}

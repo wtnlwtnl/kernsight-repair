@@ -143,3 +143,22 @@ same jobs at different requirements, not new observations.
 ~~~sh
 python scripts/scale_study.py --panel routines --parts --out results/scale-parts --verify
 ~~~
+
+### Separate stress group
+
+The first-alarm alignment used for the primary grid omits 56
+all-reversed Discovery triples, beyond the two-edit budget. To
+cover the full census, use their archived measurements directly,
+without modifying the 1,400 other trajectories. Recompute the
+original first-alarm decision with the old procedure for parity.
+Count them separately in [both](../results/scale/stress.json)
+[grids](../results/scale-parts/stress.json). Of 56, 44 triggered
+in time at the original scale and one produced a proposal.
+No action confirmed on these triples in any setting. We retain
+the failures. The protocol here excludes triple actions even
+though timings for those actions exist.
+
+~~~sh
+python scripts/scale_study.py --panel stress --out results/scale --verify
+python scripts/scale_study.py --panel stress --parts --out results/scale-parts --verify
+~~~
