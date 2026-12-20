@@ -219,3 +219,60 @@ For offline verification use the archived trials, without Polars.
 ~~~bash
 python scripts/engine_trial.py --out results/engine --verify
 ~~~
+## Observed decisions
+
+Each row counts every intended **changed** job. A / B means A
+reports of the specified kind and B also supported on the 64 new
+inputs. "Possible" requires an empirically supported choice of at
+most two edits at each deadline mask, allowing the choice to
+change with the mask. No alarm, pilot, compact rule or independent
+confirmation is required for that diagnostic.
+
+|Jobs|N|Early|Silent|Timely|Pilot choice|Anchor|Complete|Possible|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Primary|455|55|96|304|172|1 / 1|0 / 0|199|
+|Pairs|105|11|22|72|39|3 / 3|1 / 1|61|
+|Larger|105|14|80|11|0|0 / 0|0 / 0|2|
+|Later|105|8|10|87|67|4 / 4|2 / 2|67|
+
+* There were **no complete primary reports** under either the
+  conditional rule or the fixed action. Removing any one task still
+  leaves zero. No case qualified for the paired panel sensitivity
+  check. Its empty table gives no evidence of agreement. The three
+  complete returns in the pair studies were constant. One reached
+  five points, without assessment support at that radius. None of
+  the 154 shams had an anchor return. Timely alarms on shams were
+  12, 0, 4 and 1 in row order. We saw no invalid outputs.
+* On the 455 jobs, 314 had some action meeting the all-stage goal
+  on a strict majority. The smallest size was one on seven, two
+  on 202 and three on 105. Requiring positive misses by each
+  subset left 297, including 204 with size one or two. There
+  were 34 jobs with a tied candidate. Some jobs have both tied
+  and successful candidates. The top-ranked query alone sufficed
+  in four. On 208 of 225 triggered jobs with a successful action,
+  the top query was in every such action.
+* Pinning all three at the all-stage target succeeded on 268 jobs.
+  A smaller set succeeded on 163 of them, saving 168 pins across
+  those jobs. Without stage deadlines these counts were 280,
+  214 and 224. Including three-edit alternatives, 273 jobs had
+  a supported action available at every combination of deadlines.
+  These are opportunities found in assessment, not live results.
+* Of the 199 jobs with at most two edits needed at each mask, 141
+  triggered in time and 96 received proposals. On the 172 selected
+  jobs, 62 nominees had held support at the anchor and 54 of the
+  frozen rules at all masks, **before** requiring confirmation.
+  Only one anchor passed confirmation. The pilot chose 57 singletons
+  and 115 pairs. We investigate order sensitivity in a
+  [separate, randomized study](engine-order.md).
+
+Measurement took 2,016 seconds on one CPU, with peak individual
+process RSS of 205.5 MiB, including untimed correctness checks and
+transcript validation. The offline [analysis](../scripts/engine_study.py)
+takes about seven seconds here. The [archive](../results/engine/)
+contains every query duration and comparison verdict, plus summaries
+and paired decisions. To reproduce these summaries offline use
+
+~~~bash
+python scripts/engine_study.py --out results/engine --verify
+~~~
+

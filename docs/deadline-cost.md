@@ -159,3 +159,13 @@ rule alone.
 python scripts/deadline_cost.py --source discovery --out results/deadline-cost --verify
 python -m pytest tests/test_deadline_trial.py
 ~~~
+## Polars
+
+On the [primary triples](engine-change.md), the complete decision
+schedule used 15,328 job executions. On the same table the optimized
+anchor would use 11,182, and the complete rule 11,185. Two jobs paid
+the three additional calls and 167 proposals could stop early. Cost
+is low partly because no complete rule passed. For the three secondary
+pair populations (same size, larger and later) the corresponding
+full / anchor / rule costs were 2,688 / 2,062 / 2,065,
+132 / 132 / 132 and 4,244 / 3,032 / 3,044.

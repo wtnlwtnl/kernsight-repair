@@ -130,3 +130,13 @@ the same eight confirmations. Held inputs are unchanged.
 ~~~bash
 python scripts/policy_study.py --source discovery --out results/policies --verify
 ~~~
+## Polars
+
+On the primary 455, none of the four measurable policies returned a
+complete decision. One switch produced one different pilot assignment
+from the boundary rule, fixed gave 13 differences, restricted enumeration
+none. The 105 original-scale pairs gave one complete decision supported,
+larger pairs none and later pairs two supported under the boundary rule.
+No open enumeration was scored on any of these jobs. See
+[the measurement and its limitations](engine-change.md) and
+[all comparator counts](../results/policies/engine.json).
