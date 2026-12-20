@@ -272,4 +272,3 @@ python scripts/bench_data.py --fetch --verify-source --out results/bench
 
 Only that last command needs the external source. No workload, command
 or system configuration from the downloaded archive is executed.
-

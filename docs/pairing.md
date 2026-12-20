@@ -169,4 +169,3 @@ for an example without observed pairs.
 python scripts/pairing_study.py --out results/pairing --verify
 python -m pytest tests/test_pairing.py tests/test_experiment.py
 ~~~
-

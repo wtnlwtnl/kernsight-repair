@@ -82,3 +82,60 @@ test and do not introduce global manager references.
    as a successful repair because some conditions were favorable.
    This is a follow-up on the same reported regression. Program
    executions with a fixed script are not independent projects.
+
+## Outcome
+
+[663 launches](../results/refresh) included 36 independent check sessions
+and 627 timing sessions. All four deployed and candidate versions
+retained the 393 stable passes, released both groups of managers and
+agreed on the live file sequence including 261 capacity lookups. The
+earlier D failed ten of the 17 live queries. The parent failed nine.
+When a directory symlink was redirected, only L and the installation
+followed it correctly. K and LK must not be used across such a change.
+These are limited observations of compatibility.
+
+All three alarms arrived at zero-based position 22. **No layout
+returned a supported decision**. The larger changes in the timing
+table are measurements of specific variants and do not override the
+selection or confirmation failures.
+
+|Layout|Pilot choice|Decision executions|Installation|L|K|LK|D|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Nested|None|12|1248|709|1049|497|375|
+|Empty|L, unconfirmed|44|994|469|970|499|374|
+|Spread|None|12|1707|911|1353|723|561|
+
+Times are the median of the summed collection and test times in ms
+over 20 new requests. The 20-run ceilings came from the original
+16 parent measurements. For nested they were 51.83 ms for collection
+and 479.19 ms for tests, plus the sum constraint and relative threshold.
+
+On nested the 3 pilot pairs gave LK **zero** votes for the job.
+The measured pilot median was 666 ms, above the 531 ms total ceiling.
+The unused confirmation and assessment measurements for LK then
+yielded 13/16 and 12/20 hits with both stage deadlines, respectively.
+Neither singleton passed. One cannot retroactively make LK the
+nominee without invalidating the test. On empty L lost confirmation,
+though it received 13/20 assessment hits. On spread LK received only
+3/20 two-deadline hits. D's better medians come with a repeatable
+behavior failure under this changed specification.
+
+### Reproduction
+
+Prepare the environment in [the original case](path-cache.md). Source
+and decision verification are separate so that the second command also
+works from the distributed records alone.
+
+~~~sh
+python scripts/refresh_trial.py --out results/refresh --verify-source
+python scripts/refresh_study.py --out results/refresh --lookup results/lookup --verify
+python -m pytest tests/test_refresh.py
+~~~
+
+To run a new timing campaign on a permitted CPU, use a new output
+directory. The exact timings and transient pilot effects may change.
+
+~~~sh
+taskset -c 0 python scripts/refresh_trial.py --out runs/refresh
+python scripts/refresh_study.py --out runs/refresh
+~~~

@@ -377,6 +377,7 @@ def main():
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
         ("index_study", "--out", root / "index", "--verify"),
         ("lookup_study", "--out", root / "lookup", "--verify"),
+        ("refresh_study", "--out", root / "refresh", "--lookup", root / "lookup", "--verify"),
         ("imaging_study", "--out", root / "imaging", "--verify"),
         ("physical_study", "--out", root / "physical", "--imaging", root / "imaging", "--verify"),
         ("consistency", "--root", root, "--verify"),
