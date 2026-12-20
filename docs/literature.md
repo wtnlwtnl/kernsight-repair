@@ -115,3 +115,41 @@
 2. [Howard 与 Ramdas，Bernoulli 2022](https://doi.org/10.3150/21-bej1388) 的一致分位数估计可以处理反复查看，但有相应的抽样假设。[Ben-Eliezer 与 Yogev，PODS 2020](https://doi.org/10.1145/3375395.3387643) 以及 [Alon 等，STOC 2021](https://doi.org/10.1145/3406325.3451041) 研究根据过去选取后续数据带来的风险。读到的关键点是，阈值本身很简单，也能用逐次分割保留不同的历史。
 3. 我们需要回答一个很小而具体的问题。在 13 个配对请求中，看到 11 个成功，换一个数值时限还可以沿用原来的判定吗？[可执行反例与上界](order-range-proof.md)给出全部 8,192 条路径的精确结果。固定一个条件最多有 106 条错误路径。允许事后选择，715 个阈值就能出现 1,093 条。差异来自可适应历史的时钟和事后选择，不应当作现场观测到的发生率。
 4. 同样的选择也出现在变点检测。[反例和校准](neutral-proof.md)明确给出什么时候忽略快请求会使警报及修复合起来超过 5% 的错误预算。这个结论有额外的条件符号假设。若前序任务或测量脚本能预知抽签，保证也不能直接引用。
+
+## 十、把论文里的评价单位对齐
+
+2026 年 12 月 20 日补查。下面的数字链接到各年技术或研究论文目录，表示在页面程序表中按活动标识去重后取到的标题条目数。只保留有加入日程控件、未标成其他活动类型的表格行。共 2,638 条。页面规则可能漏条目，也可能带入联合报告。这个数只反映检索范围，不等于阅读全文数，也不代表各会录用量。
+
+| 目录 | 2024 | 2025 | 2026 |
+|---|---:|---:|---:|
+| ICSE | [234](https://conf.researchr.org/track/icse-2024/icse-2024-research-track) | [245](https://conf.researchr.org/track/icse-2025/icse-2025-research-track) | [321](https://conf.researchr.org/track/icse-2026/icse-2026-research-track) |
+| FSE | [121](https://2024.esec-fse.org/track/fse-2024-research-papers) | [135](https://conf.researchr.org/track/fse-2025/fse-2025-research-papers) | [211](https://conf.researchr.org/track/fse-2026/fse-2026-research-papers) |
+| ASE | [155](https://conf.researchr.org/track/ase-2024/ase-2024-research) | [246](https://conf.researchr.org/track/ase-2025/ase-2025-papers) | [263](https://conf.researchr.org/track/ase-2026/ase-2026-research-track) |
+| ISSTA | [143](https://2024.issta.org/track/issta-2024-papers) | [107](https://conf.researchr.org/track/issta-2025/issta-2025-papers) | [210](https://conf.researchr.org/track/issta-2026/issta-2026-research-papers) |
+| MSR | [41](https://2024.msrconf.org/track/msr-2024-technical-papers) | [49](https://2025.msrconf.org/track/msr-2025-technical-papers) | [48](https://2026.msrconf.org/track/msr-2026-technical-papers) |
+| ICPC | [30](https://conf.researchr.org/track/icpc-2024/icpc-2024-research) | [44](https://conf.researchr.org/track/icpc-2025/icpc-2025-research) | [35](https://conf.researchr.org/track/icpc-2026/icpc-2026-research) |
+先在标题中查 performance regression、performance bug、root cause、latency、performance requirement、configuration、sampling、uncertainty 等词，再读和修复决策接近的论文。下面按具体研究问题梳理。文中列出的方法、系统与指标来自所引版本，KernSight 的分析与数字均另行标明。这里没有做穷尽性的系统综述。
+
+### 从分类准确率到启动一次调查
+
+**Chen 等，[ASE 2026](https://doi.org/10.1145/3832783.3834367)**。[正文](https://doi.org/10.24406/publica-11126) §4.1–4.3、§5、§6.3–6.4 以及[复现材料](https://doi.org/10.5281/zenodo.21760554)。TT-MDE 把微小变化和需要检出的变化分开设阈值。先估计在测量预算内是否有足够的分辨能力。对跨版本的估计，分辨力仍不足就返回不确定。用三个 Java 系统的 1,702 个微基准，包含注入与半模拟试验。我们的[二次分析](ttmde.md)改问有限表中，减少重新启动、改取相邻观测后能否支持多数判定。20% 节约条件下的 857 张正例表有 852 张来自 RxJava。每个变异等权后，按 26 次启动的方案返回正例的平均概率从 99.45% 降到 88.27%。这组比例不能用于评价 TT-MDE 本身的显著性或功效。
+
+**Shahedi 等，[ASE 2026](https://doi.org/10.1145/3832783.3834426)**。[作者稿](https://arxiv.org/abs/2609.17179) §3.7、§4、§7，[RQ2 实现](https://github.com/mooselab/performance-archetypes/blob/ed7fc95613f280be8988684882fd483b43b60487/src/research/rq2.py)以及[逐次预测](https://github.com/mooselab/performance-archetypes/blob/ed7fc95613f280be8988684882fd483b43b60487/results/rq2/detection_results.csv)。六个 C/C++ 程序，每个改动版本注入一种性能问题。按输入隔离健康训练和测试记录，综合路径、资源、行为模式与耗时边界。重算 5,038 行的 F1 得 0.867。接到只允许调查一次的系统上会怎样？我们保留原分类器的输出，每个输入在每一类中各取一次，先随机放入 12 个健康样本，再放入 12 个有注入的样本。在这个明确构造的抽样问题中，六程序等权，一看到标记就行动会有 57.19% 的概率报早。[精确计数](flag-runs.md)让同一分类器按表等待，最小化相对各种健康误报数的最大额外等待后，及时报警从 42.81% 到 84.42%。它没有重新训练分类器，也没有从注入数据推断线上事故率。
+
+这两篇论文在 [ASE 2026 研究轨道](https://conf.researchr.org/track/ase-2026/ase-2026-research-track)均有 ACM SIGSOFT Distinguished Paper Award 标记。可学习的共同点是把“测得快”“检得出”“出错多不多”分成不同检验。我们的[单独干预实验](flag-images.md)继续跟踪报警以后的行动。沿用的是如何利用一串预测的规则，检测信号来自图像程序的实测时限。
+
+### 时限、搜索与证据的边界
+
+| 论文与阅读范围 | 作者处理的任务 | 这里如何检验区别 |
+|---|---|---|
+| Wang 等，[ICSE 2026，LQPR](https://doi.org/10.1145/3744916.3773107)，[正文](https://arxiv.org/abs/2511.03421) §2–6、§8.4 | 将性能需求里的偏好转为分类和量化问题，明确讨论未被现有语言模式覆盖的例子 | 我们把目标交给维护者。只检验同一次测量允许在哪个数值范围内再选目标。不能声称从自然语言恢复了用户意图 |
+| Ma 等，[ICSE 2025，NDP](https://doi.org/10.1109/ICSE55347.2025.00201)，[正文](https://arxiv.org/abs/2501.15392) §IV–V | 预测配置性能问题的类型，给选项和搜索范围排序。12 个系统用于类型估计，5 个进入实际测试 | 我们分开报告能回放、能构建、能正确执行以及最终能支持修复的数量。候选排序决定先测什么，[真实干预](cppperf-replay.md)还取决于能否重现 |
+| Xin Wang 等，[ICSE 2026 目录](https://conf.researchr.org/track/icse-2026/icse-2026-research-track)，[LLM4Perf 作者稿](https://arxiv.org/abs/2512.16070) §4.1、RQ1–2 | 在 LRZIP、JavaGC、SQLite、X264 比较多目标建模中的采样，分开测裁剪搜索空间和反馈的效果 | [候选量与确认预算](serial-images.md)也要分开。剪掉一个候选可以省成本，但等于放弃对该候选的比较 |
+| Weis 等，[FSE 2026](https://doi.org/10.1145/3808147)，[正文](https://www.se.cs.uni-saarland.de/publications/docs/WMS+26.pdf) §3–5 | 在七个有完整配置表的系统上量化五种采样策略错过性能极值的风险，另讨论随机耗时 | 我们在固定候选集合上改变保护的时限。能证明一个双项方案去掉任何一项都会失败，仍可能在候选外有另一种更便宜的方案。参看[缩小动作范围](workloads.md)和[候选覆盖](structure.md) |
+| Jahns 等，[ASE 2026](https://doi.org/10.1145/3832783.3837425)，[正文](https://www.se.cs.uni-saarland.de/publications/docs/JDW+26.pdf) §5–6 | 比较保形预测与贝叶斯方法在未测配置上的区间、按特征分组的覆盖和代价，有合成数据和八个实际系统 | 这里没有预测未测配置的区间。我们枚举抽签下各个声明是否成立的路径，另测[切换输入大小](serial-images.md)后原决策是否还有支持。不能把一种覆盖率当另一种使用 |
+
+### 修复的分母
+
+[Wu 等，ICSE 2026，XRFix](https://doi.org/10.1145/3744916.3773120) 的[作者稿](https://arxiv.org/abs/2608.21718) §4.2、§4.10 将可编译并通过指定检查的补丁、与参考答案的相似度以及人工检查正确率区分开。[Li 等，ISSTA 2026，RevPerf](https://doi.org/10.1145/3832189) 的[作者稿](https://arxiv.org/abs/2508.11147) RQ1 和表 4 报告了从用户评论出发，55 个移动性能问题中成功复现 40 个。复现、提出修改、通过指定检查、在新输入上达到时限是不同分母。
+
+本文保留每个关口的失败。[历史 SQL](dbregress.md)里五个时间达标的回退中有两个改变了原本正确的结果。二次验收不应只运行已知能过的基准。反过来，一次行为校验通过也无法推出对所有请求的语义等价。
