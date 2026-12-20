@@ -154,3 +154,66 @@ purposes report the minimum number of deadlines forcing two edits,
 minimal waivers, and exact assignment counts among supported reports.
 Do not combine experiments into independent projects or claim that a
 data-dependent choice would retain the nominal error control.
+
+## What the archived panels permit
+
+The [audit](../scripts/structure_study.py) loads all 4,538 episodes,
+including controls and secondary groups. Where there is a proposal,
+it checks the frozen endpoint using both algorithms. It compares the
+hindsight calculation with independent integer comparisons at all
+deadline sets at the original settings, five points and the endpoint
+and adjacent grid point when applicable. The tests also enumerate all
+4,900 pairs of four-row vote multisets at two deadlines and exercise
+invalid outputs. The table gives the main strata. The ceiling holds
+the pilot nominee fixed and omits independent assessment.
+
+|Series|Episodes|Pairs proposed|Incompatible pilots|Anchors passed|Ceiling for complete|Actually confirmed|Also supported|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|121|2|190|167|159|156|
+|Repeat|336|131|2|212|188|183|179|
+|One call|336|124|0|186|157|155|152|
+|Linked|288|27|0|20|20|20|19|
+|Chinook|512|11|1|8|8|8|7|
+|Sakila|960|51|3|41|40|39|37|
+|DuckDB|56|15|0|7|3|2|2|
+|Polars triples|455|115|0|1|0|0|0|
+
+An incompatible pilot uses the same singleton on multiple maximal
+sets and cannot confirm the whole policy. Of eight such pilots
+in these rows, only one reached its anchor. It occurred on the repeat,
+and another mapping could meet the confirmation votes. This shortcut
+alone has little effect here. On discovery, 23 of 190 anchors had
+no complete assignment even in hindsight. Eight more allowed an
+assignment but the pilot did not choose it. On the Polars triples,
+selecting better exceptions within the same proposals could not rescue
+the zero complete returns.
+
+For supported complete reports with an initial pair, the minimum
+number of deadlines needed to force both edits was as follows.
+
+|Series|Job alone|One deadline|Two together|
+|---|---:|---:|---:|
+|Discovery|11|36|5|
+|Repeat|15|40|10|
+|One call|13|47|1|
+|Chinook|0|1|0|
+|Sakila|0|4|0|
+|DuckDB|2|0|0|
+
+Two together meant two of the eight assignments required the pair
+on these three-routine jobs. Discovery 147 uses both A and C. There
+is also an opposite pattern in repeat 513. Both edits are required
+when **either** A or B is protected. Six of eight assignments need
+the pair. Either deadline forces two edits but a team starting with
+all deadlines would need to waive both to simplify the action.
+The estimand is a choice among executable alternatives. Counting
+the settings says nothing about how often a team would choose them.
+
+[Full summaries](../results/structure/study.json) ·
+[Cases](../results/structure/cases.jsonl.gz) ·
+[Tests](../tests/test_structure.py) · [Checks of the explanation](../tests/test_explain.py)
+
+~~~bash
+python scripts/structure_study.py --out results/structure --verify
+kernsight receipt examples/lab/receipt.json --protect all --explain
+~~~

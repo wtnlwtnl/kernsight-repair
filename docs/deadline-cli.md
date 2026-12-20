@@ -80,3 +80,5 @@ The first command regenerates the evidence and checks the embedded
 page against it. The second checks the browser implementation for
 all 96,048 combinations of release, deadline set, radius and panel.
 It also exercises keyboard selection, export and layout widths.
+
+给带有完整检查结果的命令加上 `--explain`，可以查看使两处回退同时必要的最少时限、可保留单项的放宽方式和每个步骤的影响范围。[两条时限的上界](structure.md)取决于所有组合使用同一批确认请求。只保留原始要求的结果无法支持这样的解释。
