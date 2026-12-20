@@ -25,6 +25,7 @@ MODULES = (
     "local_lab",
     "minimal",
     "necessity",
+    "neutral",
     "order_game",
     "order_range",
     "order_rule",
@@ -112,6 +113,7 @@ def check(src, *, live=False):
                 ("--opposite", "serial"),
                 ("--radius-bp", "serial-range"),
                 ("--radius-bp", "serial-priority"),
+                ("--skip-idle", "serial-priority"),
             ):
                 path = mode[2:] + detector + ".json"
                 first = invoke(
@@ -137,6 +139,10 @@ def check(src, *, live=False):
                 for k in ("status", "suggested_edits", "scope", "decision_executions"):
                     if first[k] != replay[k]:
                         raise ValueError(f"Disagreement for {k}")
+                if mode == "--skip-idle" and (
+                    not first["skip_idle"] or first["signed_alarm"] != replay["signed_alarm"]
+                ):
+                    raise ValueError("Different evidence for the signed signal")
                 if detector == "serial-priority" and not (
                     first["priority_bp"] == replay["priority_bp"] == 500
                 ):

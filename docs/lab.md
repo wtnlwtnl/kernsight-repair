@@ -12,7 +12,7 @@ python -I -S kernsight-lab.zip lab --prune --protect returns --save my-lab.json
 python -I -S kernsight-lab.zip receipt my-lab.json --protect none
 ~~~
 
-这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查八种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
+这三个命令和完整仓库共享同一份本地实验代码。`sample` 仅限独立包使用，`--ordered` 会切换到第二份实测记录，`--serial` 读取第三份。如果只下载了源码，可在根目录用 `python -S -m kernsight lab --prune`。全套研究和绘图仍需相应依赖。更新源文件后，用 `python -I -S scripts/lab_pack.py --out <新文件名> --live` 生成新包并检查九种设置下的实机记录。只核对已分发版本用 `python -I -S scripts/lab_pack.py --verify`。
 
 ## 担心先后顺序影响耗时，或者需要改阈值
 
@@ -33,6 +33,17 @@ python -I -S kernsight-lab.zip receipt offer.json --protect returns --radius-bp 
 ~~~
 
 `--priority-bp` 只允许在开始时填一次。取值为 1 到 2,000 的整数。它可能在原有范围外再支持这一个关键点及更小半径，也可能没有增益。实验后可换查询半径和步骤组合。改变偏好重新分析会破坏保证。阶段计时、阈值和行为检查共同决定是否给出建议。可读[票数依据](priority-proof.md)和[两轮图像结果](priority-results.md)。[可执行示例](../tests/test_serial_lab.py)在同一组受控响应上展示了原本只覆盖 100 个基点、预选后可覆盖 500 个基点、行为失败则不发出建议的三种情况。
+
+## 快慢请求交替时怎样判断变点
+
+在执行前给 `serial`、`serial-range` 或 `serial-priority` 加上 `--skip-idle`。它保留原来的二值检测器，另开一个窗口，区分“旧版反而慢”和“两个版本都不慢”。两个版本的每次调用仍会记入成本。这个选项适用于没有变更时，给定此前全部观测，当前版本压力超限且严格胜过旧版的概率不会超过反向事件的情况。若无法解释这一条件，保留原检测器。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial --skip-idle --save quiet.json
+python -I -S kernsight-lab.zip receipt quiet.json --protect returns --explain
+~~~
+
+`signed_alarm` 里的位置从第一个配对请求起算，不含 16 次基线执行。`informative_crossing` 是第二个窗口首次达到阈值的位置，`released_at` 是真正发出告警的位置。`binary_precedence` 为真表示原检测器优先触发。`ranking_inputs` 是用于定位的两次观测。譬如第 14 次就积累了足够的正证据，但原检测器一直没有触发，程序会等到第 16 次才发出告警，用第 16 次对应的要求确认修复。见[为什么要等](neutral-proof.md)。读取已有记录时不会更换规则。
 
 ## 先查一份保存的记录
 

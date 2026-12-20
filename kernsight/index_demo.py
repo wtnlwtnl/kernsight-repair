@@ -130,6 +130,7 @@ def demo(
     radius_bp=0,
     detector="two",
     priority_bp=None,
+    skip_idle=False,
     opposite=False,
 ):
     """Switch a disposable local binding, validate it, and restore before exit."""
@@ -153,6 +154,7 @@ def demo(
             ordered=ordered,
             detector=detector,
             priority_bp=priority_bp,
+            skip_idle=skip_idle,
             available=lambda: shop.live == NONE,
         )
         edits = experiment.recommend(receipt, goals, radius_bp=radius_bp, opposite=opposite)

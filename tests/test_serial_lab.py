@@ -268,3 +268,83 @@ def test_command_cannot_rechoose_after_confirmation(tmp_path, capsys):
     assert reply["suggested_edits"] == ["a", "b"] and not reply["executed"]
     with pytest.raises(SystemExit):
         local_lab.main(["receipt", str(path), "--priority-bp", "510"])
+
+
+@pytest.mark.parametrize("mode", e.REVERSALS)
+def test_extra_sensor_price_comes_from_actual_stop(mode):
+    def calls():
+        yield from [BASE.durations_ns] * 16
+        for i in range(16):
+            # Seven initial positives, six idles, then the eighth.
+            value = SLOW if i < 7 or i == 13 else BASE
+            yield e.Pair(i, 1, BASE, value)
+        raise AssertionError("Used a call after calendar release")
+
+    expected = {
+        "informative_crossing": 14,
+        "binary_precedence": False,
+        "released_at": 16,
+        "ranking_inputs": [7, 14],
+    }
+    data = e.run(
+        LAYOUT,
+        calls(),
+        measured,
+        lambda _: {"ok": True},
+        seed=966,
+        detector=mode,
+        skip_idle=True,
+        priority_bp=500 if mode == "serial-priority" else None,
+    )
+    assert data["skip_idle"] and data["alarm"]["signed"] == expected
+    assert data["alarm"]["position"] == 32 and data["alarm"]["ranked"][:2] == ["a", "b"]
+    assert data["alarm"]["projection"]["first"] > 0
+    assert data["alarm"]["trigger_ns"] == list(BASE.durations_ns)
+    assert data["pilot"]["votes"] == 12 and data["level"] > 0
+    assert e.replay(json.loads(json.dumps(data))) == data
+    data["alarm"]["signed"]["ranking_inputs"][1] = 16
+    with pytest.raises(ValueError):
+        e.replay(data)
+
+
+def test_idle_flag_and_precedence():
+    for flag in (1, None, "yes"):
+        with pytest.raises(ValueError):
+            trial(skip_idle=flag)
+    for mode in ("two", "paired"):
+        with pytest.raises(ValueError):
+            e.run(
+                LAYOUT,
+                history(0),
+                measured,
+                lambda _: {"ok": True},
+                seed=4099,
+                detector=mode,
+                skip_idle=True,
+            )
+    item = trial(5, skip_idle=True, error=True)
+    assert item["status"] == "monitor_rejected" and e.replay(item) == item
+    unchanged = trial(5, skip_idle=True)
+    assert unchanged["alarm"]["signed"] == {
+        "informative_crossing": 14,
+        "binary_precedence": True,
+        "released_at": 16,
+        "ranking_inputs": [15, 16],
+    }
+    assert unchanged["alarm"]["ranked"] == trial(5)["alarm"]["ranked"]
+    truncated = e.run(
+        LAYOUT,
+        history_without_extra(),
+        measured,
+        lambda _: {"ok": True},
+        detector="serial",
+        skip_idle=True,
+        seed=889,
+    )
+    assert truncated["status"] == "no_alarm" and e.replay(truncated) == truncated
+
+
+def history_without_extra():
+    yield from [BASE.durations_ns] * 16
+    for i in range(14):
+        yield e.Pair(i, 0, SLOW if i < 7 or i == 13 else BASE, BASE)

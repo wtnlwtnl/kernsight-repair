@@ -162,3 +162,12 @@ does not let you select another preference or establish when the
 file was written. An opposite-order assertion is available only
 at radius zero.
 
+
+### 交替出现轻重请求
+
+给任一种 `serial` 模式增加第二个监测窗口时，用 `--skip-idle`。先确认[需要的对称性假设](../../docs/lab.md#快慢请求交替时怎样判断变点)。该开关不会减少每个请求的版本调用数。额外窗口可能更早报警，也可能增加误报。
+
+~~~sh
+python -I -S kernsight-lab.zip lab --detector serial --skip-idle --save quiet.json
+python -I -S kernsight-lab.zip receipt quiet.json --protect all
+~~~

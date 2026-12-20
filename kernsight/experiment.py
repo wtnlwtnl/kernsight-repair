@@ -150,8 +150,8 @@ def _onset(layout, history, *, detector="two"):
     return _rank(layout, prefix, base, reference)
 
 
-def _rank(layout, prefix, base, reference):
-    rows = prefix[-2:]
+def _rank(layout, prefix, base, reference, *, evidence=None):
+    rows = prefix[-2:] if evidence is None else [prefix[WARM + j - 1] for j in evidence]
     needed = [max(0.20 * total, total - 1.50 * reference) for total in map(sum, rows)]
     w = [
         min((values[i] - b) / needed[i] for i in range(2))
@@ -170,7 +170,7 @@ def _rank(layout, prefix, base, reference):
     }
 
 
-def _pairs(layout, history, used, *, allow_gap=False):
+def _pairs(layout, history, used, *, allow_gap=False, skip_idle=False):
     from . import shadow
 
     items = iter(history)
@@ -178,7 +178,11 @@ def _pairs(layout, history, used, *, allow_gap=False):
     ref = shadow.Reference.from_times(prefix)
     witness = []
     consecutive = 0
-    if allow_gap:
+    if skip_idle:
+        from . import neutral
+
+        signed = neutral.Watch()
+    elif allow_gap:
         from .serial import Watch
 
         trigger = Watch()
@@ -207,10 +211,24 @@ def _pairs(layout, history, used, *, allow_gap=False):
         if not all(ok for _, ok in slots):
             return prefix, None, witness, False
         consecutive = consecutive + 1 if vote else 0
-        fired = trigger.add(vote) is not None if allow_gap else consecutive == shadow.RUN
+        signal = None
+        if skip_idle:
+            signal = signed.add(neutral.sign(ref, current, other))
+            fired = signal is not None
+        else:
+            fired = trigger.add(vote) is not None if allow_gap else consecutive == shadow.RUN
         if fired:
             base = tuple(b / 2 for b in ref.twice)
-            _, onset = _rank(layout, prefix, base, fsum(base))
+            _, onset = _rank(
+                layout, prefix, base, fsum(base), evidence=signal.evidence if signal else None
+            )
+            if signal:
+                onset["signed"] = {
+                    "informative_crossing": signal.crossing,
+                    "binary_precedence": signal.binary,
+                    "released_at": signal.position,
+                    "ranking_inputs": list(signal.evidence),
+                }
             return prefix, onset, witness, True
     return prefix, None, witness, True
 
@@ -244,6 +262,7 @@ def run(
     prune: bool = False,
     detector: str = "two",
     priority_bp: int | None = None,
+    skip_idle: bool = False,
     ordered: bool = False,
     available: Callable[[], bool] | None = None,
 ) -> dict:
@@ -265,6 +284,11 @@ def run(
     priority_bp on entry. This preserves the ordinary serial-range
     decision and can widen it. No stream can be restarted to
     extend an error bound.
+
+    For the three serial methods, skip_idle=True also tracks a
+    signed window with the release calendar in docs/neutral.md.
+    This requires the conditional pre-change probability of a live
+    vote to be at most that of the reverse vote. Both calls still count.
     """
     return _conduct(
         layout,
@@ -275,6 +299,7 @@ def run(
         prune=prune,
         detector=detector,
         priority_bp=priority_bp,
+        skip_idle=skip_idle,
         ordered=ordered,
         available=available,
         replay_bits=None,
@@ -291,6 +316,7 @@ def _conduct(
     prune,
     detector,
     priority_bp,
+    skip_idle,
     ordered,
     available,
     replay_bits,
@@ -307,6 +333,8 @@ def _conduct(
     elif priority_bp is not None:
         raise ValueError("A priority requires detector serial-priority")
     flip = detector in REVERSALS
+    if type(skip_idle) is not bool or skip_idle and not flip:
+        raise ValueError("Only serial detectors support skip_idle")
     if flip:
         from . import order_rule, serial
 
@@ -317,7 +345,9 @@ def _conduct(
     if detector in PAIRED:
         if ordered:
             raise ValueError("Paired monitoring uses the coupled confirmation rule")
-        prefix, onset, pairs, valid_prefix = _pairs(layout, history, used, allow_gap=flip)
+        prefix, onset, pairs, valid_prefix = _pairs(
+            layout, history, used, allow_gap=flip, skip_idle=skip_idle
+        )
     else:
         prefix, onset = _onset(layout, history, detector=detector)
     request_rng = random.Random(f"{schema}/input/{seed}")
@@ -338,6 +368,8 @@ def _conduct(
     }
     if detector != "two":
         result["detector"] = detector
+    if skip_idle:
+        result["skip_idle"] = True
     if preference:
         result["priority_bp"] = preference.radius_bp
     if flip:
@@ -576,6 +608,7 @@ def replay(receipt):
             prune=receipt["prune"],
             detector=receipt.get("detector", "two"),
             priority_bp=receipt.get("priority_bp"),
+            skip_idle=receipt.get("skip_idle", False),
             ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
             replay_bits=iter(receipt.get("order_bits", [])),
