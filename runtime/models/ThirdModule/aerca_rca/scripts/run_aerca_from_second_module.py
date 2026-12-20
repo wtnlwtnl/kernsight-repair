@@ -5,6 +5,7 @@ import io
 import json
 import math
 import platform
+import sys
 import time
 import traceback
 from pathlib import Path
@@ -15,6 +16,12 @@ import pandas as pd
 
 MODULE_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[4]
+MODELS_ROOT = REPO_ROOT / "models"
+if str(MODELS_ROOT) not in sys.path:
+    sys.path.insert(0, str(MODELS_ROOT))
+
+from kernsight_rca.windows import finite_frames, ordered_times, select_windows  # noqa: E402
+
 SECOND_MODULE_ROOT = REPO_ROOT / "models" / "SecondModule" / "pyrca_rca"
 
 RCA_INPUTS_DIR = SECOND_MODULE_ROOT / "outputs" / "inputs" / "event_oracle_round2"
@@ -331,7 +338,11 @@ def _normal_scale(normal_df):
     return median, scale
 
 
-def _fill_with_normal_stats(normal_df, abnormal_df):
+def _fill_with_normal_stats(normal_df, abnormal_df, *, reference=False):
+    if not reference:
+        frames = finite_frames(normal_df, abnormal_df)
+        if frames is not None:
+            return frames
     normal_df = _clean_numeric(normal_df)
     abnormal_df = _clean_numeric(abnormal_df)
     keep = []
@@ -477,7 +488,7 @@ def _guarded_rank_metrics(row, scores, ranked, pyrca_scores, args):
     return ranked_metrics, ranked_scores, f"aerca_guarded_top{protected_count}"
 
 
-def _rank_event(row, metrics_by_node, available_features, args):
+def _rank_event(row, metrics_by_node, available_features, args, *, times=None, reference=False):
     event_id = str(row.event_id)
     node_id = str(row.node_id)
     start_time = float(row.start_time)
@@ -494,17 +505,17 @@ def _rank_event(row, metrics_by_node, available_features, args):
     node_metrics = metrics_by_node.get(node_id)
     if node_metrics is None or node_metrics.empty:
         return {"status": "skipped", "reason": "no_metric_rows_for_node", "scores": [], "time_steps": []}
-    normal = node_metrics[(node_metrics["t_window"] < start_time) & (node_metrics["t_window"] >= start_time - args.normal_before_seconds)]
-    if len(normal) < args.min_normal_points:
-        normal = node_metrics[node_metrics["t_window"] < start_time].tail(args.min_normal_points * 3)
-    abnormal = node_metrics[(node_metrics["t_window"] >= start_time) & (node_metrics["t_window"] <= end_time)]
+    normal, abnormal = select_windows(
+        node_metrics, start_time, end_time, args.normal_before_seconds,
+        args.min_normal_points, None if reference else times,
+    )
 
     if len(normal) < args.min_normal_points:
         return {"status": "skipped", "reason": "insufficient_normal_window", "scores": [], "time_steps": []}
     if len(abnormal) < args.min_abnormal_points:
         return {"status": "skipped", "reason": "insufficient_abnormal_window", "scores": [], "time_steps": []}
 
-    normal_df, abnormal_df = _fill_with_normal_stats(normal[candidates], abnormal[candidates])
+    normal_df, abnormal_df = _fill_with_normal_stats(normal[candidates], abnormal[candidates], reference=reference)
     features = list(normal_df.columns)
     if not features:
         return {"status": "skipped", "reason": "no_valid_numeric_features_after_cleaning", "scores": [], "time_steps": []}
@@ -820,6 +831,7 @@ def main():
     )
     metrics_df = _read_metrics_subset(selected, candidate_columns, args.normal_before_seconds, args.chunksize)
     metrics_by_node = _build_node_metric_index(metrics_df)
+    time_index = {node: ordered_times(group) for node, group in metrics_by_node.items()}
 
     score_rows = []
     time_step_rows = []
@@ -828,7 +840,9 @@ def main():
     for idx, row in enumerate(selected.itertuples(index=False), start=1):
         if args.progress_every and (idx == 1 or idx % args.progress_every == 0 or idx == len(selected)):
             print(f"[AERCA] ranking {idx}/{len(selected)} events", flush=True)
-        result = _rank_event(row, metrics_by_node, available_features, args)
+        result = _rank_event(
+            row, metrics_by_node, available_features, args, times=time_index.get(str(row.node_id))
+        )
         if result["status"] == "ok":
             final_top = result["ranked_metrics"]
             final_scores = result["ranked_scores"]

@@ -23,6 +23,8 @@ if str(MODELS_ROOT) not in sys.path:
 
 from kernsight_rca.dataset_registry import get_dataset_spec  # noqa: E402
 
+from kernsight_rca.windows import finite_frames, finite_matrix, ordered_times, select_windows  # noqa: E402
+
 PYRCA_SRC = REPO_ROOT / "models" / "PyRCA-repro" / "official" / "PyRCA"
 if PYRCA_SRC.exists():
     sys.path.insert(0, str(PYRCA_SRC))
@@ -342,6 +344,57 @@ def _onset_scores(normal, abnormal, metrics, z_threshold):
     return scores
 
 
+def _event_signals(normal, abnormal, metrics, z_threshold, *, reference=False):
+    """Compute location and scale once for all three signal families."""
+    def original():
+        return (
+            _robust_deviation_scores(normal, abnormal, metrics),
+            _robust_deviation_scores(normal, abnormal, metrics, directional=True),
+            _onset_scores(normal, abnormal, metrics, z_threshold),
+        )
+
+    if reference or not metrics or len(normal) < 2 or abnormal.empty:
+        return original()
+    if any(m not in normal or m not in abnormal for m in metrics):
+        return original()
+    if "t_window" in abnormal:
+        times = ordered_times(abnormal)
+        if times is None or (times[1:] == times[:-1]).any():
+            # pandas sort_values may permute samples with the same timestamp.
+            return original()
+    x, y = finite_matrix(normal[metrics]), finite_matrix(abnormal[metrics])
+    if x is None or y is None:
+        return original()
+
+    centre = np.median(x, axis=0)
+    shifted = np.median(y, axis=0)
+    scales = 1.4826 * np.median(np.abs(x - centre), axis=0)
+    plain, directional, onset = {}, {}, {}
+    for i, metric in enumerate(metrics):
+        med = float(centre[i])
+        scale = float(scales[i])
+        if not np.isfinite(scale) or scale < 1e-9:
+            scale = float(normal[metric].std(ddof=0))
+        if not np.isfinite(scale) or scale < 1e-9:
+            scale = max(abs(med), 1.0)
+        delta = (float(shifted[i]) - med) / scale
+        direction = ROOT_DIRECTIONS.get(_canonical_metric(metric))
+        plain[metric] = abs(delta)
+        directional[metric] = abs(delta) if direction is None else max(0.0, direction * delta)
+
+        z = (y[:, i].astype(float, copy=False) - med) / scale
+        support = np.abs(z) if direction is None else direction * z
+        active = np.flatnonzero(support >= float(z_threshold))
+        if not len(active):
+            onset[metric] = 0.0
+            continue
+        early = 1.0 - int(active[0]) / len(support)
+        strength = min(float(np.nanmax(support[active])) / max(float(z_threshold), 1e-12), 2.0) / 2.0
+        onset[metric] = float(0.7 * early + 0.3 * strength)
+    return plain, directional, onset
+
+
+
 def _normalize_score_map(scores, metrics):
     values = {}
     for metric in metrics:
@@ -429,7 +482,11 @@ def _rerank_top_metrics(
     return top_metrics, {metric: float(final_scores.get(metric, 0.0)) for metric in top_metrics}
 
 
-def _clean_feature_frames(normal_df, abnormal_df):
+def _clean_feature_frames(normal_df, abnormal_df, *, reference=False):
+    if not reference:
+        frames = finite_frames(normal_df, abnormal_df)
+        if frames is not None:
+            return frames
     normal_df = normal_df.replace([np.inf, -np.inf], np.nan).apply(pd.to_numeric, errors="coerce")
     abnormal_df = abnormal_df.replace([np.inf, -np.inf], np.nan).apply(pd.to_numeric, errors="coerce")
     keep = []
@@ -461,7 +518,7 @@ def _build_graph(features, event_edges, use_domain_graph):
     return graph
 
 
-def _rank_metrics_for_event(row, metrics_df, event_edges, available_features, args):
+def _rank_metrics_for_event(row, metrics_df, event_edges, available_features, args, *, times=None, reference=False):
     event_id = str(row.event_id)
     node_id = str(row.node_id)
     start_time = float(row.start_time)
@@ -475,11 +532,13 @@ def _rank_metrics_for_event(row, metrics_df, event_edges, available_features, ar
         candidates = [m for m in upstream_candidates if m in ROOT_CAUSE_METRIC_SET]
         candidates = candidates[: args.candidate_limit]
 
-    node_metrics = metrics_df[metrics_df["node_id"].astype(str) == node_id].copy()
-    normal = node_metrics[(node_metrics["t_window"] < start_time) & (node_metrics["t_window"] >= start_time - args.normal_before_seconds)]
-    if len(normal) < args.min_normal_points:
-        normal = node_metrics[node_metrics["t_window"] < start_time].tail(args.min_normal_points * 3)
-    abnormal = node_metrics[(node_metrics["t_window"] >= start_time) & (node_metrics["t_window"] <= end_time)]
+    node_metrics = metrics_df
+    if reference or times is None:
+        node_metrics = metrics_df[metrics_df["node_id"].astype(str) == node_id].copy()
+    normal, abnormal = select_windows(
+        node_metrics, start_time, end_time, args.normal_before_seconds,
+        args.min_normal_points, None if reference else times,
+    )
 
     initial_true_root_in_candidates = _canonical_metric(row.root_metric) in candidates
     if len(normal) < args.min_normal_points:
@@ -493,9 +552,9 @@ def _rank_metrics_for_event(row, metrics_df, event_edges, available_features, ar
     if args.candidate_policy == "root_plus_deviation" or args.rerank_policy != "none":
         root_features = [m for m in ROOT_CAUSE_METRICS if m in available_features and m in metrics_df.columns]
         deviation_features = root_features if args.candidate_policy == "root_plus_deviation" else candidates
-        deviation_scores = _robust_deviation_scores(normal, abnormal, deviation_features)
-        directional_deviation_scores = _robust_deviation_scores(normal, abnormal, deviation_features, directional=True)
-        onset_scores = _onset_scores(normal, abnormal, deviation_features, args.onset_z_threshold)
+        deviation_scores, directional_deviation_scores, onset_scores = _event_signals(
+            normal, abnormal, deviation_features, args.onset_z_threshold, reference=reference
+        )
 
     if args.candidate_policy == "root_plus_deviation":
         for metric in sorted(root_features, key=lambda item: deviation_scores.get(item, -1.0), reverse=True):
@@ -522,7 +581,7 @@ def _rank_metrics_for_event(row, metrics_df, event_edges, available_features, ar
             "hgb_candidate_scores": hgb_candidate_scores,
         }
 
-    normal_df, abnormal_df = _clean_feature_frames(normal[candidates], abnormal[candidates])
+    normal_df, abnormal_df = _clean_feature_frames(normal[candidates], abnormal[candidates], reference=reference)
     features = list(normal_df.columns)
     if len(features) < 1:
         return {
@@ -700,11 +759,14 @@ def main():
     # Keep row order and the same per-event filters, but avoid scanning the full split
     # once per candidate. The no-data case is handled by the existing skip logic.
     by_node = {str(node): group for node, group in metrics_df.groupby("node_id", sort=False)}
+    time_index = {node: ordered_times(group) for node, group in by_node.items()}
     empty = metrics_df.iloc[:0]
     rows = []
     for event in selected.itertuples(index=False):
         subset = by_node.get(str(event.node_id), empty)
-        result = _rank_metrics_for_event(event, subset, graph_edges, available_features, args)
+        result = _rank_metrics_for_event(
+            event, subset, graph_edges, available_features, args, times=time_index.get(str(event.node_id))
+        )
         top_metrics = result["top_metrics"]
         rank = _rank_of_true(event.root_metric, top_metrics)
         rows.append(
