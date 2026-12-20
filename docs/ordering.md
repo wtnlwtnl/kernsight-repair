@@ -86,3 +86,76 @@ choices themselves are nested or not, since the **cumulative lists**
 are. Ranking on fresh data, switching between these comparators after
 seeing measurements or extrapolating across absent choices invalidates
 the argument.
+
+## Answers supported / without assessment support
+
+| Series | Original | Ordered | Numeric | Score first | Holm | Known separately |
+|---|---:|---:|---:|---:|---:|---:|
+| Discovery | 1,288 / 15 | 1,442 / 19 | 1,401 / 17 | 1,504 / 20 | 1,458 / 10 | 1,634 / 22 |
+| Repeat | 1,477 / 16 | 1,613 / 16 | 1,557 / 16 | 1,698 / 16 | 1,658 / 2 | 1,818 / 26 |
+| One call | 1,261 / 10 | 1,395 / 10 | 1,337 / 10 | 1,450 / 10 | 1,394 / 8 | 1,538 / 22 |
+| Sakila | 2,474 / 24 | 6,754 / 146 | 6,486 / 154 | 7,754 / 192 | 7,366 / 74 | 10,106 / 356 |
+| DuckDB | 20 / 1 | 46 / 3 | 34 / 5 | 64 / 0 | 47 / 2 | 78 / 11 |
+| Linked images | 525 / 8 | 568 / 8 | 567 / 8 | 568 / 8 | 566 / 8 | 588 / 10 |
+| Separate images | 474 / 4 | 517 / 4 | 512 / 4 | 536 / 4 | 538 / 0 | 562 / 4 |
+
+A single row of the Discovery series has eight choices. There are
+336 rows. The first column includes the retained all-stage choice
+on partial trials. The last treats each query as the only one the
+owner registered. Read across a series only. Every ordered comparison
+uses a single budget per deployment, evaluating all relevant columns
+of one matched panel. The counts of assignments are not counts of
+independent observations or of successful releases.
+
+## What accounts for the change?
+
+| Series | Supported gains on same nomination | Supported from fallback | Calls before → after | Reports with all offered answers supported / reports | Fully supported complete reports, ordered / Holm |
+|---|---:|---:|---:|---:|---:|
+| Discovery | 92 | 62 | 18,214 → 19,254 | 203 / 209 | 156 / 138 |
+| Repeat | 88 | 48 | 19,912 → 20,692 | 222 / 226 | 179 / 161 |
+| One call | 84 | 50 | 18,538 → 19,578 | 197 / 200 | 152 / 136 |
+| Sakila | 63 | 4,217 | 24,529 → 51,881 | 472 / 491 | 37 / 26 |
+| DuckDB | 12 | 14 | 1,965 → 3,161 | 10 / 13 | 2 / 1 |
+| Linked images | 1 | 42 | 6,148 → 6,876 | 80 / 82 | 64 / 60 |
+| Separate images | 7 | 36 | 6,210 → 6,730 | 73 / 74 | 58 / 55 |
+
+Every primary ordered list retains all original reports and all
+anchors. This follows from placing the anchor first, and from testing
+a conjunction of exactly the same conditions for complete coverage.
+Across Discovery, changing only the order to numeric would lose 49
+and gain eight compared with Ordered, including the fallback cases.
+The effect of the new order over numeric is modest in linked images.
+The 526 additional job-first nominations in Sakila cost 27,352 more
+executions and account for 4,217 of the 4,280 added supported answers.
+First ask whether those job-only opportunities are worth testing.
+
+The primary ordering does not maximize the number of answers.
+Score-first gains 68 supported choices and loses six against Ordered
+on Discovery. It loses six supported all-stage decisions. Holm gives
+more supported individual answers there and fewer unsupported ones,
+but fewer complete decisions. This is a trade-off between the
+questions the maintainer wants answered. No user frequencies were
+measured. The comparison also presumes that extracting different
+schedules from a dense experiment preserves response values. The
+[order experiments](grouping.md) show why real execution can differ.
+
+## Use and verification
+
+~~~sh
+kernsight lab --ordered --protect returns --save runs/ordered.json
+kernsight receipt runs/ordered.json --protect none
+python scripts/ordering_study.py --out results/ordering --verify
+~~~
+
+The [algorithm](../kernsight/ordering.py) freezes the sequence before
+seeing fresh observations. [The live runner](../kernsight/experiment.py)
+records the nominated groups, fresh order and checks, and applies
+vetoes before displaying the surviving sets. A partial report cannot
+be extrapolated. A job-first result can have no all-stage statement.
+Earlier sparse receipts retain their previous meaning.
+
+[Archived decisions](../results/ordering) use the same signed action
+masks as the waiver comparison. The scripts recompute all pilot
+scores by checking the integer inequalities at the reported score
+and the next grid point, recompute confirmation with an independent
+reference, and compare against the [previous archive](../results/waivers).

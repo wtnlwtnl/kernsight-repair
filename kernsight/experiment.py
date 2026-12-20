@@ -14,9 +14,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import deadline_trial, deadlines, inspection, jobs, minimal, pilot
+from . import deadline_trial, deadlines, inspection, jobs, minimal, ordering, pilot
 
 VERSION = "named-rollbacks-1"
+ORDERED_VERSION = "named-rollbacks-ordered-1"
 Edits = frozenset[str]
 
 
@@ -122,6 +123,7 @@ def run(
     *,
     seed: int,
     prune: bool = False,
+    ordered: bool = False,
     available: Callable[[], bool] | None = None,
 ) -> dict:
     """Run the specified bindings in random order. No installation is performed.
@@ -132,12 +134,15 @@ def run(
     """
     if type(seed) is not int or seed < 0 or type(prune) is not bool:
         raise ValueError("Use a nonnegative seed and an explicit pruning flag")
+    if type(ordered) is not bool or ordered and (prune or len(layout.stages) > 8):
+        raise ValueError("Ordered answers require at most eight stages and no pruning")
+    schema = ORDERED_VERSION if ordered else VERSION
     prefix, onset = _onset(layout, history)
-    request_rng = random.Random(f"{VERSION}/input/{seed}")
-    order_rng = random.Random(f"{VERSION}/order/{seed}")
+    request_rng = random.Random(f"{schema}/input/{seed}")
+    order_rng = random.Random(f"{schema}/order/{seed}")
     used = set()
     result = {
-        "schema": VERSION,
+        "schema": schema,
         "stages": list(layout.stages),
         "sites": [[name, list(group)] for name, group in layout.sites],
         "seed": seed,
@@ -185,7 +190,12 @@ def run(
     rank = tuple(onset["order"])
     target = minimal.Target(tuple(onset["limits_ns"]), rank[:2])
     probe = [block((0, *pilot.family(rank))) for _ in range(pilot.PILOT)]
-    plan = deadlines.plan(probe, target, rank)
+    if ordered:
+        sequence = ordering.freeze(probe, target, rank)
+        plan = sequence.base if sequence else None
+    else:
+        sequence = None
+        plan = deadlines.plan(probe, target, rank)
     if plan is None:
         return {**result, "status": "no_nominee"}
     result["pilot"] = {
@@ -197,7 +207,18 @@ def run(
         "requests": plan.design.n,
         "maximum_executions": plan.cost,
     }
-    if prune:
+    if sequence:
+        result["sequence"] = {
+            "job_only_fallback": sequence.fallback,
+            "pilot_groups": [[layout.deadlines(j) for j in group] for group in sequence.groups()],
+            "covered": [],
+        }
+        rows = [block(plan.arms) for _ in range(plan.design.n)]
+        preliminary = sequence.confirm(rows, dict.fromkeys(plan.arms, True))
+        if not preliminary.covered:
+            return {**result, "status": "insufficient_evidence"}
+        needed = {plan.rule.lookup(j) for j in preliminary.covered}
+    elif prune:
         test = deadline_trial.Trial(plan)
         while test.needed:
             test.add(block(test.needed))
@@ -205,11 +226,12 @@ def run(
     else:
         rows = [block(plan.arms) for _ in range(plan.design.n)]
         level = plan.confirm(rows, dict.fromkeys(plan.arms, True)).level
-    if level < 0:
-        return {**result, "status": "insufficient_evidence"}
+    if not sequence:
+        if level < 0:
+            return {**result, "status": "insufficient_evidence"}
+        needed = plan.rule.outputs if level > 0 else {plan.rule.default}
     expected = None
     guard = {}
-    needed = plan.rule.outputs if level > 0 else {plan.rule.default}
     for a in [0, *sorted(needed)]:
         edits = layout.names(a)
         checks = dict(validate(frozenset(edits)))
@@ -224,6 +246,28 @@ def run(
         if a == 0 and not guard[a]:
             raise ValueError("A control behavior check failed")
         result["checks"].append([edits, checks])
+    if sequence:
+        # A veto can only shorten the accepted prefix. No extra action
+        # can first become eligible upon failing an independent check.
+        decision = sequence.confirm(rows, dict.fromkeys(plan.arms, False) | guard)
+        if not decision.covered:
+            return {**result, "status": "behavior_rejected"}
+        masks = [layout.deadlines(j) for j in sorted(decision.covered)]
+        result["sequence"]["covered"] = masks
+        # "level" describes the all-stage and complete chain, which may
+        # be unavailable when only a job-first fallback survived.
+        result["level"] = (
+            1 + decision.radius_bp
+            if decision.complete
+            else 0
+            if plan.rule.all in decision.covered
+            else -1
+        )
+        result["scope"] = inspection.box(max(0, result["level"]))
+        result["scope"]["covered_choices"] = len(masks)
+        result["scope"]["includes_all_stages"] = plan.rule.all in decision.covered
+        result["scope"]["total_choices"] = plan.rule.all + 1
+        return {**result, "status": "complete" if decision.complete else "partial"}
     result["timing_level"] = level
     if not guard[plan.rule.default]:
         return {**result, "status": "behavior_rejected"}
@@ -234,7 +278,7 @@ def run(
 
 def replay(receipt):
     """Reconstruct the decision from observed calls. Does not attest to data provenance."""
-    if not isinstance(receipt, dict) or receipt.get("schema") != VERSION:
+    if not isinstance(receipt, dict) or receipt.get("schema") not in (VERSION, ORDERED_VERSION):
         raise ValueError("Expected a named experiment receipt")
     try:
         layout = Layout(tuple(receipt["stages"]), tuple((k, tuple(v)) for k, v in receipt["sites"]))
@@ -260,6 +304,7 @@ def replay(receipt):
             validate,
             seed=receipt["seed"],
             prune=receipt["prune"],
+            ordered=receipt["schema"] == ORDERED_VERSION,
             available=lambda: receipt["available"],
         )
 
@@ -282,7 +327,13 @@ def recommend(receipt, protected: Iterable[str], *, radius_bp=0):
     if (goals and not _names(goals)) or not set(goals) <= set(data["stages"]):
         raise ValueError("Unknown or repeated deadline")
     level = data["level"]
-    if (
+    if data["schema"] == ORDERED_VERSION:
+        covered = data.get("sequence", {}).get("covered", [])
+        if not any(set(labels) == set(goals) for labels in covered):
+            return None
+        if radius_bp and level <= radius_bp:
+            return None
+    elif (
         level < 0
         or level == 0
         and (radius_bp or len(goals) != len(data["stages"]))

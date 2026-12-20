@@ -383,6 +383,7 @@ def main():
         ("imaging_study", "--out", root / "imaging", "--verify"),
         ("question_study", "--root", root, "--out", root / "questions", "--verify"),
         ("waiver_study", "--root", root, "--out", root / "waivers", "--verify"),
+        ("ordering_study", "--root", root, "--out", root / "ordering", "--verify"),
         ("physical_study", "--out", root / "physical", "--imaging", root / "imaging", "--verify"),
         (
             "interleave_study",

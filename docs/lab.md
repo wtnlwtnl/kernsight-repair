@@ -78,3 +78,21 @@ kernsight receipt examples/lab/receipt.json --protect tax --explain
 - `adding_stage` 给出在其他要求不变时，增加该要求会改变建议、会迫使使用两个改动的组合数。每个阶段有八条这样的边。这些是组合计数，没有估计用户选择概率。
 - 主方案以外的改动不在判断范围内。只通过原始目标、额外检查失败、超出确认范围等情形不给跨组合解释。工具不自动降低要求。
 - [证明与审计](structure.md)解释为什么用 10/13 或 12/16 票确认后，至多两个阶段就能解释一组已确定的双项选择。试跑和独立评估的票数不同，不能把这个结论直接套过去。
+
+## 如果只能回答部分要求
+
+用同一个示例试验[分步确认](ordering.md)。新模式使用完整确认表，不能和 `--prune` 一起开启。
+
+~~~bash
+kernsight receipt examples/lab/ordered.json --protect none
+kernsight receipt examples/lab/ordered.json --protect returns
+kernsight lab --ordered --protect returns --save runs/my-ordered.json
+~~~
+
+[保存的实测记录](../examples/lab/ordered.json)里，第一条建议只加订单索引，第二条同时建议加退货索引。两条命令都不执行查询。第三条会在本机重新计时，结果可能变化。
+
+程序先按所有时限试选方案。如果连试跑都没有候选，才在同一批试跑上检查只保留总目标的可行性。它在新输入到来前固定下一步检查哪些要求，遇到没有通过的一组就停。已经开始正式确认的试验不会退回去换候选。额外行为检查也只能撤回建议。
+
+`partial` 表示仅有部分选择通过。结果中的 `covered_stage_sets` 是可以提问的全部集合，里面的空列表代表只要求总目标。若 `includes_all_stages` 为假，不能把方案推广到全阶段。还没有通过完整确认时，不能声称允许数值变化。证据不足会返回空建议。这个模式最多接受八个阶段。
+
+`--ordered` 要在新实验开始前决定。旧记录维持原来的含义。不要对同一批正式测量尝试多种排序再挑结果最好的一种。用新的 API 时，传入 `ex.run(..., ordered=True)`，回放接口不变。

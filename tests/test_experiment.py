@@ -248,3 +248,62 @@ def test_reassignment_can_withdraw_a_named_recommendation(tmp_path, capsys):
     preserved = pairing.receipt(full, [], groups=["short", "long"] * 8)
     assert preserved["suggested_edits"] == ["a"]
     assert preserved["pairing"]["counterexample"] is None
+
+
+def test_ordered_fallback_and_replay(tmp_path, capsys):
+    from kernsight import explain, pairing, questions
+
+    def unresolved(_ticket, edits):
+        return e.Measurement((10 if "a" in edits else 180, 10, 56, 10), True)
+
+    output = e.run(LAYOUT, TRACE, unresolved, valid, seed=78, ordered=True)
+    assert output["status"] == "partial" and output["sequence"]["job_only_fallback"]
+    assert output["level"] == -1 and len(output["sequence"]["covered"]) == 8
+    assert e.recommend(output, ["read", "sort", "merge"]) == ("a",)
+    assert e.recommend(output, ["filter"]) is None
+    assert e.recommend(output, [], radius_bp=1) is None
+    assert explain.receipt(output, []) is None
+    assert questions.review(output)["status"] == "outside_complete_report"
+    with pytest.raises(ValueError, match="not defined"):
+        pairing.receipt(output, [])
+    saved = tmp_path / "order.json"
+    saved.write_text(json.dumps(output))
+    cli.main(["receipt", str(saved), "--protect", "read"])
+    verdict = json.loads(capsys.readouterr().out)
+    assert verdict["suggested_edits"] == ["a"] and not verdict["executed"]
+    assert verdict["job_only_fallback"] and len(verdict["covered_stage_sets"]) == 8
+    output["sequence"]["covered"].append(["filter"])
+    with pytest.raises(ValueError):
+        e.replay(output)
+
+
+def test_ordered_checks_are_monotone():
+    good = e.run(LAYOUT, TRACE, measure, valid, seed=451, ordered=True)
+    assert good["status"] == "complete"
+    assert e.recommend(good, []) == ("a",)
+    assert e.recommend(good, ["filter"]) == ("a", "b")
+    assert len(good["sequence"]["covered"]) == 16
+
+    def veto(edits):
+        return {"witness": edits != {"a"}}
+
+    partial = e.run(LAYOUT, TRACE, measure, veto, seed=451, ordered=True)
+    assert partial["status"] == "partial"
+    assert e.recommend(partial, []) is None
+    assert e.recommend(partial, LAYOUT.stages) == ("a", "b")
+    blocked = e.run(LAYOUT, TRACE, measure, lambda edits: {"x": not edits}, seed=451, ordered=True)
+    assert blocked["status"] == "behavior_rejected"
+    assert not blocked["sequence"]["covered"] and e.recommend(blocked, []) is None
+    with pytest.raises(ValueError, match="no pruning"):
+        e.run(LAYOUT, TRACE, measure, valid, seed=4, ordered=True, prune=True)
+    assert e.recommend(e.run(LAYOUT, [], measure, valid, seed=2, ordered=True), []) is None
+
+
+def test_archived_ordered_example():
+    from pathlib import Path
+
+    data = json.loads((Path(__file__).parents[1] / "examples/lab/ordered.json").read_text())
+    assert data["schema"] == e.ORDERED_VERSION
+    assert e.recommend(data, []) == ("order_index",)
+    assert e.recommend(data, ["returns"]) == ("order_index", "return_index")
+    assert len(data["sequence"]["covered"]) == 16

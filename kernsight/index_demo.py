@@ -112,7 +112,7 @@ class Shop:
             yield result.durations_ns
 
 
-def demo(*, seed=4409, goals=STAGES, prune=False, radius_bp=0):
+def demo(*, seed=4409, goals=STAGES, prune=False, ordered=False, radius_bp=0):
     """Switch a disposable local binding, validate it, and restore before exit."""
     with ExitStack() as stack:
         shop = Shop(stack)
@@ -123,6 +123,7 @@ def demo(*, seed=4409, goals=STAGES, prune=False, radius_bp=0):
             shop.checks,
             seed=seed,
             prune=prune,
+            ordered=ordered,
             available=lambda: shop.live == NONE,
         )
         edits = experiment.recommend(receipt, goals, radius_bp=radius_bp)

@@ -179,7 +179,13 @@ def main(argv=None):
     p.add_argument("--case", choices=("all", "single", "double", "audit", "volume"), default="all")
     p = commands.add_parser("lab", help="try a conditional repair on disposable SQLite snapshots")
     p.add_argument("--seed", type=int, default=4409)
-    p.add_argument("--prune", action="store_true", help="Skip settled comparisons")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--prune", action="store_true", help="Skip settled comparisons")
+    mode.add_argument(
+        "--ordered",
+        action="store_true",
+        help="Keep partial answers in a fixed pilot order on a dense schedule",
+    )
     p.add_argument("--save", type=Path, help="Save a new, replayable JSON receipt")
     replay = commands.add_parser(
         "receipt", help="Check a saved experiment without executing any workload"
@@ -242,7 +248,11 @@ def main(argv=None):
                 if args.save and args.save.exists():
                     raise ValueError("Save into a new file")
                 data, summary = index_demo.demo(
-                    seed=args.seed, goals=goals, prune=args.prune, radius_bp=args.radius_bp
+                    seed=args.seed,
+                    goals=goals,
+                    prune=args.prune,
+                    ordered=args.ordered,
+                    radius_bp=args.radius_bp,
                 )
                 if args.save:
                     args.save.parent.mkdir(exist_ok=True, parents=True)
@@ -269,6 +279,9 @@ def main(argv=None):
                     "replayed": True,
                     "executed": False,
                 }
+            if data.get("sequence"):
+                summary["job_only_fallback"] = data["sequence"]["job_only_fallback"]
+                summary["covered_stage_sets"] = data["sequence"]["covered"]
             if args.explain:
                 from . import explain
 
