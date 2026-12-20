@@ -54,6 +54,9 @@ python scripts/priority_study.py --cohort serial-images --out results/priority -
 - [S70](serial-packages.md)从 3,368 次进程运行分别复算提速、总时间、测试收集和执行时限。仅复核时无需安装历史软件包。
 - [S71](immediate.md)独立复核立即告警的 4,096 组参数中哪些满足这一组上界条件。
 
+- [S72](neutral-images.md)复核两种任务流的 360 个设置。离线核对无需原图，重新计时才需要 BSDS500 和 DIV2K。
+- [S73 至 S74](batch.md)依次复算每个配置的整数计数、每组 20 万次模拟、带截断误差界的递推和 5 组实测的批量结果。检查全部四条命令无需重新运行被测软件。
+
 ## 原版基线和 AMTrace
 
 完整五模块需要单独的兼容依赖。PyRCA 这里只用 HT 分析器。其依赖声明涉及未使用的可选后端，故按实际用到的最小组合安装。建议在独立虚拟环境中操作。

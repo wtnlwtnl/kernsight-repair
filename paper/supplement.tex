@@ -3918,4 +3918,122 @@ panels reuse changes, triples and assessment photos.
 and \path{results/neutral-images/}. The run used 290,749
 physical calls including controls and assessment.}
 
+\pg{How many reports can be wrong in a batch?}
+A guarantee for one release leaves open the fraction of
+reports that are wrong. Fix $M$ slots before measurement,
+including failures and silent cases. Each can issue one
+report. Any false assertion about timing in that report makes
+it wrong. Let $R$ be the number selected and $V$ the number
+wrong. We ask for $\mathbb{E}[V/\max(R,1)]\le0.05$.
+
+\key{One release.} Freeze a pilot and a nested sequence of
+questions before confirmation. Write $X$ for the largest vote
+count on a false level, or zero if none. Require $k>n/2$
+votes. For fresh iid requests use the minimum count over all
+clauses at that level and earlier levels. One false clause at
+the first false level suffices to bound $\Pr(X\ge k)$ by
+the fair binomial tail $T(k)$, conditional on the design.
+Under serial assignment the first false level can vary with
+the draws. Require \emph{joint} success in each vote, over
+all clauses at the level. For $L$ radii S64 gives instead
+\[
+ T(k)=2^{-n}\sum_{h=2k-n}^n
+ \min\left\{\binom nh,L\binom n{h+n-2k}\right\}.
+\]
+This protects strict majorities of the two potential outcomes
+pooled over visited histories. It gives no guarantee on an
+individual order or on the alarm. In the measurements we
+require a timely alarm using the deployment log.
+
+\key{Step-up selection.} Put $T(n+1)=0$. Precompute minimum
+return counts $r(k)\in\{1,\ldots,M,\infty\}$, nonincreasing
+in $k$, with infinity for $k\le n/2$. Require in every design
+\[
+ M\sum_{k>n/2}\frac{T(k)-T(k+1)}{r(k)}\le 0.05.
+\]
+Take the largest $R$ for which at least $R$ slots have an
+offer satisfying $r(k)\le R$. Exactly $R$ qualify, since a
+larger count would itself qualify. Select the highest such
+level per slot. Its wrong-selection indicator divided by
+$\max(R,1)$ is at most $1/r(X)$. This last function is
+nondecreasing in $X$. Summing its increments against the
+tail bounds gives expectation at most $0.05/M$. Add across
+slots with arbitrary dependence.
+
+\key{Allocation.} Start with $\lceil20M T(k)\rceil$ and
+raise the common multiplier at successive integer changes
+until feasible, dropping sizes above $M$. Then spend slack
+to lower required sizes in descending vote count order.
+Starting instead with no offers gives the strongest-first
+alternative. For the harmonic comparator, require
+$R\ge20M T(k)\sum_{j=1}^M1/j$. Bonferroni requires
+$20MT(k)\le1$.
+
+\key{Can the condition be necessary?}
+For $M$ identical singleton tests with independent fair votes
+within each test, let $p_k$ be the binomial mass.
+For finite $r(k)$, with disjoint probabilities $Mp_k/r(k)$,
+choose $r(k)$ slots uniformly to receive k votes. Fill the
+rest from the unassigned masses and uniformly permute the
+positions within each slot. Every selection is wrong. Whenever
+the probabilities sum to at most one, their sum is precisely
+the expected false fraction. This construction allows dependence
+between slots and does not establish sharpness for serial menus.
+
+\source{See \path{docs/batch-proof.md} for the homogeneous sharpness
+construction and calculation of yield. Selection follows
+\href{https://doi.org/10.1111/rssb.12489}{Wang and Ramdas}
+and \href{https://doi.org/10.1214/24-EJS2253}{Xu et al.}
+See also \href{https://doi.org/10.1214/009053605000000084}{Lehmann and Romano, Lemma 3.1}.}
+
+\pg{What does protection across releases cost?}
+Fix all 4,096 sampled contrasts in each ten-operation
+population. Draw three pilot and 13, 16 or 26 confirmation
+requests per slot independently from the ten published
+workloads. Compute the exact law of the proposed rule,
+its truth and the minimum vote count. Draw 200,000 synthetic
+batches per population. Also sum probabilities directly,
+bounding all rounding and omitted tails. The table of
+measurements stays fixed.
+
+\panel{batch-yield}{(a) Counts uses equal operation counts,
+Cost equal reference costs. The suffix counts candidate
+edits. The dashed line marks 5\%. The final column gives
+expected correct returns. (b) All 2,001 radii, including zero.
+Each bar spans 0 to 60 of the 120 settings. Dark or green
+segments show support in both later orders. Orange shows the
+remaining issued reports. The two full-size detectors agree.
+Mix + signs changes only the detection rule in Mix.}
+
+\key{Finite truth.} With two edits and equal counts,
+$1.422/(8.170+1.422)$ gives 14.8\%, whereas averaging the
+fraction gives 14.36\%. Both concern the per-release
+procedure. With batch protection, even 16 perfect votes
+cannot justify a lone report. Filled requires five such
+reports. The probability of any return is
+$7.05\times10^{-11}$, too small to see in the simulation.
+With three edits and equal counts, expected true returns
+were 1.105 for Filled, 0.600 for harmonic, 1.331 for
+Bonferroni and 1.351 for strongest first.
+
+\key{Physical comparison.} Apply S73 after timely alarms
+to the previous serial study and the two repeats of S72.
+Keep all silent cases. On the earlier panel, Filled gave
+43 ranges. Of those, 40 held on BSDS500 and 31 on both
+image collections at their own endpoints. Offering only
+zero gave 44 and 40 supported decisions, respectively.
+The final filling step never changed an image decision.
+Later failures cannot tell us the hidden outcomes in the
+earlier histories. These are exploratory comparisons.
+
+\key{Reading an offer.} At $M=120$ with all radii and 13
+confirmation votes, Filled requires 38 simultaneous returns
+for a 12-vote offer. With 13 successful votes one report suffices.
+These thresholds are fixed before observing the outcomes.
+Choosing the more favorable detector afterward loses the guarantee.
+
+\source{\path{docs/batch.md}, \path{results/batch/} and
+\path{scripts/batch_intervals.py}. Simulations use independent
+slots, while the S73 guarantee permits arbitrary dependence.}
+
 \end{document}

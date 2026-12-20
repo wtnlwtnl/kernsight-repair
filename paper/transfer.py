@@ -1937,6 +1937,99 @@ def fresh_signs(out):
     p.save(out, "fresh-signs")
 
 
+def batch_yield(out):
+    """Different denominators for finite laws and physical later-order checks."""
+    from fractions import Fraction
+
+    p = Plate(513, 192)
+    intervals = read("batch/intervals")["strata"]
+    panels = read("batch/images")
+    p.text(0, 8, "a   Per-release test across 4,096 trials", 9.8, bold=True)
+    p.text(259, 8, "b   Held / issued in 120 image mixtures", 9.8, bold=True)
+    p.line(247, 1, 247, 190, LINE, 0.6)
+    p.text(0, 27, "Mean false fraction (%)", 9, GRAY)
+    p.mid(207, 27, "E[true]", 9, GRAY)
+    x0 = 70
+    for v in range(0, 21, 5):
+        x = x0 + v * 5
+        p.mid(x, 47, v, 8.4, TEAL if v == 5 else GRAY, bold=v == 5)
+        p.line(
+            x,
+            55,
+            x,
+            188,
+            TEAL if v == 5 else LINE,
+            0.85 if v == 5 else 0.55,
+            ls="--" if v == 5 else "-",
+        )
+    for j, (name, label) in enumerate(
+        [
+            ("equal2", "Counts / 2"),
+            ("equal3", "Counts / 3"),
+            ("normalized2", "Cost / 2"),
+            ("normalized3", "Cost / 3"),
+        ]
+    ):
+        y = 70 + 33 * j
+        doc = intervals[name]["point"]["enclosures"]
+
+        def midpt(k, doc=doc):
+            l, h = map(Fraction, doc[k])
+            assert h - l < Fraction(1, 10**14)
+            return float((l + h) / 2)
+
+        val = midpt("false_fraction") * 100
+        x = x0 + val * 5
+        p.text(0, y, label, 8.6, bold=True)
+        p.line(x0, y, x, y, RUST, 1.5)
+        p.dot(x, y, RUST, 5)
+        p.mid(x, y - 9, f"{val:.1f}", 8.7, RUST, bold=True)
+        p.mid(207, y, f"{midpt('true'):.2f}", 9.2, bold=True)
+    p.text(259, 27, "At each selected endpoint on BSDS500", 9, GRAY)
+    for j, (panel, title) in enumerate(
+        [
+            ("previous", "Earlier"),
+            ("full/binary", "Full"),
+            ("mixed_sizes/binary", "Mix"),
+            ("mixed_sizes/revised", "Mix + signs"),
+        ]
+    ):
+        x = 340 + 47 * j
+        p.mid(x, 47, title, 8.25, GRAY, bold=True)
+        for i, (key, label) in enumerate(
+            [
+                ("point", "Per release"),
+                ("bonferroni", "Bonferroni"),
+                ("harmonic", "Harmonic"),
+                ("strongest", "Strongest"),
+                ("filled", "Filled"),
+            ]
+        ):
+            y = 69 + i * 26.8
+            if j == 0:
+                p.text(259, y, label, 8.55, TEAL if key == "filled" else NAVY, bold=key == "filled")
+            d = panels[panel]["2001"][key]["totals"]
+            a, b = d["exact"]["bsds"], d["issued"]
+            p.mid(
+                x, y - 2, f"{a} / {b}", 8.7, TEAL if key == "filled" else NAVY, bold=key == "filled"
+            )
+            p.line(x - 18, y + 7, x + 18, y + 7, LINE, 0.65)
+            p.line(x - 18, y + 7, x - 18 + 36 * b / 60, y + 7, RUST, 2.7)
+            p.line(
+                x - 18,
+                y + 7,
+                x - 18 + 36 * a / 60,
+                y + 7,
+                TEAL if key == "filled" else NAVY,
+                2.7,
+                z=3,
+            )
+    p.line(0, 36, 237, 36, LINE, 0.6)
+    p.line(259, 36, 512, 36, LINE, 0.6)
+    p.line(259, 55, 512, 55, NAVY, 0.7)
+    p.save(out, "batch-yield")
+
+
 def make(out, *, plots=True):
     if plots:
         font()
@@ -1970,6 +2063,7 @@ def make(out, *, plots=True):
         rationale(out)
         package_limits(out)
         fresh_signs(out)
+        batch_yield(out)
 
 
 if __name__ == "__main__":
