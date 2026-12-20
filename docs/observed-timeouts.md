@@ -73,3 +73,28 @@ Preserve positions and content hashes of requests. The partial
 read cannot verify the entire file against its published checksum.
 Keep the reduced projection, coverage and decision records so an
 offline check does not require the original dataset.
+
+## Reproduction
+
+Use the same environment as for [workflow history](workflow-history.md).
+Obtain the original workflow files with `python scripts/workflow_fetch.py`.
+The first command below selects all exact version candidates without
+inspecting workflow contents. The second joins to the recorded edits
+and retrieves the relevant job and step rows. Reuse of a completed
+row group requires the same selection index and file footer. When
+checking a different cohort, use a new cache for both stages.
+
+~~~sh
+python scripts/ghrun_collect.py
+python scripts/ghrun_panel.py --history results/workflow-history
+~~~
+
+The independent offline check reconstructs cohorts from the archived
+edits, checks linked IDs on the reduced records, and recomputes all
+timings, margins and verdicts. It cannot check missingness in the
+original data or prove that the reduced records were complete.
+
+~~~sh
+python scripts/ghrun_panel.py --out results/observed-timeouts --verify
+python -m pytest tests/test_ghrun_panel.py tests/test_workflow_history.py
+~~~

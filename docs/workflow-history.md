@@ -97,3 +97,28 @@ files, workflow triggers, actions, products, machine state and
 external dependencies can change. A timeout can concern hangs.
 The proposed timing targets are softer and evaluated on completed
 rows. This study addresses editability and co-occurrence only.
+
+## Reproduction
+
+Use the research environment. The first two commands recover the
+source files and redo the structural matches. The optional examples
+folder is for local inspection of the eight raw versions only.
+The script checks full archive hashes, checks member contents against
+file names before parsing and never writes a path supplied by the archive.
+Keep the full data and example files outside any public output directory.
+
+~~~sh
+python scripts/workflow_fetch.py
+python scripts/workflow_history.py --data data/workflows --examples data/workflows/samples
+~~~
+
+To recount from just the distributed [derived records](../results/workflow-history)
+or to compare with a new parse of the original archives, respectively, run
+
+~~~sh
+python scripts/workflow_history.py --out results/workflow-history --verify
+python scripts/workflow_history.py --data data/workflows --out results/workflow-history --verify
+~~~
+
+The first command checks cohort accounting and published reductions.
+Only the second checks the archive and recomputes YAML matches.

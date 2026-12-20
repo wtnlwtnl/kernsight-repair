@@ -181,6 +181,11 @@ def match_files(info, left, right, summary):
             "outer": first.limit,
             "strict": exact,
             "weak": loose,
+            "weak_names": [
+                s.name if s.name == t.name else ""
+                for i, j, *_ in loose
+                for s, t in [(first.steps[i], last.steps[j])]
+            ],
             "pattern": signature,
             "byte_equal": byte_equal,
         }
@@ -306,6 +311,10 @@ def verify_event(r):
             raise ValueError("Invalid isolated edit")
     if r["strict"] and not BLOB.fullmatch(r["pattern"]):
         raise ValueError("Missing pattern")
+    if len(r["weak_names"]) != len(r["weak"]) or any(
+        name and not BLOB.fullmatch(name) for name in r["weak_names"]
+    ):
+        raise ValueError("Weak step name mismatch")
     for i, j, d, x, y in r["weak"]:
         if i < 0 or j < 0 or syntax.change(x, y, r["outer"]) != d or d not in syntax.KINDS:
             raise ValueError("Invalid step edit")
