@@ -22,6 +22,7 @@ from rollbacks import (
     font,
     packed,
 )
+from source_rows import record
 
 from kernsight import deadlines, minimal, pilot
 from kernsight.jobs import Observation
@@ -93,6 +94,7 @@ def lattice(out):
             )
     for m, (x, y) in enumerate(xy):
         a = rule.lookup(m)
+        record("f3a_rule", protected=NAMES[m], action=NAMES[a], radius_pp=r / 100)
         c = COLORS[a]
         p.box(x - 23, y - 7.6, 46, 15.2, WHITE, edge=c, lw=0.85, r=2, z=4)
         p.box(x + 2, y - 7.45, 21, 14.9, c, r=1.7, z=5)
@@ -125,6 +127,17 @@ def lattice(out):
         for j, (panel, k, width) in enumerate(((check, 10, 13), (independent, 11, 20))):
             x = 334 + 95 * j
             hits = (panel.hits if is_hit else panel.misses)(action, mask, r)
+            record(
+                "f3b_tests",
+                action=NAMES[action],
+                vote="hit" if is_hit else "miss",
+                protected=NAMES[mask],
+                sample="assessment" if j else "confirmation",
+                votes=hits,
+                required=k,
+                requests=width,
+                radius_pp=r / 100,
+            )
             p.box(x, y - 3.7, 58, 7.4, SOFT)
             p.box(x, y - 3.7, 58 * hits / width, 7.4, COLORS[action])
             p.line(x + 58 * k / width, y - 5.2, x + 58 * k / width, y + 5.2, NAVY, 0.82, z=5)

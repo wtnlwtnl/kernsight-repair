@@ -25,6 +25,7 @@ from rollbacks import (
     packed,
     read,
 )
+from source_rows import record
 
 HERE = Path(__file__).resolve().parent
 PROFILES = (("discovery", "Discovery"), ("original", "Repeat"), ("one", "One call"))
@@ -53,6 +54,15 @@ def targets(out):
             other = ref["no_majority_reversal"]
             ok = n - loss - other
             assert ref["both"] == 0
+            record(
+                "f4a_changes",
+                series=name,
+                original_target=target,
+                changes=n,
+                reversed=loss,
+                inconclusive=other,
+                retained=ok,
+            )
             y = y0 + 14 + 13 * j
             a.text(1, y, name, 7.2)
             x, w = 47, 124
@@ -116,6 +126,16 @@ def targets(out):
                 d = read("deadlines/" + key)["standard"]["claims"]
                 assert counts[:3] == [d[v][1] for v in ("anchor", "all", "five")]
             draw = [sum(y >= v for y in levels) for v in range(1, 2002)]
+            for v, count in enumerate([counts[0], *draw]):
+                record(
+                    "f4b_radius",
+                    series=name,
+                    policy=target,
+                    level=v,
+                    radius_pp=(v - 1) / 100 if v else None,
+                    supported=count,
+                    changes=len(subset),
+                )
             a.ax.step(
                 xp[1] + np.arange(2001) * 56 / 2000,
                 at_y(np.array(draw)),
@@ -166,6 +186,16 @@ def detectors(out):
             yes = values["anchor"]
             complete = values["boundary"]
             assert complete <= yes <= values["timely"]
+            record(
+                "f5_alarms",
+                series=PROFILES[run][1],
+                method=name,
+                complete=complete,
+                anchor_only=yes - complete,
+                other_timely=values["timely"] - yes,
+                silent=values["absent"],
+                early=values["early"],
+            )
             y = 20 + 25.0 * i + 7.25 * run
             if not run:
                 a.text(0, y + 7.25, name, 7.0, bold=True)
@@ -200,8 +230,8 @@ def fixture(out):
     for key in ("unittest", "mixed"):
         s = summary[key]["early"]
         times = {}
-        for record in data:
-            mode, idx, config = record["task"]
+        for entry in data:
+            mode, idx, config = entry["task"]
             if (
                 mode == "large"
                 and idx >= 29
@@ -209,7 +239,7 @@ def fixture(out):
                 and config[3] == key
                 and config[1] in range(4)
             ):
-                times[idx - 29, config[1]] = record["answer"]["ns"] / 1e9
+                times[idx - 29, config[1]] = entry["answer"]["ns"] / 1e9
         sets.append((s["limit_ns"] / 1e9, times, [s["held"][str(a)]["hits"] for a in range(4)]))
     real = {
         (r["spec"][1], r["spec"][3]): sum(r["result"]["ns"][:2]) / 1e9
@@ -271,6 +301,17 @@ def fixture(out):
                             for v, c in zip(r["result"]["ns"][:2], full["limits_s"], strict=True)
                         )
             assert sum(mask) == hits[m]
+            for request, t in enumerate(values):
+                record(
+                    "f8_fixtures",
+                    suite=label,
+                    block=request + 1,
+                    variant=name,
+                    seconds=t,
+                    job_limit_seconds=goal,
+                    ratio=t / goal,
+                    hit=int(mask[request]),
+                )
             color = TEAL if hits[m] * 2 > n else RUST
             a.text(1, y, name, 7.35, NAVY, bold=selected)
             for i, t in enumerate(values):
@@ -319,6 +360,13 @@ def context(out):
         if pattern == "011":
             a.box(0, y - 6.4, 146, 12.9, HONEY)
         flags = [v == "1" for v in pattern]
+        record(
+            "f6a_patterns",
+            full=int(flags[0]),
+            small_1=int(flags[1]),
+            small_2=int(flags[2]),
+            actions=n,
+        )
         if sum(flags) > 1:
             a.line(
                 14 + 32.5 * flags.index(True),
@@ -390,6 +438,16 @@ def context(out):
         a.dot(rgt, y, TEAL, 5.7, "D", WHITE, 0.42)
         den = g["statement"]["eligible"]
         base, endpoint = (g[k]["disagreement"][key] for k in ("anchor", "statement"))
+        record(
+            "f6bc_schedules",
+            workload="Chinook" if g is chin else "Sakila",
+            visit=batch,
+            installed_ratio=timing["current"],
+            repair_ratio=timing["nominee"],
+            actions=den,
+            initial_disagreement=base,
+            endpoint_disagreement=endpoint,
+        )
         a.box(350, y - 3.2, dpos(endpoint / den) - 350, 6.4, RUST if batch == 1 else STEEL)
         a.dot(dpos(base / den), y, WHITE, 4.85, "s", NAVY, 0.65)
         a.mid(478, y, base, 7.05)
@@ -440,6 +498,16 @@ def assignments(out):
             v = g["intervals"][k]
             lo, hi = (100 * v[r] / v["denominator"] for r in ("lower", "upper"))
             assert -10 <= lo <= gain <= hi <= 30
+            record(
+                "f7_intervals",
+                contrast=tag,
+                trials=g["trials"],
+                net=g["net"],
+                coverage_percent=k,
+                lower_pp=lo,
+                gain_pp=gain,
+                upper_pp=hi,
+            )
             a.line(x(lo), y, x(hi), y, color, 0.64 if k == "99" else 2.45, z=3)
             if k == "99":
                 for t in [lo, hi]:

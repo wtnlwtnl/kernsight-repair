@@ -13,6 +13,7 @@ import cubes
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch, Rectangle
+from source_rows import record, vector_copy
 
 from kernsight import inspection, minimal, ranges
 
@@ -128,6 +129,7 @@ class Plate:
 
     def save(self, out, name):
         self.fig.savefig(out / f"{name}.pdf", metadata={"Creator": "Matplotlib", "Author": None})
+        vector_copy(self.fig, name)
         plt.close(self.fig)
 
 
@@ -140,6 +142,7 @@ def motivating(out):
     caps = 1.5 * np.median(trace[:16], axis=0)
     held = np.array([x[2] for x in case["trials"][-1]])
     assert held.shape == (20, 8, 3)
+    assert all(all(row[3][m] for m in (0, 1, 4, 5)) for row in case["trials"][-1])
     a = Plate(COL, 106)
     a.text(1, 7, "Rollback", bold=True)
     a.mid(75, 7, "Total (ms)", bold=True)
@@ -170,6 +173,19 @@ def motivating(out):
             a.dot(med, y, NAVY, 4.7, outline=WHITE)
         counts = [sum(bool(g.timely(arr[0], arr[m])) for arr in held) for g in goals]
         scores.append(counts)
+        for k, arr in enumerate(held, 1):
+            record(
+                "f1_requests",
+                request=k,
+                variant=name,
+                installed_ms=sum(arr[0]) / 1e6,
+                total_ms=sum(arr[m]) / 1e6,
+                stage_C_ms=arr[m, 2] / 1e6,
+                job_limit_ms=caps.sum() / 1e6,
+                stage_C_limit_ms=caps[2] / 1e6,
+                job_hit=int(goals[0].timely(arr[0], arr[m])),
+                all_hit=int(goals[1].timely(arr[0], arr[m])),
+            )
         for x, count in zip((197, 232), counts, strict=True):
             a.mid(
                 x,
@@ -355,6 +371,16 @@ def onset(out):
     for j, c, marker in ((1, STEEL, "s"), (0, RUST, "o"), (2, TEAL, "D")):
         values = s.times[: t + 1, j] / s.expected[: t + 1, j]
         for i in range(16, t + 1):
+            record(
+                "f2a_alarm",
+                request=i + 1,
+                stage="ABC"[j],
+                measured_ns=s.times[i, j],
+                baseline_ns=s.expected[i, j],
+                ratio=values[i],
+                installed=int(i >= spec["change"]),
+                first_alarm=int(i == t),
+            )
             if i > 16:
                 a.line(x(i - 1), y(values[i - 1]), x(i), y(values[i]), c, 1.1)
             a.dot(x(i), y(values[i]), c, 3.65, marker, WHITE, 0.38)
@@ -376,6 +402,14 @@ def onset(out):
             n = sum(
                 v[3][m] and target.timely(v[2][0], v[2][m], total_only=job)
                 for v in doc["trials"][0][:3]
+            )
+            record(
+                "f2b_pilot",
+                action="".join(k for j, k in enumerate("ABC") if m >> j & 1),
+                target="job" if job else "all",
+                hits=n,
+                requests=3,
+                chosen=int(selected),
             )
             if selected:
                 assert n == 3
@@ -401,6 +435,17 @@ def onset(out):
     ):
         a.text(265, y0, label, 7.1, bold=y0 in (23, 39))
     for i, (key, data) in enumerate(entries.items()):
+        record(
+            "f2c_confirmation",
+            protected=key,
+            action=data["action"],
+            hits=data["valid_hits"],
+            misses_A=data["proper_subset_valid_misses"].get("A"),
+            misses_C=data["proper_subset_valid_misses"].get("C"),
+            required=10,
+            requests=13,
+            radius_pp=r,
+        )
         px = 318 + 25.8 * i
         accent = TEAL if i < 4 else STEEL
         a.mid(px, 23, ("–" if key == "none" else key), 7.1, bold=True)

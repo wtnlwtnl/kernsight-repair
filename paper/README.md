@@ -1,6 +1,6 @@
 # 英文研究稿
 
-**[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [可编辑 LaTeX 包](editable.zip) · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
+**[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [可编辑 LaTeX 包](editable.zip) · [主文图册和 CSV](figures.zip) · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
 
 面向 [ICSME 2027 Research Papers](https://conf.researchr.org/track/icsme-2027/icsme-2027-papers) 准备。《Which Deadlines Require a Second Rollback?》研究总耗时达标时，哪些步骤的时限仍要求撤回第二项改动。正文包括变点告警、定位与干预、成本界和实测反例。材料尚待作者审阅，未投稿。请勿在双匿名期内公开投稿标题或这个私人仓库。
 
@@ -10,6 +10,12 @@
 - 主文两张表与复核包统一写作“复测支持数 / 发出数”。0/0 表示未发出建议。表 I 检查所有时限组合，Images 为固定记录回放，Executed 为随机分配运行顺序的实测。表 II 检查一组指定的要求。
 - [补充材料](supplement.pdf)按问题组织，目录可以点击，每节一页。S1 至 S9 给出实例与推导，S10 至 S19 比较策略、告警与定位，S20 至 S34 检查试验调度、行为及统计假设。S35 起包含项目中的时限修改、使用者选择、MongoDB 分诊、随机顺序区间、PROJ 的实测、32 个下游包和阈值敏感性。它是一份独立的复现实验材料，不计入主文。投稿时应按当届开放科学规则单独提供。
 - [中文研究定位](../docs/positioning.md)列出具体改进和证据边界。精确的离线计数可以用标准库[复核](recount.md)。全量实验复算和重新测量见[分层指南](../docs/reproduce.md)。
+
+## 单独查图和改图
+
+[图册压缩包](figures.zip)约 4.5 MiB。完整解压后用浏览器打开 `index.html`。每幅图有中文解读、矢量图和表格数据。图 4 可以调节范围。用 `charts/` 里的 PDF 可直接排版，用 SVG 可放大查看。表 I 和表 II 中的计数已拆成单独的两列。15 份 CSV 的 18,486 行含同一观察在不同要求下的结果，不能当作样本量。详细字段、单位、输入层次和重画命令见[图册说明](figures.md)。
+
+更新论文图表后，先生成可编辑包。用 `python -I paper/figure_pack.py --out <新文件名>` 在空目录按白名单重新绘制。脚本会核对八张 PDF 和两份表格与可编辑包完全相同。默认文件名是 `paper/figures.zip`，附加 `--verify` 可核对全部内容。运行 `python paper/check_gallery.py` 可用可选的 Playwright 和 Chromium 在禁用网络的条件下检查两种屏宽、文件链接、键盘和滑块数值。
 
 ## 直接改稿
 

@@ -2,7 +2,11 @@
 
 一次发布让两处代码都变慢。回退第一处，作业总耗时就能回到限额内。**什么时候值得再回退第二处？** 这个项目把变点检测、原因排序和实际干预接起来。它用同一批新请求检验哪些单项或双项修改足够，哪些更小的修改达不到目标。只在证据覆盖的要求和数值范围内给出建议。
 
-[英文论文](paper/main.pdf) · [补充材料](paper/supplement.pdf) · [可编辑 LaTeX 包](paper/editable.zip) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
+[英文论文](paper/main.pdf) · [补充材料](paper/supplement.pdf) · [可编辑 LaTeX 包](paper/editable.zip) · [主文图册与 CSV](paper/figures.zip) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
+
+## 按图查数
+
+下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、15 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。
 
 ## 在自己的电脑上复核
 
