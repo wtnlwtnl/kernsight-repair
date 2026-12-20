@@ -348,6 +348,7 @@ def main():
         ("window_study", "--root", root, "--source", "catalog", "--verify"),
         ("catalog_study", "--out", root / "catalog", "--verify"),
         ("fixture_study", "--out", root / "fixtures", "--reports", root / "reports", "--verify"),
+        ("index_study", "--out", root / "index", "--verify"),
         ("range_example", "--root", root, "--verify"),
         ("power_study", "--root", root, "--verify"),
         ("range_external", "--source", root / "workloads", "--out", root / "workloads", "--verify"),

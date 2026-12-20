@@ -114,3 +114,57 @@ The definition lookup uses the pinned ancestor predicate and bypasses
 _matchfactories. Plugins overriding that private method, replacing keys
 in place or changing the meaning of ischildnode are unsupported.
 No edits are proposed to an unrecognized file.
+
+## What changed
+
+The [observations](../results/index/) include 1,842 completed
+invocations with no harness failures. The 2019 unittest alarm fired
+on the second installed observation. In a single profile of that
+installation, matching factories occupied 3.44 seconds cumulatively,
+against 0.40 for looking up autouse names. This identifies a place to
+try an edit, not its effect. The actual intervention under E adds 37
+lines and deletes one. D alone adds 33 and deletes ten. Both together
+add 39 and delete eleven because they share machinery.
+
+The table gives held medians in seconds, then counts meeting the
+target on 20 new requests. Decisions use separate samples. An empty
+decision means abstention. The 2020 checks in each
+pair of rows use the corresponding 2019 alarm and limit.
+
+|Collection|Year|Ceiling|Installed|D|E|DE|Alternative|Split|Simultaneous|
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+|unittest|2019|1.334|3.065 (0)|2.863 (0)|1.128 (18)|0.937 (20)|1.146 (19)|E|–|
+|unittest|2020|1.334|1.978 (0)|1.842 (0)|1.131 (19)|0.938 (20)|1.108 (20)|E|–|
+|xunit|2019|2.075|5.750 (0)|5.363 (0)|1.893 (15)|1.546 (20)|5.794 (0)|–|–|
+|xunit|2020|2.075|2.315 (0)|2.148 (2)|1.423 (19)|1.243 (20)|1.181 (20)|E|E|
+|mixed|2019|1.461|2.943 (0)|2.623 (0)|1.668 (2)|1.273 (20)|2.494 (0)|–|–|
+|mixed|2020|1.461|1.660 (0)|1.559 (4)|1.236 (13)|1.021 (20)|1.073 (20)|–|–|
+
+In the primary instance the split rule used 64 calls and kept E.
+Its held median paired improvement was 62.0%. The faster double edit
+is excessive under this goal. On mixed 2019, both edits together
+were necessary by the same assessment and the pilot missed them.
+On xunit 2019 the pilot proposed both. Confirmation supported a
+restoration but would not justify both. The simultaneous method
+returned E only on xunit 2020. The transfer cases are conditional
+checks on a second snapshot, not three more regressions.
+
+All three edited versions matched the probes and retained 285 and
+329 stable installed test passes across the panels. The 2019
+alternative changed observed names, the 2020 alternative lost nine
+stable passes on each hash seed. These are reasons to decline
+a transplant subject to the old contract. The upstream patch shipped
+with tests for a changed interface. On small project collections
+E retained names and order on all 12 comparisons per era and took
+median time ratios of 1.025 and 0.935. Do not extrapolate gains to
+ordinary collection. The run took 4,923 seconds with a largest
+individual process peak of 114 MiB. The archive uses separate
+[offline analysis](../scripts/index_study.py) and
+[measurement](../scripts/index_trial.py).
+
+~~~bash
+python scripts/index_study.py --out results/index --verify
+# Optional new measurements after preparing the historical report environments
+python scripts/index_trial.py --envs ../report-env --data ../data/reports --reports runs/reports
+python scripts/index_study.py
+~~~
