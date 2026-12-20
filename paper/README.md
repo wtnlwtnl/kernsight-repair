@@ -1,6 +1,6 @@
 # 英文研究稿
 
-**[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
+**[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [可编辑 LaTeX 包](editable.zip) · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
 
 面向 [ICSME 2027 Research Papers](https://conf.researchr.org/track/icsme-2027/icsme-2027-papers) 准备。《Which Deadlines Require a Second Rollback?》研究总耗时达标时，哪些步骤的时限仍要求撤回第二项改动。正文包括变点告警、定位与干预、成本界和实测反例。材料尚待作者审阅，未投稿。请勿在双匿名期内公开投稿标题或这个私人仓库。
 
@@ -8,8 +8,14 @@
 
 - 第一页和图 1 至 3 展示一个真实计时的组合发布和完整决策。用[网页例子](deadlines.html)可逐个切换约束。主文按 IEEE 双栏排版，8 幅图、2 张表，正文在第 10 页结束。
 - 主文两张表与复核包统一写作“复测支持数 / 发出数”。0/0 表示未发出建议。表 I 检查所有时限组合，Images 为固定记录回放，Executed 为随机分配运行顺序的实测。表 II 检查一组指定的要求。
-- [补充材料](supplement.pdf)按问题组织，目录可以点击，每节一页。S1 至 S9 给出实例与推导，S10 至 S19 比较策略、告警与定位，S20 至 S34 检查试验调度、行为及统计假设。S35 起包含项目中的时限修改、使用者选择、MongoDB 分诊、随机顺序区间及 PROJ 的实测。它是一份独立的复现实验材料，不计入主文。投稿时应按当届开放科学规则单独提供。
+- [补充材料](supplement.pdf)按问题组织，目录可以点击，每节一页。S1 至 S9 给出实例与推导，S10 至 S19 比较策略、告警与定位，S20 至 S34 检查试验调度、行为及统计假设。S35 起包含项目中的时限修改、使用者选择、MongoDB 分诊、随机顺序区间、PROJ 的实测、32 个下游包和阈值敏感性。它是一份独立的复现实验材料，不计入主文。投稿时应按当届开放科学规则单独提供。
 - [中文研究定位](../docs/positioning.md)列出具体改进和证据边界。精确的离线计数可以用标准库[复核](recount.md)。全量实验复算和重新测量见[分层指南](../docs/reproduce.md)。
+
+## 直接改稿
+
+下载 [editable.zip](editable.zip)。可以导入支持完整 TeX Live 的编辑器，也可以解压到本地。保留文件在同一层目录。选择 pdfLaTeX，主文件选 `main.tex` 或 `supplement.tex`。主文用 BibTeX。模板与参考文献样式使用 TeX Live 里的 IEEEtran。包内已经包括矢量图和表格，无需运行实验。详见[包内说明](editable.md)。
+
+在根目录按下一节生成论文后，可以运行 `python -I -S paper/editable_pack.py --visual`。脚本会另起空目录，从导出的文件编译两篇文档，用 Poppler 比对每页文字和 96 dpi 渲染。附加 `--verify` 只检查现有包。另需安装 latexmk。
 
 ## 生成
 

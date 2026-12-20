@@ -1028,6 +1028,13 @@ time from 1,196 to 369 ms on a 400-test job. It passed on
 two other directory layouts. All require static files. Adding
 a configuration file after the first lookup exposed a stale result.
 
+To handle file changes we reused paths and checked existence
+at each lookup. Of 16 downstream packages whose times more
+than doubled in the issue, 13 ran under both versions, five
+received this single edit and four retained it on fresh runs.
+Of 16 matched packages with little historical change, 12 ran
+and none received an edit (S44).
+
 \paragraph{Choosing among four upstream edits}
 PROJ issue 3629~\cite{projissue} provides a four-view SQL patch.
 On the 1,234-test C++ suite, upgrading SQLite from 3.40.0 to
@@ -1115,7 +1122,10 @@ on a repair.
 Shared edits, plans and inputs limit diversity. Restoring
 baseline saves over 20\% only after a slowdown above 25\%.
 This excludes smaller regressions of practical interest
-\cite{fbdetect}. Repository histories favor active projects.
+\cite{fbdetect}. On the same 336 releases per run, requiring
+only $1/21$ savings added 17--26 supported rules on balance.
+Tightening only the limits to 1.1 times reference lost 74--78
+(S45). Repository histories favor active projects.
 A timeout can guard against hangs. Its presence does not
 establish demand for our rules or numerical ranges.
 
