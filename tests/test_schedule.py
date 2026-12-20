@@ -97,3 +97,61 @@ def test_integrity(trial, case, record, field):
         p["wall"] = 1
     with pytest.raises(ValueError):
         trial.parse(record, case)
+
+
+def test_exact_periods(trial, case, record):
+    study = import_module("schedule_study")
+    data = trial.parse(record, case)
+    res = study.row(case, record, data)
+    assert res["calls"] == 80 * 64
+    assert all(res[key + "_five"] for key in trial.PERIODS)
+    rows = data["dedicated"]
+    for i, r in enumerate(rows):
+        rows[i] = trial.pilot.Block(
+            r.token, r.order, {**r.elapsed, 17: (100,) * 6 if i < 32 else (40,) * 6}, r.valid
+        )
+    verdict = study.verdict(case, rows)
+    assert verdict["statement_reason"] == "tie"
+    assert verdict["statement_hits"] == 32
+    r = rows[0]
+    rows[0] = trial.pilot.Block(r.token, r.order, {**r.elapsed, 17: (40,) * 6}, r.valid)
+    assert study.verdict(case, rows)["statement"]
+    rows[0] = trial.pilot.Block(r.token, r.order, r.elapsed, {**r.valid, 17: False})
+    assert study.verdict(case, rows)["statement_reason"] == "veto"
+
+
+def test_exact_thresholds(trial, case):
+    study = import_module("schedule_study")
+    assert study.under(145, 150, 500) and not study.under(146, 150, 500)
+
+    def item(t, success, first):
+        order = trial.common(case)
+        times = {m: (100,) * 6 for m in order}
+        times[17] = (success,) * 6
+        times[1] = (first,) * 6
+        return trial.pilot.Block(t, order, times, dict.fromkeys(order, True))
+
+    rows = [item(i, 75, 85) for i in range(64)]
+    ans = study.verdict(case, rows)
+    assert ans["anchor"] and not ans["five"] and ans["endpoint"] == 500
+    assert study.verdict(case, [item(i, 74, 85) for i in range(64)])["five"]
+    assert not study.verdict(case, [item(i, 74, 84) for i in range(64)])["five"]
+    bad = [item(i, 20, 86) for i in range(64)]
+    for i, r in enumerate(bad[:32]):
+        bad[i] = trial.pilot.Block(r.token, r.order, r.elapsed, {**r.valid, 1: False})
+    assert not study.verdict(case, bad)["five"]
+
+
+def test_replicate_is_secondary(trial, case, record):
+    study = import_module("schedule_study")
+    data = trial.parse(record, case)
+    a = study.row(case, record, data)
+    b = {**a, "full1_statement": False, "replicate_statement": False}
+    c = {**a, "full8_statement": False}
+    group = [a, b, c, c]
+    summary = study.describe(group)
+    x = summary["statement"]
+    assert (x["corrected"], x["broken"]) == (1, 2)
+    assert x["disagreement"]["replicate"] == 1
+    assert summary["replicate_target"]["corrected"] == 0
+    assert summary["replicate_target"]["broken"] == 3
