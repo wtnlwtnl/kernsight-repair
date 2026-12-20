@@ -1,0 +1,3466 @@
+{
+  "all": {
+    "all": {
+      "alerts": 8079,
+      "builds": 954,
+      "commits": 929,
+      "median05": {
+        "alert": {
+          "fn": 47,
+          "fp": 4037,
+          "tn": 910,
+          "tp": 3085
+        },
+        "any": {
+          "fn": 1,
+          "fp": 546,
+          "tn": 270,
+          "tp": 112
+        },
+        "balanced": 0.6773028524395448,
+        "confirmed_rate": 0.9518906975507971,
+        "dismissed_rate": 0.5972849926717078
+      },
+      "median25": {
+        "alert": {
+          "fn": 1514,
+          "fp": 611,
+          "tn": 4336,
+          "tp": 1618
+        },
+        "any": {
+          "fn": 40,
+          "fp": 146,
+          "tn": 670,
+          "tp": 73
+        },
+        "balanced": 0.6661179880515288,
+        "confirmed_rate": 0.4551275844279424,
+        "dismissed_rate": 0.12289160832488473
+      },
+      "mixed": 66,
+      "mw": {
+        "alert": {
+          "fn": 103,
+          "fp": 4282,
+          "tn": 665,
+          "tp": 3029
+        },
+        "any": {
+          "fn": 3,
+          "fp": 714,
+          "tn": 102,
+          "tp": 110
+        },
+        "balanced": 0.5339728183848123,
+        "confirmed_rate": 0.8925344025458051,
+        "dismissed_rate": 0.8245887657761805
+      },
+      "negative_commits": 882,
+      "positive": 3132,
+      "positive_commits": 113,
+      "projects": 6,
+      "series": 3543,
+      "short_bipec": {
+        "alert": {
+          "fn": 1216,
+          "fp": 224,
+          "tn": 4723,
+          "tp": 1916
+        },
+        "any": {
+          "fn": 61,
+          "fp": 44,
+          "tn": 772,
+          "tp": 52
+        },
+        "balanced": 0.6529614513868792,
+        "confirmed_rate": 0.3366714008031088,
+        "dismissed_rate": 0.030748498029350445
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 3132,
+          "fp": 0,
+          "tn": 4947,
+          "tp": 0
+        },
+        "any": {
+          "fn": 113,
+          "fp": 0,
+          "tn": 816,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 175,
+          "fp": 3322,
+          "tn": 1625,
+          "tp": 2957
+        },
+        "any": {
+          "fn": 6,
+          "fp": 524,
+          "tn": 292,
+          "tp": 107
+        },
+        "balanced": 0.655566827558742,
+        "confirmed_rate": 0.8306991524440371,
+        "dismissed_rate": 0.5195654973265531
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 213,
+          "fp": 2829,
+          "tn": 2118,
+          "tp": 2919
+        },
+        "any": {
+          "fn": 11,
+          "fp": 414,
+          "tn": 402,
+          "tp": 102
+        },
+        "balanced": 0.6962408270339149,
+        "confirmed_rate": 0.7643935877407192,
+        "dismissed_rate": 0.3719119336728896
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 701,
+          "fp": 1307,
+          "tn": 3640,
+          "tp": 2431
+        },
+        "any": {
+          "fn": 11,
+          "fp": 242,
+          "tn": 574,
+          "tp": 102
+        },
+        "balanced": 0.7610445360157776,
+        "confirmed_rate": 0.716205498866627,
+        "dismissed_rate": 0.1941164268350718
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 948,
+          "fp": 883,
+          "tn": 4064,
+          "tp": 2184
+        },
+        "any": {
+          "fn": 24,
+          "fp": 154,
+          "tn": 662,
+          "tp": 89
+        },
+        "balanced": 0.7201879659321676,
+        "confirmed_rate": 0.5552531141160205,
+        "dismissed_rate": 0.11487718225168536
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 1696,
+          "fp": 462,
+          "tn": 4485,
+          "tp": 1436
+        },
+        "any": {
+          "fn": 43,
+          "fp": 110,
+          "tn": 706,
+          "tp": 70
+        },
+        "balanced": 0.6468063501960329,
+        "confirmed_rate": 0.38454338821511197,
+        "dismissed_rate": 0.09093068782304611
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 1835,
+          "fp": 295,
+          "tn": 4652,
+          "tp": 1297
+        },
+        "any": {
+          "fn": 54,
+          "fp": 64,
+          "tn": 752,
+          "tp": 59
+        },
+        "balanced": 0.6274905345080546,
+        "confirmed_rate": 0.30581364997892646,
+        "dismissed_rate": 0.050832580962817266
+      },
+      "tests": 737
+    },
+    "latencies": {
+      "alerts": 1909,
+      "builds": 611,
+      "commits": 611,
+      "median05": {
+        "alert": {
+          "fn": 16,
+          "fp": 778,
+          "tn": 691,
+          "tp": 424
+        },
+        "any": {
+          "fn": 1,
+          "fp": 312,
+          "tn": 248,
+          "tp": 50
+        },
+        "balanced": 0.7527015143284048,
+        "confirmed_rate": 0.9633001348687623,
+        "dismissed_rate": 0.4578971062119526
+      },
+      "median25": {
+        "alert": {
+          "fn": 147,
+          "fp": 337,
+          "tn": 1132,
+          "tp": 293
+        },
+        "any": {
+          "fn": 14,
+          "fp": 127,
+          "tn": 433,
+          "tp": 37
+        },
+        "balanced": 0.7270258646535097,
+        "confirmed_rate": 0.6130842994104088,
+        "dismissed_rate": 0.15903257010338923
+      },
+      "mixed": 26,
+      "mw": {
+        "alert": {
+          "fn": 46,
+          "fp": 1195,
+          "tn": 274,
+          "tp": 394
+        },
+        "any": {
+          "fn": 2,
+          "fp": 483,
+          "tn": 77,
+          "tp": 49
+        },
+        "balanced": 0.5218240037450956,
+        "confirmed_rate": 0.8511415781023625,
+        "dismissed_rate": 0.8074935706121713
+      },
+      "negative_commits": 586,
+      "positive": 440,
+      "positive_commits": 51,
+      "projects": 3,
+      "series": 715,
+      "short_bipec": {
+        "alert": {
+          "fn": 290,
+          "fp": 120,
+          "tn": 1349,
+          "tp": 150
+        },
+        "any": {
+          "fn": 32,
+          "fp": 29,
+          "tn": 531,
+          "tp": 19
+        },
+        "balanced": 0.6345376915166748,
+        "confirmed_rate": 0.3036247713583354,
+        "dismissed_rate": 0.034549388324985594
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 440,
+          "fp": 0,
+          "tn": 1469,
+          "tp": 0
+        },
+        "any": {
+          "fn": 51,
+          "fp": 0,
+          "tn": 560,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 65,
+          "fp": 736,
+          "tn": 733,
+          "tp": 375
+        },
+        "any": {
+          "fn": 4,
+          "fp": 315,
+          "tn": 245,
+          "tp": 47
+        },
+        "balanced": 0.6634967143342391,
+        "confirmed_rate": 0.7700941845678688,
+        "dismissed_rate": 0.4431007558993907
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 79,
+          "fp": 555,
+          "tn": 914,
+          "tp": 361
+        },
+        "any": {
+          "fn": 7,
+          "fp": 240,
+          "tn": 320,
+          "tp": 44
+        },
+        "balanced": 0.6919964605484052,
+        "confirmed_rate": 0.6913188147708271,
+        "dismissed_rate": 0.3073258936740165
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 114,
+          "fp": 367,
+          "tn": 1102,
+          "tp": 326
+        },
+        "any": {
+          "fn": 9,
+          "fp": 146,
+          "tn": 414,
+          "tp": 42
+        },
+        "balanced": 0.772112669414786,
+        "confirmed_rate": 0.7222638816292067,
+        "dismissed_rate": 0.17803854279963494
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 169,
+          "fp": 240,
+          "tn": 1229,
+          "tp": 271
+        },
+        "any": {
+          "fn": 16,
+          "fp": 85,
+          "tn": 475,
+          "tp": 35
+        },
+        "balanced": 0.7337003272002762,
+        "confirmed_rate": 0.5688458247023779,
+        "dismissed_rate": 0.1014451703018256
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 183,
+          "fp": 249,
+          "tn": 1220,
+          "tp": 257
+        },
+        "any": {
+          "fn": 20,
+          "fp": 91,
+          "tn": 469,
+          "tp": 31
+        },
+        "balanced": 0.6740869309388344,
+        "confirmed_rate": 0.4618503233570313,
+        "dismissed_rate": 0.1136764614793625
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 222,
+          "fp": 168,
+          "tn": 1301,
+          "tp": 218
+        },
+        "any": {
+          "fn": 25,
+          "fp": 53,
+          "tn": 507,
+          "tp": 26
+        },
+        "balanced": 0.6564798031064691,
+        "confirmed_rate": 0.37676561675529685,
+        "dismissed_rate": 0.06380601054235867
+      },
+      "tests": 155
+    },
+    "main": {
+      "alerts": 5972,
+      "builds": 689,
+      "commits": 665,
+      "median05": {
+        "alert": {
+          "fn": 43,
+          "fp": 2891,
+          "tn": 602,
+          "tp": 2436
+        },
+        "any": {
+          "fn": 0,
+          "fp": 379,
+          "tn": 191,
+          "tp": 95
+        },
+        "balanced": 0.6756251855819208,
+        "confirmed_rate": 0.956329212156247,
+        "dismissed_rate": 0.6050788409924055
+      },
+      "median25": {
+        "alert": {
+          "fn": 1166,
+          "fp": 488,
+          "tn": 3005,
+          "tp": 1313
+        },
+        "any": {
+          "fn": 35,
+          "fp": 113,
+          "tn": 457,
+          "tp": 60
+        },
+        "balanced": 0.643956898093341,
+        "confirmed_rate": 0.42890345079660785,
+        "dismissed_rate": 0.14098965460992594
+      },
+      "mixed": 55,
+      "mw": {
+        "alert": {
+          "fn": 98,
+          "fp": 3057,
+          "tn": 436,
+          "tp": 2381
+        },
+        "any": {
+          "fn": 3,
+          "fp": 497,
+          "tn": 73,
+          "tp": 92
+        },
+        "balanced": 0.5318331311234663,
+        "confirmed_rate": 0.8929745048828047,
+        "dismissed_rate": 0.8293082426358721
+      },
+      "negative_commits": 625,
+      "positive": 2479,
+      "positive_commits": 95,
+      "projects": 2,
+      "series": 2349,
+      "short_bipec": {
+        "alert": {
+          "fn": 1086,
+          "fp": 192,
+          "tn": 3301,
+          "tp": 1393
+        },
+        "any": {
+          "fn": 52,
+          "fp": 36,
+          "tn": 534,
+          "tp": 43
+        },
+        "balanced": 0.6426391605647583,
+        "confirmed_rate": 0.3209340698953706,
+        "dismissed_rate": 0.03565574876585403
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 2479,
+          "fp": 0,
+          "tn": 3493,
+          "tp": 0
+        },
+        "any": {
+          "fn": 95,
+          "fp": 0,
+          "tn": 570,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 169,
+          "fp": 2371,
+          "tn": 1122,
+          "tp": 2310
+        },
+        "any": {
+          "fn": 5,
+          "fp": 367,
+          "tn": 203,
+          "tp": 90
+        },
+        "balanced": 0.649702895568715,
+        "confirmed_rate": 0.8247865106514788,
+        "dismissed_rate": 0.5253807195140491
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 202,
+          "fp": 2056,
+          "tn": 1437,
+          "tp": 2277
+        },
+        "any": {
+          "fn": 9,
+          "fp": 290,
+          "tn": 280,
+          "tp": 86
+        },
+        "balanced": 0.687233706576572,
+        "confirmed_rate": 0.7564642289084701,
+        "dismissed_rate": 0.3819968157553261
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 632,
+          "fp": 923,
+          "tn": 2570,
+          "tp": 1847
+        },
+        "any": {
+          "fn": 10,
+          "fp": 176,
+          "tn": 394,
+          "tp": 85
+        },
+        "balanced": 0.7379950861805841,
+        "confirmed_rate": 0.683461142653857,
+        "dismissed_rate": 0.20747097029268896
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 828,
+          "fp": 646,
+          "tn": 2847,
+          "tp": 1651
+        },
+        "any": {
+          "fn": 22,
+          "fp": 111,
+          "tn": 459,
+          "tp": 73
+        },
+        "balanced": 0.6924595158054949,
+        "confirmed_rate": 0.5067026836824342,
+        "dismissed_rate": 0.12178365207144447
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 1359,
+          "fp": 359,
+          "tn": 3134,
+          "tp": 1120
+        },
+        "any": {
+          "fn": 38,
+          "fp": 83,
+          "tn": 487,
+          "tp": 57
+        },
+        "balanced": 0.6291148237899487,
+        "confirmed_rate": 0.35844315699171003,
+        "dismissed_rate": 0.10021350941181281
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 1460,
+          "fp": 220,
+          "tn": 3273,
+          "tp": 1019
+        },
+        "any": {
+          "fn": 47,
+          "fp": 47,
+          "tn": 523,
+          "tp": 48
+        },
+        "balanced": 0.6137836915270959,
+        "confirmed_rate": 0.28124986324067197,
+        "dismissed_rate": 0.05368248018648018
+      },
+      "tests": 711
+    },
+    "rates": {
+      "alerts": 6170,
+      "builds": 372,
+      "commits": 353,
+      "median05": {
+        "alert": {
+          "fn": 31,
+          "fp": 3259,
+          "tn": 219,
+          "tp": 2661
+        },
+        "any": {
+          "fn": 0,
+          "fp": 245,
+          "tn": 31,
+          "tp": 77
+        },
+        "balanced": 0.5460759061634026,
+        "confirmed_rate": 0.9509431291674346,
+        "dismissed_rate": 0.8587913168406293
+      },
+      "median25": {
+        "alert": {
+          "fn": 1367,
+          "fp": 274,
+          "tn": 3204,
+          "tp": 1325
+        },
+        "any": {
+          "fn": 30,
+          "fp": 20,
+          "tn": 256,
+          "tp": 47
+        },
+        "balanced": 0.6607120597956034,
+        "confirmed_rate": 0.3761662174967535,
+        "dismissed_rate": 0.054742097905546586
+      },
+      "mixed": 40,
+      "mw": {
+        "alert": {
+          "fn": 57,
+          "fp": 3087,
+          "tn": 391,
+          "tp": 2635
+        },
+        "any": {
+          "fn": 2,
+          "fp": 246,
+          "tn": 30,
+          "tp": 75
+        },
+        "balanced": 0.5308530738554122,
+        "confirmed_rate": 0.9175481066850613,
+        "dismissed_rate": 0.8558419589742366
+      },
+      "negative_commits": 316,
+      "positive": 2692,
+      "positive_commits": 77,
+      "projects": 6,
+      "series": 2828,
+      "short_bipec": {
+        "alert": {
+          "fn": 926,
+          "fp": 104,
+          "tn": 3374,
+          "tp": 1766
+        },
+        "any": {
+          "fn": 35,
+          "fp": 16,
+          "tn": 260,
+          "tp": 42
+        },
+        "balanced": 0.6772711733398933,
+        "confirmed_rate": 0.38114605992657524,
+        "dismissed_rate": 0.026603713246788657
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 2692,
+          "fp": 0,
+          "tn": 3478,
+          "tp": 0
+        },
+        "any": {
+          "fn": 77,
+          "fp": 0,
+          "tn": 276,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 110,
+          "fp": 2586,
+          "tn": 892,
+          "tp": 2582
+        },
+        "any": {
+          "fn": 2,
+          "fp": 216,
+          "tn": 60,
+          "tp": 75
+        },
+        "balanced": 0.6104058698716806,
+        "confirmed_rate": 0.8817022218688156,
+        "dismissed_rate": 0.6608904821254543
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 134,
+          "fp": 2274,
+          "tn": 1204,
+          "tp": 2558
+        },
+        "any": {
+          "fn": 4,
+          "fp": 181,
+          "tn": 95,
+          "tp": 73
+        },
+        "balanced": 0.670367498565532,
+        "confirmed_rate": 0.8362933738545139,
+        "dismissed_rate": 0.49555837672345
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 587,
+          "fp": 940,
+          "tn": 2538,
+          "tp": 2105
+        },
+        "any": {
+          "fn": 5,
+          "fp": 105,
+          "tn": 171,
+          "tp": 72
+        },
+        "balanced": 0.7291663303791119,
+        "confirmed_rate": 0.6980175336957705,
+        "dismissed_rate": 0.2396848729375465
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 779,
+          "fp": 643,
+          "tn": 2835,
+          "tp": 1913
+        },
+        "any": {
+          "fn": 13,
+          "fp": 75,
+          "tn": 201,
+          "tp": 64
+        },
+        "balanced": 0.7032618215820322,
+        "confirmed_rate": 0.5590144866337424,
+        "dismissed_rate": 0.1524908434696781
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 1513,
+          "fp": 213,
+          "tn": 3265,
+          "tp": 1179
+        },
+        "any": {
+          "fn": 30,
+          "fp": 22,
+          "tn": 254,
+          "tp": 47
+        },
+        "balanced": 0.6457089050982878,
+        "confirmed_rate": 0.3428906851554002,
+        "dismissed_rate": 0.051472874958824355
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 1613,
+          "fp": 127,
+          "tn": 3351,
+          "tp": 1079
+        },
+        "any": {
+          "fn": 34,
+          "fp": 12,
+          "tn": 264,
+          "tp": 43
+        },
+        "balanced": 0.625244016253523,
+        "confirmed_rate": 0.2796093855599447,
+        "dismissed_rate": 0.029121353052898688
+      },
+      "tests": 608
+    },
+    "removed": [
+      [
+        "79815286e32e2fa88d0e08759cc9bfded8cad8fc",
+        524
+      ],
+      [
+        "9170975b9bfccd0f7b2dc6f98b319d732370c756",
+        437
+      ],
+      [
+        "b0e213e963fe9ca76fb07212c6c2a1c9316af060",
+        430
+      ],
+      [
+        "620ada835f0d4233e560c863d1e7abdf2f894b5f",
+        284
+      ],
+      [
+        "6a66dcf61e473698c20cf3f3fa018eebaaab6057",
+        190
+      ]
+    ],
+    "versioned": {
+      "alerts": 2107,
+      "builds": 265,
+      "commits": 264,
+      "median05": {
+        "alert": {
+          "fn": 4,
+          "fp": 1146,
+          "tn": 308,
+          "tp": 649
+        },
+        "any": {
+          "fn": 1,
+          "fp": 167,
+          "tn": 79,
+          "tp": 17
+        },
+        "balanced": 0.6750670612069238,
+        "confirmed_rate": 0.9284652037998118,
+        "dismissed_rate": 0.5783310813859642
+      },
+      "median25": {
+        "alert": {
+          "fn": 348,
+          "fp": 123,
+          "tn": 1331,
+          "tp": 305
+        },
+        "any": {
+          "fn": 5,
+          "fp": 33,
+          "tn": 213,
+          "tp": 13
+        },
+        "balanced": 0.7573269421496422,
+        "confirmed_rate": 0.5935327341488744,
+        "dismissed_rate": 0.07887884984958991
+      },
+      "mixed": 11,
+      "mw": {
+        "alert": {
+          "fn": 5,
+          "fp": 1225,
+          "tn": 229,
+          "tp": 648
+        },
+        "any": {
+          "fn": 0,
+          "fp": 217,
+          "tn": 29,
+          "tp": 18
+        },
+        "balanced": 0.5385501007144367,
+        "confirmed_rate": 0.8902116402116402,
+        "dismissed_rate": 0.8131114387827669
+      },
+      "negative_commits": 257,
+      "positive": 653,
+      "positive_commits": 18,
+      "projects": 4,
+      "series": 1194,
+      "short_bipec": {
+        "alert": {
+          "fn": 130,
+          "fp": 32,
+          "tn": 1422,
+          "tp": 523
+        },
+        "any": {
+          "fn": 9,
+          "fp": 8,
+          "tn": 238,
+          "tp": 9
+        },
+        "balanced": 0.7004575068233355,
+        "confirmed_rate": 0.4197295361495049,
+        "dismissed_rate": 0.01881452250283394
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 653,
+          "fp": 0,
+          "tn": 1454,
+          "tp": 0
+        },
+        "any": {
+          "fn": 18,
+          "fp": 0,
+          "tn": 246,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 6,
+          "fp": 951,
+          "tn": 503,
+          "tp": 647
+        },
+        "any": {
+          "fn": 1,
+          "fp": 157,
+          "tn": 89,
+          "tp": 17
+        },
+        "balanced": 0.6782406709412152,
+        "confirmed_rate": 0.861904761904762,
+        "dismissed_rate": 0.5054234200223314
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 11,
+          "fp": 773,
+          "tn": 681,
+          "tp": 642
+        },
+        "any": {
+          "fn": 2,
+          "fp": 124,
+          "tn": 122,
+          "tp": 16
+        },
+        "balanced": 0.729428269675157,
+        "confirmed_rate": 0.8062429815775896,
+        "dismissed_rate": 0.3473864422272756
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 69,
+          "fp": 384,
+          "tn": 1070,
+          "tp": 584
+        },
+        "any": {
+          "fn": 1,
+          "fp": 66,
+          "tn": 180,
+          "tp": 17
+        },
+        "balanced": 0.8636917550854892,
+        "confirmed_rate": 0.8890229344340242,
+        "dismissed_rate": 0.16163942426304562
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 120,
+          "fp": 237,
+          "tn": 1217,
+          "tp": 533
+        },
+        "any": {
+          "fn": 2,
+          "fp": 43,
+          "tn": 203,
+          "tp": 16
+        },
+        "balanced": 0.8567051021738773,
+        "confirmed_rate": 0.8114914969599482,
+        "dismissed_rate": 0.09808129261219337
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 337,
+          "fp": 103,
+          "tn": 1351,
+          "tp": 316
+        },
+        "any": {
+          "fn": 5,
+          "fp": 27,
+          "tn": 219,
+          "tp": 13
+        },
+        "balanced": 0.7269694379816991,
+        "confirmed_rate": 0.5222946085608444,
+        "dismissed_rate": 0.06835573259744614
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 375,
+          "fp": 75,
+          "tn": 1379,
+          "tp": 278
+        },
+        "any": {
+          "fn": 7,
+          "fp": 17,
+          "tn": 229,
+          "tp": 11
+        },
+        "balanced": 0.6957769827874204,
+        "confirmed_rate": 0.4354558577641587,
+        "dismissed_rate": 0.043901892189317955
+      },
+      "tests": 330
+    },
+    "without_five": {
+      "alerts": 6214,
+      "builds": 948,
+      "commits": 924,
+      "median05": {
+        "alert": {
+          "fn": 30,
+          "fp": 3956,
+          "tn": 909,
+          "tp": 1319
+        },
+        "any": {
+          "fn": 1,
+          "fp": 546,
+          "tn": 270,
+          "tp": 107
+        },
+        "balanced": 0.6768553224596334,
+        "confirmed_rate": 0.9502998972386818,
+        "dismissed_rate": 0.5965892523194148
+      },
+      "median25": {
+        "alert": {
+          "fn": 623,
+          "fp": 600,
+          "tn": 4265,
+          "tp": 726
+        },
+        "any": {
+          "fn": 40,
+          "fp": 146,
+          "tn": 670,
+          "tp": 68
+        },
+        "balanced": 0.6638709965048062,
+        "confirmed_rate": 0.4501760080542764,
+        "dismissed_rate": 0.122434015044664
+      },
+      "mixed": 62,
+      "mw": {
+        "alert": {
+          "fn": 85,
+          "fp": 4201,
+          "tn": 664,
+          "tp": 1264
+        },
+        "any": {
+          "fn": 3,
+          "fp": 714,
+          "tn": 102,
+          "tp": 105
+        },
+        "balanced": 0.5317140068246649,
+        "confirmed_rate": 0.8883565915702764,
+        "dismissed_rate": 0.8249285779209466
+      },
+      "negative_commits": 878,
+      "positive": 1349,
+      "positive_commits": 108,
+      "projects": 6,
+      "series": 2526,
+      "short_bipec": {
+        "alert": {
+          "fn": 800,
+          "fp": 185,
+          "tn": 4680,
+          "tp": 549
+        },
+        "any": {
+          "fn": 61,
+          "fp": 44,
+          "tn": 772,
+          "tp": 47
+        },
+        "balanced": 0.6454644992120669,
+        "confirmed_rate": 0.32122532560168193,
+        "dismissed_rate": 0.03029632717754794
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 1349,
+          "fp": 0,
+          "tn": 4865,
+          "tp": 0
+        },
+        "any": {
+          "fn": 108,
+          "fp": 0,
+          "tn": 816,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 141,
+          "fp": 3251,
+          "tn": 1614,
+          "tp": 1208
+        },
+        "any": {
+          "fn": 6,
+          "fp": 524,
+          "tn": 292,
+          "tp": 102
+        },
+        "balanced": 0.6533684369944052,
+        "confirmed_rate": 0.824280649966813,
+        "dismissed_rate": 0.5175437759780028
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 170,
+          "fp": 2773,
+          "tn": 2092,
+          "tp": 1179
+        },
+        "any": {
+          "fn": 11,
+          "fp": 414,
+          "tn": 402,
+          "tp": 97
+        },
+        "balanced": 0.6923135672291163,
+        "confirmed_rate": 0.7551962219671415,
+        "dismissed_rate": 0.3705690875089089
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 459,
+          "fp": 1258,
+          "tn": 3607,
+          "tp": 890
+        },
+        "any": {
+          "fn": 11,
+          "fp": 242,
+          "tn": 574,
+          "tp": 97
+        },
+        "balanced": 0.7584116192564413,
+        "confirmed_rate": 0.7102294896159956,
+        "dismissed_rate": 0.19340625110311313
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 575,
+          "fp": 838,
+          "tn": 4027,
+          "tp": 774
+        },
+        "any": {
+          "fn": 24,
+          "fp": 154,
+          "tn": 662,
+          "tp": 84
+        },
+        "balanced": 0.715875469809198,
+        "confirmed_rate": 0.5456176914171658,
+        "dismissed_rate": 0.11386675179876973
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 845,
+          "fp": 454,
+          "tn": 4411,
+          "tp": 504
+        },
+        "any": {
+          "fn": 43,
+          "fp": 110,
+          "tn": 706,
+          "tp": 65
+        },
+        "balanced": 0.6425125609539741,
+        "confirmed_rate": 0.3753981666990568,
+        "dismissed_rate": 0.09037304479110858
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 909,
+          "fp": 288,
+          "tn": 4577,
+          "tp": 440
+        },
+        "any": {
+          "fn": 54,
+          "fp": 64,
+          "tn": 752,
+          "tp": 54
+        },
+        "balanced": 0.6226421101879598,
+        "confirmed_rate": 0.29539166503332825,
+        "dismissed_rate": 0.05010744465740869
+      },
+      "tests": 571
+    }
+  },
+  "deployment": {
+    "bipec": {
+      "agreement": {
+        "alert": {
+          "fn": 756,
+          "fp": 162,
+          "tn": 2186,
+          "tp": 873
+        },
+        "any": {
+          "fn": 40,
+          "fp": 38,
+          "tn": 477,
+          "tp": 37
+        },
+        "balanced": 0.6309462243235313,
+        "confirmed_rate": 0.3133333050864817,
+        "dismissed_rate": 0.05144085643941911
+      },
+      "all": {
+        "early": 0,
+        "median": 10,
+        "silent": 2942,
+        "timely": 1035,
+        "total": 3977
+      },
+      "confirmed": {
+        "early": 0,
+        "median": 10,
+        "silent": 756,
+        "timely": 873,
+        "total": 1629
+      },
+      "dismissed": {
+        "early": 0,
+        "median": 10.0,
+        "silent": 2186,
+        "timely": 162,
+        "total": 2348
+      }
+    },
+    "cohort": {
+      "alerts": 3977,
+      "builds": 604,
+      "commits": 592,
+      "mixed": 39,
+      "negative_commits": 554,
+      "positive": 1629,
+      "positive_commits": 77,
+      "projects": 6,
+      "series": 2526,
+      "tests": 661
+    },
+    "otava": {
+      "agreement": {
+        "alert": {
+          "fn": 468,
+          "fp": 1800,
+          "tn": 548,
+          "tp": 1161
+        },
+        "any": {
+          "fn": 5,
+          "fp": 399,
+          "tn": 116,
+          "tp": 72
+        },
+        "balanced": 0.5232930026509945,
+        "confirmed_rate": 0.7323271667011442,
+        "dismissed_rate": 0.6857411613991551
+      },
+      "all": {
+        "early": 715,
+        "median": 0,
+        "silent": 301,
+        "timely": 2961,
+        "total": 3977
+      },
+      "confirmed": {
+        "early": 456,
+        "median": 0,
+        "silent": 12,
+        "timely": 1161,
+        "total": 1629
+      },
+      "dismissed": {
+        "early": 259,
+        "median": 1.0,
+        "silent": 289,
+        "timely": 1800,
+        "total": 2348
+      }
+    },
+    "two05": {
+      "agreement": {
+        "alert": {
+          "fn": 368,
+          "fp": 804,
+          "tn": 1544,
+          "tp": 1261
+        },
+        "any": {
+          "fn": 6,
+          "fp": 177,
+          "tn": 338,
+          "tp": 71
+        },
+        "balanced": 0.7469176219125506,
+        "confirmed_rate": 0.7530659943614001,
+        "dismissed_rate": 0.25923075053629896
+      },
+      "all": {
+        "early": 269,
+        "median": 1,
+        "silent": 1643,
+        "timely": 2065,
+        "total": 3977
+      },
+      "confirmed": {
+        "early": 199,
+        "median": 1,
+        "silent": 169,
+        "timely": 1261,
+        "total": 1629
+      },
+      "dismissed": {
+        "early": 70,
+        "median": 1.0,
+        "silent": 1474,
+        "timely": 804,
+        "total": 2348
+      }
+    },
+    "two25": {
+      "agreement": {
+        "alert": {
+          "fn": 706,
+          "fp": 337,
+          "tn": 2011,
+          "tp": 923
+        },
+        "any": {
+          "fn": 25,
+          "fp": 80,
+          "tn": 435,
+          "tp": 52
+        },
+        "balanced": 0.6761548544788017,
+        "confirmed_rate": 0.46437030540652,
+        "dismissed_rate": 0.11206059644891662
+      },
+      "all": {
+        "early": 95,
+        "median": 1.0,
+        "silent": 2622,
+        "timely": 1260,
+        "total": 3977
+      },
+      "confirmed": {
+        "early": 48,
+        "median": 1,
+        "silent": 658,
+        "timely": 923,
+        "total": 1629
+      },
+      "dismissed": {
+        "early": 47,
+        "median": 1,
+        "silent": 1964,
+        "timely": 337,
+        "total": 2348
+      }
+    }
+  },
+  "execution": {
+    "first_bipec": {
+      "calls": 79540,
+      "constant": 21,
+      "errors": 0,
+      "ns": 469565788612
+    },
+    "first_otava": {
+      "calls": 79540,
+      "constant": 21,
+      "errors": 0,
+      "ns": 115812321181
+    },
+    "long_bipec": {
+      "calls": 1609,
+      "constant": 0,
+      "errors": 0,
+      "ns": 588281531163
+    },
+    "long_otava": {
+      "calls": 1609,
+      "constant": 0,
+      "errors": 0,
+      "ns": 30201074293
+    },
+    "short_bipec": {
+      "calls": 8079,
+      "constant": 0,
+      "errors": 0,
+      "ns": 67988232399
+    },
+    "short_otava": {
+      "calls": 8079,
+      "constant": 0,
+      "errors": 0,
+      "ns": 20137946441
+    }
+  },
+  "paired": {
+    "all": {
+      "alerts": 1609,
+      "builds": 95,
+      "commits": 93,
+      "long_bipec": {
+        "alert": {
+          "fn": 460,
+          "fp": 17,
+          "tn": 702,
+          "tp": 430
+        },
+        "any": {
+          "fn": 14,
+          "fp": 2,
+          "tn": 66,
+          "tp": 11
+        },
+        "balanced": 0.6098537148462678,
+        "confirmed_rate": 0.23116761424482563,
+        "dismissed_rate": 0.011460184552289815
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 26,
+          "fp": 602,
+          "tn": 117,
+          "tp": 864
+        },
+        "any": {
+          "fn": 0,
+          "fp": 57,
+          "tn": 11,
+          "tp": 25
+        },
+        "balanced": 0.59266991592995,
+        "confirmed_rate": 0.9443021346469622,
+        "dismissed_rate": 0.7589623027870622
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 40,
+          "fp": 568,
+          "tn": 151,
+          "tp": 850
+        },
+        "any": {
+          "fn": 0,
+          "fp": 49,
+          "tn": 19,
+          "tp": 25
+        },
+        "balanced": 0.6349558897407206,
+        "confirmed_rate": 0.8956176457225933,
+        "dismissed_rate": 0.625705866241152
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "median05": {
+        "alert": {
+          "fn": 4,
+          "fp": 701,
+          "tn": 18,
+          "tp": 886
+        },
+        "any": {
+          "fn": 0,
+          "fp": 65,
+          "tn": 3,
+          "tp": 25
+        },
+        "balanced": 0.5160410413385242,
+        "confirmed_rate": 0.9595256916996048,
+        "dismissed_rate": 0.9274436090225564
+      },
+      "median25": {
+        "alert": {
+          "fn": 502,
+          "fp": 42,
+          "tn": 677,
+          "tp": 388
+        },
+        "any": {
+          "fn": 8,
+          "fp": 6,
+          "tn": 62,
+          "tp": 17
+        },
+        "balanced": 0.7156220288693658,
+        "confirmed_rate": 0.5034828067852608,
+        "dismissed_rate": 0.07223874904652937
+      },
+      "mixed": 8,
+      "mw": {
+        "alert": {
+          "fn": 2,
+          "fp": 667,
+          "tn": 52,
+          "tp": 888
+        },
+        "any": {
+          "fn": 1,
+          "fp": 64,
+          "tn": 4,
+          "tp": 24
+        },
+        "balanced": 0.531164274322169,
+        "confirmed_rate": 0.9566666666666667,
+        "dismissed_rate": 0.8943381180223285
+      },
+      "negative_commits": 76,
+      "positive": 890,
+      "positive_commits": 25,
+      "projects": 2,
+      "series": 958,
+      "short_bipec": {
+        "alert": {
+          "fn": 136,
+          "fp": 18,
+          "tn": 701,
+          "tp": 754
+        },
+        "any": {
+          "fn": 11,
+          "fp": 2,
+          "tn": 66,
+          "tp": 14
+        },
+        "balanced": 0.6692119329518427,
+        "confirmed_rate": 0.36393508713859063,
+        "dismissed_rate": 0.025511221234905446
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 14,
+          "fp": 599,
+          "tn": 120,
+          "tp": 876
+        },
+        "any": {
+          "fn": 0,
+          "fp": 58,
+          "tn": 10,
+          "tp": 25
+        },
+        "balanced": 0.5779764386139861,
+        "confirmed_rate": 0.9086436781609195,
+        "dismissed_rate": 0.7526908009329473
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 19,
+          "fp": 565,
+          "tn": 154,
+          "tp": 871
+        },
+        "any": {
+          "fn": 0,
+          "fp": 51,
+          "tn": 17,
+          "tp": 25
+        },
+        "balanced": 0.6376126993882469,
+        "confirmed_rate": 0.9047375143597033,
+        "dismissed_rate": 0.6295121155832093
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "tests": 289
+    },
+    "latencies": {
+      "alerts": 0,
+      "builds": 0,
+      "commits": 0,
+      "long_bipec": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "median05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "median25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "mixed": 0,
+      "mw": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "negative_commits": 0,
+      "positive": 0,
+      "positive_commits": 0,
+      "projects": 0,
+      "series": 0,
+      "short_bipec": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "tests": 0
+    },
+    "main": {
+      "alerts": 1609,
+      "builds": 95,
+      "commits": 93,
+      "long_bipec": {
+        "alert": {
+          "fn": 460,
+          "fp": 17,
+          "tn": 702,
+          "tp": 430
+        },
+        "any": {
+          "fn": 14,
+          "fp": 2,
+          "tn": 66,
+          "tp": 11
+        },
+        "balanced": 0.6098537148462678,
+        "confirmed_rate": 0.23116761424482563,
+        "dismissed_rate": 0.011460184552289815
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 26,
+          "fp": 602,
+          "tn": 117,
+          "tp": 864
+        },
+        "any": {
+          "fn": 0,
+          "fp": 57,
+          "tn": 11,
+          "tp": 25
+        },
+        "balanced": 0.59266991592995,
+        "confirmed_rate": 0.9443021346469622,
+        "dismissed_rate": 0.7589623027870622
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 40,
+          "fp": 568,
+          "tn": 151,
+          "tp": 850
+        },
+        "any": {
+          "fn": 0,
+          "fp": 49,
+          "tn": 19,
+          "tp": 25
+        },
+        "balanced": 0.6349558897407206,
+        "confirmed_rate": 0.8956176457225933,
+        "dismissed_rate": 0.625705866241152
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "median05": {
+        "alert": {
+          "fn": 4,
+          "fp": 701,
+          "tn": 18,
+          "tp": 886
+        },
+        "any": {
+          "fn": 0,
+          "fp": 65,
+          "tn": 3,
+          "tp": 25
+        },
+        "balanced": 0.5160410413385242,
+        "confirmed_rate": 0.9595256916996048,
+        "dismissed_rate": 0.9274436090225564
+      },
+      "median25": {
+        "alert": {
+          "fn": 502,
+          "fp": 42,
+          "tn": 677,
+          "tp": 388
+        },
+        "any": {
+          "fn": 8,
+          "fp": 6,
+          "tn": 62,
+          "tp": 17
+        },
+        "balanced": 0.7156220288693658,
+        "confirmed_rate": 0.5034828067852608,
+        "dismissed_rate": 0.07223874904652937
+      },
+      "mixed": 8,
+      "mw": {
+        "alert": {
+          "fn": 2,
+          "fp": 667,
+          "tn": 52,
+          "tp": 888
+        },
+        "any": {
+          "fn": 1,
+          "fp": 64,
+          "tn": 4,
+          "tp": 24
+        },
+        "balanced": 0.531164274322169,
+        "confirmed_rate": 0.9566666666666667,
+        "dismissed_rate": 0.8943381180223285
+      },
+      "negative_commits": 76,
+      "positive": 890,
+      "positive_commits": 25,
+      "projects": 2,
+      "series": 958,
+      "short_bipec": {
+        "alert": {
+          "fn": 136,
+          "fp": 18,
+          "tn": 701,
+          "tp": 754
+        },
+        "any": {
+          "fn": 11,
+          "fp": 2,
+          "tn": 66,
+          "tp": 14
+        },
+        "balanced": 0.6692119329518427,
+        "confirmed_rate": 0.36393508713859063,
+        "dismissed_rate": 0.025511221234905446
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 14,
+          "fp": 599,
+          "tn": 120,
+          "tp": 876
+        },
+        "any": {
+          "fn": 0,
+          "fp": 58,
+          "tn": 10,
+          "tp": 25
+        },
+        "balanced": 0.5779764386139861,
+        "confirmed_rate": 0.9086436781609195,
+        "dismissed_rate": 0.7526908009329473
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 19,
+          "fp": 565,
+          "tn": 154,
+          "tp": 871
+        },
+        "any": {
+          "fn": 0,
+          "fp": 51,
+          "tn": 17,
+          "tp": 25
+        },
+        "balanced": 0.6376126993882469,
+        "confirmed_rate": 0.9047375143597033,
+        "dismissed_rate": 0.6295121155832093
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "tests": 289
+    },
+    "rates": {
+      "alerts": 1609,
+      "builds": 95,
+      "commits": 93,
+      "long_bipec": {
+        "alert": {
+          "fn": 460,
+          "fp": 17,
+          "tn": 702,
+          "tp": 430
+        },
+        "any": {
+          "fn": 14,
+          "fp": 2,
+          "tn": 66,
+          "tp": 11
+        },
+        "balanced": 0.6098537148462678,
+        "confirmed_rate": 0.23116761424482563,
+        "dismissed_rate": 0.011460184552289815
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 26,
+          "fp": 602,
+          "tn": 117,
+          "tp": 864
+        },
+        "any": {
+          "fn": 0,
+          "fp": 57,
+          "tn": 11,
+          "tp": 25
+        },
+        "balanced": 0.59266991592995,
+        "confirmed_rate": 0.9443021346469622,
+        "dismissed_rate": 0.7589623027870622
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 40,
+          "fp": 568,
+          "tn": 151,
+          "tp": 850
+        },
+        "any": {
+          "fn": 0,
+          "fp": 49,
+          "tn": 19,
+          "tp": 25
+        },
+        "balanced": 0.6349558897407206,
+        "confirmed_rate": 0.8956176457225933,
+        "dismissed_rate": 0.625705866241152
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "median05": {
+        "alert": {
+          "fn": 4,
+          "fp": 701,
+          "tn": 18,
+          "tp": 886
+        },
+        "any": {
+          "fn": 0,
+          "fp": 65,
+          "tn": 3,
+          "tp": 25
+        },
+        "balanced": 0.5160410413385242,
+        "confirmed_rate": 0.9595256916996048,
+        "dismissed_rate": 0.9274436090225564
+      },
+      "median25": {
+        "alert": {
+          "fn": 502,
+          "fp": 42,
+          "tn": 677,
+          "tp": 388
+        },
+        "any": {
+          "fn": 8,
+          "fp": 6,
+          "tn": 62,
+          "tp": 17
+        },
+        "balanced": 0.7156220288693658,
+        "confirmed_rate": 0.5034828067852608,
+        "dismissed_rate": 0.07223874904652937
+      },
+      "mixed": 8,
+      "mw": {
+        "alert": {
+          "fn": 2,
+          "fp": 667,
+          "tn": 52,
+          "tp": 888
+        },
+        "any": {
+          "fn": 1,
+          "fp": 64,
+          "tn": 4,
+          "tp": 24
+        },
+        "balanced": 0.531164274322169,
+        "confirmed_rate": 0.9566666666666667,
+        "dismissed_rate": 0.8943381180223285
+      },
+      "negative_commits": 76,
+      "positive": 890,
+      "positive_commits": 25,
+      "projects": 2,
+      "series": 958,
+      "short_bipec": {
+        "alert": {
+          "fn": 136,
+          "fp": 18,
+          "tn": 701,
+          "tp": 754
+        },
+        "any": {
+          "fn": 11,
+          "fp": 2,
+          "tn": 66,
+          "tp": 14
+        },
+        "balanced": 0.6692119329518427,
+        "confirmed_rate": 0.36393508713859063,
+        "dismissed_rate": 0.025511221234905446
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 890,
+          "fp": 0,
+          "tn": 719,
+          "tp": 0
+        },
+        "any": {
+          "fn": 25,
+          "fp": 0,
+          "tn": 68,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 14,
+          "fp": 599,
+          "tn": 120,
+          "tp": 876
+        },
+        "any": {
+          "fn": 0,
+          "fp": 58,
+          "tn": 10,
+          "tp": 25
+        },
+        "balanced": 0.5779764386139861,
+        "confirmed_rate": 0.9086436781609195,
+        "dismissed_rate": 0.7526908009329473
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 19,
+          "fp": 565,
+          "tn": 154,
+          "tp": 871
+        },
+        "any": {
+          "fn": 0,
+          "fp": 51,
+          "tn": 17,
+          "tp": 25
+        },
+        "balanced": 0.6376126993882469,
+        "confirmed_rate": 0.9047375143597033,
+        "dismissed_rate": 0.6295121155832093
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 117,
+          "fp": 215,
+          "tn": 504,
+          "tp": 773
+        },
+        "any": {
+          "fn": 8,
+          "fp": 26,
+          "tn": 42,
+          "tp": 17
+        },
+        "balanced": 0.6222409303152024,
+        "confirmed_rate": 0.5270338846297972,
+        "dismissed_rate": 0.28255202399939244
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 165,
+          "fp": 169,
+          "tn": 550,
+          "tp": 725
+        },
+        "any": {
+          "fn": 8,
+          "fp": 19,
+          "tn": 49,
+          "tp": 17
+        },
+        "balanced": 0.6398043878493653,
+        "confirmed_rate": 0.46807235889915605,
+        "dismissed_rate": 0.1884635832004253
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 493,
+          "fp": 37,
+          "tn": 682,
+          "tp": 397
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 61,
+          "tp": 12
+        },
+        "balanced": 0.5999831728730075,
+        "confirmed_rate": 0.2642468386449291,
+        "dismissed_rate": 0.06428049289891395
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 504,
+          "fp": 16,
+          "tn": 703,
+          "tp": 386
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 65,
+          "tp": 12
+        },
+        "balanced": 0.6083552983277102,
+        "confirmed_rate": 0.2554898364215022,
+        "dismissed_rate": 0.03877923976608187
+      },
+      "tests": 289
+    },
+    "removed": [
+      [
+        "9170975b9bfccd0f7b2dc6f98b319d732370c756",
+        406
+      ],
+      [
+        "b0e213e963fe9ca76fb07212c6c2a1c9316af060",
+        257
+      ],
+      [
+        "8786456fa909e88c9ed6e7f019b1d519e005e677",
+        132
+      ],
+      [
+        "4099baf59544e56922641fe10b5cc07d5a99e591",
+        75
+      ],
+      [
+        "620ada835f0d4233e560c863d1e7abdf2f894b5f",
+        74
+      ]
+    ],
+    "versioned": {
+      "alerts": 0,
+      "builds": 0,
+      "commits": 0,
+      "long_bipec": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "median05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "median25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "mixed": 0,
+      "mw": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "negative_commits": 0,
+      "positive": 0,
+      "positive_commits": 0,
+      "projects": 0,
+      "series": 0,
+      "short_bipec": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "any": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "tp": 0
+        },
+        "balanced": null,
+        "confirmed_rate": null,
+        "dismissed_rate": null
+      },
+      "tests": 0
+    },
+    "without_five": {
+      "alerts": 665,
+      "builds": 90,
+      "commits": 88,
+      "long_bipec": {
+        "alert": {
+          "fn": 91,
+          "fp": 5,
+          "tn": 489,
+          "tp": 80
+        },
+        "any": {
+          "fn": 14,
+          "fp": 1,
+          "tn": 65,
+          "tp": 8
+        },
+        "balanced": 0.5918495698325243,
+        "confirmed_rate": 0.18711875245966156,
+        "dismissed_rate": 0.0034196127946127947
+      },
+      "long_bipec_exact": {
+        "alert": {
+          "fn": 171,
+          "fp": 0,
+          "tn": 494,
+          "tp": 0
+        },
+        "any": {
+          "fn": 22,
+          "fp": 0,
+          "tn": 66,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "long_otava": {
+        "alert": {
+          "fn": 2,
+          "fp": 377,
+          "tn": 117,
+          "tp": 169
+        },
+        "any": {
+          "fn": 0,
+          "fp": 55,
+          "tn": 11,
+          "tp": 22
+        },
+        "balanced": 0.5969113098926868,
+        "confirmed_rate": 0.9393939393939394,
+        "dismissed_rate": 0.7455713196085657
+      },
+      "long_otava_exact": {
+        "alert": {
+          "fn": 7,
+          "fp": 344,
+          "tn": 150,
+          "tp": 164
+        },
+        "any": {
+          "fn": 0,
+          "fp": 47,
+          "tn": 19,
+          "tp": 22
+        },
+        "balanced": 0.639688787045164,
+        "confirmed_rate": 0.8852813852813852,
+        "dismissed_rate": 0.6059038111910573
+      },
+      "long_two05": {
+        "alert": {
+          "fn": 39,
+          "fp": 126,
+          "tn": 368,
+          "tp": 132
+        },
+        "any": {
+          "fn": 8,
+          "fp": 25,
+          "tn": 41,
+          "tp": 14
+        },
+        "balanced": 0.6048737162772251,
+        "confirmed_rate": 0.4762958532695375,
+        "dismissed_rate": 0.2665484207150874
+      },
+      "long_two05_exact": {
+        "alert": {
+          "fn": 48,
+          "fp": 82,
+          "tn": 412,
+          "tp": 123
+        },
+        "any": {
+          "fn": 8,
+          "fp": 18,
+          "tn": 48,
+          "tp": 14
+        },
+        "balanced": 0.6227328633030388,
+        "confirmed_rate": 0.4137958532695375,
+        "dismissed_rate": 0.16833012666346
+      },
+      "long_two25": {
+        "alert": {
+          "fn": 121,
+          "fp": 33,
+          "tn": 461,
+          "tp": 50
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 59,
+          "tp": 9
+        },
+        "balanced": 0.5851117489449826,
+        "confirmed_rate": 0.22418624039437438,
+        "dismissed_rate": 0.05396274250440917
+      },
+      "long_two25_exact": {
+        "alert": {
+          "fn": 126,
+          "fp": 12,
+          "tn": 482,
+          "tp": 45
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 63,
+          "tp": 9
+        },
+        "balanced": 0.5939310452343746,
+        "confirmed_rate": 0.21490684355516892,
+        "dismissed_rate": 0.02704475308641975
+      },
+      "median05": {
+        "alert": {
+          "fn": 1,
+          "fp": 476,
+          "tn": 18,
+          "tp": 170
+        },
+        "any": {
+          "fn": 0,
+          "fp": 63,
+          "tn": 3,
+          "tp": 22
+        },
+        "balanced": 0.5155663780663781,
+        "confirmed_rate": 0.9545454545454546,
+        "dismissed_rate": 0.9234126984126985
+      },
+      "median25": {
+        "alert": {
+          "fn": 98,
+          "fp": 27,
+          "tn": 467,
+          "tp": 73
+        },
+        "any": {
+          "fn": 8,
+          "fp": 5,
+          "tn": 61,
+          "tp": 14
+        },
+        "balanced": 0.7196013468363688,
+        "confirmed_rate": 0.4995287806292591,
+        "dismissed_rate": 0.06032608695652174
+      },
+      "mixed": 6,
+      "mw": {
+        "alert": {
+          "fn": 2,
+          "fp": 442,
+          "tn": 52,
+          "tp": 169
+        },
+        "any": {
+          "fn": 1,
+          "fp": 62,
+          "tn": 4,
+          "tp": 21
+        },
+        "balanced": 0.5311447811447811,
+        "confirmed_rate": 0.9507575757575758,
+        "dismissed_rate": 0.8884680134680135
+      },
+      "negative_commits": 72,
+      "positive": 171,
+      "positive_commits": 22,
+      "projects": 2,
+      "series": 395,
+      "short_bipec": {
+        "alert": {
+          "fn": 66,
+          "fp": 10,
+          "tn": 484,
+          "tp": 105
+        },
+        "any": {
+          "fn": 11,
+          "fp": 2,
+          "tn": 64,
+          "tp": 11
+        },
+        "balanced": 0.6370806672615883,
+        "confirmed_rate": 0.29315333789018,
+        "dismissed_rate": 0.018992003367003366
+      },
+      "short_bipec_exact": {
+        "alert": {
+          "fn": 171,
+          "fp": 0,
+          "tn": 494,
+          "tp": 0
+        },
+        "any": {
+          "fn": 22,
+          "fp": 0,
+          "tn": 66,
+          "tp": 0
+        },
+        "balanced": 0.5,
+        "confirmed_rate": 0,
+        "dismissed_rate": 0
+      },
+      "short_otava": {
+        "alert": {
+          "fn": 7,
+          "fp": 376,
+          "tn": 118,
+          "tp": 164
+        },
+        "any": {
+          "fn": 0,
+          "fp": 56,
+          "tn": 10,
+          "tp": 22
+        },
+        "balanced": 0.5784205236538353,
+        "confirmed_rate": 0.896969696969697,
+        "dismissed_rate": 0.7401286496620264
+      },
+      "short_otava_exact": {
+        "alert": {
+          "fn": 8,
+          "fp": 343,
+          "tn": 151,
+          "tp": 163
+        },
+        "any": {
+          "fn": 0,
+          "fp": 49,
+          "tn": 17,
+          "tp": 22
+        },
+        "balanced": 0.6410415253373369,
+        "confirmed_rate": 0.8931818181818182,
+        "dismissed_rate": 0.6110987675071442
+      },
+      "short_two05": {
+        "alert": {
+          "fn": 39,
+          "fp": 126,
+          "tn": 368,
+          "tp": 132
+        },
+        "any": {
+          "fn": 8,
+          "fp": 25,
+          "tn": 41,
+          "tp": 14
+        },
+        "balanced": 0.6048737162772251,
+        "confirmed_rate": 0.4762958532695375,
+        "dismissed_rate": 0.2665484207150874
+      },
+      "short_two05_exact": {
+        "alert": {
+          "fn": 48,
+          "fp": 82,
+          "tn": 412,
+          "tp": 123
+        },
+        "any": {
+          "fn": 8,
+          "fp": 18,
+          "tn": 48,
+          "tp": 14
+        },
+        "balanced": 0.6227328633030388,
+        "confirmed_rate": 0.4137958532695375,
+        "dismissed_rate": 0.16833012666346
+      },
+      "short_two25": {
+        "alert": {
+          "fn": 121,
+          "fp": 33,
+          "tn": 461,
+          "tp": 50
+        },
+        "any": {
+          "fn": 13,
+          "fp": 7,
+          "tn": 59,
+          "tp": 9
+        },
+        "balanced": 0.5851117489449826,
+        "confirmed_rate": 0.22418624039437438,
+        "dismissed_rate": 0.05396274250440917
+      },
+      "short_two25_exact": {
+        "alert": {
+          "fn": 126,
+          "fp": 12,
+          "tn": 482,
+          "tp": 45
+        },
+        "any": {
+          "fn": 13,
+          "fp": 3,
+          "tn": 63,
+          "tp": 9
+        },
+        "balanced": 0.5939310452343746,
+        "confirmed_rate": 0.21490684355516892,
+        "dismissed_rate": 0.02704475308641975
+      },
+      "tests": 131
+    }
+  }
+}

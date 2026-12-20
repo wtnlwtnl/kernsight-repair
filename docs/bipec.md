@@ -6,9 +6,10 @@ We read the [public paper](https://arxiv.org/abs/2408.12414)
 and inspected the released
 [implementation](https://github.com/SAP/BIPeC-A-Combined-Change-Point-Analyzer/tree/1e7c98d2297fa79630c52fbb01334020eb6a8e5c).
 This comparison follows all [earlier alarms](alarms-to-rules.md).
-Those data and results are known. We have verified the original
-implementation on a toy shift at index 20 with lengths 25 through
-417, but have not applied it to any of these traces.
+At the [protocol revision](https://github.com/wtnlwtnl/kernsight-repair/commit/70edf7a)
+we knew those earlier results. We had checked BIPeC on a toy shift
+at index 20 with lengths 25 through 417. The rolling results below
+were obtained after recording the choices.
 
 ## Fixed short-stream replay
 
@@ -53,3 +54,65 @@ This comparison tests a short-prefix application of BIPeC. It
 does not evaluate SAP's database test pipeline, its operational
 workload, its tuning procedure or its published success rate.
 Longer monitoring needs its own experiment.
+
+## Results
+
+Across 273,591 calls there were zero exceptions. The first alarm
+on any channel gave the following counts. Each supported decision
+covers every subset of local limits at the specified values.
+Gains and losses count paired changes in support against the
+original timing rule. A missing alarm earns no support.
+
+|Group|Trials|Timely|Median lag|Supported/issued|Job only, supported|Gains|Losses|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Discovery|336|198|10|113/117|33|16|59|
+|Repeat|336|215|10|133/136|40|12|58|
+|One call|336|196|10.5|111/112|43|10|51|
+|Sakila|960|650|10|24/26|8|2|9|
+
+None of these alarms arrived early. The original timing rule
+spent 44, 33, 39 and 115 opportunities early, with median lag
+one for timely alarms in all four groups. Many later alarms
+cannot recover the opportunities lost to silence. Both 5% variants
+retained their respective support counts in the table.
+For the 56 no-change jobs in each new routine run and the
+two 64-case Sakila shams, there were 0, 1, 1 and 3 timely alarms.
+No complete rule on those cases was supported.
+See the [full table](../results/bipec/study.json).
+
+The published call to PELT uses the installed dependency's
+default step of five. The split grid matters in short series.
+We keep the published results intact and test this choice
+separately in a [sensitivity study](bipec-grid.md).
+
+## Reproduction
+
+For the offline check only the project's research environment is needed.
+It reads the merged split locations, maps them to alarm arrivals and
+recomputes pilot, decisions, assessment and cost from their source rows.
+
+~~~sh
+python scripts/bipec_study.py --root results --out results/bipec --verify
+~~~
+
+For new runs on the same streams we used an isolated CPython 3.10.22
+environment in addition to the project's Python 3.12. Use the supplied
+wheel hashes. Review the pinned external code before running it in a
+disposable environment. The default source path is `data/bipec/src`.
+The fetch command gets the seven individual files and checks their
+SHA-256 against [the manifest](../manifests/bipec.json).
+
+~~~sh
+python scripts/bipec_trial.py --fetch --verify-source
+python3.10 -m venv runs/bipec-env
+runs/bipec-env/bin/python -m pip install --no-deps --only-binary=:all: --require-hashes -r manifests/bipec.lock
+export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/bipec_trial.py --check
+python scripts/bipec_trial.py
+python scripts/bipec_study.py
+~~~
+
+A source check alone does not reproduce the numerical outcomes.
+Compare `runs/bipec/study.json` with the published counts separately
+from machine-specific timing fields. Use `--resume` on the trial
+only if repeating an interrupted run in place.

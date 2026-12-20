@@ -25,8 +25,9 @@ a new change nearby, noise or a different triage objective.
 
 We have inspected these counts, data structure, available series
 lengths and metric names, project and revision multiplicities and
-the earlier results of the short software experiments. We have not
-tested any of the following methods against triage outcomes.
+the earlier results of the short software experiments. At the [protocol
+revision](https://github.com/wtnlwtnl/kernsight-repair/commit/0790fc3)
+we had not tested these methods against triage outcomes.
 
 ## Frozen cohort
 
@@ -124,3 +125,84 @@ conditional on historical alerts, their reviewed status and
 direction. Earlier alarms can be legitimate changes. No claim
 of correctness for their rejection is possible.
 
+## Findings
+
+Eight thousand and seventy-nine alerts represent 737 tests, 3,543
+series and 929 revisions. Of these revisions, 113 have at least one
+confirmed alert, 882 have at least one dismissal and 66 have both.
+Five revisions account for 1,865 windows. We give the fractions of
+confirmed and dismissed alerts corroborated after averaging equally
+over revisions in each class. TP and FP below count individual alerts
+out of 3,132 and 4,947 respectively. Drop 5 repeats the balanced
+score on the remaining 924 revisions.
+
+|Check|Confirmed|Dismissed|Balanced|Drop 5|TP|FP|
+|---|---:|---:|---:|---:|---:|---:|
+|BIPeC|.337|.031|.653|.645|1,916|224|
+|Otava|.831|.520|.656|.653|2,957|3,322|
+|Two highs at 25%|.385|.091|.647|.643|1,436|462|
+|Two highs at 5%|.716|.194|.761|.758|2,431|1,307|
+|Median at 25%, location given|.455|.123|.666|.664|1,618|611|
+|Median at 5%, location given|.952|.597|.677|.677|3,085|4,037|
+|Rank sum, location given|.893|.825|.534|.532|3,029|4,282|
+
+The two batch methods give close balanced scores for very different
+reasons. BIPeC corroborates fewer from both classes. On the 1,609
+paired windows from 93 revisions, increasing history from 36 to 412
+points changes the respective BIPeC and Otava scores from .669 to
+.610 and from .578 to .593. Neither result is representative of
+unreviewed commits. No detector call raised an exception.
+
+A split exactly at 24 is outside BIPeC's five-point grid for
+36 observations. All 2,140 matches within two observations are at
+25. For 412 observations the first 400-point chunk ends just
+before the candidate. The final chunk starts at 12. All 447
+matches are at 402 rather than 400. Consequently exact-match
+scores of .500 are not a fair measure of its detection ability.
+See the [separate grid check](bipec-grid.md).
+
+For the 3,977 alerts with the cost-increase direction, 1,629 were
+confirmed and 2,348 dismissed. Count the first arrival only. In
+this table TP and FP use a timely alarm as the decision. Lag is
+measured in recorded results, conditional on a timely alarm.
+
+|First alarm|Early|Timely|Silent|Median lag|TP|FP|Balanced|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|BIPeC|0|1,035|2,942|10|873|162|.631|
+|Otava|715|2,961|301|0|1,161|1,800|.523|
+|Two highs at 25%|95|1,260|2,622|1|923|337|.676|
+|Two highs at 5%|269|2,065|1,643|1|1,261|804|.747|
+
+The 5% rule is an informative **sensitivity control**. It was not
+used to nominate repairs on this data or to replace the main rule.
+See the [raw tallies and all strata](../results/mongo/study.json)
+and the [data credit](../results/mongo/NOTICE.md).
+
+## Reproduction
+
+No database engine is needed. The offline audit checks the archived
+split positions, alarms, filter outcomes, sensitivity analyses and
+counts. To re-create the window selection, download the original
+compressed tar archive linked above. With pymongo 4.20.3 available
+for BSON decoding, give its local path in the second command.
+The full archive checksum and the projection are both checked.
+No changes or writes to the original database are involved.
+
+~~~sh
+python scripts/mongo_study.py --root results/mongo --out results/mongo --verify
+python scripts/mongo_data.py --archive /path/to/archive.tgz --out results/mongo --verify
+~~~
+
+For a new detector run, first prepare the source and environments
+in [BIPeC](bipec.md) and [Otava](otava.md). These commands use the
+published window projection. They do not fetch the MongoDB archive.
+
+~~~sh
+export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/mongo_trial.py --source data/bipec/src --bipec runs/bipec-env/bin/python --otava .venv-detector/bin/python --check
+python scripts/mongo_trial.py --source data/bipec/src --bipec runs/bipec-env/bin/python --otava .venv-detector/bin/python
+python scripts/mongo_study.py
+~~~
+
+Use a fresh output directory or add `--resume` to an interrupted
+trial. Elapsed times may differ across machines.

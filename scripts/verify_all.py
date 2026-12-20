@@ -343,6 +343,8 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("bipec_study", "--root", root, "--out", root / "bipec", "--verify"),
+        ("mongo_study", "--root", root / "mongo", "--out", root / "mongo", "--verify"),
         (
             "ghrun_panel",
             "--history",
