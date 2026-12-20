@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("carryover_study", "--root", root, "--out", root / "carryover", "--verify"),
         ("self_study", "--root", root, "--out", root / "self", "--verify"),
         ("rank_order", "--out", root / "rank-live", "--verify"),
         ("rank_live", "--out", root / "rank-live", "--verify"),

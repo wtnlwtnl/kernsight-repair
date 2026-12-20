@@ -126,3 +126,75 @@ under the original cutoff. Optimality concerns deterministic
 upper thresholds on the total, keeping the request count and
 mean target fixed. More information or a different statistic
 could change the answer.
+
+## Certified thresholds and counterexamples
+
+The [rational certificates](../results/carryover/proof.json) include
+the interval endpoints, both count totals, the probability masses
+of the lower examples and power at an i.i.d. alternative. The upper
+bounds below are rounded **up**. The two witness columns report
+attained null rates, not worst-case estimates. All bits have marginal
+probability one half in those constructions.
+
+| Rows | Original | Witness at original | Robust | Mean intervals | Uniform upper bound | Witness one vote below robust |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 13 | 10 | 17.1875% | 12 | 7 | 4.604% | 5/64 |
+| 16 | 12 | 17.96875% | 14 | 8 | 4.518% | 9/128 |
+| 26 | 18 | 17.95654% | 21 | 8 | 4.430% | 235/4096 |
+
+For 13 rows, just six pairs of duplicate fair votes followed by
+one independent fair vote already give a 1/16 chance of reaching
+11. No effect beyond adjacent positions is needed for this simpler
+counterexample. Increasing the threshold has a cost. At independent
+0.8 votes, one true condition is accepted with probability 0.747
+versus 0.234 for 13 rows, 0.798 versus 0.352 for 16 rows and 0.941
+versus 0.578 for 26 rows. These are individual powers. Requiring
+multiple claims can be harder still.
+
+## What the stricter rule gives up
+
+Entries are **supported / issued**. Every term denotes the same
+frozen proposal with its original assessment and cutoff on the
+assessment. Only the confirmation cutoff changes. The image groups
+are the original dense image recordings. The separate six-period
+randomized experiment has a different schedule.
+
+| Trial group | Releases | Complete, original | Complete, robust | Fixed, robust |
+| --- | ---: | ---: | ---: | ---: |
+| Discovery | 336 | 156 / 159 | 119 / 120 | 101 / 102 |
+| Repeat | 336 | 179 / 183 | 145 / 145 | 118 / 118 |
+| One call | 336 | 152 / 155 | 115 / 117 | 91 / 93 |
+| Linked images | 120 | 64 / 66 | 57 / 58 | 43 / 44 |
+| Separate images | 120 | 58 / 59 | 51 / 51 | 40 / 41 |
+| Sakila | 960 | 37 / 39 | 26 / 26 | 26 / 26 |
+| DuckDB | 56 | 2 / 2 | 1 / 1 | 1 / 1 |
+| Two-candidate pipelines | 288 | 19 / 20 | 16 / 17 | 16 / 17 |
+
+Across the 2,264 three-candidate trials, the change removed
+11 of 15 unsupported complete reports but also 134 of 648 supported
+ones. At the anchor it reduced support from 761/772 to 626/631,
+and for five points of simultaneous variation from 576/593 to
+450/455. The fixed comparison fell from 467/477 to 420/425.
+Repeated routines and overlapping releases prevent a population
+interpretation. A withheld, supported report need not have been a
+true population claim. Nor do four assessment failures among 518
+returns measure a trial-level false-report rate.
+
+## Use and reconstruction
+
+Choose the dependence assumption before measuring. To use the
+[adapter](../kernsight/carryover.py) on an original plan, call
+`p = carryover.robust(p)` **before** requesting its confirmation
+rows. Collect all its bindings in all rows. Use
+`p.confirm(fresh, guard)` as usual. The adapter refuses unproven
+horizons or a reduction in an existing vote threshold.
+
+~~~sh
+python -m pytest tests/test_carryover.py
+python scripts/carryover_study.py --out results/carryover --verify
+~~~
+
+The script checks each offered mask and the reported radius against
+an [independent enumeration](../scripts/deadline_reference.py).
+The [summary](../results/carryover/study.json) keeps results for
+each target and source separately.
