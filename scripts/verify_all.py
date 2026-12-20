@@ -343,6 +343,8 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("rank_noise", "--out", root / "rank", "--verify"),
+        ("rank_study", "--out", root / "rank", "--root", root, "--verify"),
         (
             "workflow_pairs",
             "--base",

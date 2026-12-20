@@ -118,3 +118,74 @@ about the live demonstration only, without independent timing
 assessment. The saved answers must agree on replay. No
 replacement of earlier results, selection among observed alarms
 or new delay claims.
+
+## Observed results on existing records
+
+The exact enumeration retains the ages of the five largest values in
+descending order. Age one is the latest observation. Use zero once a
+value is too old to belong to a qualifying suffix. Every insertion rank
+among the first t observations has probability 1/t. Delete a branch
+when the first three ranks have ages 1 through 3 in any order, or the
+first five include 1 through 4. Counting all surviving children gives
+369 surviving states at the last step. The single-channel crossing
+probability of A or B, before applying the size gate, is 0.01146514.
+The four-channel upper bound is 4.5861% (4.8898% from the shorter
+overlap argument). This is a bound on one alarm experiment with
+exchangeable times. It does not include any later intervention tests.
+
+For the larger log scale, these are **alarms in unchanged simulations**,
+each out of 20,000. The small scale yields at most 117 for any
+size-gated method. The raw rank rule alone can be very sensitive
+to a changing noise pattern.
+
+|Lag-one coefficient|Two|Three|Four above fixed maximum|A|B|A or B, no size|A or B with size|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|1,977|222|36|82|44|848|105|
+|0.3|4,620|1,221|406|713|454|3,774|918|
+|0.6|8,319|4,208|2,872|3,426|2,819|9,892|4,177|
+|0.9|11,952|10,000|9,979|9,766|9,609|15,831|10,501|
+
+The last two rows violate exchangeability. The last column reaches
+20.9% and 52.5% despite the size check. On unchanged releases in
+Repeat and One call, the new method signals 6/56 times on each.
+Sakila sham and hot sham give 6/64 and 7/64. These measurements
+also caution against assuming exchangeability on real executions.
+None of those alarms produces a supported complete repair.
+
+The next table reports **supported complete answers**, with the same
+denominators as in [the broader comparison](alarms-to-rules.md).
+A, B and the fixed-maximum alternative use the size check. Sakila
+has seven timing channels including total, so the design uses B only.
+
+|Alarm|Discovery /336|Repeat /336|One call /336|Sakila /960|
+|---|---:|---:|---:|---:|
+|Two highs|156|179|152|31|
+|Three highs|159|183|158|33|
+|Four above fixed maximum|164|184|150|35|
+|A|159|176|145|34|
+|B|165|181|159|35|
+|Rank, no size|160|171|146|32|
+|Rank with size|163|180|158|35|
+|Bayesian comparison|166|180|151|25|
+|Plan loss with two highs|–|–|–|37|
+
+Against two highs, the new alarm gains and loses 11 and 4 answers in
+Discovery, 8 and 7 in Repeat, 9 and 3 in One call, and 4 and 0 in Sakila.
+For the three routine groups, every gain recovers an early stop and
+every loss comes from silence. Median lag among timely alarms rises
+from one to two requests (Sakila, three). Fewer early stops create
+more work. In Discovery the same confirmation scheme now needs 19,518
+calls over 336 releases, up from 18,214. The simple fixed maximum
+and three highs are competitive. Retain two highs by default and
+make the other choices explicit.
+
+The null counts, Wilson intervals, first decisions, paired comparisons,
+all other groups and costs are in [results/rank](../results/rank).
+To recompute from the recorded panels, run
+
+~~~sh
+python scripts/rank_noise.py --out results/rank --verify
+python scripts/rank_study.py --out results/rank --verify
+python -m pytest tests/test_rank_alarm.py tests/test_experiment.py tests/test_portable_lab.py
+~~~
+
