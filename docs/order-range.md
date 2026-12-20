@@ -173,3 +173,102 @@ applicable, reassess the same joint claim in each order, and
 separately give up-to-endpoint support. The stronger methods
 give up some original answers. Count these losses too. These
 checks are exploratory for the first study.
+## Image results
+
+These are reanalyses of the initial [order experiment](order-trial.md)
+and the [paired experiment](serial-images.md). Each column starts
+from **120 mixed settings**. The 20 forward, 20 reversed and
+20 unchanged controls per experiment issued nothing. For each
+nominal decision and each additional radius the audit enumerates
+every subset of stage limits. It checks the integer slack of
+every literal comparison independently of the boundary search.
+The reported endpoints equal exhaustive search over all 2,000
+positive grid points. No pilot or assignment was changed.
+
+|Outcome|Initial|Paired|
+|---|---:|---:|
+|Original average reports, also retained|50|49|
+|Of these, original opposite reports|30|36|
+|Positive endpoint|41|43|
+|Through 1, 5, 10, 20 percentage points|41, 37, 31, 27|41, 37, 36, 27|
+|Median radius among issued, including zeros (bp)|2000|2000|
+|BSDS nominal support|48|49|
+|BSDS support through 1, 5, 10, 20 points|39, 35, 29, 26|41, 37, 36, 25|
+|BSDS positive endpoints supported at their full width|37/41|40/43|
+|BSDS singleton positive endpoints supported|29/30|32/34|
+|BSDS pair positive endpoints supported|8/11|8/9|
+|BSDS all assessed at their endpoint including zero|46/50|46/49|
+
+A positive box can reach the upper limit when the requested
+intervention is much faster than the installed variant and
+every omitted edit fails even with zero saving required. This
+reflects the scale of the injected regressions. The maximum does
+not characterize a typical maintenance change.
+
+In the initial study, 37 of the 41 positive endpoints held on
+Kodak windows, 38 using per-pixel full-image limits, and none
+under fixed absolute full-image limits. In the paired study,
+31 of 43 held under per-pixel limits on DIV2K. Of the nine
+pair extensions just three held there. Requiring only separate
+majorities would add two. Neither panel observes the unassigned
+order at the original history. Held support requires a strict
+majority in **each** subsequent assessment order.
+
+### Matched comparisons
+
+The first number is the count reaching five points, followed
+by the count supported at five points on BSDS in both orders.
+The full budget comparisons use the extra allocation described
+above. The complete alarm calculation reaches exactly 1/20
+with this allocation. Each line is an alternative procedure.
+
+|Method|Initial|Paired|
+|---|---:|---:|
+|Adaptive with both original answers|37 / 35|37 / 37|
+|Union over 2,000 extensions|18 / 18|16 / 16|
+|Five points with matched spare charge|36 / 34|36 / 36|
+|Union with full budget|18 / 18|16 / 16|
+|Five points with full budget|39 / 36|37 / 37|
+|Ask only about five points|43 / 39|42 / 41|
+|Joint at zero and across grid|36 / 34|36 / 36|
+|Unadjusted search, lacks the bound|43 / 39|40 / 40|
+
+Against the union method the adaptive procedure issued a wider
+box 27 and 34 times respectively and never a narrower one.
+The union achieved 19 and 18 positive extensions, all supported
+at their own narrower endpoints on BSDS. The price of flexibility
+is visible in the four and three unsupported adaptive extensions.
+
+At five points the original one-case gain in the initial study
+reverses under the full allowance. The fixed procedure gains
+setting 157 without a loss. In the paired study the fixed
+procedure gains 4 and 137 while losing 29 and 136.
+Support on DIV2K at five points was 34 for each of these two
+methods. The adaptive procedure retained 31 and 36 reports
+through ten points. The five-point procedure gives no such
+answer. The advantage is the choice of limits after collecting
+the data, relative to paying separately for every choice.
+There is no general power advantage over asking one question.
+
+In particular, when only five points matter, the single test
+has higher support. It gives up seven original nominal decisions
+and adds none in the initial study. In the paired study it
+gives up eight and adds one. The joint-at-zero alternative loses
+four and adds none initially, then loses one and adds one in
+the paired study. It has no opposite claim. Its positive
+endpoints had BSDS support in 37 of 41 and 40 of 43 settings.
+
+### Reproduce both audits
+
+~~~sh
+for study in order-game serial-images
+do
+  python scripts/order_range_study.py --results results --out results/order-range --cohort "$study" --verify
+done
+~~~
+
+[Initial](../results/order-range/order-game.json) and
+[paired](../results/order-range/serial-images.json) records
+include every proposed action with a usable confirmation, all
+order scores, thresholds, paired identifiers and strength checks.
+[The proof](order-range-proof.md) gives the admissible cutoffs.
