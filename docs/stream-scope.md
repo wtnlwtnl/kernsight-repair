@@ -39,3 +39,48 @@ pass sets and timing decisions remain frozen. Check how many
 previously supported partial proposals preserve every fixture
 outcome of ABC. Adding a missing edit on the assessment panel
 is a diagnostic, not a change to a confirmed recommendation.
+## Observations on the 28 fixtures per binding
+
+All eight versions completed the public and explicit-size
+examples correctly. On each binding the 28 public examples made
+76 calls to the internal method, **all with a size**. The method
+of filling a member file and the method on the underlying stream
+are different. Calling the first with no arguments does not imply
+that it calls the second in the same way.
+
+|A present?|Bindings|Private read to end|Private tail|Private EOF|
+|---|---:|---|---|---|
+|No|4|28 TypeError|28 TypeError|28 text values|
+|Yes|4|28 correct|28 correct|28 correct|
+
+Counts in the final three columns are **per binding**. Both
+previously supported reduced patches reproduce the earlier private
+behavior and differ from ABC. If preserving this internal contract
+is a requirement, reject both proposals. Do not attribute either
+problem to an observed public caller. In the old timing assessment
+AC hit on 15/20 in the SciPy job and ABC on 19/20 in the Seaborn
+job with all deadlines. The old confirmations cannot authorize
+these substitutions. The [new experiment](gems.md) fixes A in
+advance and compares only the other two edits.
+
+### Reproduction and compatibility
+
+The first preparation failed because gzip.compress in the old
+build lacks the mtime argument. The driver now uses GzipFile.
+A second run failed the cross-version fixture hash. The two tar
+writers represented device identifiers of regular files with
+different zero fields. We specify the 2018 octal representation
+and compute the corresponding header checksum in both versions.
+The first two attempts are charged in the cost ledger. Only
+the successful full panel enters the table.
+
+~~~sh
+python scripts/stream_scope.py --out results/stream-scope --language results/language --verify
+python -m pytest tests/test_stream_scope.py
+# Repeat on the local interpreter builds after the CPython study
+python scripts/sandbox_series.py scripts/stream_scope.py --language runs/language
+~~~
+
+[Raw outputs](../results/stream-scope/cases.json.gz) include
+fixture hashes and per-question outcomes. The [summary](../results/stream-scope/study.json)
+also checks the original timed selections and reassessment counts.

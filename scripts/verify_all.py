@@ -343,6 +343,14 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        (
+            "stream_scope",
+            "--out",
+            root / "stream-scope",
+            "--language",
+            root / "language",
+            "--verify",
+        ),
         ("language_study", "--out", root / "language", "--verify"),
         ("language_tests", "--out", root / "language", "--verify"),
         (

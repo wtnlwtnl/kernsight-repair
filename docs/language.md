@@ -333,3 +333,7 @@ See [study.json](../results/language/study.json) for each of the
 35 schedules and the complete subset assessment tables, and
 [the raw measurements](../results/language/launches.jsonl.gz)
 for variant order, checks, raw stage times and process durations.
+An additional [size-free read probe](stream-scope.md) found that
+**neither** returned patch preserved the private method's behavior
+in ABC. Both preserved all public fixture results. We therefore
+report timing support separately from retention of this fix.
