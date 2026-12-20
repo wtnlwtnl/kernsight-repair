@@ -1,0 +1,297 @@
+"""One-shot, local rollback experiments with named stages and disjoint editable sites.
+
+A trusted harness supplies timed executions on disposable copies, never a
+command string. Each ticket identifies a fresh input, shared across variants.
+The resulting receipt is sufficient for read-only replay without the harness.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import deadline_trial, deadlines, inspection, jobs, minimal, pilot
+
+VERSION = "named-rollbacks-1"
+Edits = frozenset[str]
+
+
+@dataclass(frozen=True)
+class Measurement:
+    durations_ns: tuple[int, ...]
+    correct: bool
+
+
+def _names(values):
+    return (
+        isinstance(values, (list, tuple))
+        and bool(values)
+        and all(isinstance(v, str) and v.strip() == v and v for v in values)
+        and len(set(values)) == len(values)
+    )
+
+
+@dataclass(frozen=True)
+class Layout:
+    stages: tuple[str, ...]
+    sites: tuple[tuple[str, tuple[str, ...]], ...]
+
+    def __post_init__(self):
+        if (
+            not _names(self.stages)
+            or not isinstance(self.stages, tuple)
+            or not isinstance(self.sites, tuple)
+            or len(self.sites) < 2
+            or any(not isinstance(s, tuple) or len(s) != 2 for s in self.sites)
+            or not _names([s[0] for s in self.sites])
+            or not all(isinstance(g, tuple) and _names(g) for _, g in self.sites)
+        ):
+            raise ValueError("Use distinct stage names and at least two named sites")
+        members = [name for _, group in self.sites for name in group]
+        if len(set(members)) != len(members) or not set(members) <= set(self.stages):
+            raise ValueError("Each editable stage must belong to exactly one listed site")
+
+    def names(self, mask):
+        return [name for i, (name, _) in enumerate(self.sites) if (mask >> i) & 1]
+
+    def deadlines(self, mask):
+        return [name for i, name in enumerate(self.stages) if (mask >> i) & 1]
+
+
+def _durations(items, layout):
+    if (
+        not isinstance(items, (list, tuple))
+        or len(items) != len(layout.stages)
+        or any(type(x) is not int or x < 1 for x in items)
+        or sum(items) > 2**52
+    ):
+        raise ValueError("Need one positive integer time per stage, in nanoseconds")
+    return list(items)
+
+
+def _onset(layout, history):
+    # Never consume observations beyond the first alarm. Use fixed call counts.
+    prefix = []
+    recent = None
+    for raw in history:
+        ns = _durations(raw, layout)
+        prefix.append(ns)
+        if len(prefix) <= jobs.WARM:
+            if len(prefix) == jobs.WARM:
+                warm = np.asarray(prefix, float)
+                base = np.median(warm, axis=0)
+                ratios = np.column_stack([warm.sum(1) / base.sum(), warm / base])
+                center = np.median(ratios, axis=0)
+                gates = np.maximum(
+                    np.r_[1.25, np.full(len(layout.stages), 1.5)],
+                    1 + 4 * 1.4826 * np.median(np.abs(ratios - center), axis=0),
+                )
+            continue
+        current = np.r_[sum(ns) / base.sum(), np.asarray(ns, float) / base] / gates
+        if recent is not None and np.minimum(current, recent).max() > 1:
+            break
+        recent = current
+    else:
+        return prefix, None
+    windows = np.asarray(prefix[-2:], float)
+    total = windows.sum(axis=1)
+    needed = np.maximum(0.20 * total, total - 1.50 * base.sum())
+    w = ((windows - base) / needed[:, None]).min(axis=0).tolist()
+    weight = dict(zip(layout.stages, w, strict=True))
+    score = [sum(weight[s] for s in owned) for _, owned in layout.sites]
+    order = sorted(range(len(score)), key=lambda i: -score[i])[:3]
+    return prefix, {
+        "position": len(prefix),
+        "trigger_ns": prefix[-1],
+        "limits_ns": (1.5 * base).tolist(),
+        "projection": weight,
+        "ranked": [layout.sites[i][0] for i in order],
+        "order": order,
+    }
+
+
+def run(
+    layout: Layout,
+    history: Iterable[tuple[int, ...]],
+    execute: Callable[[int, Edits], Measurement],
+    validate: Callable[[Edits], Mapping[str, bool]],
+    *,
+    seed: int,
+    prune: bool = False,
+    available: Callable[[], bool] | None = None,
+) -> dict:
+    """Run the specified bindings in random order. No installation is performed.
+
+    Validation must return the same nonempty named panel of boolean
+    outcomes for the current binding and each proposed action. An exception
+    aborts the trial. Never interpret missing observations as confirmations.
+    """
+    if type(seed) is not int or seed < 0 or type(prune) is not bool:
+        raise ValueError("Use a nonnegative seed and an explicit pruning flag")
+    prefix, onset = _onset(layout, history)
+    request_rng = random.Random(f"{VERSION}/input/{seed}")
+    order_rng = random.Random(f"{VERSION}/order/{seed}")
+    used = set()
+    result = {
+        "schema": VERSION,
+        "stages": list(layout.stages),
+        "sites": [[name, list(group)] for name, group in layout.sites],
+        "seed": seed,
+        "prune": prune,
+        "history_ns": prefix,
+        "alarm": onset,
+        "requests": [],
+        "checks": [],
+        "observed": 0,
+        "level": -1,
+        "scope": None,
+    }
+    if onset is None:
+        return {**result, "status": "no_alarm"}
+
+    result["available"] = True if available is None else available()
+    if type(result["available"]) is not bool:
+        raise ValueError("Binding availability must be explicit")
+    if not result["available"]:
+        return {**result, "status": "no_editable_snapshot"}
+
+    def block(arms):
+        token = request_rng.getrandbits(52)
+        while token in used:
+            token = request_rng.getrandbits(52)
+        used.add(token)
+        order = sorted(arms)
+        order_rng.shuffle(order)
+        elapsed, valid = {}, {}
+        records = []
+        for a in order:
+            edits = layout.names(a)
+            x = execute(token, frozenset(edits))
+            if not isinstance(x, Measurement) or type(x.correct) is not bool:
+                raise ValueError("Expected a Measurement with an explicit validity flag")
+            ns = _durations(x.durations_ns, layout)
+            elapsed[a] = tuple(ns)
+            valid[a] = x.correct
+            records.append([edits, ns, x.correct])
+        item = pilot.Block(token, tuple(order), elapsed, valid)
+        result["requests"].append([token, records])
+        result["observed"] += len(order)
+        return item
+
+    rank = tuple(onset["order"])
+    target = minimal.Target(tuple(onset["limits_ns"]), rank[:2])
+    probe = [block((0, *pilot.family(rank))) for _ in range(pilot.PILOT)]
+    plan = deadlines.plan(probe, target, rank)
+    if plan is None:
+        return {**result, "status": "no_nominee"}
+    result["pilot"] = {
+        "primary": layout.names(plan.rule.default),
+        "exceptions": [
+            {"covers": layout.deadlines(j), "edits": layout.names(a)} for j, a in plan.rule.cases
+        ],
+        "votes": plan.design.k,
+        "requests": plan.design.n,
+        "maximum_executions": plan.cost,
+    }
+    if prune:
+        test = deadline_trial.Trial(plan)
+        while test.needed:
+            test.add(block(test.needed))
+        level = test.result().level
+    else:
+        rows = [block(plan.arms) for _ in range(plan.design.n)]
+        level = plan.confirm(rows, dict.fromkeys(plan.arms, True)).level
+    if level < 0:
+        return {**result, "status": "insufficient_evidence"}
+    expected = None
+    guard = {}
+    needed = plan.rule.outputs if level > 0 else {plan.rule.default}
+    for a in [0, *sorted(needed)]:
+        edits = layout.names(a)
+        checks = dict(validate(frozenset(edits)))
+        if (
+            not _names(list(checks))
+            or any(type(x) is not bool for x in checks.values())
+            or (expected is not None and expected != set(checks))
+        ):
+            raise ValueError("Each binding needs the same nonempty boolean check panel")
+        expected = set(checks)
+        guard[a] = all(checks.values())
+        if a == 0 and not guard[a]:
+            raise ValueError("A control behavior check failed")
+        result["checks"].append([edits, checks])
+    result["timing_level"] = level
+    if not guard[plan.rule.default]:
+        return {**result, "status": "behavior_rejected"}
+    result["level"] = level if all(guard.values()) else 0
+    result["scope"] = inspection.box(result["level"])
+    return {**result, "status": "complete" if result["level"] > 0 else "anchor_only"}
+
+
+def replay(receipt):
+    """Reconstruct the decision from observed calls. Does not attest to data provenance."""
+    if not isinstance(receipt, dict) or receipt.get("schema") != VERSION:
+        raise ValueError("Expected a named experiment receipt")
+    try:
+        layout = Layout(tuple(receipt["stages"]), tuple((k, tuple(v)) for k, v in receipt["sites"]))
+        calls = iter((token, *r) for token, block in receipt["requests"] for r in block)
+        checks = iter(receipt["checks"])
+
+        def call(ticket, edits):
+            token, labels, ns, valid = next(calls)
+            if token != ticket or set(labels) != edits:
+                raise ValueError("Changed input or binding sequence")
+            return Measurement(tuple(ns), valid)
+
+        def validate(edits):
+            labels, answers = next(checks)
+            if set(labels) != edits:
+                raise ValueError("Wrong validation binding")
+            return answers
+
+        output = run(
+            layout,
+            receipt["history_ns"],
+            call,
+            validate,
+            seed=receipt["seed"],
+            prune=receipt["prune"],
+            available=lambda: receipt["available"],
+        )
+
+        def canonical(data):
+            return json.dumps(data, sort_keys=True, allow_nan=False)
+
+        if canonical(output) != canonical(receipt):
+            raise ValueError("Unexpected extra observations or changed decision")
+    except (KeyError, IndexError, TypeError, StopIteration) as e:
+        raise ValueError("Malformed or incomplete experiment") from e
+    return output
+
+
+def recommend(receipt, protected: Iterable[str], *, radius_bp=0):
+    """Return a tuple of named edits, or None for a request outside the evidence."""
+    if type(radius_bp) is not int or not 0 <= radius_bp <= 2000 or isinstance(protected, str):
+        raise ValueError("Use a list of stage names and an integer radius in 0..2000")
+    data = replay(receipt)
+    goals = list(protected)
+    if (goals and not _names(goals)) or not set(goals) <= set(data["stages"]):
+        raise ValueError("Unknown or repeated deadline")
+    level = data["level"]
+    if (
+        level < 0
+        or level == 0
+        and (radius_bp or len(goals) != len(data["stages"]))
+        or level > 0
+        and radius_bp >= level
+    ):
+        return None
+    plan = data["pilot"]
+    for case in plan["exceptions"]:
+        if set(goals) <= set(case["covers"]):
+            return tuple(case["edits"])
+    return tuple(plan["primary"])

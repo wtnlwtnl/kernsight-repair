@@ -1,0 +1,66 @@
+# 从首告警到试修，四个查询、两处改动
+
+这个示例在内存数据库里运行，不需要下载数据或模型。它演示同一份修复证据怎样回答不同的值班问题。论文的数据库试验另有固定协议和独立评估，教学示例没有计入结果。
+
+## 先查一份保存的记录
+
+在仓库根目录运行，建议使用 Python 3.12 虚拟环境。
+
+~~~bash
+python -m pip install -e .
+kernsight receipt examples/lab/receipt.json --protect none
+kernsight receipt examples/lab/receipt.json --protect tax
+kernsight receipt examples/lab/receipt.json --protect refunds --radius-bp 500
+~~~
+
+一次实际计时的[完整记录](../examples/lab/receipt.json)包含 26 个监控请求、3 个试跑请求、16 个确认请求及额外检查。前 16 个监控请求给出各阶段的基准。第 25、26 个请求的持续超时引发首告警。定位结果按预测可恢复的时间将订单索引排在第一位，退货索引排第二。程序实际执行了 72 次用于决策的任务，完整执行需要 76 次。试跑和正式确认使用不同输入，每个输入内随机排列版本。
+
+|需要单独达标的查询|在这一份记录里可供评审的操作|
+|---|---|
+|不指定、仅 balances、仅 tax、同时指定 balances 和 tax|仅增加 order_index|
+|要求 refunds 或 returns 中至少一个达标，包括全部查询|增加 order_index 和 return_index|
+
+全部 16 种组合都保留总时限和严格节省要求。500 个基点意味着节省要求允许在 15% 至 25% 内取值，时限可在相应基准的 1.45 至 1.55 倍之间变动。回放时会重算首告警、候选、配对输入、执行顺序、跳过的比较、证据范围和功能检查。若给定的要求超出证据范围，返回空建议。程序不执行记录中的代码。重算只能核对内部一致性，无法证明计时来源或输入独立。
+
+## 再用本机重新计时
+
+~~~bash
+kernsight lab --protect returns --prune --save runs/my-lab.json
+kernsight receipt runs/my-lab.json --protect none
+kernsight receipt runs/my-lab.json --protect all
+~~~
+
+[示例商店](../kernsight/index_demo.py)生成 82,000 行订单和 6,400 行退款记录。旧版按账户和门店各有一个普通索引。切换后的版本失去这两个索引。可选的修复是建立覆盖查询所需字段的两个新索引。四个串行查询分别汇总余额、按订单取整的税额、退款额和退货数量。独立的 Python 计算检查每个返回值，以及空结果、最小键、最大键和空值。没有插入人为等待。演示在单独的只读数据库副本上临时使用通过的配置，核对额外请求，退出前恢复并关闭所有连接。
+
+- 去掉 `--prune` 后始终跑完候选的确认请求。开启时，下一次请求只运行仍有可能改变结论或否决输出的版本。两种方法在固定观测表上给出同一个结果。改变实际运行顺序会影响读数。
+- 使用 `--save` 时指定新文件，防止覆盖上次记录。先重放同一份证据，再考虑重新计时。种子只固定请求和顺序，无法固定耗时。
+- `no_alarm` 表示监控期内没有告警，`no_editable_snapshot` 表示告警时没有可试的改动。后者可以来自发布前的噪声。不会试修第二次。
+- `no_nominee` 表示试跑没有选中候选，`insufficient_evidence` 表示正式确认未通过，`behavior_rejected` 表示主候选未通过功能检查。以上三种情况都保留当前快照。
+- `anchor_only` 只覆盖所有查询都受保护且阈值未变化的情况。`complete` 才能切换时限组合。资源争用、节能模式和 SQL 缓存都会改变结果。
+- 演示开发时见过提前告警、无候选和确认失败。展示的成功记录来自将问题改成普通索引丢失后尝试覆盖索引的教学版本。它不代表稳定的成功概率。
+
+## 接入可复放的任务
+
+[实验接口](../kernsight/experiment.py)接受任意多个串行阶段和至少两处可独立修改的位置。每个位置对应一个或多个阶段，不得重叠。没有分配给任何位置的阶段仍计入总时限。只考虑按两次超时的投影贡献排名最高的三处，候选最多两处。实际接入时，提交受信任的本地回调，回调只操作隔离副本。监控历史只会被消费到第一个告警。
+
+~~~python
+from kernsight import experiment as ex
+
+layout = ex.Layout(
+    ("balances", "tax", "refunds", "returns"),
+    (("order_index", ("balances", "tax")),
+     ("return_index", ("refunds", "returns"))),
+)
+
+# times 是按请求到达顺序产生的四元组，每个值为正整数纳秒。
+# execute(ticket, edits) 返回 ex.Measurement(四元组, 比对通过的布尔值)。
+# validate(edits) 对同一套额外测试返回 {测试名: 布尔值}。
+# available() 在首告警后检查隔离快照上是否存在这些独立改动。
+receipt = ex.run(layout, times, execute, validate, available=available,
+                 seed=4409, prune=True)
+choice = ex.recommend(receipt, ["refunds"], radius_bp=500)
+~~~
+
+每个 ticket 只能标识一个独立输入。同一 ticket 在各绑定下的输入内容必须相同，且不共享可变状态。空 edits 表示当前版本。需要实测的调度由控制器决定，执行回调不得从后续决策或评估输入取值。若发生异常或当前版本功能检查失败，应终止试验。回调只提供读数，接口不会替换生产绑定。大规模时按需查询某一组阶段，无需列出所有组合。测试中有一个 500 阶段构造例，验证位集合运算逻辑，不用于估计性能。
+
+[论文的统计口径](deadlines.md)要求冻结目标和候选后，确认阶段的配对请求独立同分布。5% 界只针对该次试验的错误计时主张，不约束返回建议中错误所占比例。功能比对的充分性需要由应用方判断。把验证过的方案应用到不同工作负载或不同调度条件时，应重新评估。
