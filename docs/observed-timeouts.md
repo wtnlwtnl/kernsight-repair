@@ -98,3 +98,45 @@ original data or prove that the reduced records were complete.
 python scripts/ghrun_panel.py --out results/observed-timeouts --verify
 python -m pytest tests/test_ghrun_panel.py tests/test_workflow_history.py
 ~~~
+## Results and a coding correction
+
+Inspection of the actual projection revealed lower-case run statuses
+and **upper-case** job and step statuses. The original lower-case
+check would have discarded every successful timing. We accepted both
+enum spellings for child records, added regression tests for both
+cases and for skipped, failed and missing results, and ran the
+analysis again. The input projection was byte-identical after
+decompression. The [study](../results/observed-timeouts/study.json)
+and all numbers below use the correction.
+
+|Step or record|Strict, all|Strict, raised/removed|Weaker, all|Weaker, raised/removed|
+|---|---:|---:|---:|---:|
+|Edited steps|34|27|39|32|
+|At least one run at the revision|29|23|31|25|
+|First completed push|8|3|9|4|
+|Unique suite|8|3|9|4|
+|Unique job|4|2|5|3|
+|Unique step|2|0|4|2|
+|Valid successful timing|1|0|2|1|
+|Past the old limit inside the job|0|0|0|0|
+
+**The primary test has no observed denominator for the timing
+comparison.** It cannot establish that relaxations were redundant.
+All 27 strict opportunities were increases. The six additions and
+one decrease are outside that test. The 34 steps arise from
+12 file revisions across eight repositories. All successful
+observations, without counting the shared one twice, are below.
+
+* In roboflow/rf-detr, the added five-minute limit applied to a
+  36-second step in a 55-second job with a ten-minute limit.
+* Only in the weaker set, removing a 15-minute limit corresponded
+  to a 168-second step in a 179-second job with a 20-minute limit.
+  That leaves 732 seconds to the old step limit and 1,021 seconds
+  to the job limit.
+
+The first pass selected candidate runs by exact revision without
+using the observed changes. The projection for matching includes
+14 runs, 91 job records and 71 steps. Parquet column requests for
+this study covered 39, 47 and 374 row groups for runs, jobs and
+steps, respectively. Repeated requests and separate footer reads
+are excluded from the payload sizes in the study file.

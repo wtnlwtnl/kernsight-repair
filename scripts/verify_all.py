@@ -344,6 +344,14 @@ def main():
         ("scoped_gates",),
         ("ci_timeouts",),
         (
+            "ghrun_panel",
+            "--history",
+            root / "workflow-history",
+            "--out",
+            root / "observed-timeouts",
+            "--verify",
+        ),
+        (
             "workflow_validation",
             "--history",
             root / "workflow-history",

@@ -71,8 +71,12 @@ def example(panel):
     return [target], {"runs": [run], "jobs": [job], "steps": [step], "requests": requests}
 
 
-def test_only_job_and_step_success_required(panel):
+@pytest.mark.parametrize("upper", [False, True])
+def test_only_job_and_step_success_required(panel, upper):
     targets, data = example(panel)
+    if upper:
+        for part in ("jobs", "steps"):
+            data[part][0].update(status="COMPLETED", conclusion="SUCCESS")
     summary, edited = panel.analyze(targets, data)
     assert edited[0]["last"] == "witness"
     assert edited[0]["records"] == [
@@ -100,6 +104,9 @@ def test_only_job_and_step_success_required(panel):
         ("jobs", {"name_hash": ""}, "suite"),
         ("steps", {"name_hash": ""}, "unique_job"),
         ("jobs", {"conclusion": "failure"}, "unique_step"),
+        ("jobs", {"conclusion": "FAILURE"}, "unique_step"),
+        ("steps", {"conclusion": "SKIPPED"}, "unique_step"),
+        ("steps", {"conclusion": None}, "unique_step"),
         ("steps", {"status": "waiting"}, "unique_step"),
         ("steps", {"started_at": stamp(7, 0)}, "unique_step"),
         ("jobs", {"started_at": stamp(0, 1)}, "unique_step"),

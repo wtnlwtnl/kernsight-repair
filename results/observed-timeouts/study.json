@@ -1,0 +1,119 @@
+{
+  "gh_payload": "b1d58979dfbebc6759be6303a0b06e97ea7096ee1c2666124320399f3cbf25a7",
+  "history_cases": "fc21cfdc325e3281425fae3e47ecc3c1f1253ac511a17c52cabccb5fffc88421",
+  "push_runs": 10,
+  "reads": {
+    "jobs": {
+      "groups": 47,
+      "requested_bytes": 137025389,
+      "retained": 91
+    },
+    "runs": {
+      "groups": 39,
+      "requested_bytes": 599339738,
+      "retained": 14
+    },
+    "steps": {
+      "groups": 374,
+      "requested_bytes": 198989034,
+      "retained": 71
+    }
+  },
+  "samples": {
+    "strict": {
+      "all": {
+        "commit_files": 12,
+        "edits": {
+          "add": 6,
+          "decrease": 1,
+          "increase": 27
+        },
+        "executions": 1,
+        "funnel": {
+          "edited": 34,
+          "push": 8,
+          "revision": 29,
+          "suite": 8,
+          "timed": 1,
+          "unique_job": 4,
+          "unique_step": 2,
+          "witness": 0
+        },
+        "repositories": 8,
+        "static_names": 31,
+        "timings": 1,
+        "witness_timings": 0
+      },
+      "relaxed": {
+        "commit_files": 6,
+        "edits": {
+          "increase": 27
+        },
+        "executions": 0,
+        "funnel": {
+          "edited": 27,
+          "push": 3,
+          "revision": 23,
+          "suite": 3,
+          "timed": 0,
+          "unique_job": 2,
+          "unique_step": 0,
+          "witness": 0
+        },
+        "repositories": 4,
+        "static_names": 24,
+        "timings": 0,
+        "witness_timings": 0
+      }
+    },
+    "weak": {
+      "all": {
+        "commit_files": 16,
+        "edits": {
+          "add": 6,
+          "decrease": 1,
+          "increase": 31,
+          "remove": 1
+        },
+        "executions": 2,
+        "funnel": {
+          "edited": 39,
+          "push": 9,
+          "revision": 31,
+          "suite": 9,
+          "timed": 2,
+          "unique_job": 5,
+          "unique_step": 4,
+          "witness": 0
+        },
+        "repositories": 11,
+        "static_names": 37,
+        "timings": 2,
+        "witness_timings": 0
+      },
+      "relaxed": {
+        "commit_files": 10,
+        "edits": {
+          "increase": 31,
+          "remove": 1
+        },
+        "executions": 1,
+        "funnel": {
+          "edited": 32,
+          "push": 4,
+          "revision": 25,
+          "suite": 4,
+          "timed": 1,
+          "unique_job": 3,
+          "unique_step": 2,
+          "witness": 0
+        },
+        "repositories": 7,
+        "static_names": 30,
+        "timings": 1,
+        "witness_timings": 0
+      }
+    }
+  },
+  "usable_suites": 10
+}

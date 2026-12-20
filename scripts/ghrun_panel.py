@@ -222,7 +222,13 @@ def pull(root, targets):
 
 def observed(job, step, t):
     """Inside the outer limit and beyond the prior inner one, with two-second margins."""
-    if any(r["status"] != "completed" or r["conclusion"] != "success" for r in (job, step)):
+    # GHARuns stores REST-style run values in lower case and the
+    # GraphQL job/step enums in upper case. Check both exact encodings.
+    if any(
+        r["status"] not in ("completed", "COMPLETED")
+        or r["conclusion"] not in ("success", "SUCCESS")
+        for r in (job, step)
+    ):
         return None
     try:
         a, b, c, d = (
