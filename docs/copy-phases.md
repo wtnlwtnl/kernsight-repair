@@ -133,3 +133,51 @@ Report per-condition denominators, valid launches and costs.
 The serial statement concerns observed histories within one
 specified run. There is no family-wide significance claim across
 the four conditions or extrapolation to production traffic.
+
+## Build record
+
+The first build at dd8413b compiled all 32 executables. Its shared
+launcher tried to mount a temporary Testing directory after making
+the build tree read-only. All 16 check processes exited with the
+same launcher error, before executing any project code. We verified
+the four parent programs separately with the directory present.
+Both timing parsers confirmed 1,780 complete data lines and the exact
+CSV digest. No size-specific durations entered the design. The
+[initial checks](../results/copy-phases/preliminary.json) are separate
+from formal observations. The corrected builder creates the directory
+before mounting and uses fresh builds and fresh checks. It uses the
+flags in the upstream CMake build directly, without CTest discovery.
+The functional executable and both drivers are compiled separately.
+The label "check" in the original executable is preserved through
+its compile definitions.
+
+In the formal stream the implementation mask is 0 for the parent,
+1 for S, 4 for L and 5 for SL, matching the short and long stage
+positions. The eight requirement masks independently protect stages
+1, 2 and 4, with 2 denoting the middle stage. For the independent
+rank diagnostic, compare medians of within-block relative savings
+for S and L on each later order. A tie remains a tie. Use 1.5 times
+the median full launch elapsed time from the same 16 references
+for the supplementary process-clock check. It includes the namespace
+launcher. The main decision uses the internal clocks exclusively.
+
+### Fresh runs
+
+Use a disposable x86-64 Linux environment with GCC, bubblewrap,
+unprivileged user namespaces, the Python project environment and
+one available CPU. The sample selects CPU 0. During preparation
+the two archives are fetched and checked against
+[the upstream hashes](../manifests/cppperf.json). All C++ build
+and run commands are offline, including the extra test on
+1,105 lengths. Retain the output directory between steps.
+
+~~~sh
+taskset -c 0 python scripts/sandbox_series.py scripts/copy_build.py --fetch
+taskset -c 0 python scripts/sandbox_series.py scripts/copy_trial.py
+python scripts/copy_study.py
+~~~
+
+The adapter checks the source and binary bindings before launch.
+The [original MIT notice](../results/copy-phases/LICENSE) covers the
+upstream snippets used to splice the two paths. The measurement
+scripts in this repository are separate.

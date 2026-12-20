@@ -190,7 +190,8 @@ def compile_one(work, mode, arm, prepared):
     token = mode + "-" + ARMS[arm]
     folder = work / token
     folder.mkdir()
-    (folder / "build").mkdir()
+    # The launcher mounts a volatile CTest directory on a read-only build.
+    (folder / "build" / "Testing").mkdir(parents=True)
     (folder / "source").symlink_to(Path("..") / prepared.name, target_is_directory=True)
     job = {
         "arm": arm,
