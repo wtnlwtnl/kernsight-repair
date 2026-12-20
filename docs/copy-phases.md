@@ -181,3 +181,55 @@ The adapter checks the source and binary bindings before launch.
 The [original MIT notice](../results/copy-phases/LICENSE) covers the
 upstream snippets used to splice the two paths. The measurement
 scripts in this repository are separate.
+
+## Results
+
+All eight builds passed both checks in the corrected run. The 1,048
+timed executions completed without a missing block. Their launch times
+sum to 4,047 s, excluding builds. The [record](../results/copy-phases/study.json)
+also includes the full three-column controls. Times below refer to
+the second column, aggregated across sizes. The two entries in a cell
+are separate panels of 20 blocks with the parent first and last.
+Savings are medians of paired percentages. The percentage for a
+combination need not equal the sum of percentages for its parts.
+
+|Condition|Launches|Serial alarm, post-change ordinal|S saving (%)|L saving (%)|SL saving (%)|L hits, all deadlines|
+|---|---:|---|---:|---:|---:|---:|
+|Debug stock|288|8|1.8 / −4.7|78.4 / 76.0|77.9 / 77.4|17 / 18|
+|Debug checked|288|8|2.6 / −1.4|73.6 / 74.1|74.4 / 72.1|19 / 19|
+|O2 stock|236|silent|5.2 / 2.4|8.5 / 12.3|17.5 / 3.1|6 / 7|
+|O2 checked|236|silent|−0.6 / −1.4|6.3 / −7.4|2.0 / 8.4|1 / 0|
+
+The only recommendation in both Debug configurations was L alone.
+It also led in later median saving among the single changes on
+both orders. All eight choices got at least 23 hits in 26 confirmation
+blocks, clearing 19 for the average and 22 for the opposite
+order. Both passed the later votes. Fixed and Switch made the same
+decisions. They used the same measurements. Treating launch time
+as the job, L passed 19 / 18 and 20 / 20 times in the same two
+configurations. The stock driver spent 6.15 / 6.12 s at the parent
+and 3.34 / 3.27 s at SL by median elapsed time.
+
+At O2 even SL with every deadline reached only 10 / 4 and 2 / 4
+hits respectively. No version was supported on both panels for **any**
+choice, including no stage deadlines. The larger single saving even
+changed places between orders on O2 checked. The serial rule spent
+48 and 44 calls on references and monitoring in Debug followed
+by 64 decision calls each. Both O2 conditions used 64 reference
+and monitoring calls and no decision calls. These counts exclude
+continued observation, unused pilots and later comparisons.
+
+Two live highs fired early on Debug stock and O2 checked, on time
+with delay two on Debug checked and never on O2 stock. Immediate
+gave delays eight, seven, five on Debug stock, Debug checked and O2
+checked respectively and silence on O2 stock. No intervention
+credit was assigned to these alternative alarms. This example
+supports reducing an actual source change in the Debug benchmark.
+It supplies no positive case of a rule depending on deadlines and
+does not support using the Debug conclusion for optimized builds.
+
+To verify in place without rebuilding C++ or invoking third-party code
+
+~~~sh
+python scripts/copy_study.py --out results/copy-phases --verify
+~~~
