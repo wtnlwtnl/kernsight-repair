@@ -343,6 +343,8 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("shadow_proof", "--out", root / "shadow", "--verify"),
+        ("shadow_study", "--out", root / "shadow", "--verify"),
         ("serial_images_study", "--out", root / "serial-images", "--verify"),
         ("order_range_proof", "--out", root / "order-range", "--verify"),
         ("order_bounds", "--out", root / "order-game", "--verify"),

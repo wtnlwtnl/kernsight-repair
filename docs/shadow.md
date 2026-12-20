@@ -281,3 +281,84 @@ Common preparation and the 16 reference inputs are shown
 separately from post-warm monitored calls. Durations of these
 calls and decision calls sum the instrumented stages only.
 
+## Results of the matched run
+
+The recorder used 9,013 pairs, 448 × 19 preparation and
+reference jobs and 448 × 52 × 7 intervention jobs, for
+189,610 job executions. Each job can contain repeated calls.
+All recorded output comparisons passed. The collection took
+5,672 wall seconds on a single allowed CPU while other jobs ran
+on separate CPUs.
+
+The table counts **336 mixtures** except the final column,
+which counts any alarm on the 56 shams. Set is exact recovery
+of reversed changes in the first one or two ranks among timely
+alarms. Held requires both issuance and support on the 20 new
+requests. Box checks the largest issued extent. Plus and minus
+count supported rules unique to the coupled and comparison
+procedures, respectively. M and D are monitored and decision
+job counts, beyond the common preparation.
+
+|Procedure|Early|Silent|Timely|Lag|Set|Nominated|Issued|Held|Box|Plus|Minus|M|D|Sham|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Two highs|79|2|255|2|253|237|149|148|138|29|28|2929|17679|20|
+|Three highs|38|4|294|3|294|270|170|167|156|12|30|3546|20214|12|
+|Rank|12|30|294|3|293|271|163|160|148|12|23|3947|20266|8|
+|Bayesian|38|34|264|1|252|237|139|137|126|35|23|3474|17868|20|
+|Two, 29 available|79|2|255|2|253|237|149|148|138|29|28|2929|18131|20|
+|Coupled|0|58|278|8|277|252|152|149|141|0|0|11260|19750|0|
+|Full horizon|0|58|278|8|277|252|135|133|128|16|0|11260|19638|0|
+|Prefix|0|58|278|8|277|252|146|143|136|6|0|11260|19762|0|
+|Best constant|0|58|278|8|277|252|148|145|138|4|0|11260|20182|0|
+|Separate 5%|0|58|278|8|277|252|153|150|141|0|1|11260|19406|0|
+|Nine, split|0|68|268|9|268|244|139|136|130|13|0|11820|18244|0|
+|Bet|0|77|259|10|259|234|134|131|125|18|0|12308|17543|0|
+|Two paired|97|1|238|2|235|221|141|138|128|36|25|5640|16910|27|
+|Paired rank|0|58|278|8|278|252|152|149|141|0|0|11260|19750|0|
+
+The gains over the best constant are settings 101, 118, 314 and
+446, all two-edit nominations at times 12–16. They met the 10/13
+threshold. Two met only the anchor at 11/14 and two lost even
+that. At 413, a one-edit nomination at 19, the separate 5% test
+gave a supported rule at 19/28 which failed at 20/29. Giving each
+test 5% lacks the joint bound. Three highs supported 18 more rules
+in aggregate than coupling but also had 38 early alarms. Monitoring
+the paired slots consumed 97.0 seconds of measured live stages and
+99.5 seconds on the old version. The decision stages added 276.8 seconds.
+
+The primary rule had 195/197 supported/issued anchors. Across all
+deadline selections, a fixed action gave 113/115. The single switch
+gave 149/152, tied with the rule, with five supported examples
+unique to each. The rule gained 36 and lost none against fixed.
+All gains were in two-reversal mixtures (52 vs 16 of 168).
+Single-reversal mixtures gave 97 vs 97 of 168. On 278 timely alarms,
+277 ranked a reversed change first and 245 nominated exactly the
+reversed set. No supported complete default differed from that set.
+Using the paired rank got one more first choice right without adding
+a supported repair. Knowing direction falls short of knowing necessity.
+
+No control received a proposal. On 56 forward releases, counts of
+early/timely alarms were 20/0 for two highs, 5/1 for three, 2/0 for
+rank, 11/15 for Bayesian and 23/0 for two paired votes. No other
+paired detector signaled. Under fixed-slot reorientation the expected
+number of eight-runs triggering a first alarm on the null prefixes was
+63/512 for mixtures, 1/256 for forward and 2815/32768 for shams.
+Of 2,733 null pairs on mixtures, only 1,239 could vote one in either
+orientation. The fair-bit bound allows all pairs to be eligible.
+
+### Replay
+
+Use the GSO inputs of [the replication](replication.md) for a
+new measurement. The archive verifier needs no original workload.
+
+~~~sh
+python scripts/shadow_proof.py --out results/shadow --verify
+python scripts/shadow_study.py --out results/shadow --verify
+# Optional fresh run, using a CPU available on this host
+python scripts/shadow_proof.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 2 python scripts/shadow_trial.py --data data/gso
+python scripts/shadow_study.py
+~~~
+
+See [study.json](../results/shadow/study.json) for all paired
+comparisons including the two separate one- and two-reversal groups.
