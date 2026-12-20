@@ -155,3 +155,36 @@ The initial inventory can also be checked against the archive with
 Use Debian 13 on x86-64 with GCC, make, Tcl 8.6 and bubblewrap.
 The build downloads the specified development headers into the
 data folder without installing system packages.
+
+## Before launching the drivers
+
+The [runtime](../scripts/dbregress_trial.py) records a cold launch of
+each supplied driver at preflight. These calls are separate from
+monitoring and decision counts. Every driver includes the archive's
+own setup and measurement loop. For count-only manifests, also compare
+the returned digest with Candidate, separately for each workload.
+The published SQL drivers compute a checksum over the measured output.
+For the JSON insert the measured SELECT returns just a count.
+Correctness on the inserted names is unobserved.
+
+A failed preflight bars that arm, and a process error or timeout
+ends further launches of the same binary in that case. Mark all
+skipped slots. A failed installation preflight precludes the case.
+Each completed measurement must reproduce the Candidate preflight
+output. Use the same pair of references at the monitor, the pilot,
+confirmation and the held assessment. An ineligible control or
+installation cannot support a decision. Keep agreement of the
+changed Tcl tests as a separate check. None of these checks proves
+that arbitrary API clients will work.
+
+~~~sh
+taskset -c 0 python scripts/dbregress_trial.py
+python scripts/dbregress_study.py
+python -m pytest tests/test_component_rules.py tests/test_dbregress_data.py tests/test_dbregress_trial.py
+~~~
+
+Use an available logical CPU. A fresh `runs/dbregress-bin` requires
+the previous build step even if results are available elsewhere.
+After a process interruption `--resume` checks the environment,
+binary and program fingerprints and every completed launch in the
+journal. Reuse this option only for the same schedule and data.
