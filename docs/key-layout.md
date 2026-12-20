@@ -51,3 +51,48 @@ other layouts are allowed. Timing comparisons are descriptive.
 The original study already failed to support MIN/MAX on
 timings. We have no plan to replace that result.
 
+
+## Results
+
+All [480 launches](../results/guarded/layout.json) returned the
+expected counts and checksums. The virtual-machine step predictions
+held on **every** input. The numbers here are observations on
+twenty matched generated tables, not twenty regressions.
+The ratio is the median of paired C times divided by the
+alternative's time on Q. Retention requires all of recovery,
+the Q limit and the P limit.
+
+|Layout|G step savings >20%|G steps = C|Fixed step savings >20%|G time ratio|Fixed time ratio|G retention|Fixed retention|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Alias|20|0|20|321.36|342.93|16|14|
+|Unique index|0|20|20|1.01|326.77|0|15|
+|No rowid|0|20|20|1.01|323.23|0|17|
+
+On the alias layout, 13 requests met retention under both
+alternatives, three under G alone, one under Fixed alone and
+three under neither. No other layout had a request meeting
+retention under G. On the index and no-rowid layouts, 15
+and 17 requests respectively met retention under Fixed alone.
+All 20 per layout met retention by operation counts on Fixed,
+as did the 20 on the alias layout using G.
+
+Merely changing **INTEGER** to **INT** eliminates the benefit
+of the specialized patch on this family, while leaving all of
+the measured query results unchanged. This is an observable
+domain boundary. A passing batch cannot be carried over to a
+different schema simply because that schema admits the same keys.
+The result gives no confidence statement about a new database.
+
+## Reproduction
+
+Build the versions as in [the preceding protocol](guarded-source.md).
+The new study reuses their binaries and the study metadata.
+Use a single CPU for new measurements. The second command checks
+the schedule, exact outputs and metrics from the archived
+[per-operation measurements](../results/guarded/layout.jsonl.gz).
+
+~~~sh
+taskset -c 0 python scripts/key_layout.py
+python scripts/key_layout.py --out results/guarded --verify
+~~~
+

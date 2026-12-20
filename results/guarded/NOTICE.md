@@ -10,4 +10,3 @@ See [DBRegress attribution](../dbregress/NOTICE.md) for the
 benchmark source. The derived measurements include new tables,
 reference answers and checks against those historical releases.
 The original measurement programs and databases are not included.
-
