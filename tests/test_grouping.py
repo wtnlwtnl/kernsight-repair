@@ -54,3 +54,27 @@ def test_schedule_replay(trial, monkeypatch):
     entry["order"][:2] = entry["order"][:2][::-1]
     with pytest.raises(ValueError, match="order"):
         trial.parse(doc, case)
+
+
+def test_randomization_and_direction(trial):
+    study = import_module("grouping_study")
+    assert study.paired_test(5, 0)["two_sided"] == 2 / 32
+    assert study.paired_test(2, 1)["two_sided"] == 1
+    assert study.paired_test(0, 0)["two_sided"] == 1
+    assert study.paired_test(1, 7)["two_sided"] == 18 / 256
+    with pytest.raises(ValueError):
+        study.paired_test(-1, 0)
+    rows = []
+    for d, i, g in (
+        (True, True, False),
+        (False, True, False),
+        (False, True, False),
+        (True, False, False),
+    ):
+        flags = [d, d, d, i, g]
+        row = {name + "_statement": v for name, v in zip(trial.PERIODS, flags)}
+        row.update({name + "_statement_reason": "ok" for name in trial.PERIODS})
+        rows.append(row)
+    x = study.endpoint(rows, "statement")
+    assert (x["corrected"], x["broken"], x["both_differ"]) == (2, 1, 1)
+    assert x["across_panels"] == {"i": 3, "g": 2}
