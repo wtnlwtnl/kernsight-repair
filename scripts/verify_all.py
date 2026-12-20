@@ -402,7 +402,7 @@ def main():
     ]
     steps += [
         ("otava_study", "--root", root, "--out", root / "otava", "--source", name, "--verify")
-        for name in ("discovery", "original", "one")
+        for name in ("discovery", "original", "one", "paths")
     ]
     steps += [
         (

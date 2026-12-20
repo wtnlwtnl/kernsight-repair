@@ -148,3 +148,32 @@ the horizon even after an alarm. Repeated tests on noisy short jobs
 give a batch detector many opportunities to signal early. Such
 windowing is specific to our online comparison. It cannot establish
 that the detector is inferior in its intended CI setting.
+
+### Sakila
+
+We used the same timestamp-free protocol on every trace of the
+[second database study](access-paths.md), including all 128 shams.
+The ranker, action space, pilot, **job-only** target and assessment
+are shared. The aligned detector has extra plan information. The
+prefix loop called the stock routine 162,127 times across 1,152
+episodes, taking 139.3 seconds including calls after first alarms.
+
+|First alarm on 960 unshifted changes|Early|No alarm|Timely|Median lag|Proposed|Returned|Supported|Decision calls|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Otava, aggregate|151|376|433|0|312|257|249|24,104|
+|Otava, any channel|569|12|379|0|239|203|199|19,515|
+|Bayesian|56|49|855|0|557|480|471|45,137|
+|Calibrated CUSUM|19|100|841|2|628|550|541|48,633|
+|Two consecutive highs|115|75|770|1|570|502|494|44,323|
+|Same plan loss and timing excess|0|99|861|1|650|568|558|50,081|
+
+The additional 5% requirement left both Otava supported counts
+unchanged. On hot changes, the six rows gave 14, 16, 33, 35, 35
+and 37 supported decisions. Neither sham series led to any retained
+action. Applying a batch procedure to a succession of correlated
+prefixes, over six queries and their sum, affords many chances for a
+premature alarm. Restarting a timing monitor at a known release and
+requiring no timing alarm at all when the release is known each
+matched all 558 supported decisions on the main cohort.
+
+[Archive](../results/otava/paths.json) · [Trial implementation](../scripts/otava_trial.py)
