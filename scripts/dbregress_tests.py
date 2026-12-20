@@ -59,9 +59,40 @@ def assess(candidate, other):
     return "preserved"
 
 
+# In the 2010 snapshot the Unix make template omits an existing fixture
+# source that main.mk includes. Change only the generated Makefile in
+# this temporary fixture build. Never touch the timed or upstream C code.
+DEMO_TEMPLATE = "f8df54c44071c3ca82db79f99e6f437ad08787c62d94a7131c23647079bdaff0"
+
+
+def test_inputs(tree, item):
+    if (
+        item["name"] != "join-order-defaf0d"
+        or data.digest((tree / "Makefile.in").read_bytes()) != DEMO_TEMPLATE
+    ):
+        return []
+    source = "src/test_demovfs.c"
+    name = b"$(TOP)/src/test_demovfs.c"
+    makefile = tree / "Makefile"
+    raw = makefile.read_bytes()
+    first = b"TESTSRC = \\\n"
+    if (
+        not (tree / source).is_file()
+        or name not in (tree / "main.mk").read_bytes()
+        or b"Sqlitetest_demovfs_Init" not in (tree / "src/tclsqlite.c").read_bytes()
+        or raw.count(first) != 1
+        or name in raw
+    ):
+        raise ValueError("Unexpected 2010 fixture sources")
+    makefile.write_bytes(raw.replace(first, first + b"  " + name + b" \\\n"))
+    return [source]
+
+
 def build(tree, sdk, item):
     config = native.build_steps(item)[0]
     for cmd in (config, ["make", "-j1", "testfixture"]):
+        if cmd[0] == "make":
+            additions = test_inputs(tree, item)
         try:
             pr = native.build_cmd(tree, sdk, *cmd, timeout=600)
         except subprocess.TimeoutExpired:
@@ -81,6 +112,7 @@ def build(tree, sdk, item):
     return {
         "ok": True,
         "binary": data.digest(binary.read_bytes()),
+        "extra_fixture_inputs": additions,
         "sqlite3.c": data.digest((tree / "sqlite3.c").read_bytes())
         if (tree / "sqlite3.c").is_file()
         else None,

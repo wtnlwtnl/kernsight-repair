@@ -45,3 +45,23 @@ def test_harness_error(mod):
     assert mod.assess(before, classify(mod, "a... Ok\n")) == "harness"
     assert mod.assess(before, classify(mod, "0 errors out of 1 tests", None)) == "timeout"
     assert mod.assess(before, {"status": "compile"}) == "compile"
+
+
+def test_link_test_source_once(mod, tmp_path, monkeypatch):
+    p = tmp_path
+    src = p / "src"
+    src.mkdir()
+    (p / "Makefile.in").write_text("old template")
+    (p / "Makefile").write_text("TESTSRC = \\\n  $(TOP)/src/test1.c\n")
+    (src / "test_demovfs.c").write_text("ok")
+    (src / "tclsqlite.c").write_text("Sqlitetest_demovfs_Init")
+    (p / "main.mk").write_text("  $(TOP)/src/test_demovfs.c")
+    spec = {"name": "join-order-defaf0d"}
+    assert mod.test_inputs(p, spec) == []
+    monkeypatch.setattr(mod, "DEMO_TEMPLATE", mod.data.digest(b"old template"))
+    assert mod.test_inputs(p, {"name": "another"}) == []
+    assert mod.test_inputs(p, spec) == ["src/test_demovfs.c"]
+    assert (p / "Makefile.in").read_text() == "old template"
+    assert (p / "Makefile").read_text().count("$(TOP)/src/test_demovfs.c") == 1
+    with pytest.raises(ValueError):
+        mod.test_inputs(p, spec)

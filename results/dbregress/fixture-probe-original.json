@@ -1,0 +1,27 @@
+{
+  "join-order-defaf0d": {
+    "ok": false,
+    "cmd": [
+      "make",
+      "-j1",
+      "testfixture"
+    ],
+    "code": 2,
+    "diagnostic": [
+      "tclsqlite.c:(.text.startup+0x9c): undefined reference to `Sqlitetest_demovfs_Init'",
+      "collect2: error: ld returned 1 exit status",
+      "make: *** [Makefile:762: testfixture] Error 1"
+    ],
+    "diagnostic_sha256": "0a8d6a29241c9dbfb93c91b1e6f68016066689a4f3d17a177b4e6bcd557574ec"
+  },
+  "leftjoin-view-198b3e": {
+    "ok": true,
+    "binary": "11de92fcc093b915764be2af04c71ce54e56c543fcd249476596e9ab55e33e21",
+    "sqlite3.c": "2e4a0cefce274da0e29e536cb75dcc6d2655ebce1f49c0c1d30057d31ba61753"
+  },
+  "view-coroutine-copy-3.21": {
+    "ok": true,
+    "binary": "211b056cc5e0e056de4b99a8ca4a352c2d334fe2b4156752fab56db819215183",
+    "sqlite3.c": "f720ea3970a3174ccae98aabb472543030d0e50d999402744e3b2a04ac8ff75a"
+  }
+}

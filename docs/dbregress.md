@@ -215,3 +215,18 @@ taskset -c 2 python scripts/dbregress_tests.py
 python scripts/dbregress_tests.py --out results/dbregress --verify
 ~~~
 
+
+### Historical build lists
+
+The [initial fixture probe](../results/dbregress/fixture-probe-original.json)
+keeps the linker error and success fingerprints from the first
+three candidate checks. In the 2010 join-order snapshot the test
+main calls Sqlitetest_demovfs_Init. The repository's main.mk
+includes src/test_demovfs.c but the Unix Makefile.in omits it on
+Base and Candidate. The Fixed version already lists it. On just
+this case, and only when the template has the recorded digest and
+the call, file and second build list are all present, insert the
+existing test module into TESTSRC in the generated fixture Makefile.
+The timing builds have already finished. This changes none of
+their inputs, core source files, test assertions or interventions.
+
