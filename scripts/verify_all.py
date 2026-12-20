@@ -343,6 +343,9 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("cppperf_data", "--out", root / "cppperf", "--verify"),
+        ("cppperf_study", "--out", root / "cppperf", "--verify"),
+        ("cppperf_audit", "--out", root / "cppperf", "--verify"),
         ("priority_proof", "--out", root / "priority", "--verify"),
         (
             "priority_study",

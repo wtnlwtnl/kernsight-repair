@@ -129,3 +129,111 @@ of old-to-new and suite-to-test matchings on small panels. All raw
 suite times and test vectors were positive, with consistent per-label
 lengths and no duplicate test names within a record. No amendment
 was needed.
+
+## Results
+
+In the backout direction 15 of 347 commits from seven repositories
+have a majority overlap under **every** coupling. Another 78 allow
+such an overlap under some couplings. For 241 the upper bound
+does not exceed half. The remaining 13 lack individual test records.
+In 11 of the 15, every coupling also gives a majority overlap when
+we require the new suite to save at most 20% against the old.
+Eleven of the 136 multi-file commits meet the primary condition.
+The largest contribution, four, comes from GEOS. Dropping one
+repository leaves between 11 and 15 positives, with the fraction
+ranging from 11/341 to 15/327. Four cases are positive in both
+directions. Different tests can slow down on different versions.
+
+Each cell below gives the number meeting the majority criterion
+under every coupling followed by the number meeting it under some
+but not all couplings. The stricter columns add the non-saving
+condition. All 347 remain in the denominator, including the same
+13 unavailable throughout.
+
+|Suite / test multiplier|Backout|Backout, stricter|Forward|Forward, stricter|
+|---|---:|---:|---:|---:|
+|1.10 / 1.10|57 + 99|54 + 102|57 + 98|54 + 104|
+|1.25 / 1.25|27 + 104|19 + 112|35 + 99|21 + 113|
+|1.25 / 1.50|11 + 80|11 + 80|11 + 80|11 + 82|
+|1.50 / 1.50|15 + 78|11 + 80|12 + 79|9 + 82|
+|2.00 / 2.00|4 + 12|3 + 12|0 + 12|0 + 12|
+
+Several labels take just 10 or 20 ms. The following counts are
+the retained positive **lower** bounds at the 1.5 multipliers.
+
+|Sensitivity|Backout|Backout, stricter|Forward|Forward, stricter|
+|---|---:|---:|---:|---:|
+|Recorded marginals|15|11|12|9|
+|Adverse 5 ms|8|5|4|2|
+|Missing observations|9|7|2|2|
+|Both|6|4|0|0|
+
+The six primary cases that survive both perturbations come from five
+repositories. In primecount, for example, the archived `api` label
+has a median of 0.85 seconds on the old version and 0.49 seconds
+on the new version. The suite medians are 67.35 and 68.485 seconds.
+Even after the two perturbations the overlap lower bound is 29/30
+and its stricter counterpart is 14/15. This is a counterexample
+to treating one overall duration as a substitute for all test
+durations in the archive. The records do not establish that the
+cache change caused either difference.
+
+## Publication and clock audit after scoring
+
+We found several distinct indicators. The planned comparison counts
+11 files with the suite Mann–Whitney flag and 168 with a positive
+test-level aggregate. Three and thirteen, respectively, are among
+our fifteen. Counting individual test rows with a positive
+Mann–Whitney flag gives 91 files. Row counts and aggregate counts
+differ in 136 files. The archived `src/utils/test_analyzer.py`
+computes the aggregate by comparing p-values and also checks the
+size of the change for a row flag. No single one of those fields
+reconstructs the authors' group of 35.
+
+The directory `data/significant/` has exactly the **35** files
+reported in the manuscript. Each is byte-identical to the copy
+in `data/dataset/`. Membership coincides with having at least
+one row with the paired-test flag, and also with having at least
+one row containing **both** that flag and the Mann–Whitney flag.
+This is an equality of file sets. It cannot establish how the
+authors made the selection. Nine of the 35 meet our primary
+criterion, five survive both sensitivity checks. We use the
+published directory for this comparison and keep every original
+indicator in the separate audits.
+
+We also checked the launch structure because the sum of test medians
+on one fmt version exceeded 35 seconds while the reported suite
+median was below half a second. The framework can choose between
+two different timers for each vector. In 46 jobs test scripts contain
+separate commands. Those clocks need not describe one physical run.
+In 301 cases from 39 repositories both commands explicitly invoke
+`ctest --output-on-failure`. Restricting to those after seeing the
+initial results gives 13 primary cases (five repositories), including
+ten meeting the stricter condition. Four survive both perturbations,
+three under the stricter question. A [follow-up](cppperf-replay.md)
+takes all four. Physical replay has a different target and is
+essential before interpreting these as local delays on new runs.
+
+## Recheck
+
+[Archived timing marginals](../results/cppperf/README.md) ·
+[per-case bounds](../results/cppperf/bounds.jsonl.gz) ·
+[study](../results/cppperf/study.json) ·
+[selection audit](../results/cppperf/audit.json)
+
+~~~sh
+python scripts/cppperf_data.py --out results/cppperf --verify
+python scripts/cppperf_study.py --out results/cppperf --verify
+python scripts/cppperf_audit.py --out results/cppperf --verify
+python -m pytest tests/test_cppperf.py
+~~~
+
+For an independent check against the original 27 MB archive run
+
+~~~sh
+python scripts/cppperf_data.py --fetch --verify-source --out results/cppperf
+python scripts/cppperf_audit.py --source data/cppperf/CppPerf-main.zip --out results/cppperf --verify
+~~~
+
+Only acquisition requires a connection. The scripts read the JSON
+members, never invoke their commands or import third-party scripts.

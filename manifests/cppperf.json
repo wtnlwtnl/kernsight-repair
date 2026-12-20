@@ -1,0 +1,70 @@
+{
+  "archives": {
+    "34b9c89a158afd561586a80d53b75ee22f5710e6.tar.gz": {
+      "url": "https://codeload.github.com/kimwalisch/primecount/tar.gz/34b9c89a158afd561586a80d53b75ee22f5710e6",
+      "sha256": "e497d9d663e5d72cc375e22120229bdcc4e9d9fe67ea16a81cd08a7749620b81"
+    },
+    "5752c0bc4703535d885479c9de37964d994f41e6.tar.gz": {
+      "url": "https://codeload.github.com/kimwalisch/primecount/tar.gz/5752c0bc4703535d885479c9de37964d994f41e6",
+      "sha256": "2948c3434a0fdf958bb8dd4989333f0e4fdd636976927118f5561a65ca45d8b7"
+    },
+    "db3580a9d8fac394afa3efd6cc55027f269cd9dc.tar.gz": {
+      "url": "https://codeload.github.com/microsoft/snmalloc/tar.gz/db3580a9d8fac394afa3efd6cc55027f269cd9dc",
+      "sha256": "238c05e55ba808b0fa0345d7d9e4f20914a0c7e3fec96dec8e65d12fdf674791"
+    },
+    "a3660c40690252e6bab884108f82e1ca822bc458.tar.gz": {
+      "url": "https://codeload.github.com/microsoft/snmalloc/tar.gz/a3660c40690252e6bab884108f82e1ca822bc458",
+      "sha256": "1fcbd4cab80e93a934142c03c3a971374bb235f250970c6480524fb7ec914168"
+    },
+    "c27dd10c398a9295de85454af68330bbc7097f29.tar.gz": {
+      "url": "https://codeload.github.com/microsoft/snmalloc/tar.gz/c27dd10c398a9295de85454af68330bbc7097f29",
+      "sha256": "6b54ad800b6c62866ede47bb01aef72f10e612e795a1207865bce2b23f997370"
+    },
+    "c73846e41808fa73552f12331a02b6b146a960fa.tar.gz": {
+      "url": "https://codeload.github.com/microsoft/snmalloc/tar.gz/c73846e41808fa73552f12331a02b6b146a960fa",
+      "sha256": "4d312801ebb635412f51b32c28f585bcb6aed1f07be67e6926b4dacf5a66056e"
+    },
+    "404c3c8192ae14706703a016a5a1aa57c0c9be73.tar.gz": {
+      "url": "https://codeload.github.com/google/highway/tar.gz/404c3c8192ae14706703a016a5a1aa57c0c9be73",
+      "sha256": "5d134d0ec0f7770bdec3e9ff56943e1ce12cecdeb0916e42585b24aa9d50ff56"
+    },
+    "1fe1df0583ace85231480f30e469add41c6cc2fc.tar.gz": {
+      "url": "https://codeload.github.com/google/highway/tar.gz/1fe1df0583ace85231480f30e469add41c6cc2fc",
+      "sha256": "7d1f34fb9d0b6cd2db48b20d0cd32f5fa0db31fb9696b8403a9cdc3f61dd45fe"
+    },
+    "cmake.whl": {
+      "url": "https://files.pythonhosted.org/packages/59/e8/096984b89133681533650b9078c5ed1c5c9b534e869b5487f22d4de1935c/cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1c8b05df0602365da91ee6a3336fe57525b137706c4ab5675498f662ae1dbcec"
+    },
+    "gtest.tar.gz": {
+      "url": "https://codeload.github.com/google/googletest/tar.gz/refs/tags/v1.14.0",
+      "sha256": "8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7"
+    }
+  },
+  "cases": [
+    [
+      "kimwalisch/primecount",
+      "34b9c89a158afd561586a80d53b75ee22f5710e6",
+      "5752c0bc4703535d885479c9de37964d994f41e6",
+      "api"
+    ],
+    [
+      "microsoft/snmalloc",
+      "db3580a9d8fac394afa3efd6cc55027f269cd9dc",
+      "a3660c40690252e6bab884108f82e1ca822bc458",
+      "func-memory-16"
+    ],
+    [
+      "microsoft/snmalloc",
+      "c27dd10c398a9295de85454af68330bbc7097f29",
+      "c73846e41808fa73552f12331a02b6b146a960fa",
+      "perf-memcpy-check"
+    ],
+    [
+      "google/highway",
+      "404c3c8192ae14706703a016a5a1aa57c0c9be73",
+      "1fe1df0583ace85231480f30e469add41c6cc2fc",
+      "ThreadPoolTest.TestPool"
+    ]
+  ]
+}
