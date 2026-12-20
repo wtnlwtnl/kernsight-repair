@@ -217,3 +217,101 @@ def test_both_timestamps_and_full_sha(panel):
         assert span.seek(30) == 30 and span.read(6) == b"sample"
         with pytest.raises(ValueError, match="missing"):
             span.read(1)
+
+
+def test_headroom_join_and_incomplete_coverage(panel):
+    study = importlib.import_module("headroom_study")
+    source = importlib.import_module("headroom_sources")
+    _, data = example(panel)
+    (run,) = data.pop("runs")
+    run.pop("conclusion")
+    blob = "d" * 64
+    txt = b"on: push\njobs:\n  tests:\n    timeout-minutes: 10\n    steps:\n      - name: do\n        timeout-minutes: 5\n        run: echo x\n      - name: more\n        timeout-minutes: 4\n        run: echo y\n"
+    sources = {bytes.fromhex(blob): ("nested", source.descriptors(txt))}
+    totals, cohort = source.combine([run], {panel.run_view(run): {blob}}, sources)
+    selection = {
+        "funnel": totals,
+        "cohort": cohort,
+        "runs": {"footer": data["requests"].pop("runs")["footer"], "ranges": []},
+    }
+    data["source"] = panel.source.signature(selection)
+    out = study.study(selection, data)
+    assert out["complete"]["observed"] == 0
+    assert out["any"]["step_over"] == 1
+    data["steps"][0].update(completed_at=stamp(4, 0), status="COMPLETED", conclusion="SUCCESS")
+    data["jobs"][0].update(completed_at=stamp(5, 0))
+    data["steps"].append(
+        {
+            **data["steps"][0],
+            "step_number": 4,
+            "name_hash": panel.name_id("more"),
+            "started_at": stamp(4, 0),
+        }
+    )
+    out = study.study(selection, data)
+    assert out["complete"]["observed"] == 1
+    assert out["complete"]["step_over"] == 0
+    assert out["complete"]["counts"]["high_step_low_job"]["jobs"] == 1
+    assert out["complete"]["counts"]["extra_50_margin_2"]["jobs"] == 1
+    assert out["complete"]["counts"]["extra_20_margin_0"]["jobs"] == 0
+    assert out["complete"] == out["any"]
+    data["steps"].append({**data["steps"][0], "step_number": 5})
+    out = study.study(selection, data)
+    assert out["complete"]["observed"] == 0 and out["any"]["eligible"] == 1
+    cohort[0]["jobs"][0]["nested"][0][2] = 999
+    with pytest.raises(ValueError):
+        study.study(selection, data)
+
+
+def test_headroom_name_collisions(panel):
+    source = importlib.import_module("headroom_sources")
+    yaml = b"""on: push
+jobs:
+  build:
+    timeout-minutes: 30
+    steps:
+    - {name: same, timeout-minutes: 10, run: echo foo}
+    - {name: same, run: echo bar}
+    - {name: check, timeout-minutes: 30, run: echo baz}
+  other:
+    name: build
+    steps:
+    - {name: do, run: echo hello}
+"""
+    (job,) = source.descriptors(yaml)
+    assert job["literal_job_name"] == ""
+    assert job["nested"] == [[0, "", 10]]
+    assert source.descriptors(yaml.replace(b": 30", b": 361")) == []
+    assert source.descriptors(b"- [") is None
+
+
+@pytest.mark.parametrize(
+    "t,b,v,m,level,margin,ok",
+    [
+        (200, 600, 200, 300, 50, 0, False),
+        (200, 600, 200, 299, 50, 0, True),
+        (200, 600, 200, 299, 50, 2, False),
+        (200, 302, 200, 298, 50, 2, True),
+        (200, 301, 200, 298, 50, 2, False),
+        (200, 300, 200, 299, 50, 0, True),
+        (200, 299, 200, 299, 50, 0, False),
+        (0, 900, 0, 420, 100, 0, False),
+    ],
+)
+def test_headroom_strict_step_inclusive_job(panel, t, b, v, m, level, margin, ok):
+    study = importlib.import_module("headroom_study")
+    assert study.passes(t, b, v, m, level, margin) == ok
+
+
+def test_headroom_weights(panel):
+    study = importlib.import_module("headroom_study")
+    rows = [
+        {"repo": name, "flags": {"f": hit}}
+        for name, hit in [("r", True), ("r", True), ("r", False), ("q", False)]
+    ]
+    assert study.rate(rows, "f") == {
+        "jobs": 2,
+        "repositories": 1,
+        "equal_repo": 1 / 3,
+        "max_one_repo": 2,
+    }
