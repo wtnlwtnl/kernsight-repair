@@ -108,3 +108,71 @@ Inspect exact push and pull_request heads separately. A
 missing page or incomplete job list cannot demonstrate a
 witness. Report when a complete job is unavailable even
 if a step status alone looks promising.
+
+## Results on 20 December 2026
+
+The exact-revision study supplies **no example of an overrun**.
+It also shows why a count over all edited files would be misleading.
+
+* History. Of 784 strict increases or removals, 186 had both
+  literal names. Two had a name collision, leaving 184. Of 81
+  repository–revision requests per event, 80 returned empty
+  lists and one returned 404. This left 183 unique-name
+  candidates without matching runs, and one with a lookup
+  failure. None furnished a timing. Retention and connector
+  visibility are both possible explanations.
+* Recent. The five searches produced 100 distinct commits in 97
+  repositories. 72 changed one or more existing workflow files.
+  All 195 pairs were retrieved. 194 were parsed, with 163 pairs
+  of jobs having the same explicit outer limit. Eight named
+  step changes in seven revisions met the broad definition.
+  Six of these left the step command intact. In this sample
+  all six also passed the strict test.
+* Of the six strict targets, two push listings lacked the file,
+  one lacked a completed first attempt, one had an unsuccessful job,
+  one had an unsuccessful step in a successful job and one yielded
+  usable times. The latter [job](https://github.com/povio/pyro/actions/runs/46969395228/job/143779635887)
+  took 446 seconds of 2,700. Step 6 used 82 seconds, below
+  **both** the previous 900 s and new 1,200 s. No strict
+  change had an eligible pull-request run.
+* Of the two other targets with changed commands,
+  [one push](https://github.com/laviniamoraru28-creator/money-quest/actions/runs/44033506867/job/133870889296)
+  yielded 846 s for step 19 with old and new limits of 1,200
+  and 1,680 s respectively. The job took 1,373 s of 3,300.
+  The other target had no exact push. There was one matching
+  pull-request run in this broader comparison. Its job failed.
+
+The GitHub connector exposed counts of recent runs but omitted
+file paths and attempts. Its job result lacked timestamps. The
+documented public REST listings were used for **all** seven
+recent targets and both events. The run totals agreed (11 push
+and one pull request). For four selected runs we obtained
+complete listings covering 25 jobs. No measurement is zero-length.
+Edited limits, observed durations, and a claim that an alternative
+version would meet the limits are three different observations.
+Even the first of these is selected here. No rate over projects
+or causal estimate follows.
+
+## Recheck
+
+~~~sh
+python scripts/late_study.py --out results/late-steps --verify
+python scripts/recent_limits.py --out results/late-steps/recent --verify
+~~~
+
+This recomputes matching and losses from the [projections](../results/late-steps/).
+It cannot attest to unobserved jobs. To recheck the older static
+names from the [original archive](workflow-history.md), add
+--tar /path/to/workflows.tar.gz when running scripts/late_sources.py
+with --out results/late-steps --verify. For the recent selection,
+supply --raw /path/to/blobs to the second command above, using
+one raw file per Git blob ID in recent/files.json. The
+comparison uses the first parent and file path in
+recent/commits.json. Scripts check the Git object identifiers.
+An optional new live pass uses
+~~~sh
+python scripts/late_public.py --out runs/new-actions
+~~~
+It never overwrites existing results. A fresh pass can differ
+because metadata can disappear or new attempts can run.
+
