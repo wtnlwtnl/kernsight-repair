@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("flag_study", "--out", root / "flag-runs", "--verify"),
         ("balance_study", "--root", root, "--out", root / "balance", "--verify"),
         ("batch_intervals", "--out", root / "batch", "--verify"),
         ("batch_images", "--out", root / "batch", "--results", root, "--verify"),
