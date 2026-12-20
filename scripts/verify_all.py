@@ -343,6 +343,8 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("language_study", "--out", root / "language", "--verify"),
+        ("language_tests", "--out", root / "language", "--verify"),
         (
             "order_range_study",
             "--out",
@@ -415,7 +417,7 @@ def main():
                 *option,
                 "--verify",
             )
-            for panel in ("routines", "stress", "dbregress")
+            for panel in ("routines", "stress", "dbregress", "language")
             for folder, option in (("scale", ()), ("scale-parts", ("--parts",)))
         ),
         ("fedora_select", "--out", root / "fedora", "--verify"),

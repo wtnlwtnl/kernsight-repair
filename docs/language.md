@@ -268,3 +268,68 @@ additional capabilities or edits to the tests. The diagnostic rerun
 then completed with 445 passes and eight skips. Discard this probe
 and use a new full panel on every mask. No account mounts are used
 in the timing harness.
+## Results and limits
+
+All 15,408 launches completed. The scheduled run took 12,478 wall
+seconds on one assigned CPU. The eight tar versions all preserved
+the same 445 explicit passing test identifiers with eight skips.
+The three early ctypes builds had 405 explicit passes and 84 skip
+lines each. The two later builds had 406 and 86 respectively.
+These are counts of parsed results, not run totals minus skips.
+No suite reported a new failure against its paired comparison.
+No timed response failed the input or result checks.
+
+|Operation|Jobs|Early|Silent|Timely|Unchanged alarms|Proposals|Supported / issued|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|ctypes calls|1|0|0|1|0|1|0 / 0|
+|Package contents|14|1|8|5|1|4|1 / 1|
+|Whole artifact|10|1|2|7|4|7|1 / 1|
+|64 KiB chunks|10|1|7|2|2|1|0 / 0|
+
+The two returned anchors supported all four deadline selections.
+Both were constant. They cost 76 calls each after the alarm.
+
+* Inspecting SciPy 2018, edit C alone met the target on 20 of 26
+  confirmation inputs and 18 of 20 assessment inputs. The median
+  installed-to-proposed job time ratio was 1.62. On the same 20
+  assessment requests, AC also met all limits 15 times and ABC
+  18 times.
+* On Seaborn 2026 as a single member, BC hit on 11 of 13. Both
+  singletons missed 13 times. BC hit on 16 of 20 fresh requests,
+  with a median ratio of 8.27. ABC hit 19 times. Switching to
+  64 KiB reads did not retain a supported claim. Omitting A
+  changes an unmeasured call path. The timing results cannot
+  justify doing so for the library as a whole.
+
+One proposed switch on pandas 2018 would have used C without the
+gzip-stage limit, BC with it. At all limits BC had 11 hits of 13
+but C had only two misses, well below the required ten.
+The proposal failed before reassessment. It cannot be counted
+as evidence of a successful change in patch scope.
+
+In ctypes the one-line repair hit only 12 of 26 on confirmation
+and eight of 20 on assessment. Against its own later parent the
+upstream patch had a median time ratio of 0.814, but only ten of
+twenty pairs exceeded the 20% required saving. These results
+concern the chosen workload, compiler and host. They do not
+dispute a modest speedup or its value.
+
+The separate [threshold replay](scale.md) retained two supported
+reports with the lower alarm floor and original recovery target,
+and none when changing the recovery scale to 5%. Keeping the
+original ceilings and alarm while relaxing only the strict
+saving to 1/21 yielded one ctypes, three package and one whole
+report. This is a sensitivity check after other threshold studies,
+not a change to the release criterion.
+
+~~~sh
+python scripts/language_tests.py --out results/language --verify
+python scripts/language_study.py --out results/language --verify
+python scripts/scale_study.py --panel language --root results --out results/scale --verify
+python scripts/scale_study.py --panel language --root results --out results/scale-parts --parts --verify
+~~~
+
+See [study.json](../results/language/study.json) for each of the
+35 schedules and the complete subset assessment tables, and
+[the raw measurements](../results/language/launches.jsonl.gz)
+for variant order, checks, raw stage times and process durations.
