@@ -191,3 +191,77 @@ a split cannot be made, the focus policy also has only the parent available.
 Assessment is always on independent process calls with new hash seeds. Many
 calls reuse the reported mathematical input. Distinct processes are not
 independent repository changes or necessarily independent noise samples.
+
+## Original-direction results
+
+[All 13 histories, calls and decisions](../results/reports/). There are
+12 issue numbers in three repositories. The 13 workloads produced 1,955
+calls including profiles and behavior checks. None stopped during
+monitoring or fired early. Eleven fired after the switch. Bareiss and
+fixtures stayed silent. Six of the eleven admitted a complementary split.
+There were 77 eligible behavior checks across the alerted workloads, all
+passing on their respective installations, and one exclusion. These
+counts include focused probes. The archives also enumerate eligible
+tests in cases that never reached an intervention.
+
+The table follows the **joint** policy. A denotes the profile-based
+restoration, P the entire parent. Numbers under Screen and Confirm are
+the qualifying votes out of 10 per batch, with 9 required. The final
+three numerical columns give median installed and candidate latency
+in milliseconds and timing hits on 20 independent assessment calls.
+For an empty choice, show P as a diagnostic only in those three
+columns. No choice was revised using assessment.
+
+|Workload|Choice|Screen|Confirm|Installed|Candidate|Hits|First behavioral gate|
+|---|---|---:|---:|---:|---:|---:|---|
+|classes|A|10|10|2,633.28|614.42|20|Retained on one check|
+|lu|A|9|10|543.63|378.36|18|Lost 1 of 1|
+|inverse|P|10|10|42,351.59|5,236.56|19|Lost 2 of 8|
+|spring|None|–|–|30.57|11.92|20|No decision|
+|solve|P|10|10|734.45|208.28|19|No witness|
+|sum|P|9|8|4,482.45|70.42|20|Timing rejection|
+|diff|A|10|10|3,960.76|209.07|20|Lost 1 of 2|
+|square|P|10|10|142,518.43|55.07|20|Lost 3 of 13|
+|where|None|–|–|607.07|135.64|19|No decision|
+|skip|None|–|–|490.58|210.19|20|No decision|
+|paths|A|10|10|1,054.58|394.07|19|Retained on one check|
+
+Seven actions passed timing confirmation and also had majority support
+on new inputs. Four lost a pass and one had no eligible witness. Two
+passed the initial gate, reverting six and one lines, respectively.
+Neither decision licenses deployment. The
+[expanded classes audit](fixtures.md) later found four lost stable
+passes and silent fixture failures. The second edit reinstates a
+process-wide cache of bound plugin-manager calls. The
+[commit](https://github.com/pytest-dev/pytest/commit/614f5394b50ac88b7aa4e97b43acb08aca383d95)
+explicitly removed that cache to allow managers to be reclaimed.
+A path lookup returning the expected value cannot check that property.
+
+The separate-witness and focus policies give the same retained set.
+Smallest-passing and reduction both retain a third action, the parent
+on skip. Its two smaller transplants returned no valid observations.
+Their failure is insufficient evidence of timing necessity. Whole
+rollback retains two actions. The parent on paths reverses an
+unnecessary additional change, and skip has the same missing evidence.
+This panel does not test optional local deadlines. It explains why
+both timing and the choice of behavior checks matter in real code.
+
+### Execution notes
+
+The run spanned two environment restarts during square. At the second
+interruption the first 45 calls of that case were in its journal.
+The first interruption fell after call 29. Completed requests were
+reused in order with matching source and environment checks. An
+unfinished request contributes no duration. End to end it took about
+5 hours 13 minutes including interruptions, from 21:57 UTC on
+19 December to 03:10 UTC on 20 December 2026. Only the final resumed
+interval has a complete process cost record (7,727 s). These records
+do not establish stationarity across intervals.
+
+The original command-line verifier compared the tuple of miss counts
+to its serialized JSON list. The [compatibility record](../manifests/reports-replay.json)
+identifies the recording and corrected reader hashes. The reader
+compares the final summary in JSON form and rejects changed values.
+No timing, action, split or assessment changed. Rechecking the
+original sources additionally rebuilds the two trees and edits
+for every case.

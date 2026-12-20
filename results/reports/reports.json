@@ -1,0 +1,2519 @@
+{
+  "seed": 713421,
+  "units": [
+    {
+      "name": "classes",
+      "issue": 4824,
+      "project": "pytest-dev/pytest",
+      "production_files": 2,
+      "switch": 20,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "_pytest/unittest.py",
+          "symbol": "UnitTestCase.collect",
+          "start": 36,
+          "previous_seconds": 0.40044781,
+          "current_seconds": 5.490532035,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": "function",
+        "scope": {
+          "previous": {
+            "files": 2,
+            "lines": 252
+          },
+          "focus": {
+            "files": 1,
+            "lines": 6
+          },
+          "rest": {
+            "files": 2,
+            "lines": 246
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.7803769105458166,
+              "median_ns": 654645527.0,
+              "control_ns": 2941742934.5
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.7817649801569797,
+              "median_ns": 623403128.0,
+              "control_ns": 2941742934.5
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.7734779895577519,
+              "median_ns": 610215564.5,
+              "control_ns": 2553536991.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.776358532280719,
+              "median_ns": 602767912.5,
+              "control_ns": 2553536991.0
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 20,
+              "misses": [],
+              "median_gain": 0.7679430324833723,
+              "median_ns": 614416945.0,
+              "control_ns": 2633276131.0
+            },
+            "rest": {
+              "n": 20,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.7623688436279311,
+              "median_ns": 639007214.0,
+              "control_ns": 2633276131.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 1,
+          "witnesses": 1,
+          "losses": {
+            "previous": 1,
+            "installed": 0,
+            "focus": 0,
+            "rest": 1
+          },
+          "failures": {
+            "previous": {
+              "invalid_output": 1
+            },
+            "installed": {},
+            "focus": {},
+            "rest": {
+              "invalid_output": 1
+            }
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "focus",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 21,
+        "ratio": 1.565805041719563,
+        "limit_ns": 954450250.5
+      },
+      "warm_ns": 636300167.0,
+      "new_ns": 2834108061.0,
+      "calls": 188
+    },
+    {
+      "name": "lu",
+      "issue": 14673,
+      "project": "sympy/sympy",
+      "production_files": 2,
+      "switch": 19,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/simplify/simplify.py",
+          "symbol": "simplify",
+          "start": 385,
+          "previous_seconds": 0.193592429,
+          "current_seconds": 0.649826121,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": "function",
+        "scope": {
+          "previous": {
+            "files": 2,
+            "lines": 26
+          },
+          "focus": {
+            "files": 1,
+            "lines": 6
+          },
+          "rest": {
+            "files": 1,
+            "lines": 20
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 9,
+              "joint": 9,
+              "misses": [],
+              "median_gain": 0.4105753190619394,
+              "median_ns": 339028343.5,
+              "control_ns": 636521055.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                1,
+                0
+              ],
+              "median_gain": 0.36367173696007316,
+              "median_ns": 407534756.0,
+              "control_ns": 636521055.0
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.37150605048941265,
+              "median_ns": 400181010.0,
+              "control_ns": 644684670.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.415839745635793,
+              "median_ns": 386100987.5,
+              "control_ns": 644684670.0
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 20,
+              "timely": 18,
+              "joint": 18,
+              "misses": [],
+              "median_gain": 0.3174276044159,
+              "median_ns": 378363828.5,
+              "control_ns": 543634742.0
+            },
+            "rest": {
+              "n": 20,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 0,
+              "misses": [
+                2,
+                0
+              ],
+              "median_gain": 0.4083720337531272,
+              "median_ns": 331449963.5,
+              "control_ns": 543634742.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 1,
+          "witnesses": 1,
+          "losses": {
+            "previous": 1,
+            "installed": 0,
+            "focus": 1,
+            "rest": 1
+          },
+          "failures": {
+            "previous": {
+              "AssertionError": 1
+            },
+            "installed": {},
+            "focus": {
+              "AssertionError": 1
+            },
+            "rest": {
+              "ImportError": 1
+            }
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 22,
+        "ratio": 1.558321182730662,
+        "limit_ns": 558211587.0
+      },
+      "warm_ns": 372141058.0,
+      "new_ns": 706746780.0,
+      "calls": 189
+    },
+    {
+      "name": "inverse",
+      "issue": 19199,
+      "project": "sympy/sympy",
+      "production_files": 1,
+      "switch": 22,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/matrices/reductions.py",
+          "symbol": "_row_reduce_list",
+          "start": 12,
+          "previous_seconds": 12.087773211,
+          "current_seconds": 103.027510938,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": null,
+        "scope": {
+          "previous": {
+            "files": 1,
+            "lines": 8
+          }
+        },
+        "evidence": {
+          "screen": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.8863948928526679,
+              "median_ns": 5506118190.0,
+              "control_ns": 48254646383.5
+            }
+          },
+          "audit": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.8759212911809879,
+              "median_ns": 5299276138.5,
+              "control_ns": 43531014120.5
+            }
+          },
+          "reference": {
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 19,
+              "misses": [],
+              "median_gain": 0.8776191789812345,
+              "median_ns": 5236557901.0,
+              "control_ns": 42351586380.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 8,
+          "witnesses": 8,
+          "losses": {
+            "previous": 2,
+            "installed": 0
+          },
+          "failures": {
+            "previous": {
+              "AssertionError": 2
+            },
+            "installed": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 23,
+        "ratio": 1.5429100523128827,
+        "limit_ns": 7407657682.5
+      },
+      "warm_ns": 4938438455.0,
+      "new_ns": 46705259004.5,
+      "calls": 122
+    },
+    {
+      "name": "bareiss",
+      "issue": 20234,
+      "project": "sympy/sympy",
+      "production_files": 6,
+      "switch": 22,
+      "failure": null,
+      "early": false,
+      "timely": false,
+      "intervention": null,
+      "alarm": {
+        "alarm": null,
+        "ratio": 1.4949252988661197,
+        "limit_ns": 239348391.0
+      },
+      "warm_ns": 159565594.0,
+      "new_ns": 135244221.5,
+      "calls": 34
+    },
+    {
+      "name": "spring",
+      "issue": 14674,
+      "project": "sympy/sympy",
+      "production_files": 11,
+      "switch": 21,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/core/function.py",
+          "symbol": "Derivative.__new__",
+          "start": 1128,
+          "previous_seconds": 0.011074715,
+          "current_seconds": 0.034093689,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": "function",
+        "scope": {
+          "previous": {
+            "files": 11,
+            "lines": 753
+          },
+          "focus": {
+            "files": 1,
+            "lines": 249
+          },
+          "rest": {
+            "files": 11,
+            "lines": 500
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 6,
+              "joint": 6,
+              "misses": [],
+              "median_gain": 0.559770461393292,
+              "median_ns": 14536114.5,
+              "control_ns": 32244390.5
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                4,
+                0
+              ],
+              "median_gain": 0.6571376440504061,
+              "median_ns": 10420151.5,
+              "control_ns": 32244390.5
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.6574463673628796,
+              "median_ns": 10918853.0,
+              "control_ns": 32921174.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.61127454079875,
+              "median_ns": 11758922.5,
+              "control_ns": 32921174.0
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 20,
+              "timely": 13,
+              "joint": 13,
+              "misses": [],
+              "median_gain": 0.5333423688450475,
+              "median_ns": 13891152.0,
+              "control_ns": 30565766.5
+            },
+            "rest": {
+              "n": 20,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 0,
+              "misses": [
+                7,
+                0
+              ],
+              "median_gain": 0.6264073554511834,
+              "median_ns": 11922600.0,
+              "control_ns": 30565766.5
+            }
+          }
+        },
+        "behavior": {
+          "tests": 47,
+          "witnesses": 47,
+          "losses": {
+            "previous": 14,
+            "installed": 0,
+            "focus": 10,
+            "rest": 15
+          },
+          "failures": {
+            "previous": {
+              "AssertionError": 11,
+              "AttributeError": 1,
+              "TypeError": 1,
+              "ValueError": 1
+            },
+            "installed": {},
+            "focus": {
+              "AssertionError": 9,
+              "ValueError": 1
+            },
+            "rest": {
+              "AssertionError": 4,
+              "AttributeError": 10,
+              "ValueError": 1
+            }
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 22,
+        "ratio": 1.8884745428420857,
+        "limit_ns": 15394584.75
+      },
+      "warm_ns": 10263056.5,
+      "new_ns": 30899246.0,
+      "calls": 373
+    },
+    {
+      "name": "solve",
+      "issue": 14675,
+      "project": "sympy/sympy",
+      "production_files": 1,
+      "switch": 19,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/matrices/matrices.py",
+          "symbol": "_find_reasonable_pivot",
+          "start": 4599,
+          "previous_seconds": 0.149570153,
+          "current_seconds": 1.046206001,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": null,
+        "scope": {
+          "previous": {
+            "files": 1,
+            "lines": 20
+          }
+        },
+        "evidence": {
+          "screen": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.7312322209258324,
+              "median_ns": 209356530.5,
+              "control_ns": 778865191.5
+            }
+          },
+          "audit": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.7197923074172845,
+              "median_ns": 215175687.0,
+              "control_ns": 746315346.0
+            }
+          },
+          "reference": {
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 19,
+              "misses": [],
+              "median_gain": 0.7175444195793583,
+              "median_ns": 208278934.5,
+              "control_ns": 734453636.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 0,
+          "witnesses": 0,
+          "losses": {
+            "previous": 0,
+            "installed": 0
+          },
+          "failures": {
+            "previous": {},
+            "installed": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": true,
+            "veto": false,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 20,
+        "ratio": 1.4036979372778988,
+        "limit_ns": 334306872.75
+      },
+      "warm_ns": 222871248.5,
+      "new_ns": 854532804.0,
+      "calls": 103
+    },
+    {
+      "name": "sum",
+      "issue": 11030,
+      "project": "sympy/sympy",
+      "production_files": 3,
+      "switch": 19,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/concrete/delta.py",
+          "symbol": "deltasummation",
+          "start": 214,
+          "previous_seconds": 0.0,
+          "current_seconds": 13.649041786000002,
+          "compatible": false
+        },
+        "profile_errors": {},
+        "split": null,
+        "scope": {
+          "previous": {
+            "files": 3,
+            "lines": 318
+          }
+        },
+        "evidence": {
+          "screen": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 9,
+              "joint": 9,
+              "misses": [],
+              "median_gain": 0.9849751905894977,
+              "median_ns": 75983236.0,
+              "control_ns": 4932620966.0
+            }
+          },
+          "audit": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 8,
+              "joint": 8,
+              "misses": [],
+              "median_gain": 0.9863770629533415,
+              "median_ns": 76958712.0,
+              "control_ns": 5360789003.0
+            }
+          },
+          "reference": {
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 20,
+              "misses": [],
+              "median_gain": 0.983060601373515,
+              "median_ns": 70418663.0,
+              "control_ns": 4482446721.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 2,
+          "witnesses": 2,
+          "losses": {
+            "previous": 2,
+            "installed": 0
+          },
+          "failures": {
+            "previous": {
+              "module:ModuleNotFoundError": 2
+            },
+            "installed": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 20,
+        "ratio": 2.1122670724035215,
+        "limit_ns": 91986714.0
+      },
+      "warm_ns": 61324476.0,
+      "new_ns": 4367948680.5,
+      "calls": 107
+    },
+    {
+      "name": "fixtures",
+      "issue": 6492,
+      "project": "pytest-dev/pytest",
+      "production_files": 1,
+      "switch": 22,
+      "failure": null,
+      "early": false,
+      "timely": false,
+      "intervention": null,
+      "alarm": {
+        "alarm": null,
+        "ratio": 1.7805693920811358,
+        "limit_ns": 529378665.75
+      },
+      "warm_ns": 352919110.5,
+      "new_ns": 560839817.5,
+      "calls": 34
+    },
+    {
+      "name": "diff",
+      "issue": 21521,
+      "project": "sympy/sympy",
+      "production_files": 2,
+      "switch": 19,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/core/basic.py",
+          "symbol": "Basic.replace",
+          "start": 1237,
+          "previous_seconds": 0.121946855,
+          "current_seconds": 9.34527027,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": "function",
+        "scope": {
+          "previous": {
+            "files": 2,
+            "lines": 11
+          },
+          "focus": {
+            "files": 1,
+            "lines": 8
+          },
+          "rest": {
+            "files": 1,
+            "lines": 3
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.942194829006862,
+              "median_ns": 231488391.0,
+              "control_ns": 4002781438.5
+            },
+            "rest": {
+              "n": 10,
+              "observed": 10,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": -0.07402175049582538,
+              "median_ns": 4180249118.0,
+              "control_ns": 4002781438.5
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                10
+              ],
+              "median_gain": 0.9400993766988879,
+              "median_ns": 236656612.5,
+              "control_ns": 4002781438.5
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.9334253223022493,
+              "median_ns": 251581987.5,
+              "control_ns": 3856138956.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 10,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": -0.0700104398782968,
+              "median_ns": 4104006408.0,
+              "control_ns": 3856138956.0
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                10
+              ],
+              "median_gain": 0.9413194065123865,
+              "median_ns": 223579063.0,
+              "control_ns": 3856138956.0
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 20,
+              "misses": [],
+              "median_gain": 0.9467448675517007,
+              "median_ns": 209074263.0,
+              "control_ns": 3960764581.0
+            },
+            "rest": {
+              "n": 20,
+              "observed": 20,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": 0.030903149658050966,
+              "median_ns": 3965783270.0,
+              "control_ns": 3960764581.0
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 0,
+              "misses": [
+                0,
+                20
+              ],
+              "median_gain": 0.9458708077962583,
+              "median_ns": 196255804.0,
+              "control_ns": 3960764581.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 2,
+          "witnesses": 2,
+          "losses": {
+            "previous": 2,
+            "installed": 0,
+            "focus": 1,
+            "rest": 1
+          },
+          "failures": {
+            "previous": {
+              "AssertionError": 2
+            },
+            "installed": {},
+            "focus": {
+              "AssertionError": 1
+            },
+            "rest": {
+              "AssertionError": 1
+            }
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 20,
+        "ratio": 1.639319978882348,
+        "limit_ns": 329205633.75
+      },
+      "warm_ns": 219470422.5,
+      "new_ns": 4212356746.0,
+      "calls": 191
+    },
+    {
+      "name": "square",
+      "issue": 19199,
+      "project": "sympy/sympy",
+      "production_files": 1,
+      "switch": 21,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "sympy/matrices/common.py",
+          "symbol": "MatrixArithmetic._eval_pow_by_recursion_dotprodsimp",
+          "start": 2191,
+          "previous_seconds": 0.0,
+          "current_seconds": 265.010443952,
+          "compatible": false
+        },
+        "profile_errors": {},
+        "split": null,
+        "scope": {
+          "previous": {
+            "files": 1,
+            "lines": 30
+          }
+        },
+        "evidence": {
+          "screen": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.9996403294297835,
+              "median_ns": 51775317.5,
+              "control_ns": 140846556604.5
+            }
+          },
+          "audit": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.9996128159939079,
+              "median_ns": 54418224.0,
+              "control_ns": 140255941714.0
+            }
+          },
+          "reference": {
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 20,
+              "misses": [],
+              "median_gain": 0.9996384024744508,
+              "median_ns": 55069650.0,
+              "control_ns": 142518427182.5
+            }
+          }
+        },
+        "behavior": {
+          "tests": 13,
+          "witnesses": 13,
+          "losses": {
+            "previous": 3,
+            "installed": 0
+          },
+          "failures": {
+            "previous": {
+              "AssertionError": 3
+            },
+            "installed": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": false,
+            "no_witness": false,
+            "veto": true,
+            "timely_only": true,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 22,
+        "ratio": 1.3049575427614253,
+        "limit_ns": 87949653.0
+      },
+      "warm_ns": 58633102.0,
+      "new_ns": 157160696268.0,
+      "calls": 131
+    },
+    {
+      "name": "where",
+      "issue": 7516,
+      "project": "pydata/xarray",
+      "production_files": 1,
+      "switch": 19,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "xarray/core/common.py",
+          "symbol": "DataWithCoords.where",
+          "start": 1268,
+          "previous_seconds": 0.289805393,
+          "current_seconds": 1.8367386460000001,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": null,
+        "scope": {
+          "previous": {
+            "files": 1,
+            "lines": 23
+          }
+        },
+        "evidence": {
+          "screen": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 8,
+              "joint": 8,
+              "misses": [],
+              "median_gain": 0.8263911364157862,
+              "median_ns": 156241453.0,
+              "control_ns": 898998354.0
+            }
+          },
+          "audit": {
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.8156167810459318,
+              "median_ns": 134054126.0,
+              "control_ns": 759945481.5
+            }
+          },
+          "reference": {
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 19,
+              "misses": [],
+              "median_gain": 0.787533599456962,
+              "median_ns": 135644444.5,
+              "control_ns": 607070711.5
+            }
+          }
+        },
+        "behavior": {
+          "tests": 1,
+          "witnesses": 1,
+          "losses": {
+            "previous": 1,
+            "installed": 0
+          },
+          "failures": {
+            "previous": {
+              "invalid_output": 1
+            },
+            "installed": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 20,
+        "ratio": 2.0026485735123645,
+        "limit_ns": 181324889.25
+      },
+      "warm_ns": 120883259.5,
+      "new_ns": 582889901.0,
+      "calls": 105
+    },
+    {
+      "name": "skip",
+      "issue": 12608,
+      "project": "pytest-dev/pytest",
+      "production_files": 1,
+      "switch": 21,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "_pytest/fixtures.py",
+          "symbol": "FixtureDef.execute",
+          "start": 1073,
+          "previous_seconds": 0.0007150730000000001,
+          "current_seconds": 0.000977629,
+          "compatible": true
+        },
+        "profile_errors": {},
+        "split": "function",
+        "scope": {
+          "previous": {
+            "files": 1,
+            "lines": 27
+          },
+          "focus": {
+            "files": 1,
+            "lines": 6
+          },
+          "rest": {
+            "files": 1,
+            "lines": 21
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.628398484078414,
+              "median_ns": 199074954.0,
+              "control_ns": 531667799.0
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "rest": {
+              "n": 10,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.5384266254563146,
+              "median_ns": 216297209.5,
+              "control_ns": 504875620.5
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "rest": {
+              "n": 20,
+              "observed": 0,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": null,
+              "median_ns": null,
+              "control_ns": null
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 20,
+              "joint": 0,
+              "misses": [
+                0,
+                0
+              ],
+              "median_gain": 0.6173348417309076,
+              "median_ns": 210185826.0,
+              "control_ns": 490583434.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 1,
+          "witnesses": 1,
+          "losses": {
+            "previous": 0,
+            "installed": 0,
+            "focus": 1,
+            "rest": 1
+          },
+          "failures": {
+            "previous": {},
+            "installed": {},
+            "focus": {
+              "invalid_output": 1
+            },
+            "rest": {
+              "invalid_output": 1
+            }
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": true,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": true,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": null,
+            "confirmed": false,
+            "kept": false,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": false,
+            "attains": false,
+            "minimal": false,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": true,
+            "late_or_invalid": false
+          }
+        },
+        "active": "installed",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 22,
+        "ratio": 1.5441220310065948,
+        "limit_ns": 304267800.75
+      },
+      "warm_ns": 202845200.5,
+      "new_ns": 551553350.0,
+      "calls": 189
+    },
+    {
+      "name": "paths",
+      "issue": 9478,
+      "project": "pytest-dev/pytest",
+      "production_files": 2,
+      "switch": 21,
+      "failure": null,
+      "early": false,
+      "timely": true,
+      "intervention": {
+        "hit": {
+          "path": "_pytest/config/__init__.py",
+          "symbol": "PytestPluginManager._getconftestmodules",
+          "start": 525,
+          "previous_seconds": 0.002153673,
+          "current_seconds": 1.1737927350000001,
+          "compatible": false
+        },
+        "profile_errors": {},
+        "split": "module",
+        "scope": {
+          "previous": {
+            "files": 2,
+            "lines": 8
+          },
+          "focus": {
+            "files": 1,
+            "lines": 1
+          },
+          "rest": {
+            "files": 1,
+            "lines": 7
+          }
+        },
+        "evidence": {
+          "screen": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.6349691156550298,
+              "median_ns": 346343209.0,
+              "control_ns": 939636526.5
+            },
+            "rest": {
+              "n": 10,
+              "observed": 10,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": 0.00790587259924097,
+              "median_ns": 946478256.0,
+              "control_ns": 939636526.5
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                10
+              ],
+              "median_gain": 0.6329493485224902,
+              "median_ns": 344651251.5,
+              "control_ns": 939636526.5
+            }
+          },
+          "audit": {
+            "focus": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 10,
+              "misses": [],
+              "median_gain": 0.6718396861960321,
+              "median_ns": 337683019.0,
+              "control_ns": 1027962531.0
+            },
+            "rest": {
+              "n": 10,
+              "observed": 10,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": 0.017425695423001097,
+              "median_ns": 966765495.5,
+              "control_ns": 1027962531.0
+            },
+            "previous": {
+              "n": 10,
+              "observed": 10,
+              "timely": 10,
+              "joint": 0,
+              "misses": [
+                0,
+                10
+              ],
+              "median_gain": 0.6650042482882406,
+              "median_ns": 331946690.5,
+              "control_ns": 1027962531.0
+            }
+          },
+          "reference": {
+            "focus": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 19,
+              "misses": [],
+              "median_gain": 0.6143355470620628,
+              "median_ns": 394065370.5,
+              "control_ns": 1054581146.0
+            },
+            "rest": {
+              "n": 20,
+              "observed": 20,
+              "timely": 0,
+              "joint": 0,
+              "misses": [],
+              "median_gain": -0.020870809834790838,
+              "median_ns": 1087822217.0,
+              "control_ns": 1054581146.0
+            },
+            "previous": {
+              "n": 20,
+              "observed": 20,
+              "timely": 19,
+              "joint": 1,
+              "misses": [
+                1,
+                20
+              ],
+              "median_gain": 0.6135939560220953,
+              "median_ns": 400009121.0,
+              "control_ns": 1054581146.0
+            }
+          }
+        },
+        "behavior": {
+          "tests": 1,
+          "witnesses": 1,
+          "losses": {
+            "previous": 0,
+            "installed": 0,
+            "focus": 0,
+            "rest": 0
+          },
+          "failures": {
+            "previous": {},
+            "installed": {},
+            "focus": {},
+            "rest": {}
+          }
+        },
+        "policies": {
+          "joint": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "separate": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "smallest": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "reduce": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "focus": {
+            "choice": "focus",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": true,
+            "overreach": false,
+            "uncertain": false,
+            "late_or_invalid": false
+          },
+          "release": {
+            "choice": "previous",
+            "confirmed": true,
+            "kept": true,
+            "no_witness": false,
+            "veto": false,
+            "timely_only": true,
+            "attains": true,
+            "minimal": false,
+            "overreach": true,
+            "uncertain": false,
+            "late_or_invalid": false
+          }
+        },
+        "active": "focus",
+        "opportunity": true
+      },
+      "alarm": {
+        "alarm": 22,
+        "ratio": 1.4353600395633592,
+        "limit_ns": 541519233.0
+      },
+      "warm_ns": 361012822.0,
+      "new_ns": 941733567.5,
+      "calls": 189
+    }
+  ],
+  "results": {
+    "n": 13,
+    "projects": 3,
+    "failures": 0,
+    "early": 0,
+    "timely": 11,
+    "split": 6,
+    "available": 11,
+    "calls": 1955,
+    "policies": {
+      "joint": {
+        "tried": 8,
+        "confirmed": 7,
+        "kept": 2,
+        "no_witness": 1,
+        "veto": 4,
+        "timely_only": 7,
+        "attains": 2,
+        "minimal": 2,
+        "overreach": 0,
+        "uncertain": 0,
+        "late_or_invalid": 0,
+        "files": 2,
+        "lines": 7
+      },
+      "separate": {
+        "tried": 8,
+        "confirmed": 7,
+        "kept": 2,
+        "no_witness": 1,
+        "veto": 4,
+        "timely_only": 7,
+        "attains": 2,
+        "minimal": 2,
+        "overreach": 0,
+        "uncertain": 0,
+        "late_or_invalid": 0,
+        "files": 2,
+        "lines": 7
+      },
+      "smallest": {
+        "tried": 10,
+        "confirmed": 9,
+        "kept": 3,
+        "no_witness": 1,
+        "veto": 5,
+        "timely_only": 9,
+        "attains": 3,
+        "minimal": 3,
+        "overreach": 0,
+        "uncertain": 1,
+        "late_or_invalid": 0,
+        "files": 3,
+        "lines": 34
+      },
+      "reduce": {
+        "tried": 10,
+        "confirmed": 9,
+        "kept": 3,
+        "no_witness": 1,
+        "veto": 5,
+        "timely_only": 9,
+        "attains": 3,
+        "minimal": 3,
+        "overreach": 0,
+        "uncertain": 1,
+        "late_or_invalid": 0,
+        "files": 3,
+        "lines": 34
+      },
+      "focus": {
+        "tried": 8,
+        "confirmed": 7,
+        "kept": 2,
+        "no_witness": 1,
+        "veto": 4,
+        "timely_only": 7,
+        "attains": 2,
+        "minimal": 2,
+        "overreach": 0,
+        "uncertain": 0,
+        "late_or_invalid": 0,
+        "files": 2,
+        "lines": 7
+      },
+      "release": {
+        "tried": 10,
+        "confirmed": 9,
+        "kept": 2,
+        "no_witness": 1,
+        "veto": 6,
+        "timely_only": 9,
+        "attains": 2,
+        "minimal": 1,
+        "overreach": 1,
+        "uncertain": 1,
+        "late_or_invalid": 0,
+        "files": 3,
+        "lines": 35
+      }
+    }
+  }
+}

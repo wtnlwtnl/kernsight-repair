@@ -21,6 +21,7 @@ REPLAY = {
     "published": "published_timings",
     "packages": "replay_packages",
     "history": "replay_history",
+    "reports": "replay_reports",
     "django": "django_trial",
     "workloads": "workload_trial",
     "landscape": "landscape_trial",

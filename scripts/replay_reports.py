@@ -62,6 +62,15 @@ def source_version():
     return hashes.hexdigest()
 
 
+def compatible(recorded):
+    """The first recorder wrote correct JSON but compared tuples with lists on read."""
+    current = source_version()
+    if current == recorded:
+        return True
+    change = json.loads((ROOT / "manifests/reports-replay.json").read_text())
+    return recorded == change["recorded"] and current == change["reader"]
+
+
 def validate(answer, mode):
     if "failure" in answer:
         if (
@@ -330,7 +339,7 @@ def trial(out, case, seed, args):
             raise FileExistsError("Use a fresh output path")
         with gzip.open(path, "rt") as f:
             doc = json.load(f)
-        if doc["source_version"] != source_version():
+        if not compatible(doc["source_version"]):
             raise ValueError("Different case-series code")
         with trees(args.data, case) if args.verify_source else nullcontext() as roots:
             if roots and inventory(roots, case) != doc["sources"]:
@@ -396,7 +405,7 @@ def main():
         units.append(trial(args.out, case, seed, args))
     doc = {"seed": config()["seed"], "units": units, "results": summarize(units)}
     if check:
-        if doc != json.loads(report.read_text()):
+        if json.loads(json.dumps(doc, allow_nan=False)) != json.loads(report.read_text()):
             raise ValueError("Reported regression replay differs")
     else:
         report.write_text(json.dumps(doc, indent=2, allow_nan=False) + "\n")
