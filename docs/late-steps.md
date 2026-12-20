@@ -57,3 +57,54 @@ in 50 repositories. Multiple steps can share a revision.
    the edit was prompted by a regression. Retention, availability,
    changing schedules, action definitions, event types and display
    names limit coverage. Do not infer frequency from the subset.
+
+## A separate sample at recent commits
+
+On 20 December the historical pass had returned no runs for
+80 push queries, with one missing target. Even a previously
+observed job list on the exact SHA of tphakala/birdnet-go
+(run 23355222705 in GHARuns) was no longer available to the
+connector. We have not seen results for the recent screen below.
+It is intended to test whether we can observe the phenomenon at
+all, with no estimate of its frequency. Do not pool these
+opportunities with the historical cohort.
+
+Take the first 20 GitHub commit-search results by best match
+for each of these five public queries. Append
+is:public committer-date:2026-11-01..2026-12-15 to each.
+The start follows the end of the smaller CI timeout search.
+The end allows five days for an execution.
+
+* "step timeout" "increase"
+* "step timeout" "bump"
+* "timeout-minutes" "step" "increase"
+* "timeout-minutes" "step" "raise"
+* "step-level timeout"
+
+Keep the ordered search results. Take one observation per
+distinct SHA, at the first reported repository. Record forks
+and inaccessible files as retrieved, without replacing them.
+For every directly modified, non-renamed YAML workflow examine
+both snapshots against the first parent. Limit to workflow
+paths and literal, unambiguous timeout settings as in the
+first study. Use safe parsing only and no execution. Record
+file hashes, query identities, selection status and job/step
+matching information. Do not retain file contents in the
+repository. Treat unlisted files and unsupported structures
+as unavailable, never as unchanged. Describe network failures.
+
+For strict changes require the exact parsed job other than
+step timeout settings, as before. For a secondary test match
+a literal step name unique on both sides with the same action
+or command and parameters, within the same job key at the
+same explicit numeric outer limit, without requiring the job
+skeleton to be identical. Keep the old step limit strictly
+below the outer limit. Keep only increases to a strictly
+nested limit or removals. Report a looser diagnostic allowing
+a command change separately. Require a unique literal observed
+step name, a unique static job name on the new workflow and the
+same run, time and status rules above for all comparisons.
+Inspect exact push and pull_request heads separately. A
+missing page or incomplete job list cannot demonstrate a
+witness. Report when a complete job is unavailable even
+if a step status alone looks promising.
