@@ -89,3 +89,43 @@ or false alarm rate is inferred. Baseline medians are fixed empirical
 budgets. Even an exact lower bound concerns these marginals only.
 A later attempt to build any promising project is separate and should
 fix its selection rule before running.
+
+## Exact bounds
+
+Write a for the observed fraction satisfying A and b_j for the
+fraction satisfying B_j. With only the marginal empirical laws and
+no pairing information, the fraction of interest ranges from
+
+    max(0, a + max_j b_j − 1)  to  min(a, sum_j b_j).
+
+To minimize the overlap, nest all late-test events and place the
+largest across the complement of A first. To maximize it, fill A
+using disjoint parts of those events until A is covered or no more
+events remain. The marginals can be realized by splitting equally
+weighted draws on a common probability space. No rounding to a
+number of 30-row matches is needed for the test labels. The lower
+bound always has a single-test witness. A clock relationship such
+as one event duration being part of another may narrow the range.
+We make no assumption of such a relationship across different clocks.
+
+For the stricter question first find the range of a for the
+additional whole-time comparison. The old and new suite arrays
+have equal size. Assign the smallest unused new time to the
+smallest eligible old time for which it saves strictly over 20%.
+Each matched pair is safe to keep in a maximum matching. If the
+old time was matched to a larger new one, that other new time can
+serve any later old row that the first new time was serving. Old
+rows too small for this new time cannot use any remaining one.
+Subtract the number matched from the eligible count to get the
+minimum number of non-savings. For the maximum, exchange sides and
+test the weak inequality. Ineligible rows can absorb all remaining
+partners. Arbitrary couplings of the two uniform samples cannot
+improve these extrema since they are mixtures of permutations.
+Use the lower and upper values of a in the respective overlap
+formulas. The test marginal assignments remain free in each case.
+
+[Tests](../tests/test_cppperf.py) compare both endpoints to enumeration
+of old-to-new and suite-to-test matchings on small panels. All raw
+suite times and test vectors were positive, with consistent per-label
+lengths and no duplicate test names within a record. No amendment
+was needed.
