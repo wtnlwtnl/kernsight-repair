@@ -116,3 +116,39 @@ not an alternative experimental design. Report how many complete answers,
 anchors and individual endpoints can still be supported, and the
 additional decision losses relative to the genuine matches. No claim
 that arbitrary rematching represents realistic input effects.
+
+### Extraction amendment before scoring
+
+The initial parser expected exact integer nanoseconds. It stopped in a
+lusearch log on a millisecond duration with nine decimal places. Across
+the selected logs some durations have up to 17 decimal places. Keep
+the exact printed numbers. Convert decimal milliseconds to the nearest
+integer nanosecond, ties to even, for the timing library. Repeat the
+entire analysis with units 1,000 times finer to check sensitivity to
+rounding. This is a numerical audit only. Printed precision need not
+reflect clock precision. For individual programs pass a duplicate to
+the two-position verifier. Doubling both totals and thresholds preserves
+all inequalities, and each individual deadline is redundant with the
+total. Check this property, use the original one-channel stream to
+detect changes, and count each workload only once.
+
+### Configuration audit, before the first timing comparison
+
+A second read stopped because ten command files are absent. These
+are DaCapo con Scala on both UMA environments under base and the
+four single changes. Keep these ten configurations and mark the
+commands unavailable. No missing program or duration. All 175
+configuration files matched the expected governor, turbo, maximum
+C state, core-isolation indicator, background-load flag when supplied
+and simultaneous multithreading settings. One of the 48 available
+sets of commands with an isolated core lacks an explicit taskset
+command, the [DaCapo laptop combination](https://github.com/sstanoje/reproducible-short-running-benchmarking/blob/7013b966aa89b37be7069d4c59d7166b23f31973/results/dacapo/laptop/default_configuration_results/pinned_hyper_threading/default_config_process_pinned_hyper_threading_off/commands.txt).
+The process could have inherited an affinity mask. We do not know.
+One Scala directory name includes 'stress' on the laptop, although
+all laptop configurations lack a Stress field and the authors describe
+ordinary background load. Use the top-level environment labels and
+record the folder names. Retain every comparison. Also show a
+sensitivity removing any square touched by missing command files or
+an isolated-core command without explicit taskset. This removes four
+laptop PH combinations and both entire Scala squares in the two UMA
+environments. It cannot verify a command actually ran as recorded.
