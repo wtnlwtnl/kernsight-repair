@@ -1,0 +1,314 @@
+{
+  "all": {
+    "both": 799,
+    "directions": {
+      "add": 309,
+      "decrease": 54,
+      "increase": 769,
+      "remove": 15
+    },
+    "eligible_repositories": 6699,
+    "many_steps": 155,
+    "primary": {
+      "distinct_sha": 196,
+      "jobs": 867,
+      "patterns": 725,
+      "repositories": 102,
+      "revisions": 202,
+      "workflow_jobs": 415,
+      "workflows": 165
+    },
+    "repositories": 52956,
+    "same_file": {
+      "distinct_sha": 165,
+      "jobs": 629,
+      "patterns": 537,
+      "repositories": 91,
+      "revisions": 169,
+      "workflow_jobs": 345,
+      "workflows": 143
+    },
+    "switches": {
+      "distinct_sha": 67,
+      "jobs": 204,
+      "patterns": 187,
+      "repositories": 53,
+      "revisions": 68,
+      "workflow_jobs": 180,
+      "workflows": 83
+    },
+    "totals": {
+      "absent_hash": 7487,
+      "byte": 629,
+      "common_keys": 1096974,
+      "different": 3786632,
+      "different_outer": 10309,
+      "eligible": 1086665,
+      "eligible_files": 366634,
+      "identical": 7530,
+      "keyword": 458287,
+      "nested": 95849,
+      "paired_files": 455374,
+      "same_skeleton": 652949,
+      "strict": 867,
+      "strict_files": 282,
+      "unparsed": 2913,
+      "versions": 4195710,
+      "weak": 950
+    },
+    "weak": {
+      "distinct_sha": 243,
+      "jobs": 950,
+      "patterns": 657,
+      "repositories": 117,
+      "revisions": 252,
+      "workflow_jobs": 437,
+      "workflows": 190
+    }
+  },
+  "archive": {
+    "blobs": {
+      "keyword": 454197,
+      "without": 3280489
+    },
+    "blobs_examined": {
+      "jobs_with_limit": 1075705,
+      "parsed": 449123,
+      "unsupported": 1932
+    },
+    "sha256": {
+      "workflows.csv.gz": "ba94d4b960d38d380fb1e3149c0859ed17d4fc0512ed7950521db24090cb34cf",
+      "workflows.tar.gz": "d75e570aa853d6d3330c2993312ec067967ac2991d4435f2efd9a2c674e87198"
+    },
+    "types": {
+      "A": 305341,
+      "D": 88720,
+      "M": 3759840,
+      "R": 41809
+    },
+    "versions": 4195710,
+    "workflow_job_keys": 46453
+  },
+  "examples": {
+    "add": {
+      "after": 15,
+      "before": null,
+      "file": ".github/workflows/build-appstore.yaml",
+      "outer": 60,
+      "source_blobs": [
+        "1151108df2d5b112aa5405e493ab3403a82a2ea149ffa3b67fa3a295868b7661",
+        "4880de5bd5fb1004125bcde7a0dac9629d93bb928057676beb51a7132019663c"
+      ],
+      "step_index": 4,
+      "url": "https://github.com/Anxcye/anx-reader/commit/9988e3dad7f0a7d1d870bc63d9e778ba00a59aff"
+    },
+    "decrease": {
+      "after": 15,
+      "before": 30,
+      "file": ".github/workflows/react-native-workflow.yml",
+      "outer": 60,
+      "source_blobs": [
+        "b5ed234a851a434cab25e6ef6e7730e9f5aeb6417a301949464943eca6c0db9b",
+        "895e31a81269d1478eb98d173672d34ebe3ba43135d15669595e2722edf38c19"
+      ],
+      "step_index": 1,
+      "url": "https://github.com/GetStream/stream-video-js/commit/b532f97715c54fa3759faa81e5603830ef086597"
+    },
+    "increase": {
+      "after": 6,
+      "before": 3,
+      "file": ".github/workflows/pr-tests-e2e-crx-lock.yml",
+      "outer": 7,
+      "source_blobs": [
+        "5f42e2a52539b945ccb0eceba3834971538d0ad54679a92c961c4b1db98db468",
+        "3b66be0e7993e81cdbb545dd2a317df96681c0755f7b7ddcbb4876e33fd0987b"
+      ],
+      "step_index": 7,
+      "url": "https://github.com/FuelLabs/fuels-wallet/commit/771962b6d1c41a3985523524e17961d625e85c3b"
+    },
+    "remove": {
+      "after": null,
+      "before": 20,
+      "file": ".github/workflows/regression-tests.yml",
+      "outer": 60,
+      "source_blobs": [
+        "47cedad59c0c54f1ad47d0ffe632084961ff3ed609ebc0af0e69c7d733fc8e5e",
+        "df77e1a0885de79a5acd7c03568066b878686d2b42b7c678ca4ef65fa6b1be6c"
+      ],
+      "step_index": 18,
+      "url": "https://github.com/cocotb/cocotb/commit/eb1e9236ece3d95a3852ee2ae5b7712bd74b780f"
+    }
+  },
+  "overlap": {
+    "both": 33,
+    "directions": {
+      "add": 6,
+      "decrease": 1,
+      "increase": 27
+    },
+    "eligible_repositories": 3364,
+    "many_steps": 0,
+    "primary": {
+      "distinct_sha": 9,
+      "jobs": 34,
+      "patterns": 33,
+      "repositories": 8,
+      "revisions": 10,
+      "workflow_jobs": 30,
+      "workflows": 10
+    },
+    "repositories": 3978,
+    "same_file": {
+      "distinct_sha": 9,
+      "jobs": 34,
+      "patterns": 33,
+      "repositories": 8,
+      "revisions": 10,
+      "workflow_jobs": 30,
+      "workflows": 10
+    },
+    "switches": {
+      "distinct_sha": 3,
+      "jobs": 6,
+      "patterns": 5,
+      "repositories": 4,
+      "revisions": 4,
+      "workflow_jobs": 6,
+      "workflows": 6
+    },
+    "totals": {
+      "byte": 34,
+      "common_keys": 104224,
+      "different_outer": 744,
+      "eligible": 103480,
+      "eligible_files": 30209,
+      "nested": 9121,
+      "paired_files": 35736,
+      "same_skeleton": 62922,
+      "strict": 34,
+      "strict_files": 12,
+      "weak": 38
+    },
+    "weak": {
+      "distinct_sha": 12,
+      "jobs": 38,
+      "patterns": 32,
+      "repositories": 11,
+      "revisions": 14,
+      "workflow_jobs": 33,
+      "workflows": 13
+    }
+  },
+  "project": {
+    "both": 0,
+    "directions": {},
+    "eligible_repositories": 6,
+    "many_steps": 0,
+    "primary": {
+      "distinct_sha": 0,
+      "jobs": 0,
+      "patterns": 0,
+      "repositories": 0,
+      "revisions": 0,
+      "workflow_jobs": 0,
+      "workflows": 0
+    },
+    "repositories": 7,
+    "same_file": {
+      "distinct_sha": 0,
+      "jobs": 0,
+      "patterns": 0,
+      "repositories": 0,
+      "revisions": 0,
+      "workflow_jobs": 0,
+      "workflows": 0
+    },
+    "switches": {
+      "distinct_sha": 0,
+      "jobs": 0,
+      "patterns": 0,
+      "repositories": 0,
+      "revisions": 0,
+      "workflow_jobs": 0,
+      "workflows": 0
+    },
+    "totals": {
+      "common_keys": 927,
+      "different_outer": 9,
+      "eligible": 918,
+      "eligible_files": 490,
+      "paired_files": 502,
+      "same_skeleton": 473
+    },
+    "weak": {
+      "distinct_sha": 0,
+      "jobs": 0,
+      "patterns": 0,
+      "repositories": 0,
+      "revisions": 0,
+      "workflow_jobs": 0,
+      "workflows": 0
+    }
+  },
+  "schema": {
+    "both": 638,
+    "directions": {
+      "add": 205,
+      "decrease": 50,
+      "increase": 618,
+      "remove": 15
+    },
+    "eligible_repositories": 6571,
+    "many_steps": 132,
+    "primary": {
+      "distinct_sha": 173,
+      "jobs": 705,
+      "patterns": 595,
+      "repositories": 93,
+      "revisions": 179,
+      "workflow_jobs": 344,
+      "workflows": 144
+    },
+    "repositories": 8034,
+    "same_file": {
+      "distinct_sha": 147,
+      "jobs": 578,
+      "patterns": 486,
+      "repositories": 83,
+      "revisions": 151,
+      "workflow_jobs": 303,
+      "workflows": 124
+    },
+    "switches": {
+      "distinct_sha": 60,
+      "jobs": 184,
+      "patterns": 167,
+      "repositories": 47,
+      "revisions": 61,
+      "workflow_jobs": 160,
+      "workflows": 76
+    },
+    "totals": {
+      "byte": 578,
+      "common_keys": 1013973,
+      "different_outer": 9835,
+      "eligible": 1004138,
+      "eligible_files": 344795,
+      "nested": 61055,
+      "paired_files": 427650,
+      "same_skeleton": 596322,
+      "strict": 705,
+      "strict_files": 245,
+      "weak": 778
+    },
+    "weak": {
+      "distinct_sha": 213,
+      "jobs": 778,
+      "patterns": 528,
+      "repositories": 109,
+      "revisions": 222,
+      "workflow_jobs": 365,
+      "workflows": 169
+    }
+  }
+}

@@ -122,3 +122,86 @@ python scripts/workflow_history.py --data data/workflows --out results/workflow-
 
 The first command checks cohort accounting and published reductions.
 Only the second checks the archive and recomputes YAML matches.
+
+## Results
+
+Start with 4,195,710 recorded versions in 52,956 repositories.
+There were 3,759,840 modifications and 41,809 renames, of which
+7,487 lacked a valid hash pair and 7,530 repeated identical content.
+All 3,786,632 remaining file links had both blobs in the archive and
+distinct identities. There were 3,734,686 unique archived blobs, of
+which 454,197 contained the literal. At 458,287 links both files
+contained it. For 2,913 at least one file was unsupported. Of the
+451,055 distinct blobs parsed on demand, 449,123 were supported,
+with 1,075,705 job occurrences with an explicit limit. Among paired
+files these give 46,453 distinct workflow-ID and job-key combinations,
+counting a key on either side. Of 1,096,974 matched job pairs,
+10,309 changed the job limit. The remaining 1,086,665 from 366,634
+file links are the eligible denominator, including jobs where no
+step limit was ever visible in those two versions.
+
+| Criterion | Job pairs | Eligible repositories with a match |
+|---|---:|---:|
+| Eligible | 1,086,665 | 6,699 |
+| Isolated edits | 867 | 102 |
+| Also require same filtered file bytes | 629 | 91 |
+| Require schema-valid new workflow | 705 | 93 |
+| Require both extra filters | 578 | 83 |
+| Isolated edit including an addition or deletion | 204 | 53 |
+| Alternative ID or name and same action | 950 | 117 |
+
+With the schema requirement the denominator is 1,004,138 pairs
+in 6,571 repositories. The primary numerator is 0.080% of all eligible
+job pairs and 1.52% at repository level. Of those pairs 95,849
+contained an explicit nested limit on at least one side. The
+algorithm found 652,949 identical job skeletons after dropping
+step timeouts. The primary 867 were spread over 282 file transitions,
+415 workflow/job combinations, 165 workflows, 202 repository-revision
+pairs and 196 distinct commit hashes. They reduce to 725 patterns.
+There were 155 job pairs with multiple changed steps. At step level
+there were 309 additions, 15 removals, 769 increases and 54 decreases.
+Both structural and name-based definitions picked 799 job pairs.
+
+**Influence check added after seeing the counts.** Just seven commits
+in armbian/os contribute 480 pairs across 30 file transitions. Dropping
+this repository leaves 387 of 1,031,507 pairs in 101 of 6,698
+repositories, including 156 pairs with an addition or deletion in
+52 repositories. The numerical increases fall to 257, below the
+261 additions. Counts by step clearly depend on repeated changes.
+
+Of the ten projects selected for the small search, seven appear
+in this archive. Six supply 918 eligible job pairs. None have a
+qualifying nested limit even on one side. The broader population
+offers examples of timeouts edited separately. Do not attribute this
+practice to the developers of the experimental jobs or infer that
+one-half, 1.5 or 20% are their preferred targets.
+
+## Inspection of original files
+
+The first qualifying example per direction was checked in the original
+file bytes. Positions in this table count from **one** within the
+selected job. The archive ledger uses zero-based positions. The two
+line numbers refer to the timeout entry of the changed step in the
+old and new file respectively. A dash denotes absence.
+
+| Change and revision | Job limit (min) | Step | Before → after (min) | Lines |
+|---|---:|---:|---:|---:|
+| [Addition, anx-reader](https://github.com/Anxcye/anx-reader/commit/9988e3dad7f0a7d1d870bc63d9e778ba00a59aff) | 60 | 5 | — → 15 | — / 70 |
+| [Removal, cocotb](https://github.com/cocotb/cocotb/commit/eb1e9236ece3d95a3852ee2ae5b7712bd74b780f) | 60 | 19 | 20 → — | 214 / — |
+| [Increase, fuels-wallet](https://github.com/FuelLabs/fuels-wallet/commit/771962b6d1c41a3985523524e17961d625e85c3b) | 7 | 8 | 3 → 6 | 47 / 47 |
+| [Decrease, stream-video-js](https://github.com/GetStream/stream-video-js/commit/b532f97715c54fa3759faa81e5603830ef086597) | 60 | 2 | 30 → 15 | 146 / 147 |
+
+The addition and increase files have just the indicated edit. In
+cocotb a five-minute step limit also appears and a 30-minute one
+changes to 40. In stream-video-js there is one new step limit
+and six reductions across jobs. The examples are consistent with
+the job-level definition. A separate [full extraction](workflow-validation.md)
+compares two implementations of that definition.
+
+~~~sh
+python scripts/workflow_examples.py --out results/workflow-history --verify
+python scripts/workflow_examples.py --out results/workflow-history --sources data/workflows/samples --verify
+~~~
+
+The first rechecks reductions and decisions from the derived files.
+Only the second can confirm the line numbers in the original snapshots.
