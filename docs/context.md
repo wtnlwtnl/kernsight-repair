@@ -80,3 +80,61 @@ the large period can affect later measurements, so a rejection need
 not identify a specific mechanism such as CPU cache pressure.
 Reproduction of the pseudorandom allocation is distinct from
 replicating the timings.
+
+## Results
+
+The randomized allocation put the large panel first, second or
+third 61, 70 and 64 times. All 1,050,880 counted job executions
+matched their reference. Of the 195 fixed actions, 175 retained
+their entire claim in every period and four in none. The two
+small periods disagreed four times. On 12 further episodes only
+the full period failed. Here the two small periods are ordered
+by time, not by success.
+
+|Endpoint|Eligible|Full panel|First small|Second small|Full minus mean small|
+|---|---:|---:|---:|---:|---:|
+|Original endpoint (primary)|195|177|189|189|−12|
+|Anchor|195|185|190|189|−4.5|
+|Five points|14|9|14|14|−5|
+
+The prespecified two-sided test gives p = 0.00003924. The
+primary difference is −6.15 percentage points. It is −5 actions
+on 80 direct jobs and −7 on 115 joined jobs. The contrasts by
+assigned position are −5, −3.5 and −3.5. Multiplying the time
+needed by the control and the repair by the same factor would
+preserve relative improvement. In fact, across cases the median
+ratio of full-panel time to the mean of small-panel times was
+1.154 for control and 1.304 for repair, using within-period
+medians. A fixed absolute ceiling can also be crossed when both
+slow down.
+
+The exact test rejects the sharp null for the original endpoint.
+There is no identification of the physical mechanism or of the
+effect of a single interfering variant. The claims refer to this
+schedule. Even a mathematically exact shortcut on the same timing
+array need not reproduce a decision when used to generate a new
+timing array. The initial 100-input assessment remains unchanged.
+We did not pool its observations with these.
+
+A runtime restart interrupted data collection after 159 complete
+episodes. We retained those whole records, resumed from the next
+episode with the fixed seeds, and verified each recorded order.
+The original endpoints in full, first small and second small
+were supported in 144/154/155 cases before the restart and
+33/35/34 after. These are descriptive counts among 159 and 36
+different episodes. The first segment logged 1,000.3 seconds
+through the last complete episode, excluding setup, and the resumed
+process took 275.3 seconds including restart and checks. Only the
+latter has a complete resource profile. The full experiment needs
+about 22 minutes on a single pinned core in this environment.
+
+[Measurements and summary](../results/context/) ·
+[Protocol recorder](../scripts/context_trial.py) ·
+[Exact analysis](../scripts/context_study.py)
+
+~~~bash
+python scripts/context_study.py --out results/context --verify
+# Optional new run on a free CPU with the pinned Chinook database
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 3 python scripts/context_trial.py --fetch
+python scripts/context_study.py --decisions runs/context-decisions.csv
+~~~
