@@ -48,3 +48,24 @@ reference checks. Existing stage times are useful context only. They
 come from an earlier run under different system loads. No theorem about
 fresh workload performance or improvement in localization accuracy is
 claimed.
+### Paired timing design
+
+Before collecting paired timings, fix the following sample and analysis.
+Use a Linux process with one CPU in its affinity mask and one numerical
+thread. For each of three kernels take 16 disjoint groups of 192 uniformly
+shuffled row indices, without replacement, in a reproducible permutation.
+Use the validation split for the PyRCA event and weight search, and the
+test split for the lagged event. Reuse the exact CLI arguments and model.
+Prepare both implementations' input arrays, node indexes and parsed rows
+before timing. Keep the cached score matrices and the new batch preparation
+**inside** the timed grid search. Warm up with one extra record per
+implementation, then run both orders by independent fair coins for each
+kernel and group, using seed 36299478 and separate random streams.
+Include all events in each group even if their status is skipped. Disable
+no model checks. Record process CPU and elapsed seconds separately.
+Require identical serialized outputs within each pair. Report the median
+reference/current ratio across paired groups and both orders separately.
+The current CPU-time ratio is descriptive, with the 4th–13th sorted
+ratios as an indication of spread across the 16 groups. The measurements
+are repeated executions on one shared host. They do not estimate gains
+for a different hardware or workflow population.
