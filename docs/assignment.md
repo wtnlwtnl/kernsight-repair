@@ -98,3 +98,45 @@ integer addition. Check against direct enumeration of swapped
 outcomes and assignment bits on small panels, including imbalance,
 all ties, inactive cases and exact tail ties. Report end points as
 integers in units of $1/(2N)$ before rounding.
+
+## Reconstructed intervals
+
+All entries are differences in percentage points. The interval includes zero across the
+identical Rule and Repeat procedures.
+The final column uses Bonferroni across these five contrasts, with
+at least 95% joint coverage under the stated assignment assumptions.
+
+|First minus second|Assigned / total|Wins / losses|Observed|95% marginal|Five together|
+|---|---:|---:|---:|---:|---:|
+|Rule − Fixed|65/120|18/0|15.00|[5.83, 23.33]|[3.33, 25.42]|
+|Rule − Switch|65/120|6/1|4.17|[−3.75, 12.08]|[−5.83, 14.17]|
+|Rule − Repeat|65/120|3/3|0.00|[−7.50, 7.50]|[−10.00, 10.00]|
+|Eight − one, Chinook|195/195|11/2|4.62|[−3.08, 12.31]|[−5.64, 14.87]|
+|Eight − one, Sakila|579/579|90/12|13.47|[8.38, 18.57]|[6.82, 20.12]|
+
+The image gain over a fixed decision remains positive. We cannot
+resolve an average advantage over a one-stage switch. In Chinook
+the sharp-null sign test gives 0.02246 even though the interval
+for the order-averaged difference spans zero. Heterogeneous gains
+and losses could cancel. A zero mean and no effect on any position
+in any job are different hypotheses. The Sakila interval stays
+positive under both reporting choices. The two tests do not
+establish that eight is the best group size.
+
+The [stored integer limits and attaining tables](../results/assignment/study.json)
+can be checked with the [implementation](../kernsight/assignment.py)
+and [tests](../tests/test_assignment.py). The test suite checks
+all observed win/loss counts up to five jobs by enumerating the
+missing scores and every swap, then larger cases at both reporting
+thresholds. It also checks the frequency of noncoverage for every
+four-job potential score table under all assignments at three
+attainable risk cutoffs.
+
+~~~sh
+python -m pytest tests/test_assignment.py
+python scripts/assignment_study.py --root results --out results/assignment --verify
+~~~
+
+This last command starts from the three summary files. Reconstruct
+those from their underlying rows using [the offline
+checks](reproduce.md) before using the intervals.

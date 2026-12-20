@@ -1,0 +1,262 @@
+{
+  "rule_fixed": {
+    "trials": 120,
+    "assigned": 65,
+    "wins": 18,
+    "losses": 0,
+    "ties": 47,
+    "net": 18,
+    "intervals": {
+      "95": {
+        "lower": 14,
+        "upper": 56,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 17,
+          "loss_to_win": 0,
+          "win_to_tie": 1,
+          "loss_to_tie": 0,
+          "tie_to_loss": 17,
+          "tie_to_win": 30
+        },
+        "maximum": {
+          "win_to_loss": 11,
+          "loss_to_win": 0,
+          "win_to_tie": 5,
+          "loss_to_tie": 0,
+          "tie_to_loss": 0,
+          "tie_to_win": 47
+        }
+      },
+      "99": {
+        "lower": 8,
+        "upper": 61,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 16,
+          "loss_to_win": 0,
+          "win_to_tie": 1,
+          "loss_to_tie": 0,
+          "tie_to_loss": 21,
+          "tie_to_win": 26
+        },
+        "maximum": {
+          "win_to_loss": 10,
+          "loss_to_win": 0,
+          "win_to_tie": 2,
+          "loss_to_tie": 0,
+          "tie_to_loss": 0,
+          "tie_to_win": 47
+        }
+      }
+    }
+  },
+  "rule_switch": {
+    "trials": 120,
+    "assigned": 65,
+    "wins": 6,
+    "losses": 1,
+    "ties": 58,
+    "net": 5,
+    "intervals": {
+      "95": {
+        "lower": -9,
+        "upper": 29,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 6,
+          "loss_to_win": 1,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 33,
+          "tie_to_win": 24
+        },
+        "maximum": {
+          "win_to_loss": 6,
+          "loss_to_win": 1,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 14,
+          "tie_to_win": 43
+        }
+      },
+      "99": {
+        "lower": -14,
+        "upper": 34,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 5,
+          "loss_to_win": 1,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 37,
+          "tie_to_win": 21
+        },
+        "maximum": {
+          "win_to_loss": 5,
+          "loss_to_win": 1,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 13,
+          "tie_to_win": 45
+        }
+      }
+    }
+  },
+  "rule_repeat": {
+    "trials": 120,
+    "assigned": 65,
+    "wins": 3,
+    "losses": 3,
+    "ties": 59,
+    "net": 0,
+    "intervals": {
+      "95": {
+        "lower": -18,
+        "upper": 18,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 1,
+          "loss_to_win": 3,
+          "win_to_tie": 1,
+          "loss_to_tie": 0,
+          "tie_to_loss": 40,
+          "tie_to_win": 19
+        },
+        "maximum": {
+          "win_to_loss": 1,
+          "loss_to_win": 3,
+          "win_to_tie": 1,
+          "loss_to_tie": 0,
+          "tie_to_loss": 22,
+          "tie_to_win": 37
+        }
+      },
+      "99": {
+        "lower": -24,
+        "upper": 24,
+        "denominator": 240,
+        "minimum": {
+          "win_to_loss": 3,
+          "loss_to_win": 3,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 41,
+          "tie_to_win": 17
+        },
+        "maximum": {
+          "win_to_loss": 3,
+          "loss_to_win": 3,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 17,
+          "tie_to_win": 41
+        }
+      }
+    }
+  },
+  "chinook": {
+    "trials": 195,
+    "assigned": 195,
+    "wins": 11,
+    "losses": 2,
+    "ties": 182,
+    "net": 9,
+    "intervals": {
+      "95": {
+        "lower": -12,
+        "upper": 48,
+        "denominator": 390,
+        "minimum": {
+          "win_to_loss": 7,
+          "loss_to_win": 2,
+          "win_to_tie": 2,
+          "loss_to_tie": 0,
+          "tie_to_loss": 100,
+          "tie_to_win": 82
+        },
+        "maximum": {
+          "win_to_loss": 7,
+          "loss_to_win": 2,
+          "win_to_tie": 2,
+          "loss_to_tie": 0,
+          "tie_to_loss": 70,
+          "tie_to_win": 112
+        }
+      },
+      "99": {
+        "lower": -22,
+        "upper": 58,
+        "denominator": 390,
+        "minimum": {
+          "win_to_loss": 11,
+          "loss_to_win": 2,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 101,
+          "tie_to_win": 79
+        },
+        "maximum": {
+          "win_to_loss": 11,
+          "loss_to_win": 2,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 61,
+          "tie_to_win": 119
+        }
+      }
+    }
+  },
+  "sakila": {
+    "trials": 579,
+    "assigned": 579,
+    "wins": 90,
+    "losses": 12,
+    "ties": 477,
+    "net": 78,
+    "intervals": {
+      "95": {
+        "lower": 97,
+        "upper": 215,
+        "denominator": 1158,
+        "minimum": {
+          "win_to_loss": 88,
+          "loss_to_win": 12,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 192,
+          "tie_to_win": 285
+        },
+        "maximum": {
+          "win_to_loss": 88,
+          "loss_to_win": 12,
+          "win_to_tie": 0,
+          "loss_to_tie": 0,
+          "tie_to_loss": 133,
+          "tie_to_win": 344
+        }
+      },
+      "99": {
+        "lower": 79,
+        "upper": 233,
+        "denominator": 1158,
+        "minimum": {
+          "win_to_loss": 86,
+          "loss_to_win": 12,
+          "win_to_tie": 4,
+          "loss_to_tie": 0,
+          "tie_to_loss": 201,
+          "tie_to_win": 276
+        },
+        "maximum": {
+          "win_to_loss": 86,
+          "loss_to_win": 12,
+          "win_to_tie": 4,
+          "loss_to_tie": 0,
+          "tie_to_loss": 124,
+          "tie_to_win": 353
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "reference": "be1a95e",
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "sfr-pyrca": "1.0.1"
+  },
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "sources": {
+    "SecondModule/pyrca_rca/scripts/run_pyrca_amtrace.py": "365b520eb36ed7b85171fe329106b66626c914a7cec9c7bbd2b0346bfd368504",
+    "SecondModule/pyrca_rca/scripts/rerank_pyrca_outputs.py": "9df8e612928ada93e4a0c83000c58167d3e6084b0492d67ff2a75e10d9f1391d",
+    "ThirdModule/aerca_rca/scripts/run_aerca_from_second_module.py": "b6d570a7ae8d38a1d57a2d1b5a2775cae2c5523d4f6c56cb5717a7ac5a5a39ef",
+    "kernsight_rca/windows.py": "468d6a06e1fd6dbbbcfd7e0e90d1cdc8579b108d6b46a82ff78f62e255246894",
+    "kernsight_rca/run_kernsight_rca.py": "dd3a7181546af6f3d7bf56541091315dd3df9b0b6d78b5ae8b5d9003a379c581"
+  },
+  "inputs": {
+    "unified_event_inputs.csv": {
+      "bytes": 10553525,
+      "sha256": "8da85f946f3d2f33f77397e6ba6bd0875140ac0cd0059efcc2dfcb86bc33b684"
+    },
+    "amtrace_kernel_events_audited.csv": {
+      "bytes": 38032328,
+      "sha256": "b21d105cfacd156e7b19140a4c447c2bf00cf550086cc98b052556717e262158"
+    },
+    "amtrace_metric_graph_edges_audited.csv": {
+      "bytes": 39121604,
+      "sha256": "ea803c2a3e66e3c790396ac140c56641940093596f552985d84104043e21f747"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz": {
+      "bytes": 380933877,
+      "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0000": {
+      "bytes": 47185920,
+      "sha256": "62681c1232ca44977c4f2e9b6ee0dbb0a201d6314dfb6162cec69e622d32418f"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0001": {
+      "bytes": 47185920,
+      "sha256": "6d5305d8b255db06df238d96cc4bc8b97dc0a9b1deee996e034d8489b21171f2"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0002": {
+      "bytes": 47185920,
+      "sha256": "845ae891638e573365b39d0dbf2b8b637c9a646925ac863f1f604b11a0d558e1"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0003": {
+      "bytes": 47185920,
+      "sha256": "a036263abc5e8ac3c3fa7e032f2d9989ea119b850799f1261a1dae8c24e17306"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0004": {
+      "bytes": 47185920,
+      "sha256": "9904dd13fe357adb560e595a98219585c9005fcb9796d4c8810023f90a640753"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0005": {
+      "bytes": 47185920,
+      "sha256": "d055b41afba10b51385ea711f85dc4d69e819182f308b7aaf08af6fa9b33ed2e"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0006": {
+      "bytes": 47185920,
+      "sha256": "30b01cd871d8af69344a23f4989f649fae00f401a4d3750dff76c6644ab0cc7b"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0007": {
+      "bytes": 47185920,
+      "sha256": "ec288d9dd8a2d251e5f301432600ee9478e7f88ef116697e7c2d8d09a71a04da"
+    },
+    "amtrace_kernel_metrics_1min_audited.csv.gz.part-0008": {
+      "bytes": 3446517,
+      "sha256": "5a6577003d392c6f7909e2e23f7c82d26fd5834b6fcef38093ed02199981d1bd"
+    }
+  },
+  "omitted": [
+    "environment",
+    "created_at",
+    "runtime_seconds"
+  ],
+  "phases": {
+    "second-base-val": {
+      "command": [
+        "models/SecondModule/pyrca_rca/scripts/run_pyrca_amtrace.py",
+        "--dataset",
+        "amtrace-v2-complex",
+        "--input-file",
+        "models/SecondModule/pyrca_rca/outputs/inputs/nooracle_segment_round2/unified_event_inputs.csv",
+        "--model",
+        "hgb",
+        "--split",
+        "val",
+        "--event-limit",
+        "0",
+        "--top-k",
+        "5",
+        "--candidate-limit",
+        "8",
+        "--candidate-policy",
+        "root_plus_deviation",
+        "--rerank-policy",
+        "none",
+        "--output-dir",
+        "@second-base-val"
+      ],
+      "wall_s": 717.1260560590017,
+      "cpu_s": 104.643466,
+      "csv": {
+        "pyrca_root_metric_topk.csv": {
+          "reference": {
+            "bytes": 12250143,
+            "sha256": "e9031fcdf6a9a0ddd7bdf863066ec451aae06eaa1284f2997d3b823cc37be850"
+          },
+          "current": {
+            "bytes": 12250143,
+            "sha256": "e9031fcdf6a9a0ddd7bdf863066ec451aae06eaa1284f2997d3b823cc37be850"
+          },
+          "rows": 6607
+        }
+      },
+      "stable_json": {
+        "metadata.json": "5738e0562e030f190be30e3f0c877bf004ce144e052599242e0b591f79482ce5",
+        "pyrca_metrics_summary.json": "759f7fce6f728ac8f65d238a35b56a3d2cba24bd3254519fc910032966266f54"
+      },
+      "metrics": {
+        "reference": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        },
+        "current": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        }
+      }
+    },
+    "second-base-test": {
+      "command": [
+        "models/SecondModule/pyrca_rca/scripts/run_pyrca_amtrace.py",
+        "--dataset",
+        "amtrace-v2-complex",
+        "--input-file",
+        "models/SecondModule/pyrca_rca/outputs/inputs/nooracle_segment_round2/unified_event_inputs.csv",
+        "--model",
+        "hgb",
+        "--split",
+        "test",
+        "--event-limit",
+        "0",
+        "--top-k",
+        "5",
+        "--candidate-limit",
+        "8",
+        "--candidate-policy",
+        "root_plus_deviation",
+        "--rerank-policy",
+        "none",
+        "--output-dir",
+        "@second-base-test"
+      ],
+      "wall_s": 495.1911381519967,
+      "cpu_s": 112.27028399999999,
+      "csv": {
+        "pyrca_root_metric_topk.csv": {
+          "reference": {
+            "bytes": 12377230,
+            "sha256": "709b471856ae3ed8dd372ac61d2752404788373462ca49a3bb4ed808890d1d72"
+          },
+          "current": {
+            "bytes": 12377230,
+            "sha256": "709b471856ae3ed8dd372ac61d2752404788373462ca49a3bb4ed808890d1d72"
+          },
+          "rows": 6677
+        }
+      },
+      "stable_json": {
+        "metadata.json": "333a4691e6139c3a065bfecbe42801791d04dc0eca6b7fe47ddca3a9468a193b",
+        "pyrca_metrics_summary.json": "6a154172e165917f90de739085f2b89c14fd4d6d8f3db6e45676c860fb99a237"
+      },
+      "metrics": {
+        "reference": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        },
+        "current": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        }
+      }
+    },
+    "second-rerank": {
+      "command": [
+        "models/SecondModule/pyrca_rca/scripts/rerank_pyrca_outputs.py",
+        "--val-input",
+        "@second-base-val/pyrca_root_metric_topk.csv",
+        "--test-input",
+        "@second-base-test/pyrca_root_metric_topk.csv",
+        "--output-dir",
+        "@second-rerank",
+        "--grid-step",
+        "0.1",
+        "--top-k",
+        "5",
+        "--policy-name",
+        "val_tuned_segment_nooracle_onset"
+      ],
+      "wall_s": 29.644638386002043,
+      "cpu_s": 8.203820000000007,
+      "csv": {
+        "pyrca_root_metric_topk.csv": {
+          "reference": {
+            "bytes": 13200771,
+            "sha256": "2d21006f51e5d329bafa3cb84837b21aef03de8d4d197cd58f97594e7c428809"
+          },
+          "current": {
+            "bytes": 13200771,
+            "sha256": "2d21006f51e5d329bafa3cb84837b21aef03de8d4d197cd58f97594e7c428809"
+          },
+          "rows": 6677
+        },
+        "val_pyrca_root_metric_topk.csv": {
+          "reference": {
+            "bytes": 13061215,
+            "sha256": "73c0901bdf26648621397c38591d37f68edb84c1a8485ddb41be1bbd6e416615"
+          },
+          "current": {
+            "bytes": 13061215,
+            "sha256": "73c0901bdf26648621397c38591d37f68edb84c1a8485ddb41be1bbd6e416615"
+          },
+          "rows": 6607
+        },
+        "val_tuning_results.csv": {
+          "reference": {
+            "bytes": 123515,
+            "sha256": "104edc3a254661e2f85a5b55e71797e1e74e44a297515f1d7bf20a75c9271df9"
+          },
+          "current": {
+            "bytes": 123515,
+            "sha256": "104edc3a254661e2f85a5b55e71797e1e74e44a297515f1d7bf20a75c9271df9"
+          },
+          "rows": 1001
+        }
+      },
+      "stable_json": {
+        "metadata.json": "32a355bb08924d0f3fd66b2faad86c5357dfcac6b6bad4cd942505d49a660827",
+        "pyrca_metrics_summary.json": "1adb10977fe0304ec72827e849839df446b38cbb5fa9a6ad0a87f1a07610e16d",
+        "selected_config.json": "dfcd955f270242106d5a07f8e27ae22a191fe9d96a50383a813e6a95521edc9a"
+      },
+      "metrics": {}
+    },
+    "third": {
+      "command": [
+        "models/ThirdModule/aerca_rca/scripts/run_aerca_from_second_module.py",
+        "--unified-input",
+        "models/SecondModule/pyrca_rca/outputs/inputs/nooracle_segment_round2/unified_event_inputs.csv",
+        "--pyrca-topk",
+        "@second-rerank/pyrca_root_metric_topk.csv",
+        "--pyrca-summary",
+        "@second-rerank/pyrca_metrics_summary.json",
+        "--output-dir",
+        "@third",
+        "--model-name",
+        "hgb",
+        "--split",
+        "test",
+        "--event-limit",
+        "0"
+      ],
+      "wall_s": 233.97178921900195,
+      "cpu_s": 64.56550699999997,
+      "csv": {
+        "aerca_root_scores.csv": {
+          "reference": {
+            "bytes": 5468512,
+            "sha256": "7ee7f89965513f37307b64341daf9e4e43b204c5818fc7f4d3027e1a6227b5d2"
+          },
+          "current": {
+            "bytes": 5468512,
+            "sha256": "7ee7f89965513f37307b64341daf9e4e43b204c5818fc7f4d3027e1a6227b5d2"
+          },
+          "rows": 32865
+        },
+        "aerca_root_time_steps.csv": {
+          "reference": {
+            "bytes": 2265420,
+            "sha256": "f1b9a472896a1d9a4a4044ac4229863d78f053192861b6295ac65f6f1fd3c378"
+          },
+          "current": {
+            "bytes": 2265420,
+            "sha256": "f1b9a472896a1d9a4a4044ac4229863d78f053192861b6295ac65f6f1fd3c378"
+          },
+          "rows": 32865
+        },
+        "root_metric_topk_final.csv": {
+          "reference": {
+            "bytes": 3989559,
+            "sha256": "ca6ef96a3fbf4cb995f3a1264bdea75c9cb155d501f685cb5925a0fd826937ea"
+          },
+          "current": {
+            "bytes": 3989559,
+            "sha256": "ca6ef96a3fbf4cb995f3a1264bdea75c9cb155d501f685cb5925a0fd826937ea"
+          },
+          "rows": 6677
+        }
+      },
+      "stable_json": {
+        "aerca_metrics_summary.json": "ba37968cdf6e4f89e2550f92adcf8923c6c3cd3e1b41cffb5ed56310d0cfe7d9",
+        "metadata.json": "66356c553fae010c2b2bfce8fdc60aa5714faaecdcf5261da958ec2fc9d1c3af"
+      },
+      "metrics": {
+        "reference": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0000",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0001",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0002",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0003",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0004",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0005",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0006",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0007",
+            "amtrace_kernel_metrics_1min_audited.csv.gz.part-0008"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        },
+        "current": {
+          "parts": [
+            "amtrace_kernel_metrics_1min_audited.csv.gz"
+          ],
+          "sha256": "6132835cfbe812b16f832685ebc72ad56f6060ec01ca4adb7f8e4cd1faceaa45",
+          "bytes": 380933877
+        }
+      }
+    }
+  }
+}

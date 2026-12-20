@@ -26,7 +26,7 @@ python -I -S scripts/recount.py --csv cases.csv
 |每个阶段调用一次|336|104/106|152/155|152/155|
 |原生图像处理，新照片复测|120|35/38|48/52|53/58|
 
-前三行使用相同八个历史例程的不同组合，不能当作 1,008 个独立故障。单阶段判断在两组中追平了完整规则。图像试验在随机安排的时段分别运行三种方案，即使规则相同也可能得到不同结论。完整规则也有代价和失败场景，详见[策略对照](docs/policy-controls.md)、[实机运行](docs/physical.md)与[适用范围](docs/positioning.md)。
+前三行使用相同八个历史例程的不同组合，不能当作 1,008 个独立故障。单阶段判断在两组中追平了完整规则。图像试验在随机安排的时段分别运行三种方案，即使规则相同也可能得到不同结论。完整规则也有代价和失败场景，详见[策略对照](docs/policy-controls.md)、[实机运行](docs/physical.md)、[配对区间](docs/assignment.md)与[适用范围](docs/positioning.md)。
 
 ## 从告警走到修复
 
@@ -78,4 +78,4 @@ python -m kernsight repair --repeats 30 --seed 77213 --out runs/replay-2
 python -m pytest
 ```
 
-[计分审计](results/legacy.json) · [AMTrace 主结果](results/amtrace.json) · [跨应用结果](results/rcaeval.json) · [探索性校准](results/shift.json) · [受限修复验证](docs/trials.md)
+[计分审计](results/legacy.json) · [AMTrace 主结果](results/amtrace.json) · [跨应用结果](results/rcaeval.json) · [探索性校准](results/shift.json) · [受限修复验证](docs/trials.md) · [原版加速与一致性](docs/legacy-speed.md)

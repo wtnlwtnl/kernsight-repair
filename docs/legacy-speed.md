@@ -69,3 +69,80 @@ The current CPU-time ratio is descriptive, with the 4th–13th sorted
 ratios as an indication of spread across the 16 groups. The measurements
 are repeated executions on one shared host. They do not estimate gains
 for a different hardware or workflow population.
+
+## Results
+
+On the full AMTrace-v2 Complex run, **8 CSV files match byte for
+byte** across 99,976 output rows, including the 1,001 tested weights.
+These counts include repeated events in different stages. Stable
+fields of all 9 JSON documents also match. File locations are
+canonicalized. The omitted fields are environment, creation date
+and runtime in seconds. We initially stopped on a discrepancy in
+third-stage input metadata. The reference listed nine parts of the
+metrics archive, the rerun one joined file. The revised check reads
+both streams in recorded order and requires the same byte count
+and SHA-256 before accepting either layout. We ran the stages again
+from scratch with that check. See the
+[full inventory](../results/legacy-speed/comparison.json).
+
+|Phase|CSV rows in this phase|CPU s|Elapsed s|
+|---|---:|---:|---:|
+|PyRCA validation|6,607|104.64|717.13|
+|PyRCA test|6,677|112.27|495.19|
+|Weight search and rank outputs|14,285|8.20|29.64|
+|Lagged model and merged output|72,407|64.57|233.97|
+
+This run shared a CPU with other work at a reduced process
+priority. Its elapsed times are included for traceability.
+The ratios below come only from the randomized paired runs.
+
+|Kernel|CPU ratio|4th–13th|Faster|Reference first|Current first|Elapsed ratio|
+|---|---:|---:|---:|---:|---:|---:|
+|PyRCA event scoring|3.90|3.68–4.36|16/16|3.84 (3)|3.91 (13)|4.05|
+|Validation grid|41.33|34.73–47.79|16/16|41.00 (5)|41.66 (11)|41.29|
+|Lagged event scoring|2.05|1.89–2.20|16/16|2.08 (6)|2.01 (10)|2.05|
+
+Numbers in parentheses give block counts. They reflect the
+randomized order, including the unbalanced first comparison.
+[Paired observations and digests](../results/legacy-speed/) cover
+the three targeted computations. The grid result does not include
+reading the input files and writing the final event tables.
+These ratios do not apply to end-to-end training, detection or
+repair. The optimization did not change the measured accuracy.
+
+## Verification and reproduction
+
+On a checkout of this revision, the two checks below verify the
+source identity, consistency of the recorded digests and the
+arithmetic on the archived timing blocks. They do not read the
+original input or output files. Use Python 3.12.
+
+~~~sh
+python scripts/legacy_speed.py --out results/legacy-speed --verify
+python scripts/legacy_pairs.py --out results/legacy-speed --verify
+~~~
+
+To measure again use a **fresh** detached worktree for the reference.
+Use the research environment plus the extra dependencies in the
+[legacy instructions](reproduce.md). Keep input, reference outputs
+and the updated code in that same worktree by switching only the
+tracked revision once the reference has finished. Use a CPU number
+in the allowed affinity mask in place of 0 as needed. Run on Linux.
+
+~~~sh
+revision=$(git rev-parse HEAD)
+git worktree add --detach ../measure-legacy be1a95e6cd97f8a899c0afdb67c27b7f0a7a2724
+cd ../measure-legacy
+export MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python scripts/fetch_data.py amtrace
+python scripts/prepare_legacy.py
+taskset -c 0 python run_kernsight_rca.py --dataset amtrace-v2-complex --stage all
+git switch --detach "$revision"
+taskset -c 0 python scripts/legacy_speed.py
+taskset -c 0 python scripts/legacy_pairs.py
+~~~
+
+Both commands place new comparisons under `runs/legacy-speed`.
+A reference using one joined archive can already have identical
+file paths. The byte-stream check is still applied. For edge cases
+run `python -m pytest tests/test_legacy_scores.py` with PyRCA installed.

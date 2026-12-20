@@ -343,6 +343,9 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("assignment_study", "--root", root, "--out", root / "assignment", "--verify"),
+        ("legacy_speed", "--out", root / "legacy-speed", "--verify"),
+        ("legacy_pairs", "--out", root / "legacy-speed", "--verify"),
         ("bipec_study", "--root", root, "--out", root / "bipec", "--verify"),
         ("mongo_study", "--root", root / "mongo", "--out", root / "mongo", "--verify"),
         (
