@@ -343,6 +343,7 @@ def main():
         ("gate_audit",),
         ("scoped_gates",),
         ("ci_timeouts",),
+        ("immediate_proof", "--out", root / "immediate", "--verify"),
         ("neutral_proof", "--out", root / "neutral", "--verify"),
         ("neutral_tree", "--out", root / "neutral", "--verify"),
         ("neutral_audit", "--out", root / "neutral", "--verify"),
