@@ -114,3 +114,86 @@ the stricter joint margin on measured histories. No choosing a
 calendar, threshold or direction after measurement. Record both
 the physical execution counts and single-method charges.
 
+
+## Results
+
+Use the shuffled healthy prefix first. Of 120 mixtures, **98
+signaled in time** at floor 19 versus 65 for minimax. On the
+primary endpoint floor 19 gained 16 supported rules where
+minimax had stayed silent and lost one in confirmation. It
+gained in eleven of the twenty underlying triples, tied in
+eight and lost in one. The 120 permutations are not independent
+software faults. Against low counts first, gains and losses
+were 12 and 2. The filtered paired rule with unmatched images
+was closer, with four gains and two losses for floor 19.
+
+|Calendar|Early|Timely|Median lag|Nominate|Supported|Opposite|500 bp|Calls|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Low counts first|1|65|4|47|39|26|32|10,984|
+|Minimax|0|65|7|44|34|25|27|11,029|
+|Floor 19|1|98|5|64|49|36|41|12,421|
+|Floor 24|1|98|5|64|49|33|41|12,421|
+|Same alarm, unpriced|1|98|5|64|51|36|42|12,421|
+|Two consecutive|21|99|3|67|52|40|44|9,150|
+|Paired binary|0|3|11|2|1|0|0|7,843|
+|Paired filtered|0|89|12|62|47|31|39|12,732|
+
+Lag counts live records since deployment among timely alarms.
+Every issued complete rule was supported in both measured orders
+on the 200 test inputs at nominal thresholds. Opposite and 500 bp
+are **confirmation** counts for the stronger unobserved-order
+condition and the positive-radius joint test respectively.
+The latter does not assert support at that radius on later
+requests. Calls include reference, required calibration,
+monitoring and decisions through the prescribed stop. If an early
+signal also wastes a pilot, add 21 per such signal.
+
+**Price of the signal.** For the exact same alarm, ranking,
+invocations, assignments and held-out inputs, using the original
+floor of 8 produced 51 successes. Two failed when charged the
+stricter floor of 19. Using that unpriced comparator after this
+alarm has no joint guarantee. Floor 24 returned the same 49 as
+floor 19, losing three opposite-order claims. The two-consecutive
+rule was faster and cheaper with three more supported decisions,
+but produced twenty more early alarms in the changed group and
+five in twenty shams versus zero. This is a trade, not a claim
+to dominate simple screening.
+
+**Where the rules apply.** The floor-19 ranking identified the
+correct edit set within the first two positions on all 98 timely
+mixtures. Of 64 nominations, 32 were pairs. Eleven supported
+rules called for a smaller action on some assignments.
+On the 100 larger inputs all 49 were supported with pixel
+scaling and **zero** with absolute deadlines. All still met
+the relative saving requirement, 15 met the fixed job test and
+none passed all fixed stage tests. Treating those deadlines as
+portable would change the conclusion.
+
+In chronological order the four primary calendars had 5, 2, 5
+and 5 early alarms and 39, 34, 46 and 46 supported decisions.
+Floor 19 lost three and gained none relative to its permuted
+replay. Do not extend the sealed-prefix randomization argument to
+this chronological comparison. Across the other three groups of
+20, no procedure issued a complete rule. Floor 19 triggered in
+time on 19 reversed and no forward settings. It never triggered
+on unchanged controls.
+
+The full run cost 154,049 actual invocations including monitoring
+to the horizon, all guard checks, all comparison procedures,
+learning-free ranking, and the two assessment panels. This
+includes 89,600 BSDS500 and 44,800 DIV2K assessment invocations.
+There were 1,469 fresh confirmation bits. It took 1,572 s
+elapsed on one pinned CPU, with a measured peak of 768 MiB.
+The libraries and inputs were already prepared. See
+[all decisions](../results/flag-images/decisions.jsonl.gz) and
+[the comparison breakdown](../results/flag-images/study.json).
+
+~~~sh
+python scripts/flag_images_study.py --out results/flag-images --verify
+~~~
+
+For new timings use the input setup from
+[the matched study](serial-images.md) and run
+scripts/flag_images.py with --data and --div2k pointing to
+the corresponding directories. Use a new destination and
+expect fresh randomization and different clock readings.
