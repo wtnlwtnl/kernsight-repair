@@ -220,3 +220,94 @@ language study as well as the new study.
 ~~~sh
 python scripts/gem_study.py --out results/gems --language results/language --verify
 ~~~
+
+## Findings
+
+All 192 periods completed including 32 unchanged controls. All
+controls stayed silent, no changed period raised an early signal
+and all passed the output checks. The experiment executed 40,492
+invocations, each in a new interpreter, in 14,549 s elapsed.
+The selection and upstream suite checks are separate costs.
+The machine and [complete observations](../results/gems) include
+process and in-process timings. Reconstruct decisions offline,
+without rerunning any package code.
+
+|Cohort|Names|Timely|Proposals|Issued|Supported|Supported C only|Through 500 bp|Possible later|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|Most downloaded|100|17|7|2|2|2|2|3|
+|256–512 KiB|10|10|4|1|1|1|1|2|
+|512–1,024 KiB|10|10|6|3|3|3|2|6|
+|1–2 MiB|10|10|10|8|8|7|5|10|
+|2–4 MiB|10|10|10|8|8|6|7|10|
+|4–8 MiB|10|10|10|6|6|3|4|9|
+|8–16 MiB|10|10|10|6|5|2|4|8|
+|Six size bands|60|60|50|32|31|22|23|45|
+
+"Supported" requires both measured orders after confirmation.
+"Through 500 bp" also requires both at five points. "Possible
+later" ignores all detector, pilot and confirmation decisions
+and asks whether any mapping could pass on those assessments
+alone. Every such case also had a constant solution. The median
+lag among timely alarms was eight inputs in both samples.
+
+### A negative primary result
+
+The complete rule, Fixed and Switch issued on **the same
+packages** and gained nothing against each other in the primary
+100 or secondary 60. All issued rules were constant. The original
+two-stage physical pipeline shows a benefit from restoring just
+part of the library change in some cases. It supplies no new
+evidence that the preferred edit depends on the deadline set.
+
+* On the most downloaded packages, only nokogiri and parser
+  had supported reports. Both restored the raw reader C only.
+  On mail the pilot nominated C but confirmation gave 6 votes
+  of 26 with 19 required. The later assessments supported only
+  the joint change under all four requirements. The system
+  could not replace the rejected action with this alternative.
+* In the size bands, 22 supported reports restored C only and
+  nine restored B and C. One joint restoration, on
+  jenkins_api_client, passed exactly at 11 of 13. In the next
+  batches the job-level timing test passed on 15 and 16 of 20,
+  but only 9 and 8 also met both local limits. It would be
+  wrong to count this as supported. The guarantee on reversal
+  assignments along measured histories does not extend to
+  future batches.
+* Ignoring minimality after the fact, restoring both changes
+  met both local limits together with the overall requirements
+  on four of the popular packages and 45 of the size sample.
+  Two and 25 of these respectively also supported a smaller
+  action. The corresponding counts under just job timing were
+  5 and 47, of which 2 and 26 also supported a smaller action.
+
+### Can the first rank explain where savings will come from?
+
+Compare singletons among **timely** alarms only. A hit here
+means the higher-ranked edit had the larger median fractional
+saving over 40 assessment runs. There were no exact ties.
+
+|Ranking|Popular / 17|Size bands / 60|Sufficient first, popular|Sufficient first, size bands|
+|---|---:|---:|---:|---:|
+|Projection|13|59|2|27|
+|Longer live stage|3|36|1|15|
+|Sum of squares|13|40|0|15|
+|Source order|2|11|0|0|
+
+The last two columns require sufficiency at all deadlines in
+both later orders. Counts of job-only sufficiency were the same
+for this comparison. In the size sample the one missed ordering
+was for git, where neither edit alone met the target. The
+projection uses the cost above reference. Long inner reads by
+themselves do not identify which part of this particular change
+to restore. Ranking alone confers no timing claim. All actual
+proposals still came from measured pilot contrasts.
+
+Separate sensitivity results are available for [order
+ranges](../results/order-range/gems.json), [priority for five
+points](../results/priority/gems.json), [discarding ties in the
+monitor](../results/neutral/gems.json) and [immediate
+alerts](../results/immediate/gems.json). For example, prioritizing
+five points would give 26 reports through five on the size sample
+versus 23, with different error allocation. It was not the
+primary procedure. The alternative alarm times do not license
+using measurements we never collected on a new schedule.

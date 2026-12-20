@@ -1,0 +1,6263 @@
+{
+  "cohort": "gems",
+  "groups": {
+    "popular": {
+      "all": {
+        "cases": 100,
+        "confirmed": 7,
+        "issued": 2,
+        "opposite": 2,
+        "methods": {
+          "adaptive": {
+            "positive": 2,
+            "median": 1339.5,
+            "sum": 2679,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 2,
+              "positive_separate": 2,
+              "through": {
+                "100": 2,
+                "500": 2,
+                "1000": 1,
+                "2000": 1
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": 0.0,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 1,
+            "median": 250.0,
+            "sum": 500,
+            "through": {
+              "100": 1,
+              "500": 1,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 2,
+            "median": 1389.0,
+            "sum": 2778,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 2,
+              "positive_separate": 2,
+              "through": {
+                "100": 2,
+                "500": 2,
+                "1000": 1,
+                "2000": 1
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "nokogiri",
+              "parser"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "nokogiri",
+                "parser"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "nokogiri",
+              "parser"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "parser"
+              ],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "parser"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 2,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "nokogiri",
+                "parser"
+              ],
+              "exact": 2,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 2,
+            "positive": 1,
+            "five": 1,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "parser"
+              ],
+              "exact": 2,
+              "positive": 1
+            }
+          },
+          "only_five": {
+            "issued": 2,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 2,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 2,
+              "positive": 2
+            }
+          },
+          "joint_grid": {
+            "issued": 2,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 2,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 2,
+              "positive": 2
+            }
+          }
+        }
+      },
+      "26": {
+        "cases": 4,
+        "confirmed": 4,
+        "issued": 2,
+        "opposite": 2,
+        "methods": {
+          "adaptive": {
+            "positive": 2,
+            "median": 1339.5,
+            "sum": 2679,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 2,
+              "positive_separate": 2,
+              "through": {
+                "100": 2,
+                "500": 2,
+                "1000": 1,
+                "2000": 1
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": 0.0,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 1,
+            "median": 250.0,
+            "sum": 500,
+            "through": {
+              "100": 1,
+              "500": 1,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 1,
+              "positive_separate": 1,
+              "through": {
+                "100": 1,
+                "500": 1,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 2,
+            "median": 1389.0,
+            "sum": 2778,
+            "through": {
+              "100": 2,
+              "500": 2,
+              "1000": 1,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 2,
+              "exact": 2,
+              "positive": 2,
+              "positive_separate": 2,
+              "through": {
+                "100": 2,
+                "500": 2,
+                "1000": 1,
+                "2000": 1
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "nokogiri",
+              "parser"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "nokogiri",
+                "parser"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "nokogiri",
+              "parser"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "parser"
+              ],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "parser"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 2,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "nokogiri",
+                "parser"
+              ],
+              "exact": 2,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 2,
+            "positive": 1,
+            "five": 1,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 1,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "parser"
+              ],
+              "exact": 2,
+              "positive": 1
+            }
+          },
+          "only_five": {
+            "issued": 2,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 2,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 2,
+              "positive": 2
+            }
+          },
+          "joint_grid": {
+            "issued": 2,
+            "positive": 2,
+            "five": 2,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 2,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 2,
+              "positive": 2
+            }
+          }
+        }
+      },
+      "13": {
+        "cases": 3,
+        "confirmed": 3,
+        "issued": 0,
+        "opposite": 0,
+        "methods": {
+          "adaptive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 0,
+            "median": null,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 0,
+              "exact": 0,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "only_five": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          },
+          "joint_grid": {
+            "issued": 0,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 0,
+              "positive": 0
+            }
+          }
+        }
+      }
+    },
+    "bands": {
+      "all": {
+        "cases": 60,
+        "confirmed": 50,
+        "issued": 32,
+        "opposite": 20,
+        "methods": {
+          "adaptive": {
+            "positive": 27,
+            "median": 1000.0,
+            "sum": 35604,
+            "through": {
+              "100": 26,
+              "500": 23,
+              "1000": 18,
+              "2000": 12
+            },
+            "tests": {
+              "nominal": 31,
+              "exact": 30,
+              "positive": 26,
+              "positive_separate": 26,
+              "through": {
+                "100": 26,
+                "500": 23,
+                "1000": 17,
+                "2000": 12
+              }
+            }
+          },
+          "union": {
+            "positive": 6,
+            "median": 0.0,
+            "sum": 6468,
+            "through": {
+              "100": 6,
+              "500": 5,
+              "1000": 3,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 31,
+              "exact": 31,
+              "positive": 6,
+              "positive_separate": 6,
+              "through": {
+                "100": 6,
+                "500": 5,
+                "1000": 3,
+                "2000": 1
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 22,
+            "median": 500.0,
+            "sum": 11000,
+            "through": {
+              "100": 22,
+              "500": 22,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 31,
+              "exact": 31,
+              "positive": 22,
+              "positive_separate": 22,
+              "through": {
+                "100": 22,
+                "500": 22,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 32,
+            "median": 1955.0,
+            "sum": 47530,
+            "through": {
+              "100": 32,
+              "500": 27,
+              "1000": 24,
+              "2000": 16
+            },
+            "tests": {
+              "nominal": 31,
+              "exact": 25,
+              "positive": 25,
+              "positive_separate": 25,
+              "through": {
+                "100": 31,
+                "500": 27,
+                "1000": 22,
+                "2000": 16
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "selenium-webdriver",
+              "tanuki_emoji",
+              "jquery-rails",
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "ruby_parser",
+              "sqlite3",
+              "countries",
+              "aws-sdk-ec2",
+              "rdoc",
+              "pg_query",
+              "prometheus-client-mmap",
+              "rbs",
+              "koala",
+              "faker",
+              "google-protobuf",
+              "less",
+              "rswag-ui",
+              "brakeman",
+              "passenger",
+              "libdatadog",
+              "sass-embedded",
+              "rugged"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "selenium-webdriver",
+                "tanuki_emoji",
+                "jquery-rails",
+                "undercover",
+                "debase-ruby_core_source",
+                "twitter_cldr",
+                "re2",
+                "ruby_parser",
+                "sqlite3",
+                "countries",
+                "aws-sdk-ec2",
+                "faker",
+                "less",
+                "rswag-ui",
+                "brakeman",
+                "passenger",
+                "libdatadog",
+                "sass-embedded"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "google-api-client",
+              "selenium-webdriver",
+              "tanuki_emoji",
+              "jquery-rails",
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "ruby_parser",
+              "sqlite3",
+              "countries",
+              "aws-sdk-ec2",
+              "rdoc",
+              "pg_query",
+              "prometheus-client-mmap",
+              "rbs",
+              "koala",
+              "faker",
+              "google-protobuf",
+              "less",
+              "rswag-ui",
+              "brakeman",
+              "passenger",
+              "libdatadog",
+              "sass-embedded",
+              "rugged"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "debase-ruby_core_source"
+              ],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "prism",
+              "jquery-rails",
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "sorbet-static",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "pg",
+              "ruby_parser",
+              "rdoc",
+              "rbs",
+              "koala",
+              "faker",
+              "google-protobuf",
+              "brakeman",
+              "jenkins_api_client",
+              "passenger",
+              "twilio-ruby",
+              "rugged"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": [
+                "prism",
+                "fluent-plugin-geoip-filter",
+                "sorbet-static",
+                "koala"
+              ]
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 32,
+            "positive": 6,
+            "five": 5,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 5,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "aws-sdk-ec2",
+                "brakeman",
+                "countries",
+                "debase-ruby_core_source",
+                "faker",
+                "jquery-rails",
+                "less",
+                "libdatadog",
+                "passenger",
+                "re2",
+                "rswag-ui",
+                "ruby_parser",
+                "sass-embedded",
+                "selenium-webdriver",
+                "sqlite3",
+                "tanuki_emoji",
+                "twitter_cldr",
+                "undercover"
+              ],
+              "exact": 31,
+              "positive": 6
+            }
+          },
+          "full_fixed": {
+            "issued": 32,
+            "positive": 24,
+            "five": 24,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 24,
+              "gain_over_adaptive": [
+                "koala",
+                "sorbet-static"
+              ],
+              "loss_to_adaptive": [
+                "debase-ruby_core_source"
+              ],
+              "exact": 31,
+              "positive": 24
+            }
+          },
+          "only_five": {
+            "issued": 28,
+            "positive": 28,
+            "five": 28,
+            "nominal_lost": [
+              "jenkins_api_client",
+              "pg",
+              "rbs",
+              "rdoc",
+              "twilio-ruby"
+            ],
+            "nominal_added": [
+              "thruster"
+            ],
+            "tests": {
+              "five": 28,
+              "gain_over_adaptive": [
+                "fluent-plugin-geoip-filter",
+                "koala",
+                "prism",
+                "sorbet-static",
+                "thruster"
+              ],
+              "loss_to_adaptive": [],
+              "exact": 28,
+              "positive": 28
+            }
+          },
+          "joint_grid": {
+            "issued": 33,
+            "positive": 26,
+            "five": 21,
+            "nominal_lost": [],
+            "nominal_added": [
+              "thruster"
+            ],
+            "tests": {
+              "five": 21,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "passenger",
+                "twitter_cldr"
+              ],
+              "exact": 31,
+              "positive": 25
+            }
+          }
+        }
+      },
+      "26": {
+        "cases": 26,
+        "confirmed": 26,
+        "issued": 22,
+        "opposite": 17,
+        "methods": {
+          "adaptive": {
+            "positive": 20,
+            "median": 1022.5,
+            "sum": 26293,
+            "through": {
+              "100": 19,
+              "500": 18,
+              "1000": 14,
+              "2000": 8
+            },
+            "tests": {
+              "nominal": 22,
+              "exact": 21,
+              "positive": 19,
+              "positive_separate": 19,
+              "through": {
+                "100": 19,
+                "500": 18,
+                "1000": 13,
+                "2000": 8
+              }
+            }
+          },
+          "union": {
+            "positive": 6,
+            "median": 0.0,
+            "sum": 6468,
+            "through": {
+              "100": 6,
+              "500": 5,
+              "1000": 3,
+              "2000": 1
+            },
+            "tests": {
+              "nominal": 22,
+              "exact": 22,
+              "positive": 6,
+              "positive_separate": 6,
+              "through": {
+                "100": 6,
+                "500": 5,
+                "1000": 3,
+                "2000": 1
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 17,
+            "median": 500.0,
+            "sum": 8500,
+            "through": {
+              "100": 17,
+              "500": 17,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 22,
+              "exact": 22,
+              "positive": 17,
+              "positive_separate": 17,
+              "through": {
+                "100": 17,
+                "500": 17,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 22,
+            "median": 1901.5,
+            "sum": 31952,
+            "through": {
+              "100": 22,
+              "500": 19,
+              "1000": 16,
+              "2000": 10
+            },
+            "tests": {
+              "nominal": 22,
+              "exact": 16,
+              "positive": 16,
+              "positive_separate": 16,
+              "through": {
+                "100": 22,
+                "500": 19,
+                "1000": 14,
+                "2000": 10
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "tanuki_emoji",
+              "jquery-rails",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "ruby_parser",
+              "sqlite3",
+              "countries",
+              "rdoc",
+              "pg_query",
+              "prometheus-client-mmap",
+              "rbs",
+              "faker",
+              "google-protobuf",
+              "less",
+              "rswag-ui",
+              "brakeman",
+              "passenger",
+              "rugged"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "tanuki_emoji",
+                "jquery-rails",
+                "debase-ruby_core_source",
+                "twitter_cldr",
+                "re2",
+                "ruby_parser",
+                "sqlite3",
+                "countries",
+                "faker",
+                "less",
+                "rswag-ui",
+                "brakeman",
+                "passenger"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "google-api-client",
+              "tanuki_emoji",
+              "jquery-rails",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "ruby_parser",
+              "sqlite3",
+              "countries",
+              "rdoc",
+              "pg_query",
+              "prometheus-client-mmap",
+              "rbs",
+              "faker",
+              "google-protobuf",
+              "less",
+              "rswag-ui",
+              "brakeman",
+              "passenger",
+              "rugged"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "debase-ruby_core_source"
+              ],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "prism",
+              "jquery-rails",
+              "debase-ruby_core_source",
+              "twitter_cldr",
+              "re2",
+              "ruby_parser",
+              "rdoc",
+              "rbs",
+              "faker",
+              "google-protobuf",
+              "brakeman",
+              "passenger",
+              "twilio-ruby",
+              "rugged"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": [
+                "prism"
+              ]
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 22,
+            "positive": 6,
+            "five": 5,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 5,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "brakeman",
+                "countries",
+                "debase-ruby_core_source",
+                "faker",
+                "jquery-rails",
+                "less",
+                "passenger",
+                "re2",
+                "rswag-ui",
+                "ruby_parser",
+                "sqlite3",
+                "tanuki_emoji",
+                "twitter_cldr"
+              ],
+              "exact": 22,
+              "positive": 6
+            }
+          },
+          "full_fixed": {
+            "issued": 22,
+            "positive": 17,
+            "five": 17,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 17,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "debase-ruby_core_source"
+              ],
+              "exact": 22,
+              "positive": 17
+            }
+          },
+          "only_five": {
+            "issued": 19,
+            "positive": 19,
+            "five": 19,
+            "nominal_lost": [
+              "rbs",
+              "rdoc",
+              "twilio-ruby"
+            ],
+            "nominal_added": [],
+            "tests": {
+              "five": 19,
+              "gain_over_adaptive": [
+                "prism"
+              ],
+              "loss_to_adaptive": [],
+              "exact": 19,
+              "positive": 19
+            }
+          },
+          "joint_grid": {
+            "issued": 22,
+            "positive": 19,
+            "five": 16,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 16,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "passenger",
+                "twitter_cldr"
+              ],
+              "exact": 21,
+              "positive": 18
+            }
+          }
+        }
+      },
+      "13": {
+        "cases": 24,
+        "confirmed": 24,
+        "issued": 10,
+        "opposite": 3,
+        "methods": {
+          "adaptive": {
+            "positive": 7,
+            "median": 584.5,
+            "sum": 9311,
+            "through": {
+              "100": 7,
+              "500": 5,
+              "1000": 4,
+              "2000": 4
+            },
+            "tests": {
+              "nominal": 9,
+              "exact": 9,
+              "positive": 7,
+              "positive_separate": 7,
+              "through": {
+                "100": 7,
+                "500": 5,
+                "1000": 4,
+                "2000": 4
+              }
+            }
+          },
+          "union": {
+            "positive": 0,
+            "median": 0.0,
+            "sum": 0,
+            "through": {
+              "100": 0,
+              "500": 0,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 9,
+              "exact": 9,
+              "positive": 0,
+              "positive_separate": 0,
+              "through": {
+                "100": 0,
+                "500": 0,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "fixed5": {
+            "positive": 5,
+            "median": 250.0,
+            "sum": 2500,
+            "through": {
+              "100": 5,
+              "500": 5,
+              "1000": 0,
+              "2000": 0
+            },
+            "tests": {
+              "nominal": 9,
+              "exact": 9,
+              "positive": 5,
+              "positive_separate": 5,
+              "through": {
+                "100": 5,
+                "500": 5,
+                "1000": 0,
+                "2000": 0
+              }
+            }
+          },
+          "naive": {
+            "positive": 10,
+            "median": 2000.0,
+            "sum": 15578,
+            "through": {
+              "100": 10,
+              "500": 8,
+              "1000": 8,
+              "2000": 6
+            },
+            "tests": {
+              "nominal": 9,
+              "exact": 9,
+              "positive": 9,
+              "positive_separate": 9,
+              "through": {
+                "100": 9,
+                "500": 8,
+                "1000": 8,
+                "2000": 6
+              }
+            }
+          }
+        },
+        "comparison": {
+          "union": {
+            "wider": [
+              "selenium-webdriver",
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "aws-sdk-ec2",
+              "koala",
+              "libdatadog",
+              "sass-embedded"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [
+                "selenium-webdriver",
+                "undercover",
+                "aws-sdk-ec2",
+                "libdatadog",
+                "sass-embedded"
+              ],
+              "five_loss": []
+            }
+          },
+          "fixed5": {
+            "wider": [
+              "selenium-webdriver",
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "aws-sdk-ec2",
+              "koala",
+              "libdatadog",
+              "sass-embedded"
+            ],
+            "narrower": [],
+            "tests": {
+              "five_gain": [],
+              "five_loss": []
+            }
+          },
+          "naive": {
+            "wider": [],
+            "narrower": [
+              "fluent-plugin-geoip-filter",
+              "undercover",
+              "sorbet-static",
+              "pg",
+              "koala",
+              "jenkins_api_client"
+            ],
+            "tests": {
+              "five_gain": [],
+              "five_loss": [
+                "fluent-plugin-geoip-filter",
+                "sorbet-static",
+                "koala"
+              ]
+            }
+          }
+        },
+        "extra": {
+          "full_union": {
+            "issued": 10,
+            "positive": 0,
+            "five": 0,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 0,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [
+                "aws-sdk-ec2",
+                "libdatadog",
+                "sass-embedded",
+                "selenium-webdriver",
+                "undercover"
+              ],
+              "exact": 9,
+              "positive": 0
+            }
+          },
+          "full_fixed": {
+            "issued": 10,
+            "positive": 7,
+            "five": 7,
+            "nominal_lost": [],
+            "nominal_added": [],
+            "tests": {
+              "five": 7,
+              "gain_over_adaptive": [
+                "koala",
+                "sorbet-static"
+              ],
+              "loss_to_adaptive": [],
+              "exact": 9,
+              "positive": 7
+            }
+          },
+          "only_five": {
+            "issued": 9,
+            "positive": 9,
+            "five": 9,
+            "nominal_lost": [
+              "jenkins_api_client",
+              "pg"
+            ],
+            "nominal_added": [
+              "thruster"
+            ],
+            "tests": {
+              "five": 9,
+              "gain_over_adaptive": [
+                "fluent-plugin-geoip-filter",
+                "koala",
+                "sorbet-static",
+                "thruster"
+              ],
+              "loss_to_adaptive": [],
+              "exact": 9,
+              "positive": 9
+            }
+          },
+          "joint_grid": {
+            "issued": 11,
+            "positive": 7,
+            "five": 5,
+            "nominal_lost": [],
+            "nominal_added": [
+              "thruster"
+            ],
+            "tests": {
+              "five": 5,
+              "gain_over_adaptive": [],
+              "loss_to_adaptive": [],
+              "exact": 10,
+              "positive": 7
+            }
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "google-api-client",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 15,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        -1,
+        2000,
+        2000,
+        1253,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 2000,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 20,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 2000,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "base64",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "docile",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "actionmailer",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "nio4r",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "fog-aws",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "unf_ext",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 3,
+      "n": 13,
+      "B": 4,
+      "t": 16,
+      "k": 12,
+      "opposite": 13,
+      "minimum": 7,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        573,
+        -1,
+        -1,
+        1613,
+        -1,
+        524,
+        -1,
+        -1,
+        1052,
+        92,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": -1,
+            "separate": 608
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "prism",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 18,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 20,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1,
+        1803,
+        2000,
+        2000,
+        1393,
+        556,
+        -1,
+        840,
+        607,
+        2000,
+        1161,
+        2000,
+        997,
+        794,
+        562,
+        2000,
+        2000,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": 500,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 0,
+        "union": 0,
+        "naive": 562,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "activestorage",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rubocop",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rspec-support",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "erubi",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "multipart-post",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "selenium-webdriver",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 20,
+      "k": 12,
+      "opposite": 13,
+      "minimum": 13,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        143,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 11,
+        "naive": 12
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "http-cookie",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "sidekiq",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "tanuki_emoji",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 16,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 24,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        466,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "websocket-extensions",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "bigdecimal",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rubyzip",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "capybara",
+      "group": "bands",
+      "stratum": "size-256",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 2,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        92,
+        -1,
+        -1,
+        51,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 3,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 3,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "aws-sdk-rds",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 15,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 17,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        224,
+        684,
+        -1,
+        330,
+        -1,
+        1004,
+        136,
+        -1,
+        412,
+        -1,
+        -1,
+        286,
+        -1,
+        765,
+        136,
+        925,
+        584,
+        283,
+        -1,
+        -1,
+        -1,
+        608,
+        1384,
+        222,
+        1098,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 809,
+            "separate": 809
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": 322,
+            "separate": 322
+          }
+        ]
+      }
+    },
+    {
+      "id": "aws-sdk-ssm",
+      "group": "bands",
+      "stratum": "size-256",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 16,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 9,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        661,
+        -1,
+        363,
+        -1,
+        -1,
+        -1,
+        595,
+        57,
+        113,
+        363,
+        -1,
+        1028
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": -1,
+            "separate": 394
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": -1,
+            "separate": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "aws-partitions",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "jquery-rails",
+      "group": "bands",
+      "stratum": "size-256",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        249,
+        -1,
+        1643,
+        1711,
+        833,
+        672,
+        2000,
+        559,
+        769,
+        619,
+        644,
+        659,
+        394,
+        724,
+        835,
+        834,
+        -1,
+        856,
+        1329,
+        738,
+        -1,
+        778,
+        815,
+        623,
+        701,
+        762
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 559
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": 675,
+            "separate": 675
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": 717,
+            "separate": 717
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 559,
+        "union": 0,
+        "naive": 623,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "fluent-plugin-geoip-filter",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 17,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 12,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        142
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": 500,
+          "joint_grid": 142
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 13,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 142,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "dotenv",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "concurrent-ruby",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "undercover",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 13,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 12,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        -1,
+        2000,
+        767,
+        2000,
+        2000,
+        1407,
+        2000,
+        2000,
+        1558,
+        2000,
+        1731
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 767
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 767,
+        "union": 0,
+        "naive": 1407,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "excon",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rubygems-update",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "signet",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "ddtrace",
+      "group": "bands",
+      "stratum": "size-512"
+    },
+    {
+      "id": "rspec-core",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "sorbet-static",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 11,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        1832,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 0,
+        "union": 0,
+        "naive": 1832,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "mime-types-data",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "loofah",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "debase-ruby_core_source",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 18,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 22,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        63,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        1536,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        790,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": 500,
+          "joint_grid": 790
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 700,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "regexp_parser",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "thor",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "sassc",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "actionpack",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "activejob",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "twitter_cldr",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 21,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        2000,
+        2000,
+        -1,
+        59,
+        2000,
+        2000,
+        2000,
+        1144,
+        2000,
+        -1,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 59
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 20,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "stripe",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 8,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        1002,
+        -1,
+        -1,
+        -1,
+        710,
+        1091,
+        1814,
+        2000,
+        -1,
+        -1,
+        -1,
+        150
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 12,
+            "joint": -1,
+            "separate": 218
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 664,
+            "separate": 1017
+          }
+        ]
+      }
+    },
+    {
+      "id": "fastlane",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 6,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        97,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "knapsack",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 13,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        1766,
+        830,
+        2000,
+        -1,
+        547,
+        -1,
+        -1,
+        2000,
+        -1,
+        1284,
+        -1,
+        1757,
+        1571,
+        -1,
+        2000,
+        -1,
+        -1,
+        2000,
+        -1,
+        -1,
+        1368,
+        2000,
+        -1,
+        -1,
+        1438
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": 1055,
+            "separate": 1055
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": 1040,
+            "separate": 1040
+          }
+        ]
+      }
+    },
+    {
+      "id": "elasticsearch-rails",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 10,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "rack-test",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rails-html-sanitizer",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "diff-lcs",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "graphql",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "multi_xml",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "re2",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 19,
+      "k": 19,
+      "opposite": 23,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        864,
+        2000,
+        2000,
+        -1,
+        1848,
+        2000,
+        2000,
+        2000,
+        1893,
+        1835,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        942,
+        2000,
+        2000,
+        -1,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 22
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 942
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1800,
+        "union": 0,
+        "naive": 1893,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "sprockets-rails",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "thruster",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 19,
+      "k": 12,
+      "opposite": 13,
+      "minimum": 11,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        1614,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": 500,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruby-progressbar",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "pg",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 12,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 11,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        2000,
+        108,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": -1,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 0,
+        "union": 0,
+        "naive": 108,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "builder",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "autoprefixer-rails",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 10,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        -1,
+        816,
+        2000,
+        2000,
+        280,
+        -1,
+        1029,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 1416,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "bundler",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "aws-sdk-iam",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "unicode-display_width",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "ruby_parser",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 14,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1116,
+        980,
+        2000,
+        834,
+        879,
+        793,
+        794,
+        628,
+        -1,
+        -1,
+        1018,
+        592,
+        2000,
+        1237,
+        1297,
+        766,
+        396,
+        856,
+        725,
+        -1,
+        888,
+        664,
+        519,
+        670,
+        1219,
+        912
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 592
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 812,
+            "separate": 812
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 606,
+            "separate": 606
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 592,
+        "union": 0,
+        "naive": 664,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "redis",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "chunky_png",
+      "group": "bands",
+      "stratum": "size-256",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 13,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 1,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1225,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 4,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 1,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "connection_pool",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "sqlite3",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 15,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        1966,
+        2000,
+        -1,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "jwt",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rouge",
+      "group": "bands",
+      "stratum": "size-512"
+    },
+    {
+      "id": "globalid",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "method_source",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "ast",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rspec",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rdkafka",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 10,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        2000,
+        1099,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": 1509,
+            "separate": 1509
+          }
+        ]
+      }
+    },
+    {
+      "id": "rainbow",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "commonmarker",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 13,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        288,
+        650,
+        768,
+        -1,
+        1215,
+        -1,
+        1585,
+        -1,
+        459,
+        1011,
+        1144,
+        413,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1818,
+        1165,
+        -1,
+        -1,
+        1321
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rexml",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "countries",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 22,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        700,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "tzinfo",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "aws-sdk-ec2",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 17,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 13,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        710,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 13,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "gpgme",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 9,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        1782,
+        -1,
+        -1,
+        1029,
+        1977,
+        2000,
+        -1,
+        1546,
+        -1,
+        2000,
+        1116,
+        1076,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 1188,
+            "separate": 1916
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 975,
+            "separate": 1449
+          }
+        ]
+      }
+    },
+    {
+      "id": "mime-types",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rubocop-ast",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "racc",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rdoc",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 22,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        409,
+        687,
+        2000,
+        -1,
+        386,
+        2000,
+        408,
+        417,
+        511,
+        603,
+        651,
+        176,
+        641,
+        720,
+        628,
+        625,
+        185,
+        1863,
+        -1,
+        553,
+        345,
+        442,
+        -1,
+        -1,
+        2000,
+        920
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": -1,
+          "joint_grid": 185
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 385,
+            "separate": 385
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 715,
+            "separate": 715
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 185,
+        "union": 0,
+        "naive": 386,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "newrelic_rpm",
+      "group": "bands",
+      "stratum": "size-512"
+    },
+    {
+      "id": "httpclient",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 18,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 6,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        110,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        677,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 4,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "actionview",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "pg_query",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 14,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        1706,
+        2000,
+        2000,
+        2000,
+        2000,
+        739,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        625,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 739,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 739,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "rspec-mocks",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "aws-sigv4",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "pry",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "mini_mime",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "git",
+      "group": "bands",
+      "stratum": "size-256"
+    },
+    {
+      "id": "aws-sdk-kms",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "netrc",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "domain_name",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "prometheus-client-mmap",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        826,
+        2000,
+        2000,
+        1857,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        1959,
+        2000,
+        -1,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 1857,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 1857,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "i18n",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "faraday-net_http",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rbs",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 21,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        458,
+        703,
+        1850,
+        429,
+        1168,
+        136,
+        358,
+        2000,
+        -1,
+        440,
+        40,
+        -1,
+        -1,
+        341,
+        2000,
+        1697,
+        -1,
+        2000,
+        317,
+        1163,
+        -1,
+        2000,
+        431,
+        581,
+        2000,
+        390
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": -1,
+          "joint_grid": 40
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": 1119,
+            "separate": 1119
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 12,
+            "joint": 202,
+            "separate": 202
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 40,
+        "union": 0,
+        "naive": 317,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "addressable",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "activesupport",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "ejson",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 11,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 10,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        100,
+        -1,
+        152,
+        -1,
+        1184,
+        1275,
+        -1,
+        32,
+        1623,
+        -1,
+        -1,
+        -1,
+        62,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        783,
+        -1,
+        -1,
+        -1,
+        -1,
+        175
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 11,
+            "joint": 157,
+            "separate": 157
+          }
+        ]
+      }
+    },
+    {
+      "id": "mail",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 20,
+      "k": 19,
+      "opposite": 23,
+      "minimum": 6,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        803,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        694,
+        -1,
+        -1,
+        2000,
+        -1,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1987,
+        584,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 22
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pry-doc",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 13,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 4,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        936,
+        -1,
+        -1,
+        613,
+        2000,
+        -1,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "msgpack",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "websocket-driver",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "tilt",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "crass",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rb-fsevent",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "karafka-rdkafka",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 19,
+      "k": 12,
+      "opposite": 13,
+      "minimum": 7,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        -1,
+        2000,
+        2000,
+        -1,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi_json",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "coderay",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "zeitwerk",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rails-dom-testing",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "koala",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 12,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        402,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 402
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 20,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 402,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "railties",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "faraday",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "ffi",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "faker",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 24,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1045,
+        1067,
+        1297,
+        201,
+        447,
+        1306,
+        1184,
+        1079,
+        1425,
+        1302,
+        1197,
+        2000,
+        -1,
+        1568,
+        1891,
+        2000,
+        1365,
+        1227,
+        1279,
+        813,
+        -1,
+        1063,
+        1432,
+        1399,
+        2000,
+        1158
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 201,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 1045
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": 882,
+            "separate": 882
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": 1001,
+            "separate": 1001
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1045,
+        "union": 201,
+        "naive": 1067,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "nokogiri",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        985,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 20,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "public_suffix",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "aws-eventstream",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "google-protobuf",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1900,
+        2000,
+        2000,
+        2000,
+        2000,
+        1910,
+        2000,
+        1590,
+        1977,
+        2000,
+        1928,
+        1989,
+        1422,
+        1672,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        1002,
+        634
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 1002,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 1672
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 1864,
+            "separate": 1864
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1672,
+        "union": 1002,
+        "naive": 1910,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "yajl-ruby",
+      "group": "bands",
+      "stratum": "size-512"
+    },
+    {
+      "id": "aws-sdk-core",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "less",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 19,
+      "k": 19,
+      "opposite": 23,
+      "minimum": 24,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        1848,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 22
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "parallel",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "yard",
+      "group": "bands",
+      "stratum": "size-512",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 18,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 7,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        -1,
+        229,
+        276,
+        679,
+        107,
+        -1,
+        305,
+        -1,
+        -1,
+        -1,
+        17,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 12,
+            "joint": -1,
+            "separate": 108
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 14,
+            "joint": -1,
+            "separate": 145
+          }
+        ]
+      }
+    },
+    {
+      "id": "rack",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "thread_safe",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "minitest",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rswag-ui",
+      "group": "bands",
+      "stratum": "size-2048",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 20,
+      "k": 19,
+      "opposite": 23,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        424,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        1599,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 22
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "brakeman",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 16,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        1748,
+        1699,
+        1705,
+        572,
+        175,
+        1203,
+        2000,
+        2000,
+        -1,
+        945,
+        1582,
+        1060,
+        1325,
+        1743,
+        2000,
+        68,
+        797,
+        1371,
+        1702,
+        2000,
+        1874,
+        2000,
+        2000,
+        535,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 797
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 949,
+            "separate": 949
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 1144,
+            "separate": 1144
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 700,
+        "union": 0,
+        "naive": 1060,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "json",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "aws-sdk-s3",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 18,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 10,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        -1,
+        535,
+        -1,
+        377,
+        452,
+        356,
+        435,
+        713,
+        200,
+        513,
+        530,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 13,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 13,
+            "joint": -1,
+            "separate": 345
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "jenkins_api_client",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 15,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 11,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        -1,
+        2000,
+        1332,
+        2000,
+        2000,
+        231,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": -1,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 9,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 0,
+        "union": 0,
+        "naive": 231,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "mini_portile2",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rake",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "passenger",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 12,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 20,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        1546,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        -1,
+        1278,
+        2000,
+        2000,
+        2000,
+        -1,
+        -1,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1000,
+        "union": 0,
+        "naive": 1546,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "puma",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rack-protection",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "actioncable",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "libdatadog",
+      "group": "bands",
+      "stratum": "size-8192",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 13,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 12,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        -1,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "jmespath",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "marcel",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rails",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "activerecord",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 18,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 8,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        2000,
+        -1,
+        2000,
+        -1,
+        2000,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        368,
+        2000,
+        -1,
+        -1,
+        -1,
+        2000,
+        -1,
+        -1,
+        -1,
+        2000,
+        -1,
+        2000,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 7,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 8,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "twilio-ruby",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 18,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 20,
+      "valid": true,
+      "level": 1,
+      "votes": [
+        643,
+        837,
+        -1,
+        -1,
+        -1,
+        -1,
+        926,
+        831,
+        1027,
+        1690,
+        889,
+        379,
+        570,
+        1072,
+        791,
+        1111,
+        803,
+        1741,
+        -1,
+        568,
+        817,
+        12,
+        703,
+        533,
+        -1,
+        1291
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": -1,
+          "joint_grid": 0
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 605,
+            "separate": 605
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 16,
+            "joint": 733,
+            "separate": 733
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 0,
+        "union": 0,
+        "naive": 379,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "sass-embedded",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 14,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 13,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 2000
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 2000,
+            "separate": 2000
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": null,
+        "fixed5": 12,
+        "naive": 11
+      },
+      "radii": {
+        "adaptive": 2000,
+        "union": 0,
+        "naive": 2000,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "rspec-expectations",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "parser",
+      "group": "popular",
+      "stratum": "popular",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 17,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 23,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        1423,
+        262,
+        2000,
+        954,
+        679,
+        2000,
+        -1,
+        693,
+        736,
+        969,
+        880,
+        778,
+        928,
+        883,
+        1063,
+        1056,
+        789,
+        1090,
+        950,
+        -1,
+        885,
+        1171,
+        959,
+        823,
+        -1,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 26,
+          "full_fixed": 23,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 0,
+          "full_fixed": 0,
+          "only_five": 500,
+          "joint_grid": 693
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 15,
+            "joint": 852,
+            "separate": 852
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 17,
+            "joint": 783,
+            "separate": 783
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 26,
+        "fixed5": 23,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 679,
+        "union": 0,
+        "naive": 778,
+        "fixed5": 0
+      }
+    },
+    {
+      "id": "datadog_api_client",
+      "group": "bands",
+      "stratum": "size-4096",
+      "action": 3,
+      "n": 13,
+      "B": 3,
+      "t": 11,
+      "k": 11,
+      "opposite": 13,
+      "minimum": 6,
+      "valid": true,
+      "level": 0,
+      "votes": [
+        491,
+        1128,
+        -1,
+        -1,
+        866,
+        -1,
+        -1,
+        756,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": null,
+          "full_fixed": 11,
+          "only_five": 11,
+          "joint_zero": 11,
+          "joint_grid": 12
+        },
+        "endpoints": {
+          "full_union": -1,
+          "full_fixed": -1,
+          "only_five": -1,
+          "joint_grid": -1
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 5,
+            "joint": -1,
+            "separate": -1
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 5,
+            "joint": -1,
+            "separate": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "activemodel",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "googleauth",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "sprockets",
+      "group": "popular",
+      "stratum": "popular"
+    },
+    {
+      "id": "rugged",
+      "group": "bands",
+      "stratum": "size-1024",
+      "action": 1,
+      "n": 26,
+      "B": 1,
+      "t": 13,
+      "k": 19,
+      "opposite": 22,
+      "minimum": 25,
+      "valid": true,
+      "level": 2,
+      "votes": [
+        2000,
+        2000,
+        721,
+        1545,
+        612,
+        2000,
+        2000,
+        2000,
+        669,
+        2000,
+        2000,
+        2000,
+        1653,
+        2000,
+        1949,
+        2000,
+        980,
+        2000,
+        1037,
+        781,
+        -1,
+        2000,
+        2000,
+        1781,
+        1718,
+        2000
+      ],
+      "extra": {
+        "thresholds": {
+          "full_union": 24,
+          "full_fixed": 20,
+          "only_five": 19,
+          "joint_zero": 19,
+          "joint_grid": 21
+        },
+        "endpoints": {
+          "full_union": 669,
+          "full_fixed": 500,
+          "only_five": 500,
+          "joint_grid": 980
+        }
+      },
+      "held": {
+        "tests": [
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 19,
+            "joint": 2000,
+            "separate": 2000
+          },
+          {
+            "n": 20,
+            "valid": true,
+            "k0": 18,
+            "joint": 1751,
+            "separate": 1751
+          }
+        ]
+      },
+      "cutoffs": {
+        "union": 24,
+        "fixed5": 20,
+        "naive": 19
+      },
+      "radii": {
+        "adaptive": 1000,
+        "union": 669,
+        "naive": 1545,
+        "fixed5": 500
+      }
+    },
+    {
+      "id": "simplecov",
+      "group": "popular",
+      "stratum": "popular"
+    }
+  ],
+  "extra_bound": "1/20"
+}

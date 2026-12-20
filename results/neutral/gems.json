@@ -1,0 +1,2826 @@
+{
+  "cohort": "gems",
+  "groups": {
+    "popular": {
+      "cases": 100,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 17,
+          "silent": 83,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 6180
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 20,
+          "silent": 80,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 6144
+        },
+        "revised": {
+          "early": 0,
+          "timely": 20,
+          "silent": 80,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 6144
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 80,
+            "timely/timely": 17,
+            "same_timely": 12,
+            "silent/timely": 3
+          },
+          "changed": [
+            50,
+            72,
+            108,
+            117,
+            144,
+            165,
+            180,
+            191
+          ]
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 80,
+            "timely/timely": 17,
+            "same_timely": 12,
+            "silent/timely": 3
+          },
+          "changed": [
+            50,
+            72,
+            108,
+            117,
+            144,
+            165,
+            180,
+            191
+          ]
+        }
+      }
+    },
+    "sham": {
+      "cases": 32,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 0,
+          "silent": 32,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 2048
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 0,
+          "silent": 32,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 2048
+        },
+        "revised": {
+          "early": 0,
+          "timely": 0,
+          "silent": 32,
+          "missing": 0,
+          "censored": 0,
+          "lag": null,
+          "calls": 2048
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "silent/silent": 32
+          },
+          "changed": []
+        },
+        "revised": {
+          "counts": {
+            "silent/silent": 32
+          },
+          "changed": []
+        }
+      }
+    },
+    "size-1024": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 454
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 454
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 454
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 10
+          },
+          "changed": []
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 10
+          },
+          "changed": []
+        }
+      }
+    },
+    "size-2048": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 470
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 466
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 466
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            63,
+            162
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            63,
+            162
+          ]
+        }
+      }
+    },
+    "size-256": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 466
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 458
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 460
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            6,
+            49
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 9
+          },
+          "changed": [
+            49
+          ]
+        }
+      }
+    },
+    "size-4096": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 448
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 444
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 444
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            57,
+            171
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            57,
+            171
+          ]
+        }
+      }
+    },
+    "size-512": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 476
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 470
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 470
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            55,
+            84
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 8
+          },
+          "changed": [
+            55,
+            84
+          ]
+        }
+      }
+    },
+    "size-8192": {
+      "cases": 10,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 462
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 460
+        },
+        "revised": {
+          "early": 0,
+          "timely": 10,
+          "silent": 0,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 462
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 9
+          },
+          "changed": [
+            168
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 10,
+            "same_timely": 10
+          },
+          "changed": []
+        }
+      }
+    },
+    "nonsham": {
+      "cases": 160,
+      "methods": {
+        "binary": {
+          "early": 0,
+          "timely": 77,
+          "silent": 83,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8,
+          "calls": 8956
+        },
+        "immediate": {
+          "early": 0,
+          "timely": 80,
+          "silent": 80,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 8896
+        },
+        "revised": {
+          "early": 0,
+          "timely": 80,
+          "silent": 80,
+          "missing": 0,
+          "censored": 0,
+          "lag": 8.0,
+          "calls": 8900
+        }
+      },
+      "paired": {
+        "immediate": {
+          "counts": {
+            "timely/timely": 77,
+            "same_timely": 63,
+            "silent/silent": 80,
+            "silent/timely": 3
+          },
+          "changed": [
+            6,
+            49,
+            50,
+            55,
+            57,
+            63,
+            72,
+            84,
+            108,
+            117,
+            144,
+            162,
+            165,
+            168,
+            171,
+            180,
+            191
+          ]
+        },
+        "revised": {
+          "counts": {
+            "timely/timely": 77,
+            "same_timely": 65,
+            "silent/silent": 80,
+            "silent/timely": 3
+          },
+          "changed": [
+            49,
+            50,
+            55,
+            57,
+            63,
+            72,
+            84,
+            108,
+            117,
+            144,
+            162,
+            165,
+            171,
+            180,
+            191
+          ]
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "index": 0,
+      "group": "size-4096",
+      "m": 7,
+      "signs": ".-..-..++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "google-api-client"
+    },
+    {
+      "index": 1,
+      "group": "sham",
+      "m": 24,
+      "signs": ".....+-.................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "websocket-extensions"
+    },
+    {
+      "index": 2,
+      "group": "popular",
+      "m": 7,
+      "signs": "..........-.............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "base64"
+    },
+    {
+      "index": 3,
+      "group": "popular",
+      "m": 4,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "docile"
+    },
+    {
+      "index": 4,
+      "group": "popular",
+      "m": 6,
+      "signs": "...........+..-.........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "actionmailer"
+    },
+    {
+      "index": 5,
+      "group": "popular",
+      "m": 5,
+      "signs": ".-.......-.+........-.-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "nio4r"
+    },
+    {
+      "index": 6,
+      "group": "size-256",
+      "m": 8,
+      "signs": "..-+-+.++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      },
+      "name": "fog-aws"
+    },
+    {
+      "index": 7,
+      "group": "sham",
+      "m": 24,
+      "signs": "++.....-..-+..++.++-+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec-core"
+    },
+    {
+      "index": 8,
+      "group": "popular",
+      "m": 5,
+      "signs": ".....+++++++-+++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      },
+      "name": "unf_ext"
+    },
+    {
+      "index": 9,
+      "group": "size-1024",
+      "m": 10,
+      "signs": ".-........++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "prism"
+    },
+    {
+      "index": 10,
+      "group": "popular",
+      "m": 7,
+      "signs": ".........+..............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "activestorage"
+    },
+    {
+      "index": 11,
+      "group": "popular",
+      "m": 4,
+      "signs": "...++++++++",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      },
+      "name": "rubocop"
+    },
+    {
+      "index": 12,
+      "group": "popular",
+      "m": 6,
+      "signs": ".............+-.........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec-support"
+    },
+    {
+      "index": 13,
+      "group": "popular",
+      "m": 7,
+      "signs": "+++...--+.--.++.+--+.+++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "erubi"
+    },
+    {
+      "index": 14,
+      "group": "popular",
+      "m": 5,
+      "signs": "...............+........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "multipart-post"
+    },
+    {
+      "index": 15,
+      "group": "size-8192",
+      "m": 12,
+      "signs": "............++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      },
+      "name": "selenium-webdriver"
+    },
+    {
+      "index": 16,
+      "group": "popular",
+      "m": 10,
+      "signs": ".............+..........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "http-cookie"
+    },
+    {
+      "index": 17,
+      "group": "size-256",
+      "m": 6,
+      "signs": "......++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "sidekiq"
+    },
+    {
+      "index": 18,
+      "group": "size-8192",
+      "m": 8,
+      "signs": "-----...++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      },
+      "name": "tanuki_emoji"
+    },
+    {
+      "index": 19,
+      "group": "sham",
+      "m": 24,
+      "signs": ".....-....+.........-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "thor"
+    },
+    {
+      "index": 20,
+      "group": "popular",
+      "m": 9,
+      "signs": "...-.+.............-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "websocket-extensions"
+    },
+    {
+      "index": 21,
+      "group": "sham",
+      "m": 24,
+      "signs": "-....++--+-+-.+.--+--+-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "actionpack"
+    },
+    {
+      "index": 22,
+      "group": "popular",
+      "m": 6,
+      "signs": ".++.........-.......-+.+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "bigdecimal"
+    },
+    {
+      "index": 23,
+      "group": "popular",
+      "m": 4,
+      "signs": "-.....---+---......-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rubyzip"
+    },
+    {
+      "index": 24,
+      "group": "sham",
+      "m": 24,
+      "signs": "....-...+.-..+....+....-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "addressable"
+    },
+    {
+      "index": 25,
+      "group": "sham",
+      "m": 24,
+      "signs": "-.....+++...-+.--.+.+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "unicode-display_width"
+    },
+    {
+      "index": 26,
+      "group": "size-256",
+      "m": 7,
+      "signs": ".......++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "capybara"
+    },
+    {
+      "index": 27,
+      "group": "size-512",
+      "m": 8,
+      "signs": ".......++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "aws-sdk-rds"
+    },
+    {
+      "index": 28,
+      "group": "size-256",
+      "m": 8,
+      "signs": "......-.++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      },
+      "name": "aws-sdk-ssm"
+    },
+    {
+      "index": 29,
+      "group": "popular",
+      "m": 12,
+      "signs": ".......+..............++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "aws-partitions"
+    },
+    {
+      "index": 30,
+      "group": "size-256",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "jquery-rails"
+    },
+    {
+      "index": 31,
+      "group": "size-8192",
+      "m": 9,
+      "signs": ".......-.++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "fluent-plugin-geoip-filter"
+    },
+    {
+      "index": 32,
+      "group": "popular",
+      "m": 7,
+      "signs": ".....-+.-..-.....-....+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "dotenv"
+    },
+    {
+      "index": 33,
+      "group": "popular",
+      "m": 11,
+      "signs": "...........+++-+++++++",
+      "times": {
+        "binary": 22,
+        "immediate": 22,
+        "revised": 22
+      },
+      "name": "concurrent-ruby"
+    },
+    {
+      "index": 34,
+      "group": "size-2048",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "undercover"
+    },
+    {
+      "index": 35,
+      "group": "sham",
+      "m": 24,
+      "signs": "..-.....-++.+..--+...--.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "fastlane"
+    },
+    {
+      "index": 36,
+      "group": "sham",
+      "m": 24,
+      "signs": "+...-..+++..-.......+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "datadog_api_client"
+    },
+    {
+      "index": 37,
+      "group": "popular",
+      "m": 11,
+      "signs": "................-.......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "excon"
+    },
+    {
+      "index": 38,
+      "group": "popular",
+      "m": 11,
+      "signs": "..+.......-++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "rubygems-update"
+    },
+    {
+      "index": 39,
+      "group": "popular",
+      "m": 7,
+      "signs": "......+-.+...-.-........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "signet"
+    },
+    {
+      "index": 40,
+      "group": "size-512",
+      "m": 11,
+      "signs": "++-.-......++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "ddtrace"
+    },
+    {
+      "index": 41,
+      "group": "popular",
+      "m": 12,
+      "signs": "-.-....--....-+......-++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec-core"
+    },
+    {
+      "index": 42,
+      "group": "size-4096",
+      "m": 6,
+      "signs": "..+-+-++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "sorbet-static"
+    },
+    {
+      "index": 43,
+      "group": "popular",
+      "m": 12,
+      "signs": ".-.......-.......+-++..+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "mime-types-data"
+    },
+    {
+      "index": 44,
+      "group": "popular",
+      "m": 6,
+      "signs": "+...+......-..+..+...-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "loofah"
+    },
+    {
+      "index": 45,
+      "group": "size-4096",
+      "m": 11,
+      "signs": "...+.-..-.++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "debase-ruby_core_source"
+    },
+    {
+      "index": 46,
+      "group": "popular",
+      "m": 8,
+      "signs": "...........+-+...+......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "regexp_parser"
+    },
+    {
+      "index": 47,
+      "group": "sham",
+      "m": 24,
+      "signs": "...--..++-.+.-.+.+.++.+-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "actioncable"
+    },
+    {
+      "index": 48,
+      "group": "popular",
+      "m": 9,
+      "signs": "...-..+-..-..-........-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "thor"
+    },
+    {
+      "index": 49,
+      "group": "size-256",
+      "m": 10,
+      "signs": "...+++.++.-++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 16,
+        "revised": 16
+      },
+      "name": "sassc"
+    },
+    {
+      "index": 50,
+      "group": "popular",
+      "m": 9,
+      "signs": ".+--...-.+++-+-+++++++.+",
+      "times": {
+        "binary": null,
+        "immediate": 24,
+        "revised": 24
+      },
+      "name": "actionpack"
+    },
+    {
+      "index": 51,
+      "group": "popular",
+      "m": 7,
+      "signs": ".......-..-..--....-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "activejob"
+    },
+    {
+      "index": 52,
+      "group": "size-8192",
+      "m": 4,
+      "signs": ".++-++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      },
+      "name": "twitter_cldr"
+    },
+    {
+      "index": 53,
+      "group": "size-2048",
+      "m": 7,
+      "signs": ".......++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "stripe"
+    },
+    {
+      "index": 54,
+      "group": "size-1024",
+      "m": 6,
+      "signs": "...-..++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "fastlane"
+    },
+    {
+      "index": 55,
+      "group": "size-512",
+      "m": 5,
+      "signs": "+..+.++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 11,
+        "revised": 11
+      },
+      "name": "knapsack"
+    },
+    {
+      "index": 56,
+      "group": "sham",
+      "m": 24,
+      "signs": ".--....-.........-+.-...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "mini_mime"
+    },
+    {
+      "index": 57,
+      "group": "size-4096",
+      "m": 6,
+      "signs": "..+...++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "elasticsearch-rails"
+    },
+    {
+      "index": 58,
+      "group": "popular",
+      "m": 11,
+      "signs": ".......................-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rack-test"
+    },
+    {
+      "index": 59,
+      "group": "popular",
+      "m": 10,
+      "signs": "........++.+...-........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rails-html-sanitizer"
+    },
+    {
+      "index": 60,
+      "group": "popular",
+      "m": 8,
+      "signs": "+..-............-.......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "diff-lcs"
+    },
+    {
+      "index": 61,
+      "group": "size-256",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "graphql"
+    },
+    {
+      "index": 62,
+      "group": "popular",
+      "m": 6,
+      "signs": "........+.........-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "multi_xml"
+    },
+    {
+      "index": 63,
+      "group": "size-2048",
+      "m": 11,
+      "signs": "...+.-+-+..++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "re2"
+    },
+    {
+      "index": 64,
+      "group": "popular",
+      "m": 6,
+      "signs": ".............-....-...+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "sprockets-rails"
+    },
+    {
+      "index": 65,
+      "group": "size-4096",
+      "m": 11,
+      "signs": ".....-.....++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "thruster"
+    },
+    {
+      "index": 66,
+      "group": "sham",
+      "m": 24,
+      "signs": ".+.....-................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "karafka-rdkafka"
+    },
+    {
+      "index": 67,
+      "group": "popular",
+      "m": 11,
+      "signs": "...-..-+....+...........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "ruby-progressbar"
+    },
+    {
+      "index": 68,
+      "group": "size-2048",
+      "m": 4,
+      "signs": "....++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      },
+      "name": "pg"
+    },
+    {
+      "index": 69,
+      "group": "popular",
+      "m": 8,
+      "signs": "..-......+....+........-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "builder"
+    },
+    {
+      "index": 70,
+      "group": "size-1024",
+      "m": 6,
+      "signs": ".....-++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "autoprefixer-rails"
+    },
+    {
+      "index": 71,
+      "group": "sham",
+      "m": 24,
+      "signs": "+............+.........+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rails-dom-testing"
+    },
+    {
+      "index": 72,
+      "group": "popular",
+      "m": 10,
+      "signs": "........+.++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "bundler"
+    },
+    {
+      "index": 73,
+      "group": "size-256",
+      "m": 8,
+      "signs": ".+.-+.+.+-+++++-+++++",
+      "times": {
+        "binary": 21,
+        "immediate": 21,
+        "revised": 21
+      },
+      "name": "aws-sdk-iam"
+    },
+    {
+      "index": 74,
+      "group": "popular",
+      "m": 11,
+      "signs": "....++..............+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "unicode-display_width"
+    },
+    {
+      "index": 75,
+      "group": "size-512",
+      "m": 6,
+      "signs": "..-...++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "ruby_parser"
+    },
+    {
+      "index": 76,
+      "group": "sham",
+      "m": 24,
+      "signs": "....+--+................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "websocket-driver"
+    },
+    {
+      "index": 77,
+      "group": "sham",
+      "m": 24,
+      "signs": "+.........+.+.......+..+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "prometheus-client-mmap"
+    },
+    {
+      "index": 78,
+      "group": "sham",
+      "m": 24,
+      "signs": "-.+----......+..+...+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "less"
+    },
+    {
+      "index": 79,
+      "group": "popular",
+      "m": 10,
+      "signs": "...+..---....++.+-++..+-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "redis"
+    },
+    {
+      "index": 80,
+      "group": "size-256",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "chunky_png"
+    },
+    {
+      "index": 81,
+      "group": "popular",
+      "m": 11,
+      "signs": "...........-............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "connection_pool"
+    },
+    {
+      "index": 82,
+      "group": "size-2048",
+      "m": 7,
+      "signs": ".......++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "sqlite3"
+    },
+    {
+      "index": 83,
+      "group": "popular",
+      "m": 5,
+      "signs": "..+.....................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "jwt"
+    },
+    {
+      "index": 84,
+      "group": "size-512",
+      "m": 11,
+      "signs": "........-+.++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "rouge"
+    },
+    {
+      "index": 85,
+      "group": "sham",
+      "m": 24,
+      "signs": "+...-...........+.+.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "base64"
+    },
+    {
+      "index": 86,
+      "group": "popular",
+      "m": 8,
+      "signs": "+-+..........-.+........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "globalid"
+    },
+    {
+      "index": 87,
+      "group": "popular",
+      "m": 9,
+      "signs": ".....................-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "method_source"
+    },
+    {
+      "index": 88,
+      "group": "popular",
+      "m": 9,
+      "signs": "...-.-..-..+.........+..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "ast"
+    },
+    {
+      "index": 89,
+      "group": "popular",
+      "m": 10,
+      "signs": "..+...-.........+.-..++.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec"
+    },
+    {
+      "index": 90,
+      "group": "size-8192",
+      "m": 10,
+      "signs": ".-+.-.-++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "rdkafka"
+    },
+    {
+      "index": 91,
+      "group": "popular",
+      "m": 6,
+      "signs": "+.....+.....+....-......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rainbow"
+    },
+    {
+      "index": 92,
+      "group": "size-4096",
+      "m": 5,
+      "signs": ".-...++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "commonmarker"
+    },
+    {
+      "index": 93,
+      "group": "sham",
+      "m": 24,
+      "signs": "....+-........+.-.+.+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "elasticsearch-rails"
+    },
+    {
+      "index": 94,
+      "group": "sham",
+      "m": 24,
+      "signs": "+....-.+.+.......+-..-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "ruby-progressbar"
+    },
+    {
+      "index": 95,
+      "group": "popular",
+      "m": 11,
+      "signs": "...+-.....+.............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rexml"
+    },
+    {
+      "index": 96,
+      "group": "size-2048",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "countries"
+    },
+    {
+      "index": 97,
+      "group": "sham",
+      "m": 24,
+      "signs": "+.-.---+-+-----+-++---+-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "marcel"
+    },
+    {
+      "index": 98,
+      "group": "popular",
+      "m": 7,
+      "signs": "..........+.........+++.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "tzinfo"
+    },
+    {
+      "index": 99,
+      "group": "size-1024",
+      "m": 9,
+      "signs": ".....-...++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "aws-sdk-ec2"
+    },
+    {
+      "index": 100,
+      "group": "size-2048",
+      "m": 7,
+      "signs": "....+.-++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 15,
+        "revised": 15
+      },
+      "name": "gpgme"
+    },
+    {
+      "index": 101,
+      "group": "sham",
+      "m": 24,
+      "signs": ".+..-.+.--..............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "concurrent-ruby"
+    },
+    {
+      "index": 102,
+      "group": "popular",
+      "m": 6,
+      "signs": "........-......+-......-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "mime-types"
+    },
+    {
+      "index": 103,
+      "group": "popular",
+      "m": 4,
+      "signs": "........+............-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rubocop-ast"
+    },
+    {
+      "index": 104,
+      "group": "popular",
+      "m": 11,
+      "signs": "..........-....-........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "racc"
+    },
+    {
+      "index": 105,
+      "group": "size-512",
+      "m": 4,
+      "signs": "-...++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      },
+      "name": "rdoc"
+    },
+    {
+      "index": 106,
+      "group": "size-512",
+      "m": 9,
+      "signs": ".......-.++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "newrelic_rpm"
+    },
+    {
+      "index": 107,
+      "group": "popular",
+      "m": 10,
+      "signs": "...-..-...++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "httpclient"
+    },
+    {
+      "index": 108,
+      "group": "popular",
+      "m": 8,
+      "signs": "-++-++---+-+.++++++++",
+      "times": {
+        "binary": 21,
+        "immediate": 20,
+        "revised": 20
+      },
+      "name": "actionview"
+    },
+    {
+      "index": 109,
+      "group": "size-2048",
+      "m": 6,
+      "signs": ".....-++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "pg_query"
+    },
+    {
+      "index": 110,
+      "group": "popular",
+      "m": 4,
+      "signs": "....-.....-+......-..-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec-mocks"
+    },
+    {
+      "index": 111,
+      "group": "popular",
+      "m": 6,
+      "signs": "-..-.-....+...-.....-.-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "aws-sigv4"
+    },
+    {
+      "index": 112,
+      "group": "popular",
+      "m": 5,
+      "signs": ".+-...+....-..-----...+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "pry"
+    },
+    {
+      "index": 113,
+      "group": "sham",
+      "m": 24,
+      "signs": ".......-.-.-...+-+..-+-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "aws-sdk-iam"
+    },
+    {
+      "index": 114,
+      "group": "popular",
+      "m": 7,
+      "signs": ".+.+.........-..-....+..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "mini_mime"
+    },
+    {
+      "index": 115,
+      "group": "size-256",
+      "m": 4,
+      "signs": "...+++++++-+++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "git"
+    },
+    {
+      "index": 116,
+      "group": "sham",
+      "m": 24,
+      "signs": "-........+......-....-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "pg_query"
+    },
+    {
+      "index": 117,
+      "group": "popular",
+      "m": 9,
+      "signs": "........++.+++++++-+-+++",
+      "times": {
+        "binary": null,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "aws-sdk-kms"
+    },
+    {
+      "index": 118,
+      "group": "popular",
+      "m": 5,
+      "signs": "-..-+.....-........+.-..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "netrc"
+    },
+    {
+      "index": 119,
+      "group": "popular",
+      "m": 9,
+      "signs": "-+.....+...+........+...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "domain_name"
+    },
+    {
+      "index": 120,
+      "group": "size-1024",
+      "m": 5,
+      "signs": "...-.++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "prometheus-client-mmap"
+    },
+    {
+      "index": 121,
+      "group": "popular",
+      "m": 5,
+      "signs": "...........-+-.---.++.++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "i18n"
+    },
+    {
+      "index": 122,
+      "group": "popular",
+      "m": 7,
+      "signs": "-.-+-....-...++-+++..-++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "faraday-net_http"
+    },
+    {
+      "index": 123,
+      "group": "size-1024",
+      "m": 4,
+      "signs": ".+-.++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      },
+      "name": "rbs"
+    },
+    {
+      "index": 124,
+      "group": "sham",
+      "m": 24,
+      "signs": ".+.--+...+-........+++-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rails-html-sanitizer"
+    },
+    {
+      "index": 125,
+      "group": "popular",
+      "m": 6,
+      "signs": "..+....--+...-.....++...",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "addressable"
+    },
+    {
+      "index": 126,
+      "group": "popular",
+      "m": 5,
+      "signs": "-..+-++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "activesupport"
+    },
+    {
+      "index": 127,
+      "group": "size-8192",
+      "m": 4,
+      "signs": ".-.++++++++",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      },
+      "name": "ejson"
+    },
+    {
+      "index": 128,
+      "group": "popular",
+      "m": 12,
+      "signs": ".++....-....++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      },
+      "name": "mail"
+    },
+    {
+      "index": 129,
+      "group": "size-8192",
+      "m": 6,
+      "signs": "-+-.-++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "pry-doc"
+    },
+    {
+      "index": 130,
+      "group": "popular",
+      "m": 9,
+      "signs": ".-.......-+............+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "msgpack"
+    },
+    {
+      "index": 131,
+      "group": "popular",
+      "m": 12,
+      "signs": ".+.-....-...............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "websocket-driver"
+    },
+    {
+      "index": 132,
+      "group": "popular",
+      "m": 8,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "tilt"
+    },
+    {
+      "index": 133,
+      "group": "popular",
+      "m": 4,
+      "signs": "..-.....+.-.-..........-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "crass"
+    },
+    {
+      "index": 134,
+      "group": "popular",
+      "m": 10,
+      "signs": "..........+-+..........+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rb-fsevent"
+    },
+    {
+      "index": 135,
+      "group": "size-8192",
+      "m": 11,
+      "signs": "......-....++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "karafka-rdkafka"
+    },
+    {
+      "index": 136,
+      "group": "sham",
+      "m": 24,
+      "signs": "...-........-........-+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "yard"
+    },
+    {
+      "index": 137,
+      "group": "popular",
+      "m": 10,
+      "signs": ".......+...-.........+..",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "multi_json"
+    },
+    {
+      "index": 138,
+      "group": "sham",
+      "m": 24,
+      "signs": ".++----++.+-+-+-.--+-+++",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "sassc"
+    },
+    {
+      "index": 139,
+      "group": "popular",
+      "m": 4,
+      "signs": "...-....................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "coderay"
+    },
+    {
+      "index": 140,
+      "group": "popular",
+      "m": 8,
+      "signs": ".....-..........+.......",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "zeitwerk"
+    },
+    {
+      "index": 141,
+      "group": "popular",
+      "m": 6,
+      "signs": "....+.....-.............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rails-dom-testing"
+    },
+    {
+      "index": 142,
+      "group": "size-4096",
+      "m": 6,
+      "signs": "--....++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "koala"
+    },
+    {
+      "index": 143,
+      "group": "sham",
+      "m": 24,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "i18n"
+    },
+    {
+      "index": 144,
+      "group": "popular",
+      "m": 10,
+      "signs": "..+.......+++++++.+++",
+      "times": {
+        "binary": 21,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "railties"
+    },
+    {
+      "index": 145,
+      "group": "popular",
+      "m": 6,
+      "signs": ".....---...---.........-",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "faraday"
+    },
+    {
+      "index": 146,
+      "group": "popular",
+      "m": 11,
+      "signs": "..-.......-++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "ffi"
+    },
+    {
+      "index": 147,
+      "group": "size-1024",
+      "m": 4,
+      "signs": "....++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 12,
+        "revised": 12
+      },
+      "name": "faker"
+    },
+    {
+      "index": 148,
+      "group": "popular",
+      "m": 5,
+      "signs": "...-.++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "nokogiri"
+    },
+    {
+      "index": 149,
+      "group": "popular",
+      "m": 9,
+      "signs": "...........-..+....-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "public_suffix"
+    },
+    {
+      "index": 150,
+      "group": "popular",
+      "m": 6,
+      "signs": "...................+....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "aws-eventstream"
+    },
+    {
+      "index": 151,
+      "group": "size-512",
+      "m": 5,
+      "signs": ".++.-++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "google-protobuf"
+    },
+    {
+      "index": 152,
+      "group": "size-512",
+      "m": 10,
+      "signs": "...--.....++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "yajl-ruby"
+    },
+    {
+      "index": 153,
+      "group": "popular",
+      "m": 12,
+      "signs": "............++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 20,
+        "revised": 20
+      },
+      "name": "aws-sdk-core"
+    },
+    {
+      "index": 154,
+      "group": "sham",
+      "m": 24,
+      "signs": "...............+....-.+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "bigdecimal"
+    },
+    {
+      "index": 155,
+      "group": "size-2048",
+      "m": 12,
+      "signs": ".....-.....++++++++",
+      "times": {
+        "binary": 19,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "less"
+    },
+    {
+      "index": 156,
+      "group": "popular",
+      "m": 12,
+      "signs": ".........+.........-..+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "parallel"
+    },
+    {
+      "index": 157,
+      "group": "sham",
+      "m": 24,
+      "signs": "+...++.....-+...........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "faraday-net_http"
+    },
+    {
+      "index": 158,
+      "group": "size-512",
+      "m": 10,
+      "signs": ".+....-...++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "yard"
+    },
+    {
+      "index": 159,
+      "group": "popular",
+      "m": 6,
+      "signs": "....+...+-.+..+.........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rack"
+    },
+    {
+      "index": 160,
+      "group": "popular",
+      "m": 5,
+      "signs": "........................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "thread_safe"
+    },
+    {
+      "index": 161,
+      "group": "popular",
+      "m": 8,
+      "signs": "..-.....................",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "minitest"
+    },
+    {
+      "index": 162,
+      "group": "size-2048",
+      "m": 12,
+      "signs": ".......+....++++++++",
+      "times": {
+        "binary": 20,
+        "immediate": 19,
+        "revised": 19
+      },
+      "name": "rswag-ui"
+    },
+    {
+      "index": 163,
+      "group": "size-1024",
+      "m": 8,
+      "signs": "........++++++++",
+      "times": {
+        "binary": 16,
+        "immediate": 16,
+        "revised": 16
+      },
+      "name": "brakeman"
+    },
+    {
+      "index": 164,
+      "group": "popular",
+      "m": 7,
+      "signs": ".+......-.........-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "json"
+    },
+    {
+      "index": 165,
+      "group": "popular",
+      "m": 10,
+      "signs": "-..----+..++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "aws-sdk-s3"
+    },
+    {
+      "index": 166,
+      "group": "sham",
+      "m": 24,
+      "signs": ".++.....-...............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "ddtrace"
+    },
+    {
+      "index": 167,
+      "group": "sham",
+      "m": 24,
+      "signs": ".........+..-.-....+.---",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rubyzip"
+    },
+    {
+      "index": 168,
+      "group": "size-8192",
+      "m": 7,
+      "signs": "..+....++++++++",
+      "times": {
+        "binary": 15,
+        "immediate": 14,
+        "revised": 15
+      },
+      "name": "jenkins_api_client"
+    },
+    {
+      "index": 169,
+      "group": "popular",
+      "m": 10,
+      "signs": "..+.-....-..............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "mini_portile2"
+    },
+    {
+      "index": 170,
+      "group": "popular",
+      "m": 7,
+      "signs": ".........++--.--...-+..+",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rake"
+    },
+    {
+      "index": 171,
+      "group": "size-4096",
+      "m": 4,
+      "signs": "+-+.++++++++",
+      "times": {
+        "binary": 12,
+        "immediate": 11,
+        "revised": 11
+      },
+      "name": "passenger"
+    },
+    {
+      "index": 172,
+      "group": "popular",
+      "m": 5,
+      "signs": ".....-++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "puma"
+    },
+    {
+      "index": 173,
+      "group": "popular",
+      "m": 12,
+      "signs": "+.....+.-+.....-........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rack-protection"
+    },
+    {
+      "index": 174,
+      "group": "popular",
+      "m": 12,
+      "signs": "........++.+............",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "actioncable"
+    },
+    {
+      "index": 175,
+      "group": "size-8192",
+      "m": 5,
+      "signs": ".-...++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "libdatadog"
+    },
+    {
+      "index": 176,
+      "group": "popular",
+      "m": 8,
+      "signs": "..................+...-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "jmespath"
+    },
+    {
+      "index": 177,
+      "group": "popular",
+      "m": 8,
+      "signs": "....+-....-.+.......+.+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "marcel"
+    },
+    {
+      "index": 178,
+      "group": "popular",
+      "m": 7,
+      "signs": "..+.......-........+....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rails"
+    },
+    {
+      "index": 179,
+      "group": "sham",
+      "m": 24,
+      "signs": "..-+---....--++-..-.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "jenkins_api_client"
+    },
+    {
+      "index": 180,
+      "group": "popular",
+      "m": 10,
+      "signs": "++--++.+.-++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "activerecord"
+    },
+    {
+      "index": 181,
+      "group": "size-1024",
+      "m": 10,
+      "signs": "...+-.....++++++++",
+      "times": {
+        "binary": 18,
+        "immediate": 18,
+        "revised": 18
+      },
+      "name": "twilio-ruby"
+    },
+    {
+      "index": 182,
+      "group": "size-4096",
+      "m": 6,
+      "signs": "......++++++++",
+      "times": {
+        "binary": 14,
+        "immediate": 14,
+        "revised": 14
+      },
+      "name": "sass-embedded"
+    },
+    {
+      "index": 183,
+      "group": "popular",
+      "m": 9,
+      "signs": "......-...+.....+--.....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "rspec-expectations"
+    },
+    {
+      "index": 184,
+      "group": "popular",
+      "m": 9,
+      "signs": ".........++++++++",
+      "times": {
+        "binary": 17,
+        "immediate": 17,
+        "revised": 17
+      },
+      "name": "parser"
+    },
+    {
+      "index": 185,
+      "group": "size-4096",
+      "m": 4,
+      "signs": "-+-++++++++",
+      "times": {
+        "binary": 11,
+        "immediate": 11,
+        "revised": 11
+      },
+      "name": "datadog_api_client"
+    },
+    {
+      "index": 186,
+      "group": "popular",
+      "m": 8,
+      "signs": "..+.........+...........",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "activemodel"
+    },
+    {
+      "index": 187,
+      "group": "popular",
+      "m": 6,
+      "signs": "............-.........-.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "googleauth"
+    },
+    {
+      "index": 188,
+      "group": "popular",
+      "m": 6,
+      "signs": "................-.....+.",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "sprockets"
+    },
+    {
+      "index": 189,
+      "group": "size-1024",
+      "m": 5,
+      "signs": ".....++++++++",
+      "times": {
+        "binary": 13,
+        "immediate": 13,
+        "revised": 13
+      },
+      "name": "rugged"
+    },
+    {
+      "index": 190,
+      "group": "sham",
+      "m": 24,
+      "signs": "...................-....",
+      "times": {
+        "binary": null,
+        "immediate": null,
+        "revised": null
+      },
+      "name": "googleauth"
+    },
+    {
+      "index": 191,
+      "group": "popular",
+      "m": 5,
+      "signs": "............+++++++.++.+",
+      "times": {
+        "binary": null,
+        "immediate": 21,
+        "revised": 21
+      },
+      "name": "simplecov"
+    }
+  ]
+}
