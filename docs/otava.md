@@ -1,0 +1,86 @@
+# Does a published performance change detector lead to better fixes?
+
+We specified this additional replay after seeing the historical
+routine studies and the [Chinook experiment](catalog.md). The
+[Sakila study](access-paths.md) is in progress, with the protocol
+and schedule fixed and progress counters visible. We have not run
+the new comparisons on any of these traces. This is a retrospective
+software comparison. Keep all releases, including no alarms and
+early alarms. Do not choose cutoffs after seeing results.
+
+## Detectors
+
+Use [Apache Otava](https://github.com/apache/otava), successor to
+Hunter. Apply the actual change-point function from PyPI 0.8.1,
+published 2026-12-08. It documents the split and merge algorithm of
+[Fleming et al.](https://doi.org/10.1145/3578244.3583719).
+The source of `otava.analysis.compute_change_points` uses a sliding
+window of 50 and a split threshold of 0.01 followed by a significance
+threshold of 0.001 and minimum magnitude zero under its defaults.
+Use those defaults. We have checked the API on a toy step and
+reviewed the source, including the definition of forward change.
+
+At the arrival of each post-reference request, give the routine
+the complete **available prefix** of elapsed time divided by the
+corresponding expected duration. Use the same reference as the
+existing monitor. Count as an alarm when the routine first returns
+an upward change at or after the 16th reference call, i.e. with
+at least 16 points to its left. Time of arrival determines eligibility.
+Do not backdate the alarm or use the returned split as if it were
+known at the time of the change. Run this separately on job latency
+and on the job plus each stage. The latter triggers on any channel.
+For a second, explicit effect-size check also require an upward mean
+change greater than 5% among the returned points. This is a separate
+filter after running the same defaults. Applying a batch tool to
+successive prefixes and combining multiple metrics in this manner
+are our adaptations. This is not a calibrated sequential p-value.
+
+Compare a multivariate Bayesian detector using the hazard and
+run-length test from the [BARO software](https://github.com/phamquiluan/baro/blob/main/baro/anomaly_detection.py).
+Take the per-stage ratios, recompute min-max scaling on each
+available prefix, map constant channels to zero, retain all states,
+and register an alarm when consecutive posterior run-length modes
+differ in absolute value by more than one at the newest observation.
+Use the [existing Student-t update](../kernsight/bayes.py), prior
+mean zero, unit scale, prior strength 1, degrees of freedom d+1 and
+hazard 1/50. This implementation includes the latest posterior and
+excludes an unused array position. It is an adaptation of the
+detector, not an evaluation of the full microservice system.
+
+Keep the original timing monitor and independently calibrated
+combined CUSUM as internal baselines. On Sakila add the aligned
+monitor, which alone at detection sees the query plans. Every
+**ranker** on Sakila can use the plan information recorded through
+its own first alarm. On historical routines, use the original
+two-observation projection for all detectors.
+
+## Same decision and assessment
+
+Use the discovery set excluding the all-reversed triple group,
+and both complete replications. The primary GSO endpoint counts
+positively supported returns under the stage deadlines in each
+336-release group. Also report job-only and control outcomes.
+On Sakila use the 960 unshifted changes as primary and report
+the other three groups separately. For the full comparison use
+exactly the pilot, confirmation, application checks and completely
+separate assessment panels in the respective range studies. No
+retuning, selecting again, or comparison on traces where alternative
+decisions cannot be assessed. In particular, omit Chinook and
+DuckDB from this replay because only episodes with a timely original
+alarm have the dense decision measurements. Report paired counts of
+differences for the same downstream endpoint and state the cost
+of evaluating the prefix-based detector. A change from the selected
+software snapshot is not necessarily actionable, even when detected
+correctly. All summaries condition on the original panel design.
+
+## Software
+
+Use an isolated CPython 3.12.14 environment for just the detection
+module, with NumPy 2.2.6 and SciPy 1.16.3, single-threaded. Pin the
+official Python wheel (SHA256
+`605b4d1762f17290863ad7ba9cb79a7e6c980fe2c0d30437b7cec8eb0ea30460`).
+No application server, notification or cloud database client is
+required by the detection module. Archive the prefix decisions and
+the identity of the exact arrays sent to the routine. Check all
+downstream interventions independently using the archived arrays,
+and rerun the official detector for source verification.
