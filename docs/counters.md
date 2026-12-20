@@ -280,3 +280,31 @@ counter questions. Report the following even if no gains occur.
    counters read and arithmetic time separately. The narrow real
    studies are not evidence of scalability. This experiment makes
    no timing or alarm claim outside the previously approved rules.
+
+### Constructed width check
+
+Use $d=16,64,256,1024$ with equally many deadlines in X and Y.
+Take $(n,h=m)$ equal to (13,10), (26,19) and (52,36).
+Use the lower-bound construction above, now repeating the X
+patterns to fill half the stages and assigning Y to the t
+colors cyclically. Compare the passing case with changing the
+last Y to the first X row. The rank is t. There are no job
+misses. This design has many repeated column patterns. The
+basis implementation still requests all its basis products
+but performs the arithmetic only on distinct profiles.
+At the same dimensions add less regular columns. Keep the
+first t independent X directions, then use random nonempty
+subsets of these rows. For each Y choose exactly m−1 failures
+disjoint from the t rows or, for the last failing Y, replace
+one by the first X row. Use seed 818074. Give both procedures
+the same in-memory union-count function, using a bitset per
+stage. This is a query-interface comparison. A client with the
+bitsets themselves could work on them directly.
+
+Check the exact minimum each time, not just a Boolean. Compare
+counter calls and thread CPU time on one logical CPU, excluding
+construction. Take one untimed verification then five timed
+repetitions in alternating order. Use medians, reporting the
+assumed incremental cost per pair query that would balance a
+slower procedure with fewer requests. This last linear cost
+model excludes concurrency and batching.
