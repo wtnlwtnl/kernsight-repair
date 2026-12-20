@@ -208,6 +208,12 @@ def choose(
     job=False,
 ) -> Choice | None:
     """No confirmation or assessment input. For job-only pilots use J=0 only."""
+    rank = tuple(rank)
+    return _nominate(rows, target, rank, forecast(rows, rank, mode), job)
+
+
+def _nominate(rows, target, rank, predictions, job):
+    """Shared ordering and vetoes for the two validated pilot designs."""
     if (
         not isinstance(target, minimal.Target)
         or target.percent != 20
@@ -215,8 +221,6 @@ def choose(
         or type(job) is not bool
     ):
         raise ValueError("Expected the stage-aware 20 percent target")
-    rank = tuple(rank)
-    predictions = forecast(rows, rank, mode)
     if not predictions:
         return None
     width = len(target.limits)

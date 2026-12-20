@@ -46,6 +46,11 @@ def roster(root):
             if c.group == ("primary" if name == "engine" else "standard"):
                 yield name, c
     yield from q.native(root, lambda name, c: (name, c))
+    yield from database_cases(root)
+    yield from calibration_cases(root)
+
+
+def database_cases(root):
     for s, _, guard, (alarm, _, rows, held) in catalog_trial.stream(root / "catalog"):
         if s["sham"]:
             continue
@@ -59,6 +64,9 @@ def roster(root):
         active = t is not None and t >= s["change"]
         rank = chart.propose(t, s["edit"]).orders["plan"][:4] if active else ()
         yield "paths", ps.Case(s, "paths", active, chart.limits, rank, rows, guard, held)
+
+
+def calibration_cases(root):
     path = root / "balance-sql"
     with gzip.open(path / "audit.jsonl.gz", "rt") as f:
         for item, audit in zip(sql.trial.stream(path), map(json.loads, f), strict=True):
