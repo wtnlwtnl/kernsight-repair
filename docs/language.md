@@ -1,0 +1,141 @@
+# Reducing two upstream CPython repairs
+
+## Selection, known information and scope
+
+We read the [Scalpel analysis workbook](scalpel.md) and inspected
+both CPython cases marked “Roll back code”. Both have specific
+upstream fixes. Use both. We know the issue threads, the fixes, a
+small arithmetic timing example and the historical direction of the
+tarfile regression. The reports concern different runtimes and input
+conditions. We have inspected version metadata and source distribution
+sizes on PyPI. We have not built or benchmarked these repairs.
+No case represents a prospective discovery.
+
+The timing task fixes a patch and asks how far it needs to extend.
+Count function and file changes separately. Keep setup, archive
+creation, sandbox startup and rebuilding out of the internal times.
+Keep them in process costs. Use a private Linux process and one CPU,
+no network and no system Python modifications. Record failures rather
+than switching to another case. The upstream tests are extra behavior
+checks. Timing alone cannot establish compatibility or full functional
+equivalence.
+
+## ctypes, a single changed line
+
+[Issue 92356](https://github.com/python/cpython/issues/92356)
+reports a relatively small increase in function-call overhead.
+[PR 92357](https://github.com/python/cpython/pull/92357) restores a
+flag after initializing a type table. The patch does not restore
+the entire old version of that file.
+
+Use CPython source builds at the last commit before the function
+change (2a6ece57), the change (38f331d4), the parent of the fix
+(301351c6), and the fix (adcb6a60). Also apply just the code of
+the one-line fix to 38f331d4. No PGO. Use one common compiler
+and C library. The first two define the primary transition,
+with the one-line edit as the only candidate. Measure the actual
+parent of the fix and fix separately at assessment. Record any
+compatibility limitations. The issue's release comparison used
+different versions and compiler settings.
+
+Following the [reporter's example](https://gist.github.com/mdboom/8f84bde1e0e5299c375c68fc845b074d),
+build a private function returning its integer argument plus one.
+Run one million calls taking 1 to 2 first through an ordinary
+CDLL binding with no argtypes and separately through a binding
+with declared integer argtypes and restype. Randomize which
+is first. Bind outside the timer. Check calls before and after
+and a small separate set of negative, zero and positive arguments.
+Run test_ctypes in the upstream test harness on all versions and
+record actual counts and any changed failures.
+
+## tarfile, two different buffering paths
+
+[Issue 78191](https://github.com/python/cpython/issues/78191)
+describes ordinary sequential reads of large members from a gzip
+tar stream. The introducing change b506dc32 was a 2007 string
+transition. Its parent cannot be substituted in a 2018 runtime.
+Use the parent (97ae32c9) and [upstream fix](https://github.com/python/cpython/pull/8020)
+(12a08c47), which differ in one library file and a release note.
+Use one common interpreter from this source line and verify its
+module origin. Treat a switch **from fixed to parent** as a
+controlled reintroduction. Do not describe the alarm as an
+observation from the original rollout.
+
+Take the changed methods of _Stream in source order. A corrects
+the separator on a no-size read. B collects decompressed chunks
+in _read. C collects raw chunks in the lower-level reader.
+Each edit replaces just that complete method. ABC must equal the
+upstream module, the empty mask its exact parent. Do not discard
+an edit because it may be inactive. Run the historical test_tarfile
+suite separately on all eight. Test the same public stream operation
+as in the report, reading a member through extractfile().read().
+No archive member is extracted to disk or executed. Read ordinary,
+bounded source distributions only.
+
+### A fixed input panel
+
+Use the seven packages listed in the taxonomy of
+[Yang et al., FSE 2025](https://doi.org/10.1145/3729374).
+Their [archive](https://doi.org/10.5281/zenodo.15249073) supplies
+the project list, not timings or software defects for this trial.
+For each, take its most recently uploaded non-yanked tar.gz source
+distribution with a three-integer version before 30 June 2018
+(the issue date), and before 1 December 2026. There are 14 files
+between 0.12 and 35.6 MiB. This need not be the most recent
+version available as a wheel or zip archive. Keep all 14 as
+denominator and identify the repeated code base.
+
+1. **Package inspection.** Read all regular files of the actual
+   distribution. For each request run the compressed and raw forms
+   of the same tar stream as two stages, in random order.
+   The second stage uses an already inflated byte buffer.
+   These are two transport paths for an identical package.
+   The job sums their costs. Neither the dual transport nor any
+   requirement on it comes from the upstream reporters.
+2. **Artifact transfer.** As a separate analysis, take every
+   distribution of at most 16 MiB. Put the whole, unchanged
+   distribution into a standard one-member tar for transport.
+   Use its raw and gzip streams as above. This represents a
+   different operation, reading a previously packed artifact as a
+   unit. The 16 MiB single-member cap is for machine cost.
+   It excludes four files based only on known archive sizes.
+   Include a sensitivity reading the same member in 64 KiB
+   chunks, with no change to the original data or patch.
+3. At all bindings compare ordered file names, lengths and full
+   content digests to an independent current-runtime reading.
+   Do not use recorded failures as evidence of slow timing. Keep
+   inputs and user buffers unchanged. Reject oversized or invalid
+   entries and report them explicitly. Limit inflated tar size to
+   300 MiB and any individual file to 16 MiB.
+
+## Schedule and outcomes
+
+Use separate deterministic streams from seed 802092357 for job,
+stage and binding order. For each job do a separate warm call on
+each binding, excluding its time. Each counted execution visits one
+binding on both stages, using fresh input state. Use 23 reference
+requests then 12 installed requests, plus 12 reference controls
+using the same first 23. Use the first two-high alarm on any
+channel. Calibrate with 16 reference requests. Require a strict
+20% saving and 1.5 times reference ceilings. Keep the two observed
+stages, their total and all four subsets. Use the same
+[component rule](../kernsight/component_rules.py) and the same
+nominal budgets as [DBRegress](dbregress.md), including the 80-call
+cap and separate valid miss votes. Nominate by edit count then
+source order. Do not exploit the known roles of the methods.
+Use three pilot, 26 confirmation and 20 new assessment requests,
+with all alternatives measured for diagnostics. For a given
+action use only its prespecified prefix. Censor process failures.
+Use a 120-second timeout for one execution, excluding compilation
+and the separate upstream tests. Keep the first timeout and stop
+calling that binding for that job.
+
+Report both CPython issues separately. Report all-stage, complete
+and fixed decisions, the number supported with a strict subset
+of the actual runtime edits, and which assignments vary with
+the deadlines. Keep rejected cases. Compare the published patch
+on both stages with dropping each part. Distinguish the cost of
+the operation from the number of complete patches. Do not add
+these controlled workloads to the number of independently
+reported regressions or use population error claims on repeated
+runs of one file.
