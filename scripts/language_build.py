@@ -164,7 +164,7 @@ def probe(tree, role):
     modules = (
         ("ctypes", "_ctypes", "_ctypes_test", "_testcapi", "hashlib", "zlib", "_bz2", "_lzma")
         if role != "tarnew"
-        else ("tarfile", "bz2", "lzma", "hashlib", "zlib", "_testcapi")
+        else ("tarfile", "bz2", "lzma", "hashlib", "zlib", "_testcapi", "math", "_asyncio")
     )
     program = (
         "import json,sys," + ",".join(modules) + "\n"
@@ -234,6 +234,14 @@ def entry(folder, sdk, cache, specs, role, machine):
         tree = Path(temp).resolve() / "build"
         tree.mkdir()
         data.cpython(folder, revision, tree)
+        if role == "tarnew":
+            # Modern libc declares sinpi in math.h. Rename the private
+            # helper in this 2018 interpreter, common to all eight masks.
+            unit = tree / "Modules" / "mathmodule.c"
+            old = unit.read_bytes()
+            if old.count(b"sinpi(") != 4 or old.count(b"sinpi") != 4:
+                raise ValueError("Changed math helper")
+            unit.write_bytes(old.replace(b"sinpi(", b"ks_local_sinpi("))
         if role == "repair":
             src = tree / data.CTR
             src.write_bytes(data.repair(src.read_bytes()))

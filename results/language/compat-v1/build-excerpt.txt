@@ -1,0 +1,12 @@
+/build/Modules/mathmodule.c:80:1: error: static declaration of ‘sinpi’ follows non-static declaration
+   80 | sinpi(double x)
+      | ^~~~~
+In file included from /usr/include/features.h:523,
+                 from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/limits.h:26,
+                 from /usr/lib/gcc/x86_64-linux-gnu/14/include/limits.h:210,
+                 from /usr/lib/gcc/x86_64-linux-gnu/14/include/syslimits.h:7,
+*** WARNING: renaming "_asyncio" since importing it failed: No module named 'math'
+Failed to build these modules:
+math
+

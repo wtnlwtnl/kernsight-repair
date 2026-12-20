@@ -239,3 +239,22 @@ No tests are included in timing scores.
 taskset -c 0 python scripts/language_tests.py
 ~~~
 
+### Interpreter compatibility log
+
+At commit e1781cd all six builds exited successfully and loaded
+the benchmark modules. The original `test_tarfile` runner failed
+to start for every mask. The 2018 runtime had no math module.
+The compiler reported a private `sinpi` conflicting with today's
+C library in Modules/mathmodule.c. CPython's build classifies that
+extension as optional, and then dropped _asyncio too. The original
+[build manifest, logs and verdicts](../results/language/compat-v1/)
+are retained. No timings had been collected.
+
+Rebuild all six interpreters. For the 2018 build only, require
+exactly four occurrences of `sinpi(` and rename this file-local
+helper and its three calls to `ks_local_sinpi(`. Require both
+math and _asyncio to load from that build in addition to the
+original checks. All eight variants use this one interpreter.
+This is a host compatibility edit outside the measured module.
+Keep the library hashes, test suites, comparison and speed
+requirements unchanged. Re-run both full suite panels.

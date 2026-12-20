@@ -250,4 +250,3 @@ Keep the source, environment and affinity fixed for a trial
 resumed with `--resume`. To check the archived source identities
 without restarting the study, use the same setup and
 `python scripts/fedora_trial.py --out results/fedora --verify-source`.
-
