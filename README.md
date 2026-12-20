@@ -4,6 +4,17 @@
 
 [英文论文](paper/main.pdf) · [补充材料](paper/supplement.pdf) · [可编辑 LaTeX 包](paper/editable.zip) · [主文图册与 CSV](paper/figures.zip) · [研究定位与投稿要求](docs/positioning.md) · [离线复核包](paper/recount.zip) · [中文交互例子](paper/deadlines.html) · [实机小实验](docs/lab.md)
 
+## 在自己的电脑上试一次
+
+下载[标准库实验包](examples/kernsight-lab.zip)，在下载目录里用 Python 3.10 或更新版本直接执行。无需解压或安装依赖。前两条对同一份记录提问，第三条真正创建临时数据库、监控、定位、试装索引和复查结果。第四条检查新记录，计时可能因机器而异。见[运行说明](examples/lab/README.md)。
+
+~~~sh
+python -I -S kernsight-lab.zip sample --protect none
+python -I -S kernsight-lab.zip sample --protect returns --explain
+python -I -S kernsight-lab.zip lab --prune --protect returns --save local.json
+python -I -S kernsight-lab.zip receipt local.json --protect all
+~~~
+
 ## 按图查数
 
 下载[图册包](paper/figures.zip)，完整解压后打开 `index.html`，不需要联网。图 4 有一个滑块，能按 0.01 个百分点查看要求范围变化时，三种策略各自保住多少答案。表 I 中不同任务覆盖的阶段数不同。包内有每幅图的 PDF 和 SVG、15 份 CSV、原始计时或汇总数据，以及[独立重画方法](paper/figures.md)。
