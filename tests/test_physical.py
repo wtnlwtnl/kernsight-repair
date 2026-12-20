@@ -123,3 +123,55 @@ def test_real_schedule(trial):
         == trial.priorities(s["index"], "confirmation", 13)[:2]
         for s in rows
     )
+
+
+def test_audit_every_physical_policy(trial, spec):
+    analysis = import_module("physical_study")
+    win = analysis.audit(trial.collect(spec, Program()))
+    lost = analysis.audit(trial.collect(spec, Program(wrong_test=True)))
+    rejected = analysis.audit(trial.collect(spec, Program(unchanged=True)))
+    no_pick = analysis.audit(trial.collect(spec, Program(no_choice=True)))
+    guarded = analysis.audit(trial.collect(spec, Program(wrong_guard=2)))
+    assert not guarded["rule"]["complete"]
+    rows = [win, lost, rejected, no_pick, guarded]
+    total = analysis.total(rows, "rule")
+    assert total["calls"] == 3 * 73 + 21
+    assert total["complete"] == 2 and total["support"] == 1
+    assert total["nominees_lost"] == 1
+    c = analysis.comparison(rows, "fixed")
+    assert c["left_only"] == 1 and c["right_only"] == 0 and c["neither"] == 4
+    assert analysis.comparison(rows, "repeat")["same"] == 3
+    assert analysis.paired_test(14, 0)["two_sided"] == 2 / 2**14
+    row = trial.collect(spec, Program())
+    row["decision"]["reports"]["rule"]["level"] = 0
+    with pytest.raises(ValueError, match="larger assertion"):
+        analysis.audit(row)
+
+
+def test_adversarial_unobserved_counts(trial, spec):
+    analysis = import_module("physical_study")
+    row = trial.collect(spec, Program())
+    subset = [b for p, b in row["log"] if p == "fixed"]
+    limits = row["decision"]["limits"]
+    guards = dict.fromkeys(range(8), True)
+    analysis.bounds("fixed", subset, [3] * 8, limits, guards, 0)
+    with pytest.raises(ValueError, match="missing"):
+        analysis.bounds("fixed", subset, [3] * 8, limits, guards, 1)
+    with pytest.raises(ValueError, match="missing"):
+        analysis.bounds("fixed", subset[:-1], [3] * 8, limits, guards, 0)
+    with pytest.raises(ValueError, match="larger"):
+        analysis.bounds("fixed", subset[:-1], [3] * 8, limits, guards, -1)
+
+
+def test_pairing_counts(trial):
+    analysis = import_module("physical_study")
+    assert analysis.difference([False, True], [True, False]) == {
+        "both": 0,
+        "neither": 0,
+        "left_only": 1,
+        "right_only": 1,
+    }
+    with pytest.raises(ValueError):
+        analysis.difference([], [False])
+    with pytest.raises(ValueError):
+        analysis.summarize([], {})
