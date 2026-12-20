@@ -28,3 +28,28 @@ schema validity. Keep the prespecified four source comparisons in the
 main protocol. No adjudicated label set is available. Shared design
 and parser ancestry can preserve errors, and neither implementation
 infers user intent, actual execution or behavioral equivalence.
+
+## Reproduce
+
+From the repository root after [extracting the first study](workflow-history.md),
+with Go 1.25.7 and the Python research environment, run
+
+~~~sh
+mkdir -p runs
+(cd checks/workflows && go mod verify && go test . && go vet . && go build -trimpath -o ../../runs/workflowcheck .)
+GOMAXPROCS=1 python scripts/workflow_validation.py --data data/workflows \
+    --checker runs/workflowcheck --history runs/workflow-history
+~~~
+
+Use `--verify --out results/workflow-validation` to compare the new parse
+against the archived one. To check just the comparison offline, without
+loading either workflow archive or installing Go, run
+
+~~~sh
+python scripts/workflow_validation.py --out results/workflow-validation --verify
+~~~
+
+A matching per-project count is weaker than equality of the underlying set.
+Positive records include both the full link identifier and the job digest.
+Only those positives can be matched one by one. The data and projections
+use the [same attribution](../results/workflow-history/NOTICE.md).
