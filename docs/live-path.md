@@ -65,3 +65,54 @@ earlier trials to certify this one.
 4. Treat a follow-up on new unmodified project modules as a separate
    transfer experiment. Do not select a layout or adjust the saving
    requirement after inspecting the new results.
+
+## Results after the freeze
+
+The [full record](../results/live) includes 36 behavioral sessions
+and 627 launches for measurement. P, V and PV retained all 393 stable
+passes and met the stricter lifetime, order and file change tests in
+both processes. LK lost the parent-link case twice. It also confused
+two paths to the same inode. On these tests P and V close those
+specific gaps. They have no guarantee for an untested plugin, another
+operating system or a path modified during a lookup.
+
+All three alarms came at index 22 after replacement at 21. **No
+decision survived.** The table gives the median summed collection
+and test-loop time in ms over 20 fresh invocations. Calls used for
+the decision exclude monitoring, unused arms and external assessment.
+
+|Layout|Nominee and outcome|Calls|Installed|P|V|PV|LK|
+|---|---|---:|---:|---:|---:|---:|---:|
+|Nested|No nomination|12|1110|644|964|440|491|
+|Empty|P, rejected|44|1147|603|1123|556|557|
+|Spread|P, rejected|44|1815|1084|1538|843|804|
+
+On nested, PV met the sum condition in two of three pilot
+invocations but met both stage deadlines (51.0 and 438.9 ms)
+on only one. In the unused confirmation measurements it received
+4/16 votes. In the assessment it received 12/20 with both
+deadlines. A researcher choosing an edit on those results would
+report a success, even though the actual procedure gave no advice.
+On empty, P received 6/16 votes and only 2/20 in assessment. On
+spread it received 4/16 and 0/20. PV met the job condition in
+14/20 on spread, including the collection deadline, but only 4/20
+when the test-loop limit was also active. Near the threshold a
+favorable median gives an incomplete picture of the decision.
+
+These are the same three layouts used to develop the edits. The
+[package transfer](fedora.md) uses different projects. Its selection
+and checks were fixed separately.
+
+## Reproduce
+
+Use the setup for [the first study](path-cache.md) and keep both
+earlier archives. The second command and tests need no third-party
+project execution. Use separate output directories for new trials.
+
+~~~sh
+python scripts/live_trial.py --out results/live --verify-source
+python scripts/live_study.py --out results/live --refresh results/refresh --verify
+python -m pytest tests/test_live_path.py
+taskset -c 0 python scripts/live_trial.py --out runs/live
+python scripts/live_study.py --out runs/live --refresh results/refresh
+~~~
