@@ -347,6 +347,7 @@ def main():
         ("window_study", "--root", root, "--source", "mixed", "--verify"),
         ("window_study", "--root", root, "--source", "catalog", "--verify"),
         ("catalog_study", "--out", root / "catalog", "--verify"),
+        ("operation_study", "--out", root / "operations", "--verify"),
         ("duck_study", "--out", root / "duck", "--verify"),
         ("grouping_study", "--out", root / "grouping", "--catalog", root / "catalog", "--verify"),
         ("context_study", "--out", root / "context", "--catalog", root / "catalog", "--verify"),
