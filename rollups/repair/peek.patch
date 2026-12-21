@@ -1,0 +1,136 @@
+--- a/compiler/rustc_parse/src/parser/mod.rs
++++ b/compiler/rustc_parse/src/parser/mod.rs
+@@ -1671,23 +1671,22 @@
+         })
+     }
+ 
+-    /// Checks for `::` or, potentially, `:::` and then look ahead after it.
+-    fn check_path_sep_and_look_ahead(&mut self, looker: impl Fn(&Token) -> bool) -> bool {
+-        if self.check(exp!(PathSep)) {
+-            if self.may_recover() && self.look_ahead(1, |t| t.kind == token::Colon) {
+-                debug_assert!(!self.look_ahead(1, &looker), "Looker must not match on colon");
+-                self.look_ahead(2, looker)
+-            } else {
+-                self.look_ahead(1, looker)
+-            }
++    /// Look past a path separator without advancing the token cursor.
++    /// Recovery treats a third colon as part of the separator.
++    fn token_after_path_sep(&mut self) -> Option<TokenKind> {
++        if !self.check(exp!(PathSep)) {
++            return None;
++        }
++        let next = self.look_ahead(1, |t| t.kind);
++        if self.may_recover() && next == token::Colon {
++            Some(self.look_ahead(2, |t| t.kind))
+         } else {
+-            false
+-        }
+-    }
+-
+-    /// `::{` or `::*`
++            Some(next)
++        }
++    }
++
+     fn is_import_coupler(&mut self) -> bool {
+-        self.check_path_sep_and_look_ahead(|t| matches!(t.kind, token::OpenBrace | token::Star))
++        matches!(self.token_after_path_sep(), Some(token::OpenBrace | token::Star))
+     }
+ 
+     // Debug view of the parser's token stream, up to `{lookahead}` tokens.
+--- a/compiler/rustc_parse/src/parser/path.rs
++++ b/compiler/rustc_parse/src/parser/path.rs
+@@ -236,7 +236,8 @@
+         path_span: &mut Option<Span>,
+     ) -> PResult<'a, ()> {
+         loop {
+-            let segment = self.parse_path_segment_with_path_span(style, ty_generics, path_span)?;
++            let (segment, coupler) =
++                self.parse_path_segment_with_path_span(style, ty_generics, path_span)?;
+             if style.has_generic_ambiguity() {
+                 // In order to check for trailing angle brackets, we must have finished
+                 // recursing (`parse_path_segment` can indirectly call this function),
+@@ -258,7 +259,9 @@
+             }
+             segments.push(segment);
+ 
+-            if self.is_import_coupler() || !self.eat_path_sep() {
++            // A segment without arguments leaves the cursor at its separator.
++            // Otherwise any previous lookahead is stale, including after recovery.
++            if coupler.unwrap_or_else(|| self.is_import_coupler()) || !self.eat_path_sep() {
+                 // IMPORTANT: We can *only ever* treat single colons as typo'ed double colons in
+                 // expression contexts (!) since only there paths cannot possibly be followed by
+                 // a colon and still form a syntactically valid construct. In pattern contexts,
+@@ -308,6 +311,7 @@
+         ty_generics: Option<&Generics>,
+     ) -> PResult<'a, PathSegment> {
+         self.parse_path_segment_with_path_span(style, ty_generics, &mut None)
++            .map(|(segment, _)| segment)
+     }
+ 
+     fn parse_path_segment_with_path_span(
+@@ -315,16 +319,16 @@
+         style: PathStyle,
+         ty_generics: Option<&Generics>,
+         path_span: &mut Option<Span>,
+-    ) -> PResult<'a, PathSegment> {
++    ) -> PResult<'a, (PathSegment, Option<bool>)> {
+         let ident = self.parse_path_segment_ident()?;
+         chain_span(path_span, self.prev_token.span);
+-        let is_args_start = |token: &Token| {
+-            matches!(token.kind, token::Lt | token::Shl | token::OpenParen | token::LArrow)
++        let is_args_start = |kind: TokenKind| {
++            matches!(kind, token::Lt | token::Shl | token::OpenParen | token::LArrow)
+         };
+         let check_args_start = |this: &mut Self| {
+             this.expected_token_types.insert(TokenType::Lt);
+             this.expected_token_types.insert(TokenType::OpenParen);
+-            is_args_start(&this.token)
++            is_args_start(this.token.kind)
+         };
+ 
+         // A lifetime followed by `>` or `,` can never start a valid expression, so `<` here
+@@ -337,11 +341,15 @@
+                 && this.look_ahead(2, |t| matches!(t.kind, token::Gt | token::Comma))
+         };
+ 
++        let direct = style == PathStyle::Type && check_args_start(self);
++        let after = if !direct && style != PathStyle::Mod {
++            self.token_after_path_sep()
++        } else {
++            None
++        };
++        let disambiguated = after.is_some_and(is_args_start);
+         Ok(
+-            if style == PathStyle::Type && check_args_start(self)
+-                || style != PathStyle::Mod && self.check_path_sep_and_look_ahead(is_args_start)
+-                || is_missing_turbofish_for_lifetime(self)
+-            {
++            if direct || disambiguated || is_missing_turbofish_for_lifetime(self) {
+                 // We use `style == PathStyle::Expr` to check if this is in a recursion or not. If
+                 // it isn't, then we reset the unmatched angle bracket count as we're about to start
+                 // parsing a new path.
+@@ -349,8 +357,7 @@
+                     self.unmatched_angle_bracket_count = 0;
+                 }
+ 
+-                let missing_turbofish =
+-                    style == PathStyle::Expr && !self.check_path_sep_and_look_ahead(is_args_start);
++                let missing_turbofish = style == PathStyle::Expr && !disambiguated;
+ 
+                 // Generic arguments are found - `<`, `(`, `::<` or `::(`.
+                 // First, eat `::` if it exists.
+@@ -502,10 +509,10 @@
+                     _ => chain_span(path_span, args.span()),
+                 }
+ 
+-                PathSegment { ident, args: Some(args), id: ast::DUMMY_NODE_ID }
++                (PathSegment { ident, args: Some(args), id: ast::DUMMY_NODE_ID }, None)
+             } else {
+-                // Generic arguments are not found.
+-                PathSegment::from_ident(ident)
++                let coupler = after.map(|kind| matches!(kind, token::OpenBrace | token::Star));
++                (PathSegment::from_ident(ident), coupler)
+             },
+         )
+     }
