@@ -175,6 +175,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/factorial_results.py")
         call("src/repair_results.py")
         call("src/peek_results.py")
+        call("src/syntax_results.py")
         call("src/liveness_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)

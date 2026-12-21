@@ -33,3 +33,38 @@ performance target changes.
 
 This is a finite regression check of a few localized edits, with no
 claim to cover all grammar rules or macro hygiene.
+
+## Repeating and interpreting the check
+
+See [the finite input generator](../src/syntax_inputs.py) and
+[the runner](syntax.py). There are 864 unexpanded syntax inputs and
+128 expansion checks (116 distinct source files). The macro product
+has duplicates when fewer than two tokens are supplied by the caller.
+The unexpanded set contains 144 token-tree cases. Acceptance by this
+invocation says nothing about expanding the macro.
+
+We started this check after starting the six-build process. Each call
+used the frozen toolchain for the corresponding version during
+profiling, on another CPU. The analysis compares the binaries and the
+generated source digests before evaluating the recorded differences.
+No timing result is taken from this generator. To collect it as part of
+a new six-version rebuild, supply `--syntax "$temp/syntax"` to
+`repair/rebuild.py`. It runs on the same snapshot after profiling that
+version. Do not use this option with `--extension`. Alternatively, for
+any one of the frozen snapshots, use the environment described in the
+[reproduction guide](../REPRODUCE.md) and run
+
+```sh
+python repair/syntax.py "$lab" "$temp/syntax" whole --compiler "$path_to_whole_snapshot"
+```
+
+The remaining labels are `removed`, `inline`, `ordered`, `peek` and
+`both`. To check all six together, use
+
+```sh
+python -S src/syntax_results.py --probes "$temp/syntax" --observed "$temp/observations" --output "$temp/tables"
+```
+
+A difference in a diagnostic, even if the error status is unchanged,
+is a change in behavior. We preserve both sets of primary locations for
+macro cases. Hash equality is checked on the complete output bytes.

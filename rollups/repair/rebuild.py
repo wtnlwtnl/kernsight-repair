@@ -17,6 +17,7 @@ from rerun import stamp
 from runner import BUNDLE as SUITE_URL
 from runner import SUITE_DIGEST, resource
 from suite import BASES, LOCK, ORDER, libraries, material, patched
+from syntax import save as save_syntax
 from trees import build, fingerprint, inputs_tree, prepare_reference, select, setup
 
 from records import check
@@ -58,7 +59,7 @@ def verify(result, label, manifest):
     check(len(more["link"]) == 6 and len(more["metadata"]) == 18, "transfer coverage")
 
 
-def profile(lab, output, spec, raw, label, info, core, lint):
+def profile(lab, output, spec, raw, label, info, core, lint, syntax):
     target = output / (label + ".json")
     if target.exists():
         # In case the additional diagnostics were interrupted, resume only
@@ -72,10 +73,21 @@ def profile(lab, output, spec, raw, label, info, core, lint):
         target = lint / (label + ".json")
         data = spot.read(target) if target.exists() else spot.collect(lab, lint, label)
         check(data["binaries"] == record["binaries"], "mismatched secondary compiler")
+    if syntax is not None:
+        target = syntax / (label + ".json")
+        data = (
+            spot.read(target)
+            if target.exists()
+            else save_syntax(lab, lab / "repair-frozen", syntax, label)
+        )
+        check(
+            data["label"] == label and data["binaries"] == record["binaries"],
+            "mismatched parser compiler",
+        )
     return record
 
 
-def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=False):
+def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=False, syntax=None):
     check(lab != output and lab not in output.parents, "separate build and output directories")
     setup(lab)
     if not (lab / "reference.json").exists():
@@ -87,6 +99,11 @@ def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=Fals
     if lint is not None:
         check(lint != output and lint != lab and lab not in lint.parents, "separate lint output")
         check(spot.lock(lab) == spot.read(spot.LOCK), "liveness manifest")
+    if syntax is not None:
+        check(
+            not extension and syntax not in (lab, output, lint) and lab not in syntax.parents,
+            "separate parser outputs for six builds",
+        )
     if extension:
         check(lint is not None, "provide --liveness for follow-up builds")
         spec["builds"] = spot.read(spot.LOCK)["builds"]
@@ -105,11 +122,15 @@ def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=Fals
             if file.is_file():
                 prior = spot.read(file)
                 verify(prior, label, spec)
-                if not extra:
-                    continue
-                tests = extra / (label + ".json")
-                if tests.exists():
-                    check(spot.read(tests)["binaries"] == prior["binaries"], "prior compiler")
+                complete = True
+                for directory in (extra, syntax):
+                    if directory is not None:
+                        tests = directory / (label + ".json")
+                        if tests.exists():
+                            check(spot.read(tests)["binaries"] == prior["binaries"], "prior compiler")
+                        else:
+                            complete = False
+                if complete:
                     continue
             print(stamp(), "build", label, flush=True)
             os.sched_setaffinity(0, compile_cores)
@@ -127,7 +148,9 @@ def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=Fals
                 active.close()
             frozen = active.enter_context(workspace(lab / "repair-frozen"))
             install(lab / "source/build" / TARGET / "stage1", frozen)
-            pending = pool.submit(profile, lab, output, spec, raw, label, info, profile_core, extra)
+            pending = pool.submit(
+                profile, lab, output, spec, raw, label, info, profile_core, extra, syntax
+            )
             previous = label
         if pending:
             verify(pending.result(), previous, spec)
@@ -142,6 +165,9 @@ if __name__ == "__main__":
     p.add_argument("--profile-core", type=int, default=max(os.sched_getaffinity(0)))
     p.add_argument("--archive", type=Path, help="existing pinned benchmark tarball")
     p.add_argument("--liveness", type=Path, help="separate lint-context and UI output directory")
+    p.add_argument(
+        "--syntax", type=Path, help="targeted syntax and macro outputs for the original six builds"
+    )
     p.add_argument("--extension", action="store_true", help="run the two liveness edits only")
     a = p.parse_args()
     pipeline(
@@ -152,4 +178,5 @@ if __name__ == "__main__":
         a.archive,
         a.liveness.resolve() if a.liveness else None,
         a.extension,
+        a.syntax.resolve() if a.syntax else None,
     )
