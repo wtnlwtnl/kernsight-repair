@@ -25,10 +25,18 @@ commands first. Allow room for five more compressed sysroots. Keep the
 working directories unchanged. The CPU number is an example. Do not
 start multiple measurements in the same scratch location.
 
+On 21 December UTC before the first build of this extension, we set
+the build order shown here. The first two removals leave the library
+sources unchanged, so the UI comparisons can finish with the original
+library linked. Finish those comparisons before constructing `chosen`.
+This sequence also puts the change to `rustc_span` last to avoid rebuilding
+its dependents twice. The measurement order, versions, build options and
+workload schedule remain as planned.
+
 ```sh
 drop=$(mktemp -d)
 python repair/transfer/snapshots.py "$out/lab" "$drop/builds" "$drop/packs" \
-  --build drop-b drop-a drop-c drop-d chosen --jobs 2
+  --build drop-a drop-d chosen drop-b drop-c --jobs 2
 taskset -c 0 python repair/transfer/measure_keys.py \
   "$out/test" "$drop/builds" "$drop/packs" "$drop/raw" \
   --labels drop-b drop-a drop-c drop-d chosen
