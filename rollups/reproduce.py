@@ -43,6 +43,7 @@ ARCHIVE_SCRIPTS = (
     "notice_sample",
     "quartets",
     "local",
+    "output_results",
     "metadata_results",
     "metadata_repeat",
     "profile_results",

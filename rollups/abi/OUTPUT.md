@@ -81,3 +81,39 @@ The cost and count of the earlier full-link run are included for
 comparison. All raw instruction counts and provider counts remain
 separate. The output names in the records refer to the temporary
 products that the runner checks before discarding each compiler run.
+
+## Findings
+
+The [raw observations](output) cover nine compilers, two programs and
+three outputs. All 162 instruction measurements completed. Four of the
+54 separate self-profiles required one retry for an incomplete stream.
+All 18 link provider counts agree with the earlier experiment. For a
+given compiler and program, the largest absolute drift of a link median
+against its previous measurement was 0.222%.
+
+Here are changes in median instructions from each comparison's own
+base. Parentheses give changes in provider executions from separate
+traces. An integer in parentheses is a difference in executions, with
+no unit of percentage.
+
+|Comparison|Program|Object|Stop before linker|Link|
+|---|---|---:|---:|---:|
+|Isolated #165458|hello|+0.157% (0)|+2.557% (+14)|+2.480% (+14)|
+|Isolated #165458|exports|−0.017% (0)|+1.589% (+15)|+1.624% (+15)|
+|Revert #165856|hello|+0.008% (0)|−2.430% (−14)|−2.347% (−14)|
+|Revert #165856|exports|−0.313% (0)|−1.500% (−15)|−1.512% (−15)|
+|Trial of #165881|hello|+0.075% (0)|+0.090% (0)|+0.082% (0)|
+|Trial of #165881|exports|+0.506% (0)|+0.307% (0)|+0.329% (0)|
+
+The [complete table](../results/output_pairs.csv) includes the original
+rollup, the later isolated change and the later rollup. On the two
+programs the isolated change cost 2.37 and 1.59 log percentage points
+more when stopping before the linker than when requesting an object.
+[Extreme comparisons](../results/output_differences.csv) put the
+differences between 2.33 and 2.40, and 1.39 and 1.71, respectively.
+The sign reversed on both programs at the revert. The trial still cost
+instructions even though the extra provider calls disappeared. The
+stopped and object modes differ in several tasks, including preparation
+and serialization of the link inputs. These measurements locate a
+mechanism before the external linker. They cannot price an individual
+query or identify all the work that changed.
