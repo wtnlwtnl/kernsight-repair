@@ -5,6 +5,7 @@ from pathlib import Path
 from comparator import contrast, summary
 from decisions import Cost
 from records import Member
+from transport import benchmark_sensitivity
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "replication"))
 from select_comparators import choose  # noqa: E402
@@ -56,3 +57,44 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(a["missing"], "4")
         self.assertEqual(t["n"], u["n"])
         self.assertEqual([t["n"], t["neither"], t["both"]], [2, 1, 1])
+
+
+class WorkloadTests(unittest.TestCase):
+    @staticmethod
+    def observations():
+        cases = [dict(event=i, benchmark=b) for i, b in enumerate(["X", "X", "Y", "Z"])]
+        obs = [
+            dict(
+                event=i,
+                condition="controlled",
+                statistic="median",
+                margin_bp=0,
+                three=b,
+                c_three=c,
+                b_strict=int(b and not c),
+            )
+            for i, (b, c) in enumerate(((0, 1), (0, 0), (1, 0), (1, 0)))
+        ]
+        return cases, obs
+
+    def test_equal_weight_and_omission(self):
+        cases, obs = self.observations()
+        x, y, z = benchmark_sensitivity(cases, obs)
+        self.assertEqual((x["total"], x["n"], x["events"], x["numerator"]), (2, 4, 2, 0))
+        self.assertEqual((x["by_name"], x["by_event"]), (2 / 3, 1 / 2))
+        self.assertEqual((x["min_without"], x["max_without"]), (1 / 3, 1))
+        self.assertEqual((x["excluding"], y["excluding"], z["excluding"]), (1, 1 / 3, 1 / 3))
+
+    def test_preserve_pairs_when_dropping_and_aggregating(self):
+        cases, obs = self.observations()
+        x, y, z = [r for r in benchmark_sensitivity(cases, obs, True) if r["outcome"] == "difference"]
+        self.assertEqual((x["by_event"], x["by_name"]), (0.25, 0.5))
+        self.assertEqual((x["excluding"], y["excluding"], z["excluding"]), (1, 0, 0))
+
+    def test_one_family_and_input_checks(self):
+        cases, obs = self.observations()
+        (x,) = benchmark_sensitivity(cases, obs[:2])
+        self.assertEqual((x["eligible"], x["n"], x["min_without"], x["excluding"]), (4, 2, "", ""))
+        for broken in [obs + obs[:1], [dict(obs[0], event=42)], [dict(obs[0], three=2)]]:
+            with self.assertRaises(ValueError):
+                list(benchmark_sensitivity(cases, broken))

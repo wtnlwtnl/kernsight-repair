@@ -8,7 +8,7 @@ from pathlib import Path
 
 from records import check, rows
 from score import write
-from transport import HERE, MARGINS, acquire, comparisons
+from transport import HERE, MARGINS, acquire, benchmark_sensitivity, comparisons
 
 
 def selected():
@@ -118,6 +118,7 @@ def analyze(cases, observed, controlled, require_all=True):
         comparator_tasks=[r for r in audit if r["role"] == "c"],
         paired=events,
         paired_summary=list(summary(cases, events)),
+        paired_sensitivity=list(benchmark_sensitivity(cases, events, paired=True)),
     )
 
 

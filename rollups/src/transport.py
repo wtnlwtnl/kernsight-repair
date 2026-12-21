@@ -234,6 +234,55 @@ def summary(cases, events):
     return counts, agreements
 
 
+def benchmark_sensitivity(cases, outcomes, paired=False):
+    """One row per observed event, grouped by benchmark. Preserve pairings."""
+    names = {int(x["event"]): x["benchmark"] for x in cases}
+    check(len(names) == len(cases), "duplicate event")
+    groups = defaultdict(dict)
+    for r in outcomes:
+        data = groups[r["condition"], r["statistic"], r["margin_bp"]]
+        i = int(r["event"])
+        check(i in names and i not in data, "unpaired or duplicated observation")
+        data[i] = r
+    for (condition, statistic, margin), observed in groups.items():
+        for metric in ("three", "c_three", "difference", "b_strict") if paired else ("three",):
+            buckets = defaultdict(list)
+            for i, r in observed.items():
+                b = r["three"]
+                c = r["c_three"] if paired else 0
+                check(b in (0, 1) and c in (0, 1), "non-binary indicator")
+                buckets[names[i]].append(b - c if metric == "difference" else r[metric])
+            n = len(observed)
+            total = sum(map(sum, buckets.values()))
+            other = {
+                key: (total - sum(group)) / (n - len(group))
+                for key, group in buckets.items()
+                if len(group) < n
+            }
+            base = dict(
+                condition=condition,
+                statistic=statistic,
+                margin_bp=margin,
+                outcome=metric,
+                eligible=len(names),
+                n=n,
+                names=len(buckets),
+                total=total,
+                by_event=total / n,
+                by_name=sum(sum(v) / len(v) for v in buckets.values()) / len(buckets),
+                min_without=min(other.values(), default=""),
+                max_without=max(other.values(), default=""),
+            )
+            for name, group in sorted(buckets.items()):
+                yield dict(
+                    **base,
+                    benchmark=name,
+                    events=len(group),
+                    numerator=sum(group),
+                    excluding=other.get(name, ""),
+                )
+
+
 def analyze(cases, observed, controlled, require_all=True):
     task, audit = acquire(cases, observed, controlled)
     missing = [
@@ -246,7 +295,13 @@ def analyze(cases, observed, controlled, require_all=True):
         check(not missing, f"missing task results {missing}")
     outcomes = list(classify(cases, task))
     totals, pairs = summary(cases, outcomes)
-    return dict(tasks=audit, comparisons=outcomes, summary=totals, agreement=pairs)
+    return dict(
+        tasks=audit,
+        comparisons=outcomes,
+        summary=totals,
+        agreement=pairs,
+        workload_sensitivity=list(benchmark_sensitivity(cases, outcomes)),
+    )
 
 
 if __name__ == "__main__":

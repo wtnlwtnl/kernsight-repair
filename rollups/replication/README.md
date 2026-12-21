@@ -105,3 +105,17 @@ execute the unchanged step and any earlier patch in the local sequence.
 Use the observed contrasts as a portability test. Shared source snapshots,
 wrapper options and instrumentation can all differ from the public service.
 A repeated sign is much weaker evidence than a repeated relevance decision.
+## Dependence on the selected workload
+
+On 21 December 2026, after 28 paired repetitions and before the C pass,
+we observed that eight of the 31 choices use `include-blob`. Five of
+these eight did not pass the three directional comparisons with the
+version controls. We added an exploratory sensitivity check. Use **all**
+workload names from the pinned choices, without pooling distinct versions.
+Compute the rate over rollups, the mean of rates giving each distinct
+benchmark name equal weight and the range of rollup-weighted rates after
+omitting one benchmark name at a time. Keep the per-name numerators and
+denominators. For the comparison with C use only common cases, keeping
+B and C paired, and also report the signed difference of indicators on
+those cases. Neither exercise assumes independent rollups or workloads.
+The ranges describe changes in weighting, not confidence intervals.
