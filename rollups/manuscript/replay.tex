@@ -1,0 +1,64 @@
+\section{RQ3. When to stop inspecting members}\label{sec:replay}
+
+\subsection{Replay design}
+
+We reveal one row $H_i$ per query and score the union of revealed matches divided by $d$. A query represents reading one member's comparison. Depending on when the comparison becomes available, the underlying build may already be complete. Query counts cannot establish elapsed time saved by running a particular schedule.
+
+We consider successful roster order, descending churn (total lines added and removed), and a path order. The last checks PRs changing Rust files under \code{compiler/} first, then those changing Rust files under \code{library/}, then the rest. We break ties within tiers by descending churn and remaining ties by roster order. We use path and size metadata from the PR snapshot. The file and line counts disagree with the unrolled revision for nine members with a build, affecting three complete panels. Dropping these panels gives a gain in 30 of 70 events. The features are plausible at merge time, although we cannot verify the exact view at each historical decision.
+
+For uniform random order we calculate expectations without simulation. If $m$ members have nonempty match sets and $m>0$, the expected position of the first match is $(n+1)/(m+1)$ and that member is uniform among the $m$. If $m=0$, stopping requires $n$ queries. For a fixed prefix of length $q\le n$ and $c_k$ members matching key $k$, expected coverage is
+\begin{equation}
+ \frac{1}{d}\sum_{k\in D}\left(1-\frac{\binom{n-c_k}{q}}{\binom{n}{q}}\right).
+\end{equation}
+The summands can be dependent. Linearity of expectation is sufficient.
+
+The first-hit policy stops at the first nonempty result. Alternatives inspect one more member or finish the tier in which that result occurred. Each can stop once every key in $D$ has a match. With no match each runs to exhaustion. A full scan always reads $n$ comparisons. No policy can tell from an incomplete prefix that it has covered $U$ unless it has covered all of $D$ or has a separate guarantee about the remaining rows.
+
+\subsection{Two sources of lost coverage}
+
+Let $H_f$ be the first nonempty result, or the empty set if none is found. Its shortfall from the union splits exactly into
+\begin{equation}
+ \frac{|U|-|H_f|}{d}
+ =\underbrace{\frac{|U|-\bmax}{d}}_{\text{one-member limit}}
+  +\underbrace{\frac{\bmax-|H_f|}{d}}_{\text{choice of member}}.
+ \label{eq:split}
+\end{equation}
+Both terms are nonnegative. The first is invariant to ranking. The second is the most one could recover by improving the choice while retaining a single explanation.
+
+\begin{table}[tbp]
+\caption{Replay on 73 complete rollups. Cost is mean queries, coverage is the mean percentage of $D$ matched, and loss is the mean gap to the full scan in points. Miss counts rollups leaving any attainable evidence unobserved. Random reports expectations.}\label{tab:stop}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rule & Cost & Coverage & Loss & Miss\\
+\midrule
+Random, first & 4.48 & 55.99 & 25.79 & 35.56\\
+Roster, first & 3.26 & 54.69 & 27.09 & 35\\
+Churn, first & 3.08 & 52.89 & 28.89 & 36\\
+Path, first & 2.89 & 55.28 & 26.51 & 35\\
+Path, one more & 3.48 & 61.78 & 20.00 & 30\\
+Path, finish tier & 6.22 & 74.70 & 7.08 & 12\\
+Full scan & 11.38 & 81.78 & 0.00 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Under path order, stopping at the first match costs 211 comparisons and leaves additional evidence in 35 rollups (Table~\ref{tab:stop}). In 31, no first match could have covered the attainable union. Yet of the 26.51 points lost on average, 18.05 are attributable to the choice of member and 8.46 to the one-member limit. Improving ranking could thus address much of the \emph{volume} of missed evidence while leaving the \emph{number of affected rollups} almost unchanged. In \pr{165760}, for example, the first path-ranked PR matches 35 of 158. The best matches 81. Finishing the first tier examines 13 of the 24 PRs and covers all 135 attainable configurations.
+
+Across events, finishing the tier costs 3.33 additional queries on average (95\% bootstrap interval 2.40--4.34) and recovers 19.43 points (12.99--26.49) over stopping at the first match. It increases coverage in 29 events and ties in 44. The remaining 7.08 points (2.74--12.23) would require another 5.16 queries on average under full enumeration. Whether that exchange is worthwhile depends on the consequences of missing a workload and the resources behind each comparison.
+
+\subsection{Do the ordering rules deserve the credit?}
+
+At a fixed budget of three queries, capped by batch size, path order covers 51.38\% compared with 36.26\% in expectation under uniform order. The paired difference is 15.11 points (6.46--23.68). Roster order covers 53.56\% and churn 49.98\%. The differences between path order and these simple alternatives are small relative to their intervals. Even the apparent advantage over random depends on the quantity being measured. When stopping at the first match, the coverage difference of $-0.71$ points from uniform order has an interval of $-4.65$ to 3.47.
+
+\graphic{Fig6}{Fixed budgets and matched continuations. (a) Mean coverage of $D$ by prefix size. The horizontal reference is full coverage of $U$ relative to $D$. (b) Path coverage minus each alternative in percentage points after fixing the same first match and number of extra slots. Lines are paired 95\% bootstrap intervals.}{budget}
+
+To separate the value of the \emph{extra queries} from the choice of the next member, we ran a further comparison after seeing the initial replay (Fig.~\ref{fig:budget}). We held each path prefix through the first match fixed. We then allocated either one more slot or as many slots as there were remaining members of that tier. Every continuation could choose from \emph{all} remaining PRs. We compared taking the next PRs in path, roster, churn or uniform order. For uniform order, a dynamic program counts subsets by size and union of matches. Each size-$q$ subset is equiprobable. Summing the probabilities that a prefix has not yet covered $D$ over prefix lengths below the cap yields the expected number of extra queries.
+
+Forty-three events have at least one free slot, and 38 have a choice of members for the tier-sized allowance. With that allowance, coverage is 72.53\% for uniform order, 74.70\% for path, 77.38\% for churn and 78.31\% for roster. Mean costs range from 6.22 to 6.32 after stopping early. The coverage difference of path over random continuation is only 2.17 points ($-1.87$ to 6.11). Under one extra slot it is 1.39 points ($-1.96$ to 5.07). Continuing can matter considerably even when there is little evidence for a specific ordering of the remaining work.
+
+\subsection{Uncertainty when the replay is incomplete}
+
+We can bound loss under the actual stopping rule even when the first match is unknown. Enumerate each feasible first-hit position $j$, forcing earlier members to have no matches. Let $t$ be the end of the permitted continuation and let $C$ and $V$ denote respectively the certain and possible unions over $j$ through $t$. Define $C'$ and $V'$ similarly for the suffix after $t$. Matching all of $D$ early does not affect loss. The minimum loss in keys is $|C'\setminus V|$, attained by filling the window and minimizing the suffix. The maximum starts at $|V'\setminus C|$. If $j$ lacks a certain hit, it needs one witness. Subtract one exactly when every possible witness at $j$ is in $V'\setminus C$. Taking extrema over these cases and the feasible no-hit case gives attainable bounds.
+
+Across the 177 rollups, path-first can leave evidence unexamined in 42--94 rollups. Its mean loss lies between 12.15 and 33.22 points. Finishing the tier gives 13--67 and 3.11--21.95 points. Extremes for different rules can come from different completions. In a direct paired comparison of three-query prefixes, allowing every missing entry to vary but holding its value fixed across rules gives a path-minus-churn interval of $-31.45$ to 31.69 points. The record gives weak grounds to prefer a ranker across the whole population.

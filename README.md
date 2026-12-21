@@ -1,6 +1,7 @@
 # KernSight-Repair
 
-> **Rust 研究分支**　当前工作见 [rollups/](rollups/)。研究真实批量合并出现性能告警后，测到一个匹配成员时还有多少证据会遗漏，以及什么情况下能验证修复。[研究计划](rollups/PROTOCOL.md) · [分析方案](rollups/DESIGN.md) · [复测设计](rollups/case/PLAN.md) · [探索性检查](rollups/EXTENSIONS.md)
+> **Rust 研究分支**　[英文阶段稿 · 31 页](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
+> 研究 Rust 批量合并发生编译性能告警后，查到一个匹配改动时还遗漏多少证据。此版收录已完成的历史分析、回退和重新实现案例。组合构建与跨版本复测仍在进行。
 >
 > 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)使用各自独立的样本。
 

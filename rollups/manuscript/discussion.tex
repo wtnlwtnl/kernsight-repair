@@ -1,0 +1,37 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Which decision changes with a second match?}
+
+Consider three ways to close a report on \pr{165760}. The first records a match to the PR changing Windows symbol naming on 81 configurations. Even with all the measurements, no other PR matches as many configurations. The second tries to explain the whole report. It needs to address, among other things, the extra work of tracking source positions. The third requires a version that preserves the corrected symbol spelling at an acceptable cost. Reinstating the old implementation would fail this last requirement. Each question admits a different stopping point.
+
+The distinction suggests a modest change to triage tools. Display the unaccounted configurations next to a candidate and update them after each comparison. Separate configurations for which another member matched, configurations seen in every comparison without any match, and configurations missing one or more comparisons. This would have distinguished the 54 and the 23 in the motivating case. Missing members could change either count. A display could also separate a broad effect across several workloads from many variants of a single workload.
+
+The value of implementing such a display is an empirical question. A team might investigate one expensive workload and willingly ignore the rest. On the observed panels, the median gain from looking beyond the best PR is zero. At a 0.5\% floor even the opportunity to gain falls to one rollup in six. Conversely, for a team tracking small instruction increases the effect of looking further can be substantial. In our replay, much of the benefit of finishing a tier came from the extra queries. The ordering of those queries had little clear advantage over the simpler alternatives we tested. A prospective evaluation should record which workloads a team cares about \emph{before} it sees the member results, how long each test takes and whether the extra evidence changes a decision.
+
+\subsection{What would count as a repair?}
+
+Treating a match as a recommendation to revert would conflate the effect of adding a PR to an old version with the effect of removing it from a new one. Even the simple example of a forward patch that improves ten of eleven unmatched configurations in \pr{166230} shows why this matters. Engineers can choose a different implementation, and the relevant test may be a behavior the faster old version did not provide.
+
+A practical record of intervention would specify the version being modified, the workloads to protect, a tolerable cost on each, and tests for the behavior at risk. A useful report could give the measured outcomes for the incumbent and the candidate on the same inputs, along with any regression outside the target set. The projection errors in Sect.~\ref{sec:projection} make a case for measuring a proposed edit before accepting it. They do not establish a universal minimum number of measurements. Additional evidence could come from targeted compiler traces, wider functional testing or an independently measured change on the same base.
+
+\subsection{Threats to validity}
+
+\paragraph{Selection and missing data.}
+We observe triage in one compiler project across a changing publication practice. Requests and measurements can depend on what investigators already suspect. The complete panels overrepresent mixed and broad alerts. The bounds make the uncertainty from missing comparisons explicit, conditional on a fixed list of reported flags. They cannot recover a workload that failed to compile, a missing whole-merge outcome, an alternative PR roster or a change in the reporting rule. The cutoff permits different follow-up times across events. Our reversal screen requires a specific title and a usable later comparison. It gives examples of possible outcomes, with little information about the prevalence of successful repairs.
+
+\paragraph{Meaning and stability of a flag.}
+The service applies a threshold to many related configurations. A shared parent, changes in the suite and correlated measurement error can produce matches. Balanced controls, a different reference and another architecture each address only part of this concern. The control inputs can have real effects and the two architectures share code and triage decisions. The change point fits also use later observations and can absorb adjacent changes into a single step. No test here supplies ground truth about every cause. We avoid interpreting a fraction of matches as diagnostic precision or aggregating instruction percentages across unrelated workloads into a speedup.
+
+\paragraph{Dependence and analytical choices.}
+A single PR can affect many configurations and later changes can revisit the same code. A rollup is a more defensible unit than a configuration, although neighboring rollups can remain dependent. Resampling weeks probes only one kind of clustering. We report variation across benchmarks and cases alongside the pooled totals. The different cutoffs and follow-ups are sensitivity analyses of related outcomes. Selecting the most favorable of them would understate uncertainty. The primary endpoint, pilot exclusions, later plans and observations available when each plan was made are separated in the replication material.
+
+\paragraph{Rebuilds and behavior.}
+Targeted workloads were chosen with knowledge of the earlier changes, and several checks were refined after inspecting output. This can make a mechanism easier to exhibit than it would be to discover prospectively. A single virtualized host, one instrumentation tool and three processes per version cannot characterize reproducibility across machines. A different toolchain or invocation can alter generated code and the work needed to compile it. Checking assembly names does not exercise a Windows program. A diagnostic fixture can even encode a known limitation. We restrict our behavioral claims to the stated witnesses.
+
+\section{Conclusion}\label{sec:end}
+
+A successful first comparison can leave useful evidence behind. In 31 of 73 complete Rust rollups, even an optimally chosen member left other matches undiscovered. The mean additional coverage was 8.46 percentage points and the median was zero. The opportunity shrank under a 0.5\% floor and disappeared on the small subset passing simultaneous cycle checks. These results support making residual evidence visible while leaving the investigation budget to the team. The reversal and reimplementation cases illustrate the next decision. Recovering a performance signal and preserving the behavior a change introduced require separate checks.
+
+\section*{Statements and Declarations}
+\paragraph{Data and code availability.}
+The \href{\artifact}{public replication package} contains the study plans, revision and workload identifiers, derived comparison data, local observations, analysis programs, tests, tables and figure sources. The \data{REPRODUCE.md}{reproduction guide} describes offline verification and optional recollection. The upstream inputs come from \href{https://github.com/rust-lang/rust}{Rust}, \href{https://github.com/rust-lang/rustc-perf}{rustc-perf} and the \href{https://perf.rust-lang.org/}{public performance service}. We link to public discussions by identifier and omit the full text and participant names from the data release. Availability of upstream CI binaries and mutable service responses can change.

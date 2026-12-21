@@ -1,0 +1,67 @@
+\section{RQ2. What survives a change in evidence?}\label{sec:robust}
+
+\subsection{Workloads, magnitudes and controls}
+
+Figure~\ref{fig:sensitivity} varies one aspect of the measurement rule at a time. For each change of scope we recompute the best member and retain only events with a nonempty denominator. The control rows change the question. They measure how often one could find additional flags by looking in a different direction or among configurations that did not trigger the investigation.
+
+\graphic{Fig4}{Additional coverage under different definitions. Points and lines give the fraction of eligible rollups with a gain and its 95\% Wilson interval. The final column reports mean gain in percentage points. Floors apply to both comparisons. The last two rows are diagnostics and do not identify a false positive rate.}{sensitivity}
+
+Collapsing exact matches to benchmark names after matching reduces 1,270 configurations to 475 rollup--benchmark pairs. A gain remains in 28 rollups. In 29, there are two benchmark names whose sets of best members by number of matched configurations are disjoint. No ranking can put one member first for both. There is also concentration. Only 13 rollups retain a positive gain after \emph{every} possible deletion of one benchmark name. Restricting to the service's primary benchmarks leaves 12 of 49, with a mean gain of 5.67 points.
+
+Requiring at least a 0.5\% increase in both the rollup and member comparisons leaves 428 configurations in 42 events. Only seven events retain a gain. This combines loss of small signals with a change in the sample. In an exploratory check that retains every original event, weighting each configuration by its fractional increase in $W$, then maximizing weighted coverage, yields a mean gain of 7.79 points. Keeping only member increases at least half as large as the corresponding increase in $W$ retains 31 positive events. Small \emph{absolute} changes often have matches of comparable size.
+
+For the opposite-direction diagnostic we retain $D$ but require a flagged decrease for the member. Three of 73 events exhibit a gain. For a second control, we take all fully observed configurations of the same benchmark names on which the whole merge was unflagged in either direction. These include 4,691 configurations in 71 events. Positive member flags yield a gain in eight events but add only 0.28 points on average. These configurations may still have genuine member effects that cancel in the rollup. Their prevalence and denominator differ from those of the flagged set.
+
+\paragraph{Equal opportunities for a second match.}
+To address the difference in denominators, we repeated the comparison using \data{BALANCE.md}{balanced samples}. Within each rollup and benchmark name, let $r$ be the smaller of the numbers of flagged increases and fully observed unflagged configurations. Draw $r$ from each side uniformly without replacement. Combine strata within the rollup before finding the best member on each side. We average exactly over all such draws. A dynamic program counts subsets by the number of configurations sampled, their union coverage and each member's coverage. When a key is selected, the union count increases by one if any member matches and the count of each such member also increases by one.
+
+This leaves 1,064 configurations per side in 71 rollups. The expected proportion with additional matches is 42.8\% on the flagged side and 5.3\% among controls. The expected mean gains are 9.50 and 0.36 points. Requiring the same scenario as well, and allowing controls only if the whole merge also increased but did not flag, leaves 606 per side in 63 rollups. The corresponding proportions are 39.9\% and 6.2\%. This exploratory comparison balances numbers of opportunities, roster and workload mix. Profiles can still differ and selection on the whole-merge statistic remains.
+
+\subsection{A shared parent can create spurious agreement}
+
+Suppose the count for $P$ on a particular configuration is below its usual level. Comparing $W$ and each $P+i$ to this single reference can produce many apparent increases. In addition, selecting configurations because $W-P$ is large preferentially admits some unusually low values of $P$. Repetition of the same direction across PRs does not resolve the problem.
+
+As an exploratory check, we identified PRs changing files only under \code{tests/} and required agreement between PR and unrolled diff statistics. These changes are less likely to affect compiled logic, although build identifiers and layout can still change. In 38 complete rollups there are 61 such members. Twelve match at least one configuration. Dropping all tests-only members leaves 16 positive events among the 38, the same count as before. Next we used the first such member in roster order as an alternative base, removed it from consideration, held the original noise threshold fixed and recomputed the relevance rule within the original $D$. One event lost all flags. Fourteen of the 37 remaining events had a gain. This deliberately changes the reference without allowing new keys to enter. It is a sensitivity test, since the alternative base itself may be noisy.
+
+Two other restrictions preserve the original denominator. Keeping matches only from PRs touching Rust files under \code{compiler/} or \code{library/} gives 28 positive rollups. Discarding every configuration matched by more than one member from the numerator gives 26. A gain cannot generally be explained by many members repeating one shared signal, though even a unique match can be spurious.
+
+\subsection{A retrospective check on the merge boundary}
+
+We aligned 878 x86-64 series across 790 main-branch revisions from July through 20~December 2026 by full revision identifiers. We required the preceding position to be $P$, exact agreement of both endpoint counts after conversion to the series' single precision, and no interpolated values in the window. All 1,270 flags and 4,677 of the 4,691 unflagged controls met these conditions for the central analysis.
+
+Following the segmentation perspective of \citet{truong}, we fit two constant levels to five positions before $W$ and five starting at $W$. We evaluated every split with at least three points on both sides. One fit minimizes absolute deviations about segment medians, the other squared deviations about segment means. We required both to have a unique optimum immediately before $W$ with an upward step. The criterion holds on 960/1,270 flags (75.6\%) and 864/4,677 controls (18.5\%). Selection already favors an adjacent rise at the middle of this window. The percentages are conditional agreement rates.
+
+Restricting the match analysis to the 960 flags leaves 23 of 64 events with additional coverage and a mean gain of 6.67 points. Nine events lose every flag. Counting the retained gain against the original denominators, with zero retained for those nine, gives 4.98 points. With four observations on each side and a minimum of two per segment, 26 of 65 show gains. With seven on each side and a minimum of three, 21 of 63 do.
+
+\graphic{Fig5}{Two configurations illustrating the limits of a step fit. Values are percentage changes in the instruction count from the parent $P$. Horizontal lines are the fitted medians, and the dashed line marks the merge. The scales differ. Both loss functions place the split at $W$ in (a) and one position earlier in (b).}{history}
+
+Figure~\ref{fig:history} illustrates both pitfalls. In \pr{165151}, six probes overlap on four incremental \code{html5ever} configurations. The \rs{triage/2026/2026-11-02.md\#L243-L245}{2~November triage report} attributes the pattern to common-base noise. One of these configurations passes both step checks. The best member matches 14 of 26 flags. Of the seven additional matches, four are in this disputed group and three involve \code{tuple-stress} and \pr{165072}. The noise interpretation concerns the first group. In \pr{165760}, the adjacent increase for \code{issue-58319} follows a much larger decline one revision earlier. A one-step fit cannot represent both. In that rollup as a whole, 118 flags pass both checks and 40 remain additional.
+
+\subsection{Other counters and architectures}
+
+We retrieved cycle counts for the same 904 revision comparisons (73 whole merges and 831 members). Every one of the 1,270 original flags has common support. Table~\ref{tab:cycles} separates loss of configurations at the whole merge from loss of matches at the member. With only the \emph{direction} of cycles required in addition to both instruction flags, 20 of 64 eligible events retain a gain. With service relevance required for cycles too, only 82 configurations in 16 rollups qualify. Even using just the instruction rule for member matches on these 82, only one rollup has a gain. Requiring cycle flags on the members as well leaves none. Most of the drop already occurred when selecting configurations.
+
+\begin{table}[tbp]
+\caption{Requiring additional cycle evidence. In every row the original instruction flags are required on both the whole merge and the matching member. A rise is any strict increase. A flag also passes the service's cycle rule. Pairs count matching member--configuration pairs.}\label{tab:cycles}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Whole merge & Member & Rollups & Keys & Pairs & With gain\\
+\midrule
+Any & Any & 73 & 1,270 & 1,347 & 31\\
+Rise & Any & 64 & 817 & 787 & 21\\
+Rise & Rise & 64 & 817 & 604 & 20\\
+Flag & Any & 16 & 82 & 90 & 1\\
+Flag & Flag & 16 & 82 & 64 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The counters share executions and have different sources of variability. Failure to pass a cycle threshold is inconclusive about a small instruction-level effect. Conversely, these data give no basis for translating additional instruction coverage into elapsed-time savings.
+
+On AArch64 Linux, 25 rollups have complete panels for their own flags, and four have a gain. To distinguish platform from workload selection, we also aligned the original x86-64 flags with available AArch64 comparisons, ignoring only the target field. On 1,199 paired keys in 68 rollups, x86-64 member flags give 30 positive rollups and AArch64 member flags give 12. Restricting instead to the 544 keys flagged by both whole merges leaves 41 events and 11 gains on each platform. Ten of these events are common to the two lists.
+
+\paragraph{Does the same evidence survive?}
+Even counting the same event twice could conceal different member identities. We therefore tightened the criterion in an exploratory analysis after seeing the platform counts. On each of the 544 keys, we treated a member match as confirmed if present on both architectures, absent if present on neither, and unknown otherwise. The two platforms had 522 and 505 member--configuration matches respectively, with 474 pairs in common. This leaves 79 disputed entries. The confirmed matches cover 468 configurations.
+
+Applying Eq.~\eqref{eq:lower} gives a direct test of the one-member explanation. Let every potential winner claim all of its own disputed matches. If none can cover all confirmed configurations, a positive gain is unavoidable under any resolution of the disagreements. This holds in 10 of 41 events, with a possible maximum of 12. In \pr{165760}, 96 configurations trigger on both architectures. Of these, 75 have a common member match and at least 29 of the 75 lie beyond any one member, even with this allowance. The same exercise after requiring both five-position fits on x86-64 leaves 10--12 positive events out of 36. Applying a 0.5\% floor on each architecture to both the whole and member comparisons gives five to six of 28. These are counts on selected shared workloads. Platform disagreements can be real. Treating them as undetermined expresses sensitivity to how one resolves those differences.

@@ -1,5 +1,9 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
+[英文阶段稿 · 31 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md)
+
+当前稿只纳入已核验的历史数据、案例复测与预测验证。其余源码组合实验和 31 次合并的跨版本复测还在进行。
+
 Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比较合并前后，又能拿同一旧版本分别加上其中一项，观察哪些告警再次出现。这里追问，排查到第一个匹配后，其他成员还能提供多少新信息，以及维护者实际修改代码后，性能和功能分别怎样变化。
 
 [采样计划](PROTOCOL.md) · [事先确定的分析](DESIGN.md) · [追加分析](EXTENSIONS.md) · [变点复核](HISTORY.md) · [诊断用例](case/PLAN.md) · [24 个成员的实机试验](mechanism/PLAN.md) · [Windows 符号与性能](abi/PLAN.md)

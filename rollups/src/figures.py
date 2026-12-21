@@ -1,0 +1,596 @@
+"""Render the journal figures directly from the released measurements and estimates."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+from pathlib import Path
+
+import matplotlib as mpl
+
+mpl.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib import patches
+
+from records import ROOT, check
+
+# The journal's single column measures 119 mm. Coordinates of schematic figures are mm.
+WIDTH = 119.0
+INK = "#182B3B"
+FADE = "#435767"
+GRID = "#DDE4E7"
+PALE = "#F2F5F6"
+BLUE = "#20567D"
+TEAL = "#00786F"
+LT = "#D3E7E4"
+RUST = "#AB4112"
+GOLD = "#E08936"
+GREY = "#A6B3BD"
+PURPLE = "#674C8A"
+WHITE = "#FFFFFF"
+FONT = "Liberation Sans"
+mpl.rcParams.update(
+    {
+        "font.family": FONT,
+        "font.size": 8.4,
+        "pdf.fonttype": 42,
+        "axes.labelsize": 8.4,
+        "axes.linewidth": 0.6,
+        "axes.spines.right": False,
+        "axes.spines.top": False,
+        "axes.spines.left": False,
+        "axes.edgecolor": GREY,
+        "axes.axisbelow": True,
+        "axes.labelcolor": INK,
+        "xtick.color": FADE,
+        "ytick.color": FADE,
+        "text.color": INK,
+        "lines.solid_capstyle": "round",
+        "xtick.major.size": 2,
+        "ytick.major.size": 0,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
+        "legend.frameon": False,
+        "legend.borderpad": 0,
+        "legend.handletextpad": 0.5,
+        "legend.columnspacing": 1.0,
+        "axes.grid": False,
+        "grid.color": GRID,
+        "grid.linewidth": 0.6,
+        "axes.unicode_minus": True,
+        "savefig.facecolor": WHITE,
+        "figure.facecolor": WHITE,
+    }
+)
+PAPER = ROOT / "manuscript"
+
+
+def read(name, folder="results", **kw):
+    return pd.read_csv(ROOT / folder / (name + ".csv"), **kw)
+
+
+def canvas(h):
+    fig = plt.figure(figsize=(WIDTH / 25.4, h / 25.4))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set(xlim=(0, WIDTH), ylim=(0, h))
+    ax.axis("off")
+    return fig, ax
+
+
+def text(ax, x, y, word, color=INK, b=False, align="left", sz=8.25, **kw):
+    return ax.text(
+        x,
+        y,
+        word,
+        color=color,
+        weight="bold" if b else "normal",
+        fontsize=sz,
+        ha=align,
+        va="center",
+        **kw,
+    )
+
+
+def line(ax, x, y, xx, yy, c=GRID, lw=0.65, **kw):
+    return ax.plot([x, xx], [y, yy], color=c, lw=lw, **kw)
+
+
+def box(ax, x, y, w, h, fc, ec="none", radius=0, lw=0.6):
+    ax.add_patch(
+        patches.FancyBboxPatch(
+            (x, y),
+            w,
+            h,
+            facecolor=fc,
+            edgecolor=ec,
+            lw=lw,
+            boxstyle=patches.BoxStyle("Round", pad=0, rounding_size=radius),
+        )
+    )
+
+
+def label(ax, x, y, part, subject):
+    text(ax, x, y, part, TEAL, True, sz=9.3)
+    text(ax, x + 5.6, y, subject, b=True, sz=9)
+
+
+def save(fig, number):
+    target = PAPER / f"Fig{number}.pdf"
+    fig.savefig(
+        target,
+        metadata={
+            "Creator": "Matplotlib",
+            "CreationDate": datetime(2026, 12, 21, tzinfo=timezone.utc),
+        },
+    )
+    plt.close(fig)
+    print(target.name, flush=True)
+
+
+def design():
+    rec = read("signals").query("event==165760 and domain=='exact'").iloc[0]
+    check((rec.d, rec.best, rec.gain, rec.unmatched) == (158, 81, 54, 23), "case")
+    fig, ax = canvas(63)
+    label(ax, 0.5, 59.5, "a", "Compared versions")
+    label(ax, 62, 59.5, "b", "158 flagged configurations")
+    line(ax, 58, 1.5, 58, 54)
+
+    def arrow(h):
+        ax.annotate(
+            "",
+            xy=(24, h),
+            xytext=(14.45, 28.1),
+            arrowprops=dict(
+                arrowstyle="-|>", mutation_scale=7, lw=0.8, color=FADE, shrinkA=0, shrinkB=0
+            ),
+        )
+
+    for h in [47, 30.5, 17.5, 5.5]:
+        arrow(h)
+    box(ax, 0.4, 22.5, 14, 11.5, INK, radius=0.8)
+    text(ax, 7.4, 30.1, "P", WHITE, True, "center", 9)
+    text(ax, 7.4, 25.8, "Parent", WHITE, False, "center", 8)
+    for h, title, subtitle, col, bg in [
+        (47, "W   Whole merge", "24 changes", INK, PALE),
+        (30.5, "P + #165458", "81 matches", BLUE, "#E2ECF3"),
+        (17.5, "P + #164217", "35 matches", RUST, "#F9EADC"),
+        (5.5, "22 other builds", "One change each", FADE, PALE),
+    ]:
+        box(ax, 24.5, h - 5.2, 31.5, 10.4, bg, radius=0.8)
+        text(ax, 40.25, h + 2, title, col, True, "center", 8.25)
+        text(ax, 40.25, h - 2, subtitle, col, False, "center", 8)
+    for i in range(int(rec.d)):
+        color = BLUE if i < rec.best else GOLD if i < rec.union else WHITE
+        x = 63.2 + (i % 16) * 3.52
+        y = 52.8 - i // 16 * 3.45
+        if i < rec.union:
+            box(ax, x - 1.33, y - 1.28, 2.66, 2.56, color, radius=0.25)
+        else:
+            box(ax, x - 1.21, y - 1.16, 2.42, 2.32, WHITE, FADE, radius=0.25)
+    for row, (w, fc, ec, desc) in enumerate(
+        [
+            (81, BLUE, "none", "Best member"),
+            (54, GOLD, "none", "Additional matches"),
+            (23, WHITE, FADE, "No member match"),
+        ]
+    ):
+        y = 15.8 - row * 6.2
+        box(ax, 62, y - 1.4, 3, 2.8, fc, ec, radius=0.25)
+        text(ax, 68, y, str(w), b=True)
+        text(ax, 75.5, y, desc)
+    save(fig, 1)
+
+
+def selection():
+    c = read("cohort")
+    f = c.assign(
+        flag=c.d.gt(0),
+        none=c.d.gt(0) & c.compared.eq(0),
+        partial=c.d.gt(0) & c.compared.gt(0) & c.complete.eq(0),
+        gain=c.gain_low.gt(0),
+    )
+    z = f.groupby(f.merged.str[5:7]).agg(
+        total=("event", "size"),
+        flags=("flag", "sum"),
+        complete=("complete", "sum"),
+        partial=("partial", "sum"),
+        none=("none", "sum"),
+        gain=("gain", "sum"),
+    )
+    check((z.complete + z.partial + z.none == z["flags"]).all(), "missingness partition")
+    fig, ax = canvas(56)
+    text(ax, 0.3, 52.4, "Month", FADE, True)
+    for x, h in zip((30, 43, 57, 71), ("All", "Flag", "Full", "Gain")):
+        text(ax, x, 52.4, h, FADE, True, "right")
+    line(ax, 0.5, 48.8, 118, 48.8)
+    for idx, (title, cx) in enumerate([("Full", TEAL), ("Partial", GOLD), ("None", GREY)]):
+        x = [76, 89.5, 105.3][idx]
+        box(ax, x, 51, 2.6, 2.8, cx)
+        text(ax, x + 3.6, 52.4, title, FADE, False, sz=8)
+    for row, stamp in enumerate(["Aug", "Sep", "Oct", "Nov", "Dec*", "Total"]):
+        record = z.iloc[row] if row < 5 else z.sum()
+        y = 44.6 - row * 7.75
+        text(ax, 0.3, y, stamp, b=row == 5)
+        if row == 5:
+            line(ax, 0.5, y + 4.2, 118, y + 4.2)
+        for x, field in zip((30, 43, 57, 71), ("total", "flags", "complete", "gain")):
+            text(
+                ax,
+                x,
+                y,
+                int(record[field]),
+                TEAL if field == "complete" else INK,
+                b=row == 5,
+                align="right",
+            )
+        off = 76
+        for key, col in [("complete", TEAL), ("partial", GOLD), ("none", GREY)]:
+            size = 42 * record[key] / record["flags"]
+            box(ax, off, y - 2, size, 4, col)
+            off += size
+    save(fig, 2)
+
+
+def coverage():
+    raw = read("signals").query("domain=='exact'").copy()
+    raw["added"] = raw.gain / raw.d
+    raw["first"] = raw.best / raw.d
+    raw = raw.sort_values(["added", "first", "event"], ascending=[False, False, True])
+    div = int((raw.gain > 0).sum())
+    n = len(raw)
+    x = np.arange(n)
+    fig, ax = canvas(66)
+    plot = fig.add_axes([0.092, 0.235, 0.895, 0.6])
+    plot.set(
+        ylim=(0, 1),
+        xlim=(-0.55, n - 0.45),
+        xticks=[],
+        yticks=[0, 0.25, 0.5, 0.75, 1],
+        yticklabels=["0", "25", "50", "75", "100%"],
+    )
+    plot.grid(axis="y")
+    for y, bot, color in [
+        (raw["first"], 0, BLUE),
+        (raw.added, raw["first"], GOLD),
+        (raw.unmatched / raw.d, raw["union"] / raw.d, "#CED6DB"),
+    ]:
+        plot.bar(x, y, bottom=bot, width=0.91, color=color)
+    plot.axvline(div - 0.5, ls="--", lw=0.8, color=INK)
+    divx = 11 + 106.3 * div / n
+    for i, j, tx, col in [
+        (11, divx - 1, f"Additional coverage  ·  {div}", RUST),
+        (divx + 1, 117.4, f"No gain beyond best  ·  {n - div}", FADE),
+    ]:
+        text(ax, (i + j) / 2, 60.3, tx, col, True, "center")
+        line(ax, i, 56.9, j, 56.9, col, 1.1)
+    text(ax, 64.2, 10.3, "One bar per rollup, ordered by decreasing gain", FADE, align="center")
+    for k, c, s in [
+        (10, BLUE, "Best member"),
+        (46, GOLD, "Additional"),
+        (81, "#CED6DB", "Unmatched"),
+    ]:
+        box(ax, k, 1.8, 4, 3, c)
+        text(ax, k + 5.6, 3.3, s)
+    save(fig, 3)
+
+
+def sensitivity():
+    q = read("panels", "estimates").set_index("panel")
+    specs = [
+        ("exact", "All complete panels"),
+        ("exclude_pilot", "Excluding pilots"),
+        ("late", "From 21 November"),
+        ("benchmark", "Benchmark names"),
+        ("primary", "Primary only"),
+        ("bp10", "Floor of 0.1%"),
+        ("bp20", "Floor of 0.2%"),
+        ("bp50", "Floor of 0.5%"),
+        ("opposite", "Opposite direction"),
+        ("unflagged_controls", "Unflagged controls"),
+    ]
+    fig, ax = canvas(93.5)
+    x0 = 52
+    scale = 68
+    for x, txt, align in [
+        (0.2, "Definition", "left"),
+        (48, "Events", "right"),
+        (79, "Positive fraction", "center"),
+        (118, "Mean gain", "right"),
+    ]:
+        text(ax, x, 90.0, txt, FADE, True, align)
+    line(ax, 0.4, 86.8, 118, 86.8)
+    box(ax, 0.1, 78.6, 118.3, 7.5, "#E9F1F5")
+    ticks = np.arange(0, 0.751, 0.25)
+    for t in ticks:
+        line(ax, x0 + t * scale, 8.7, x0 + t * scale, 86, GRID)
+        text(ax, x0 + t * scale, 4.4, str(int(t * 100)) + "%", FADE, align="center", sz=8)
+    for i, (k, desc) in enumerate(specs):
+        z = q.loc[k]
+        y = 82.5 - 7.63 * i
+        if i in [3, 5, 8]:
+            line(ax, 0.4, y + 3.8, 118, y + 3.8)
+        col = TEAL if i < 3 else BLUE if i < 8 else PURPLE
+        text(ax, 0.6, y, desc, b=i == 0, sz=8.2)
+        text(ax, 48, y, f"{int(z.positive)}/{int(z.n)}", INK, i == 0, "right", 8.1)
+        line(ax, x0 + z.lower * scale, y, x0 + z.upper * scale, y, col, 1)
+        ax.scatter(
+            x0 + z.proportion * scale,
+            y,
+            s=24,
+            marker=("o" if i < 3 else "D" if i < 8 else "s"),
+            color=col,
+            edgecolor="white",
+            linewidth=0.45,
+            zorder=4,
+        )
+        text(ax, 118, y, f"{100 * z.mean_gain:.2f}", col, True, "right", 8.25)
+    save(fig, 4)
+
+
+def histories():
+    f = read("trace_fits").query("w==5 and kind=='flag'").set_index(["event", "cell"])
+    from history import read_history
+
+    _, m = read_history(ROOT / "history")
+    fig, ax = canvas(65)
+    items = [
+        (165151, 200, "html5ever", "check, patched"),
+        (165760, 283, "issue-58319", "check, full"),
+    ]
+    for i, (event, key, name, tag) in enumerate(items):
+        z = f.loc[(event, key)]
+        check(z.status == "ok" and z.l1 == z.l2, "chosen traces")
+        pos = int(z.position)
+        seq = np.array(m[key][pos - 5 : pos + 5])
+        values = 100 * (seq / seq[4] - 1)
+        x = np.arange(-5, 5)
+        off = i * 59
+        label(ax, 1 + off, 61, "ab"[i], f"#{event}  ·  {name}")
+        text(ax, 6.6 + off, 55.8, tag + "  ·  % relative to P", FADE, sz=8)
+        chart = fig.add_axes([0.1 + i * 0.495, 0.261, 0.382, 0.53])
+        chart.set_xlim(-5.27, 4.27)
+        chart.set_xticks([-5, -3, -1, 0, 2, 4], ["−5", "−3", "P", "W", "+2", "+4"])
+        chart.grid(axis="y")
+        chart.axvline(-0.5, color=GREY, lw=1, ls="--", zorder=1)
+        cut = int(z.l1)
+        for part in (slice(0, cut), slice(cut, None)):
+            xx = x[part]
+            level = np.median(values[part])
+            chart.plot([xx[0] - 0.27, xx[-1] + 0.27], [level, level], lw=2, color=GOLD)
+        chart.plot(x, values, marker="o", color=BLUE, ms=3.4, mew=0.5, mec=WHITE, lw=0.8)
+        chart.scatter(
+            [-1, 0], values[[4, 5]], marker="o", s=22, edgecolors=BLUE, facecolor=WHITE, zorder=5
+        )
+        chart.margins(y=0.12)
+        chart.yaxis.set_major_locator(mpl.ticker.MaxNLocator(4))
+        chart.yaxis.set_major_formatter(mpl.ticker.StrMethodFormatter("{x:g}"))
+        chart.tick_params(pad=2)
+        match = cut == 5 and z.l1_sign == z.l2_sign == 1
+        text(
+            ax,
+            34 + off,
+            6.3,
+            "Upward step at W" if match else "Earlier downward step",
+            TEAL if match else RUST,
+            True,
+            "center",
+            8.5,
+        )
+    line(ax, 59.6, 1.5, 59.6, 63, GRID)
+    save(fig, 5)
+
+
+def budgets():
+    b = read("budgets", "estimates")
+    s = read("stop", "estimates").set_index("rule")
+    m = read("continuation_pairs", "estimates").set_index("contrast")
+    fig, ax = canvas(98)
+    label(ax, 0.1, 94, "a", "Fixed comparison budget")
+    chart = fig.add_axes([0.11, 0.52, 0.866, 0.362])
+    chart.set(
+        xlim=(0.79, 10.17),
+        ylim=(10, 87),
+        xticks=np.arange(1, 11),
+        yticks=[20, 40, 60, 80],
+        yticklabels=["20%", "40%", "60%", "80%"],
+    )
+    chart.grid(axis="y")
+    chart.set_xlabel("Maximum member comparisons", labelpad=2)
+    for key, col, style, mk in [
+        ("path", TEAL, "-", "o"),
+        ("roster", BLUE, "--", "s"),
+        ("churn", RUST, "-.", "^"),
+        ("random", FADE, ":", "D"),
+    ]:
+        q = b.query("rule==@key and budget<=10").sort_values("budget")
+        chart.plot(
+            q.budget,
+            q.coverage * 100,
+            label=key.capitalize(),
+            lw=1.05,
+            ls=style,
+            color=col,
+            marker=mk,
+            ms=4,
+            mfc=WHITE if key in ("random", "roster") else col,
+            mew=0.8,
+        )
+    chart.axhline(100 * s.loc["all", "mean_coverage"], color=GREY, lw=0.9)
+    chart.legend(loc="lower right", ncol=2, handlelength=1.7, labelspacing=0.6)
+    line(ax, 1, 36.5, 118, 36.5)
+    label(ax, 0.1, 32.6, "b", "Same allowance after the first match")
+    for i, (spec, title) in enumerate([("one_more", "One more"), ("tier", "Size of remaining tier")]):
+        left = 0.25 + 0.39 * i
+        ch = fig.add_axes([left, 0.073, 0.333, 0.183])
+        ch.set(
+            xlim=(-10.2, 10.2),
+            ylim=(-0.55, 2.6),
+            xticks=[-10, 0, 10],
+            xticklabels=["−10", "0", "+10"],
+            yticks=[2, 1, 0],
+            yticklabels=["vs. random", "vs. roster", "vs. churn"] if i == 0 else [],
+        )
+        ch.grid(axis="y")
+        ch.axvline(0, color=GREY, lw=0.7)
+        ch.spines["bottom"].set_visible(False)
+        ch.set_title(title, fontsize=8.45, pad=3)
+        ch.tick_params(length=0)
+        for y, k in enumerate(["churn", "roster", "uniform"]):
+            vals = m.loc[f"{spec}_coverage_path_minus_{k}"]
+            ch.plot([100 * vals.lower, 100 * vals.upper], [y, y], color=TEAL, lw=1.2)
+            ch.scatter(100 * vals["mean"], y, s=25, color=TEAL, edgecolors=WHITE, lw=0.5, zorder=4)
+    save(fig, 6)
+
+
+def reversal():
+    original = read("cells").query("event==165760").set_index("cell")
+    undo = read("actions").query("label=='abi_revert'").set_index("cell")
+    check(set(original.index) == set(undo.index) and len(original) == 158, "revert keys")
+    winners = [165458, 164217, 165569, 165047, 163992]
+    matches = {
+        k: {int(i) for i in str(row.matched).split() if i != "nan"} for k, row in original.iterrows()
+    }
+    check(set.union(*matches.values()) == set(winners), "different members")
+
+    def rank(k):
+        sel = matches[k]
+        return (
+            min((winners.index(x) for x in sel), default=9),
+            -len(sel),
+            tuple(sorted(sel)),
+            float(undo.loc[k, "action_bp"]),
+            k,
+        )
+
+    keys = sorted(matches, key=rank)
+    fig, ax = canvas(68)
+    x0 = 17.0
+    unit = 92.4 / 158
+    for a, b, title, c in [
+        (0, 81, "Best  ·  81", BLUE),
+        (81, 135, "Extra  ·  54", RUST),
+        (135, 158, "No hit · 23", FADE),
+    ]:
+        x = x0 + a * unit
+        end = x0 + b * unit
+        text(ax, (x + end) / 2, 64.5, title, c, True, "center", 8)
+        line(ax, x, 61.7, end - 0.4, 61.7, c, 1.2)
+    text(ax, 118.2, 64.5, "Keys", FADE, True, "right", 8)
+    for j, n in enumerate(winners + ["Other 19", "Revert"]):
+        y = 57 - 6.55 * j - (2.15 if j == 6 else 0)
+        text(ax, 15.8, y, f"#{n}" if type(n) is int else n, INK, j in (0, 6), "right", 8.15)
+        if j == 6:
+            line(ax, 0.5, y + 4.5, 118.5, y + 4.5, GREY)
+        count = 0
+        for i, k in enumerate(keys):
+            full = n in matches[k] if j < 6 else undo.loc[k, "action_sign"] == -1
+            count += int(full)
+            c = TEAL if j == 6 else BLUE if j == 0 else RUST
+            x = x0 + i * unit
+            box(ax, x, y - 2.34, unit + 0.008, 4.68, c if full else "#E8EDF0")
+        text(ax, 118, y, count, align="right", b=j in (0, 6))
+    for i in (81, 135):
+        line(ax, x0 + i * unit, 12.3, x0 + i * unit, 60.2, INK, 0.6, ls=":")
+    for x, c, msg in [
+        (0.6, BLUE, "Best match"),
+        (26.2, RUST, "Other match"),
+        (54.8, TEAL, "Flagged decrease at revert"),
+    ]:
+        box(ax, x, 3.1, 3.2, 3, c)
+        text(ax, x + 4.7, 4.6, msg, sz=8)
+    save(fig, 7)
+
+
+def mechanisms():
+    r = read("mechanism_effects")
+    specs = [
+        ("path8", "8 vs. 1 segments", 165047),
+        ("path4", "4 vs. 1 segments", 165047),
+        ("derive", "Derives vs. plain", 164217),
+        ("itoa", "itoa", 164217),
+    ]
+    fig, ax = canvas(81)
+    label(ax, 0.3, 77, "a", "Effect of path length")
+    label(ax, 0.3, 37, "b", "Metadata builds")
+    for j, (kind, tag, who) in enumerate(specs):
+        y = 67 - 16 * (j % 2) - 40 * (j // 2)
+        sub = r.loc[r.contrast == kind].set_index("variant")
+        same = sub.loc[str(who)]
+        member = sub.loc[sub.index.str.isnumeric()]
+        others = member.drop(str(who))
+        q = sub.loc["bundle"]
+        x0 = 33.5
+        vmin = min(-0.008, float(others.relative_bp.min() / 100)) * 1.25
+        vmax = (
+            max(
+                0.02,
+                float(q.relative_bp / 100),
+                float(same.relative_bp / 100),
+                float(others.relative_bp.max() / 100),
+            )
+            * 1.08
+        )
+        scale = 64.0 / (vmax - vmin)
+
+        def where(row, offset=x0 - vmin * scale, s=scale):
+            return offset + row.relative_bp / 100 * s
+
+        text(ax, 0.4, y + 1.45, tag, b=True)
+        text(ax, 0.4, y - 3.3, "#" + str(who), TEAL)
+        line(ax, x0, y, 98.0, y, GRID, 1.0)
+        line(ax, x0 - vmin * scale, y - 3.8, x0 - vmin * scale, y + 3.8, GREY, 0.6)
+        for i, (_, v) in enumerate(others.sort_values("relative_bp").iterrows()):
+            ax.scatter(
+                where(v),
+                y + ((i % 7) - 3) * 0.83,
+                s=8,
+                c=FADE,
+                marker="o",
+                edgecolors="white",
+                lw=0.15,
+            )
+        ax.scatter(
+            where(q), y + 1.75, s=24, marker="D", color=RUST, edgecolors=WHITE, lw=0.45, zorder=5
+        )
+        ax.scatter(
+            where(same), y - 1.75, s=32, marker="o", color=TEAL, edgecolors=WHITE, lw=0.45, zorder=5
+        )
+        text(ax, 118, y + 2.20, f"{q.relative_bp / 100:+.3f}%", RUST, False, "right", 8.2)
+        text(ax, 118, y - 2.20, f"{same.relative_bp / 100:+.3f}%", TEAL, True, "right", 8.2)
+        ticks = [[0, 2, 4, 6], [0, 2, 4, 6], [0, 0.2, 0.4, 0.6], [0, 0.02, 0.04, 0.06]][j]
+        for v in ticks:
+            pos = x0 + (v - vmin) * scale
+            if v > 0:
+                line(ax, pos, y - 1.1, pos, y + 1.1, GREY, 0.6, zorder=1)
+            text(ax, pos, y - 5.7, (f"{v:g}%" if v else "0"), FADE, align="center", sz=8)
+    for x, c, m, t in [
+        (45, FADE, "o", "Others"),
+        (68, RUST, "D", "Rollup"),
+        (90, TEAL, "o", "Named PR"),
+    ]:
+        ax.scatter(x, 77, s=20, marker=m, color=c)
+        text(ax, x + 2.7, 77, t, sz=8)
+    line(ax, 0.3, 41, 118, 41)
+    save(fig, 8)
+
+
+def main():
+    functions = [design, selection, coverage, sensitivity, histories, budgets, reversal, mechanisms]
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))
+    p.add_argument("--output", type=Path)
+    args = p.parse_args()
+    global PAPER
+    if args.output:
+        PAPER = args.output
+    PAPER.mkdir(parents=True, exist_ok=True)
+    for i, f in enumerate(functions, 1):
+        if not args.only or i in args.only:
+            f()
+
+
+if __name__ == "__main__":
+    main()

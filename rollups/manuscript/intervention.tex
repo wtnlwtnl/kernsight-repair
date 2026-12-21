@@ -1,0 +1,125 @@
+\section{RQ4. What can an additional match tell a maintainer?}\label{sec:intervention}
+
+We follow the evidence through three decisions. Would a maintainer have a reason to look at the additional member? Can removing a change reverse the increase without losing desired behavior? Can one choose a sufficient set of edits from the isolated comparisons alone? The unit changes here. We first match the complete panels to public triage records. We then follow specific edits, including outcomes that weaken a proposed diagnosis. Finally we check whether a prediction obtained by combining isolated measurements agrees with a build we can withhold.
+
+\subsection{Links to public triage}
+
+Rust publishes weekly triage reports. We joined headings explicitly identifying a member as merged in a rollup, using a fixed revision of the \href{https://github.com/rust-lang/rustc-perf/tree/ee091931ffa5a28947ea277053ad1545aaadad9e/triage/2026}{reports}. These headings first appear in our data on 11~October. Earlier reports often use the bundle number. Among 73 complete panels, 45 have a member heading in the 20 reports inspected. Eighteen of these 45 have a positive gap. In 12 of the 18, a member listed in a regression or mixed section adds coverage beyond the best single member. This holds for every choice among ties. Requiring a regression-only heading leaves six. Excluding the motivating case \pr{165760} leaves 11 of 17 under the broader criterion.
+
+We read the text adjoining all 23 potentially additional member headings in those sections and release \data{context/attention.csv}{line references and interpretations}. A heading can be generated routinely. Even an explicit discussion may attribute the effect to noise, as in \pr{165151}. The reports draw on the same performance service. They document what entered triage, without independently validating a match.
+
+\subsection{From a common parent to a real reversal}
+
+\paragraph{The pattern in \pr{165760}.}
+In the \rs{triage/2026/2026-11-15.md}{15~November report}, all five members matching increases appear in regression or mixed sections. An additional PR appears under improvements. Of the five, four have at least one exclusive match. Together they cover all of $U$ (Fig.~\ref{fig:reversal}). The remaining member, \pr{163992}, shares its single match with \pr{164217}. The changes concern different parts of the compiler, including a Windows calling convention, checking whether fields are read, an experimental trait and source positions on paths.
+
+\graphic{Fig7}{Which configurations improved at reversal? Each column is one of the 158 flags on \pr{165760}. The top rows show matching individual changes. The last row marks flagged decreases at the later reversal of \pr{165458}. We group columns by the first matching row in the order shown. This figure uses only the original service measurements.}{reversal}
+
+Rust reverted the leading member in \pr{165856}, roughly 42 hours after the rollup landed. All 81 of its matches declined relative to the revert's own parent, 76 enough to flag. For the 54 additional configurations, 44 declined, but the median change was just $-0.0074$\% and none flagged. Among the 23 unmatched configurations one decrease flagged. The reversion has a later parent. The result is selective directional evidence. Subtracting its magnitude from the earlier increase would mix two different comparisons.
+
+\paragraph{What the change bought.}
+The byte count in the name of certain 32-bit Windows functions can affect whether a caller finds its target. We selected the versions from the public comparisons and compiled \href{https://github.com/rust-lang/rust/blob/c99bff8cd92cfc7545121db13506095828082138/tests/assembly-llvm/win32-byte-count-suffix.rs}{fixed upstream symbol tests} with nine official toolchains spanning the original edit, revert, replacement trial and later rollup. The host was Linux. We examined emitted assembly, LLVM intermediate representation (IR), object symbols and a ThinLTO archive. We did not run Windows applications. The new test prelude initially failed to compile with three earlier compilers. We record those failures and use a common reduced prelude on all nine. Six support both versions and the results agree.
+
+For an over-aligned argument on the i686 MSVC target the suffix should be 8 for the fastcall, stdcall and vectorcall examples. It was 4 before the change, became 8, returned to 4 upon reversion and became 8 again with the replacement (Table~\ref{tab:abi}). We checked these three target-specific expectations after inspecting the recorded labels. All 49 common expectations passed throughout, as did the three suffix checks on the GNU target. Six IR expectations distinguished the affected versions (two matches versus six), while six object-level checks on a different set of functions and three archive checks all passed. A check using only the latter symbols would have missed the problem.
+
+\begin{table}[tbp]
+\caption{Original implementation, reversal and alternative for Windows symbols. Percentages are changes in median instruction references for Linux compilation relative to each row's own base. The last column counts MSVC suffixes matching the three expected assembly names.}\label{tab:abi}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Transition & Hello & 64 exports & \code{itoa} & Suffixes\\
+\midrule
+Isolated \pr{165458} & $+2.448$ & $+1.473$ & $+0.003$ & $0\to3$\\
+Rollup \pr{165760} & $+2.624$ & $+1.684$ & $+0.037$ & $0\to3$\\
+Revert \pr{165856} & $-2.350$ & $-1.632$ & $-0.036$ & $3\to0$\\
+Trial of \pr{165881} & $+0.092$ & $+0.364$ & $-0.0001$ & $0\to3$\\
+Isolated \pr{165881} & $-0.075$ & $+0.015$ & $-0.017$ & $0\to3$\\
+Rollup \pr{166059} & $+0.012$ & $+0.145$ & $-0.009$ & $0\to3$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why could a Windows fix cost instructions on Linux?}
+We used three fresh Cachegrind runs on each of three native inputs per compiler and separate compiler self-profiles. The first implementation performed extra work to obtain calling-convention information. Compiling a small Hello World program, executions of the query provider \code{fn\_abi\_of\_instance\_raw} rose from 12 to 26 on the isolated change and fell from 26 to 12 on the revert. The trial of \pr{165881}, directly on the revert, retained the count of 12. The larger exports input went from 64 to 79 and back. The counts locate a plausible mechanism. They do not assign a cost to each query. The small effects on \code{itoa} illustrate the dependence on input.
+
+The service flagged no changes in either direction across 731 x86-64 configurations in the trial. The later rollup \pr{166059} including the revised change also had none. The local exports case still increased by 0.364\% in the trial. A clean report on the service cannot certify an unmeasured input.
+\subsection{Can we distinguish the other matching members?}
+
+We designed two small changes to compiler inputs after reading the patches and discussion. Before measuring, we specified the expected member for each contrast. We ran both contrasts and one unrelated crate with the same 26 official compilers (parent, whole, 24 members). Each of the six inputs was measured three times per version, giving 468 process records. Let $I_v(x)$ denote the median instruction references when version $v$ processes input $x$. For an expanded input $x$ and a simpler input $z$ we report
+\begin{equation}
+ T_v(x,z)=\bigl[I_v(x)-I_v(z)\bigr]-\bigl[I_P(x)-I_P(z)\bigr].
+\end{equation}
+This removes an input-independent shift in compiler cost. A percentage for $T$ uses the parent contrast $I_P(x)-I_P(z)$ as denominator. For a direct build of \code{itoa}, we simply compare with the parent.
+
+\graphic{Fig8}{Contrasts on all 24 individual compilers and the whole merge. Vertical offsets separate symbols. Each row has its own scale. (a) Change in extra parsing work to process longer paths. (b) Change in the cost of deriving two traits and in the overall cost of compiling a library. The numbers at right give the rollup and named member estimates.}{mechanism}
+
+\paragraph{Path spans.}
+\pr{165047} changes how the parser tracks source spans along a path. We held the value fixed and changed 4,096 references from one segment to eight, padding the source to keep byte length constant. We measured parsing alone. A separate compilation emitted the same 16,384 bytes of constant data across all 78 combinations of path length and version. Extending the path added 32,483,433 instructions on the parent. The extra cost rose by 2,081,016 on the specified member and by 2,081,055 on the rollup. No other member exceeded 16,462 (Fig.~\ref{fig:mechanism}a). Four segments gave an intermediate absolute change of 883,735 for the same member.
+
+\paragraph{Field reads.}
+\pr{164217} changes how the compiler treats field reads in derived implementations. We generated 32 structures with and without derived \code{Clone} and \code{Debug}. The cost difference in a metadata build rose by 309,854 instructions for this member and 318,271 for the bundle. No other member exceeded 27,056. For both planned contrasts the targeted member remains ahead when comparing its smallest difference, computed from the extrema of all four inputs to $T$, with the largest for each competitor. For \code{itoa} the same member has the highest median increase, just 0.070\%, and its range overlaps a competitor's. These are tests of mechanisms on selected inputs. They do not pin each historical flag on the corresponding code path.
+
+\subsection{A second reversal and two limits to that interpretation}
+
+We searched merged PR titles for \emph{revert} from 1~August through 20~December. The 38 returned PRs yielded 19 references to earlier members. A narrower pattern requiring an explicit reversal or the phrase \emph{rollup merge of} identified 12. Seven concerned a rollup with increased flags, five had a comparison of the original member on at least one of these configurations and three had an overlapping comparison on reversal. We report \data{results/action_support.csv}{all three}, including a negative result. Two of the reversals landed individually and one was measured as a member of a later rollup. This is a retrospective accounting of support. The search misses revisions with other titles.
+
+The second stand-alone case, \pr{162523}, concerns a change in the trait solver. Its original six-member rollup \pr{162487} had just one measured member, \pr{161423}. It therefore contributes no complete panel. The service flagged 369 increases. Of these, 347 had a matching member result, 11 a measured non-match and 11 no result for that member. The later reversal flagged decreases in 344 of the 347, one of the 11 non-matches and had no observations on the remaining 11. The reimplementation in \pr{163936} had no flagged change on the 301 original configurations still available. A different configuration increased enough to flag.
+
+We compiled six unrelated crates to metadata with each of seven official toolchains. Isolating the member increased instructions by 4.75--5.32\% across the six inputs. The revert decreased them by 4.54--5.05\%. Changes for the reimplementation were all within 0.10\% of its own parent. The \data{results/case_ui.csv}{56 functional checks} across four upstream files add important context. An alias test under experimental solver options fails to compile in all seven versions. Only checking its exit code would have missed the disappearance of the expected error on line 29 upon reversal, while the error on line 37 persisted. The later implementation restored the line 29 error. A separate test includes an upstream comment that an expected rejection should ideally be accepted. Agreement with a test is a narrower claim than language correctness.
+
+Two counterexamples guard against interpreting every later improvement as validation. In pilot \pr{166230}, the trial of \pr{166248} directly on the bundle produced flagged decreases on all 12 matches of \pr{165934} and also on ten of 11 configurations \emph{without any} member match. A forward change can benefit a broader set. For \pr{164894} an isolated reversal of \pr{164869} showed no flagged change among 29 available original configurations. Its targeted member had no flagged match in the first place. A revert title alone is weak evidence of a performance response.
+\subsection{How much can one infer about combinations?}\label{sec:projection}
+
+\paragraph{Even the direction can differ.}
+Among the 1,270 increased configurations, 88 in 12 events have individual members flagging changes in \emph{both} directions. Across all common keys of the same complete panels we also found 9,026 configurations with no flag for $W$. Of these, 92 in 12 events have both signs among the members. This is compatible with partial cancellation, though noise and other non-additive effects could produce the same pattern. A rule that treats every increase as surviving combination has little justification on such inputs.
+
+\paragraph{Two additive projections.}
+For one key, let $P$ and $W$ also denote measured costs, and let $e_i$ be the signed cost of $P+i$ minus $P$. Suppose we remove the members in $S$. For a nonempty proper subset, one can start with the observed merge or with the parent,
+\begin{equation}
+ \widehat C_W(S)=W-\sum_{i\in S}e_i,\qquad
+ \widehat C_P(S)=P+\sum_{i\notin S}e_i.
+ \label{eq:anchors}
+\end{equation}
+Their difference is always $W-P-\sum_i e_i$. Even when individual effects are measured precisely, applying an edit to a different background can change its cost. And an error in measuring $P$ enters once for each summand. A residual cannot distinguish these explanations.
+
+For each rollup we averaged the absolute residuals over its flags as a percentage of the parent. The across-rollup mean was 0.323\%, compared with 0.595\% for predicting no change from the parent. Summing only the signed changes that passed the service rule gave a smaller mean absolute error of 0.220\%, yet predicted a nonpositive joint change more often (mean 18.8\% versus 10.1\%). This is an error analysis conditional on an observed whole-merge increase.
+
+Extrapolating to the endpoints reveals the stakes. Adding all changes to $P$ misses 326 observed flags. Subtracting all changes from $W$ leaves 257 flagged increases even though undoing the entire source difference should give $P$. For decisions we give both models the actual two endpoints. We find the smallest number of removals predicted to clear every original increase under the same thresholds, retaining all signed effects at interior points. We use a finite search with a safe pruning bound.\footnote{For a given key, at most the sum of the $k$ largest positive effects among the remaining members can be removed with $k$ more edits. Prune a branch if this cannot meet the required reduction for any one key. The maximizing members can differ across keys, so satisfying every bound is only necessary.}
+
+\begin{table}[tbp]
+\caption{Decisions inferred from unmeasured combinations. The two middle columns count events where the indicated projection permits a single removal. The last two count disagreements about the minimum size and whether one edit suffices. Event sets overlap.}\label{tab:projections}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Inputs & Events & From $W$ & From $P$ & Size differs & One differs\\
+\midrule
+All flags & 73 & 32 & 29 & 45 & 23\\
+Primary & 49 & 32 & 27 & 24 & 15\\
+Full & 63 & 37 & 30 & 32 & 21\\
+Incremental & 60 & 35 & 33 & 33 & 21\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two projections look similar in aggregate, but they disagree on whether one removal suffices in 23 rollups (Table~\ref{tab:projections}). Changing only the protected workloads also matters. For the 49 rollups with primary flags, switching from all to primary flags changes the answer about minimum size in 22 events under $\widehat C_W$ and 25 under $\widehat C_P$. In \pr{165760}, the four members sufficient to cover the observed union contrast with projected minima of 24 and 20 removals for all 158 flags. Those large numbers are symptoms of extrapolation to unmeasured subsets. They supply no warrant for reverting an entire batch.
+\paragraph{Can a projection contradict a build we already have?}
+The last example exposes a way to check the predictions on \emph{every} complete rollup. Consider retaining just member $i$. This is a build we observed, $P+i$. Withhold its count and subtract all the other measured effects from $W$. Judge the predicted version clear if it no longer flags an increase on any key in $D$. Then consult the withheld row. We do not score $\widehat C_P$ here because it would simply return the withheld value. This comparison checks extrapolation across $n-1$ deletions. For a two-member rollup it also tests single deletions. Our only complete pair, \pr{167183}, has 31 flags and all 31 match the same member. In that case the projection correctly distinguishes the two choices.
+
+\begin{table}[tbp]
+\caption{Predicting the state retaining one member, evaluated against its measurement. False clear means at least one original increase still flags. False alarm means none do. Counts pool 831 rows. Mean error averages within rollup and then over 73 rollups.}\label{tab:remainder}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Prediction & False clear & False alarm & Mean error (\%)\\
+\midrule
+Parent (all clear) & 204 & 0 & 29.8\\
+Whole (none clear) & 0 & 627 & 70.2\\
+Subtract other effects & 54 & 373 & 43.8\\
+Subtract only flagged effects & 32 & 399 & 43.7\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across all rollups, subtracting the other effects reduces false clearances relative to always predicting the parent, at the cost of many false alarms (Table~\ref{tab:remainder}). With equal weight for each kind of error, its event-weighted error is 14.0 points higher (paired bootstrap interval 3.3--25.1). In 47 of 73 rollups it makes at least one wrong decision, including nine of the 16 with at most five members. The 831 predictions are dependent. For each key the signed error of the unfiltered model is the same additive residual for every withheld member in a rollup. The threshold decision can still change with the member.
+
+In 12 rollups the model requires removing everything even though at least one measured singleton cleared the target. In one more, \pr{164285}, it predicts a passing singleton even though none passed. Giving the model the actual measurements at $n-1$ removals changes the projected minimum in all 13. The two projections still disagree on minimum size for 44 of 73 events and on whether one removal suffices for 23. Neither the success nor the failure of this extreme prediction establishes what happens in the middle of a large rollup.

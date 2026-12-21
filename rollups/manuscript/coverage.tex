@@ -1,0 +1,47 @@
+\section{RQ1. Availability and additional coverage}\label{sec:coverage}
+
+\subsection{Who gets measured?}
+
+Of the 351 rollups, 177 (50.4\%) had at least one x86-64 instruction flag. Their historical bot summaries comprise 95 mixed results, 76 regressions, five improvements and one unclassified record. We found no usable member comparison for 78 of the 177 rollups and incomplete data for another 26. Of the 73 complete panels, just two date to August (Fig.~\ref{fig:selection}). Allowing analysis on the intersection of keys measured for all members adds one rollup and four configurations. The main obstacle is an absent comparison for an entire member.
+
+\graphic{Fig2}{Availability by UTC merge month in 2026. All counts rollups. Flag counts those with an increase passing the service rule. Full requires measurements for every member on every flagged key. Gain counts complete rollups with $G>0$. Bars divide the flagged rollups into full, partial and absent member coverage. December (*) ends on the 13th.}{selection}
+
+Complete rollups have a median of nine members and ten flagged configurations. The corresponding medians in the incomplete group are eight and two. Among flagged events, 51 of 95 with a mixed bot summary have complete panels, compared with 19 of 76 in the regression category. A complete-case analysis therefore overrepresents broad sets of flags and mixed outcomes. With one flag it is mathematically impossible to have $G>0$. Forty of the 104 incomplete panels and eight of the 73 complete panels have just one.
+
+A comparison could be available without a public notification. Across 101 incomplete events, we found 912 verified unrolled revisions without either a linked result or a structured request. After scoring, we \data{context/UNANNOUNCED.md}{fixed a sample} using the smallest hash of event, member and version with a common prefix in each such event. For each of the 101 lookups the service reported that it could not find the requested end revision. A known comparison returned 643 configurations both before and after the audit. This check leaves 811 unqueried revisions and makes no assumption about their availability.
+
+\subsection{How much does one member miss?}
+
+The 73 panels contain 831 members and 1,270 flagged configurations. Of 16,141 member--configuration pairs, 1,347 match. Five rollups have no matching member, 29 have one, and 39 have at least two. In eight of those 39, one member covers every configuration that could be matched by any member. Thus counting multiple matches would overstate the opportunity to learn something about a different configuration.
+
+In \textbf{31 of 73} rollups, even the best single member leaves additional matches available (42.5\%, Wilson interval 31.8--53.9\%). Among the 65 with at least two flags, the corresponding count is 31 (47.7\%). The mean coverage across rollups rises from 73.33\% for the best single member to 81.78\% for the union. The mean of the paired differences is 8.46 percentage points (bootstrap interval 5.71--11.43, week resampling 6.16--11.13). The median gain is zero (Fig.~\ref{fig:coverage}). Deleting one rollup at a time puts the mean between 7.88 and 8.57 points. Excluding all pilot examples leaves 30 of 70, and the last time slice has six of 13.
+
+For rollups with at most ten members, 11 of 40 have a gain. For larger rollups the count is 20 of 33. The split persists when requiring two or more alerts (11 of 34 and 20 of 31). A larger roster provides more opportunities both for distinct effects and for accidental matches. The two groups have similar total numbers of flagged configurations (633 and 637). Dropping all events with any new error marker in the service comparisons leaves 31 of 70 positive. Further excluding pilot events, duplicate listings and mismatches in the PR diff statistics leaves \data{results/quality_groups.csv}{29 of 65}.
+
+\graphic{Fig3}{Coverage of the whole-merge flags, one bar per complete rollup. The dark segment is attainable by a single member chosen in hindsight. The middle segment is the gain from completing the search. Gray is the share still unmatched after testing every member.}{coverage}
+
+Pooling configurations gives 899 best-member matches and 1,059 union matches. The pooled difference of 160/1,270 (12.6 points) weights large rollups more heavily. The example in Fig.~\ref{fig:design} supplies 54 of those 160. Just 34 rollups have every flag matched by some member. The mean unmatched fraction is 18.22\%. Thus a full scan can remain inconclusive for a substantial part of the original report.
+
+We also solved the finite set cover problem on the observed match sets. To reproduce $U$, the minimum number of members was zero for five rollups, one for 37, two for 22, three for seven and four for two. This is a count of how many recorded comparisons one would need to \emph{display} all attainable matches, given hindsight. A single defect could influence several builds, and one PR can contain many changes. These counts do not estimate numbers of defects or code edits to make.
+
+\subsection{What is identified without selection assumptions?}
+
+Table~\ref{tab:missing} shows what the known entries alone imply. Among the incomplete rollups the gain is forced to zero in 48, including eight with multiple flags. The remaining 56 admit completions with or without a gain. Over all 177 flagged rollups, the proportion with additional evidence can range from 17.5\% to 49.2\%. The lower endpoint already includes the 31 complete observations. The upper endpoint assumes every unresolved opportunity materializes.
+
+\begin{table}[tbp]
+\caption{Attainable ranges over binary completions. Fixed counts rollups with the same $G$ in every completion. The last column gives the mean gain in percentage points, with each included rollup weighted equally.}\label{tab:missing}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Group & Rollups & Fixed & With $G>0$ & Mean $100G/d$\\
+\midrule
+All flagged & 177 & 121 & 31--87 & 3.49--20.91\\
+Any member data & 99 & 81 & 31--49 & 6.24--13.59\\
+All members measured$^{a}$ & 74 & 74 & 31 & 8.34\\
+Complete & 73 & 73 & 31 & 8.46\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\noindent\footnotesize $^{a}$One rollup lacks observations on two of its flagged configurations for some members. Its gain is nevertheless fixed. Groups are nested.
+\end{table}
+
+The endpoint is conditional on the flags that the service returned. Measuring an entirely new build could change the threshold, and a future suite could add or remove workloads. Neither change is among the completions in Table~\ref{tab:missing}.

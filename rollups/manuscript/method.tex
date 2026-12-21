@@ -1,0 +1,69 @@
+\section{Design and measurements}\label{sec:method}
+
+\subsection{Sampling frame and study sequence}
+
+We searched merged PRs in \code{rust-lang/rust} from 1~August through 13~December 2026 UTC. The window spans a change in the availability of published triage results and leaves at least a week before our cutoff. We split searches into disjoint intervals of at most 14 days and required complete retrieval of every reported result. Searching titles for \emph{rollup} returned 354 PRs. Three were reverts. Requiring a rollup title with a count and the phrase \emph{pull requests} retained 351. A second title search on that phrase found the same 351. The population is thus defined by title and merge time. We cannot rule out merges with other naming conventions.
+
+We recorded the \data{PROTOCOL.md}{collection plan} before collecting this cohort. A 2025 example, five in-window examples and the service implementation were already familiar. In particular we had seen all member results for \pr{166230}. We then fixed the \data{DESIGN.md}{panel and replay rules} after inspecting rosters, availability and bot summaries, before scoring the cohort. We identify later diagnostics, local measurements and case analyses as exploratory. Their plans record the evidence already seen. These versioned decisions do not constitute independent preregistration. We report results excluding all five examples and separately for merges from 21~November onward. The latter slice overlaps the pilot.
+
+\subsection{Joining the measurement records}
+
+For each rollup, we used its first parent $P$, the merge revision $W$ and the list of successful members from its description. We matched public bot tables by both parent and exact member set. Seven rollups had two tables. For each member we preferred the first listed build with a comparison link on that parent, then the first successful listing. The rule did not inspect the direction of change. Of 3,225 member PRs, 3,201 had such a build identifier. For all 3,201 we checked the revision, the first parent and the PR number in the unrolled commit title against GitHub. A build identifier alone does not imply a benchmark run.
+
+We sought comparison links in both rollup and member discussions. The cutoff for creating a comment was 00:00 UTC on 21~December 2026. We queried the \href{https://perf.rust-lang.org/}{Rust performance service} for all 351 whole-merge pairs and for member builds with either a comparison link (1,078) or a structured triage request without a link (8). Unannounced measurements could escape this procedure. We required the requested start and end revisions, contiguous comparison status, expected build type, matching PR identity, a version date before the cutoff and available compile measurements. One service record for member \pr{160203} named rollup \pr{161134} as its PR. We set this comparison aside and retained its record for audit. There were 1,085 usable member comparisons.
+
+Our sample can only include measurements returned by the service. A benchmark failing before a measurement is reported could be missing entirely. Nineteen comparisons in six rollups contain at least one new error marker from the service. We retain such rollups when we have the required measurements and check the effect of excluding them.
+
+The version date is revision metadata. It cannot date a measurement or reconstruct precisely what was visible when a maintainer acted. The service can recompute comparisons and an old comment can be edited. We analyze a snapshot, retaining timestamps, revision pairs, source identifiers and response digests. The release omits participant names and conversation bodies. The \href{\artifact/archive}{instruction archive} contains 829,590 rows across platforms, including the excluded comparison and five follow-up comparisons. Our sampling unit throughout is one rollup.
+
+\subsection{Flags and exact matches}\label{sec:flags}
+
+We study the user-mode instruction count (\code{instructions:u}) for compilation on x86-64 Linux. A configuration key joins benchmark name, profile, scenario, target, backend and front-end thread count. These distinctions separate, for example, a full optimized build from an incremental check on unchanged code. The archive has 878 distinct x86-64 keys over time. Coverage and naming vary by version. We require equality of keys within each merge and equality of the reported base count on a key.
+
+Let $a_k>0$ be the reported base statistic for key $k$ and $x_{vk}$ the value for version $v$. A flag requires $x_{vk}>a_k$ and the service's \code{is\_relevant} bit. We independently reconstructed that bit to check units and rounding. For instruction counts, write $r=|x_{vk}-a_k|/a_k$ and $t$ for the returned noise threshold. The rule requires $r\ge\max(t,0.0001)$ and at least two of
+\[
+ r\ge 1.5t,\qquad r\ge 3t,\qquad r\ge 0.002,\qquad r\ge 0.01 .
+\]
+The \rs{site/src/comparison.rs\#L1363-L1574}{service implementation} derives $t$ from historical changes using the upper quartile plus three interquartile ranges, with a fallback of 0.002. We take the returned $t$ as given. This is an operational magnitude rule, with no specified false discovery rate. We verified the rule against all eligible x86-64 instruction rows. Bot summaries can combine directions, omit configurations and use other filters. We retain the historical summary separately.
+
+For each rollup define
+\begin{align}
+ D &= \{k:\text{the whole merge } W \text{ flags } k\},\qquad d=|D|,\\
+ H_i &= \{k\in D:\text{the unrolled build }P+i\text{ flags } k\},\\
+ U &= \bigcup_{i=1}^{n} H_i,\quad \bmax=\max_i |H_i|,\quad \gap=|U|-\bmax .
+ \label{eq:gap}
+\end{align}
+We require $d>0$ and a measurement on every $(i,k)$ in the member-by-$D$ matrix for the main analysis. An empty match set is admissible. The primary endpoint is the proportion with $\gap>0$. We also report $\bmax/d$, $|U|/d$, $\gap/d$ and $1-|U|/d$. For any best member $j$, $\gap=|U\setminus H_j|$ even if several members tie. The identities of the additional configurations may depend on the tie.
+
+\graphic{Fig1}{Individual builds share a parent. The rectangles on the right partition the 158 flagged configurations of \pr{165760} using a best member. The last group may reflect interactions, subthreshold changes, measurement noise or other differences between builds.}{design}
+
+A match records that the same configuration crossed the rule in the same direction in two comparisons (Fig.~\ref{fig:design}). The measured costs may differ. Neither necessity nor sufficiency for the joint effect follows. For instance, two changes that each raise the count by 0.15\% can yield a joint increase of 0.30\% under additivity, even when neither crosses a 0.20\% cutoff. Conversely, a low common base can make both comparisons appear large.
+\subsection{Attainable bounds with missing comparisons}\label{sec:bounds}
+
+Discarding all incomplete rollups could select precisely those for which investigators anticipated several effects. We complement the complete-panel estimate with a finite-sample identification region, following the principle of bounding missing outcomes \citep{hmtrue}. In an incomplete table let $K_i$ be the known matches, $Q_i$ the unknown cells, $F=\bigcup_i K_i$ and $T=F\cup\bigcup_i Q_i$. A completion is any set of binary choices on the unknown entries. This permissive model imposes no distribution on missingness and no restriction on co-occurrence.
+
+\paragraph{Minimum.}
+The smallest possible gain is
+\begin{equation}
+ G_{\min}=|F|-\max_i |(K_i\cup Q_i)\cap F| .
+ \label{eq:lower}
+\end{equation}
+Every completion covers $F$. A winning member must leave at least the stated number of its cells uncovered. To attain the bound, choose a maximizing member, let it match every allowable cell in $F$ and set all other unknown entries to zero.
+
+\paragraph{Maximum.}
+The largest possible gain is $G_{\max}=|T|-L^*$, where $L^*$ is the smallest feasible maximum row count when covering $T$. To see why, adding one previously uncovered feasible cell increases the union by one and the largest row by at most one. We can therefore attain a maximum with the whole of $T$ covered. There is no advantage to adding redundant matches. Retain $K_i$ and assign each $k\in T\setminus F$ to exactly one member with $k\in Q_i$. For a trial integer upper limit $L\ge\max_i|K_i|$, give each new cell unit supply, connect it to its allowable members, and give member $i$ capacity $L-|K_i|$ to the sink. Integral maximum flow \citep{ford} tests feasibility. Binary search gives $L^*$. Both extrema can be realized independently across rollups under the stated model. These bounds concern the measurement table. They do not assert that every completion is physically possible for one compiler.
+
+\subsection{Estimation and verification}
+
+We give each rollup equal weight, including events with no matches. We also pool configurations to show the effect of size weighting. We report descriptive 95\% Wilson intervals for proportions \citep{wilson} and percentile intervals for paired means from 20,000 resamples of whole rollups \citep{bootstrap}. A second resampling draws UTC calendar weeks with replacement, retaining all events in each drawn week. These intervals summarize sensitivity to composition within the observed frame. They cannot correct selection, recover unmeasured experiments or describe a random sample of projects.
+
+A second implementation reads the archived tables directly, checks the threshold by finding the first qualifying integer increment, and recomputes joins, match counts and 511 deterministic stopping decisions. We compare the bounds with exhaustive completion of small ternary matrices and cross-check the subset search in Sect.~\ref{sec:intervention} against integer optimization. We preserve raw counts and code for recomputing the derived tables.
+\subsection{What local measurement can check}\label{sec:local}
+
+We distinguish the comparisons recorded by the project from measurements we made to challenge an interpretation of those comparisons. The public data cover a large set of workloads. A local experiment can vary a particular input, inspect a generated file or compare combinations of changes the service never tested. We do not combine the counts from the two environments.
+
+We ran the local measurements on an x86-64 Debian~13 guest under KVM, reporting an AMD EPYC 9V74, with 16~GiB of memory and a CPU quota equivalent to four cores. We measured instruction references with Cachegrind from Valgrind 3.24.0 \citep{tools}. Hardware event counts and instruction references under dynamic binary instrumentation can differ, even with identical input bytes. We disable cache and branch simulation and profile the individual compiler or documentation process. Its startup is included. Separate invocations to prepare dependencies, populate an incremental cache or link a binary are outside that count.
+
+Each local cost uses the median of three fresh processes with one front-end thread. Where we check separation we compare the smallest value in the more expensive group with the largest in the other. These ranges describe observed variation. Three runs give little information about the tails. We share the host with other jobs while measuring, record execution order and restrict comparisons to like inputs and settings. The question concerns the work performed by the instrumented process. Timing and instruction counts in the binaries it produces could tell different stories.
+
+For official compilers we check the revision identifier and preserve hashes of the downloaded inputs. We distinguish an output witness, such as a symbol name or diagnostic, from an instruction measurement. The former can rule out a candidate with a low cost. Passing a finite set of witnesses cannot establish semantic equivalence.
