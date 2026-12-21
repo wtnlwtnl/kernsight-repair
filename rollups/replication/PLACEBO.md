@@ -53,3 +53,16 @@ version or different binary layout can introduce variation outside
 this same-file check. The CI sample is selected on earlier service
 responses, with one low-cost task per originally positive event.
 It cannot estimate the share of the 31 historical cases due to noise.
+### Using independent choices of a parent run
+
+Addendum before the first calculation. Also compare the 27 P, W and
+member choices with all 81 combinations that choose the parent run
+for W and the parent run for the member independently, with replacement.
+This preserves each marginal comparison. The number meeting both
+thresholds cannot decrease by sharing a parent, as a *fraction* of
+the choices. The two pass fractions conditional on P are both
+nonincreasing in P, so their empirical covariance is nonnegative.
+Compute the mean and maximum excess from sharing, and count the
+rollups for which it is nonzero. This asks only how the arithmetic
+behaves on those measured values. It is not an estimate of how
+independent infrastructure would perform.
