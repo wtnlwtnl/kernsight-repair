@@ -2,6 +2,7 @@ import json
 import unittest
 
 from ui_results import (
+    EDITION,
     EXCLUDED,
     HERE,
     IGNORED_DIR,
@@ -96,6 +97,8 @@ class DriverTests(unittest.TestCase):
         self.assertIn("--exact", options)
         self.assertNotIn("--bless", options)
         self.assertEqual(len(panic_files()), 20)
+        self.assertEqual(len(EDITION.keys() | panic_files().keys()), 22)
+        self.assertTrue(EDITION.keys() < set(names))
         auto = panic_options(spec)
         self.assertIn("--run=auto", auto)
         self.assertEqual(len(set(auto) ^ set(options)), 2)

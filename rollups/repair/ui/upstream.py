@@ -19,6 +19,7 @@ from trees import LOCK, verify_lab
 from records import ROOT, check
 from ui_results import (
     DIRECTORIES,
+    EDITION,
     EXCLUDED,
     FILES,
     HERE,
@@ -58,6 +59,8 @@ def catalog(lab):
             check(p.is_file() and not p.is_symlink(), "unexpected file")
             names.append(path.as_posix())
     check(len(set(names)) == len(names) and all((ui / n).is_file() for n in names), "test roster")
+    panic_names = {name for name in names if b"run-fail" in (ui / name).read_bytes()}
+    check(panic_names == (panic_files().keys() | EDITION.keys()), "runtime directive list")
     stage0 = source / "build" / TARGET / "stage0/bin"
     llvm = lab / "llvm/bin/llvm-config"
 
@@ -94,8 +97,8 @@ def native(source, root, env):
 
 
 def check_batch(root, source, env, key, files, spec, driver, out, info):
-    if key == "panic":
-        pins = panic_files()
+    if key in ("panic", "edition"):
+        pins = panic_files() if key == "panic" else EDITION
         check(
             files == list(pins)
             and all(sha256(source / "tests/ui" / n) == h for n, h in pins.items()),
@@ -150,7 +153,9 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
     part.replace(dest)
 
 
-def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls, rust_src):
+def run(
+    lab, builds, packs, driver, scratch, out, labels, only, panic_controls, rust_src, edition_controls
+):
     spec = read(HERE)
     check(catalog(lab) == spec, "inputs changed")
     source = lab / "source"
@@ -202,7 +207,12 @@ def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls, 
                 location.symlink_to(source, target_is_directory=True)
                 info["library"] = LIBRARY
                 check((location / "library/std/src/lib.rs").is_file(), "missing std source")
-            menu = [("panic", list(panic_files()))] if panic_controls else batches(spec["files"])
+            if panic_controls:
+                menu = [("panic", list(panic_files()))]
+            elif edition_controls:
+                menu = [("edition", list(EDITION))]
+            else:
+                menu = batches(spec["files"])
             for key, files in menu:
                 if not only or key in only:
                     check_batch(root, source, env, key, files, spec, driver, out, info)
@@ -221,7 +231,13 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--labels", choices=LABELS, nargs="+", default=LABELS)
     p.add_argument("--only", nargs="+")
-    p.add_argument(
+    controls = p.add_mutually_exclusive_group()
+    controls.add_argument(
+        "--edition-controls",
+        action="store_true",
+        help="include execution of the two edition-dependent panic tests only",
+    )
+    controls.add_argument(
         "--panic-controls",
         action="store_true",
         help="run the separate 20-file panic experiment, including execution of the test binaries",
@@ -238,4 +254,5 @@ if __name__ == "__main__":
         a.only,
         a.panic_controls,
         a.rust_src,
+        a.edition_controls,
     )

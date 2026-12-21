@@ -153,6 +153,12 @@ def command(spec):
     return args
 
 
+EDITION = {
+    "macros/unreachable-arg.rs": "de5d7bd33e5e1d5f42314fa6a871018ec03712818734fc39e4eae19042e5f8b5",
+    "macros/unreachable-format-args.rs": "7cc937bea7845a6cb2542c36a155f6432e9664f2724f7a851474c297d02fa8ca",
+}
+
+
 def panic_files():
     path = HERE.with_name("panics.json")
     check(
@@ -169,8 +175,9 @@ def panic_options(spec):
     return ["--run=auto" if arg == "--run=never" else arg for arg in command(spec)]
 
 
-def runtime(folder, builds, records):
-    names = list(panic_files())
+def runtime(folder, builds, records, batch="panic"):
+    check(batch in ("edition", "panic"), "unknown execution control")
+    names = list(EDITION if batch == "edition" else panic_files())
     spec = read(HERE)
     trials = {
         f"{r['file']}" + ("#" + r["revision"] if r["revision"] else ""): r
@@ -179,11 +186,11 @@ def runtime(folder, builds, records):
     }
     values = {}
     for label in LABELS:
-        run = read(folder / f"{label}-panic.json.gz")
+        run = read(folder / f"{label}-{batch}.json.gz")
         build = read(builds / f"{label}.json")
         paired = read(folder / f"{label}-focused-0.json.gz")
         check(
-            run["batch"] == "panic"
+            run["batch"] == batch
             and run["label"] == label
             and run["pack"] == build["pack"]
             and run["binaries"] == build["binaries"]
@@ -219,7 +226,7 @@ def pair(folder, builds, linked=False):
     menu = list(batches(source["files"]))
     check(sorted(x for _, names in menu for x in names) == sorted(source["files"]), "menu")
     expected = {f"{label}-{k}.json.gz" for label in LABELS for k, _ in menu}
-    expected.update(f"{label}-panic.json.gz" for label in LABELS)
+    expected.update(f"{label}-{kind}.json.gz" for label in LABELS for kind in ("panic", "edition"))
     check({p.name for p in folder.glob("*.json.gz")} == expected, "incomplete case set")
     seen = {}
     tools = set()
@@ -293,6 +300,8 @@ if __name__ == "__main__":
     summary = list(summarize(records))
     extra = runtime(args.observed, args.builds, records)
     write(args.output / "runtime.csv", extra)
+    edition = runtime(args.observed, args.builds, records, "edition")
+    write(args.output / "editions.csv", edition)
     print(
         "Runtime controls",
         {k: dict(Counter(r[k] for r in extra)) for k in ("whole", "joint", "run_whole", "run_joint")},
@@ -323,6 +332,18 @@ if __name__ == "__main__":
                         linked=b[label],
                     )
                 )
+    edition_linked = runtime(args.linked, args.builds, linked, "edition")
+    write(args.output / "editions_linked.csv", edition_linked)
+    for x in [edition, edition_linked]:
+        check(
+            {r["test"] for r in x}
+            == {n + "#edition_" + e for e in ("2015", "2021") for n in EDITION},
+            "edition revisions",
+        )
+        print(
+            "Edition controls",
+            {k: dict(Counter(r[k] for r in x)) for k in ("whole", "joint", "run_whole", "run_joint")},
+        )
     write(args.output / "runtime_linked.csv", linked_extra)
     write(args.output / "cases_linked.csv", linked)
     write(args.output / "summary_linked.csv", visible)
