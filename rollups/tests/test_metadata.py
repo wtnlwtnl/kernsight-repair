@@ -2,6 +2,7 @@ import copy
 import json
 import unittest
 
+from metadata_repeat import repeat
 from metadata_results import BASE, changes, check_record, modes, project, summarize, versions
 
 
@@ -23,6 +24,15 @@ class Metadata(unittest.TestCase):
         self.assertIn("--release", modes("release"))
         with self.assertRaises(ValueError):
             modes("debug")
+
+    def test_two_directories(self):
+        pairs, summary = repeat(BASE / "observations", BASE / "repeat")
+        self.assertEqual(len(pairs), 180)
+        self.assertEqual(len(summary), 36)
+        self.assertTrue(all(d["delta_shift"] == d["delta2"] - d["delta1"] for d in pairs))
+        self.assertTrue(all(d["delta_shift"] == 0 for d in pairs))
+        self.assertTrue(any(d["shift"] != 0 for d in pairs))
+        self.assertTrue(all(d["same_digest"] == 0 for d in pairs))
 
     def test_grouping_denominator_and_threshold(self):
         shifts = []

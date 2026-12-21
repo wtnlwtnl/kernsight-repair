@@ -19,7 +19,7 @@ panel, the consumer project and the shuffled run order. It computes
 100 × (measured bytes / parent bytes − 1) on each library and mode.
 Summaries keep the original four library names and the six additional
 ones separate. A negative number denotes a smaller file. Ranges are
-over libraries. There is one build per mode and compiler in the study.
+over libraries. Each round has one build per mode and compiler.
 
 ## Repeat with the original software
 
@@ -38,7 +38,7 @@ cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
 PYTHONPATH=src:case:replication taskset -c "$cpu" python metadata/measure_bytes.py \
   "$temp/lab" "$temp/observations"
 python -S src/metadata_results.py --observed "$temp/observations" --output "$temp/tables"
-diff -u results/metadata_changes.csv "$temp/tables/metadata_changes.csv"
+python -S src/metadata_repeat.py --repeat "$temp/observations" --output "$temp/paired"
 ```
 
 A setup attempt looking only in `target/*/deps` failed to locate the
@@ -48,6 +48,7 @@ under the active target tree to be named in a fresh Cargo artifact
 message. It also checks the final library and the build-finished marker.
 Absolute build paths can affect compiler output. The comparison concerns
 lengths, with digests to distinguish byte equality from equal size.
+
 ## Results in the original directory
 
 All ten dependencies produced nonempty metadata and the consumer compiled
@@ -68,3 +69,23 @@ strings in both settings. Those measurements use a different workload.
 A smaller file here cannot establish a time or memory benefit or safety
 of reverting either change. The weekly report gives the maintainer
 interpretation and our measurements address the size claim only.
+## A second directory
+
+After seeing the first set of results we ran the documented procedure
+again in a different empty directory, keeping the original software
+and order. All 180 files changed digest and increased by 3 to 403 bytes.
+In every library, profile and non-parent compiler pairing (160 pairs),
+the **difference in bytes relative to that round's parent** was identical.
+The largest absolute movement of a relative change was 0.00807 percentage
+points. Each of the four median comparisons with a 10% threshold retains
+its decision on each compiler. Directory, build time, scheduling and
+other run conditions can differ. We did not isolate the cause of the
+offset. These are paired comparisons on the same host.
+
+The [second set of records](repeat/) can be scored against the first
+with `python -S src/metadata_repeat.py`. The
+[paired file table](../results/metadata_repeat.csv) contains both changes
+in bytes and their difference. The
+[second summary](../results/metadata_repeat_groups.csv) gives the
+same four groups per version. A new run need not reproduce the absolute
+length or rounded percentage in either location.
