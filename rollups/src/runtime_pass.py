@@ -25,6 +25,7 @@ from ui_results import (
     panic_files,
     panic_options,
     read,
+    runtime,
 )
 
 PINS = BASE / "run_pass.json"
@@ -125,6 +126,26 @@ def status(records):
         yield dict(group=group, whole=a, joint=b, run_whole=c, run_joint=d, cases=n)
 
 
+def selection(original, fail_controls, pass_controls):
+    """Count distinct test revisions in each linked follow-up, without double counting."""
+    initial = {case_name(r): r for r in original}
+    check(len(initial) == len(original), "duplicate linked revision")
+    seen = set()
+    for name, records in (("fail", fail_controls), ("pass", pass_controls)):
+        for row in records:
+            key = row["test"]
+            check(key in initial and key not in seen, "unpaired or repeated revision")
+            check(all(row[k] == initial[key][k] for k in LABELS), "unmatched no-run results")
+            seen.add(key)
+        yield dict(
+            selection=name,
+            revisions=len(records),
+            failed_both_no_run=sum(r["whole"] == r["joint"] == "failed" for r in records),
+            passed_both_auto=sum(r["run_whole"] == r["run_joint"] == "ok" for r in records),
+            different_status=sum(r["run_whole"] != r["run_joint"] for r in records),
+        )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--observed", type=Path, default=BASE / "run_pass")
@@ -135,6 +156,10 @@ if __name__ == "__main__":
     records = list(outcomes(args.observed, args.linked, args.builds))
     write(args.output / "run_pass.csv", records)
     write(args.output / "run_pass_summary.csv", list(status(records)))
+    linked = list(pair(args.linked, args.builds, linked=True))
+    failures = runtime(args.linked, args.builds, linked)
+    failures += runtime(args.linked, args.builds, linked, "edition")
+    write(args.output / "runtime_selection.csv", list(selection(linked, failures, records)))
     print(
         "Run-pass directives",
         len(pinned_files()),

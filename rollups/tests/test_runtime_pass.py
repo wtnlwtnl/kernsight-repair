@@ -3,7 +3,14 @@
 import unittest
 from collections import Counter
 
-from runtime_pass import discovered_inputs, has_directive, pinned_files, positive_batches, status
+from runtime_pass import (
+    discovered_inputs,
+    has_directive,
+    pinned_files,
+    positive_batches,
+    selection,
+    status,
+)
 
 
 class RuntimePassTests(unittest.TestCase):
@@ -50,3 +57,17 @@ class RuntimePassTests(unittest.TestCase):
         ]
         result = {(r["run_whole"], r["run_joint"]): r["cases"] for r in status(data)}
         self.assertEqual(result, {("ok", "failed"): 2, ("failed", "ok"): 1, ("ok", "ignored"): 1})
+
+    def test_linked_selection(self):
+        original = [
+            dict(file="main.rs", revision=k, whole="failed", joint="failed") for k in ("a", "b")
+        ]
+        one = dict(test="main.rs#a", whole="failed", joint="failed", run_whole="ok", run_joint="ok")
+        two = dict(one, test="main.rs#b", run_joint="ignored")
+        failure, positive = selection(original, [one], [two])
+        self.assertEqual(failure["passed_both_auto"], 1)
+        self.assertEqual(positive["passed_both_auto"], 0)
+        self.assertEqual(positive["different_status"], 1)
+        for bad in (one, dict(two, test="main.rs"), dict(two, joint="ok")):
+            with self.assertRaises(ValueError):
+                list(selection(original, [one], [bad]))

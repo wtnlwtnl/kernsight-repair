@@ -60,3 +60,9 @@ already checked the directory marker for each batch. The test list
 and the observed outcomes are unchanged. This leaves 203 files and
 205 revisions after expanding the two files with `std` and `core`
 directives. Both harnesses report 205 passes on these revisions.
+The [runtime comparison](results/runtime_selection.csv) matches both
+follow-ups to the linked cases by file and revision. It checks that no
+revision occurs twice across selections, requires the same two initial
+statuses and counts control revisions that failed on both compilers in
+the linked pass. A status difference under automatic execution includes
+a change from success to ignored, even without a new failure.
