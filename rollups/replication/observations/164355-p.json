@@ -1,0 +1,103 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 32686572,
+      "sha256": "6532359d582adb5e9c66d622cbcc77e94ef92dcb4af01947bf3abb0a32e62734",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 102113316,
+      "sha256": "7e732cb623a8467613dfcc25323cb8dc021382919228d7ac186561dbe3cb4e1c",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "argv": [
+    "--crate-name",
+    "bitmaps",
+    "--edition=2021",
+    "src/lib.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "lib",
+    "--emit=dep-info,metadata",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--cfg",
+    "feature=\"default\"",
+    "--cfg",
+    "feature=\"std\"",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values(\"default\", \"std\"))",
+    "-C",
+    "metadata=eb60feeb69ed63cd",
+    "-C",
+    "extra-filename=-041cff935dee3379",
+    "--out-dir",
+    "$LAB/task/measurement/out",
+    "-Znext-solver=globally",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich"
+  ],
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "bitmaps",
+    "--profile",
+    "check",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=globally"
+  ],
+  "cell": 25,
+  "compiler": "rustc 1.101.0-nightly (8a9dd7abd 2026-10-15)\nbinary: rustc\ncommit-hash: 8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c\ncommit-date: 2026-10-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "cpu": [
+    2
+  ],
+  "event": 164355,
+  "input": "bitmaps-3.2.1-new-solver",
+  "position": 4,
+  "role": "p",
+  "runs": [
+    {
+      "finished": "2026-12-21T13:19:21+00:00",
+      "instructions": 1687225555,
+      "patched": 0,
+      "prepared": "2026-12-21T13:18:50+00:00",
+      "repeat": 1,
+      "started": "2026-12-21T13:18:50+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-21T13:19:55+00:00",
+      "instructions": 1687229650,
+      "patched": 0,
+      "prepared": "2026-12-21T13:19:21+00:00",
+      "repeat": 2,
+      "started": "2026-12-21T13:19:21+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-21T13:20:35+00:00",
+      "instructions": 1687378332,
+      "patched": 0,
+      "prepared": "2026-12-21T13:19:55+00:00",
+      "repeat": 3,
+      "started": "2026-12-21T13:19:55+00:00",
+      "warm": 0
+    }
+  ],
+  "sha": "8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c",
+  "source": "fb1373b145892bef99a45ab59d85fdfe60b1684fc4cab5e5a64b66d9db97a90e",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}

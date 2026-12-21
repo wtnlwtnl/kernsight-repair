@@ -1,0 +1,105 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 32897936,
+      "sha256": "79aed23f5698443e9162fdd04b9d1e2eb20f789659afb4730ffd42a92665c248",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/7d0f9b4ec5b8de471b47bd554c788f05dab55713/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 101690512,
+      "sha256": "8fd4889d08d5c458fd13d9a3306326b68ed32dc57f00c1b25e60078acdeef41a",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/7d0f9b4ec5b8de471b47bd554c788f05dab55713/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "argv": [
+    "--crate-name",
+    "unicode_normalization",
+    "--edition=2018",
+    "src/lib.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "lib",
+    "--emit=dep-info,metadata,link",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--cfg",
+    "feature=\"default\"",
+    "--cfg",
+    "feature=\"std\"",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values(\"default\", \"std\"))",
+    "-C",
+    "metadata=8869539b6aaceb67",
+    "-C",
+    "extra-filename=-812a38f620d40caa",
+    "--out-dir",
+    "$LAB/task/measurement/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/tinyvec_macros/dae4282b78017f08/out",
+    "--extern",
+    "tinyvec=$LAB/task/project/target/debug/build/tinyvec/4122aced4260f090/out/libtinyvec-4122aced4260f090.rmeta",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich"
+  ],
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "unicode-normalization",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 580,
+  "compiler": "rustc 1.101.0-nightly (7d0f9b4ec 2026-10-25)\nbinary: rustc\ncommit-hash: 7d0f9b4ec5b8de471b47bd554c788f05dab55713\ncommit-date: 2026-10-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "cpu": [
+    2
+  ],
+  "event": 164894,
+  "input": "unicode-normalization-0.1.24",
+  "position": 4,
+  "role": "w",
+  "runs": [
+    {
+      "finished": "2026-12-21T14:01:30+00:00",
+      "instructions": 1530714193,
+      "patched": 0,
+      "prepared": "2026-12-21T14:00:43+00:00",
+      "repeat": 1,
+      "started": "2026-12-21T14:00:43+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-21T14:02:09+00:00",
+      "instructions": 1533203501,
+      "patched": 0,
+      "prepared": "2026-12-21T14:01:30+00:00",
+      "repeat": 2,
+      "started": "2026-12-21T14:01:30+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-21T14:02:54+00:00",
+      "instructions": 1532373208,
+      "patched": 0,
+      "prepared": "2026-12-21T14:02:09+00:00",
+      "repeat": 3,
+      "started": "2026-12-21T14:02:09+00:00",
+      "warm": 0
+    }
+  ],
+  "sha": "7d0f9b4ec5b8de471b47bd554c788f05dab55713",
+  "source": "d06aa192f3e8c1ff7aa14fe66a09af5c9ae9e78224de5529d0663e410707e7cb",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}

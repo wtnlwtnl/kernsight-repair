@@ -1,0 +1,131 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 32919900,
+      "sha256": "575474ab77334d5c0bbe906f323ced1aa7196b77f89b6d1574ce9483ef90a464",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/ca0a6473ffde01deb7fce24cc04864cf723e14a0/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 102520200,
+      "sha256": "ae59eccdea57e97e01fbb8acd04d5f02ba62af392ff4cc5289cdca8075b9cd23",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/ca0a6473ffde01deb7fce24cc04864cf723e14a0/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "argv": [
+    "--crate-name",
+    "projection_caching",
+    "--edition=2018",
+    "src/main.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "bin",
+    "--emit=dep-info,metadata",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "-C",
+    "metadata=aac0a3029e2ef297",
+    "-C",
+    "extra-filename=-a3a4627f860d7045",
+    "--out-dir",
+    "$LAB/task/measurement/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-channel/8f5d8cd8e01b830b/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-core/9064b39d922856c7/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-executor/012745b8123e24b2/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-io/b9bf1d198d754971/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-macro/81ab75b37a8a73ec/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-sink/ade07ae23b73ed94/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-task/ce8ac83d91d3a916/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/futures-util/df90424d2d7ab8e2/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/memchr/ecaa5ab9b78071c4/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/pin-project-lite/a840382536357fab/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/pin-utils/7f3687f361877058/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/slab/580c84ee2f7a9e1b/out",
+    "--extern",
+    "futures=$LAB/task/project/target/debug/build/futures/902a8c0bee03a006/out/libfutures-902a8c0bee03a006.rmeta",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/task/measurement/incremental-state"
+  ],
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "projection-caching",
+    "--profile",
+    "check",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 374,
+  "compiler": "rustc 1.100.0-nightly (ca0a6473f 2026-09-11)\nbinary: rustc\ncommit-hash: ca0a6473ffde01deb7fce24cc04864cf723e14a0\ncommit-date: 2026-09-11\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0-nightly\nLLVM version: 23.1.1\n",
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    2
+  ],
+  "event": 162631,
+  "input": "projection-caching",
+  "position": 3,
+  "role": "p",
+  "runs": [
+    {
+      "finished": "2026-12-21T12:07:54+00:00",
+      "instructions": 33002786,
+      "patched": 0,
+      "prepared": "2026-12-21T12:07:45+00:00",
+      "repeat": 1,
+      "started": "2026-12-21T12:07:45+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-21T12:08:07+00:00",
+      "instructions": 33002699,
+      "patched": 0,
+      "prepared": "2026-12-21T12:07:55+00:00",
+      "repeat": 2,
+      "started": "2026-12-21T12:07:54+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-21T12:08:19+00:00",
+      "instructions": 33002776,
+      "patched": 0,
+      "prepared": "2026-12-21T12:08:07+00:00",
+      "repeat": 3,
+      "started": "2026-12-21T12:08:07+00:00",
+      "warm": 1
+    }
+  ],
+  "sha": "ca0a6473ffde01deb7fce24cc04864cf723e14a0",
+  "source": "b8a837622647e66860cade1f2fc682cef731cffa0088097a207d507df49e6e8a",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}

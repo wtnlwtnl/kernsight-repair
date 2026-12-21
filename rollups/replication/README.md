@@ -17,6 +17,31 @@ except #164931). All B and 29 C diffstats agree with their reconstructed
 versions. The exception is C in #162117. This comparison can show why
 the directional test alone is weak even when a genuine effect is present.
 
+## Repeating the original four-way comparison
+
+All 31 selected comparisons have a complete set of twelve traces per
+condition (P, W, A and B, three processes each). The question requires
+three increases on the same configuration. B must exceed A, B must
+exceed P and W must exceed P. The [summary](results/summary.csv) gives
+the number satisfying all three. Zero requires a strict increase.
+At a positive margin the lower limit is inclusive.
+
+| Counts | Any strict increases | All three at least 0.2% |
+|---|---:|---:|
+| Original archive | 31 | 17 |
+| New processes, medians | 23 | 13 |
+| New processes, observed ranges | 20 | 11 |
+| Version controls, medians | 22 | 14 |
+| Version controls, observed ranges | 21 | 10 |
+
+The range comparison uses the smallest numerator and largest denominator
+from separate runs for each inequality. In the controlled setting at a
+0.2% margin the first inequality held for 15 of 31 rollups on medians.
+Adding the second left 14. Adding the third retained those 14. Because
+we selected on a positive result in the archive, a count of 31 there
+at zero is expected. We cannot use these counts to estimate a detection
+rate or a proportion of causal PRs.
+
 ## Verify the released experiment
 
 From `rollups/` run
