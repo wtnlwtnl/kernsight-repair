@@ -17,6 +17,7 @@ from snapshots import expected
 from trees import LOCK, verify_lab
 
 from records import ROOT, check
+from runtime_pass import positive_batches, verify_sources
 from ui_results import (
     DIRECTORIES,
     EDITION,
@@ -97,7 +98,13 @@ def native(source, root, env):
 
 
 def check_batch(root, source, env, key, files, spec, driver, out, info):
-    if key in ("panic", "edition"):
+    if key.startswith("run-pass-"):
+        check(
+            info.get("library") == LIBRARY and files == positive_batches()[key],
+            "expected linked, pinned positive test batch",
+        )
+        options = panic_options(spec)
+    elif key in ("panic", "edition"):
         pins = panic_files() if key == "panic" else EDITION
         check(
             files == list(pins)
@@ -154,11 +161,25 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
 
 
 def run(
-    lab, builds, packs, driver, scratch, out, labels, only, panic_controls, rust_src, edition_controls
+    lab,
+    builds,
+    packs,
+    driver,
+    scratch,
+    out,
+    labels,
+    only,
+    panic_controls,
+    rust_src,
+    edition_controls,
+    positive_controls=False,
 ):
     spec = read(HERE)
     check(catalog(lab) == spec, "inputs changed")
     source = lab / "source"
+    if positive_controls:
+        check(rust_src and not (panic_controls or edition_controls), "need linked source condition")
+        verify_sources(source / "tests/ui")
     check(
         not out.is_relative_to(ROOT) and not scratch.is_relative_to(ROOT), "use private directories"
     )
@@ -207,7 +228,9 @@ def run(
                 location.symlink_to(source, target_is_directory=True)
                 info["library"] = LIBRARY
                 check((location / "library/std/src/lib.rs").is_file(), "missing std source")
-            if panic_controls:
+            if positive_controls:
+                menu = positive_batches().items()
+            elif panic_controls:
                 menu = [("panic", list(panic_files()))]
             elif edition_controls:
                 menu = [("edition", list(EDITION))]
@@ -242,6 +265,11 @@ if __name__ == "__main__":
         action="store_true",
         help="run the separate 20-file panic experiment, including execution of the test binaries",
     )
+    controls.add_argument(
+        "--positive-controls",
+        action="store_true",
+        help="use --rust-src and run pinned run-pass inputs only",
+    )
     p.add_argument(
         "--rust-src",
         action="store_true",
@@ -255,4 +283,5 @@ if __name__ == "__main__":
         a.panic_controls,
         a.rust_src,
         a.edition_controls,
+        a.positive_controls,
     )

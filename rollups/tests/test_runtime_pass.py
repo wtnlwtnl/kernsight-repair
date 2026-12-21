@@ -1,0 +1,44 @@
+"""Only the pinned, explicitly requested run-pass cases can enter the execution comparison."""
+
+import unittest
+from collections import Counter
+
+from runtime_pass import has_directive, pinned_files, positive_batches, status
+
+
+class RuntimePassTests(unittest.TestCase):
+    def test_full_directive(self):
+        self.assertTrue(has_directive(b"fn x() {}\r\n //@ run-pass \r\n"))
+        for text in (
+            b"// see run-pass",
+            b"//@ run-fail",
+            b"//@ run-pass-next",
+            b'let s="//@ run-pass";',
+        ):
+            self.assertFalse(has_directive(text))
+
+    def test_roster(self):
+        locked = pinned_files()
+        self.assertEqual(len(locked), 209)
+        self.assertEqual(
+            Counter(x.split("/")[0] for x in locked),
+            {
+                "macros": 104,
+                "imports": 47,
+                "parser": 32,
+                "resolve": 20,
+                "lint": 5,
+                "feature-gates": 1,
+            },
+        )
+        groups = positive_batches()
+        self.assertEqual(len(groups), 7)
+        self.assertEqual(sorted(k for batch in groups.values() for k in batch), sorted(locked))
+
+    def test_both_directions_and_ignored(self):
+        data = [
+            dict(group="macros", whole="ok", joint="ok", run_whole=a, run_joint=b)
+            for a, b in [("ok", "failed"), ("ok", "failed"), ("failed", "ok"), ("ok", "ignored")]
+        ]
+        result = {(r["run_whole"], r["run_joint"]): r["cases"] for r in status(data)}
+        self.assertEqual(result, {("ok", "failed"): 2, ("failed", "ok"): 1, ("ok", "ignored"): 1})

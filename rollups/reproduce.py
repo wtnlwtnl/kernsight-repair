@@ -219,6 +219,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/transfer_results.py")
         call("src/removal_results.py")
         call("src/ui_results.py")
+        call("src/runtime_pass.py")
         call("src/native_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)

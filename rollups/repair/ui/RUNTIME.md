@@ -36,3 +36,18 @@ tests. We checked the directives, runtime-related operations and inputs.
 The driver receives an explicit environment without inherited credentials.
 It uses a scratch home, offline Cargo and the same test helpers as the
 original runs. The archive scorer does not execute Rust code.
+Using the environment and tools in the [replay instructions](README.md),
+after the original linked comparison, run
+
+```sh
+python repair/ui/upstream.py "$out/lab" "$out/builds" "$out/packs" \
+    "$ui/target/debug/compiletest" "$ui/pass-scratch" "$ui/run_pass" \
+    --labels whole joint --rust-src --positive-controls
+python -S src/runtime_pass.py --observed "$ui/run_pass" --linked "$ui/linked" \
+    --builds "$out/builds" --output "$ui/tables"
+```
+
+To score the archived records alone, use `python -S src/runtime_pass.py`.
+It verifies the paired estimates from the linked pass, roster, revisions,
+harness, trial code hashes in the manifest, helper and compiler identity.
+The collector checks the source code against the hashes during live runs.

@@ -1,7 +1,8 @@
 # Testing the candidate compiler with Rust's UI harness
 
 [Scope and amendments](PLAN.md) · [Source inventory](inputs.json) ·
-[Invocation](upstream.py) · [Pairing and checks](../../src/ui_results.py)
+[Invocation](upstream.py) · [Pairing and checks](../../src/ui_results.py) ·
+[Additional run-pass tests](RUNTIME.md)
 
 This check compares the compiler from the complete merge (Whole) with
 the one containing the subsequent symbol implementation, a change to
