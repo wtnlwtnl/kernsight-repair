@@ -85,7 +85,27 @@ def validate(rows_in_page):
         check(change == int(row["low"]) == int(row["high"]), "prior coverage")
         matched += 1
     check(matched == 73 * 7 * 4, "prior cases")
-    print(matched, "fixed review priority comparisons")
+    direct = 0
+    for row in rows(ROOT / "results/chronology_pairs.csv"):
+        if (
+            row["complete"] != "1"
+            or row["window"] != "main"
+            or any(rule in ("timed", "eligible_warning") for rule in (row["left"], row["right"]))
+        ):
+            continue
+        q = lookup["exact", int(row["event"])]
+        a, b = row["left"], row["right"]
+        check(
+            (q["prs"][a][0], q["prs"][b][0]) == (int(row["left_pr"]), int(row["right_pr"])),
+            "new priority choice",
+        )
+        check(
+            q["prefix"][a][0] - q["prefix"][b][0] == int(row["low"]) == int(row["high"]),
+            "new priority gain",
+        )
+        direct += 1
+    check(direct == 11 * 73, "new priority checks")
+    print(matched, "fixed review priority comparisons and", direct, "chronology checks")
     print(len(expected), "panels,", nstop, "stopping decisions,", nbudget, "prefix checks")
 
 
@@ -106,6 +126,10 @@ def test(browser, screen, folder, dump):
     check("35 / 158" in page.inner_text("#counter"), "first match")
     if dump:
         page.screenshot(path=str(dump / f"{screen['width']}-zh.png"), full_page=True)
+    page.select_option("#order", "latest_heading")
+    check("38.93%" in page.inner_text("#priorAll"), "older revision")
+    page.select_option("#order", "eligible_mode")
+    check("30.13%" in page.inner_text("#priorAll"), "bot priority")
     page.select_option("#order", "overlap")
     check("37.22%" in page.inner_text("#priorAll"), "first mean")
     check("21/158" in page.inner_text("#priorPair"), "review choice")

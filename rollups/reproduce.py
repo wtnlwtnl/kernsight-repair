@@ -24,6 +24,7 @@ ARCHIVE_SCRIPTS = (
     "earlier",
     "promotion",
     "later",
+    "chronology",
     "confirmation_inputs",
     "history",
     "actions",

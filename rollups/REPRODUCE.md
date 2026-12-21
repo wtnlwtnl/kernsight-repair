@@ -82,7 +82,7 @@ broken in roster order. The chart below uses cumulative matches in the
 selected order. Their numbers answer different questions.
 
 With the original service definition only, choose **Shared flag count**
-or any of three other review priorities. A separate box compares the
+or any of six other review priorities. A separate box compares the
 result of exactly one probe with path order, regardless of the active
 stopping rule. The next-case button cycles through changed first choices,
 including ties in coverage. Sources in the member table link directly
@@ -97,13 +97,16 @@ cycle fields mean a common cycle comparison could not be formed. A
 zero flag is distinct from missing data. Under the original rule the
 `review_` fields expose the selected earlier report, parent, version,
 counts and direction-filtered service flag. A blank count means no
-paired observation. The eligibility rules are in [tries/](tries/).
+paired observation. The `priority_` columns link the evidence for a
+review priority. For the two rules that also use older PR revisions
+the priority and same-revision comparison can differ. See [tries/](tries/).
 
 The ordinary replay rebuilds the file from the verified release and
 compares its digest. The optional `python src/check_explorer.py` loads
 the page into a disconnected browser, verifies 320 nonempty panels across
 six settings, 584 stopping decisions including exhaustive search,
-2,544 prefix entries and 2,044 paired review-priority comparisons against
+2,544 prefix entries, 2,044 paired review-priority comparisons and 803
+additional chronology checks against
 the output tables, then exercises the
 language switch, filters and CSV export on desktop and mobile layouts.
 This separate UI check was run with Playwright 1.62.0 and Chromium 156.
@@ -198,6 +201,15 @@ python src/cycles_fetch.py "$cache"
 python src/cycles_fetch.py "$cache" --export
 python src/dispositions.py "$cache"
 python src/weekly.py "$cache"
+```
+
+After the [separate week](later/README.md), run the audit of public report
+times with its own directory and the two private caches in order.
+
+```sh
+audit_cache=$(mktemp -d)
+python src/clock_fetch.py "$cache" "$later_cache" "$audit_cache"
+python src/chronology.py
 ```
 
 The live comparison endpoint may recompute significance or drop a

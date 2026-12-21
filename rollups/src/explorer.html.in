@@ -281,11 +281,14 @@ const options = (id, values, name) => {
 const floor = {exact:0,bp10:10,bp20:20,bp50:50,primary:0,cycles:0};
 const on = (v,p,d) => !!v[1] && v[0] > p &&
   BigInt(v[0]-p)*10000n >= BigInt(p)*BigInt(floor[d]) && (d!=="cycles" || !!v[3]);
-const priorOrders = ["overlap","any","aggregate","availability"];
+const priorOrders = ["overlap","any","aggregate","availability","eligible_mode","ever_warned","latest_heading"];
 const wasPositive = v => !!(v && v[2] && v[1]>v[0]);
 function priority(m) {
   const vals=Object.values(m.prior?.values??{}), n=vals.filter(wasPositive).length;
   return {path:0,roster:0,churn:0,overlap:n,any:Number(n>0),
+    eligible_mode:({never:2,iffy:1}[m.prior?.mode] || 0),
+    ever_warned:Number(m.reports.some(r=>r.mode!=="none")),
+    latest_heading:Number(["mixed","regression"].includes(m.reports.at(-1)?.heading)),
     aggregate:Number(["mixed","regression"].includes(m.prior?.heading)),
     availability:Number(vals.length>0)};
 }
@@ -346,6 +349,9 @@ const orderExplanation = () => ({
   overlap:t("同一 PR 版本在合并前的评测中，与当前告警重合的项数越多，越先检查。平手按源码路径排。", "Count shared flags in earlier tests of the same PR revision. More flags go first. Break ties by path priority."),
   any:t("先查合并前至少有一个重叠告警的成员。平手按源码路径排。","Promote a PR with any shared flag in review. Break ties by path priority."),
   aggregate:t("先查合并前评测标题提到性能退化的成员。平手按源码路径排。","Promote PRs whose earlier report heading mentions regressions. Break ties by path priority."),
+  eligible_mode:t("仅看版本相同的旧报告。先查有 never 标记的成员，再查 iffy，其余按源码路径排。","On the same PR revision, promote never, then iffy, then use path priority."),
+  ever_warned:t("考虑 PR 的所有早期版本。只要合并前的评测报告里有 never 或 iffy 标记就优先，平手按源码路径排。","Promote a warning on any reviewed revision. The report may concern older code. Break ties by path priority."),
+  latest_heading:t("只看合并前最近一次评测的标题，即使后来改过代码。优先查有性能退化的成员，平手按源码路径排。","Prioritize regressions in the latest review heading, even for an older revision. Break ties by path priority."),
   availability:t("先查合并前测过任一相关配置的成员。平手按源码路径排。","Promote PRs measured in review on any currently flagged configuration. Break ties by path priority.")
 });
 function labels(){
@@ -371,8 +377,11 @@ function labels(){
     ["churn",t("按改动行数","Lines changed")],
     ["overlap",t("按合并前重叠告警数","Shared flag count")],
     ["any",t("有重叠告警优先","Any shared flag")],
-    ["aggregate",t("按合并前报告标题","Review heading")],
-    ["availability",t("有合并前评测优先","Review test available")]
+    ["aggregate",t("同版本的评测标题","Same-revision heading")],
+    ["availability",t("有合并前评测优先","Review test available")],
+    ["eligible_mode",t("同版本的机器人标记","Same-revision directive")],
+    ["ever_warned",t("任意版本有过标记","Warning on any revision")],
+    ["latest_heading",t("不限版本的最近标题","Latest heading, any revision")]
   ],t("检查顺序","Probe order"));
   options("sort",[
     ["gain",t("按新增数排序","Largest gain")],
@@ -496,6 +505,18 @@ function change(q,order){
   const a=ordered(q,"path")[0], b=ordered(q,order)[0];
   return {a,b,id:q.id,base:a.total/q.d,after:b.total/q.d};
 }
+function reportFor(m,order){
+  if(order==="latest_heading")return m.reports.at(-1);
+  if(order==="ever_warned")return m.reports.filter(q=>q.mode!=="none").at(-1);
+  return m.prior;
+}
+function reference(m,order){
+  const p=reportFor(m,order);
+  if(!p)return "";
+  const what=order==="latest_heading"?p.heading:["eligible_mode","ever_warned"].includes(order)?p.mode:null;
+  const label=t("查看合并前报告","Review report")+(what?" · "+what:"");
+  return link(`pull/${m.id}#issuecomment-${p.comment}`,label);
+}
 function comparePrior(order){
   const show=priorOrders.includes(order);
   $("priorBox").hidden=!show;
@@ -506,11 +527,11 @@ function comparePrior(order){
   const first=e.members[a.i], choice=e.members[b.i];
   const sign=b.total-a.total;
   const color=sign>0?"up":sign<0?"down":"";
-  const pointer=choice.prior?link(`pull/${choice.id}#issuecomment-${choice.prior.comment}`,t("查看合并前报告","Review report")):"";
+  const pointer=reference(choice,order);
   const shared=e.rank[b.i].overlap;
   const tag=first.id===choice.id?t("首选相同","Same PR"):t("当前顺序","Selected order");
-  $("priorPair").innerHTML=`${t("路径","Path")} ${pr(first.id)} · ${a.total}/${e.d}　→　${tag} ${pr(choice.id)} · <b class="${color}">${b.total}/${e.d}</b>`+
-    (pointer?t(`　早先重叠 ${shared} 项 · ${pointer}`,`　${shared} shared flags · ${pointer}`):"");
+  $("priorPair").innerHTML=`<b>#${e.id}</b>　${t("路径","Path")} ${pr(first.id)} · ${a.total}/${e.d}　→　${tag} ${pr(choice.id)} · <b class="${color}">${b.total}/${e.d}</b>`+
+    (pointer?(["latest_heading","ever_warned","eligible_mode"].includes(order)?"　"+pointer:t(`　早先重叠 ${shared} 项 · ${pointer}`,`　${shared} shared flags · ${pointer}`)):"");
   const count=rows.length;
   const hi=rows.filter(r=>r.after>r.base).length;
   const lo=rows.filter(r=>r.after<r.base).length;
@@ -527,7 +548,7 @@ function comparePrior(order){
     $("budget").value=1;
     drawList(true);
     selectPanel(true);
-    $("heading").scrollIntoView({block:"nearest"});
+    $("priorBox").scrollIntoView({block:"nearest"});
   };
 }
 function redraw(){
@@ -562,13 +583,16 @@ function budgetChanged(){
   const original=$("domain").value==="exact";
   function historyTag(i) {
     if(!original)return "";
+    if(["latest_heading","ever_warned","eligible_mode"].includes($("order").value)){
+      return "<td>"+(reference(m[i],$("order").value)||"—")+"</td>";
+    }
     const h=m[i].prior;
     if(!h)return "<td>—</td>";
     const text=e.rank[i].overlap+" / "+Object.keys(h.values).length;
     return "<td>"+link(`pull/${m[i].id}#issuecomment-${h.comment}`,text)+"</td>";
   }
   $("members").innerHTML=grid(
-    ["#", t("成员","Member"),t("源码组","Tier"),t("增删行","Churn"),...(original?[t("早先重叠 / 已测","Earlier flags / tested")]:[]),t("单项","Alone"),t("新增","New"),t("累计","Total"),t("版本","Version")],
+    ["#", t("成员","Member"),t("源码组","Tier"),t("增删行","Churn"),...(original?[["latest_heading","ever_warned","eligible_mode"].includes($("order").value)?t("排序依据","Priority evidence"):t("早先重叠 / 已测","Earlier flags / tested")]:[]),t("单项","Alone"),t("新增","New"),t("累计","Total"),t("版本","Version")],
     sequence.map(({i,total,plus},pos)=>
       `<tr class="${pos+1===k?"active":pos+1>k?"dim":""}">
        <td>${pos+1}</td><td>${pr(m[i].id)}</td><td>${tierName()[m[i].tier]}</td><td>${m[i].churn}</td>${historyTag(i)}
@@ -598,16 +622,17 @@ function rowsChanged(){
 function saveCsv(){
   const rows=[["rollup","domain","position","through_probe","group","cell","benchmark","profile","scenario","target","backend","frontend_threads","category",
     "parent_sha","variant","variant_sha","instructions_parent","instructions","instructions_relevant","cycles_parent","cycles","cycles_positive_flag","match",
-    "order","review_comment","review_parent","review_version","review_instructions_parent","review_instructions","review_positive_flag"]];
+    "order","review_comment","review_parent","review_version","review_instructions_parent","review_instructions","review_positive_flag","priority_comment","priority_heading","priority_directive"]];
   const d=$("domain").value;
   for (const c of filtered()) {
     c.v.forEach(([v,relevant,cy,flag],i)=>{
       const varInfo=i?e.members[i-1]:e;
       const h=i && d==="exact"?varInfo.prior:null, old=h?.values?.[c.id];
+      const ref=i && priorOrders.includes($("order").value)?reportFor(varInfo,$("order").value):null;
       rows.push([e.id,d,i===0?0:1+sequence.findIndex(step=>step.i===i-1),+$("budget").value,
         ["best","additional","unmatched"][c.group],c.id,c.benchmark,c.profile,c.scenario,c.target,c.backend,c.frontend_threads,c.category,
         e.base,varInfo.id,varInfo.sha,c.p,v,relevant,c.z,cy,flag,i?Number(c.hit.includes(i-1)):1,
-        $("order").value,h?.comment,h?.base,h?.sha,old?.[0],old?.[1],old?Number(wasPositive(old)):null]);
+        $("order").value,h?.comment,h?.base,h?.sha,old?.[0],old?.[1],old?Number(wasPositive(old)):null,ref?.comment,ref?.heading,ref?.mode]);
     });
   }
   const field=x=>{

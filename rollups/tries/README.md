@@ -106,6 +106,57 @@ instead of the count changes the first choice once in 177 rollups.
 These finite-sample results justify testing the simple alternative.
 They cannot establish the superiority of a complex ordering strategy.
 
+## Can cheaper information decide where to begin?
+
+The [timing audit](CHRONOLOGY.md) revisited the public records for
+all 367 reports, plus 15 in the [separate week](../later/README.md).
+Each [record](../context/chronology.csv) has the bot identity, content
+and creation checks, updated time and edit information. All 382 matched
+the original bot and content. Two update times differed from creation.
+No report had a recorded last edit, and the last updates preceded the
+corresponding merge. This supports message availability. Information
+derived later from service counters is still a reconstruction.
+
+An earlier bot warning signals possible performance risk from batching.
+Of the 106 selected original reports, 29 used `rollup=never` and 23
+`rollup=iffy`. The implementation [decides between the two modes](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/site/src/github/comparison_summary.rs#L221-L230)
+based in part on how many benchmarks changed. We cannot infer the final
+approval decision from a warning. The study can only observe PRs that
+entered a rollup.
+
+| Comparison order | Mean coverage after one query on 73 | Shared flag count minus this order on 177, points |
+|---|---:|---:|
+| Roster | 22.56% | −33.10 to +49.01 |
+| Churn | 21.92% | −13.55 to +27.13 |
+| Path | 25.51% | +4.09 to +6.91 |
+| Same-revision test available | 29.05% | −7.99 to +16.30 |
+| Same-revision directive | 30.13% | +1.09 to +5.61 |
+| Same-revision heading | 32.04% | −1.25 to +6.09 |
+| Any shared flag | 36.19% | +0.42 to +0.42 |
+| Shared flag count | 37.22% | 0 |
+| Either warning on any revision | 34.13% | −4.49 to +10.76 |
+| Latest heading on any revision | 38.93% | −9.74 to +9.46 |
+
+The oldest or newest test on a PR may concern a different head.
+A heading on such a version can still be useful for prioritization.
+Among the 73 complete cases, the count rule wins seven and loses
+thirteen against the latest heading. In the full 177, their first
+choices differ 43 times, 18 with unresolved coverage differences.
+The interval in the last column compares each rule directly with
+the count rule. In the article figure the reference is path order.
+These ranges need not add because unknown values in a shared member
+are the same on both sides. The roster and churn contrasts were
+added for context after the timing analysis.
+
+The count rule changed 20 choices relative to path. Of these, 11
+already carried the stronger directive on the selected report. On
+the remaining nine, four gains are certain but three comparisons
+are unresolved. The mean difference on these nine ranges from
+−2.78 to +52.78 points. This evidence does not establish that
+fine-grained matching should replace reading the review summaries.
+
+[Event decisions](../results/chronology_pairs.csv) · [Bounds](../results/chronology_limits.csv)
+
 ## Recompute
 
 After the [main archive analysis](../REPRODUCE.md), run
@@ -113,6 +164,7 @@ After the [main archive analysis](../REPRODUCE.md), run
 ```sh
 python -S src/earlier.py
 python -S src/promotion.py
+python -S src/chronology.py
 python -I -S src/independent.py
 ```
 

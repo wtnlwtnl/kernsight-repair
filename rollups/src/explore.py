@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import cycles
@@ -24,6 +24,19 @@ def dataset(root=ROOT):
     reader = Reader(root / "archive")
     meta, cyc = cycles.load(root / "cycles")
     _, sources, previous = archive(reader, root / "tries")
+    notes = defaultdict(list)
+    modes = {
+        int(r["comment"]): r["directive"]
+        for r in rows(root / "context/chronology.csv")
+        if r["window"] == "main"
+    }
+    for r in rows(root / "tries/reports.csv"):
+        cid = int(r["comment"])
+        notes[int(r["event"]), int(r["member"])].append(
+            dict(comment=cid, created=r["created"], heading=r["overall"], mode=modes[cid])
+        )
+    for items in notes.values():
+        items.sort(key=lambda r: (r["created"], r["comment"]))
     data = []
     seen = set()
     checks = Counter()
@@ -38,6 +51,7 @@ def dataset(root=ROOT):
         return dict(
             comment=int(source["comment"]),
             heading=source["overall"],
+            mode=modes[int(source["comment"])],
             base=source["reference"],
             sha=source["version"],
             values={k: [v.a, v.b, int(v.relevant)] for k, v in sorted(values.items())},
@@ -63,6 +77,7 @@ def dataset(root=ROOT):
             dict(
                 id=m.number,
                 prior=reviewed(e.pr, m.number, keys),
+                reports=notes[e.pr, m.number],
                 tier=m.tier,
                 churn=m.churn,
                 sha=reader.variants[e.pr, m.number]["version"],
