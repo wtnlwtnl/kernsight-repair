@@ -27,11 +27,12 @@
       "tree": "8abfdbc206f01eb3e07596c87801e7340e52cb44dc6975c53bc5426750747374"
     }
   },
-  "driver": "1a92004a26062a8d7d27c88bb96cb82a78130ea3d63dfd4a3092770b2e398ccd",
+  "driver": "082732dd9b861ec4a249adcecd93949cbf8a2f1831d298df451c2e5ec195b040",
   "extra_files_without_candidate": [
     "ripgrep-14.1.1",
     "unicode-normalization-0.1.24"
   ],
+  "guard": "9132d6524c40301b8793cabb55f249496f3bce7d149ab793630eabba232eb4fd",
   "inputs": {
     "bitmaps-3.2.1": {
       "bytes": 22879,
@@ -207,6 +208,11 @@
       "path": "unused-warnings.rs",
       "sha256": "0a3865398b4f7f1e4af6d70db3e59cdb6880ee8e18c84595abf182c45d6ddfd4"
     }
+  },
+  "original": {
+    "compiler/rustc_parse/src/parser/path.rs": "8ee243fc3952063cd234bb7c2e0b076f6e30e6bfe4bd37a5475eb8cb43f6fa0f",
+    "compiler/rustc_span/src/lib.rs": "9682c3b7d227039f040afff82aae4d2fd8133692bc9ef84f0974323f8a0acca0",
+    "compiler/rustc_span/src/span_encoding.rs": "6f5efe1fef5a093cf9046ec794813ae5a9e3f56e9a524d4f7e3276a35ffa13d0"
   },
   "revision": "6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b",
   "suite": "bdea34a4519f5e23bdcd651966219c3281ac534a",

@@ -81,7 +81,10 @@ def review(label, r, reference):
             "differential driver version",
         )
         if direct["status"] == 0:
-            check(direct["counts"] == {"boundary": 47524, "generated": 400000}, "direct checks")
+            check(
+                direct["counts"] == {"boundary": 47524, "marked": 380192, "generated": 400000},
+                "direct checks",
+            )
     else:
         check(not direct, "unexpected direct check")
     return dict(

@@ -112,6 +112,7 @@ def material(lab, archive):
     verify_lab(lab)
     lookup = json.loads((lab / "reference.json").read_bytes())
     base = json.loads((HERE / "tree_hashes.json").read_bytes())
+    reference, _ = desired(lab, BASES["whole"], lookup)
     builds = {}
     for label in ORDER:
         idx, delta = patched(lab, label, lookup)
@@ -155,6 +156,8 @@ def material(lab, archive):
         ui_candidates=n,
         ui=[dict(name=k, sha256=h) for k, h in checks],
         driver=sha256(EDIT / "differential.rs"),
+        guard=sha256(EDIT / "guard.smt2"),
+        original={k: reference[k] for k in (SPAN, SPAN.replace("lib.rs", "span_encoding.rs"), PATH)},
         bootstrap=sha256(HERE / "boot.toml.in"),
     ), raw
 

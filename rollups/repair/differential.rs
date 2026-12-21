@@ -3,7 +3,8 @@
 extern crate rustc_span;
 
 use rustc_span::def_id::CRATE_DEF_ID;
-use rustc_span::{BytePos, Span, SyntaxContext, create_default_session_globals_then};
+use rustc_span::hygiene::Transparency;
+use rustc_span::{BytePos, LocalExpnId, Span, SyntaxContext, create_default_session_globals_then};
 
 fn span(start: u32, len: u32, parent: bool) -> Span {
     Span::new(
@@ -44,6 +45,39 @@ fn main() {
             }
         }
         println!("boundary {}", cases.len() * cases.len());
+        // Allocate two distinct non-root contexts. The last one is beyond
+        // the 16-bit context field. Empty expansion metadata is sufficient
+        // for opaque marks and joins without metavariable substitutions.
+        let fresh = || {
+            SyntaxContext::root().apply_mark(
+                LocalExpnId::fresh_empty().to_expn_id(),
+                Transparency::Opaque,
+            )
+        };
+        let first = fresh();
+        for _ in 0..65535 {
+            fresh();
+        }
+        let late = fresh();
+        assert!(!first.is_root() && !late.is_root() && first != late);
+        let mut marked = cases.clone();
+        for ctxt in [first, late] {
+            for &s in &cases {
+                let t = s.with_ctxt(ctxt);
+                assert!(t.ctxt() == ctxt);
+                marked.push(t);
+            }
+        }
+        let mut n_marked = 0;
+        for (i, &left) in marked.iter().enumerate() {
+            for (j, &right) in marked.iter().enumerate() {
+                if i >= cases.len() || j >= cases.len() {
+                    check(left, right);
+                    n_marked += 1;
+                }
+            }
+        }
+        println!("marked {n_marked}");
         let mut state = 165047;
         let n = 100_000;
         for _ in 0..n {

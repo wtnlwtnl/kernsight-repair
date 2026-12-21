@@ -34,8 +34,11 @@ This is a reasoning argument about the checked-out implementation.
 It assumes valid ranges as does the existing join. The differential
 driver links the actual built library and compares both returned
 `Span` values for equality. It covers root contexts with and without
-parents, long and short spans, reversals and boundaries. Non-root cases
-are exercised through the compiler's macro diagnostics.
+parents, long and short spans, reversals and boundaries. Two additional opaque
+syntax marks exercise non-root joins, including a context allocated
+after the 16-bit limit. They have no metavariable substitutions. The
+compiler's macro diagnostics cover real expansions separately.
+See the [bit-vector check](GUARD.md) for the assumptions and controls.
 
 ## Reproduction
 

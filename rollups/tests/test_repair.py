@@ -17,6 +17,12 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(len(SPEC["builds"]["inline"]["files"]), 1)
         self.assertEqual(sha256((BASE / "differential.rs").read_bytes()).hexdigest(), SPEC["driver"])
 
+    def test_guard_lock_and_control_count(self):
+        guard = (BASE / "guard.smt2").read_bytes()
+        self.assertEqual(sha256(guard).hexdigest(), SPEC["guard"])
+        self.assertEqual(guard.count(b"(check-sat)"), 8)
+        self.assertEqual(len(SPEC["original"]), 3)
+
     def test_range_and_floor(self):
         a = Cost(998, 1000, 1001)
         x = difference(Cost(995, 996, 998), a)
