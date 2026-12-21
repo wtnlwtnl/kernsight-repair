@@ -297,6 +297,22 @@ def run(result, output):
         compare.append(resample.paired(wide[a] - wide[b], f"mae_{a}_minus_{b}"))
     save("additive", estimators)
     save("paired", compare)
+    remainder = table("remainders")
+    remainder["error"] = remainder.false_clear + remainder.false_alarm
+    rem = []
+    for scope in ["all", "primary", "full", "incremental", "0.5%", "small"]:
+        frame = remainder[remainder.scope == ("all" if scope == "small" else scope)]
+        if scope == "small":
+            frame = frame[frame.n <= 5]
+        mean_error = frame.groupby(["event", "method"]).error.mean().unstack()
+        for a, b in [("subtract", "parent"), ("subtract", "whole"), ("sparse", "subtract")]:
+            rem.append(
+                dict(
+                    scope=scope,
+                    **resample.paired(mean_error[a] - mean_error[b], f"error_{a}_minus_{b}"),
+                )
+            )
+    save("remainder_pairs", rem)
     trace = table("trace_panels")
     robust = []
     for (w, label), z in trace.groupby(["w", "domain"]):
