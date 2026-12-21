@@ -6,6 +6,7 @@ import argparse
 import hashlib
 from collections import defaultdict
 from pathlib import Path
+from statistics import mean
 
 from bounds import union_masks
 from records import ARCHIVE, ROOT, Obs, Reader, check, rows, service_flag
@@ -106,10 +107,32 @@ def evaluate(reader, base):
     check(used == set(meta), "unmatched counter record")
 
 
+def summarize(data):
+    groups = defaultdict(list)
+    for r in data:
+        groups[r["domain"], r["definition"]].append(r)
+    for (domain, kind), v in groups.items():
+        avail = [r for r in v if r["d"] > 0]
+        yield dict(
+            domain=domain,
+            definition=kind,
+            n=len(avail),
+            events=len(v),
+            cells=sum(r["d"] for r in avail),
+            reference=sum(r["old_hits"] for r in avail),
+            hits=sum(r["hits"] for r in avail),
+            positive=sum(r["gain"] > 0 for r in avail),
+            conditional=mean(r["gain"] / r["d"] for r in avail) if avail else None,
+            original_scale=mean(r["gain"] / r["full"] for r in v),
+        )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=ARCHIVE)
     p.add_argument("--cycles", type=Path, default=ROOT / "cycles")
     p.add_argument("--output", type=Path, default=ROOT / "results")
     args = p.parse_args()
-    write(args.output / "counter.csv", list(evaluate(Reader(args.input), args.cycles)))
+    table = list(evaluate(Reader(args.input), args.cycles))
+    write(args.output / "counter.csv", table)
+    write(args.output / "counter_summary.csv", list(summarize(table)))
