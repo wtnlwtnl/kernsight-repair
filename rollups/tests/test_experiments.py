@@ -55,7 +55,8 @@ class InterventionTests(unittest.TestCase):
                 tree=power.TREES["1011"]["compiled"],
                 content=power.TREES["1011"]["content"],
             ),
-            binaries=dict(driver="-"),
+            tools={"rustc": "-", "rustdoc": "-"},
+            binaries=dict(driver="-", rustc="-", rustdoc="-", sysroot="-"),
             witness=dict(
                 entries=["Type"],
                 links=["struct.Type.html"],
@@ -65,6 +66,10 @@ class InterventionTests(unittest.TestCase):
             ),
         )
         self.assertEqual(power.check_build("1011", r)["preserved"], 0)
+        for field, name in (("tools", "rustdoc"), ("binaries", "sysroot")):
+            incomplete = {**r, field: {k: v for k, v in r[field].items() if k != name}}
+            with self.assertRaisesRegex(ValueError, "unexpected compiler inventory"):
+                power.check_build("1011", incomplete)
         r["witness"]["preserved"] = True
         with self.assertRaises(ValueError):
             power.check_build("1011", r)
