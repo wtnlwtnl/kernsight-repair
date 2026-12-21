@@ -63,6 +63,7 @@ OTHER_RESULTS = (
     "repair/liveness",
     "repair/transfer",
     "repair/ui",
+    "repair/native",
     *SOURCE_GROUPS,
 )
 
@@ -212,6 +213,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/liveness_results.py")
         call("src/transfer_results.py")
         call("src/ui_results.py")
+        call("src/native_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/decision_audit.py")
