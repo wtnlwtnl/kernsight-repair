@@ -337,6 +337,35 @@ def report():
         decision="sign",
         policy="display",
     )
+    for mode, prefix in (("one_count", "extra."), ("one_row", "stale.")):
+        m.group(
+            "results/sign_summary",
+            prefix,
+            {"opens": "details", "minimum": "minimum"},
+            window="main",
+            subset="all",
+            mode=mode,
+        )
+    for mode, prefix in (("one_count", "extra."), ("trusted", "baseline.")):
+        for group in ("gain", "zero"):
+            m.group(
+                "results/sign_summary",
+                prefix,
+                {group: "details"},
+                window="main",
+                subset=group,
+                mode=mode,
+            )
+    for kind, prefix in (("minus_one", "extra."), ("blank", "stale.")):
+        m.group(
+            "results/sign_stress",
+            prefix,
+            {"wrong": "wrong"},
+            window="main",
+            subset="all",
+            kind=kind,
+            mode="trusted",
+        )
     article_tables(m)
     return m
 

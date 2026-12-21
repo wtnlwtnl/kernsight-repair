@@ -1,6 +1,6 @@
 \section{RQ4. What can an additional match tell a maintainer?}\label{sec:intervention}
 
-We follow the evidence through three decisions. Would a maintainer have a reason to look at the additional member? Can removing a change reverse the increase without losing desired behavior? Can one choose a sufficient set of edits from the isolated comparisons alone? The unit changes here. We first match the complete panels to public triage records. We then follow specific edits, including outcomes that weaken a proposed diagnosis. Finally we check whether a prediction obtained by combining isolated measurements agrees with a build we can withhold.
+We first ask whether additional members enter public triage. We then trace specific edits and evaluate the use of individual matches to predict the effects of removing several changes.
 
 \subsection{Links to public triage}
 
@@ -135,3 +135,4 @@ Subtract only flagged effects & \rv{remain.sparse.clear} & \rv{remain.sparse.ala
 Across all rollups, subtracting the other effects reduces false clearances relative to always predicting the parent, at the cost of many false alarms (Table~\ref{tab:remainder}). With equal weight for each kind of error, its event-weighted error is 14.0 points higher (paired bootstrap interval 3.3--25.1). In 47 of 73 rollups it makes at least one wrong decision, including nine of the 16 with at most five members. The 831 predictions are dependent. For each key the signed error of the unfiltered model is the same additive residual for every withheld member in a rollup. The threshold decision can still change with the member.
 
 In 12 rollups the model requires removing everything even though at least one measured singleton cleared the target. In one more, \pr{164285}, it predicts a passing singleton even though none passed. Giving the model the actual measurements at $n-1$ removals changes the projected minimum in all 13. The two projections still disagree on minimum size for 44 of 73 events and on whether one removal suffices for 23. Neither the success nor the failure of this extreme prediction establishes what happens in the middle of a large rollup.
+\answer{4}{Additional matches identified distinct maintenance questions, and one actual revert closely followed the separation between the leading and additional matches. That revert lost a functional fix. Even on measured versions we could withhold, subtracting the other members' effects made at least one wrong clearance decision in 47 of \rv{complete} rollups.}

@@ -26,7 +26,7 @@ We also solved the finite set cover problem on the observed match sets. To repro
 
 \subsection{What is identified without selection assumptions?}
 
-Table~\ref{tab:missing} shows what the known entries alone imply. Among the incomplete rollups the gain is forced to zero in 48, including eight with multiple flags. The remaining 56 admit completions with or without a gain. Over all 177 flagged rollups, the proportion with additional evidence can range from 17.5\% to 49.2\%. The lower endpoint already includes the 31 complete observations. The upper endpoint assumes every unresolved opportunity materializes.
+Table~\ref{tab:missing} shows what the known entries alone imply. Among the incomplete rollups the gain is forced to zero in 48, including eight with multiple flags. The remaining 56 admit completions with or without a gain. The two endpoints follow by assigning gains to none or all of these 56. The bounds keep the original set of flags fixed. They do not allow the measurement threshold or the workload suite to change.
 
 \begin{table}[tbp]
 \caption{Attainable ranges over binary completions. Fixed counts rollups with the same $G$ in every completion. The last column gives the mean gain in percentage points, with each included rollup weighted equally.}\label{tab:missing}
@@ -44,4 +44,4 @@ Complete & \rv{bound.completeEvents} & \rv{bound.completeFixed} & \rv{bound.comp
 \par\smallskip\noindent\footnotesize $^{a}$One rollup lacks observations on two of its flagged configurations for some members. Its gain is nevertheless fixed. Groups are nested.
 \end{table}
 
-The endpoint is conditional on the flags that the service returned. Measuring an entirely new build could change the threshold, and a future suite could add or remove workloads. Neither change is among the completions in Table~\ref{tab:missing}.
+\answer{1}{Only \rv{complete} of \rv{flagged} flagged rollups have complete panels. In \rv{multi} several members match, but only \rv{gain} require several members to show all attainable matches. The median gain is zero. Without assumptions about missing comparisons, the fraction with a gain across all flagged rollups ranges from 17.5\% to 49.2\%, conditional on the returned flags.}
