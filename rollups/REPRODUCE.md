@@ -215,7 +215,11 @@ and build instructions are in [manuscript/](manuscript/).
   frozen list of cuts here. Python verifies their input hashes and
   recomputes directions and downstream decisions. Only refitting the
   positions needs R. [cycles/](cycles/) holds matched counter comparisons.
-  [context/](context/) indexes discussion and later changes. Full comment
+  [context/](context/) indexes discussion and later changes.
+  [The announced lists](context/lists.csv) link the summary rows to
+  selected benchmark names. A complete panel covers the original flagged
+  targets only. See [the scope audit](controls/UNION.md) for other keys.
+  Full comment
   bodies and identities are excluded. [results/](results/) holds derived
   event, key and policy tables. [estimates/](estimates/) holds estimates
   and sensitivity intervals.
@@ -270,7 +274,15 @@ times with its own directory and the two private caches in order.
 audit_cache=$(mktemp -d)
 python src/clock_fetch.py "$cache" "$later_cache" "$audit_cache"
 python src/chronology.py
+review=$(mktemp -d)
+python src/display_extract.py "$cache" "$later_cache" "$review"
+python src/request_lists.py --input "$review" --extract "$cache" "$later_cache"
+python src/request_lists.py --input "$review" --output "$review/results"
 ```
+
+The display extraction uses rollup and member discussions saved during
+the two collections. Keep the fresh outputs separate from the archived
+ones and inspect any differences before using them.
 
 The live comparison endpoint may recompute significance or drop a
 revision. Comment creation has a cutoff, but edits can change. A numeric

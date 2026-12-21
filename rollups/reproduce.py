@@ -33,6 +33,7 @@ ARCHIVE_SCRIPTS = (
     "action_support",
     "discussion",
     "display",
+    "request_lists",
     "certificates",
     "gain_bounds",
     "sign_errors",

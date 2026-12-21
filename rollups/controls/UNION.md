@@ -75,3 +75,51 @@ some or none of those lists contain the benchmark. A result from an
 individual PR instead of the rollup thread may have no corresponding
 list. Treat its scope as unknown. Check the later period separately.
 No claim that a request identifies exactly which jobs ran.
+
+## What the archive says
+
+The Rust project's [selection code](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/site/src/github/triage.rs#L72-L116)
+takes benchmark names from significant changes in either direction
+and newly failing benchmarks. A [command handler](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/site/src/request_handlers/github.rs#L351-L434)
+displays those names and passes them to the queue for the selected PRs.
+The code describes one revision. To check what was actually announced
+we also joined the [name lists](../context/lists.csv) back to the
+specific result comments used in the summary replay. The join uses the
+comment identifier, member number and digest of the original section.
+
+Among 73 panels, 71 have lists for all members. Within each of those
+panels all the lists agree. In the two others, at least one summary
+came from an individual member PR. Among 52,478 x86-64 whole-merge keys
+in all 73 panels we observe every member on just 14,100. Of 13,292 keys
+with a benchmark listed for every member, 13,264 have common measurements,
+including all 1,239 original rising flags in those 71 panels. Of 37,858
+keys with an unlisted benchmark, none has common measurements. With
+unknown scope, 836 of 1,328 keys are common, including all 31 other
+rising flags. For instance [#165760](https://github.com/rust-lang/rust/pull/165760#issuecomment-6788189650)
+lists 43 benchmarks. All 594 keys from those names have common support.
+The other 137 do not. In the next week all 831 keys whose benchmark is
+listed have common support, versus none of the other 2,817. See
+[the totals](../results/lists_summary.csv) and
+[panel results](../results/lists_panel.csv). This is selection at the
+level of benchmark names even though comparison is by configuration.
+
+Consider the [2 × 2 comparison](../results/binary_summary.csv) between
+an increase on the whole build and the existence of an isolated increase,
+conditional on common measurements. A decrease counts as no increase.
+
+| Flag on W | At least one isolated flag up | No isolated flag up |
+|---|---:|---:|
+| Increase | 1,059 | 211 |
+| No increase | 467 | 12,363 |
+
+Among the 467 disagreements in the second row, W has no flag for 298
+and a decrease for 169. The 678 disagreements are spread over 55 of
+73 rollups. With a 0.2% floor there are 595 disagreements in 52 rollups,
+and with 0.5% there are 222 in 25. These comparisons keep the original
+73 panels and the common keys. On all 52,478 whole-build keys the number
+of disagreements could be 678 to 39,056 if missing member flags can vary
+freely. We cannot estimate the precision of the rule over the full suite
+by ignoring this selection.
+
+[Per-rollup table](../results/binary_batch.csv) ·
+[Source](../src/binary_batch.py) · [Tests](../tests/test_binary_batch.py)
