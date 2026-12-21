@@ -433,12 +433,46 @@ def references():
     save(fig, 5)
 
 
+def history_counts(ax):
+    base = read("segmentation_summary").set_index(["post", "method"])
+    sampling = read("thinning_summary").query("members == 'original'").set_index(["rule", "design"])
+    label(ax, 1, 51.6, "c", "When both detectors locate an increase at the merge")
+    for x, title in ((1, "History"), (52.7, "Flags retained"), (71, "Gain")):
+        text(ax, x, 44.6, title, FADE, True, "left" if x < 2 else "right", 8)
+
+    def at(number):
+        return 77 + number * 1.58
+
+    for value in (0, 10, 20):
+        x = at(value)
+        text(ax, x, 44.6, str(value), FADE, align="center", sz=8)
+        line(ax, x, 2.2, x, 41.2, GRID, 0.55)
+    line(ax, 1, 41.2, 118, 41.2, GREY)
+    for y, h in zip((36.5, 29.5, 22.5, 15.5, 5.8), (3, 5, 10, 20, 0), strict=True):
+        s, r = base.loc[h, "supported"], base.loc[h, "both"]
+        if not h:
+            line(ax, 1, 10.7, 118, 10.7, GRID)
+        text(
+            ax, 1, y, "24 before, " + str(h) + " from W" if h else "Full history", INK, not h, sz=8.15
+        )
+        text(ax, 52.7, y, f"{int(r.kept):,} / {int(s.kept):,}", BLUE, True, "right", 8.1)
+        text(ax, 71, y, f"{int(r.positive)} / {int(r.eligible)}", TEAL, True, "right", 8.1)
+        rule = f"post_{h}_common" if h else "full"
+        for design, offset, c, marker in (("size", 1.24, RUST, "o"), ("benchmark", -1.24, BLUE, "s")):
+            row = sampling.loc[rule, design]
+            check(row.positive == r.positive and row.kept == r.kept, "retention alignment")
+            line(ax, at(row.low), y + offset, at(row.high), y + offset, c, 1)
+            ax.plot(at(row.random_mean), y + offset, marker=marker, color=c, ms=3.5)
+        line(ax, at(r.positive), y - 2.31, at(r.positive), y + 2.31, TEAL, 1.4, zorder=1)
+
+
 def histories():
     f = read("trace_fits").query("w==5 and kind=='flag'").set_index(["event", "cell"])
     from history import read_history
 
     _, m = read_history(ROOT / "history")
-    fig, ax = canvas(65)
+    fig, ax = canvas(122)
+    history_counts(ax)
     items = [
         (165151, 200, "html5ever", "check, patched"),
         (165760, 283, "issue-58319", "check, full"),
@@ -451,9 +485,9 @@ def histories():
         values = 100 * (seq / seq[4] - 1)
         x = np.arange(-5, 5)
         off = i * 59
-        label(ax, 1 + off, 61, "ab"[i], f"#{event}  ·  {name}")
-        text(ax, 6.6 + off, 55.8, tag + "  ·  % relative to P", FADE, sz=8)
-        chart = fig.add_axes([0.1 + i * 0.495, 0.261, 0.382, 0.53])
+        label(ax, 1 + off, 118, "ab"[i], f"#{event}  ·  {name}")
+        text(ax, 6.6 + off, 112.8, tag + "  ·  % relative to P", FADE, sz=8)
+        chart = fig.add_axes([0.1 + i * 0.495, 74 / 122, 0.382, 34.45 / 122])
         chart.set_xlim(-5.27, 4.27)
         chart.set_xticks([-5, -3, -1, 0, 2, 4], ["−5", "−3", "P", "W", "+2", "+4"])
         chart.grid(axis="y")
@@ -475,14 +509,15 @@ def histories():
         text(
             ax,
             34 + off,
-            6.3,
+            63.3,
             "Upward step at W" if match else "Earlier downward step",
             TEAL if match else RUST,
             True,
             "center",
             8.5,
         )
-    line(ax, 59.6, 1.5, 59.6, 63, GRID)
+    line(ax, 59.6, 58.5, 59.6, 120, GRID)
+    line(ax, 1, 57.5, 118, 57.5, GRID)
     save(fig, 6)
 
 
@@ -683,6 +718,66 @@ def review():
     save(fig, 8)
 
 
+def displays():
+    fig, ax = canvas(108)
+    label(ax, 1, 103.9, "a", "Five detail views in Rust #165760")
+    rec = read("display_replay").query("event==165760 and rule=='until_zero'").iloc[0]
+    headers = read("display", folder="context").query("event==165760").set_index("member")
+    study = read("cells", keep_default_na=False).query("event==165760").set_index("cell")
+    keys = read("cells", folder="archive").set_index("cell")
+    remaining = set(study.index)
+    check(len(remaining) == rec["flags"], "display example target")
+    titles = [
+        (1, "Member"),
+        (41, "Bot counts"),
+        (64, "Possible"),
+        (94.5, "New"),
+        (117.1, "Still open"),
+    ]
+    for x, title in titles:
+        text(ax, x, 96.3, title, FADE, True, "left" if x < 2 else "right", 8)
+    line(ax, 1, 93, 118, 93, GREY)
+    scale = 22 / 85
+    for pos, v in enumerate(map(int, rec.order.split())):
+        y = 88.2 - 6.65 * pos
+        row = headers.loc[v]
+        a, b = int(row.primary), int(row.secondary)
+        hits = {i for i in remaining if str(v) in study.loc[i].matched.split()}
+        p = sum(keys.loc[i].category == "primary" for i in remaining)
+        cap = min(a, p) + min(b, len(remaining) - p)
+        check(len(hits) <= cap, "visible totals")
+        remaining -= hits
+        text(ax, 1, y, f"#{v}", INK, sz=8.15)
+        text(ax, 41, y, f"{a} / {b}", FADE, align="right", sz=8.15)
+        text(ax, 64, y, str(cap), BLUE, True, "right", 8.15)
+        box(ax, 67, y - 1.1, cap * scale, 2.2, LT)
+        if hits:
+            box(ax, 67, y - 1.1, len(hits) * scale, 2.2, TEAL)
+        text(ax, 94.5, y, str(len(hits)), TEAL, True, "right", 8.15)
+        text(ax, 117.1, y, str(len(remaining)), INK, True, "right", 8.15)
+    check(len(remaining) == rec["flags"] - rec.attainable, "complete example")
+    line(ax, 1, 56.8, 118, 56.8, GRID)
+    data = read("certificate_summary").query("window=='main'").set_index("method")
+    label(ax, 1, 51.1, "b", "Details needed across all 73 complete rollups")
+    for j, (key, name, col) in enumerate(
+        [
+            ("shown", "Show the union only", GREY),
+            ("minimum", "Certify, fewest possible", BLUE),
+            ("capacity", "Read by remaining capacity", TEAL),
+            ("positive", "Read positive or missing rows", BLUE),
+            ("one_untrusted", "Allow one stale row, fewest", RUST),
+            ("rows", "Read every row", GREY),
+        ]
+    ):
+        y = 42.9 - j * 7.35
+        cost = data.loc[key, "details"]
+        text(ax, 1, y, name, INK, key == "capacity", sz=8.15)
+        box(ax, 46.4, y - 1.54, 60, 3.08, PALE)
+        box(ax, 46.4, y - 1.54, 60 * cost / data.loc["rows", "details"], 3.08, col)
+        text(ax, 117.1, y, f"{int(cost)}", INK if col == GREY else col, True, "right", 8.3)
+    save(fig, 9)
+
+
 def reversal():
     original = read("cells").query("event==165760").set_index("cell")
     undo = read("actions").query("label=='abi_revert'").set_index("cell")
@@ -739,7 +834,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 9)
+    save(fig, 10)
 
 
 def mechanisms():
@@ -812,7 +907,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 10)
+    save(fig, 11)
 
 
 def requirements():
@@ -871,7 +966,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 11)
+    save(fig, 12)
 
 
 def main():
@@ -884,6 +979,7 @@ def main():
         histories,
         budgets,
         review,
+        displays,
         reversal,
         mechanisms,
         requirements,
