@@ -232,40 +232,63 @@ def target_check(assembly):
     return dict(checks=len(OVERALIGNED), matches=len(OVERALIGNED) - len(missing), missing=missing)
 
 
+def abi_checks(label, results):
+    check(
+        {d["target"] for d in results} == {"i686-pc-windows-msvc", "i686-pc-windows-gnu"}, "targets"
+    )
+    checks = []
+    check(len(results) == 2, "target coverage")
+    for x in results:
+        target = x["target"]
+        tests = {"assembly": 49, "assembly_target": 3, "llvm_ir": 6, "coff": 6}
+        if target.endswith("msvc"):
+            tests["lto"] = 3
+        for kind, n in tests.items():
+            evidence = target_check(x.get("assembly")) if kind == "assembly_target" else x.get(kind)
+            if evidence:
+                check(
+                    evidence["checks"] == n and evidence["matches"] + len(evidence["missing"]) == n,
+                    "symbol checks",
+                )
+            checks.append(
+                dict(
+                    variant=label,
+                    target=target,
+                    test=kind,
+                    expected=n,
+                    supported=int(evidence is not None),
+                    matched=evidence["matches"] if evidence else None,
+                    missing=" ".join(evidence["missing"]) if evidence else None,
+                )
+            )
+    return checks
+
+
 def abi(folder, versions):
+    fixed = {
+        k: v["sha256"] for k, v in json.loads((folder.parent / "fixtures.json").read_bytes()).items()
+    }
+    fixed["minicore"] = hashlib.sha256((folder.parent / "portable.rs").read_bytes()).hexdigest()
+    repeated = []
+
     data = {}
     checks = []
     profiles = []
     for r in documents(folder, versions):
         label = r["label"]
         data[label] = counts(r["runs"], "repeat", ["hello", "itoa", "exports"])
-        check(len(r["abi"]) == 2, "target coverage")
-        for x in r["abi"]:
-            target = x["target"]
-            tests = {"assembly": 49, "assembly_target": 3, "llvm_ir": 6, "coff": 6}
-            if target.endswith("msvc"):
-                tests["lto"] = 3
-            for kind, n in tests.items():
-                evidence = (
-                    target_check(x.get("assembly")) if kind == "assembly_target" else x.get(kind)
-                )
-                if evidence:
-                    check(
-                        evidence["checks"] == n
-                        and evidence["matches"] + len(evidence["missing"]) == n,
-                        "symbol checks",
-                    )
-                checks.append(
-                    dict(
-                        variant=label,
-                        target=target,
-                        test=kind,
-                        expected=n,
-                        supported=int(evidence is not None),
-                        matched=evidence["matches"] if evidence else None,
-                        missing=" ".join(evidence["missing"]) if evidence else None,
-                    )
-                )
+        baseline = abi_checks(label, r["abi"])
+        checks.extend(baseline)
+        extra = json.loads((folder.parent / "compatible" / (label + ".json")).read_bytes())
+        check(
+            extra["sha"] == r["sha"] and extra["label"] == label and extra["fixtures"] == fixed,
+            "ABI fixture drift",
+        )
+        control = abi_checks(label, extra["abi"])
+        for a, b in zip(baseline, control, strict=True):
+            if a["supported"] and b["supported"]:
+                check(a == b, "prelude-sensitive contrast")
+        repeated.extend(control)
         for name, z in sorted(r["profiles"].items()):
             check(z["status"] == 0 and sum(z["counts"].values()) == z["events"], "profile count")
             profiles.append(
@@ -279,6 +302,7 @@ def abi(folder, versions):
             )
     return dict(
         abi_checks=checks,
+        abi_compatible=repeated,
         abi_cpu=list(contrasts(data, ABI)),
         abi_queries=profiles,
         abi_runs=list(ranges(data)),
