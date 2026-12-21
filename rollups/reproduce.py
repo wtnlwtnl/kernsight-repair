@@ -33,6 +33,7 @@ ARCHIVE_SCRIPTS = (
     "action_support",
     "discussion",
     "cycles",
+    "thinning",
     "concordance",
     "opposition",
     "projections",
