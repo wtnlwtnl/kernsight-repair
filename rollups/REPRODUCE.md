@@ -136,6 +136,12 @@ that step the interval is [31,58]. Open five to determine the exact
 number of matches missed by the best member. The button below the
 decision shows the answers and hindsight minima for all three goals.
 
+The separate [robustness analysis](context/ERRORS.md) asks whether a
+second match could be certified when one count or one row may be wrong.
+It uses the same panels and is included in the offline calculation.
+Its perturbed binary decisions are in the CSV tables. The interactive
+perturbations above are for union recovery.
+
 The standard replay checks the digest after running `python -S src/attention.py`.
 The optional `python src/check_attention.py` compares every trace and all
 539 constructed faults with the Python results. It checks 711 intervals
