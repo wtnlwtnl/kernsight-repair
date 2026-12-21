@@ -80,3 +80,39 @@ cannot invalidate sufficiency.
 The constructions allow slack between a summary count and its matches
 to a restricted target set. A rule that can see identities or additional
 constraints on unread rows would pose a different problem.
+## Observations
+
+Run `python -S src/detail_order.py` after `src/gain_bounds.py`. The
+[distribution](../results/order_distribution.csv) retains integer
+numerators and denominators. For each subset of opened rows, evaluate
+the sharp bounds on the actual responses received so far. At a stopping
+state put unit mass on its cardinality. Otherwise average the child
+distributions over every permissible next row, one child for each
+choice. The result depends on the revealed subset, so each subset
+need be evaluated only once per policy and decision. A random ordering
+induces the same law. Eligibility can disappear and cannot return.
+The test suite checks against all permutations of small examples and
+the exact distributions for both hard families above.
+
+| Decision | Rollups | Minimum | Uniform, expected | Highest count with random ties, expected | Highest count with path ties | Remaining capacity |
+|---|---:|---:|---:|---:|---:|---:|
+| Any gain, original | 73 | 84 | 134.43 | 87.33 | 85 | 87 |
+| Exact gain, original | 73 | 148 | 169.22 | 152.00 | 152 | 150 |
+| Any gain, later | 6 | 3 | 5.33 | 3 | 3 | 3 |
+| Exact gain, later | 6 | 3 | 5.33 | 3 | 3 | 3 |
+
+For the first row of this table, 29 decisions need no detail and 17 more
+have the same cost in every order after skipping exhausted rows. Cost
+varies in the other 27, including 20 of 31 with positive gain. Descending
+total with path ties reaches the minimum on 26 of those 27. Within
+descending total only four panels vary across tie orders. The [observed
+case costs](../results/order_costs.csv) show why an average near the
+minimum does not imply that the next largest summary always contributes.
+
+In [#167019](https://github.com/rust-lang/rust/pull/167019), the detail
+with total 56 matches 22 of 28 targets. The next largest reports six
+increases, all outside the target. The one reporting two increases
+matches two new targets. Reading it second would have settled that the
+gain is positive one inspection earlier. A fourth positive row is still
+needed to decide whether the gain equals two or three. This is the only
+event contributing to the difference between 85 and 84.

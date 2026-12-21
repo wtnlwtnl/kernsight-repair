@@ -388,6 +388,16 @@ def report():
         decision="sign",
         policy="display",
     )
+    for order in ("uniform", "tied_total"):
+        m.group(
+            "results/order_summary",
+            "orders." + order.split("_")[0] + ".",
+            {"views": ("expected", f2), "sensitive": "variable"},
+            window="main",
+            subset="all",
+            decision="sign",
+            order=order,
+        )
     for mode, prefix in (("one_count", "extra."), ("one_row", "stale.")):
         m.group(
             "results/sign_summary",
