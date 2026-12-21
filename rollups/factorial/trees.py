@@ -258,6 +258,7 @@ def build(lab, jobs):
         (lab / part).mkdir(exist_ok=True)
         env[var] = str(lab / part)
     env.update(
+        LD_LIBRARY_PATH=str(lab / "llvm/lib"),
         PATH=str(lab / "llvm/bin") + ":" + env["PATH"],
         CARGO_PROFILE_DEV_DEBUG="0",
         CARGO_HTTP_MULTIPLEXING="false",
