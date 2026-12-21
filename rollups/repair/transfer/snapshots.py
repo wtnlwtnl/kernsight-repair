@@ -1,4 +1,4 @@
-"""Freeze the five #165760 compiler installations for the transfer panel."""
+"""Freeze compiler installations for the #165760 workload and removal panels."""
 
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ from trees import build, fingerprint, inputs_tree, prepare_reference, select, se
 
 from records import ROOT, check
 from repair_results import EXTRA, SPEC, TREES
+from transfer_inputs import FACTORIAL as LABELS
 
-LABELS = {"parent": "parent-0", "whole": "A-111", "replacement": "R-111"}
 PATCHES = {"both": SPEC, "joint": EXTRA}
 
 

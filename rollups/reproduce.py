@@ -63,6 +63,7 @@ OTHER_RESULTS = (
     "repair",
     "repair/liveness",
     "repair/transfer",
+    "repair/removals",
     "repair/ui",
     "repair/native",
     *SOURCE_GROUPS,
@@ -213,6 +214,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/syntax_results.py")
         call("src/liveness_results.py")
         call("src/transfer_results.py")
+        call("src/removal_results.py")
         call("src/ui_results.py")
         call("src/native_results.py")
         for n in (162859, 164224, 166613):

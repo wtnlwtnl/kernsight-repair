@@ -28,7 +28,7 @@ from snapshots import expected, save
 from trees import verify_lab
 
 from records import ROOT, check
-from transfer_inputs import BASE, CARGO, LABELS, LLVM, schedule, selected
+from transfer_inputs import BASE, CARGO, LABELS, LLVM, REMOVALS, schedule, selected
 from transport import command
 
 
@@ -213,7 +213,7 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path)
     p.add_argument("--record", action="store_true")
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--labels", nargs="+", choices=LABELS)
+    p.add_argument("--labels", nargs="+", choices=(*LABELS, *REMOVALS))
     p.add_argument("--cells", nargs="+", type=int)
     args = p.parse_args()
     paths = [d.resolve() for d in (args.lab, args.builds, args.packs, args.output)]

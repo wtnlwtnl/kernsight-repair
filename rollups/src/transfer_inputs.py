@@ -18,6 +18,14 @@ LLVM = "0d1a2a64b965479253df2c104e97e4fc4e730bb774bd77fdf57dc32d3c0cf842"
 CARGO = "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a"
 LABELS = ("parent", "whole", "replacement", "both", "joint")
 GROUPS = ("leader", "overlap", "additional", "unmatched")
+REMOVALS = {
+    "drop-a": "Z-111",
+    "drop-b": "A-011",
+    "drop-c": "A-101",
+    "drop-d": "A-110",
+    "chosen": "R-010",
+}
+FACTORIAL = {"parent": "parent-0", "whole": "A-111", "replacement": "R-111", **REMOVALS}
 
 
 def classify(members, leader=LEADER):
@@ -29,7 +37,7 @@ def classify(members, leader=LEADER):
 
 
 def schedule(label, items):
-    check(label in LABELS, "source state")
+    check(label in LABELS or label in REMOVALS, "source state")
     keys = sorted(items)
     random.Random(f"{EVENT}:transfer:{label}").shuffle(keys)
     return keys

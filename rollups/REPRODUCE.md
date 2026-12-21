@@ -229,6 +229,14 @@ and build instructions are in [manuscript/](manuscript/).
   and checks their extracted counts in the offline tests. [replication/](replication/)
   follows one selected contrast per positive event. [factorial/](factorial/)
   varies four members on a larger rollup and tries a replacement.
+  [repair/](repair/) retains the forward edits, cost probes and output
+  checks. Its subdirectories separate [liveness](repair/liveness/),
+  [workload transfer](repair/transfer/), [single removals](repair/removals/),
+  [upstream UI checks](repair/ui/) and [native time](repair/native/). The
+  31 keys used for transfer and removals are shared, unrelated to the
+  count of 31 rollups in the CI repetition design. [partition/](partition/)
+  traces one compiler workload. [confirmation/](confirmation/) checks
+  five cases with informative first choices.
   [powerset/](powerset/) and [controls/](controls/) use complete four-member
   source combinations. Letter assignments are local to each experiment.
   A basis point (suffix `_bp`) is 0.01 percentage points. A miss in a
@@ -307,7 +315,8 @@ temporary builds. Individual CI artifacts may expire. The repository
 contains manifests and observations, not redistributed compiler binaries.
 
 [Case](case/README.md), [ABI](abi/README.md), [input contrasts](mechanism/README.md),
-[CI repetitions](replication/README.md), [large rollup](factorial/README.md)
+[CI repetitions](replication/README.md), [large rollup](factorial/README.md),
+[forward edits](repair/README.md), [single removals](repair/removals/README.md)
 and [complete small rollups](powerset/README.md) have separate instructions.
 Keep new observations outside the released folders. Preserve failure logs,
 exact source/tool digests and the distinction between fresh instrumentation

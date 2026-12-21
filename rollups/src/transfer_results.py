@@ -14,10 +14,10 @@ from records import ROOT, check
 from repair_results import BASE as REPAIR
 from repair_results import EXTRA, SPEC, TREES
 from score import write
-from transfer_inputs import BASE, CARGO, GROUPS, LABELS, LLVM, schedule, selected
+from transfer_inputs import BASE, CARGO, FACTORIAL, GROUPS, LABELS, LLVM, schedule, selected
 from transport import command
 
-FACT = {"parent": "parent-0", "whole": "A-111", "replacement": "R-111"}
+FACT = FACTORIAL
 STEPS = dict(zip(LABELS[1:], LABELS[:-1], strict=True))
 MATCHES = dict(A=165458, B=164217, C=165569, D=165047)
 MODES = ("median", "range")
@@ -68,11 +68,11 @@ def verify_build(label, build, original, extra):
     )
 
 
-def acquire(builds, observed, original, extra, items, partial=False):
+def acquire(builds, observed, original, extra, items, partial=False, labels=LABELS):
     inputs = read(BASE / "inputs.json")
     check(set(inputs) == {r["benchmark"] for r in items.values()}, "input roster")
     data, inventory, records, argv, tools = defaultdict(dict), [], [], {}, set()
-    for label in LABELS:
+    for label in labels:
         path = builds / (label + ".json")
         if partial and not path.exists():
             continue
@@ -113,10 +113,10 @@ def acquire(builds, observed, original, extra, items, partial=False):
             )
     check(len(tools) <= 1, "instrumentation")
     if not partial:
-        check(len(records) == len(items) * len(LABELS), "coverage")
+        check(len(records) == len(items) * len(labels), "coverage")
         check(
             {p.stem for p in observed.glob("*.json")}
-            == {f"{label}-{cell}" for label in LABELS for cell in items},
+            == {f"{label}-{cell}" for label in labels for cell in items},
             "unexpected observations",
         )
     return data, inventory, records
