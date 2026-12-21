@@ -6,6 +6,8 @@ Work in `rollups/` from a checkout of branch `research/rust-rollups`. Use
 this branch alone. The historical experiments at the repository root
 use different populations and different outcomes. No command in the
 first three sections needs a GitHub login, a Rust compiler or live data.
+The [measurement notes](MEASUREMENT.md) describe interrupted attempts
+and how the retained records were selected.
 
 ## One independent check
 

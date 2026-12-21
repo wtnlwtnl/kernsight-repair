@@ -1,0 +1,42 @@
+# How interrupted measurements are treated
+
+Supplement to the [reproduction guide](REPRODUCE.md). Times are UTC.
+Each measurement belongs to a specific input, version, command and
+protocol. See the individual plans for the unit of resumption.
+Unfinished attempts do not add observations. There is no resampling
+based on the size or direction of a change.
+
+## 21 December 2026, around 18:05
+
+A computing session ended, stopping live processes. The workspace,
+compiler archives, assigned CPUs and stored results were retained. The
+next session reported the same CPU model, memory limit and logical CPUs. We did not infer continuity of physical hardware. Only
+dedicated temporary working directories of interrupted processes were
+cleared. We retained completed records. The resumed jobs use the same
+scripts, paths and inputs.
+
+* The regular CI repetition had 113 completed original records and
+  112 with version controls. For #164187, role A, one controlled
+  repetition had completed but the record was incomplete. The entire
+  controlled triplicate was restarted from a new extraction. The
+  original triplicate remained available and fixed the archive hashes.
+* The separate choice experiment checkpoints after each repetition.
+  For #161208, parent, cell 453, two repetitions were retained. The
+  third used fresh preparation after re-extracting the pinned archives
+  and checking the stored command, input and tool identity.
+* The partition experiment had seven complete compiler records and
+  both mono-item lists for the parent. No complete instrumented count
+  for that parent had been recorded yet.
+* In the parser experiment four versions were fully profiled. On Peek,
+  75 initial runs, the syntax check and the six link measurements had
+  been logged but the result file had not been committed to disk.
+  We restarted the entire Peek build and measurement, excluding this
+  incomplete profile. The independent 992-input probe suite had already
+  been stored. Reuse of that suite requires matching binary digests.
+  Both had been built and a snapshot preserved for the separate workload
+  study. Its repeat build provides a binary identity check.
+* The workload transfer experiment had three completed cells on Both.
+  The next cell, 318, was restarted from its original position.
+
+The analysis input files contain the retained observations. A new run
+does not need to simulate this interruption.
