@@ -46,11 +46,11 @@
 \date{Research manuscript \,\textperiodcentered\, 21 December 2026}
 \maketitle
 \begin{abstract}\mbox{}\par\smallskip\noindent
-\textit{Context}\enspace A compiler team can investigate a performance alert after a batch merge by testing individual changes on the same parent. Finding one change that reproduces an alert leaves open whether it accounts for the other affected configurations.
-\par\noindent\textit{Objective}\enspace We quantify the additional evidence available beyond the best single change and examine what it implies for intervention.
-\par\noindent\textit{Method}\enspace We reconstruct 351 Rust rollups. Among 177 with increases flagged for x86-64 instruction counts, 73 have complete comparisons for every member and affected configuration. We replay stopping rules, link pre-merge tests by revision, bound the impact of missing comparisons and revisit actual code changes.
-\par\noindent\textit{Results}\enspace In 31 of 73 rollups the union of member matches exceeded the best single match. Mean coverage rose from 73.3\% to 81.8\%, with zero median gain. Requiring increases of at least 0.5\% reduced the count to 7 of 42. Requiring simultaneous cycle flags left no gains in 16 eligible rollups. Promoting changes with overlapping pre-merge flags increased mean coverage after one query by 4.09--6.91 percentage points over path order across all 177 rollups, allowing for missing values. A simpler rule using the latest review heading remained competitive. In one 24-member rollup, reverting the strongest match produced flagged improvements on 76 of its 81 configurations and none of the 54 additional ones. The revert also lost a Windows symbol correction.
-\par\noindent\textit{Conclusions}\enspace Prior evidence can improve the initial choice. The value of continuing depends on the counter, tolerance and workloads of interest. A selective reversal can support a diagnosis while failing a functional requirement.
+\textit{Context}\enspace After a batch merge, a compiler team can test individual changes on the same parent. Finding one change that reproduces a performance alert leaves open whether it accounts for the other affected configurations.
+\par\noindent\textit{Objective}\enspace We quantify the additional evidence beyond the best single change and examine its implications for intervention.
+\par\noindent\textit{Method}\enspace We reconstruct 351 Rust rollups, replay stopping rules, bound the effect of missing comparisons and rebuild selected source combinations. Of 177 rollups with flagged increases in x86-64 instruction counts, 73 have comparisons for every member and affected configuration.
+\par\noindent\textit{Results}\enspace In 31 of 73 rollups the union of member matches exceeded the best single match. Mean coverage rose from 73.3\% to 81.8\%, with zero median gain. Requiring increases of at least 0.5\% left 7 of 42 with a gain. Requiring simultaneous cycle flags left none in 16. Prioritizing overlapping pre-merge flags improved mean first-query coverage over path order by 4.09--6.91 percentage points across all 177. Using the latest pre-merge report heading alone remained competitive. In a 24-member rollup, reverting the leading match yielded flagged improvements on 76 of its 81 configurations and none of 54 additional ones. The revert lost a Windows symbol correction. None of 24 source combinations passed four behavioral checks while staying within 1\% of the parent on five probes.
+\par\noindent\textit{Conclusions}\enspace The value of continuing depends on the counter, tolerance and workloads. A selective reversal can support a diagnosis while failing a functional requirement.
 \keywords{Performance regression \and Continuous integration \and Regression localization \and Compiler testing \and Software maintenance}
 \end{abstract}
 \input{opening}
@@ -59,6 +59,7 @@
 \input{robustness}
 \input{replay}
 \input{intervention}
+\input{rebuilding}
 \input{discussion}
 \bibliographystyle{spbasic}
 \bibliography{rollups}

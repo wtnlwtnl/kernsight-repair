@@ -13,6 +13,25 @@ the true pre-merge parent and four isolated additions on that parent.
 `Z-000` still includes 20 PRs. `repeat` rebuilds the original whole merge
 after the 24 states. This distinguishes source versions from build counts.
 
+## Measured results
+
+[The observations](observations) and [link measurements](linked) contain
+714 instrumented runs, 540 in the original design and 174 in the output
+sensitivity. [correspondence.csv](results/correspondence.csv) aligns
+the original role of each input with the isolated effect and eight
+backgrounds. Transfer is imperfect. The derive documentation example
+changes direction between the service and the local isolated build.
+
+For executable output, removing A, B and D gives the unique minimum
+at 0.2% across all five tasks. It loses the symbol fix. Requiring the
+six i686 names rules out every pure removal. Admitting R makes R-010
+the unique minimum, with B and D absent. Only A-111 and R-111 preserve
+all four witnesses. Both have an eight-segment cost more than 3% over
+the parent. [Critical values](results/critical.csv) and the
+[decision explorer](../interventions.html) let a reader change the policy.
+These are finite choices. The independently developed [source
+edits](../repair/README.md) were not used to compute the table.
+
 ## Offline analysis
 
 From `rollups/` run `python src/factorial_results.py`. The script verifies

@@ -5,11 +5,11 @@
 [Article PDF](main.pdf) · [Editable sources](editable.zip) ·
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
-The current review copy covers the historical panels, counter and
-platform checks, reference variation on tree-verified controls, pre-merge evidence, the next week of rollups, follow-up
-changes, magnitude checks, official compiler case measurements
-and prediction audit. The CI repetitions and source-combination studies
-are still running and are outside this version.
+This 42-page review copy includes the archival analysis, the following
+week, official compiler cases, interventions on 24 measured variants
+of #165760 and checks of prediction errors on held-out combinations.
+The further CI repetitions, proposed code changes and three four-PR
+experiments are in progress and outside this version.
 
 ## Reading and editing
 

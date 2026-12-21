@@ -1,0 +1,72 @@
+\section{RQ5. Which edits meet both cost and behavioral requirements?}\label{sec:rebuild}
+
+The comparison on retained singletons leaves a practical question unanswered. Suppose a team takes the matching changes seriously and can edit the compiler. What would actually work? We built new versions to examine this question. We begin with a deliberately selected case that has many additional matches. Each conclusion below concerns a finite set of versions and explicit requirements.
+
+\subsection{How to evaluate an intervention}
+
+Let $\mathcal{V}$ be a set of built variants, $E(v)$ the number of edits to the merged version, and $B(v)$ a check of required behavior. For each protected input $k$, let $I_{vk}$ be the median local instruction count and $R_k$ a reference version. The smallest common tolerance at which the costs of $v$ pass is
+\begin{equation}
+ t(v)=\max\left(0,\ \max_k\left\{\frac{I_{vk}}{I_{R_k k}}-1\right\}\right).
+ \label{eq:cost}
+\end{equation}
+We enumerate all minimizers of $E(v)$ subject to $B(v)$ and $t(v)\leq \tau$. If no version qualifies, we report that outcome. A removal costs one edit. Replacing one PR with an alternative also costs one, regardless of patch length. The reference for an increase is $P$. We check tolerances of 0.1, 0.2, 0.5 and 1\%, focusing on 0.2\%. This value is a scale used in the service rule. Here it specifies a hypothetical engineering requirement. A separate cost cap on each input prevents a large saving on one from paying for a loss on another.
+
+For a range check we let every count vary between the minimum and maximum of its three runs. For a given input we can make all comparisons simultaneously as favorable as possible by raising the reference and lowering all other counts, treating a comparison with itself as equality. The reverse choice gives the least favorable case. Thus the minimum number of edits at those two corners gives attainable bounds over this box. We check which individual solutions survive as well. The \data{interventions.html}{offline decision tool} supports changing the protected inputs, tolerance and required behavior.
+
+\subsection{Rebuilding the motivating rollup}\label{sec:largemenu}
+
+\paragraph{Source choices.}
+We varied the four PRs with at least one exclusive match in \pr{165760}. We denote the symbol change \pr{165458} by \code{A}, the field-read change \pr{164217} by \code{B}, the experimental \code{Move} trait \pr{165569} by \code{C} and the path-span change \pr{165047} by \code{D}. The other 20 members stay in place. We built all $2^4$ combinations and eight more with \pr{165881} in place of \code{A}. We write, for example, \code{R-010} for this replacement with only \code{C} retained among the last three. In the first position \code{Z} means that neither symbol implementation is present. Thus \code{Z-000} still contains 20 changes. We separately built $P$ and its four single additions.
+
+We applied or reversed the actual differences in the compiler and library directories. An upstream test-file conflict was outside this scope. For the replacement we adapted context on one line to the earlier return type, verifying all lines added and removed. The \data{factorial/README.md}{build scripts} check the resulting input trees against recorded digests. We built an optimized stage-1 compiler, its standard library and documentation tool using a fixed bootstrap compiler and LLVM. We disabled incremental compilation of the compiler itself and reused unchanged build artifacts. We grouped versions by the more expensive source changes and shuffled measurement order within a version. Version order can therefore be confounded with changes in the build environment.
+
+\paragraph{What to protect.}
+We picked four tasks related to known service matches from a pinned performance suite. They compile Hello World in debug and optimized modes, check the metadata of \code{unused-warnings}, and produce JSON documentation for \code{derive}. We added the eight-segment parsing task and kept the one-segment task as a separate check. Our first design requested object output for Hello. When an early comparison looked unexpectedly small we added a second experiment requesting an executable. Both count the compiler process. We used a repeat build of the rollup in the second experiment. Its installed files had identical hashes to the first. The largest absolute shift in a median across the six original tasks upon rebuilding was 0.0240\%. The 29 source states and one repeat gave 540 measurements, with 174 more for executable output.
+
+\begin{table}[tbp]
+\caption{Effect of including each change in \pr{165760}, in percent. The service and local parent columns compare $P+i$ with $P$. Last compares $W$ with the version removing just $i$. The range covers all eight backgrounds of the other three changes with each cost relative to the version lacking $i$. Both Hello tasks request an executable locally. Dashes denote generated inputs}\label{tab:context}
+\centering\small
+\setlength{\tabcolsep}{2.75pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+PR & Task & Service & Local parent & Last & Range\\
+\midrule
+A & Hello debug & 0.680 & 2.745 & 2.804 & 2.717 to 2.813\\
+A & Hello optimized & 1.166 & 2.963 & 3.014 & 2.942 to 3.020\\
+B & Unused & 0.349 & 0.408 & 0.418 & 0.302 to 0.532\\
+C & Derive docs & 0.358 & $-0.006$ & $-0.003$ & $-0.013$ to 0.005\\
+D & Eight segments & -- & 3.128 & 3.127 & 3.127 to 3.131\\
+D & One segment & -- & $-0.169$ & $-0.169$ & $-0.169$ to $-0.161$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Does an effect persist on another background?}
+For \code{A} on both executable tasks, \code{B} on Unused and \code{D} on eight segments, the increase persists in all eight backgrounds, even comparing the smallest count with the change to the largest without (Table~\ref{tab:context}). The effect of \code{D} goes the other way on the shorter path. The result for \code{C} is a sharper warning about transferring a diagnosis. The service showed a 0.358\% increase on its isolated build. On our local build the corresponding input cost slightly less. With other changes present the direction varied. A strong service match can fail to transfer even when the source edit is the same.
+
+Output mode mattered for \code{A}. With object output its absolute change was below 0.08\% across both tasks and all backgrounds. For the same pairs of compiler binaries, switching to executable output raised the ratio of costs with versus without \code{A} by at least 2.63\%, even allowing variation across the three runs. With executable output the corresponding increases from adding the replacement to a version lacking \code{A} were only 0.043--0.148\%.
+
+\graphic{Fig11}{Minimum common cost tolerance for each source version of \pr{165760}. One basis point (bp) is 0.01\%. Each column records presence (1) or absence (0) of \code{B}, \code{C} and \code{D}. Rows indicate how the symbol change is handled. Each cell is the largest excess across five tasks, floored at zero. Only the outlined cells retain all four behavioral witnesses. Neither qualifies at 20~bp in either mode}{requirements}
+
+\paragraph{Which versions qualify?}
+With executable output, removing \code{A}, \code{B} and \code{D} is the unique minimum at 0.2\% (Fig.~\ref{fig:requirements}b). It loses the Windows correction. Requiring the six target-specific names leaves no solution using removals. Allowing replacement of \code{A} makes \code{R-010} the unique minimum. These answers hold throughout the observed ranges. In contrast, the object-output experiment permits keeping the original symbol change at the cost of removing all three other changes. At the most favorable corner it even permits keeping \code{C} too.
+
+We then also required the grouped dead-code error with notes for three implementations, successful compilation of the enabled \code{Move} test, and the path note pointing to columns 17 through 22 of line 20 in the macro fixture. Only the unchanged rollup and \code{R-111} passed all four requirements. Both need a tolerance of about 3.16\% because of the eight-segment input. Even an exhaustive search over these 24 choices would leave a team with a 1\% limit looking for another implementation.
+\subsection{Predicting the cost of an unbuilt version}\label{sec:fit}
+
+How much of this decision could we have anticipated? For each task we compare predicting the unchanged cost $W$, subtracting the isolated effects from $W$ as in Eq.~\eqref{eq:anchors}, and using four additional builds. In the latter case we measure $Y_i$, the cost of the merged version with just member $i$ removed. For a removal set $S$ we predict $W-\sum_{i\in S}(W-Y_i)$. This model estimates the cost of an edit in the context of the merge. It requires observations the public panel does not ordinarily supply.
+
+In \pr{165760} we withheld all 11 versions removing two or more of the four PRs. Each version still contains the other 20 members of the rollup. For executable output, mean absolute errors over the $11\times5$ predictions were 123.40, 8.50 and 3.19 basis points of the corresponding parent cost. For object output they were 48.60, 6.22 and 3.51. Neither additive model uses a measurement of the replacement. We evaluate them on removals alone.
+
+At all four tolerances both additive models recovered the cheapest removal set for executable output. For object output at 0.2\%, subtracting isolated effects suggested that removing only \code{B} and \code{D} would suffice. The optimized Hello task took 41,943,536 instructions, exceeding the integer limit by 1,774. Using the largest observed parent count would change the answer. The model using single removals chose the correct minima here, but at 0.1\% predicted that removing all four would work when no combination met that requirement. Thus prediction errors can be small and still change the decision.
+
+\paragraph{Could different additive weights remove the error?}
+A failed prediction need not imply that every additive model fails. As a separate descriptive check we gave a model access to all 16 costs on one input. Let $x_v$ be an intercept and four presence bits, and $[l_v,h_v]$ the observed range for version $v$. We minimized $t\geq0$ subject to
+\[
+ l_v-t\ \leq\ x_v^\top\beta\ \leq\ h_v+t\qquad(v=1,\ldots,16).
+\]
+All coefficients are free. A useful lower bound comes from comparing two groups with identical sums of $x_v$. Their predicted totals must agree.
+
+For example, on Unused the medians of \code{A-010} and \code{A-100} sum to 2,751,150,962 instructions. The medians of \code{A-000} and \code{A-110} sum to 2,748,002,509. Both pairs contain \code{A} twice, \code{B} and \code{C} once, and no \code{D}. One of the four errors must be at least a quarter of the difference. Allowing movement over the observed ranges still leaves a difference of 3,148,449 instructions. The resulting lower bound of 5.73 basis points of the parent is sharp on these 16 builds. Our \data{controls/BALANCES.md}{exact calculation} enumerates 1,348 minimal linear dependencies of the design rows and checks the result against a separate linear program.
+
+We also tested whether an affine score could separate the versions passing a cost cap on one task from those failing it \citep{chow}. At 0.2\%, such a score exists for each task in each mode, even on the medians. At 0.1\% for the debug object, \code{Z-010} and \code{A-000} pass while \code{Z-000} and \code{A-010} fail. The same balance argument rules out separation. The contradiction disappears when we require each label to be stable across runs. Errors in approximating costs and errors in classifying versions are distinct. In particular, being able to fit the labels after seeing all the costs gives no procedure for predicting an unmeasured version.

@@ -13,7 +13,7 @@ from statistics import median
 
 from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
 from local import abi_checks
-from records import ROOT, check
+from records import ROOT, X86, Reader, check
 from score import write
 from stability import analyze as sensitivity
 from stability import checks as placebos
@@ -325,6 +325,55 @@ def summarize(menus, outputs):
     return outputs
 
 
+def correspondence(tables, e):
+    """Identify the service comparison behind each probe without equating the two costs."""
+    named = {
+        "hello_debug": (186, "helloworld", "debug"),
+        "hello_opt": (192, "helloworld", "opt"),
+        "unused": (604, "unused-warnings", "check"),
+        "derive_doc": (136, "derive", "doc-json"),
+    }
+    check(e.pr == 165760 and len(e.meta) == 24, "wrong rollup")
+    anchors = {(r["mode"], r["input"], r["end"]): r["relative_bp"] for r in tables["from_parent"]}
+    for row in tables["ranges"]:
+        k, letter, mode = row["input"], row["effect"], row["mode"]
+        if letter != EXPECTED.get(k, "D"):
+            continue
+        if k not in HELLO and mode == "object":
+            continue
+        member = NUMBERS[letter]
+        idx = [m.number for m in e.meta].index(member)
+        cell, historical, whole = None, None, None
+        if k in named:
+            cell, bench, profile = named[k]
+            details = e.cells[cell]
+            check(
+                (details["target"], details["benchmark"], details["profile"], details["scenario"])
+                == (X86, bench, profile, "full"),
+                "cell dimension",
+            )
+            obs = e.observed(idx, cell)
+            check(obs and obs.hit() and cell in e.flags(), "missing original match")
+            historical, whole = 10000 * obs.shift, 10000 * e.whole[cell].shift
+        yield dict(
+            input=k,
+            mode=mode if k in HELLO else "shared",
+            effect=letter,
+            pr=member,
+            cell=cell,
+            service_add_bp=historical,
+            service_whole_bp=whole,
+            parent_add_bp=anchors[mode, k, "parent-" + letter],
+            local_whole_bp=anchors[mode, k, "A-111"],
+            last_bp=row["full_bp"],
+            min_bp=row["low_bp"],
+            max_bp=row["high_bp"],
+            positive=row["n_up"],
+            separated_up=row["separated_up"],
+            separated_down=row["separated_down"],
+        )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--measured", type=Path, default=HERE / "observations")
@@ -332,6 +381,8 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path, default=HERE / "results")
     args = p.parse_args()
     tables = summarize(*load(args.measured, args.linked))
+    event = next(e for e in Reader().cohort() if e.pr == 165760)
+    tables["correspondence"] = list(correspondence(tables, event))
     for k, t in tables.items():
         write(args.output / (k + ".csv"), t)
     print(len(tables["builds"]), "builds,", len(tables["counts"]) * 3, "counts")

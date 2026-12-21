@@ -815,6 +815,65 @@ def mechanisms():
     save(fig, 10)
 
 
+def requirements():
+    """Critical tolerance of every measured intervention, before filtering for behavior."""
+    q = read("critical", "factorial/results")
+    q = q.loc[
+        (q["scope"] == "all") & (q["condition"] == "all_witnesses") & (q.method == "observed")
+    ].set_index(["mode", "state"])
+    check(q.index.is_unique and len(q) == 48, "two complete choice sets")
+    fig, ax = canvas(93)
+    bins = [(TEAL, WHITE, "≤ 20"), ("#F7DCBD", "#713108", "(20, 100]"), (PALE, INK, "> 100")]
+    start = 23.2
+    step = 11.62
+
+    def centre(i):
+        return start + (i + 0.5) * step + 1.60 * (i // 4)
+
+    x = 0.45
+    for col, (_, _, label_) in enumerate(bins):
+        box(ax, x, 1.9, 5.1, 3.8, bins[col][0], ec=GRID, radius=0.28)
+        text(ax, x + 6.6, 3.9, label_, sz=8.1)
+        x += [19.8, 25.6, 27.9][col]
+    box(ax, x, 1.9, 5.1, 3.8, PALE, INK, radius=0.2, lw=1.05)
+    text(ax, x + 6.6, 3.9, "All four checks pass", sz=8.1)
+
+    for j, mode in enumerate(("object", "link")):
+        top = 89 - 42 * j
+        title = "Hello compiled to an object" if j == 0 else "Hello compiled to an executable"
+        label(ax, 0.4, top, "ab"[j], title)
+        text(ax, 118, top, "Minimum tolerance (bp)", FADE, align="right")
+        for b, group in enumerate(("Remove D", "Retain D")):
+            x0, x1 = centre(4 * b) - 5.35, centre(4 * b + 3) + 5.35
+            line(ax, x0, top - 8.8, x1, top - 8.8, GREY)
+            text(ax, (x0 + x1) / 2, top - 6.3, group, b=True, sz=8.25)
+        text(ax, 0.5, top - 12.05, "B C D", FADE, True, sz=8)
+        for i, column in enumerate(("000", "010", "100", "110", "001", "011", "101", "111")):
+            xc = centre(i)
+            text(ax, xc, top - 12.1, " ".join(column), FADE, align="center", sz=8.1)
+            for k, (code, desc) in enumerate((("A", "Original"), ("Z", "Omit"), ("R", "Replace"))):
+                v = q.loc[(mode, code + "-" + column)]
+                y = top - 18.6 - 7.6 * k
+                if not i:
+                    text(ax, 0.5, y, code, INK, True, sz=8.6)
+                    text(ax, 5.5, y, desc, sz=8.1)
+                val = v.required_bp
+                color, fg, _ = bins[0 if val <= 20 else 1 if val <= 100 else 2]
+                box(
+                    ax,
+                    xc - 5.51,
+                    y - 3.32,
+                    11.02,
+                    6.64,
+                    color,
+                    INK if v.functional else "none",
+                    radius=0.36,
+                    lw=1.05,
+                )
+                text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
+    save(fig, 11)
+
+
 def main():
     functions = [
         design,
@@ -827,6 +886,7 @@ def main():
         review,
         reversal,
         mechanisms,
+        requirements,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))
