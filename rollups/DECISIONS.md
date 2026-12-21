@@ -5,7 +5,9 @@ This supplements [the #165760 plan](factorial/PLAN.md), its separate
 Timing matters. The first six builds and part of a seventh in #165760 are
 available, including some counts and the expected diagnoses. In #162859
 a dry run established that all inputs compile with an unrelated compiler.
-We have no local subset measurements of #162859 yet. This note clarifies
+The separate CI-binary study had started measuring one input from that
+rollup. We had no local source-built subset measurements of #162859 when
+this decision rule was recorded. This note clarifies
 the evaluation before fitting models. All three source analyses are
 exploratory.
 
