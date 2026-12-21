@@ -4,7 +4,7 @@
 
 Of the 351 rollups, 177 (50.4\%) had at least one x86-64 instruction flag. Their historical bot summaries comprise 95 mixed results, 76 regressions, five improvements and one unclassified record. We found no usable member comparison for 78 of the 177 rollups and incomplete data for another 26. Of the 73 complete panels, just two date to August (Fig.~\ref{fig:selection}). Allowing analysis on the intersection of keys measured for all members adds one rollup and four configurations. The main obstacle is an absent comparison for an entire member.
 
-\graphic{Fig2}{Availability by UTC merge month in 2026. All counts rollups. Flag counts those with an increase passing the service rule. Full requires measurements for every member on every flagged key. Gain counts complete rollups with $G>0$. Bars divide the flagged rollups into full, partial and absent member coverage. December (*) ends on the 13th.}{selection}
+\graphic{Fig2}{Availability by UTC merge month in 2026. All counts rollups. Flag counts those with an increase passing the service rule. Full requires measurements for every member on every flagged key. Gain counts complete rollups with $G>0$. Bars divide the flagged rollups into full, partial and absent member coverage. December (*) ends on the 13th}{selection}
 
 Complete rollups have a median of nine members and ten flagged configurations. The corresponding medians in the incomplete group are eight and two. Among flagged events, 51 of 95 with a mixed bot summary have complete panels, compared with 19 of 76 in the regression category. A complete-case analysis therefore overrepresents broad sets of flags and mixed outcomes. With one flag it is mathematically impossible to have $G>0$. Forty of the 104 incomplete panels and eight of the 73 complete panels have just one.
 
@@ -18,7 +18,7 @@ In \textbf{31 of 73} rollups, even the best single member leaves additional matc
 
 For rollups with at most ten members, 11 of 40 have a gain. For larger rollups the count is 20 of 33. The split persists when requiring two or more alerts (11 of 34 and 20 of 31). A larger roster provides more opportunities both for distinct effects and for accidental matches. The two groups have similar total numbers of flagged configurations (633 and 637). Dropping all events with any new error marker in the service comparisons leaves 31 of 70 positive. Further excluding pilot events, duplicate listings and mismatches in the PR diff statistics leaves \data{results/quality_groups.csv}{29 of 65}.
 
-\graphic{Fig3}{Coverage of the whole-merge flags, one bar per complete rollup. The dark segment is attainable by a single member chosen in hindsight. The middle segment is the gain from completing the search. Gray is the share still unmatched after testing every member.}{coverage}
+\graphic{Fig3}{Coverage of the whole-merge flags, one bar per complete rollup. The dark segment is attainable by a single member chosen in hindsight. The middle segment is the gain from completing the search. Gray is the share still unmatched after testing every member}{coverage}
 
 Pooling configurations gives 899 best-member matches and 1,059 union matches. The pooled difference of 160/1,270 (12.6 points) weights large rollups more heavily. The example in Fig.~\ref{fig:design} supplies 54 of those 160. Just 34 rollups have every flag matched by some member. The mean unmatched fraction is 18.22\%. Thus a full scan can remain inconclusive for a substantial part of the original report.
 

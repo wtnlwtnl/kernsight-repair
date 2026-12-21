@@ -183,7 +183,10 @@ def score(e, eligible):
             relaxed=relaxed,
             volatile_keys=sum(len(set(m)) > 1 for m in choices),
         )
-        trials = [dict(**base, anchor=anchor, **r) for anchor, r in zip(anchors, single, strict=True)]
+        trials = [
+            dict(**base, anchor=anchor, matches=sum(x.bit_count() for x in anchors[anchor]), **r)
+            for anchor, r in zip(anchors, single, strict=True)
+        ]
         yield summary, trials
 
 

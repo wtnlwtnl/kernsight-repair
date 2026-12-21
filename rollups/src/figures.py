@@ -330,6 +330,109 @@ def sensitivity():
     save(fig, 4)
 
 
+def references():
+    """Which resolutions are possible with one reference per configuration?"""
+    source = read("reference_ranges").query("method == 'split'")
+    check(len(source) == 38, "reference population")
+    r = source[source.relaxed > 0].sort_values("event")
+    check(len(r) == 20, "reference panel")
+    ex = read("reference_trials").query("method == 'split' and event == 166265")
+    check(
+        list(ex.anchor) == ["P", "166260"]
+        and list(ex["union"]) == list(ex.best) == [3, 0]
+        and list(ex.matches) == [9, 0]
+        and (ex.remaining == 3).all()
+        and (ex.d == 3).all()
+        and r.loc[r.event == 166265, "relaxed"].item() == 2,
+        "example",
+    )
+    fig, ax = canvas(131)
+    label(ax, 0.5, 127.5, "a", "Which member matches are compatible in #166265?")
+    for j, (header, col, result) in enumerate(
+        [
+            ("Parent P", BLUE, "3 − 3 = 0"),
+            ("Control Q", TEAL, "0 − 0 = 0"),
+            ("Mix within a key", RUST, "3 − 1 = 2"),
+        ]
+    ):
+        mid = 37.0 + 32.3 * j
+        text(ax, mid, 120.6, header, col, True, "center")
+        for y in range(3):
+            for x in range(3):
+                fill = j == 0 or (j == 2 and x == y)
+                box(
+                    ax,
+                    mid - 8.7 + 5.9 * x,
+                    113 - 4.8 * y,
+                    5.1,
+                    4.05,
+                    col if fill else PALE,
+                    col if fill else GREY,
+                )
+        text(ax, mid, 99.6, result, col, True, "center")
+    for y, cell in enumerate([250, 255, 256]):
+        text(ax, 0.7, 115 - 4.8 * y, f"ID {cell}", FADE)
+    text(ax, 0.7, 99.6, "Gain", b=True)
+    line(ax, 0.6, 95.6, 118.2, 95.6)
+    label(ax, 0.5, 91, "b", "Additional coverage when only the members change reference")
+    for x, name in [(1.1, "Original P"), (32.3, "Attainable range"), (77, "Relaxed upper limit")]:
+        if x < 10:
+            ax.scatter(x + 2, 84.4, color=INK, s=17, zorder=4)
+        elif x < 60:
+            line(ax, x, 84.4, x + 6, 84.4, TEAL, 2.3)
+            for s in (x, x + 6):
+                line(ax, s, 83.35, s, 85.45, TEAL, 0.85)
+        else:
+            line(ax, x - 0.1, 84.4, x + 4, 84.4, RUST, 0.96, ls="--")
+            ax.scatter(x + 5, 84.4, marker=">", s=20, fc=WHITE, ec=RUST, lw=1, zorder=4)
+        text(ax, x + 7.7 if x > 5 else x + 5.5, 84.4, name)
+    for x, entries in [(0.6, r.iloc[:10]), (61.1, r.iloc[10:])]:
+        line(ax, x, 80.7, x + 57.1, 80.7)
+        px = x + 17
+
+        def coord(frac, start=px):
+            return start + 53.4 * frac
+
+        for i, row in enumerate(entries.itertuples()):
+            y = 76.6 - 6.95 * i
+            if row.event in (165151, 165760, 166265):
+                box(ax, x, y - 2.94, 57, 5.88, "#EAF1F2")
+            text(
+                ax,
+                x + 0.35,
+                y,
+                "#" + str(row.event),
+                INK if row.event in (165151, 165760, 166265) else FADE,
+                row.event in (165151, 165760, 166265),
+                sz=8.05,
+            )
+        for f in [0, 0.2, 0.4, 0.6]:
+            pos = coord(f)
+            line(ax, pos, 10.5, pos, 79.4, GRID if f > 0 else GREY, 0.58)
+            text(ax, pos, 7.1, "0" if not f else f"{f:.0%}", FADE, align="center", sz=8)
+        for i, row in enumerate(entries.itertuples()):
+            y = 76.6 - 6.95 * i
+            a, p, b, loose = [coord(t / row.d) for t in [row.low, row.parent, row.high, row.relaxed]]
+            if loose > b:
+                line(ax, b, y, loose, y, RUST, 0.87, ls=(0, (2, 1.55)))
+                ax.scatter(loose, y, marker=">", s=21, fc=WHITE, ec=RUST, lw=0.95, zorder=4)
+            if b > a:
+                line(ax, a, y, b, y, TEAL, 2.25)
+                for pnt in (a, b):
+                    line(ax, pnt, y - 1.2, pnt, y + 1.2, TEAL, 0.85)
+            ax.scatter(p, y, s=18, color=INK, ec=WHITE, lw=0.45, zorder=5)
+    line(ax, 59.5, 9.3, 59.5, 80.4)
+    text(
+        ax,
+        59.5,
+        1.8,
+        "Additional matches as a percentage of the original flags",
+        FADE,
+        align="center",
+    )
+    save(fig, 5)
+
+
 def histories():
     f = read("trace_fits").query("w==5 and kind=='flag'").set_index(["event", "cell"])
     from history import read_history
@@ -380,7 +483,7 @@ def histories():
             8.5,
         )
     line(ax, 59.6, 1.5, 59.6, 63, GRID)
-    save(fig, 5)
+    save(fig, 6)
 
 
 def budgets():
@@ -442,7 +545,7 @@ def budgets():
             vals = m.loc[f"{spec}_coverage_path_minus_{k}"]
             ch.plot([100 * vals.lower, 100 * vals.upper], [y, y], color=TEAL, lw=1.2)
             ch.scatter(100 * vals["mean"], y, s=25, color=TEAL, edgecolors=WHITE, lw=0.5, zorder=4)
-    save(fig, 6)
+    save(fig, 7)
 
 
 def review():
@@ -577,7 +680,7 @@ def review():
     chart.text(8.0, -41, "17 exact differences", ha="center", color=INK, fontsize=8.15)
     chart.text(13.89, -86, "3 ranges", ha="center", color=PURPLE, fontsize=8.15)
     chart.plot([15.5, 17.6], [-86, -86], lw=0.7, color=PURPLE)
-    save(fig, 7)
+    save(fig, 8)
 
 
 def reversal():
@@ -636,7 +739,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 8)
+    save(fig, 9)
 
 
 def mechanisms():
@@ -709,7 +812,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 9)
+    save(fig, 10)
 
 
 def main():
@@ -718,6 +821,7 @@ def main():
         selection,
         coverage,
         sensitivity,
+        references,
         histories,
         budgets,
         review,

@@ -1,6 +1,6 @@
 # KernSight-Repair
 
-> **Rust 研究分支**　[英文阶段稿 · 35 页](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
+> **Rust 研究分支**　[英文阶段稿 · 38 页](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
 > 研究 Rust 批量合并发生编译性能告警后，查到一个匹配改动时还遗漏多少证据。此版收录历史分析、合并前评测、回退和重新实现案例。组合构建与跨版本复测仍在进行。
 >
 > 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)使用各自独立的样本。
