@@ -26,6 +26,8 @@ BENCHMARKS = {
     "derive_doc": "derive",
 }
 SPEC = json.loads((BASE / "manifest.json").read_bytes())
+LINT = BASE / "liveness"
+EXTRA = json.loads((LINT / "inputs.json").read_bytes())
 
 
 def hashed(path):
@@ -34,10 +36,17 @@ def hashed(path):
 
 def review(label, r, reference):
     info = r["build"]
-    base = {"removed": "A-110", "both": "R-111"}.get(label, "A-111")
+    base = {"removed": "A-110", "both": "R-111", "joint": "R-111"}.get(label, "A-111")
     check(label == r["label"] and info["base"] == TREES[base], "incorrect baseline")
-    check(all(info[k] == v for k, v in SPEC["builds"][label].items()), "compiler tree")
-    if label in ("inline", "ordered", "peek", "both"):
+    follow = label in EXTRA["builds"]
+    expected = (EXTRA if follow else SPEC)["builds"][label]
+    check(all(info[k] == v for k, v in expected.items()), "compiler tree")
+    if follow:
+        check(info["previous_tree"] == SPEC["builds"][info["previous"]]["tree"], "source context")
+        check(hashed(LINT / "split.patch") == EXTRA["patch"], "scan patch digest")
+        if label == "joint":
+            check(hashed(BASE / "peek.patch") == SPEC["builds"]["both"]["patch"], "lookahead patch")
+    elif label in ("inline", "ordered", "peek", "both"):
         tag = "peek" if label == "both" else label
         check(hashed(BASE / (tag + ".patch")) == info["patch"], "patch digest")
     else:
@@ -104,7 +113,8 @@ def review(label, r, reference):
 
 def read_runs(label, r, seen):
     workloads = [*BENCHMARKS, "path1", "path4", "path8"]
-    workloads += sorted(k for k, v in SPEC["inputs"].items() if v["kind"] == "file")
+    if label not in EXTRA["builds"]:
+        workloads += sorted(k for k, v in SPEC["inputs"].items() if v["kind"] == "file")
     order = [(k, i) for i in (1, 2, 3) for k in workloads]
     random.Random("165047:" + label).shuffle(order)
     check([(q["input"], q["repeat"]) for q in r["runs"]] == order, "workload order")

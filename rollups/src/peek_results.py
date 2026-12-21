@@ -123,8 +123,12 @@ def contract(label, mode, points, parent, passed):
 
 
 def evaluate(folder, source):
-    parent, _, ref = inputs(source, "parent-0")
     data = {name: read(folder / (name + ".json")) for name in BUILDS}
+    return evaluate_records(data, source)
+
+
+def evaluate_records(data, source):
+    parent, _, ref = inputs(source, "parent-0")
     config = read(ROOT / "case/assets.json")
     reference = (ROOT / "case/observations/base.jsonl").read_text().splitlines()
     editions = {

@@ -11,7 +11,8 @@ from pathlib import Path
 
 from design import TARGET
 from exercise import direct_check, run
-from measure import install, workspace
+from liveness import spot
+from measure import details, install, workspace
 from rerun import stamp
 from runner import BUNDLE as SUITE_URL
 from runner import SUITE_DIGEST, resource
@@ -23,9 +24,12 @@ from records import check
 
 @contextmanager
 def apply(lab, label, manifest):
-    base = select(lab, BASES[label])
-    ref = json.loads((lab / "reference.json").read_bytes())
-    target, delta = patched(lab, label, ref)
+    base = select(lab, BASES[spot.BASELINE.get(label, label)])
+    if label in spot.BASELINE:
+        target, delta = spot.alter(lab, label)
+    else:
+        ref = json.loads((lab / "reference.json").read_bytes())
+        target, delta = patched(lab, label, ref)
     expected = manifest["builds"][label]
     check(fingerprint(target) == expected["tree"], "source tree lock")
     src = lab / "source"
@@ -45,7 +49,8 @@ def apply(lab, label, manifest):
 
 
 def verify(result, label, manifest):
-    check(result["label"] == label and len(result["runs"]) == 75, "record count")
+    n = 21 if label in spot.BASELINE else 75
+    check(result["label"] == label and len(result["runs"]) == n, "record count")
     check(result["build"]["tree"] == manifest["builds"][label]["tree"], "source mismatch")
     check(len(result["diagnostics"]) == len(manifest["ui"]), "UI coverage")
     more = result["additional"]
@@ -53,7 +58,24 @@ def verify(result, label, manifest):
     check(len(more["link"]) == 6 and len(more["metadata"]) == 18, "transfer coverage")
 
 
-def pipeline(lab, output, jobs, profile_core, archive):
+def profile(lab, output, spec, raw, label, info, core, lint):
+    target = output / (label + ".json")
+    if target.exists():
+        # In case the additional diagnostics were interrupted, resume only
+        # if rebuilding produced exactly the same compiler.
+        record = spot.read(target)
+        check(record["binaries"] == details(lab / "repair-frozen"), "resumed compiler differs")
+        os.sched_setaffinity(0, {core})
+    else:
+        record = run(lab, output, spec, raw, label, info, core)
+    if lint:
+        target = lint / (label + ".json")
+        data = spot.read(target) if target.exists() else spot.collect(lab, lint, label)
+        check(data["binaries"] == record["binaries"], "mismatched secondary compiler")
+    return record
+
+
+def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=False):
     check(lab != output and lab not in output.parents, "separate build and output directories")
     setup(lab)
     if not (lab / "reference.json").exists():
@@ -62,6 +84,13 @@ def pipeline(lab, output, jobs, profile_core, archive):
         archive = resource(lab / "transfer.tgz", SUITE_URL, SUITE_DIGEST)
     spec, raw = material(lab, archive)
     check(spec == json.loads(LOCK.read_bytes()), "input manifest")
+    if lint is not None:
+        check(lint != output and lint != lab and lab not in lint.parents, "separate lint output")
+        check(spot.lock(lab) == spot.read(spot.LOCK), "liveness manifest")
+    if extension:
+        check(lint is not None, "provide --liveness for follow-up builds")
+        spec["builds"] = spot.read(spot.LOCK)["builds"]
+        spec["inputs"] = {k: v for k, v in spec["inputs"].items() if v["kind"] != "file"}
     libraries(lab, spec)
     output.mkdir(exist_ok=True, parents=True)
     all_cores = os.sched_getaffinity(0)
@@ -70,11 +99,18 @@ def pipeline(lab, output, jobs, profile_core, archive):
     with ExitStack() as active, ThreadPoolExecutor(max_workers=1) as pool:
         previous = ""
         pending = None
-        for label in ORDER:
+        for label in tuple(spot.BASELINE) if extension else ORDER:
+            extra = lint if label in (*spot.BASELINE, *spot.BASELINE.values()) else None
             file = output / (label + ".json")
             if file.is_file():
-                verify(json.loads(file.read_bytes()), label, spec)
-                continue
+                prior = spot.read(file)
+                verify(prior, label, spec)
+                if not extra:
+                    continue
+                tests = extra / (label + ".json")
+                if tests.exists():
+                    check(spot.read(tests)["binaries"] == prior["binaries"], "prior compiler")
+                    continue
             print(stamp(), "build", label, flush=True)
             os.sched_setaffinity(0, compile_cores)
             try:
@@ -91,7 +127,7 @@ def pipeline(lab, output, jobs, profile_core, archive):
                 active.close()
             frozen = active.enter_context(workspace(lab / "repair-frozen"))
             install(lab / "source/build" / TARGET / "stage1", frozen)
-            pending = pool.submit(run, lab, output, spec, raw, label, info, profile_core)
+            pending = pool.submit(profile, lab, output, spec, raw, label, info, profile_core, extra)
             previous = label
         if pending:
             verify(pending.result(), previous, spec)
@@ -105,5 +141,15 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--profile-core", type=int, default=max(os.sched_getaffinity(0)))
     p.add_argument("--archive", type=Path, help="existing pinned benchmark tarball")
+    p.add_argument("--liveness", type=Path, help="separate lint-context and UI output directory")
+    p.add_argument("--extension", action="store_true", help="run the two liveness edits only")
     a = p.parse_args()
-    pipeline(a.lab.resolve(), a.output.resolve(), a.jobs, a.profile_core, a.archive)
+    pipeline(
+        a.lab.resolve(),
+        a.output.resolve(),
+        a.jobs,
+        a.profile_core,
+        a.archive,
+        a.liveness.resolve() if a.liveness else None,
+        a.extension,
+    )
