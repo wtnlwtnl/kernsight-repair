@@ -1,0 +1,88 @@
+# Beyond the first match in performance regression triage
+
+**Evidence from common-parent builds of the Rust compiler**
+
+[Article](manuscript/main.pdf) · [LaTeX](manuscript/editable.zip) ·
+[Reproduction and data dictionary](REPRODUCE.md) · [中文说明](README.md)
+
+When several code changes land together, even the change that reproduces
+the most performance alerts may miss some that another change reproduces.
+A *match* means an alert on the same configuration and in the same direction,
+when one PR is added to the batch's parent. It need not be a defect. This
+repository separates three decisions. Does one member cover all the matches?
+Which configurations are still unaccounted for? What happens if someone
+actually changes the code?
+
+## Two examples to try offline
+
+Open the HTML files in a browser after downloading. The data are embedded.
+No login, server, JavaScript package manager or upload is required.
+
+1. In [the panel explorer](explorer.html) compare Rust
+   [#166265](https://github.com/rust-lang/rust/pull/166265) and
+   [#165760](https://github.com/rust-lang/rust/pull/165760). Under the
+   original service rule, all four members of the former match the very
+   same three alerts. The latter has 158 alerts, of which the best member
+   matches 81. The remaining members add 54 to their union. The other 23
+   have no individual match. Vary the minimum rise to see which persist.
+2. In [the decision tool](interventions.html) choose #165760, all five
+   cost checks, correct symbol spelling, removals only, median counts and
+   a 0.2% tolerance. When producing object files, keeping A and removing
+   B, C and D passes. Producing executables changes this decision. Try
+   allowing the upstream replacement, then requiring all four behaviors.
+
+The [detail reader](attention.html) shows how many inspection steps
+different questions require. These are counts of opened comparisons
+assuming entry summaries can already be read. They do not measure
+builds saved or staff time. For a command-line example, use Python 3.11+
+in the same directory as this document.
+
+```sh
+python -I -S triage.py triage-example.json --witnesses
+python -I -S triage.py triage-example.json --trust one-row
+python -I -S src/independent.py
+```
+
+With two comparisons open in #165760, the possible additional coverage is
+31–58 configurations. Allowing one summary to undercount widens that to
+0–77. The first command constructs examples attaining both endpoints.
+The second requests another detail. See [the input contract](TRIAGE.md)
+to use another set of comparisons. The last command independently recounts
+the archival results from [the released records](archive/), including the
+73 complete panels and 31 positive gains. It is a second implementation
+in this artifact, without an external replication claim.
+
+## Questions to check during review
+
+| Question | Contrast | Evidence |
+|---|---|---|
+| How much could the best first choice miss? | Count each merge once, then pool the individual configurations to see the difference. | [Population](results/cohort.csv) · [Estimates](estimates/panels.csv) · [Missing observations](estimates/ranges.csv) |
+| Does the signal survive a change of measurement? | Compare alternative cutoffs, references, change points, architectures and CPU cycle flags. | [Sensitivity](estimates/sensitivity.csv) · [Histories](SEGMENTATION.md) · [Counters](results/counter_summary.csv) |
+| Is more inspection necessary? | Replay pre-test and post-test information separately. Compare to hindsight and random order, then relax trust in the summaries. | [Review builds](results/prior_summary.csv) · [Decisions](results/gain_summary.csv) · [Orders](context/ORDER.md) · [Errors](context/ERRORS.md) |
+| Does a diagnosis predict what a reversal changes? | Follow the same input across the actual batch, individual builds and a later action. | [Reversals](results/action_groups.csv) · [Service keys](results/actions.csv) · [Windows symbols](abi/README.md) |
+| Which edits would qualify? | Vary source and behavior independently, compare measured and predicted choices, then test new code. | [Source builds](factorial/README.md) · [Scoring](DECISIONS.md) · [Edits](repair/README.md) |
+
+Use [the numerical index](number-index.html) to find the generating CSV row
+for a linked manuscript value. Figure rendering is in [figures.py](src/figures.py).
+The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
+[extensions](EXTENSIONS.md) and [measurement log](MEASUREMENT.md) record
+the sequence of decisions, pilots and interruptions. The
+[literature audit](literature/README.md) separates search hits from sources
+cited in the paper. The [following week](later/README.md) stays outside
+the original sample.
+
+## Scope
+
+The article studies one compiler workflow. Its denominators are merges,
+configurations, PR–configuration pairs or source versions, depending on
+the question. Changing the denominator changes the interpretation. A
+selection of three fresh process runs per case says little about a tail
+probability. A test of a diagnostic message cannot establish the overall
+correctness of a compiler. Experimental edits are for research and have
+not been submitted upstream.
+
+This directory is self-contained for offline analysis. Older experiments
+elsewhere in the Git repository describe a different study. The archived
+observations do not require a Rust compiler to analyze. Collecting new
+observations needs additional tools, upstream assets and substantial
+compute time. The [reproduction guide](REPRODUCE.md) separates these paths.

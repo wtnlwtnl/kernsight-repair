@@ -1,9 +1,34 @@
-# KernSight-Repair
+# KernSight-Repair · Rust
+
+## Beyond the first match in performance regression triage
+
+**Evidence from common-parent builds of the Rust compiler**
+
+[Article PDF](rollups/manuscript/main.pdf) · [Editable LaTeX](rollups/manuscript/editable.zip) · [English artifact guide](rollups/ARTIFACT.md) · [Reproduction](rollups/REPRODUCE.md) · [中文阅读指南](rollups/README.md)
+
+Rust sometimes merges a batch of changes at once and also tests individual
+changes against the same parent. Which performance alerts remain after the
+best first match? How much more evidence should a maintainer inspect? Which
+edits keep the behavior that the code introduced?
+
+This branch contains a research manuscript in progress. The
+[study directory](rollups) includes the data, analysis programs, examples,
+tests and manuscript sources. Run the following commands from this repository’s root with Python 3.11 or later.
+No Rust installation is necessary for these two offline checks.
+
+```sh
+cd rollups
+python -I -S src/independent.py
+python -I -S triage.py triage-example.json --witnesses
+```
 
 > **Rust 研究分支**　[英文阶段稿 · 52 页](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
 > 研究 Rust 批量合并发生编译性能告警后，查到一个匹配改动时还遗漏多少证据。本版已有历史变点分析、合并前评测、读完摘要后的停止条件、实际回退和 24 个源码组合的实测。新的补丁验证、三组完整组合和跨版本复测仍在进行。
 >
 > 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)讨论旧实验。请先读[研究方向调整与旧稿引文校正](rollups/STUDY_CHANGES.md)。
+
+<details>
+<summary>历史工作 · Earlier project and experiments</summary>
 
 ## 历史工作
 
@@ -126,3 +151,5 @@ python -m pytest
 ```
 
 [计分审计](results/legacy.json) · [AMTrace 主结果](results/amtrace.json) · [跨应用结果](results/rcaeval.json) · [探索性校准](results/shift.json) · [受限修复验证](docs/trials.md) · [原版加速与一致性](docs/legacy-speed.md) · [用原项目自身验证告警、定位与修复](docs/self-study.md)
+
+</details>

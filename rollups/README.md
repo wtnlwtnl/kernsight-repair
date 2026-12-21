@@ -1,6 +1,6 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[英文阶段稿 · 52 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
+[English artifact guide](ARTIFACT.md) · [英文阶段稿 · 52 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
 
 本版收入完整历史的变点对照、机器人汇总下的停止条件、[合并讨论串读取工具](context/READER.md)、24 个源码组合的实测、实际回退与替代实现和合并前评测。新补丁验证、另三次合并的全部组合和 31 次合并的跨版本复测还在进行。
 
