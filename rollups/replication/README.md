@@ -1,7 +1,7 @@
 # Does one additional comparison per positive rollup survive remeasurement?
 
 [Task selection](PLAN.md) · [Unflagged comparator](COMPARATOR.md) · [Two version controls](DETERMINISM.md) ·
-[Selected keys and revisions](cases.csv) · [Benchmark digests](inputs.json)
+[Same-binary check](PLACEBO.md) · [Selected keys and revisions](cases.csv) · [Benchmark digests](inputs.json)
 
 These are four official compiler binaries per event. P is the parent,
 W is the whole merge, A is a best member, and B is the first member
@@ -29,6 +29,7 @@ PYTHONPATH=src python replication/select_comparators.py --output "$temp/comparat
 cmp "$temp/comparators.csv" replication/comparators.csv
 python src/transport.py
 python src/comparator.py
+python src/placebo.py
 ```
 
 The scorer checks the revisions, archive and input hashes, option lists,
@@ -49,6 +50,15 @@ three original comparisons using B. The local range rule uses the lowest
 of the three left-hand values and the highest of the three right-hand
 values. It does not estimate a population quantile.
 
+The same-binary check uses every measured triple from a role. The
+`placebo` tables report single and paired increases from six assignments
+of one triple to three roles. The `sampling` tables use every choice of
+one count per actual version, with a common parent (27 combinations)
+or separate choices of parent counts (81). Both sets keep the first
+observed assignment separate. None of these recombinations is an
+additional experiment. See [the calculation](PLACEBO.md) for the
+reason a common reference can elevate the number of paired increases.
+
 ## New measurements
 
 See [host requirements](../REPRODUCE.md). The example uses one allowed
@@ -65,13 +75,14 @@ python replication/prefetch.py "$temp/lab" "$(rustup which rustc)"
 taskset -c "$cpu" python replication/runner.py "$temp/lab" "$temp/base" \
   --controlled "$temp/fixed" --strict
 taskset -c "$cpu" python replication/comparator_runner.py "$temp/lab" "$temp/base" --controlled "$temp/fixed"
+python src/placebo.py --observed "$temp/base" --controlled "$temp/fixed" --output "$temp/tables"
 python src/comparator.py --observed "$temp/base" --controlled "$temp/fixed" --output "$temp/tables"
 python src/transport.py --observed "$temp/base" --controlled "$temp/fixed" \
   --output "$temp/tables"
 ```
 
 To test a single full, dependency-free workload, add `--only 165760`
-to both runners and `--partial` to both scorers. Inputs are acquired once
+to both runners and `--partial` to all three scorers. Inputs are acquired once
 and checked against the benchmark digests. The prefetch stage uses
 `cargo fetch --locked`. We added this step after dependency retrieval
 failed for #162631 and #162859. The runner resumes completed roles while

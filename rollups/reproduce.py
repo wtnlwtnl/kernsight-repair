@@ -162,6 +162,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/confirmation_results.py")
         call("src/transport.py")
         call("src/comparator.py")
+        call("src/placebo.py")
         call("src/factorial_results.py")
         call("src/repair_results.py")
         for n in (162859, 164224, 166613):
