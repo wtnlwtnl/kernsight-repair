@@ -159,12 +159,16 @@ def call(args, cwd, env, limit=900):
     return r
 
 
-def capture(lab, root, r, env):
+def capture(lab, root, r, env, *, versioned=False):
     profile = r["profile"]
     project = root / "project"
     shutil.copytree(lab / "benchmarks" / r["benchmark"], project)
     cfg = json.loads((project / "perf-config.json").read_bytes())
-    name = tomllib.loads((project / "Cargo.toml").read_text())["package"]["name"]
+    package = tomllib.loads((project / "Cargo.toml").read_text())["package"]
+    # Disambiguate a leaf that also occurs as another version in Cargo.lock.
+    name = package["name"]
+    if versioned:
+        name += "@" + package["version"]
     args = ["rustdoc" if profile.startswith("doc") else "rustc", "--locked", "-p", name]
     if profile == "check":
         args += ["--profile", "check"]

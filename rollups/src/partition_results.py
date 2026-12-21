@@ -133,6 +133,7 @@ def verify(d, label, done=True):
         "compiler mismatch",
     )
     check(d["event"] == EVENT and d["task"] == TASK and d["source"] == SOURCE, "compile target")
+    check(d["cargo_args"][2:4] == ["-p", "serde_derive@1.0.219"], "versioned package")
     check(d["valgrind"] == "valgrind-3.24.0", "instrumentation")
     check("-Znext-solver=coherence" in d["argv"] and "opt-level=3" in d["argv"], "options")
     check(

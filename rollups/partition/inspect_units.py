@@ -89,7 +89,7 @@ def one(lab, folder, label, inputs, prefetch):
         compiler = call([rustc, "-vV"], root, env).stdout
         check(compiler == known["compiler"], "compiler mismatch")
         print(stamp(), "cargo", label, flush=True)
-        args, leaf = capture(lab, root, TASK, env)
+        args, leaf = capture(lab, root, TASK, env, versioned=True)
         rec = dict(
             event=EVENT,
             label=label,

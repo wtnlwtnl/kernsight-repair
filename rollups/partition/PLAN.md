@@ -60,3 +60,11 @@ implicit ThinLTO. This is a check of sensitivity to the setting.
 It does not transplant a fixed partition, identify what fraction of
 the effect is due to grouping alone or support shipping this option.
 Parallelism, memory, program size and runtime may also change.
+## Setup note
+
+The lock includes both a registry copy of serde_derive 1.0.218 and the
+benchmark crate 1.0.219. With the package name alone Cargo stopped at
+selection before producing an invocation. The rerun selects the original
+benchmark explicitly with `-p serde_derive@1.0.219`. No dependency, flag
+or source revision was substituted. The scorer checks the package and
+the effective compiler arguments.
