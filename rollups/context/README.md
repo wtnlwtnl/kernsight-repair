@@ -65,3 +65,23 @@ seven include three tuple-stress matches from #165072. The header for
 whose reported trial showed no relevant change. That proposal closed
 without merging. The reported noise interpretation is specific to six
 members. It cannot be applied wholesale to the other changes.
+## How much of the increase did the later change offset?
+
+A flagged decrease and a return to the previous level are distinct
+outcomes. The [size check](RECOVERY.md) compares the ratios at
+the two boundaries on the log scale. In #165760 the reversal offsets
+at least half of the bundle's log increase on 77/81 initial matches of
+the reverted change and 0/54 additional matches. Of the 77, 74 also
+pass the service's decrease criterion. Only 20/81 offset the whole
+increase. Relative to the isolated increase, the figures are 81/81
+and 38/81. Intervening changes can move the reference level, so this
+does not imply a return to the original count. On #162487, all 347
+matches have at least half of the bundle increase offset, but so do
+six of the eleven measured nonmatches.
+
+See [the individual exact comparisons](../results/recovery.csv) and
+[summary](../results/recovery_summary.csv). `observed` includes every
+pair with the required counts. `low_drift` requires the subsequent parent
+to be within 0.2% of the original bundle on that key. `missing` counts
+unavailable comparisons before this restriction. Run `python -S src/actions.py`
+from the study root to recalculate both sets of tables.

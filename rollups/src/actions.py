@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median
 
 from records import ARCHIVE, ROOT, X86, Reader, check
+from recovery import analyze
 from score import write
 
 # label, initial bundle, targeted member, later comparison, role
@@ -82,6 +83,9 @@ def score(archive):
                     group=group,
                     other_hits=positive_others,
                     others_complete=int(others_complete),
+                    initial_parent=base.a,
+                    initial_whole=base.b,
+                    initial_member=info.b if info else None,
                     whole_bp=change(base),
                     member_bp=change(info),
                     member_sign=relevant(info),
@@ -125,3 +129,6 @@ if __name__ == "__main__":
     observations, summary = score(args.input)
     write(args.output / "actions.csv", observations)
     write(args.output / "action_groups.csv", summary)
+    ratios, recovery = analyze(observations)
+    write(args.output / "recovery.csv", ratios)
+    write(args.output / "recovery_summary.csv", recovery)
