@@ -100,3 +100,18 @@ You can validate the source manifests separately with
 `python powerset/revisions.py "$temp/lab"` without compiling anything.
 The public artifact contains the measurements and hashes, excluding the
 Rust archive files, Cargo cache and executable packs.
+## Removal comparisons
+
+[The matched-background test](CONTEXT.md) uses only the originally
+flagged inputs. For each such input `substitutions.csv` has all six
+pairs of members in all four shared backgrounds. Positive `diff`
+favors removing i. The values `least` and `most` use opposite observed
+extrema. No reference value enters this comparison. In `removal_ranks.csv`
+`first` gives all most expensive singletons and `last` gives all cheapest
+single-deletion states, identified by the removed letter. Fields with
+`strict_` require an outright win. A blank `match` means that no PR gave
+an isolated upward flag in the archive. `removal_checks.csv` additionally
+requires actual savings over W. `rank_summary.csv` keeps the cases
+outside each tied leader's coverage separate. Only compare each such
+row with its own denominator. The tests are included in
+`src/powerset_results.py` and thus in each of the three normal runs.

@@ -14,6 +14,7 @@ from envelope import analyze as envelope_audit
 from prefix_search import analyze as prefix_audit
 from quartets import STUDY
 from records import check, rows
+from removal_ranks import study as rank_audit
 from score import write
 from search import summaries
 from stability import analyze as sensitivity
@@ -248,6 +249,7 @@ def analyze(menu, repeat, builds, readings):
         ),
         variability=list(placebos(readings)),
         **binary_audit(menu, ALERTS, CAPS),
+        **rank_audit(menu, ALERTS, META, repeat),
         **envelope_audit(menu, ALERTS, CAPS),
         **prefix_audit(menu, ALERTS, CAPS, readings),
     )
