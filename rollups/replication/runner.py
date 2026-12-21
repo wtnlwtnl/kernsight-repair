@@ -192,7 +192,7 @@ def capture(lab, root, r, env):
     return args, leaf
 
 
-def measure(lab, root, r, leaf, rep):
+def measure(lab, root, r, leaf, rep, *, accumulated=False):
     start = stamp()
     env = leaf["env"]
     tool = root / "sysroot/bin" / leaf["tool"]
@@ -207,8 +207,20 @@ def measure(lab, root, r, leaf, rep):
             call(argv, project, env)
             check((work / "incremental-state").is_dir(), "setup state not created")
         if patch:
-            check(r["scenario"] == "incr-patched: println", "unplanned patch")
-            call(["patch", "-p1", "--batch", "-i", "0-println.patch"], project, env)
+            choices = {"incr-patched: println": ["0-println.patch"]}
+            if accumulated:
+                check(warm, "expected an incremental state")
+                # Reproduce the preceding unchanged step and earlier patches.
+                call(argv, project, env)
+                choices["incr-patched: add static arr item"] = [
+                    "0-println.patch",
+                    "1-add-static-arr-item.patch",
+                ]
+            selected = choices[r["scenario"]]
+            for pos, name in enumerate(selected):
+                call(["patch", "-p1", "--batch", "--fuzz=0", "-i", name], project, env)
+                if pos + 1 < len(selected):
+                    call(argv, project, env)
         log = work / "log"
         count = work / "record"
         vg = [
@@ -223,7 +235,8 @@ def measure(lab, root, r, leaf, rep):
         call([*vg, *argv], project, env, 1800)
         end = stamp()
         if patch:
-            call(["patch", "-R", "-p1", "--batch", "-i", "0-println.patch"], project, env)
+            for name in reversed(selected):
+                call(["patch", "-R", "-p1", "--batch", "--fuzz=0", "-i", name], project, env)
         counts = [
             int(line.split()[1])
             for line in count.read_text().splitlines()
@@ -233,6 +246,8 @@ def measure(lab, root, r, leaf, rep):
         check(match and counts == [int(match[1].replace(",", ""))], "counter disagreement")
         if r["profile"] == "doc-json":
             check(any((work / "out").glob("*.json")), "missing JSON doc")
+        if r["profile"] == "doc":
+            check(any((work / "out").glob("*/index.html")), "missing HTML documentation")
         if incremental:
             check((work / "incremental-state").is_dir(), "incremental state")
         return dict(

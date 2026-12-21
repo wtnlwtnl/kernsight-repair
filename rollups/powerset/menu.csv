@@ -1,0 +1,19 @@
+group,cell,benchmark,profile,scenario,target,backend,frontend_threads,category,parent,bundle,signs,max_unflagged_delta,A,B,C,D
+core,14,bitmaps-3.2.1,check,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,646457536,647785122,.+.-,1292915,646315573,651672154,645411665,643460722
+core,185,helloworld,check,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,17434611,17514929,....,74485,17442421,17504261,17436289,17442779
+core,295,issue-88862,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,154942677,155357616,.+..,239843,154941052,155402811,154941879,154919325
+core,347,match-stress,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,5610031932,5620747366,...+,2177805,5610139740,5611751691,5609644973,5619859300
+core,525,tt-muncher,check,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1783744965,1785486621,..+.,1566922,1783910359,1783444278,1786503674,1783742828
+protect,436,serde-1.0.219,check,full,x86_64-unknown-linux-gnu,llvm,1,primary,6188212723,5822558024,-...,9289610,5830903941,6187688974,6182506144,6184568590
+protect,111,deep-vector,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,2679815549,2660009190,.-..,18717684,2678761118,2658715920,2678862043,2679484211
+protect,646,clap_derive-4.5.32-nll,check,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,934884961,927010985,..-.,1869769,935148687,934428180,926765718,934847632
+protect,157,externs,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,561923779,557392883,...-,1123847,562104714,561902338,561839973,558023855
+extended,63,coercions,debug,incr-patched: add static arr item,x86_64-unknown-linux-gnu,llvm,1,secondary,1979343903,1990692819,.+..,6852988,1978453221,1991533655,1978330676,1979639273
+extended,70,coercions,opt,incr-patched: add static arr item,x86_64-unknown-linux-gnu,llvm,1,secondary,1619462320,1630555309,.+..,6047082,1618424702,1631106479,1619054969,1620624165
+extended,184,helloworld,check,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,20076790,20156859,....,78419,20084508,20147305,20078046,20085246
+extended,345,match-stress,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,6016000699,6024738914,...+,6776872,6016234028,6020890445,6015302200,6023865062
+extended,352,match-stress,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,5735238689,5746779494,...+,3051237,5735380255,5736580828,5734838505,5745886904
+extended,524,tt-muncher,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,2316310700,2319517933,..+.,2596385,2316942768,2317179079,2319755325,2316330493
+extended,529,tt-muncher,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,2036389892,2039097980,..+.,2264885,2036574805,2037374988,2039174968,2036469862
+extended,533,tt-muncher,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1916568100,1919781578,..+.,1819167,1916858127,1916429199,1919454211,1916601065
+extended,583,unicode-normalization-0.1.24,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,603646780,606172187,....,2482538,603105106,603228979,603337155,605095572
