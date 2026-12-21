@@ -95,7 +95,8 @@ def order(event):
     return roles
 
 
-def acquire(cases, observed, controlled):
+def acquire(cases, observed, controlled, *, extended=False):
+    roles = ROLES + ("c" if extended else "")
     inputs = json.loads((HERE / "inputs.json").read_bytes())
     by_task = defaultdict(dict)
     audit = []
@@ -104,10 +105,11 @@ def acquire(cases, observed, controlled):
     argv = {}
     for item in cases:
         event = int(item["event"])
-        by_task[event]["archive"] = {role: Cost(*([int(item[role])] * 3)) for role in ROLES}
+        by_task[event]["archive"] = {role: Cost(*([int(item[role])] * 3)) for role in roles}
         for name, folder in (("original", observed), ("controlled", controlled)):
             costs = {}
-            for pos, role in enumerate(order(event), 1):
+            sequence = order(event) + (["c"] if extended else [])
+            for pos, role in enumerate(sequence, 1):
                 file = folder / f"{event}-{role}.json"
                 if not file.is_file():
                     continue
@@ -134,17 +136,17 @@ def acquire(cases, observed, controlled):
                         spread_bp=10000 * (point.high - point.low) / point.mid,
                     )
                 )
-            if len(costs) == 4:
+            if len(costs) == len(roles):
                 by_task[event][name] = costs
     check(len(tools) <= 1, "different instrumentation")
     return by_task, audit
 
 
-def comparisons(values, bp=0, conservative=False):
+def comparisons(values, bp=0, conservative=False, *, extra=()):
     """Strict at zero, otherwise inclusive relative to the right operand."""
     flags = {}
     shifts = {}
-    for pair in CONTRASTS:
+    for pair in (*CONTRASTS, *extra):
         x, y = pair
         a = values[x].low if conservative else values[x].mid
         b = values[y].high if conservative else values[y].mid

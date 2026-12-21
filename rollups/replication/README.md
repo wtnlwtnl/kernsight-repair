@@ -1,6 +1,6 @@
 # Does one additional comparison per positive rollup survive remeasurement?
 
-[Task selection](PLAN.md) · [Two version controls](DETERMINISM.md) ·
+[Task selection](PLAN.md) · [Unflagged comparator](COMPARATOR.md) · [Two version controls](DETERMINISM.md) ·
 [Selected keys and revisions](cases.csv) · [Benchmark digests](inputs.json)
 
 These are four official compiler binaries per event. P is the parent,
@@ -8,6 +8,14 @@ W is the whole merge, A is a best member, and B is the first member
 that matches the chosen key outside A. A and B denote compilers built
 with just that PR on top of P. The task selection favors inexpensive
 keys. The archived margins are selected on the outcome.
+
+An additional pass uses a [member C](comparators.csv) whose change on the
+chosen input did not pass the service threshold in either direction. It
+is matched to B by path tier where possible and then by churn. There is
+no eligible C for #164285. Of the other 30, 29 share the path tier (all
+except #164931). All B and 29 C diffstats agree with their reconstructed
+versions. The exception is C in #162117. This comparison can show why
+the directional test alone is weak even when a genuine effect is present.
 
 ## Verify the released experiment
 
@@ -17,7 +25,10 @@ From `rollups/` run
 temp=$(mktemp -d)
 PYTHONPATH=src python replication/select_cases.py --output "$temp/cases.csv"
 cmp "$temp/cases.csv" replication/cases.csv
+PYTHONPATH=src python replication/select_comparators.py --output "$temp/comparators.csv"
+cmp "$temp/comparators.csv" replication/comparators.csv
 python src/transport.py
+python src/comparator.py
 ```
 
 The scorer checks the revisions, archive and input hashes, option lists,
@@ -29,6 +40,14 @@ events passing in the original setting only, `p01` in the controlled
 setting only. At zero margin a strict increase is required. Positive
 margins are inclusive, always relative to the right operand. One basis
 point is one hundredth of a percentage point.
+
+The comparator pass has three corresponding files. `comparator_tasks.csv`
+contains C only. `paired.csv` contains all five counts. `paired_summary.csv`
+cross-tabulates the same three inequalities with B or C. The `bc` column
+compares B directly to C. The `b_strict` column additionally requires all
+three original comparisons using B. The local range rule uses the lowest
+of the three left-hand values and the highest of the three right-hand
+values. It does not estimate a population quantile.
 
 ## New measurements
 
@@ -45,12 +64,14 @@ cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
 python replication/prefetch.py "$temp/lab" "$(rustup which rustc)"
 taskset -c "$cpu" python replication/runner.py "$temp/lab" "$temp/base" \
   --controlled "$temp/fixed" --strict
+taskset -c "$cpu" python replication/comparator_runner.py "$temp/lab" "$temp/base" --controlled "$temp/fixed"
+python src/comparator.py --observed "$temp/base" --controlled "$temp/fixed" --output "$temp/tables"
 python src/transport.py --observed "$temp/base" --controlled "$temp/fixed" \
   --output "$temp/tables"
 ```
 
 To test a single full, dependency-free workload, add `--only 165760`
-to the runner and `--partial` to the scorer. Inputs are acquired once
+to both runners and `--partial` to both scorers. Inputs are acquired once
 and checked against the benchmark digests. The prefetch stage uses
 `cargo fetch --locked`. We added this step after dependency retrieval
 failed for #162631 and #162859. The runner resumes completed roles while

@@ -99,7 +99,7 @@ def prepare(root):
             BASE / name,
             root / name,
             ignore=shutil.ignore_patterns(
-                "__pycache__", ".ruff_cache", "results", "*.partial", "cases.csv"
+                "__pycache__", ".ruff_cache", "results", "*.partial", "cases.csv", "comparators.csv"
             ),
         )
     (root / "manuscript").mkdir()
@@ -136,9 +136,11 @@ def regenerate(root, full, archive_only, figures):
     if digest(root / "explorer.html") != digest(BASE / "explorer.html"):
         raise ValueError("portable explorer differs from regenerated version")
     print("Portable explorer verified", flush=True)
-    call("replication/select_cases.py")
-    verify_csv(BASE / "replication/cases.csv", root / "replication/cases.csv")
-    count = 1
+    for table in ("cases", "comparators"):
+        call(f"replication/select_{table}.py")
+        path = f"replication/{table}.csv"
+        verify_csv(BASE / path, root / path)
+    count = 2
     if full:
         call("src/continuation.py")
         call("src/summarize.py")
@@ -147,6 +149,7 @@ def regenerate(root, full, archive_only, figures):
     count += compare(root, "results", () if full else ("continuations.csv",))
     if not archive_only:
         call("src/transport.py")
+        call("src/comparator.py")
         call("src/factorial_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
