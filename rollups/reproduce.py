@@ -114,7 +114,7 @@ def digest(path):
 
 def prepare(root):
     # No generated CSV folder is copied into the calculation directory.
-    for file in ("triage.py", "triage-example.json"):
+    for file in ("triage.py", "triage-example.json", "review_package.py"):
         shutil.copyfile(BASE / file, root / file)
     for name in (
         "src",

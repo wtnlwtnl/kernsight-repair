@@ -14,6 +14,25 @@ rollups and the following week. Run `python -S src/all_alerts.py` to see
 which decisions survive missing comparisons. Its replay is also part
 of the offline pipeline.
 
+## Checking a downloaded review copy
+
+An extracted review ZIP uses the same layout as this directory. Run
+`python -I -S review_package.py` alongside its `RELEASE.sha256` inventory
+to check the files after extraction. To inspect the archive without
+extracting it, use `python -I -S review_package.py --check PATH_TO_ZIP`.
+A successful check identifies the source Git tree and verifies the bytes
+listed inside the archive. Compare the checksum of the ZIP to a separately
+obtained release hash when checking provenance. The included inventory
+alone cannot authenticate the sender. Source repos and generic GitHub
+branch downloads have no such inventory.
+
+From a Git checkout that includes the study, `python -I -S review_package.py
+--make ../study-copy.zip` packages the last committed study tree, excluding
+`review.zip` itself. It includes the inputs, editable manuscript and
+programs. Large compiler builds, response caches and private directories
+are absent. Recompression on a different zlib version may change the
+archive bytes.
+
 ## One independent check
 
 On a machine with Python 3.11 or newer run
