@@ -82,6 +82,9 @@ def summarized(label, pairs):
             family=family,
             cases=len(records),
             distinct_sources=len({d for _, d in data}),
+            distinct_rejections=len({d for r, d in data if r["after"] == 1}),
+            changed_sources=len({d for r, d in data if r["any_change"]}),
+            shifted_sources=len({d for r, d in data if r["position_diff"]}),
             success=sum(r["after"] == 0 for r in records),
             rejection=sum(r["after"] == 1 for r in records),
             unexpected_macro_status=None

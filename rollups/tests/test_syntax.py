@@ -37,6 +37,12 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(r["any_change"], 0)
         t = list(summarized("example", [(r, "a"), (r, "a")]))
         self.assertEqual(t[-1]["family"], "all_parse")
+        changed = dict(r, after=1, position_diff=1, any_change=1)
+        repeated = list(summarized("example", [(changed, "a"), (changed, "a"), (r, "b")]))[0]
+        self.assertEqual(repeated["position_diff"], 2)
+        self.assertEqual(repeated["distinct_rejections"], 1)
+        self.assertEqual(repeated["shifted_sources"], 1)
+        self.assertEqual(repeated["changed_sources"], 1)
         for row in t:
             self.assertEqual((row["success"], row["crash"], row["distinct_sources"]), (0, 2, 1))
         with self.assertRaises(ValueError):

@@ -43,9 +43,10 @@ has duplicates when fewer than two tokens are supplied by the caller.
 The unexpanded set contains 144 token-tree cases. Acceptance by this
 invocation says nothing about expanding the macro.
 
-We started this check after starting the six-build process. Each call
-used the frozen toolchain for the corresponding version during
-profiling, on another CPU. The analysis compares the binaries and the
+We started this check after starting the six-build process. The first five checks
+used the frozen compiler for the corresponding version during
+profiling, on another CPU. For Both we used the same frozen snapshot
+after the repeated cost measurements. See the [collection note](README.md#collection-note). The analysis compares the binaries and the
 generated source digests before evaluating the recorded differences.
 No timing result is taken from this generator. To collect it as part of
 a new six-version rebuild, supply `--syntax "$temp/syntax"` to
@@ -68,3 +69,21 @@ python -S src/syntax_results.py --probes "$temp/syntax" --observed "$temp/observ
 A difference in a diagnostic, even if the error status is unchanged,
 is a change in behavior. We preserve both sets of primary locations for
 macro cases. Hash equality is checked on the complete output bytes.
+## Outcomes
+
+* On all six compilers, 224 of the 864 direct parses exited with zero
+  and 640 with one. None crashed. Their status and output digests
+  agreed with Whole in each comparison.
+* The macro cases produced 64 successes and 64 expected rejections
+  on every compiler. The 64 rejections comprise 58 distinct source
+  texts. Removing D changed the reported primary span on **22 distinct
+  sources**, with no status change. For instance, in
+  `macro-00011-0-1` the start on line 3 moved from column 48 to 40.
+  The end stayed at column 54. No other build changed any of the
+  observed status or output fields.
+* This synthetic check differs from the separate 856-file syntax
+  comparison. See [all groups](results/generated_syntax.csv) and
+  [the changed cases](results/generated_differences.csv). The
+  `distinct_` columns and the last two source counts before `success`
+  use generated input bytes, so a second route to an identical program
+  does not count as another changed source.

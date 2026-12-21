@@ -56,7 +56,8 @@ paths.
 ```sh
 export PYTHONPATH=src:case:abi:mechanism:factorial:replication:repair
 temp=$(mktemp -d)
-python repair/rebuild.py "$temp/lab" "$temp/observations" --jobs 2 --profile-core 3
+python repair/rebuild.py "$temp/lab" "$temp/observations" --jobs 2 --profile-core 3 \
+  --syntax "$temp/syntax" --liveness "$temp/probes"
 python src/repair_results.py --observed "$temp/observations" --output "$temp/tables"
 ```
 
@@ -125,3 +126,77 @@ The separate checks produce the following tables.
   link-output and six-crate checks follow in the same immutable sysroot.
   The crate order is shuffled separately in each version. All
   observations are under `observations/`.
+## Results of the six builds
+
+The key comparisons were specified separately in [PLAN.md](PLAN.md)
+and [PEEK.md](PEEK.md). The first four versions isolate a change to
+span handling. Peek changes a different part of parsing. Both combines
+Peek with upstream replacement #165881. In this table each entry is
+100 times the ratio of the two medians, minus 100. Positive numbers
+mean **more** compiler instructions. All three columns of path costs
+and the 18-file median use the fresh Whole as the denominator. Cost
+limits in the last column use the earlier true parent and the five
+probes with linked Hello output.
+
+| Build | Path 1 (%) | Path 4 (%) | Path 8 (%) | Median over 18 files (%) | Required tolerance (%) |
+|---|---:|---:|---:|---:|---:|
+| Whole | 0 | 0 | 0 | 0 | 3.160 |
+| Removed | +0.169 | −1.977 | −3.032 | −0.036 | 2.965 |
+| Inline | +0.128 | −0.018 | −0.091 | −0.022 | 3.066 |
+| Ordered | −0.0002 | −0.233 | −0.348 | −0.007 | 2.970 |
+| Peek | +0.384 | −2.013 | −3.194 | +0.038 | 2.965 |
+| Both | +0.382 | −2.014 | −3.195 | +0.034 | 0.421 |
+
+On the eight-segment input, the [out-of-line instruction counts](results/symbols_by_depth.csv)
+attributed to `Span::to` were 2,496,244 for Whole, zero for Inline,
+832,630 for Ordered and 2,496,244 for Peek. There was no variation in
+these counts across the three runs. Yet Inline reduced the full count
+by only 75,037 instructions and Peek by 2,633,269. Code moving to a
+caller can disappear from a profile entry while still executing. A
+saving elsewhere can offset a cost while leaving the profile entry
+unchanged. This is one reason to test the edited version end to end on
+the selected task.
+
+The [per-input table](results/contrasts.csv) keeps the counts and
+endpoints. Ordered used fewer instructions on all 18 files, but
+its largest reduction there was only 0.0163%. Inline had the larger
+median reduction across the files and increased Unused by more than
+0.2% relative to Whole. Peek cost more on 17 of 18 files. The largest
+increase was 0.1615%. Its benefit on long paths did not extend to
+a path consisting of just one segment. Both also cost more on 17 files.
+Across the six [metadata compilations](results/libraries.csv) the
+largest increase for Both over Whole was 0.0085% after rounding up.
+See [the scope summaries](results/summary.csv) and
+[the direct guard check](GUARD.md).
+
+Both **failed the specified 0.2% criterion**, including at the
+favorable endpoints of the recorded triples. Its two failed probes
+were debug Hello (+0.235%) and Unused (+0.421%). The other changes
+relative to the parent were +0.087% for optimized Hello, +0.014% for
+Docs and −0.136% for the eight-segment input. The [decision table](results/requirements.csv)
+shows that it qualified at 0.5% for both output modes, even at the
+unfavorable endpoints. Treating that as success at the original cap
+would change the question. The subsequent
+[field-read change](liveness/PLAN.md) has its own criterion.
+
+In each version 18 of the 101 diagnostic inputs and 715 of the
+856 syntax inputs exited successfully. A nonzero exit is expected on
+many of these sources. With D removed, the diagnostic digest changed
+for `attributes/show_spans_macros.rs`, and the printed syntax digest
+changed for `parser/triple-colon.rs`. The other edits reproduced the
+observed statuses and digests. There were no crashes under these
+checks. The [symbol comparisons](results/symbols.csv) include target
+assembly, LLVM IR and object probes. None of these checks establishes
+correct behavior on arbitrary programs.
+
+### Collection note
+
+The original process was interrupted while measuring Both. Its
+unchanged, separately sealed compiler was still available. We checked
+the binary digests and repeated the entire measurement for that build,
+including the earlier probes. We did not pool the interrupted runs
+or pick a faster triple. Its build interval records the outer bounds
+from the build and first profile announcements, as recorded in the
+[observation](observations/both.json). Use the individual timing
+records to audit measurement order. These records are not a benchmark
+of compiler build speed.

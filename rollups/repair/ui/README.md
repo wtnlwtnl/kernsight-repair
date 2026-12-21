@@ -69,7 +69,7 @@ restoring the source tree for this procedure.
 
 ```sh
 export PYTHONPATH=src:case:abi:mechanism:factorial:replication:repair:repair/transfer
-python -S -c 'from pathlib import Path
+python -c 'from pathlib import Path
 import sys
 from trees import select
 print(select(Path(sys.argv[1]), "A-111")["tree"])' "$out/lab"

@@ -225,6 +225,27 @@ def totals(pairs):
             yield row
 
 
+def path_symbols(rows):
+    """Separate the method's out-of-line instructions from whole-process costs."""
+    for depth in (1, 4, 8):
+        k = f"path{depth}"
+        for version in BUILDS:
+            triplet = [r for r in rows if r["input"] == k and r["version"] == version]
+            check(len(triplet) == 3 and {r["repeat"] for r in triplet} == {1, 2, 3}, "path repeats")
+            check(all(0 <= r["to"] <= r["instructions"] for r in triplet), "span cost")
+            ok = [r for r in triplet if r["status"] == 0]
+            eligible = len(ok) == 3
+            yield dict(
+                version=version,
+                input=k,
+                successes=len(ok),
+                process=median(r["instructions"] for r in ok) if eligible else None,
+                low=min(r["to"] for r in ok) if eligible else None,
+                symbol=median(r["to"] for r in ok) if eligible else None,
+                high=max(r["to"] for r in ok) if eligible else None,
+            )
+
+
 def analyze(folder):
     check(hashed(ROOT / "factorial/boot.toml.in") == SPEC["bootstrap"], "changed build options")
     data = {k: json.loads((folder / (k + ".json")).read_bytes()) for k in BUILDS}
@@ -243,6 +264,7 @@ def analyze(folder):
         diagnostics=diag,
         contrasts=pairs,
         summary=list(totals(pairs)),
+        symbols_by_depth=list(path_symbols(profiles)),
     )
 
 

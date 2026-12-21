@@ -92,6 +92,13 @@ def pipeline(lab, output, jobs, profile_core, archive, lint=None, extension=Fals
     setup(lab)
     if not (lab / "reference.json").exists():
         prepare_reference(lab)
+    # A snapshot experiment may have left a different audited state (e.g. P).
+    # Both input manifests read files from the unedited rollup.
+    initial = select(lab, BASES["whole"])
+    check(
+        initial["tree"] == json.loads(LOCK.read_bytes())["builds"]["whole"]["tree"],
+        "unexpected baseline before constructing the manifests",
+    )
     if archive is None:
         archive = resource(lab / "transfer.tgz", SUITE_URL, SUITE_DIGEST)
     spec, raw = material(lab, archive)

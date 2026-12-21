@@ -64,7 +64,8 @@ dedicated scratch area. The optional `--liveness` flag collects two
 more inputs and the 241 differential probes with exactly the same
 compiler as the primary comparison for Whole and Both. In the
 collection run, [spot.py](spot.py) consumed the very same frozen
-compilers alongside their main profiles on a different logical CPU.
+compilers. For Whole we ran this check concurrently on another CPU.
+For Both we ran it after the repeated measurement on the same CPU.
 The combined command below runs those checks sequentially. The second
 build command varies the scan representation. It preserves the first
 six records. Use matching paths and CPU identifiers for your host.
