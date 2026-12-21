@@ -85,3 +85,38 @@ without inspection.
 python -I -S literature/discovery.py
 python -I -S literature/discovery.py --refresh ../new-crossref
 ```
+## What was actually cited?
+
+[metadata.csv](metadata.csv) contains the bibliographic fields used to
+check the journal manuscript. These are separate from discovery ranks.
+The 68 DOI records are from Crossref, which can be queried at
+`https://api.crossref.org/works/DOI`. For the remaining entry we used
+the [ICML proceedings](https://proceedings.mlr.press/v306/he26y.html).
+The year column retains distinct online, print and issued years. The
+article uses the 2026 online year and date for
+[Shahedi et al.](https://doi.org/10.1007/s10664-026-10936-x), assigned
+to volume 32 (2027). Three manuscripts cited as preprints have direct
+links in the text.
+
+From `rollups/` run `python -I -S literature/check_citations.py`. The
+script checks the exact set of BibTeX keys used, distinct links, title
+and family names in order (normalizing punctuation and accents), the
+year, journal names and the supplied volume, issue and page fields.
+Conference names and given names vary in abbreviation. The script
+leaves those to the reader. It does not check the meaning of a citation
+or establish that a study was read cover to cover. The optional
+`python literature/check_citations.py --pdf manuscript/main.pdf`
+requires PyMuPDF and checks for the corresponding clickable links.
+
+Three page fields use a separate source. The CSV preserves what
+Crossref returned so the differences remain visible.
+
+* `aga`. The early digital record has 2021 and pages 1–1. The
+  [indexed issue record](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TSE.2021.3137929?fields=title,year,journal)
+  gives TSE 48, 5102–5119 (2022).
+* `cpkit`. The [Journal of Statistical Software entry](https://www.jstatsoft.org/article/view/v058i03)
+  gives pages 1–19 in its HTML citation metadata.
+* `binseg`. The Crossref record lists the start page 507. The
+  [reference in the same JSS paper](https://www.jstatsoft.org/article/view/v058i03/v58i03.pdf)
+  and the [changepoint manual](https://cran.r-project.org/web/packages/changepoint/changepoint.pdf)
+  give 507–512.
