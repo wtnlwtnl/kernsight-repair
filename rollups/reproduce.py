@@ -23,6 +23,7 @@ ARCHIVE_SCRIPTS = (
     "balanced",
     "earlier",
     "promotion",
+    "later",
     "history",
     "actions",
     "action_support",
@@ -89,6 +90,7 @@ def prepare(root):
         "history",
         "cycles",
         "tries",
+        "later",
         "context",
         "case",
         "abi",
@@ -144,7 +146,7 @@ def regenerate(root, full, archive_only, figures):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"
         verify_csv(BASE / path, root / path)
-    count = 2
+    count = 2 + compare(root, "later/results")
     if full:
         call("src/continuation.py")
         call("src/summarize.py")

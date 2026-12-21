@@ -16,11 +16,11 @@ TITLE = re.compile(r"^rollup of (\d+)\b.*?pull requests?\b", re.I)
 RUST = "repos/rust-lang/rust"
 
 
-def search(client, term="rollup"):
+def search(client, term="rollup", first=FIRST, last=LAST):
     out = {}
-    start = FIRST
-    while start <= LAST:
-        end = min(start + dt.timedelta(days=13), LAST)
+    start = first
+    while start <= last:
+        end = min(start + dt.timedelta(days=13), last)
         query = f"repo:rust-lang/rust is:pr is:merged in:title {term} merged:{start}..{end}"
         label = re.sub("[^a-z]+", "", term)
         row = client.gh(
@@ -43,9 +43,9 @@ def search(client, term="rollup"):
     return out
 
 
-def collect(client):
-    primary = search(client)
-    check = search(client, '"pull requests"')
+def collect(client, first=FIRST, last=LAST):
+    primary = search(client, "rollup", first, last)
+    check = search(client, '"pull requests"', first, last)
     extra = set(check).difference(primary)
     print("title search", len(primary), "cross-check", len(check), "extra", len(extra), flush=True)
     frame = []

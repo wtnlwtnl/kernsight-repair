@@ -24,8 +24,9 @@ HEADER = re.compile(r"Finished benchmarking commit \((" + HEX + r")\)")
 BASE = ROOT / "tries"
 
 
-def scan(root, reader):
-    valid = {int(row["event"]) for row in rows(ROOT / "results/cohort.csv") if int(row["d"])}
+def scan(root, reader, valid=None):
+    if valid is None:
+        valid = {int(row["event"]) for row in rows(ROOT / "results/cohort.csv") if int(row["d"])}
     probes, reports = [], []
     for n in sorted(valid):
         event = reader.events[n]
@@ -245,9 +246,10 @@ def export(root, reader, selected):
     return sources, values
 
 
-def acquire(root, dest, offline):
-    reader = Reader()
-    probes, reports = scan(root, reader)
+def acquire(root, dest, offline, *, reader=None, valid=None):
+    if reader is None:
+        reader = Reader()
+    probes, reports = scan(root, reader, valid)
     versions = {r["prior_version"] for r in reports}
     print(len(probes), "members", len(reports), "reports", len(versions), "versions", flush=True)
     links = joined(probes, reports, objects(root, versions, offline))

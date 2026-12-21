@@ -204,7 +204,7 @@ class Export:
             check(self.categories.setdefault(cid, cat) == cat, "category changed")
             writer.writerow([pr, n, cid, int(a), int(z), int(c["is_relevant"]), repr(t)])
 
-    def write(self, dest):
+    def write(self, dest, *, actions=ACTIONS):
         root = self.client.root
         dest.mkdir(exist_ok=True, parents=True)
         rows = list(audit(root, partial=self.staging))
@@ -255,7 +255,7 @@ class Export:
                             row,
                             comment=row["notice_id"],
                         )
-            for name, (pr, comment, start, end) in ACTIONS.items():
+            for name, (pr, comment, start, end) in actions.items():
                 self.version(writer, pr, name, pr, start, end, role=name, comment=comment)
         table(dest / "events.csv", population)
         table(dest / "members.csv", members)

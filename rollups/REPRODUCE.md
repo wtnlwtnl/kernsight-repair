@@ -149,6 +149,9 @@ and build instructions are in [manuscript/](manuscript/).
 * [tries/](tries/) matches pre-merge review builds by Git parent and
   cross-checks performance on the same keys. It includes the rules for
   review-time promotion and the partial comparisons.
+* [later/](later/) contains a separate week with the same cutoff. Its
+  cell identifiers are local to that archive. The main replay includes
+  this check but keeps the two sets of results separate.
 * [history/](history/) holds mainline instruction series and interpolation
   indicators. [cycles/](cycles/) holds matched counter comparisons.
   [context/](context/) indexes discussion and later changes. Full comment
