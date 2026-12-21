@@ -28,6 +28,7 @@ DESCRIPTION = {
     "megabytes": "bytes ÷ 1,000,000, 2 decimals",
     "from_bp": "bp ÷ 100, 3 decimals",
     "grouped_integer": "grouped integer",
+    "increase_count": "negate a negative saving, grouped integer",
     "saving": "report magnitude of a decrease, 3 decimals",
     "rise": "report magnitude of an increase, 3 decimals",
     "magnitude": "report magnitude, 3 decimals",

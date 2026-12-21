@@ -17,6 +17,12 @@ def grouped_integer(value):
     return f"{int(value):,}"
 
 
+def increase_count(value):
+    """A negative saving is an increase."""
+    check(int(value) < 0, "positive saving described as an increase")
+    return grouped_integer(-int(value))
+
+
 def magnitude(value):
     return f"{abs(float(value)):.3f}"
 
@@ -90,6 +96,79 @@ def parser_edits(m):
     )
 
 
+def liveness(m):
+    base = "repair/liveness/results/"
+    for label in ("split", "joint"):
+        m.group(
+            base + "activation",
+            "scan." + label + ".",
+            {
+                "positive": ("positive", grouped_integer),
+                "control": ("control", increase_count if label == "split" else grouped_integer),
+            },
+            version=label,
+            baseline="whole" if label == "split" else "both",
+        )
+    for key, fields in (
+        ("hello_debug", {"debug": ("delta_pct", rise), "least": ("low_pct", rise)}),
+        ("hello_opt", {"opt": ("delta_pct", rise), "worst": ("high_pct", rise)}),
+        ("unused", {"saving": ("delta_pct", saving)}),
+    ):
+        m.group(
+            base + "five_inputs",
+            "scan.joint.",
+            fields,
+            version="joint",
+            baseline="parent",
+            input=key,
+            mode="link",
+        )
+    m.group(
+        base + "behavior",
+        "scan.",
+        {"field": "n", "rejected": "both_reject"},
+        version="joint",
+        baseline="whole",
+        suite="field",
+    )
+
+
+def diagnostics(m):
+    base = "repair/ui/results/"
+    m.group(
+        base + "summary",
+        "ui.",
+        {
+            "cases": ("cases", grouped_integer),
+            "ok": ("joint_ok", grouped_integer),
+            "fail": "joint_failed",
+            "ignore": "joint_ignored",
+        },
+        group="all",
+    )
+    m.group(
+        base + "conditions",
+        "ui.",
+        {"restored": "cases"},
+        label="joint",
+        no_link="failed",
+        linked="ok",
+    )
+    m.group(
+        base + "summary_linked",
+        "ui.",
+        {"linked": ("joint_ok", grouped_integer), "remaining": "joint_failed"},
+        group="all",
+    )
+    for name in ("fail", "pass"):
+        m.group(
+            base + "runtime_selection",
+            "ui." + name + ".",
+            {"passed": "passed_both_auto"},
+            selection=name,
+        )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -105,6 +184,8 @@ def report():
             mode="link" if name.startswith("hello") else "shared",
         )
     parser_edits(m)
+    liveness(m)
+    diagnostics(m)
     return m
 
 

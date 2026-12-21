@@ -1,8 +1,10 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[English artifact guide](ARTIFACT.md) · [英文阶段稿 · 52 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
+[English artifact guide](ARTIFACT.md) · [英文阶段稿 · 53 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
 
-本版收入完整历史的变点对照、机器人汇总下的停止条件、[合并讨论串读取工具](context/READER.md)、24 个源码组合的实测、实际回退与替代实现和合并前评测。新补丁验证、另三次合并的全部组合和 31 次合并的跨版本复测还在进行。
+本版收入完整历史的变点对照、机器人汇总下的停止条件、[合并讨论串读取工具](context/READER.md)、24 个源码组合的实测、实际回退与替代实现和合并前评测。补丁在原始工作负载上的验证、另三次合并的全部组合和 31 次合并的跨版本复测还在进行。
+
+新加入的[扫描逻辑改写](repair/liveness/README.md)与解析器改写、上游符号替代实现一起验证，保留了四项功能。与合并前相比，未使用项检查少用 0.047% 的指令，调试编译仍多用 0.229%。在五项上都要求不超过 0.2% 时，仍有一项不达标。[Rust 上游测试](repair/ui/README.md)中两版编译器在 2,148 个测试项上的状态一致。原始失败、复测和跳过项分开列出。
 
 Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比较合并前后，又能拿同一旧版本分别加上其中一项，观察哪些告警再次出现。这里追问，排查到第一个匹配后，其他成员还能提供多少新信息，以及维护者实际修改代码后，性能和功能分别怎样变化。
 

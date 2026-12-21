@@ -13,22 +13,22 @@ Research on batch testing has developed ways to recover multiple failing changes
 Table~\ref{tab:questions} sets out the five research questions. The first three concern evidence available to the investigator. The last two follow that evidence into the code.
 
 \begin{table}[tbp]
-\caption{Research questions and the evidence used to answer them. Each row reuses rollups where appropriate. The follow-up week is separate from the main sample.}\label{tab:questions}
+\caption{Research questions and evidence. The analyses can reuse the same rollups. The follow-up week is separate from the main sample.}\label{tab:questions}
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{48mm}>{\raggedright\arraybackslash}X@{}}
 \toprule
  & Question & Principal comparison\\
 \midrule
-RQ1 & How often are comparisons complete? What can other PRs add beyond the best one? & All \rv{rollups} rollups. Best single versus union in \rv{complete} complete panels. Bounds for \rv{incomplete} with missing results.\\
+\hyperref[sec:coverage]{RQ1} & How often are comparisons complete? What can other PRs add beyond the best one? & All \rv{rollups} rollups. Best single versus union in \rv{complete} complete panels. Bounds for \rv{incomplete} with missing results.\\
 \addlinespace
-RQ2 & How sensitive is the gain to the signal, reference and platform? & Instruction counts, cycles and histories. Alternative cutoffs, controls and architectures.\\
+\hyperref[sec:robust]{RQ2} & How sensitive is the gain to the signal, reference and platform? & Instruction counts, cycles and histories. Alternative cutoffs, controls and architectures.\\
 \addlinespace
-RQ3 & How should an investigator choose the first PR and decide when to stop? & Replay on member results, earlier review builds and public summaries. Check on the following week.\\
+\hyperref[sec:replay]{RQ3} & How should an investigator choose the first PR and decide when to stop? & Replay on member results, earlier review builds and public summaries. Check on the following week.\\
 \addlinespace
-RQ4 & What does a match tell a maintainer about the effect of changing code? & Published triage and reversals, withheld measurements and targeted tests of compiler behavior.\\
+\hyperref[sec:intervention]{RQ4} & What does a match tell a maintainer about the effect of changing code? & Published triage and reversals, withheld measurements and targeted tests of compiler behavior.\\
 \addlinespace
-RQ5 & Which edits meet both performance and behavioral requirements? & Measured combinations of changes, reversals and replacement code on the motivating rollup.\\
+\hyperref[sec:rebuild]{RQ5} & Which edits meet both performance and behavioral requirements? & Rebuilt combinations, alternative implementations and regression tests on the motivating rollup.\\
 \bottomrule
 \end{tabularx}
 \end{table}
