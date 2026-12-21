@@ -18,7 +18,7 @@ from records import ROOT, check
 from score import write
 
 BASE = ROOT / "repair"
-BUILDS = ("whole", "removed", "inline", "ordered")
+BUILDS = ("whole", "removed", "inline", "ordered", "peek", "both")
 BENCHMARKS = {
     "hello_debug": "helloworld",
     "hello_opt": "helloworld",
@@ -34,11 +34,12 @@ def hashed(path):
 
 def review(label, r, reference):
     info = r["build"]
-    base = "A-110" if label == "removed" else "A-111"
+    base = {"removed": "A-110", "both": "R-111"}.get(label, "A-111")
     check(label == r["label"] and info["base"] == TREES[base], "incorrect baseline")
     check(all(info[k] == v for k, v in SPEC["builds"][label].items()), "compiler tree")
-    if label in ("inline", "ordered"):
-        check(hashed(BASE / (label + ".patch")) == info["patch"], "patch digest")
+    if label in ("inline", "ordered", "peek", "both"):
+        tag = "peek" if label == "both" else label
+        check(hashed(BASE / (tag + ".patch")) == info["patch"], "patch digest")
     else:
         check(info["tree"] == TREES[base], "unmodified variant")
     check(
@@ -160,8 +161,8 @@ def difference(x, w):
         )
     return dict(
         delta_pct=100 * (x.mid - w.mid) / w.mid,
-        low_pct=100 * (x.low - w.high) / w.high,
-        high_pct=100 * (x.high - w.low) / w.low,
+        low_pct=0.0 if x is w else 100 * (x.low - w.high) / w.high,
+        high_pct=0.0 if x is w else 100 * (x.high - w.low) / w.low,
         lower=int(x.mid < w.mid),
         higher=int(x.mid > w.mid),
         separated_lower=int(x.high < w.low),

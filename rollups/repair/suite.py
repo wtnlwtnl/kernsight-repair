@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from assets import sha256
+from assets import CRATES, fetch, sha256
 from design import BENCH, BUNDLE, HERE, UI
 from inputs import sources
 from runner import SUITE, SUITE_DIGEST
@@ -24,8 +24,42 @@ EDIT = ROOT / "repair"
 LOCK = EDIT / "manifest.json"
 SPAN = "compiler/rustc_span/src/lib.rs"
 PATH = "compiler/rustc_parse/src/parser/path.rs"
-ORDER = ("whole", "removed", "inline", "ordered")
-BASES = {label: "A-110" if label == "removed" else "A-111" for label in ORDER}
+MODULE = "compiler/rustc_parse/src/parser/mod.rs"
+ORDER = ("whole", "removed", "inline", "ordered", "peek", "both")
+BASES = dict.fromkeys(ORDER, "A-111") | {"removed": "A-110", "both": "R-111"}
+
+
+def style(label):
+    return "peek" if label == "both" else label
+
+
+def syntax_inputs(lab):
+    ui = lab / "source/tests/ui"
+    selected, excluded = [], []
+    for d in ("parser", "macros", "resolve", "imports"):
+        for p in sorted((ui / d).rglob("*.rs")):
+            if not p.is_file() or p.is_symlink() or b"::" not in p.read_bytes():
+                continue
+            obj = dict(name=p.relative_to(ui).as_posix(), sha256=sha256(p), bytes=p.stat().st_size)
+            (selected if obj["bytes"] <= 100 * 1024 else excluded).append(obj)
+    return dict(files=selected, oversized=excluded)
+
+
+def library_inputs():
+    index = json.loads((ROOT / "case/assets.json").read_bytes())
+    return {k: dict(version=v, **index[k + ".crate"]) for k, v in CRATES.items()}
+
+
+def libraries(lab, spec):
+    verify_lab(lab)
+    store = lab / "metadata-crates"
+    store.mkdir(exist_ok=True)
+    for k, v in spec["libraries"].items():
+        obj = store / (k + ".crate")
+        if not obj.is_file():
+            fetch(obj, v["url"])
+        check(sha256(obj) == v["sha256"], "pinned archive mismatch")
+    return store
 
 
 def priority(s):
@@ -84,12 +118,14 @@ def patched(lab, label, reference):
     index, blobs = desired(lab, BASES[label], reference)
     if label in ("whole", "removed"):
         return index, {}
-    check(label in ("ordered", "inline"), "unknown edit")
+    check(label in ("ordered", "inline", "peek", "both"), "unknown edit")
+    label = style(label)
+    inputs = {"ordered": (SPAN, PATH), "inline": (SPAN,), "peek": (MODULE, PATH)}[label]
     change = (EDIT / (label + ".patch")).read_bytes()
     created = {}
     with TemporaryDirectory(dir=lab) as tmp:
         cwd = Path(tmp)
-        for name in (SPAN, PATH):
+        for name in inputs:
             raw = blobs[name] if name in blobs else (lab / "source" / name).read_bytes()
             check(digest(raw) == index[name], "unmodified bundle input required")
             dest = cwd / name
@@ -100,11 +136,11 @@ def patched(lab, label, reference):
             if not f.is_file():
                 continue
             name = f.relative_to(cwd).as_posix()
-            check(name in {SPAN, PATH}, "unexpected edited input")
+            check(name in inputs, "unexpected edited input")
             if sha256(f) != index[name]:
                 index[name] = sha256(f)
                 created[name] = f.read_bytes()
-    check(set(created) == ({SPAN} if label == "inline" else {SPAN, PATH}), "edit targets")
+    check(set(created) == set(inputs), "edit targets")
     return index, created
 
 
@@ -122,7 +158,7 @@ def material(lab, archive):
         builds[label] = dict(
             tree=h,
             files={name: idx[name] for name in sorted(delta)},
-            patch=sha256(EDIT / (label + ".patch")) if delta else None,
+            patch=sha256(EDIT / (style(label) + ".patch")) if delta else None,
         )
     checks, n = ui(lab)
     corpus, empty = pick_files(archive)
@@ -153,6 +189,9 @@ def material(lab, archive):
         builds=builds,
         inputs=inputs,
         extra_files_without_candidate=empty,
+        syntax=syntax_inputs(lab),
+        libraries=library_inputs(),
+        parser_module=reference[MODULE],
         ui_candidates=n,
         ui=[dict(name=k, sha256=h) for k, h in checks],
         driver=sha256(EDIT / "differential.rs"),

@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from assets import sha256
 from design import TARGET, UI
 from measure import arguments, details, diagnostic, system, workspace
+from peek import extra
 from rerun import execute, stamp
 from run_panel import validate_data
 from suite import EDIT
@@ -217,6 +218,7 @@ def run(lab, output, spec, raw, label, build_info, core):
             rec = measure(lab, root, env, bins, spec, raw, key)
             result["runs"].append(dict(**rec, position=pos, repeat=rep, started=start, ended=stamp()))
             print(stamp(), label, pos, key, rec["status"], rec["instructions"], flush=True)
+        result["additional"] = extra(lab, root, env, frozen, result, spec)
         result["ended"] = stamp()
     tmp = dest.with_suffix(".part")
     tmp.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")

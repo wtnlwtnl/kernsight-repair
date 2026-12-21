@@ -16,7 +16,7 @@ can examine the next token in two different places. The first checks for
 generic arguments after `::`. The second checks for an import like
 `a::{b}`. Each lookahead can also inspect the same token for a third
 colon during error recovery. The four related out-of-line symbols in
-that single development profile accounted for roughly 4.57 million out
+that single development profile accounted for roughly 4.58 million out
 of 79.90 million instructions. These self counts include overhead besides
 looking up a token. No particular saving follows from this value.
 
@@ -54,7 +54,7 @@ Changes across fresh builds can differ for other reasons, including layout.
 
 ## Additional checks for all six builds
 
-* Check the six spellings under both Windows targets as in the original
+* Check three spellings under each of two Windows targets as in the original
   source experiment. Repeat the two native Hello inputs with normal
   linking as in [the sensitivity analysis](../factorial/LINK.md).
 * Compare printed, unexpanded syntax trees and diagnostics using

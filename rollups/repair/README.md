@@ -79,3 +79,49 @@ on these invocations only. The 18 standalone modules are parse-only
 probes. They were chosen from the pinned benchmark archive by filename
 hash before timing the patches. Two versioned directories, ripgrep and
 unicode-normalization, have no file in the declared size and path range.
+## Second repair and combined check
+
+[Extension plan](PEEK.md) · [Reuse a path lookahead](peek.patch)
+
+The same runner includes the two new versions Peek and Both after
+the four original builds. Peek leaves all the path-span joins intact.
+Both also takes the R alternative from the original source experiment.
+The [extended input list](manifest.json) adds the regular syntax inputs,
+the excluded oversized test and the checksums of six crate archives.
+It preserves the earlier workload selection, builds, direct driver
+and hashes for the four original versions.
+
+For a fresh run keep the two original factorial observation directories
+under a common directory called `factorial`, or use the released versions
+already in this branch. In addition to the commands above, run
+
+```sh
+python src/peek_results.py --observed "$temp/observations" --source factorial --output "$temp/tables"
+```
+
+The separate checks produce the following tables.
+
+* `extended_behavior.csv` counts differences from Whole for printed
+  syntax and diagnostics. `syntax.csv` gives one row per source and
+  version. Status zero, a printed tree, equal output and absence of a
+  crash are separate observations. The 856 syntax sources and 101
+  diagnostics may overlap. The syntax inputs yielded 713 status-zero
+  and 143 other statuses during an invocation check on the bootstrap
+  compiler before building any candidates. That run is excluded from the
+  study results.
+* `symbols.csv` includes the fixed cross-compilation checks. A passing
+  check on the six required names does not stand in for all the checks.
+* `libraries.csv` compares the metadata compilation of the six exact
+  crates with Whole. Each cell is a three-run summary, with failures
+  left unscored.
+* `requirements.csv` reports each version's required tolerance and
+  bottlenecks under the five cost checks. The row also records the four
+  behavior checks as one conjunction. `five_inputs.csv` uses the
+  original source-built parent, the new Whole build or the existing
+  R-111 alternative as reference. Only Hello counts change between
+  output modes. R-111 comes from the original 24-state menu, so
+  comparisons with it also span different build runs.
+* The 25 original inputs are measured first. The additional behavior,
+  link-output and six-crate checks follow in the same immutable sysroot.
+  The crate order is shuffled separately in each version. All
+  observations are under `observations/`.

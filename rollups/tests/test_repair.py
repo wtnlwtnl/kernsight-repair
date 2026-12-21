@@ -10,11 +10,19 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(len(SPEC["ui"]), 101)
         self.assertEqual(len({x["name"] for x in SPEC["ui"]}), 101)
         self.assertEqual(sum(r["kind"] == "file" for r in SPEC["inputs"].values()), 18)
-        for name in ("ordered", "inline"):
+        for name in ("ordered", "inline", "peek"):
             patch = (BASE / (name + ".patch")).read_bytes()
             self.assertEqual(sha256(patch).hexdigest(), SPEC["builds"][name]["patch"])
         self.assertEqual(len(SPEC["builds"]["ordered"]["files"]), 2)
         self.assertEqual(len(SPEC["builds"]["inline"]["files"]), 1)
+        self.assertEqual(len(SPEC["builds"]["peek"]["files"]), 2)
+        self.assertEqual(SPEC["builds"]["peek"]["files"], SPEC["builds"]["both"]["files"])
+        self.assertNotEqual(SPEC["builds"]["peek"]["tree"], SPEC["builds"]["both"]["tree"])
+        self.assertEqual(SPEC["builds"]["peek"]["patch"], SPEC["builds"]["both"]["patch"])
+        self.assertEqual(len(SPEC["libraries"]), 6)
+        self.assertEqual(len(SPEC["syntax"]["files"]), 856)
+        self.assertEqual(len(SPEC["syntax"]["oversized"]), 1)
+        self.assertTrue(all(v["bytes"] <= 100 * 1024 for v in SPEC["syntax"]["files"]))
         self.assertEqual(sha256((BASE / "differential.rs").read_bytes()).hexdigest(), SPEC["driver"])
 
     def test_guard_lock_and_control_count(self):

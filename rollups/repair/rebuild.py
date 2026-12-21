@@ -1,4 +1,4 @@
-"""Rebuild and compare the whole bundle, D removal, global inline and ordered path extension."""
+"""Compare the rollup, D removal, global inline, ordered path extension and lookahead repairs."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from measure import install, workspace
 from rerun import stamp
 from runner import BUNDLE as SUITE_URL
 from runner import SUITE_DIGEST, resource
-from suite import BASES, LOCK, ORDER, material, patched
+from suite import BASES, LOCK, ORDER, libraries, material, patched
 from trees import build, fingerprint, inputs_tree, prepare_reference, select, setup
 
 from records import check
@@ -48,6 +48,9 @@ def verify(result, label, manifest):
     check(result["label"] == label and len(result["runs"]) == 75, "record count")
     check(result["build"]["tree"] == manifest["builds"][label]["tree"], "source mismatch")
     check(len(result["diagnostics"]) == len(manifest["ui"]), "UI coverage")
+    more = result["additional"]
+    check(len(more["syntax"]) == len(manifest["syntax"]["files"]), "syntax coverage")
+    check(len(more["link"]) == 6 and len(more["metadata"]) == 18, "transfer coverage")
 
 
 def pipeline(lab, output, jobs, profile_core, archive):
@@ -59,6 +62,7 @@ def pipeline(lab, output, jobs, profile_core, archive):
         archive = resource(lab / "transfer.tgz", SUITE_URL, SUITE_DIGEST)
     spec, raw = material(lab, archive)
     check(spec == json.loads(LOCK.read_bytes()), "input manifest")
+    libraries(lab, spec)
     output.mkdir(exist_ok=True, parents=True)
     all_cores = os.sched_getaffinity(0)
     check(profile_core in all_cores and jobs >= 1, "bad affinity or concurrency")
