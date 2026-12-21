@@ -1,0 +1,267 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 33123304,
+      "sha256": "426fdde7172edaf864735e3eccfae2997015c1017f2ef741a9fdc699ba124cfd",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/c00686cd30dfffda3bc72295583573b85d4bc6f0/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 99800084,
+      "sha256": "8e19107490fd3393df0407f119cdab5933ea50f044b2818a3a33429f6d544597",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/c00686cd30dfffda3bc72295583573b85d4bc6f0/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cargo_sha256": "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a",
+  "compiler": "rustc 1.101.0-nightly (c00686cd3 2026-11-01)\nbinary: rustc\ncommit-hash: c00686cd30dfffda3bc72295583573b85d4bc6f0\ncommit-date: 2026-11-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "consumer": "0728fc33c5c32110f9bd37976d6d7914ed658018da01e62628169a532feb0f29",
+  "cores": [
+    1
+  ],
+  "ended": "2026-12-21T16:51:47+00:00",
+  "env": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf",
+    "RUSTFLAGS": "-Zthreads=1"
+  },
+  "label": "163359",
+  "position": 4,
+  "products": [
+    {
+      "command": [
+        "check",
+        "--locked",
+        "--offline",
+        "--message-format=json",
+        "--lib"
+      ],
+      "consumer": "metadata_reader",
+      "files": [
+        {
+          "artifact": "libarrayvec-0e98dcec359555ba.rmeta",
+          "bytes": 166081,
+          "crate": "arrayvec",
+          "features": [
+            "default",
+            "std"
+          ],
+          "opt": "0",
+          "sha256": "8df68e2e12f9e0221e0b37fb4370969372477b5c89573e5e0cb2ab284bfbee7b"
+        },
+        {
+          "artifact": "libitoa-c725352cdcfe9fa6.rmeta",
+          "bytes": 35867,
+          "crate": "itoa",
+          "features": [],
+          "opt": "0",
+          "sha256": "4a615e55d8cb57eaf8d4992bbe76a9c4698921acf24e3c6aaf480709ecf88b01"
+        },
+        {
+          "artifact": "libmemchr-28a319518e26e825.rmeta",
+          "bytes": 1127873,
+          "crate": "memchr",
+          "features": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "opt": "0",
+          "sha256": "eb9d1433fd6ecf0ab0655fb06e7ed2f5a1a36d27eda10f263cf8144a1e78fa86"
+        },
+        {
+          "artifact": "libryu-e3e2db0c3bdea7a0.rmeta",
+          "bytes": 53617,
+          "crate": "ryu",
+          "features": [],
+          "opt": "0",
+          "sha256": "3551fe11a1a2c260b1278f4db54853d5077f7cff454d07eff02d06f4ca3da0c7"
+        },
+        {
+          "artifact": "libserde_core-256f1ec6f19e17bf.rmeta",
+          "bytes": 2743651,
+          "crate": "serde_core",
+          "features": [
+            "default",
+            "result",
+            "std"
+          ],
+          "opt": "0",
+          "sha256": "729acd11d0ad1e42624a52ea81cd72262cf5df31b5d59486fdbf77e07452b23e"
+        },
+        {
+          "artifact": "libserde_json-3fd835e3008230e3.rmeta",
+          "bytes": 974396,
+          "crate": "serde_json",
+          "features": [
+            "default",
+            "std"
+          ],
+          "opt": "0",
+          "sha256": "351e80d7344c82eefb1ac7152507bfbcaa4c7b70fd401795ae589d71ad635ada"
+        },
+        {
+          "artifact": "libsmallvec-02e03c76a3f558d1.rmeta",
+          "bytes": 157907,
+          "crate": "smallvec",
+          "features": [],
+          "opt": "0",
+          "sha256": "3c7953cf770faedece70b759fc552537092cd4e28998f57efc09a7b65c8042ac"
+        },
+        {
+          "artifact": "libtokio-b3042656d6f9d17c.rmeta",
+          "bytes": 3024118,
+          "crate": "tokio",
+          "features": [
+            "default",
+            "rt",
+            "sync"
+          ],
+          "opt": "0",
+          "sha256": "8ca38a507456f7aa8319f42626646abc3cfca4c0155af0caddb09ad750198781"
+        },
+        {
+          "artifact": "libtokio_util-5d371b19309b50ac.rmeta",
+          "bytes": 249693,
+          "crate": "tokio-util",
+          "features": [
+            "default"
+          ],
+          "opt": "0",
+          "sha256": "8279a0099485e2aad17ef09fc2022fe65b1cc4d31d564d57d48159003904355c"
+        },
+        {
+          "artifact": "libunicode_ident-f43ef89a06aa1620.rmeta",
+          "bytes": 34523,
+          "crate": "unicode-ident",
+          "features": [],
+          "opt": "0",
+          "sha256": "7756047dd377c99ffd2235a69b10a2ce706adad9e9432e952b7e56d373a377a1"
+        }
+      ],
+      "lock": "b9275aa6cd2e1b7800270e6c9c15c29c587bdb461b697489d48b8db73d937d2a",
+      "profile": "check",
+      "status": 0
+    },
+    {
+      "command": [
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--message-format=json",
+        "--lib"
+      ],
+      "consumer": "metadata_reader",
+      "files": [
+        {
+          "artifact": "libarrayvec-d4c16059b0eef682.rmeta",
+          "bytes": 359713,
+          "crate": "arrayvec",
+          "features": [
+            "default",
+            "std"
+          ],
+          "opt": "3",
+          "sha256": "d3541258477fdec1dc3873086cdbdfe5aef5c9b05e33c5cdf976dcd85ebfe0a1"
+        },
+        {
+          "artifact": "libitoa-9b2b2b988de59524.rmeta",
+          "bytes": 88952,
+          "crate": "itoa",
+          "features": [],
+          "opt": "3",
+          "sha256": "36b6eb0c8ce8ceab53b3c5b6e2dcf08cb52eb02ca0c1b62f7d1c9ae91e90c9ae"
+        },
+        {
+          "artifact": "libmemchr-4be32202c3f8967f.rmeta",
+          "bytes": 1529105,
+          "crate": "memchr",
+          "features": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "opt": "3",
+          "sha256": "5bdba1648986b82e99557cf9bc38eb7f6076ee234240510f12faa31f6ca159d5"
+        },
+        {
+          "artifact": "libryu-289f05b69bb7ff85.rmeta",
+          "bytes": 59294,
+          "crate": "ryu",
+          "features": [],
+          "opt": "3",
+          "sha256": "12756fdd95736e246208e303322ba77045f2cabb75fdbf7bb7ab64c99761fb48"
+        },
+        {
+          "artifact": "libserde_core-045f50eb54c583e6.rmeta",
+          "bytes": 5449709,
+          "crate": "serde_core",
+          "features": [
+            "default",
+            "result",
+            "std"
+          ],
+          "opt": "3",
+          "sha256": "24c0cb357f82b69fd1a0e432230ed6929e622fe5df86866923b53ead8450be30"
+        },
+        {
+          "artifact": "libserde_json-add33cae1f32b20d.rmeta",
+          "bytes": 1731804,
+          "crate": "serde_json",
+          "features": [
+            "default",
+            "std"
+          ],
+          "opt": "3",
+          "sha256": "1a6dc0116b4b8f55d9308ca588c882255b0015a620d73e36eb21380f523f9067"
+        },
+        {
+          "artifact": "libsmallvec-b3cd6765271d5a44.rmeta",
+          "bytes": 319784,
+          "crate": "smallvec",
+          "features": [],
+          "opt": "3",
+          "sha256": "ddfcb3b4918bf648c4cb9c7f15ca09a1c7f573c61f5ed252478ca3899e4da4e6"
+        },
+        {
+          "artifact": "libtokio-5f3097b3d76fa7dc.rmeta",
+          "bytes": 4037668,
+          "crate": "tokio",
+          "features": [
+            "default",
+            "rt",
+            "sync"
+          ],
+          "opt": "3",
+          "sha256": "db4a94afde3907c8ef2dda6612879d21e9ca589b20561dfccdc4f40294c3b3c6"
+        },
+        {
+          "artifact": "libtokio_util-e90e845c929ad24b.rmeta",
+          "bytes": 332242,
+          "crate": "tokio-util",
+          "features": [
+            "default"
+          ],
+          "opt": "3",
+          "sha256": "172c50becaef684fbdd9d610d046d9e317580d382db67ad403a6c336a208229f"
+        },
+        {
+          "artifact": "libunicode_ident-c7387277328d9013.rmeta",
+          "bytes": 39264,
+          "crate": "unicode-ident",
+          "features": [],
+          "opt": "3",
+          "sha256": "8263e02e739531cc1a66102dc41c0e4ce33cb3c8588aac5d08f8101e8fc64a1d"
+        }
+      ],
+      "lock": "b9275aa6cd2e1b7800270e6c9c15c29c587bdb461b697489d48b8db73d937d2a",
+      "profile": "release",
+      "status": 0
+    }
+  ],
+  "rustc": "eb4183f86363119b198366fdfc7f7ec20577bc621d968fc0e1aa7ec0305467e3",
+  "sha": "c00686cd30dfffda3bc72295583573b85d4bc6f0",
+  "started": "2026-12-21T16:51:20+00:00"
+}

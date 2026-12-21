@@ -41,6 +41,7 @@ ARCHIVE_SCRIPTS = (
     "notice_sample",
     "quartets",
     "local",
+    "metadata_results",
     "profile_results",
 )
 OTHER_RESULTS = (
@@ -108,6 +109,7 @@ def prepare(root):
         "case",
         "abi",
         "mechanism",
+        "metadata",
         "replication",
         "confirmation",
         "factorial",
