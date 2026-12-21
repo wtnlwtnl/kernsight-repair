@@ -14,14 +14,13 @@ Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比�
 
 ## 离线重算
 
+[复现步骤和数据字典](REPRODUCE.md) · [相同样本量对照](BALANCE.md) · [预编译版本复测](replication/README.md) · [大型合并的源码实验](factorial/README.md) · [全部四成员组合](powerset/README.md)
+
 在本目录用 Python 3.11 或更新版本即可重算核心结果。下载整个分支后执行以下命令，无需 Rust 工具链、联网或账号。
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests -v
-python src/score.py
-python src/evidence.py
-python src/history.py
-python src/actions.py
+python -I -S src/independent.py
+python -I -S reproduce.py --archive-only
 ```
 
 [比较记录及校验值](archive/) · [主线时间序列](history/) · [公开讨论出处](context/) · [结果表](results/) · [分析代码](src/)

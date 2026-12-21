@@ -1,0 +1,194 @@
+"""Regenerate the numerical release in a clean working copy, without contacting any service."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from itertools import zip_longest
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+SOURCE_GROUPS = ("powerset", "controls/164224", "controls/166613")
+ARCHIVE_SCRIPTS = (
+    "score",
+    "quality",
+    "evidence",
+    "balanced",
+    "history",
+    "actions",
+    "action_support",
+    "discussion",
+    "cycles",
+    "concordance",
+    "opposition",
+    "projections",
+    "remainders",
+    "notice_sample",
+    "quartets",
+    "local",
+)
+OTHER_RESULTS = ("replication", "factorial", *SOURCE_GROUPS)
+
+
+def same_field(x, y):
+    # Keep strings, indicators, version identifiers, masks and integer counts exact.
+    if x == y:
+        return True
+    if not all(any(c in w.lower() for c in ".e") for w in (x, y)):
+        return False
+    try:
+        return math.isclose(float(x), float(y), rel_tol=2e-10, abs_tol=5e-12)
+    except ValueError:
+        return False
+
+
+def verify_csv(a, b):
+    if a.read_bytes() == b.read_bytes():
+        return True
+    with a.open(newline="", encoding="utf8") as f, b.open(newline="", encoding="utf8") as g:
+        for line, (left, right) in enumerate(zip_longest(csv.reader(f), csv.reader(g)), 1):
+            if left is None or right is None or len(left) != len(right):
+                raise ValueError(f"row count or shape changed in {a} near line {line}")
+            for col, (x, y) in enumerate(zip(left, right, strict=True), 1):
+                if not same_field(x, y):
+                    raise ValueError(f"{a} row {line}, field {col}: {x!r} != {y!r}")
+    return False
+
+
+def compare(root, folder, ignore=()):
+    def files(path):
+        return {p.name for p in (path / folder).glob("*.csv") if p.name not in ignore}
+
+    names = files(BASE)
+    if not names or names != files(root):
+        raise ValueError(f"Unexpected files under {folder}: {sorted(names ^ files(root))}")
+    exact = sum(verify_csv(BASE / folder / x, root / folder / x) for x in sorted(names))
+    print(f"{folder} verified {len(names)} tables ({exact} byte-identical)", flush=True)
+    return len(names)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def prepare(root):
+    # No generated CSV folder is copied into the calculation directory.
+    for name in (
+        "src",
+        "tests",
+        "archive",
+        "history",
+        "cycles",
+        "context",
+        "case",
+        "abi",
+        "mechanism",
+        "replication",
+        "factorial",
+        "powerset",
+        "controls",
+    ):
+        shutil.copytree(
+            BASE / name,
+            root / name,
+            ignore=shutil.ignore_patterns(
+                "__pycache__", ".ruff_cache", "results", "*.partial", "cases.csv"
+            ),
+        )
+    (root / "manuscript").mkdir()
+
+
+def regenerate(root, full, archive_only, figures):
+    prepare(root)
+    env = dict(
+        os.environ,
+        PYTHONPATH=str(root / "src"),
+        PYTHONHASHSEED="0",
+        PYTHONDONTWRITEBYTECODE="1",
+        OPENBLAS_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        OMP_NUM_THREADS="1",
+        MPLCONFIGDIR=str(root / "mpl"),
+        PYTHONUTF8="1",
+    )
+    env.pop("KSR_ROLLUP", None)
+
+    def call(*args, event=None):
+        cmd = [sys.executable]
+        if not full:
+            cmd.append("-S")
+        cmd.extend(args)
+        print("+", *cmd[1:], event or "", flush=True)
+        subprocess.run(
+            cmd, cwd=root, env=env if event is None else env | {"KSR_ROLLUP": str(event)}, check=True
+        )
+
+    for name in ARCHIVE_SCRIPTS:
+        call("src/" + name + ".py")
+    call("replication/select_cases.py")
+    verify_csv(BASE / "replication/cases.csv", root / "replication/cases.csv")
+    count = 1
+    if full:
+        call("src/continuation.py")
+        call("src/summarize.py")
+        count += compare(root, "estimates")
+    call("src/independent.py", *(["--milp"] if full else []))
+    count += compare(root, "results", () if full else ("continuations.csv",))
+    if not archive_only:
+        call("src/transport.py")
+        call("src/factorial_results.py")
+        for n in (162859, 164224, 166613):
+            call("src/powerset_results.py", event=n)
+        for folder in OTHER_RESULTS:
+            count += compare(root, folder + "/results")
+    if full:
+        call("-m", "unittest", "discover", "-s", "tests")
+    if figures:
+        call("src/figures.py")
+        released = {x.name for x in (BASE / "manuscript").glob("Fig*.pdf")}
+        generated = {x.name for x in (root / "manuscript").glob("Fig*.pdf")}
+        if not released or generated != released:
+            raise ValueError(f"figure inventory mismatch {released ^ generated}")
+        identical = sum(
+            digest(root / "manuscript" / n) == digest(BASE / "manuscript" / n) for n in released
+        )
+        print(
+            f"Generated {len(released)} figures, {identical} byte-identical. Fonts and renderer can differ."
+        )
+    print(f"Verified {count} CSV files against fresh calculations.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--full", action="store_true", help="include resampling, MILP and unit tests")
+    p.add_argument(
+        "--figures", action="store_true", help="also regenerate the journal graphics, implies --full"
+    )
+    p.add_argument("--archive-only", action="store_true", help="omit CI transport and subset runs")
+    p.add_argument(
+        "--keep", type=Path, help="write a new calculation tree instead of a temporary one"
+    )
+    a = p.parse_args()
+    if a.figures and a.archive_only:
+        p.error("Some figures require the measurements. Remove --archive-only.")
+    opts = (a.full or a.figures, a.archive_only, a.figures)
+    if a.keep:
+        root = a.keep.resolve()
+        if root == BASE or BASE in root.parents:
+            p.error("Use a new directory outside this study.")
+        root.mkdir(parents=True, exist_ok=False)
+        regenerate(root, *opts)
+    else:
+        with tempfile.TemporaryDirectory(prefix="rust-rollups-") as folder:
+            regenerate(Path(folder), *opts)
+
+
+if __name__ == "__main__":
+    main()

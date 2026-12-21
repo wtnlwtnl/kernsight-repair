@@ -1,0 +1,182 @@
+# Reproducing the Rust rollup study
+
+> While the source and CI studies are running, use **--archive-only**. The complete-table and figure commands require the final observations and article figures.
+
+Work in `rollups/` from a checkout of branch `research/rust-rollups`. Use
+this branch alone. The historical experiments at the repository root
+use different populations and different outcomes. No command in the
+first three sections needs a GitHub login, a Rust compiler or live data.
+
+## One independent check
+
+On a machine with Python 3.11 or newer run
+
+```sh
+python -I -S src/independent.py
+```
+
+The independent reader imports only the standard library. It verifies the
+archive hashes, reconstructs the threshold by inversion, joins the records,
+recomputes the key outcomes and checks 511 stopping decisions. Expect
+351 rollups, 3,225 members, 177 events with increases, 73 complete panels,
+31 positive events, 1,270 flagged keys, 899 best and 1,059 union matches.
+The mean gain is 0.08456278 as a fraction. A second code path in the same
+project is a consistency check. It is not an external reproduction.
+
+## Rebuild the numerical tables
+
+```sh
+python -I -S reproduce.py
+```
+
+The runner copies the input archives, observation logs, tests and source
+into a temporary directory. It omits generated table directories, reruns
+the analyses in dependency order, recreates the selection of repeat cases
+and compares the generated rows with the release. This command omits
+resampling, the matched continuation comparison, integer programming, unit
+tests and graphics. Add `--keep ../new-audit` to retain the fresh calculation
+in a new directory outside `rollups/`. Add `--archive-only` to omit the
+CI transport and subset studies. The three earlier compiler case studies
+still run from their archived observations.
+
+For the full calculation, install [the pinned direct dependencies](requirements.txt)
+in a virtual environment. We tested Python 3.12.14 on x86-64 Debian 13.
+The installation needs network access unless the wheels are already available.
+The actual calculation is offline.
+
+```sh
+python3 -m venv ../rust-env
+. ../rust-env/bin/activate
+python -m pip install -r requirements.txt
+python reproduce.py --full
+```
+
+The full run adds 20,000 paired resamples of events and of calendar weeks,
+matched continuation budgets, the unit tests and a second solver for 490
+minimum-cardinality projections. The latter uses SciPy mixed-integer
+optimization and checks the returned integer decisions. To run the
+checks separately use
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+python src/independent.py --milp
+```
+
+CSV rows must have identical order, keys, integers and text. For printed
+floating-point fields the runner allows relative error `2e-10` or absolute
+error `5e-12` to accommodate numerical libraries. It also reports byte
+identity separately. Resampling uses seed 165760. The acquisition code is
+present for provenance and is never called by this runner.
+
+## Figures and manuscript
+
+Install the Liberation Sans font for the vector figures. Run
+
+```sh
+python reproduce.py --figures --keep ../illustrated-audit
+```
+
+This includes the full calculation. It also regenerates the figures in
+`../illustrated-audit/manuscript/` directly from the new tables. Font
+libraries and PDF backends can affect the file digests. The journal source
+and build instructions are in [manuscript/](manuscript/).
+
+## What each number counts
+
+* [archive/events.csv](archive/events.csv) records one row per qualifying
+  merged rollup. `event` is the Rust PR number, `base` the first parent and
+  `version` the bundle commit. `overall` is the historical summary category,
+  independent of the operational increase rule.
+* [archive/members.csv](archive/members.csv) records every PR in successful
+  roster order. `version` is its isolated commit, possibly absent. A nonempty
+  version identifies a build opportunity. `triage_slot`, `notice_pr` and
+  `notice_id` indicate how a comparison was sought. The file retains diff
+  statistics from both the PR and the actual unrolled commit.
+* [archive/comparisons.csv](archive/comparisons.csv) links `(event,variant)`
+  to both revisions, status, PR, time and digest of the service response.
+  `variant=event` on the whole merge. Separate comparison types capture
+  follow-ups. The mismatched PR is retained and excluded by status. A
+  response can be absent for a member with a valid commit. The unannounced
+  builds [audit](context/UNANNOUNCED.md) is separate.
+* [archive/instructions.csv.gz](archive/instructions.csv.gz) holds 829,590
+  reported comparisons at the configuration level. `base` and `value` here
+  are instruction counts. `threshold` is the fractional noise threshold
+  returned by the service. `relevant` is its magnitude decision before
+  filtering the direction. Join `cell` to [cells.csv](archive/cells.csv).
+  The full key consists of benchmark, profile, scenario, target, backend
+  and number of front-end threads. Each comparison is a summary and does
+  not expose its underlying run distribution.
+* [history/](history/) holds mainline instruction series and interpolation
+  indicators. [cycles/](cycles/) holds matched counter comparisons.
+  [context/](context/) indexes discussion and later changes. Full comment
+  bodies and identities are excluded. [results/](results/) holds derived
+  event, key and policy tables. [estimates/](estimates/) holds estimates
+  and sensitivity intervals.
+* [case/](case/), [abi/](abi/) and [mechanism/](mechanism/) hold observations
+  from official compilers for specific hypotheses. [replication/](replication/)
+  follows one selected contrast per positive event. [factorial/](factorial/)
+  varies four members on a larger rollup and tries a replacement.
+  [powerset/](powerset/) and [controls/](controls/) use complete four-member
+  source combinations. Letter assignments are local to each experiment.
+  A basis point (suffix `_bp`) is 0.01 percentage points. A miss in a
+  replay concerns attainable evidence. A failed cost check concerns a
+  specified measurement target. Neither is a confirmed software defect.
+
+## Recollecting mutable public records
+
+Use a **separate, disposable checkout**. The next commands access third
+parties and write new data. Use a private cache outside the repository
+and a read-only GitHub token in `GH_TOKEN` or `GITHUB_TOKEN` for the GraphQL
+lookups. No token is needed for any published analysis. Network execution
+requires the packages above, substantial time and applicable API quotas.
+Do not commit a cache, response bodies containing participant names or a
+token. Respect service limits. The scripts resume on cache hits. If a
+service returns different data, treat this as a new snapshot.
+
+```sh
+cache=$(mktemp -d)
+python src/github_events.py "$cache"
+python src/rosters.py "$cache"
+python src/perf.py "$cache"
+python src/verify_commits.py "$cache"
+python src/panel.py "$cache"
+python src/perf.py "$cache" --members
+python src/followups.py "$cache"
+python src/release.py "$cache"
+python src/score.py
+python src/trace_fetch.py "$cache"
+python src/trace_release.py "$cache"
+python src/cycles_fetch.py "$cache"
+python src/cycles_fetch.py "$cache" --export
+python src/dispositions.py "$cache"
+python src/weekly.py "$cache"
+```
+
+The live comparison endpoint may recompute significance or drop a
+revision. Comment creation has a cutoff, but edits can change. A numeric
+snapshot can therefore be more reproducible than a new download. The
+[101-revision audit](context/notice_audit.csv) already includes the service
+diagnostics and positive controls and does not need to be repeatedly
+requested. Verify its selection with `python src/notice_sample.py`.
+For context annotations, follow the line references in
+[attention.csv](context/attention.csv) to the fixed public reports.
+
+## Repeating compiler measurements
+
+These are optional, compute-intensive experiments. Use a separate Linux
+x86-64 environment without credentials, a fresh working directory for each
+study, GNU tar, patch, git, zstd, xz, dpkg-deb, a C/C++ toolchain, make,
+pkg-config, GNU binutils and Python. Rust bootstrap and Cargo download
+locked dependencies and run build scripts. Our host was a KVM guest
+reporting an AMD EPYC 9V74 processor, with a quota equivalent to four CPUs
+and 16 GiB RAM. Select available logical CPUs using `os.sched_getaffinity(0)`.
+Allow for many hours, many gigabytes of downloads and extra room for
+temporary builds. Individual CI artifacts may expire. The repository
+contains manifests and observations, not redistributed compiler binaries.
+
+[Case](case/README.md), [ABI](abi/README.md), [input contrasts](mechanism/README.md),
+[CI repetitions](replication/README.md), [large rollup](factorial/README.md)
+and [complete small rollups](powerset/README.md) have separate instructions.
+Keep new observations outside the released folders. Preserve failure logs,
+exact source/tool digests and the distinction between fresh instrumentation
+and the archived service measurements.

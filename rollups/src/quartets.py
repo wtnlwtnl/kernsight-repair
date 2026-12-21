@@ -6,7 +6,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from records import ROOT, check
+from independent import first_increase
+from records import ROOT, X86, check, rows
 
 
 def gray(fastest):
@@ -74,6 +75,68 @@ CASES = {
 STUDY = CASES[int(os.getenv("KSR_ROLLUP", "162859"))]
 
 
+def verify_menu(e, study):
+    """Recreate each menu entry from the release without the build harness."""
+    menu = list(rows(study.series / "menu.csv"))
+    chosen = {int(r["cell"]): r for r in menu}
+    check(len(chosen) == len(menu), "duplicate benchmark")
+    up = set(e.flags())
+
+    def order(k):
+        return e.whole[k].a, k
+
+    def signs(k):
+        return "".join(
+            "+" if x.hit() else "-" if x.hit(sign=-1) else "."
+            for x in [e.observed(i, k) for i in range(4)]
+        )
+
+    # The first member per sign class in order of cost is the core.
+    core = {}
+    for k in sorted(up, key=order):
+        core.setdefault(signs(k), k)
+    protected = set()
+    if study.main:
+        candidates = sorted(
+            (
+                k
+                for k, v in e.whole.items()
+                if v.hit(sign=-1)
+                and e.cells[k]["target"] == X86
+                and e.cells[k]["frontend_threads"] == "1"
+            ),
+            key=order,
+        )
+        for i in range(4):
+            protected.add(
+                next(k for k in candidates if e.observed(i, k) and e.observed(i, k).hit(sign=-1))
+            )
+    check(chosen.keys() == up | protected, "wrong support")
+    for k, r in chosen.items():
+        expected = (
+            "protect"
+            if k in protected
+            else "core"
+            if not study.main or k in core.values()
+            else "extended"
+        )
+        obs = e.whole[k]
+        check(
+            r["group"] == expected and all(r[key] == v for key, v in e.cells[k].items()), "menu scope"
+        )
+        check(
+            (int(r["parent"]), int(r["bundle"]), r["signs"]) == (obs.a, obs.b, signs(k)),
+            "source comparison",
+        )
+        check(
+            int(r["max_unflagged_delta"]) == first_increase(obs.a, obs.barrier) - 1,
+            "service threshold",
+        )
+        check(
+            [int(r[j]) for j in "ABCD"] == [e.observed(i, k).b for i in range(4)], "member comparison"
+        )
+
+
 def verify_selection(reader):
     panels = []
     for e in reader.cohort():
@@ -89,6 +152,7 @@ def verify_selection(reader):
         )
         if panels[-1]["included"]:
             case = CASES[e.pr]
+            verify_menu(e, case)
             check(
                 set(case.keys) == set(e.flags())
                 and case.members == tuple(v.number for v in e.meta)
