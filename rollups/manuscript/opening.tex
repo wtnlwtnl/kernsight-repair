@@ -1,28 +1,46 @@
 \section{Introduction}\label{sec:intro}
 
-The Rust team merges \rv{case.members} pull requests (PRs) together. Its performance service reports that the new compiler uses more instructions on \rv{case.total} benchmark configurations. The team can apply each PR separately to the old compiler and benchmark the result. Suppose an investigator starts with the PR that reproduces the most alerts. It matches \rv{target.keys}. What should the investigator do about the remaining alerts?
+In \pr{165760}, the Rust team merged \rv{case.members} pull requests (PRs) together. Its performance service reported that the new compiler used more instructions on \rv{case.total} benchmark configurations. The service also reported results for each of the PRs applied separately to the previous version. Suppose an investigator starts with the PR that reproduces the most alerts. It matches \rv{target.keys} alerts. Figure~\ref{fig:design} shows what stopping there would miss.
 
-In the discussion of this batch, or \emph{rollup}, a contributor explicitly raised the risk of stopping early.\footnote{\href{https://github.com/rust-lang/rust/pull/165760\#issuecomment-6818235086}{Discussion of member comparisons in Rust rollup \#165760}. We collected the public records on 21~December 2026 UTC.} Testing the other members recovered \rv{other.keys} more alerts, bringing the total to \rv{case.covered}. The remaining \rv{case.left} had no match. Reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches under the service rule. None of the \rv{other.keys} additional matches showed a flagged improvement at the revert. The revert also restored an incorrect Windows symbol spelling. The same alert report led to three different decisions about how far to investigate, which code to revisit and what to ship.
+\graphic{Fig1}{Comparisons available for \pr{165760}. \textbf{a} Each version is compared with the same parent, $P$. \textbf{b} Each square represents one of the \rv{case.total} flagged configurations. Of the 35 matches on \pr{164217}, four are also among the 81 on \pr{165458}. Only the remaining 31 contribute to the orange group. An empty square means no member alone reproduced the alert}{design}
+
+In the discussion of this batch, or \emph{rollup}, a contributor explicitly raised the risk of stopping early.\footnote{\href{https://github.com/rust-lang/rust/pull/165760\#issuecomment-6818235086}{Discussion of member comparisons in Rust rollup \#165760}. We collected the public records on 21~December 2026 UTC.} The other members together reproduced \rv{other.keys} more alerts, bringing the total to \rv{case.covered}. The remaining \rv{case.left} had no match. Reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches under the service rule. None of the \rv{other.keys} additional matches showed a flagged improvement at the revert. The revert also restored an incorrect Windows symbol spelling. The example raises three practical questions. When is the diagnosis complete? Which code should be revisited? What behavior should a repair preserve?
 
 The distinction matters when a test suite measures the same program under many configurations. Several changes may all reproduce the very same increase. Two changes that each reproduce a different increase might be more informative. Both patterns can arise even without a defect, for example when a common reference measurement happens to be unusually low.
 
 Research on batch testing has developed ways to recover multiple failing changes and reduce the time to find them \citep{naja,batch,pbt,ctr}. Performance regression localization has examined when a search along a history will succeed \citep{ocar}. We study what an investigator would miss \emph{even with the best possible first choice}. Rust publishes both the joint measurement and, for some rollups, measurements of each PR applied to the same parent. We can hold that parent, the roster and the workloads fixed, separate the loss due to ranking from the limit of any single answer, and check how the two compare with the effects of actual code changes.
 
-We ask five questions.
-\begin{description}
-\item[RQ1] How often do we observe complete comparisons, and how much can we learn beyond the best single member?
-\item[RQ2] How sensitive is the additional coverage to the signal definition, reference measurement and platform?
-\item[RQ3] What does the first match miss? Can earlier tests guide the first choice, and can published summaries tell us when to stop?
-\item[RQ4] How well do matches guide intervention when checked against subsequent edits, withheld measurements and behavior?
-\item[RQ5] Which edits to a merged version satisfy cost and behavioral requirements together?
-\end{description}
+Table~\ref{tab:questions} sets out the five research questions. The first three concern evidence available to the investigator. The last two follow that evidence into the code.
 
+\begin{table}[tbp]
+\caption{Research questions and the evidence used to answer them. Each row reuses rollups where appropriate. The follow-up week is separate from the main sample.}\label{tab:questions}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{48mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Question & Principal comparison\\
+\midrule
+RQ1 & How often are comparisons complete? What can other PRs add beyond the best one? & All \rv{rollups} rollups. Best single versus union in \rv{complete} complete panels. Bounds for \rv{incomplete} with missing results.\\
+\addlinespace
+RQ2 & How sensitive is the gain to the signal, reference and platform? & Instruction counts, cycles and histories. Alternative cutoffs, controls and architectures.\\
+\addlinespace
+RQ3 & How should an investigator choose the first PR and decide when to stop? & Replay on member results, earlier review builds and public summaries. Check on the following week.\\
+\addlinespace
+RQ4 & What does a match tell a maintainer about the effect of changing code? & Published triage and reversals, withheld measurements and targeted tests of compiler behavior.\\
+\addlinespace
+RQ5 & Which edits meet both performance and behavioral requirements? & Measured combinations of changes, reversals and replacement code on the motivating rollup.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{samepage}
 The study makes three contributions.
 \begin{enumerate}
 \item We reconstruct \rv{rollups} rollups (\rv{roster} PRs), including failed and absent comparisons. We bound additional coverage under missing observations and disputed references. It is positive in \rv{gain} of \rv{complete} complete panels under the instruction rule, falling to \rv{floorGain} of \rv{floorEligible} at a 0.5\% floor.
 \item We derive stopping tests for three questions a reader can ask of published summaries. Deciding \emph{whether} any match lies beyond the best member takes \rv{sign.reads} detail views in replay, just one above the minimum. Identifying \emph{which} configurations match takes \rv{read.capacity}. We quantify the cost of relaxing the assumption that the counts never understate matches.
 \item We follow the evidence from common-parent measurements to reversals, alternative implementations and controlled rebuilds. A selective reversal can validate a performance diagnosis and still lose a required behavior. On the motivating rollup, the choice of edits depends even on whether a small program is compiled to an object file or an executable.
 \end{enumerate}
+\end{samepage}
 
 \section{Background and related work}\label{sec:related}
 
