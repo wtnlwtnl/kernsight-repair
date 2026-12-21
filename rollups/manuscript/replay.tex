@@ -119,17 +119,36 @@ What if a reader knew the exact totals and how many configurations outside $D_t$
 \paragraph{Does looking beyond the best member add any matches?}
 This is the binary question $G>0$ in RQ1. It can be settled before identifying the entire union. If each member can match at most one key, seeing two different keys settles it. Conversely, even knowing the union need not settle the question. If the only observed rows are $\{a\}$ and $\{b\}$, with $D=\{a,b\}$, an unread member might still cover both. In \pr{166924}, pooling the categories would leave exactly this ambiguity after finding all seven keys. A remaining row permits seven matches, all secondary. One of the seven targets is primary.
 
-Here is a \data{context/GAIN.md}{direct test}. Let $m$ be the largest number of matches on an opened row, initially zero. Three cases suffice.
-\begin{enumerate}
-\item If $V$ is empty, a gain is still possible exactly when at least two unread rows can match something and together the unread rows can match at least two distinct keys. In that case two rows can take different keys. If the first two eligible rows can only match the same single key, use a third that can match another. Leaving every unread row empty gives zero gain.
-\item If $m=|V|>0$, one observed member already covers everything seen. A gain is possible exactly when some unread row could add a new key. Give that row just this key. Empty unread rows again give zero.
-\item If $m<|V|$, leaving all unread rows empty gives positive gain. To erase it, one unread member must be able to cover $V$. This requires enough room in every category on the same row and suffices by giving just that row all of $V$.
-\end{enumerate}
-For a fixed number of categories each test takes one scan of the unread rows once $V$ and $m$ are known. We checked this rule against enumeration in 855 small states and 400 generated cases with three categories. Appendix~\ref{app:amount} derives the bounds for the exact amount.
+Table~\ref{tab:decisionrule} gives a \data{context/GAIN.md}{procedure} for the binary question. Each row is one member comparison. Let $Q_i$ be the set of keys allowed individually on row $i$, that is, the union of all $D_t$ with $b_{it}>0$. The row may lack capacity to include them all. We cap $b_{it}$ at $|D_t|$ for the test and use the original displayed totals for ordering.
+
+\begin{table}[tbp]
+\caption{Deciding whether any one member could cover the entire union. A positive gain means that none can. Only line 9 needs a detailed comparison.}\label{tab:decisionrule}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Inputs} \enspace Target sets $D_t$, category bounds $b_{it}$, inspection order\\
+\midrule
+1 & Set unread rows $R$ to all members, seen keys $V$ to $\varnothing$ and largest count $m$ to 0.\\
+2 & \textbf{Repeat}\\
+3 & \quad\textbf{If} $V=\varnothing$ and fewer than two rows in $R$ have nonempty $Q_i$, \textbf{return} zero.\\
+4 & \quad\textbf{If} $V=\varnothing$ and $|\bigcup_{i\in R} Q_i|<2$, \textbf{return} zero.\\
+5 & \quad\textbf{If} $m=|V|>0$ and every $s_i(V)=0$ for $i\in R$, \textbf{return} zero.\\
+6 & \quad\textbf{If} $m<|V|$ and no $i\in R$ satisfies $b_{it}\geq |V\cap D_t|$ for every $t$,\\
+7 & \qquad\textbf{return} positive.\\
+8 & \quad Pick the first $i\in R$ with $s_i(V)>0$ or $\sum_t b_{it}>m$.\\
+9 & \quad Read $H_i$. If unavailable or inconsistent with its bounds, \textbf{return} unresolved.\\
+10 & \quad Set $V\gets V\cup H_i$, $m\gets\max(m,|H_i|)$ and $R\gets R\setminus\{i\}$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why it works.}
+With no matches yet, two different rows must be able to take different keys for a gain to be possible. If the first two eligible rows can take only the same single key, a third offering a different key suffices. Once one observed member covers all of $V$, a new key on any other row by itself gives a gain. In both cases leaving all unread rows empty gives zero. Finally, if $m<|V|$, empty unread rows give a positive gain. Erasing it requires a single unread row able to cover $V$ in every category and giving that row just $V$ suffices. Thus whenever the procedure asks for more information, both answers are possible. For a fixed number of categories each test takes one scan of the unread rows, given the counts in $V$ and $m$. We checked the decision against enumeration in 855 small states and 400 generated cases with three categories. Appendix~\ref{app:amount} derives bounds for the exact amount.
 
 \graphic{Fig9}{How many details does a question require? \textbf{a} Primary and secondary counts reported by the bot, new matches versus the maximum possible at that step, cumulative matches and the attainable range of $G$. After two views even the lower bound is positive. \textbf{b} Minimum with hindsight and actual counts in descending total, remaining capacity and path order. The small bars span 0--200 views. The three reference bars below span 0--831}{displays}
 
-Stop when only one answer remains possible. For the exact amount, stop when its lower and upper bounds agree. Skip a row if it can neither add to $V$ nor improve $m$. When all remaining capacities in Eq.~\ref{eq:capacity} are zero, the capacity rule inspects the largest possible row first. We computed the hindsight minima for these two decisions by enumerating subsets of at most 15 potentially relevant rows per rollup.
+For the exact amount we stop when the lower and upper bounds agree, using the same rule for skipping a row that can neither add to $V$ nor improve $m$. When all remaining capacities in Eq.~\ref{eq:capacity} are zero, the capacity rule inspects the largest possible row first. We computed the hindsight minima for these two decisions by enumerating subsets of at most 15 potentially relevant rows per rollup.
 
 In \rv{sign.immediate} panels the summaries alone prove $G=0$, including eight with just one key. Descending total needed \rv{sign.reads} detail views to decide whether any gain was possible across all panels, against a minimum of \rv{sign.minimum}. It reached this minimum in \rv{sign.attained} of \rv{complete} panels. In \rv{sign.early} the union was still uncertain when it stopped. Capacity order took \rv{sign.capacity}. For the exact gain, capacity order took \rv{exact.reads} against a minimum of \rv{exact.minimum}, attaining it in \rv{exact.attained} panels. Pooling the two categories increased the binary cost in descending total order to \rv{sign.pooled}. In the later week both count orders needed only three views to decide either question. Figure~\ref{fig:displays} shows why deciding to look beyond a single PR can cost less than finding every match.
 

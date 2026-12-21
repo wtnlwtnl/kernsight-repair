@@ -5,7 +5,7 @@
 [Article PDF](main.pdf) · [Editable sources](editable.zip) ·
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
-This 51-page review copy includes change point checks, stopping conditions
+This 52-page review copy includes change point checks, stopping conditions
 for summary counts, randomized query orders, a thread-only reader, the archival analysis, the following
 week, official compiler cases, interventions on 24 measured variants
 of #165760, a six-way comparison of parser changes and checks of prediction
@@ -15,7 +15,10 @@ changes and the three four-PR experiments are outside this version.
 
 ## Reading and editing
 
-The master file is `main.tex`. The numerical inputs in `numbers.tex`
+The master file is `main.tex`. The electronic copy centers the journal's
+unchanged type area on a 155 by 235 mm page. For the default A4 PDF set
+`\readingcopyfalse` in place of `\readingcopytrue` near the top of the master.
+The two modes use the same font sizes, figure dimensions and text area. The numerical inputs in `numbers.tex`
 and `experiments.tex` come from the study tables. The comments identify their sources.
 All numeric results in the article tables and a growing set of estimates
 in the text use these inputs. The command `\rv{gain}` reads one of these

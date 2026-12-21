@@ -1,5 +1,16 @@
 \documentclass[smallextended]{svjour3}
 \smartqed
+% Center the unchanged svjour3 type area in the electronic reading copy.
+% Change only the following "true" to "false" for the class's original A4 sheet.
+\newif\ifreadingcopy
+\readingcopytrue
+\ifreadingcopy
+  \setlength{\paperwidth}{155mm}
+  \setlength{\paperheight}{235mm}
+  \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+  \setlength{\evensidemargin}{\oddsidemargin}
+  \setlength{\topmargin}{\dimexpr(\paperheight-\textheight-\headheight-\headsep)/2-1in\relax}
+\fi
 \input{numbers}
 \input{experiments}
 \usepackage[T1]{fontenc}
@@ -50,11 +61,11 @@
 \date{Research manuscript \,\textperiodcentered\, 21 December 2026}
 \maketitle
 \begin{abstract}\mbox{}\par\smallskip\noindent
-\textit{Context}\enspace After a batch merge, testing its changes separately against the same parent may reveal several matches to a performance alert.
-\par\noindent\textit{Objective}\enspace We ask what even the best first choice misses, when to stop inspecting results and how matches inform repair.
-\par\noindent\textit{Method}\enspace We reconstructed \rv{rollups} Rust batch merges, bounded the impact of missing comparisons and rebuilt selected combinations. Of \rv{flagged} merges with flagged increases in compiler instruction counts, \rv{complete} had results for every member on every flagged configuration.
-\par\noindent\textit{Results}\enspace In \rv{gain} of \rv{complete} merges, other members reproduced alerts the best member missed. Mean coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, with zero median gain. Requiring increases of at least 0.5\% left \rv{floorGain} of \rv{floorEligible} with a gain. Requiring simultaneous cycle alerts left \rv{cyclesGain} of \rv{cyclesEligible}. Given summary information on \rv{read.rows} comparisons, \rv{sign.reads} detail views identified every merge with a gain, against a minimum of \rv{sign.minimum}. This assumes no undercount. Finding all matched configurations took \rv{read.capacity} views. In one merge, reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches and \rv{other.reduced} of \rv{other.keys} additional matches under the service rule. The revert lost a Windows symbol correction. Combining a later implementation with a parser edit preserved four required behaviors and kept five probes within 0.5\% of the parent, missing a 0.2\% target.
-\par\noindent\textit{Conclusions}\enspace Counts can guide how far to investigate. Choosing a repair also requires specifying the workloads and behaviors to protect.
+\textit{Context}\enspace When a batch merge triggers several performance alerts, an investigator may find a change that reproduces many of them and stop.
+\par\noindent\textit{Objective}\enspace We ask how much evidence even the best first choice misses, how to recognize when further inspection will help and what the additional evidence means for repair.
+\par\noindent\textit{Method}\enspace We reconstructed \rv{rollups} Rust compiler merges. We applied the same alert criterion to builds adding each change separately to the parent. We counted a match when the instruction count rose enough to trigger an alert on the same benchmark configuration. We bounded the effect of missing comparisons, derived stopping conditions from published counts and tested selected source changes.
+\par\noindent\textit{Results}\enspace In \rv{gain} of \rv{complete} merges with complete alert comparisons, looking beyond the best individual change uncovered additional matches. Mean coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, but the median gain was zero. Requiring concurrent CPU cycle alerts left \rv{cyclesGain} of \rv{cyclesEligible} merges with a gain. In the complete panels, inspecting \rv{sign.reads} of \rv{read.rows} detailed comparisons identified every merge with additional matches, assuming the summaries never undercounted. In one merge, reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches and none of the \rv{other.keys} additional matches under the service rule. It also undid a Windows fix.
+\par\noindent\textit{Conclusions}\enspace Even a well-chosen first comparison can conceal a second maintenance problem. Published counts help decide when to look further. A repair also needs checks for the behavior the original change introduced.
 
 \keywords{Performance regression \and Continuous integration \and Regression localization \and Compiler testing \and Software maintenance}
 \end{abstract}
