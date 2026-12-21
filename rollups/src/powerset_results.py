@@ -9,6 +9,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
+from envelope import analyze as envelope_audit
 from quartets import STUDY
 from records import check, rows
 from score import write
@@ -228,6 +229,7 @@ def analyze(menu, repeat, builds, readings):
         errors=errors,
         prediction=prediction,
         search=list(searches(choices)),
+        **envelope_audit(menu, ALERTS, CAPS),
     )
 
 
