@@ -10,7 +10,7 @@ from display import summaries
 from records import DIMS, ROOT, Reader, check, rows
 
 
-def panel(e, keys, table, cost, window):
+def panel(e, keys, table, cost, window, gain):
     entries = []
     hidden = {}
     for i in e.orders()["path"]:
@@ -49,6 +49,8 @@ def panel(e, keys, table, cost, window):
         keys=target,
         answers=dict(
             hits=hidden,
+            sign_min=int(gain["sign_min"]),
+            exact_min=int(gain["exact_min"]),
             **{k: int(cost[k]) for k in ("minimum", "one_untrusted", "shown", "capacity")},
         ),
     )
@@ -56,6 +58,7 @@ def panel(e, keys, table, cost, window):
 
 def dataset(root=ROOT):
     costs = {int(r["event"]): r for r in rows(root / "results/certificate_costs.csv")}
+    bounds = {int(r["event"]): r for r in rows(root / "results/gain_panels.csv")}
     output = []
     for window, folder in (("main", root), ("later", root / "later")):
         reader = Reader(folder / "archive")
@@ -63,8 +66,11 @@ def dataset(root=ROOT):
         for e in reader.cohort():
             keys = e.flags()
             if keys and len(e.common(keys)) == len(keys):
-                output.append(panel(e, keys, table[e.pr], costs.pop(e.pr), window))
-    check(not costs and len(output) == 79 and sum(len(x["rows"]) for x in output) == 881, "coverage")
+                output.append(panel(e, keys, table[e.pr], costs.pop(e.pr), window, bounds.pop(e.pr)))
+    check(
+        not bounds and not costs and len(output) == 79 and sum(len(x["rows"]) for x in output) == 881,
+        "coverage",
+    )
     return output
 
 

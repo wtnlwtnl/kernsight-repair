@@ -125,9 +125,19 @@ only with all alerts matched or all rows opened. An observed contradiction
 triggers a full scan. Use `?lang=en#167793` after the filename to start
 with another PR in English.
 
+Select the second or third question for the [additional coverage
+bounds](context/GAIN.md). These require unmodified counts. Compare path
+order, descending total and remaining capacity. The range uses only
+the currently opened matches and the unseen category limits. For #165760
+the binary decision in descending total order takes two details. At
+that step the interval is [31,58]. Open five to determine the exact
+number of matches missed by the best member. The button below the
+decision shows the answers and hindsight minima for all three goals.
+
 The standard replay checks the digest after running `python -S src/attention.py`.
 The optional `python src/check_attention.py` compares every trace and all
-539 constructed faults with the Python results. For each prefix it makes
+539 constructed faults with the Python results. It checks 711 intervals
+and the two stopping costs in all 237 panel and policy pairs. For each prefix it makes
 unopened answers inaccessible and checks that the next choice is unchanged.
 It also tests the mobile and desktop controls in a disconnected Chromium
 instance. This is a demonstration on a local copy of all results.

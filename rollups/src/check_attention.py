@@ -10,7 +10,7 @@ from records import ROOT, check, rows
 
 JS = """
 () => {
-  const steps=[],stress=[];
+  const steps=[],stress=[],intervals=[],goals=[];
   for(const p of panels){
     const s=simulate(p,"none",false,Infinity);
     steps.push([p.pr,s.steps.map(r=>r.pr).join(" "),s.owner.size]);
@@ -26,6 +26,24 @@ JS = """
       const q=simulate({...p,answers},"none",false,budget);
       if(allowed.size||(s.steps[budget]?.pr)!==q.next?.pr)throw Error("selection leak");
     }
+    for(const policy of ["display","capacity","path"]){
+      const done=simulate(p,"none",false,Infinity,"exact",policy);
+      const answer=simulate(p,"none",false,Infinity,"sign",policy);
+      goals.push([p.pr,policy,answer.steps.length,done.steps.length]);
+      for(let i=0;i<=done.steps.length;i++){
+        const access=new Set(done.steps.slice(0,i).map(r=>r.pr));
+        const answers={hits:new Proxy(p.answers.hits,{
+          get(table,name){
+            if(!access.delete(+name))throw Error("gain read undisclosed detail "+name);
+            return table[name];
+          }
+        })};
+        const part=simulate({...p,answers},"none",false,i,"exact",policy);
+        if(access.size||done.steps[i]?.pr!==part.next?.pr)throw Error("gain order leak");
+        const {best,low,high,unionHigh}=part.interval;
+        intervals.push([p.pr,policy,i,part.steps[i-1]?.pr||0,part.owner.size,unionHigh,best,low,high]);
+      }
+    }
     for(const r of p.rows){
       if(!r.counts||!sum(r.counts)) continue;
       for(const part of ["zero",0,1]){
@@ -38,7 +56,7 @@ JS = """
       }
     }
   }
-  return {steps,stress};
+  return {steps,stress,intervals,goals};
 }
 """
 
@@ -52,6 +70,27 @@ def verify(page):
     }
     check(len(shown) == len(observations["steps"]) == 79, "panel count")
     check(set(map(tuple, observations["steps"])) == shown, "event detail order")
+    fields = ("opened", "member", "known_union", "possible_union", "observed_best", "low", "high")
+    intervals = {
+        (int(q["event"]), q["policy"], *(int(q[k] or 0) for k in fields))
+        for q in rows(ROOT / "results/gain_steps.csv")
+    }
+    check(
+        len(observations["intervals"]) == len(intervals) == 711
+        and set(map(tuple, observations["intervals"])) == intervals,
+        "inspection envelopes",
+    )
+    goals = {
+        (int(q["event"]), name, int(q[name + "_sign"]), int(q[name + "_exact"]))
+        for q in rows(ROOT / "results/gain_panels.csv")
+        for name in ("path", "capacity", "display")
+    }
+    check(
+        len(observations["goals"]) == len(goals) == 237
+        and set(map(tuple, observations["goals"])) == goals,
+        "inspection costs",
+    )
+    print("Verified", len(intervals), "intervals and", len(goals), "paired stopping outcomes")
     cases = set()
     for d in rows(ROOT / "results/certificate_stress.csv"):
         label = {"both": "zero", "primary": "0", "secondary": "1"}[d["part"]]
@@ -114,6 +153,31 @@ def test(browser, screen, storage):
     page.click("#reveal")
     check([n.inner_text() for n in page.locator(".caps b").all()] == ["4", "5", "24"], "minima")
     capture("five")
+    page.select_option("#goal", "sign")
+    check("[0, 64]" in page.inner_text("#rangeBox"), "starting envelope")
+    check(page.is_disabled("#fault") and page.is_disabled("#belief"), "trusted only")
+    page.click("#finish")
+    check(
+        page.locator("#log tbody tr").count() == 2 and "[31, 58]" in page.inner_text("#rangeBox"),
+        "sign decision",
+    )
+    page.click("#reveal")
+    check(
+        [q.inner_text() for q in page.locator(".caps b").all()] == ["2", "5", "5"],
+        "hindsight witnesses",
+    )
+    capture("gain")
+    page.select_option("#policy", "path")
+    page.click("#finish")
+    check(page.locator("#log tbody tr").count() == 3, "path order")
+    page.select_option("#goal", "exact")
+    page.click("#lang")
+    page.click("#finish")
+    check("G = 54" in page.inner_text("#rangeBox"), "exact decision")
+    capture("exact")
+    page.click("#lang")
+    page.select_option("#goal", "union")
+    check(not page.is_disabled("#fault"), "faults restored")
     page.select_option("#fault", "165458/zero")
     page.click("#finish")
     page.click("#reveal")
