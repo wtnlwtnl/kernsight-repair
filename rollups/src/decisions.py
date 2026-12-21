@@ -133,7 +133,10 @@ class Menu:
     def excesses(self, inputs, gains=(), *, method="observed", replace=False):
         """Return the exact rational excess for each candidate, relative to each requested reference."""
         check(inputs and not set(inputs) & set(gains), "contradictory inputs")
-        check(method in ("observed", "range") or (not replace and method in self.models), "method")
+        check(
+            method in ("observed", "range", "favorable") or (not replace and method in self.models),
+            "method",
+        )
         name_to_drop = {v: k for k, v in self.states.items()}
         out = {}
         for name in self.edits(replace):
@@ -146,6 +149,8 @@ class Menu:
                     delta = Fraction(0)
                 elif method == "range":
                     delta = Fraction(y.high - r.low, r.low)
+                elif method == "favorable":
+                    delta = Fraction(y.low - r.high, r.high)
                 else:
                     v = y.mid
                     if method != "observed" and name not in (self.whole, self.parent):

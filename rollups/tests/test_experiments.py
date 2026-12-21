@@ -83,8 +83,19 @@ class InterventionTests(unittest.TestCase):
         points = {bits: d.copy() for bits in power.STATES.values()}
         points["1111"][14] = Cost(1003, 1003, 1003)
         builds = [dict(state=k, preserved=int(k[1])) for k in points]
+        builds.append(dict(state="rebuild", preserved=1))
         table = Menu(points, "0000", power.STATES, power.ADDITIONS)
         result = power.analyze(table, d, builds, [])
+        at_target = {
+            r["variation"]: r
+            for r in result["stability"]
+            if r["condition"] == "cost" and r["tolerance"] == "0.2%" and not r["omitted"]
+        }
+        self.assertEqual(at_target["original"]["high"], 1)
+        self.assertEqual(at_target["rebuild"]["high"], 0)
+        builds[-1]["preserved"] = 0
+        with self.assertRaisesRegex(ValueError, "changed W eligibility"):
+            power.analyze(table, d, builds, [])
         self.assertEqual(len(result["pairs"]), 32 * 18)
         self.assertEqual(len(result["errors"]), 16 * 18 * 4)
         self.assertEqual(
@@ -112,7 +123,9 @@ class InterventionTests(unittest.TestCase):
         ]
         m = factorial.as_menu({k: d.copy() for k in factorial.ORDER if k != "repeat"})
         m.values["A-111"]["hello_opt"] = Cost(201, 201, 201)
-        result = factorial.summarize({"object": m, "link": deepcopy(m)}, dict(builds=flags))
+        result = factorial.summarize(
+            {"object": m, "link": deepcopy(m)}, dict(builds=flags, counts=[])
+        )
         self.assertEqual(len(result["pairs"]), 2 * 8 * 6 * 6)
         self.assertEqual({r["n"] for r in result["prediction"]}, {11 * 5})
         self.assertEqual(m.states["AC"], "Z-101")

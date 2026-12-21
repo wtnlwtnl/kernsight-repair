@@ -15,6 +15,8 @@ from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
 from local import abi_checks
 from records import ROOT, check
 from score import write
+from stability import analyze as sensitivity
+from stability import checks as placebos
 
 HERE = ROOT / "factorial"
 sys.path.insert(0, str(HERE))
@@ -268,6 +270,8 @@ def summarize(menus, outputs):
         choices, frontiers = decisions(menu, scopes, conditions)
         add("decisions", mode, choices)
         add("critical", mode, frontiers)
+        names = {k: ("helloworld" if k in HELLO else k) for k in X}
+        add("stability", mode, sensitivity(menu, X, conditions, names))
         paired = list(pairs(menu))
         add("pairs", mode, paired)
         add("ranges", mode, ranges(paired))
@@ -284,6 +288,7 @@ def summarize(menus, outputs):
         errors = list(menu.point_errors(X))
         add("errors", mode, errors)
         add("prediction", mode, (r for r in error_summary(errors) if r["group"] == "common"))
+    outputs["variability"] = list(placebos(outputs["counts"]))
     return outputs
 
 

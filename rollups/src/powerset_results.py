@@ -15,6 +15,8 @@ from quartets import STUDY
 from records import check, rows
 from score import write
 from search import summaries
+from stability import analyze as sensitivity
+from stability import checks as placebos
 from transport import command
 
 HERE = STUDY.series
@@ -207,6 +209,9 @@ def analyze(menu, repeat, builds, readings):
     ]
     if not STUDY.main:
         conditions = conditions[:1]
+    else:
+        check((menu.whole in allowed) == ("rebuild" in allowed), "changed W eligibility")
+    names = {k: v["benchmark"] for k, v in META.items()}
     choices, critical = decisions(menu, SCOPES, conditions, transferred=CAPS)
     errors = list(menu.point_errors(META))
     prediction = []
@@ -231,6 +236,10 @@ def analyze(menu, repeat, builds, readings):
         errors=errors,
         prediction=prediction,
         search=list(searches(choices)),
+        stability=list(
+            sensitivity(menu, ALERTS, conditions, names, transferred=CAPS, rebuild=repeat)
+        ),
+        variability=list(placebos(readings)),
         **envelope_audit(menu, ALERTS, CAPS),
         **prefix_audit(menu, ALERTS, CAPS, readings),
     )
