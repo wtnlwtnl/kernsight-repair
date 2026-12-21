@@ -44,6 +44,7 @@ ARCHIVE_SCRIPTS = (
     "quartets",
     "local",
     "metadata_results",
+    "metadata_repeat",
     "profile_results",
 )
 OTHER_RESULTS = (
@@ -175,6 +176,10 @@ def regenerate(root, full, archive_only, figures):
         call("src/continuation.py")
         call("src/summarize.py")
         count += compare(root, "estimates")
+        call("src/paper_values.py")
+        if digest(root / "manuscript/numbers.tex") != digest(BASE / "manuscript/numbers.tex"):
+            raise ValueError("article number inputs differ from regenerated version")
+        print("Article number inputs verified", flush=True)
     call("src/independent.py", *(["--milp"] if full else []))
     count += compare(root, "results", () if full else ("continuations.csv",))
     if not archive_only:

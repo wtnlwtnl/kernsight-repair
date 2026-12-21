@@ -44,6 +44,10 @@ def sources():
     if len(parts) != len(set(parts)):
         raise ValueError("Duplicated section input")
     text = "\n".join((ROOT / n).read_text(encoding="utf8") for n in parts)
+    records = re.findall(r"\\recordvalue\{([a-zA-Z0-9.-]+)\}", text)
+    references = set(re.findall(r"\\rv\{([a-zA-Z0-9.-]+)\}", text))
+    if len(records) != len(set(records)) or set(records) != references:
+        raise ValueError(f"Article values out of sync: {set(records) ^ references}")
     figures = re.findall(r"\\graphic\{(Fig[0-9]+)\}", text)
     if not figures or figures != ["Fig" + str(i + 1) for i in range(len(figures))]:
         raise ValueError("Check figure order and numbering")

@@ -135,6 +135,15 @@ It does not issue requests to the upstream bot.
 
 ## Figures and manuscript
 
+The article reads [numerical inputs](manuscript/numbers.tex) for the
+main endpoint, its intervals, sensitivity checks, policy table, summary
+costs and motivating reversal. The comments identify the source rows.
+`python -S src/paper_values.py --verify` checks the file against the
+released CSVs. The full replay regenerates these inputs from fresh tables
+and rejects a difference. This check does not cover every number in
+the discussion or validate the interpretation of an observation.
+
+
 Install the Liberation Sans font for the vector figures. Run
 
 ```sh

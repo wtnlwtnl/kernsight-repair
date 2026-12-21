@@ -14,7 +14,11 @@ experiments are in progress and outside this version.
 
 ## Reading and editing
 
-The master file is `main.tex`. Each section is a separate input in the
+The master file is `main.tex`. The numerical inputs in `numbers.tex`
+are generated from the study tables. The comments identify their sources.
+The command `\rv{gain}` reads one of these values. The full reproduction
+checks that the file matches fresh computations. No data analysis is
+required to compile this copy. Each section is a separate input in the
 same directory. Figure files are vector PDFs. The BibTeX database is
 `rollups.bib` and the compiled bibliography is `main.bbl`. The source
 archive has a flat layout. It excludes data, compiler binaries, the
