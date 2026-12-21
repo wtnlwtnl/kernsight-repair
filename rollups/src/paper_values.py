@@ -169,6 +169,34 @@ def sep(v):
 
 def report():
     m = Numbers()
+    m.group(
+        "results/binary_summary",
+        "binary.",
+        {
+            k.replace("_", "-"): (k, sep)
+            for k in (
+                "keys",
+                "common",
+                "disagree",
+                "events_disagree",
+                "both",
+                "missed",
+                "neutral",
+                "decrease",
+                "upper",
+            )
+        },
+        floor_bp=0,
+    )
+    for scope in ["all", "none"]:
+        fields = ["events", "keys", "common", "raised"] if scope == "all" else ["keys"]
+        m.group(
+            "results/lists_summary",
+            "listed." + scope + ".",
+            {k: (k, sep) for k in fields},
+            window="main",
+            scope=scope,
+        )
     events = table("results/cohort")
     flagged = [d for d in events if int(d["d"])]
     full = [d for d in events if int(d["complete"])]

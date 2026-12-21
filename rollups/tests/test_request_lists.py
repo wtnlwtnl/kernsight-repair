@@ -1,6 +1,6 @@
 import unittest
 
-from request_lists import classify, parse
+from request_lists import classify, parse, strengthened
 
 
 class ScopeTests(unittest.TestCase):
@@ -22,6 +22,15 @@ class ScopeTests(unittest.TestCase):
             parse(one + one)
         with self.assertRaises(ValueError):
             parse(one.replace("1 benchmark", "2 benchmarks"))
+
+    def test_finite_support(self):
+        a = dict(member=1, count=5, targets=5, row_forced=4)
+        b = dict(member=1, count=5, targets=0, row_forced=0)
+        self.assertEqual(strengthened([a, b], [1]), (1, 0))
+        self.assertEqual(strengthened([dict(a, row_forced=5), b], [1]), (1, 1))
+        self.assertEqual(strengthened([dict(a, row_forced=0), b], [1]), (0, 0))
+        with self.assertRaises(ValueError):
+            strengthened([a, b], [1, 2])
 
     def test_membership(self):
         self.assertEqual(classify([{"a"}, {"a", "b"}], "a"), "all")

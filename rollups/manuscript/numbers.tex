@@ -2,6 +2,20 @@
 \newcommand{\recordvalue}[2]{\expandafter\def\csname studyvalue#1\endcsname{#2}}
 \DeclareRobustCommand{\rv}[1]{\ifcsname studyvalue#1\endcsname\csname studyvalue#1\endcsname\else\errmessage{Missing measured value #1}\fi}
 
+\recordvalue{binary.keys}{52,478}% results/binary_summary.csv floor_bp=0 keys
+\recordvalue{binary.common}{14,100}% results/binary_summary.csv floor_bp=0 common
+\recordvalue{binary.disagree}{678}% results/binary_summary.csv floor_bp=0 disagree
+\recordvalue{binary.events-disagree}{55}% results/binary_summary.csv floor_bp=0 events_disagree
+\recordvalue{binary.both}{1,059}% results/binary_summary.csv floor_bp=0 both
+\recordvalue{binary.missed}{211}% results/binary_summary.csv floor_bp=0 missed
+\recordvalue{binary.neutral}{298}% results/binary_summary.csv floor_bp=0 neutral
+\recordvalue{binary.decrease}{169}% results/binary_summary.csv floor_bp=0 decrease
+\recordvalue{binary.upper}{39,056}% results/binary_summary.csv floor_bp=0 upper
+\recordvalue{listed.all.events}{71}% results/lists_summary.csv window=main scope=all events
+\recordvalue{listed.all.keys}{13,292}% results/lists_summary.csv window=main scope=all keys
+\recordvalue{listed.all.common}{13,264}% results/lists_summary.csv window=main scope=all common
+\recordvalue{listed.all.raised}{1,239}% results/lists_summary.csv window=main scope=all raised
+\recordvalue{listed.none.keys}{37,858}% results/lists_summary.csv window=main scope=none keys
 \recordvalue{rollups}{351}% results/cohort.csv rows
 \recordvalue{roster}{3,225}% results/cohort.csv sum n
 \recordvalue{flagged}{177}% results/cohort.csv d>0

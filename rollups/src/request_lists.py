@@ -82,7 +82,61 @@ def classify(lists, benchmark):
     return "all" if n == len(lists) else "some" if n else "none"
 
 
-def observed(folder):
+def room(e, chosen, window):
+    """If counts are exact, how many must be spent on targets even before reading a row?"""
+    targets = set(e.flags())
+    shared = e.common(k for k in e.whole if e.cells[k]["target"] == X86)
+    other = Counter(e.cells[k]["category"] for k in shared if k not in targets)
+    actual = Counter(e.cells[k]["category"] for k in targets)
+    for meta, measurements in zip(e.meta, e.data, strict=True):
+        member = meta.number
+        row = chosen[member]
+        room_for_row = Counter(
+            e.cells[k]["category"]
+            for k in measurements
+            if e.cells[k]["target"] == X86 and k not in targets
+        )
+        if row["status"] not in ("counts", "none"):
+            continue
+        for category in ("primary", "secondary"):
+            count = int(row[category])
+            check(
+                other[category] <= room_for_row[category]
+                and count <= actual[category] + room_for_row[category],
+                "total exceeds available configurations",
+            )
+            yield dict(
+                window=window,
+                event=e.pr,
+                member=member,
+                category=category,
+                count=count,
+                targets=actual[category],
+                common_outside=other[category],
+                forced=max(0, count - other[category]),
+                row_outside=room_for_row[category],
+                row_forced=max(0, count - room_for_row[category]),
+            )
+
+
+def strengthened(spare, chosen):
+    """Stronger model with the size of each row's entire measurement support known.
+
+    Only characterize panels where this changes anything. Prove that in such
+    panels at most one row can match, and check if the entire union is forced.
+    """
+    if not any(r["row_forced"] for r in spare):
+        return 0, 0
+    possible = {r["member"] for r in spare if min(r["count"], r["targets"])}
+    check(
+        len(spare) == len(chosen) * 2 and len(possible) == 1,
+        "additional case needs a multi-row optimization",
+    )
+    fixed = all(not min(r["count"], r["targets"]) or r["targets"] == r["row_forced"] for r in spare)
+    return 1, int(fixed)
+
+
+def observed(folder, spare):
     announcements = {}
     for r in rows(folder / "lists.csv"):
         key = r["window"], int(r["event"]), r["comment"]
@@ -113,6 +167,9 @@ def observed(folder):
                 and len(e.flags()) == len(e.common(e.flags())),
                 "panel",
             )
+            caps = list(room(e, chosen, window))
+            changed, determined = strengthened(caps, chosen)
+            spare.extend(dict(r, changed=changed, determined=determined) for r in caps)
             lists = [
                 announcements[window, e.pr, r["comment"]] if r["site"] == "thread" else None
                 for r in chosen.values()
@@ -176,7 +233,9 @@ if __name__ == "__main__":
     if opt.extract:
         write(opt.input / "lists.csv", list(extract(opt.input, *opt.extract)))
     else:
-        records = list(observed(opt.input))
+        spare = []
+        records = list(observed(opt.input, spare))
+        write(opt.output / "lists_capacity.csv", spare)
         write(opt.output / "lists_panel.csv", records)
         summary = list(report(records))
         write(opt.output / "lists_summary.csv", summary)

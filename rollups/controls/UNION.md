@@ -123,3 +123,37 @@ by ignoring this selection.
 
 [Per-rollup table](../results/binary_batch.csv) ·
 [Source](../src/binary_batch.py) · [Tests](../tests/test_binary_batch.py)
+## Would exact counts change the stopping costs?
+
+We reran a finite-support check using even more information than the
+published benchmark names provide. Imagine knowing every row's exact
+number of comparisons outside the target, in each category, and
+knowing that the displayed counts are exact. Let $q$ denote that
+outside capacity, $d$ the number of targets in the category and $b$
+the exact count. Then every subset of targets with size between
+$\max(0,b-q)$ and $\min(b,d)$ is feasible. Fill any spare slots
+on distinct non-targets. If $q\ge b$, nothing changes from our
+upper-bound model. A missing count still imposes no constraint.
+
+The [row calculation](../results/lists_capacity.csv) shows exactly four
+positive lower limits in the two windows, all in the first. Each of the
+four panels has only one row capable of matching any target and no
+missing counts. Thus the summaries already settle both gain questions
+in all four ($G=0$). At these limits the single possible match set in a
+category with nonzero upper limit is fully determined only if the lower
+limit equals $d$. At intermediate sizes the identities can vary.
+
+| Rollup | Category | $b$ | $q$ | $d$ | Forced matches | Entire union known without a detail? |
+|---|---|---:|---:|---:|---:|---|
+| #162229 | Secondary | 18 | 7 | 18 | 11 | No |
+| #163095 | Primary | 8 | 6 | 8 | 2 | No |
+| #163842 | Secondary | 1 | 0 | 1 | 1 | No, the primary key could still be absent |
+| #164418 | Secondary | 1 | 0 | 1 | 1 | Yes |
+
+Consequently this richer information would reduce the minimum union
+cost from 175 to 174 in the main panels and leave the minimum for
+either gain question unchanged. A requirement to actually see each
+match would prevent even the one saving. No richer information was
+given to the reported policies. This sensitivity check concerns
+correct totals only. See the [code](../src/request_lists.py) for
+the support calculation on each member and the smaller common set.
