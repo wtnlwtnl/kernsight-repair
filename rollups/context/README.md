@@ -85,3 +85,55 @@ pair with the required counts. `low_drift` requires the subsequent parent
 to be within 0.2% of the original bundle on that key. `missing` counts
 unavailable comparisons before this restriction. Run `python -S src/actions.py`
 from the study root to recalculate both sets of tables.
+## Reference values shared across candidates
+
+All 74 measured controls from 47 rollups differ from their first
+parent only at the `tests` entry of the Git root tree. We independently
+reconstruct the 121 tree objects from the [archived directory
+entries](roots.json.gz). Equality outside the tests subtree says
+nothing about compiler build metadata. See [the analysis plan](REFERENCES.md).
+
+* Of 8,527 available x86-64 comparisons on these controls, 70 flagged
+  increases and 87 flagged decreases. Four builds contributed 19
+  increases above 0.5%. In #166507 three tests-only changes each
+  increased the counts on the same six `next-solver-stress` keys by
+  0.62–0.63%. Eleven of the 12 isolated builds showed flagged increases
+  on these six keys. The whole rollup showed none. The
+  [triage report](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/triage/2026/2026-11-30.md#L311-L324)
+  mentions suspected noise in this workload for a **different** PR
+  in the same rollup. All three controls have the same match set.
+  They are redundant. Only four of the 24 rotations of three controls
+  in eight rollups have a nonempty set of flagged increases. None of
+  those four gives positive additional coverage.
+* Restrict to 38 complete events with controls and remove all controls
+  from the candidate set. Keep the original 598 alerted keys. Across
+  the observed choices of reference per key, the number of events with
+  additional coverage is 14–17 if only the members change reference, or
+  12–17 if the whole also changes reference. The mean gain is
+  6.77–9.61 or 5.94–9.49 percentage points, respectively. Arbitrarily
+  resolving each disagreement across PRs separately raises either
+  upper count to 20 and the upper mean to 15.48 points. This permits
+  mutually incompatible reference values on one key.
+* #165151 can lose all seven additional keys. The
+  [weekly report](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/triage/2026/2026-11-02.md#L243-L245)
+  attributed six probes to noise at a shared base. For #165760 the
+  number of additional keys stays between 52 and 61 if the whole
+  comparison is retained, or 49 and 61 if it is repeated relative
+  to the selected anchor. The original number was 54.
+
+Recompute with `python -S src/reference_models.py`. Recollect the trees
+with `python src/reference_trees.py --cache /path/to/private/cache
+--output /path/to/new/roots.json.gz` using the token arrangement
+in [the reproduction guide](../REPRODUCE.md). The offline audit requires
+no credentials. The tests independently enumerate attainable vectors of
+per-member losses on all 76 observed panels and use synthetic chains
+to check the general formula.
+
+| Tables in `results/` | Meaning |
+|---|---|
+| `verified_controls` | Git identifiers, root tree identities and the changed root entry |
+| `control_flags`, `control_cells` | Counts for every control and per-key details on either-sign flags |
+| `control_rotations` | One pseudo-whole at a time, with complete controls and common baselines |
+| `reference_trials` | One fixed build for all configurations. `P` uses the original reference |
+| `reference_ranges` | Attained count bounds for a fixed build or a separate anchor on each key |
+| `reference_summary` | Means of rollup fractions and counts. `lost`, `gained` and `changed` compare to the original panel before dropping controls |

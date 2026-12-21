@@ -20,6 +20,7 @@ ARCHIVE_SCRIPTS = (
     "score",
     "quality",
     "evidence",
+    "reference_models",
     "balanced",
     "earlier",
     "promotion",
