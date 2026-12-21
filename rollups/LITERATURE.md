@@ -39,6 +39,12 @@ Rust 将多个改动一起合入。假定整批有 158 个编译配置的指令�
 | [Al-Bataineh，ASE 2024](https://doi.org/10.1145/3691620.3695288) | 采用辅助变量和程序不变式检验循环性能缺陷的修复 | 我们只验证局部状态转移或表示条件。有限的案例检查不等价于整个编译器的语义等价性证明 | [摘要](https://openalex.org/W4403520216)和出版记录 |
 | [He 等，ICML 2026](https://proceedings.mlr.press/v306/he26y.html) | SWE-Perf 分别考察补丁能否应用、测试能否通过以及运行时间改善 | Rust 撤回实验要同时对齐旧版的性能和新版引入的行为。诊断信息或汇编标签本身是需求。本文不评价代码生成模型的能力 | 会议正文，尤其是第 3.2 节和评测标准 |
 
+### 还要区分的三类开销
+
+* [Beller 等，AST 2023](https://doi.org/10.1109/AST58925.2023.00010)在 [Ads Manager 的部署段落](https://arxiv.org/pdf/2208.04351#page=8)中报告，后端和前端进入下一轮检测的改动分别减少 43% 和 27%。这种收益取决于测试前的实际筛选。Rust 部分汇总表是在全部结果出来以后才可读，节省明细阅读量不能折算成节省构建量。
+* [Liao 等，ICSE 2025](https://doi.org/10.1109/ICSE55347.2025.00026)在[作者稿第 6、9 页](https://arxiv.org/pdf/2408.08148#page=6)给出 TeaStore、TrainTicket 的性能变化注入与系统级验证。局部性能与整个系统之间需要额外证据。本文把解析器上的变化、原基准编译任务和原生计时分开，分别检查一个优化能在多大范围内成立。
+* [Cui 和 Xu，ISSRE 2025](https://doi.org/10.1109/ISSRE66568.2025.00045)的[摘要](https://api.openalex.org/works/https://doi.org/10.1109/issre66568.2025.00045)报告从 100 个 Rust 项目整理出 114 个性能问题。我们研究编译这些程序所用的工具。同样使用 Rust，程序执行成本和编译工具自身的工作量需要分开判断。
+
 ## 把同刊实证论文当作参照
 
 [出版社的文章记录](https://link.springer.com/journal/10664/articles)用来核对刊名、发表状态、标题和摘要。以下节号和页数依据公开的作者稿，作者稿与排版后的正式版本可能有差异。
@@ -69,6 +75,6 @@ Rust 将多个改动一起合入。假定整批有 158 个编译配置的指令�
 
 ## 文献与期刊核对口径
 
-检索截至 2026 年 12 月 21 日。通过 Crossref、OpenAlex、arXiv、出版社页面和可得正文交叉检查，重点覆盖 2022 至 2026 年，补入方法源头。检索按批量测试与定位、性能时序、配置交互、回退与补丁、Rust 编译器五个方向展开，包括 `batch testing culprit finding`、`performance regression bisection backfill`、`Rust compiler rollup rustc-perf`、`configurable systems performance evolution workload interaction`、`delta debugging changes revert`。未做系统综述所需的穷尽检索和双人筛选。表内“摘要”限定可据此作出的判断，不能由某篇摘要没提到一项技术就推断全文没有。稿件引用的三项预印本按可查版本在正文链接，和正式出版条目分开。
+检索截至 2026 年 12 月 21 日。[可复核的检索记录](literature/README.md)保留其中 61 次 Crossref 请求及结果次序。按标题标出的 92 项只是检索线索，其中包括误匹配，不能把该数当作阅读全文的篇数。通过 Crossref、OpenAlex、arXiv、出版社页面和可得正文交叉检查，重点覆盖 2022 至 2026 年，补入方法源头。检索按批量测试与定位、性能时序、配置交互、回退与补丁、Rust 编译器五个方向展开，包括 `batch testing culprit finding`、`performance regression bisection backfill`、`Rust compiler rollup rustc-perf`、`configurable systems performance evolution workload interaction`、`delta debugging changes revert`。未做系统综述所需的穷尽检索和双人筛选。表内“摘要”限定可据此作出的判断，不能由某篇摘要没提到一项技术就推断全文没有。稿件引用的三项预印本按可查版本在正文链接，和正式出版条目分开。
 
 首选 [Empirical Software Engineering 的研究论文栏目](https://link.springer.com/journal/10664/submission-guidelines)。[2026 年第七版目录 PDF 镜像第 25 页](https://github.com/LovenSar/CCF_RANK/blob/55ca5eae67c26d518c6a8b71ee5827a053086f20/%E7%AC%AC%E4%B8%83%E7%89%88%E4%B8%AD%E5%9B%BD%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E4%BC%9A%E6%8E%A8%E8%8D%90%E5%9B%BD%E9%99%85%E5%AD%A6%E6%9C%AF%E4%BC%9A%E8%AE%AE%E5%92%8C%E6%9C%9F%E5%88%8A%E7%9B%AE%E5%BD%95%EF%BC%88%E6%AD%A3%E5%BC%8F%E7%89%88%EF%BC%89-CCF-ABC.pdf#page=25)将该刊列为软件工程 B 类第 2 项，简称 ESE。另有两份转录可交叉核对，参见[整理一](https://github.com/Guoxiang365/CCF-Rank-7th-Edition-202603/blob/main/README.md#L325-L330)与[整理二](https://github.com/shaegon/CCF_search_2026/blob/main/ccf_search.py#L285-L288)。本次未能直接读到 CCF 官网原表，认定以学校使用的正式版本为准。期刊指南允许结构式摘要，要求 150 至 250 词、4 至 6 个关键词、作者年份制引用、编辑源文件、数据可用性说明和适用声明。普通研究稿没有在本次查到的指南中给出统一页数上限。单盲评审需要作者姓名、机构和通讯信息。投稿前还应检查当日的政策和本人的声明。现有稿件不代表已经投稿、通过审稿或获得录用承诺。

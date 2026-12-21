@@ -1,0 +1,87 @@
+# Checking the search behind the related work
+
+[中文对照与核对范围](../LITERATURE.md) · [Search requests](queries.csv) · [Tagged titles](titles.csv) · [Bibliography](../manuscript/rollups.bib)
+
+A reader should be able to find close work that challenges the paper.
+These records preserve **four batches of earlier Crossref queries**
+that covered performance regression triage, batching, interventions and
+stopping rules. This is a trace of one part of discovery. It is not a
+systematic review, a census of software engineering papers or a tally
+of full texts read. The questions, search words and number of results
+evolved during the work. One query even names a known paper.
+
+| Set | Crossref field | Queries | First results per query | Earliest publication year |
+|---|---|---:|---:|---:|
+| F | bibliographic | 25 | 60 | 2016 |
+| E | title | 20 | 42 | 2015 |
+| R | title | 10 | 48 | 2021 |
+| X | bibliographic | 6 | 28 | 2019 |
+
+All four sets used 21 December 2026 as the upper date. The exact
+requests, dates and per-query digests are in `queries.csv`.
+[hits.csv.gz](hits.csv.gz) has 2,988 ranked positions with query, rank,
+lower-case DOI, published year and the first title, with markup removed,
+HTML entities decoded and spacing collapsed. There are 2,649 different
+DOIs, including 54 without titles. Some Crossref records repeat, concern
+unrelated disciplines or give different identifiers for different
+versions of the same work. Only bibliographic facts are included. The
+digests cover the normalized records available here, not the full HTTP
+responses. See [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).
+
+The [script](discovery.py) uses a short title filter after retrieval
+to make inspection easier. The 92 rows in `titles.csv`, of which 60
+have publication years from 2022 on, are **leads**. A topic match
+can be a false positive. A relevant paper can lack these terms.
+The source field records every query and rank. Use the full result
+lists for other searches. For instance, a paper that refers to
+multiple failing changes can be relevant even without mentioning
+performance. Other discovery routes included author manuscripts,
+preprint searches and citations in related work. Entries from those
+sources need not occur in these 61 lists.
+
+## Checks that influenced the analysis
+
+* [SuperPerforator](https://doi.org/10.1109/AST58925.2023.00010),
+  [author version p. 8](https://arxiv.org/pdf/2208.04351#page=8).
+  The Ads Manager study adjusted a threshold on earlier diffs, then
+  checked it during a later deployment. Its reported reductions apply
+  to diffs sent to downstream detectors. In Rust we distinguish ordering
+  before CI from opening detail pages after CI. The next week is a
+  historical check with less follow-up, without a deployment claim.
+* [Architectural models and local deviations](https://doi.org/10.1109/ICSE55347.2025.00026),
+  [author version pp. 6 and 9](https://arxiv.org/pdf/2408.08148#page=6).
+  Liao et al. inject changes in isolation and check the propagation of
+  local performance costs against whole-system tests in TeaStore and
+  TrainTicket. Our relevant comparison is that between a narrow probe
+  and a compiler invocation from the benchmark suite. The 31 tasks were
+  selected by an explicit cost limit and match pattern.
+* [Performance bugs in Rust projects](https://doi.org/10.1109/ISSRE66568.2025.00045),
+  [indexed abstract](https://api.openalex.org/works/https://doi.org/10.1109/issre66568.2025.00045).
+  Cui and Xu report 114 performance bugs from a search of 100 Rust
+  projects. Our evidence concerns the cost of the compiler itself.
+  Observing an increase in that cost is insufficient to identify a bug.
+* [Batch execution of microbenchmarks](https://doi.org/10.1109/ICST62969.2025.10988928),
+  [indexed abstract](https://api.openalex.org/works/https://doi.org/10.1109/icst62969.2025.10988928).
+  Clustering tests with similar code coverage targets the cost of running
+  tests. In a rollup the grouped units are source changes. The question
+  here concerns the configurations each change can reproduce.
+
+For the closest competing claims, including the **Mozilla** batching
+preprint, the **FONTE** deployment and configuration diagnosis, use
+[the comparison](../LITERATURE.md) and Section 2 of the article.
+Comparing publications turns on the definitions of a candidate change,
+a trigger, the observable information and the outcome measured.
+
+## Rechecking the record
+
+From `rollups/`, the first command is offline and uses the standard
+library. The second is optional. It issues 61 public requests to
+Crossref with a delay and writes a new directory. An HTTP error stops
+the collection. Rankings, titles, indexed dates and DOI availability
+may all change. An updated digest cannot replace a historical result
+without inspection.
+
+```sh
+python -I -S literature/discovery.py
+python -I -S literature/discovery.py --refresh ../new-crossref
+```
