@@ -1,0 +1,30 @@
+[build]
+build = "x86_64-unknown-linux-gnu"
+submodules = false
+extended = false
+docs = false
+optimized-compiler-builtins = false
+locked-deps = true
+vendor = false
+[llvm]
+download-ci-llvm = false
+link-shared = true
+[rust]
+channel = "nightly"
+optimize = true
+debuginfo-level = 0
+debug-assertions = false
+debug-logging = false
+incremental = false
+lto = "off"
+codegen-units = 16
+download-rustc = false
+rpath = true
+lld = false
+llvm-tools = false
+bootstrap-override-lld = "external"
+deny-warnings = false
+[target.x86_64-unknown-linux-gnu]
+llvm-config = "@LAB@/llvm/bin/llvm-config"
+llvm-has-rust-patches = true
+default-linker-linux-override = "off"
