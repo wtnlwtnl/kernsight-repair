@@ -3,7 +3,7 @@
 > **Rust 研究分支**　[英文阶段稿 · 51 页](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
 > 研究 Rust 批量合并发生编译性能告警后，查到一个匹配改动时还遗漏多少证据。本版已有历史变点分析、合并前评测、读完摘要后的停止条件、实际回退和 24 个源码组合的实测。新的补丁验证、三组完整组合和跨版本复测仍在进行。
 >
-> 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)使用各自独立的样本。
+> 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)讨论旧实验。请先读[研究方向调整与旧稿引文校正](rollups/STUDY_CHANGES.md)。
 
 ## 历史工作
 
