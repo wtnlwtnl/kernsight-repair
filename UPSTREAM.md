@@ -7,10 +7,10 @@ We retain the original five-stage path for reproduction. The media, redundant co
 the modules, historical experiments, local logs, model weights, data and frozen results
 are excluded. We found no repository-wide licence in the source snapshot.
 
-The repository owner has temporarily enabled public access to collect
-feedback. Visibility does not establish redistribution rights. If permission
-has not already been obtained, we recommend restricting access pending
-confirmation from the original rights holders. The review must include
-the imported files in Git history as well as the current tree. Check
-dataset licences separately. No additional rights are granted to
-upstream code, papers, models or datasets.
+The repository owner reports having obtained authorization from the original
+authors and team for this public repository. This records the owner's
+confirmation, without conferring any additional redistribution or reuse
+rights to third parties. Check the separate terms for upstream code,
+papers, models and datasets. The Rust study under [rollups/](rollups/)
+contains newly written analyses, derived measurements and source references.
+It does not redistribute the Rust toolchains.

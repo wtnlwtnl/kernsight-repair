@@ -1,8 +1,10 @@
 # KernSight-Repair
 
-> **外部评阅请从这里开始**　[从原工程到论文的研究总结](REVIEW.md) · [下一阶段的取舍与反馈提纲](docs/next-steps.md) · [当前英文稿](paper/main.pdf)
+> **Rust 研究分支**　当前工作见 [rollups/](rollups/)。研究真实批量合并出现性能告警后，测到一个匹配成员时还有多少证据会遗漏，以及什么情况下能验证修复。[研究计划](rollups/PROTOCOL.md) · [分析方案](rollups/DESIGN.md) · [复测设计](rollups/case/PLAN.md) · [探索性检查](rollups/EXTENSIONS.md)
 >
-> 本轮已暂停扩展。总结区分主文、后续实验和未测量的部分，列出正反证据与复核命令。当前是具名讨论版本，未投稿。
+> 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)使用各自独立的样本。
+
+## 历史工作
 
 一次发布让两处代码都变慢。回退第一处，作业总耗时就能回到限额内。**什么时候值得再回退第二处？** 这个项目把变点检测、原因排序和实际干预接起来。它用同一批新请求检验哪些单项或双项修改足够，哪些更小的修改达不到目标。只在证据覆盖的要求和数值范围内给出建议。
 
