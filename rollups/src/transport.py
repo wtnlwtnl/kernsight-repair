@@ -34,7 +34,8 @@ def command(record, item, controlled):
     check(record["tool"] == cargo[0] == tool and "--locked" in cargo, "leaf program")
     check(record.get("controls", {}) == (CONTROLS if controlled else {}), "wrong environment setting")
     check(
-        "-Zthreads=1" in args
+        [arg for arg in args if arg.startswith("-Zthreads=")]
+        == ["-Zthreads=" + str(item.get("local_workers", 1))]
         and "-Zincremental-verify-ich" in args
         and "--record-ks-invocation" not in args,
         "wrapper flags",

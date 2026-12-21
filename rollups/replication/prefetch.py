@@ -19,6 +19,10 @@ from records import check
 def prefetch(lab, rustc):
     hashes = setup(lab)
     check(hashes == json.loads((HERE / "inputs.json").read_bytes()), "benchmark snapshot")
+    locked(lab, rustc, hashes)
+
+
+def locked(lab, rustc, hashes):
     env = dict(
         PATH="/usr/bin:/bin",
         HOME=str(lab / "home"),

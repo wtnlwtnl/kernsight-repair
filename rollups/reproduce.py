@@ -24,6 +24,7 @@ ARCHIVE_SCRIPTS = (
     "earlier",
     "promotion",
     "later",
+    "confirmation_inputs",
     "history",
     "actions",
     "action_support",
@@ -37,7 +38,7 @@ ARCHIVE_SCRIPTS = (
     "quartets",
     "local",
 )
-OTHER_RESULTS = ("replication", "factorial", "repair", *SOURCE_GROUPS)
+OTHER_RESULTS = ("confirmation", "replication", "factorial", "repair", *SOURCE_GROUPS)
 
 
 def same_field(x, y):
@@ -96,6 +97,7 @@ def prepare(root):
         "abi",
         "mechanism",
         "replication",
+        "confirmation",
         "factorial",
         "repair",
         "powerset",
@@ -108,6 +110,8 @@ def prepare(root):
                 "__pycache__", ".ruff_cache", "results", "*.partial", "cases.csv", "comparators.csv"
             ),
         )
+    for filename in ("menu.csv", "legacy.csv"):
+        (root / "confirmation" / filename).unlink()
     (root / "manuscript").mkdir()
 
 
@@ -146,7 +150,7 @@ def regenerate(root, full, archive_only, figures):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"
         verify_csv(BASE / path, root / path)
-    count = 2 + compare(root, "later/results")
+    count = 2 + compare(root, "later/results") + compare(root, "confirmation")
     if full:
         call("src/continuation.py")
         call("src/summarize.py")
@@ -154,6 +158,7 @@ def regenerate(root, full, archive_only, figures):
     call("src/independent.py", *(["--milp"] if full else []))
     count += compare(root, "results", () if full else ("continuations.csv",))
     if not archive_only:
+        call("src/confirmation_results.py")
         call("src/transport.py")
         call("src/comparator.py")
         call("src/factorial_results.py")

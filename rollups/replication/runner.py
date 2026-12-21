@@ -55,7 +55,7 @@ def digest(folder):
     return h.hexdigest()
 
 
-def setup(lab):
+def setup(lab, *, names=None):
     lab.mkdir(parents=True, exist_ok=True)
     if not list(lab.iterdir()):
         (lab / ".probe").write_text(SUITE_DIGEST)
@@ -73,7 +73,8 @@ def setup(lab):
         (lab / "cargo-bin/bin/cargo").chmod(0o700)
     if not (lab / "vg/usr/bin/valgrind").is_file():
         subprocess.run(["dpkg-deb", "-x", lab / "valgrind.deb", lab / "vg"], check=True)
-    names = {i["benchmark"] for i in rows(HERE / "cases.csv")}
+    if names is None:
+        names = {i["benchmark"] for i in rows(HERE / "cases.csv")}
 
     def keep(p):
         if len(p) > 4 and p[1:3] == ("collector", "compile-benchmarks") and p[3] in names:
@@ -192,7 +193,7 @@ def capture(lab, root, r, env):
     return args, leaf
 
 
-def measure(lab, root, r, leaf, rep, *, accumulated=False):
+def measure(lab, root, r, leaf, rep, *, accumulated=False, timeout=1800):
     start = stamp()
     env = leaf["env"]
     tool = root / "sysroot/bin" / leaf["tool"]
@@ -233,7 +234,7 @@ def measure(lab, root, r, leaf, rep, *, accumulated=False):
             "--log-file=" + str(log),
         ]
         mid = stamp()
-        call([*vg, *argv], project, env, 1800)
+        call([*vg, *argv], project, env, timeout)
         end = stamp()
         if patch:
             for name in reversed(selected):
