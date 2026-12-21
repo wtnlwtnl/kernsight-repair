@@ -76,6 +76,7 @@ def reverts(client, events, members):
                     event=event,
                     member=pr,
                     revert_candidate=number,
+                    subsequent_rollup=mapping.get(number),
                     merged=date,
                     explicit=int(pr in direct),
                 )

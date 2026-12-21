@@ -175,6 +175,9 @@ def score(reader):
     for e in reader.cohort():
         row = overview(e)
         tables["cohort"].append(row)
+        arm_keys = e.flags(ARM)
+        if arm_keys and len(e.common(arm_keys)) == len(arm_keys):
+            tables["arm"].append(detail(e, arm_keys, "all_complete_arm"))
         if not row["d"]:
             continue
         keys = e.flags()
