@@ -1,0 +1,150 @@
+"""Optional offline Playwright check. Requires a local Chromium browser."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import shutil
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from records import ROOT, check, rows
+
+JS = """
+() => {
+  const entries=[];
+  for (const domain of Object.keys(floor)){
+    for(const event of data){
+      const q=panel(event,domain);
+      if (!q.d)continue;
+      const obj={domain,id:q.id,d:q.d,best:q.best,union:q.u,gain:q.gain};
+      if (domain==="exact"){
+        obj.prefix={};
+        obj.stops={};
+        for(const order of ["path","churn","roster"]){
+          const rec=ordered(q,order);
+          obj.prefix[order]=rec.map(r=>r.total);
+          for(const rule of ["first","one_more",...(order==="path"?["tier"]:[]),"all"]){
+            const end=stopAt(q,rec,rule);
+            obj.stops[rule==="all"?"all":order+"_"+rule]=[end,rec[end-1].total];
+          }
+        }
+      }
+      entries.push(obj);
+    }
+  }
+  return entries;
+}
+"""
+
+
+def validate(rows_in_page):
+    expected = {}
+    for file in ("signals", "counter"):
+        for row in rows(ROOT / f"results/{file}.csv"):
+            domain = row["domain"]
+            if file == "counter":
+                if domain != "flag" or row["definition"] != "both" or not int(row["d"]):
+                    continue
+                domain = "cycles"
+            elif domain not in ("exact", "bp10", "bp20", "bp50", "primary"):
+                continue
+            expected[domain, int(row["event"])] = row
+    lookup = {(r["domain"], r["id"]): r for r in rows_in_page}
+    check(lookup.keys() == expected.keys() and len(rows_in_page) == len(expected), "eligibility")
+    for key, row in expected.items():
+        for field in ("d", "best", "union", "gain"):
+            check(lookup[key][field] == int(row[field]), f"{key} {field}")
+    nstop = nbudget = 0
+    for r in rows(ROOT / "results/stop.csv"):
+        if r["policy"] == "random_first":
+            continue
+        expected_pair = [int(r[k]) for k in ("queries", "matched")]
+        actual = lookup["exact", int(r["event"])]["stops"][r["policy"]]
+        check(actual == expected_pair, "stopping rule")
+        nstop += 1
+    for r in rows(ROOT / "results/prefix.csv"):
+        for order in ("path", "roster", "churn"):
+            actual = lookup["exact", int(r["event"])]["prefix"][order][int(r["queries"]) - 1]
+            check(actual == int(r[order]), "prefix match count")
+            nbudget += 1
+    print(len(expected), "panels,", nstop, "stopping decisions,", nbudget, "prefix checks")
+
+
+def test(browser, screen, folder, dump):
+    context = browser.new_context(viewport=screen, offline=True)
+    errors = []
+    page = context.new_page()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda r: errors.append(r.url) if not r.url.startswith("file:") else None)
+    page.set_content((ROOT / "explorer.html").read_text(encoding="utf8"))
+    check(not errors, str(errors))
+    short = screen["width"] <= 560
+    page.set_default_timeout(5000)
+    if not short:
+        validate(page.evaluate(JS))
+    check(page.inner_text("#ratio") == "31 / 73", "initial ratio")
+    check(page.inner_text("#heading") == "#165760", "initial selection")
+    check("35 / 158" in page.inner_text("#counter"), "first match")
+    if dump:
+        page.screenshot(path=str(dump / f"{screen['width']}-zh.png"), full_page=True)
+    for domain in ("bp10", "bp20", "bp50", "cycles", "primary", "exact"):
+        page.select_option("#domain", domain)
+        check(
+            page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),
+            f"horizontal scrolling at {screen}, {domain}",
+        )
+        if domain == "cycles":
+            check(page.inner_text("#ratio") == "0 / 16", "cycle denominator")
+    page.fill("#search", "165458")
+    page.click('#events [data-id="165760"]')
+    page.click("#lang")
+    check(page.inner_text("h1") == "Beyond the first match", "translation")
+    page.click('#rules [data-rule="tier"]')
+    check("135 of 158" in page.inner_text("#counter"), "tier match")
+    check(page.locator("#budget").input_value() == "13", "tier budget")
+    page.select_option("#order", "roster")
+    page.click('#rules [data-rule="one_more"]')
+    check(page.locator("#budget").input_value() == "3", "roster budget")
+    page.select_option("#where", "missing")
+    check(page.locator("#table tbody tr").count() == 79, "remaining evidence")
+    page.click('#curve [data-pos="1"]')
+    check(page.locator("#table tbody tr").count() == 135, "first roster step")
+    page.select_option("#where", "1")
+    page.click("summary")
+    check(page.locator("#members tbody tr").count() == 24, "member roster")
+    if dump:
+        page.screenshot(path=str(dump / f"{screen['width']}-en.png"), full_page=True)
+    with page.expect_download() as download:
+        page.click("#csv")
+    target = folder / "check.csv"
+    download.value.save_as(target)
+    with target.open(encoding="utf8") as f:
+        records = list(csv.DictReader(f))
+    check(len(records) == 54 * 25 and all(r["group"] == "additional" for r in records), "CSV")
+    check(len({r["cell"] for r in records}) == 54, "selected configuration count")
+    check(not errors, str(errors))
+    context.close()
+    print("Offline rendering, controls and CSV validated at", screen)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--chrome", default=shutil.which("chromium"))
+    p.add_argument("--screens", type=Path)
+    args = p.parse_args()
+    if args.screens:
+        args.screens.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as driver, tempfile.TemporaryDirectory() as folder:
+        b = driver.chromium.launch(executable_path=args.chrome)
+        try:
+            for size in (dict(width=1360, height=860), dict(width=375, height=812)):
+                test(b, size, Path(folder), args.screens)
+        finally:
+            b.close()
+
+
+if __name__ == "__main__":
+    main()

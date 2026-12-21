@@ -68,6 +68,34 @@ error `5e-12` to accommodate numerical libraries. It also reports byte
 identity separately. Resampling uses seed 165760. The acquisition code is
 present for provenance and is never called by this runner.
 
+## Inspect the complete panels
+
+[Download the self-contained explorer](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/explorer.html)
+and save the file as `explorer.html`. Open the saved copy in a current
+browser with JavaScript enabled. No installation or network connection
+is needed. Choose English in the header. Only explicit links to the paper,
+the repository, PRs and commits leave the file. Change the signal
+definition, choose a panel by rollup or member number and replay the
+policies. The top partition uses the best member in hindsight, with ties
+broken in roster order. The chart below uses cumulative matches in the
+selected order. Their numbers answer different questions.
+
+The CSV button exports all member comparisons and the joint version for
+each currently displayed key. Position 0 denotes the joint version. The
+columns `instructions_relevant` and `cycles_positive_flag` use the original
+service rules, with a direction requirement only for the latter. The
+`match` column incorporates direction and the selected definition. Blank
+cycle fields mean a common cycle comparison could not be formed. A
+zero flag is distinct from missing data.
+
+The ordinary replay rebuilds the file from the verified release and
+compares its digest. The optional `python src/check_explorer.py` loads
+the page into a disconnected browser, verifies 320 nonempty panels across
+six settings, 584 stopping decisions including exhaustive search and
+2,544 prefix entries against the output tables, then exercises the
+language switch, filters and CSV export on desktop and mobile layouts.
+This separate UI check was run with Playwright 1.62.0 and Chromium 156.
+
 ## Figures and manuscript
 
 Install the Liberation Sans font for the vector figures. Run

@@ -132,6 +132,10 @@ def regenerate(root, full, archive_only, figures):
 
     for name in ARCHIVE_SCRIPTS:
         call("src/" + name + ".py")
+    call("src/explore.py")
+    if digest(root / "explorer.html") != digest(BASE / "explorer.html"):
+        raise ValueError("portable explorer differs from regenerated version")
+    print("Portable explorer verified", flush=True)
     call("replication/select_cases.py")
     verify_csv(BASE / "replication/cases.csv", root / "replication/cases.csv")
     count = 1

@@ -8,6 +8,10 @@ Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比�
 
 [采样计划](PROTOCOL.md) · [事先确定的分析](DESIGN.md) · [追加分析](EXTENSIONS.md) · [变点复核](HISTORY.md) · [诊断用例](case/PLAN.md) · [24 个成员的实机试验](mechanism/PLAN.md) · [Windows 符号与性能](abi/PLAN.md)
 
+## 先看一次排查
+
+[下载离线交互页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/explorer.html)，另存为 `explorer.html` 后用浏览器打开。无需安装依赖。以默认显示的 #165760 为例，先按源码路径排查，首次匹配得到 35 项。点击「查完当前组」，检查 13 个成员后能匹配 135 项。上方的 81 是检查完所有成员后才知道的最佳单项。选「指令与周期同时告警」，还可以看到分母和结论如何变化。每项都可以回查到成员和配置，也可导出计数。
+
 ## 数据快照
 
 采样期为 2026 年 8 月 1 日至 12 月 13 日（UTC）。检索到 351 次合并、3,225 个成员。177 次合并至少有一个 x86 编译配置的指令数上升且通过 Rust 平台的相关性筛选。73 次有完整的逐成员信息。对其余 104 次，[逐事件表](results/cohort.csv)保留缺测与可达到的上下界。一个配置由基准、编译配置、编译场景、目标平台、后端、前端线程数共同定义。

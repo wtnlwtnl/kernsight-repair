@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>找到第一个匹配后 · Rust rollups</title>
+<style>
+:root {
+  --ink:#122d3a;--text:#1e3e4f;--soft:#476477;--line:#d6deda;--thin:#e8ecea;
+  --muted:#f0f3f1;--teal:#006f61;--pale:#d8eee6;--orange:#a44318;--ochre:#c35b2c;
+  --gray:#d5dfdf;--paper:#fffefa;--bg:#f4f6f3;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;max-width:100%;border:1px solid #c7d2d0;border-radius:7px;background:white;padding:6px 10px}
+input[type=range]{padding:0;margin:0;accent-color:var(--teal)}
+button,select{cursor:pointer}
+button:hover,button:focus-visible,select:hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #d48c36;outline-offset:3px}
+:disabled{cursor:default;opacity:.5}
+strong,h1,h2,h3{color:var(--ink)}
+small,.small{font-size:.86rem;color:var(--soft)}
+.mono,.pr,code{font-family:var(--mono)}
+.band{background:#122d3a;color:#edf6f1}
+.wrap{max-width:1320px;padding-inline:36px;margin:auto}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.12em;font:600 .91rem var(--mono)}
+.brand svg{fill:#8ed4bb}
+nav{display:flex;align-items:center;gap:20px;font-size:.9rem}
+nav a,nav button{color:#f2f6f3}
+nav button{padding:4px 12px;border-color:#76919c;background:none}
+nav button:hover{border-color:white;color:white}
+.band .wrap{min-height:64px;padding-block:11px}
+.intro{padding-block:28px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:38px;align-items:center}
+.eyebrow{font:600 .77rem/1.6 var(--mono);letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+h1{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin:.18em 0 .26em}
+.intro p{color:var(--soft);max-width:49em}
+.filters{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}
+.filters select{width:100%;margin:4px 0 6px;font-weight:600}
+.filters label{font-weight:600;font-size:.88rem}
+.ratio{text-align:center;border-left:1px solid var(--line);padding-left:19px;min-width:114px}
+.ratio b{font-size:2.05rem;display:block;line-height:1.3;color:var(--ink);letter-spacing:-.04em}
+.ratio span{font-size:.82rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:246px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+.sidebar{position:sticky;top:12px;overflow:hidden}
+.sidehead{padding:16px;border-bottom:1px solid var(--thin)}
+.sidehead h2{font-size:1rem}
+.sidehead select,.sidehead input{font-size:.9rem;margin-top:10px;width:100%}
+#events{max-height:min(66vh,795px);overflow:auto;scrollbar-width:thin}
+.evt{border:none;background:none;display:grid;grid-template-columns:5em 1fr 2.5em;align-items:center;border-radius:0;gap:4px;width:100%;padding:11px 12px 11px 13px;border-left:4px solid transparent;text-align:left;font-size:.92rem}
+.evt+.evt{border-top:1px solid var(--thin)}
+.evt[aria-current=true]{background:#e5f1ec;border-left-color:var(--teal);font-weight:700}
+.evt:hover{background:#f0f5f1}
+.evt b{text-align:right;font:600 .84rem var(--mono);color:var(--orange)}
+.evt b.zero{color:var(--soft)}
+.evtrack,.bar{display:flex;width:100%;height:9px;border-radius:3px;overflow:hidden;background:var(--muted)}
+.evtrack i,.bar i{display:block}
+.sidefoot{padding:10px 15px;border-top:1px solid var(--thin)}
+.card{padding:23px 26px}
+.card+.card{margin-top:18px}
+h2{font-size:1.34rem;line-height:1.3;letter-spacing:-.02em}
+h3{font-size:1.07rem}
+.pr{letter-spacing:-.02em}
+.casehead{border-bottom:1px solid var(--thin);padding-bottom:16px}
+.casehead h2{font-size:1.55rem}
+.commit a{white-space:nowrap}
+.subtitle{font-weight:600;color:var(--soft);font-size:.9rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:19px 0 15px}
+.metric{border-top:3px solid var(--teal);padding-top:7px}
+.metric.extra{border-color:var(--ochre)}
+.metric.left{border-color:#98acad}
+.metric b{font:600 2.28rem/1.15 var(--mono);display:block;letter-spacing:-.04em}
+.extra b,.em{color:var(--orange)}
+.metric b sup{font:400 .9rem system-ui;color:var(--soft);margin-left:6px;vertical-align:middle;letter-spacing:0}
+.metric span{font-size:.95rem;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:.84rem}
+.k0{background:var(--teal)}
+.k1{background:var(--ochre)}
+.k2{background:repeating-linear-gradient(135deg,#d3dcdb 0 3px,#e4e9e7 3px 6px)}
+#tiles{display:grid;gap:3px;margin:12px 0}
+.tile{height:17px;border:none;border-radius:2px;padding:0;transition:opacity .12s}
+.tile:hover,.tile[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+#inspect{border-radius:6px;background:var(--muted);padding:10px 14px;font-size:.9rem;overflow-wrap:anywhere;margin:12px 0}
+#inspect a,.commit a{font-family:var(--mono);white-space:nowrap}
+#point{margin-top:4px}
+.callout{padding:9px 0 2px;font-size:.92rem;line-height:1.7}
+.step{display:inline-block;margin-right:8px;color:var(--teal);font:600 .95rem var(--mono);vertical-align:2px}
+.rule{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 11px}
+.rule button{font-size:.88rem}
+#order{font-size:.92rem}
+#budgetLine{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:15px 0}
+#budgetLine output{font:600 1.08rem var(--mono);min-width:5em;text-align:right}
+#budget{width:100%}
+#counter{font-size:1rem;line-height:1.6;margin:.4em 0}
+#counter b{color:var(--teal)}
+#curve{width:100%;height:92px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line);gap:3px}
+#curve button{flex:1;padding:0;border:none;height:100%;border-radius:0;display:flex;align-items:flex-end;background:none}
+#curve button i{background:var(--gray);width:100%;border-radius:3px 3px 0 0;min-height:2px}
+#curve button.past i{background:var(--teal)}
+#curve button.now i{background:var(--ochre)}
+#curve button:hover i{background:var(--ink)}
+.axis{display:flex;justify-content:space-between;margin:5px 0;color:var(--soft);font-size:.8rem;font-family:var(--mono)}
+details{margin-top:10px}
+details summary{cursor:pointer;color:var(--teal);font-size:.94rem;font-weight:600}
+.table{max-height:355px;overflow:auto;margin:10px 0;scrollbar-width:thin}
+table{border-collapse:collapse;text-align:left;font-size:.86rem;width:100%;white-space:nowrap}
+td,th{border-bottom:1px solid var(--thin);padding:6px 11px 6px 1px}
+thead{position:sticky;top:0;z-index:1;background:var(--paper)}
+th{font-weight:600;color:var(--soft);font-size:.82rem}
+tr.active{background:#e4f1ea}
+tr.dim{color:#657981}
+td span.dot{border-radius:50%;display:inline-block;width:.68em;height:.68em;margin-right:6px}
+.right{text-align:right}
+#where,#csv{font-size:.88rem}
+#csv{color:var(--teal);font-weight:600}
+.footer{padding-block:20px 36px;max-width:78em;line-height:1.75}
+.no{padding:16px}
+.hint{margin-top:10px}
+@media(max-width:1060px){.wrap{padding-inline:22px}.grid{grid-template-columns:213px minmax(0,1fr);gap:14px}.card{padding:20px}.intro{gap:20px;grid-template-columns:1fr 1fr}.metrics{gap:15px}}
+@media(max-width:850px){
+  .intro{grid-template-columns:1fr;gap:15px;padding-block:19px}.grid{display:block}
+  .sidebar{position:static;margin-bottom:14px}.sidehead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px}
+  .sidehead h2{flex:auto}.sidehead input,.sidehead select{width:142px;margin:0;flex:auto}
+  #events{display:flex;flex-wrap:nowrap;scroll-snap-type:x proximity}
+  .evt{scroll-snap-align:start;min-width:127px;grid-template-columns:5.3em auto;border-left:0;border-bottom:3px solid transparent;padding:8px 10px}
+  .evt[aria-current=true]{border-bottom-color:var(--teal)}.evt+.evt{border-top:0;border-left:1px solid var(--thin)}
+  .evt .evtrack{grid-column:1 / -1;grid-row:2;height:6px}.sidefoot{display:none}
+}
+@media(max-width:560px){
+  :root{font-size:14px}.wrap{padding-inline:13px}.band .wrap{gap:10px;min-height:57px}
+  .brand{font-size:.73rem;gap:6px}.brand svg{width:22px}nav{gap:11px;font-size:.86rem}
+  nav button{padding:4px 8px}.filters{padding:12px;gap:8px}.filters select{font-size:.92rem;padding-inline:5px}
+  .ratio{min-width:82px;padding-left:10px}.ratio b{font-size:1.65rem}.ratio span{font-size:.78rem}
+  .card{padding:16px 14px}.metrics{gap:11px;margin-top:14px}.metric{line-height:1.3}
+  .metric b{font-size:1.83rem}.metric b sup{display:none}.metric span{font-size:.87rem}
+  .sidehead h2{display:none}.sidehead input,.sidehead select{width:100px}
+  .tile{height:16px}#tiles{gap:2px;grid-template-columns:repeat(16,1fr)!important}.rule button{flex:auto}
+  .row{gap:8px}h2{font-size:1.23rem}#inspect{padding:8px 10px}
+}
+@media print{.sidebar,nav,.rule,#csv,#where{display:none}.grid,.intro{display:block}.card{break-inside:avoid}.table{max-height:none}.card,.filters{margin:10px 0}.wrap{padding:0}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap row between">
+    <div class="brand">
+      <svg width="31" height="25" viewBox="0 0 31 25" aria-hidden="true">
+        <rect width="8" height="8" rx="1"/><rect x="11" y="0" width="8" height="8" rx="1"/>
+        <rect x="11" y="11" width="8" height="8" rx="1" fill="#fffefa"/><rect x="22" y="11" width="8" height="8" rx="1" fill="#e8a581"/>
+      </svg>RUST / ROLLUPS
+    </div>
+    <nav>
+      <a id="paper" href="https://github.com/wtnlwtnl/kernsight-repair/blob/research/rust-rollups/rollups/manuscript/main.pdf" target="_blank" rel="noopener" data-zh="论文 ↗" data-en="Paper ↗"></a>
+      <a href="https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups" target="_blank" rel="noopener" data-zh="数据 ↗" data-en="Data ↗"></a>
+      <button type="button" id="lang">English</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<noscript>请用启用了 JavaScript 的浏览器打开此文件。 Open this local file with JavaScript enabled.</noscript>
+<div class="intro">
+  <div>
+    <div class="eyebrow" data-zh="性能回归排查　 /　 2026.08.01 – 12.13" data-en="Performance triage　 /　 01 Aug – 13 Dec 2026"></div>
+    <h1 data-zh="找到第一个匹配后" data-en="Beyond the first match"></h1>
+    <p id="stand"></p>
+  </div>
+  <div class="filters">
+    <div style="min-width:0">
+      <label for="domain" data-zh="哪些变化计入告警" data-en="Which increases count?"></label>
+      <select id="domain"></select>
+      <p class="small" id="definition"></p>
+    </div>
+    <div class="ratio" aria-live="polite">
+      <b id="ratio"></b>
+      <span data-zh="有额外匹配的合并" data-en="Rollups with a gain"></span>
+    </div>
+  </div>
+</div>
+<div class="grid">
+  <aside class="sidebar">
+    <div class="sidehead">
+      <h2 class="row between"><span data-zh="选一次合并" data-en="Choose a rollup"></span><span id="nlist" class="small"></span></h2>
+      <select id="sort"></select>
+      <input id="search" type="search" autocomplete="off" maxlength="32" spellcheck="false">
+    </div>
+    <div id="events"></div>
+    <p class="sidefoot small" data-zh="条形按构成比例缩放，右侧为最佳单项以外的新增数。" data-en="Bars show proportions. The number is the gain beyond the best single member."></p>
+  </aside>
+  <div id="content">
+    <section class="card" aria-labelledby="heading">
+      <div class="row between casehead">
+        <div>
+          <h2 id="heading"></h2>
+          <p id="meta" class="small"></p>
+        </div>
+        <div class="commit small" id="refs"></div>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <div id="legend" class="small"></div>
+      <div id="tiles"></div>
+      <div id="inspect"></div>
+      <p class="callout" id="why"></p>
+    </section>
+    <section class="card" aria-labelledby="replay">
+      <div class="row between">
+        <h2 id="replay"><span class="step">01</span><span data-zh="模拟逐个排查" data-en="Replay a search"></span></h2>
+        <select id="order"></select>
+      </div>
+      <p id="pathExplain" class="small hint"></p>
+      <div class="rule" id="rules"></div>
+      <div id="budgetLine">
+        <label for="budget" data-zh="检查成员数" data-en="Probes"></label>
+        <input type="range" min="1" value="1" id="budget">
+        <output for="budget" id="budgetNumber"></output>
+      </div>
+      <div id="curve"></div>
+      <div class="axis"><span>1</span><span data-zh="累计匹配数　 /　 检查次序" data-en="Cumulative matches by probe"></span><span id="end"></span></div>
+      <p id="counter" aria-live="polite"></p>
+      <details id="memberPanel">
+        <summary data-zh="查看每一步的 PR、改动量和新增匹配" data-en="Inspect each PR, churn and newly matched configurations"></summary>
+        <div class="table" id="members"></div>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="check">
+      <div class="row between">
+        <h2 id="check"><span class="step">02</span><span data-zh="逐配置核对" data-en="Inspect configurations"></span></h2>
+        <div class="row">
+          <select id="where"></select>
+          <button id="csv" type="button" data-zh="导出 CSV ↓" data-en="Save CSV ↓"></button>
+        </div>
+      </div>
+      <div class="table" id="table"></div>
+      <p class="small" id="note"></p>
+    </section>
+  </div>
+</div>
+<footer class="footer small" id="caveats"></footer>
+</main>
+<script id="bundle" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const {data, checks} = JSON.parse(document.getElementById("bundle").textContent);
+const $ = id => document.getElementById(id);
+let lang = /(?:^|[?&])lang=en(?:&|$)/.test(location.search) ? "en" : "zh";
+const t = (zh,en) => lang==="zh" ? zh : en;
+const escape = v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (a,b) => (100*a/b).toFixed(1)+"%";
+const diff = (a,b) => (b >= a ? "+" : "") + (100*(b-a)/a).toFixed(3)+"%";
+const link = (target, label) => `<a href="https://github.com/rust-lang/rust/${target}" target="_blank" rel="noopener">${escape(label)} ↗</a>`;
+const pr = id => link("pull/"+id, "#"+id);
+const sha = s => link("commit/"+s,s.slice(0,8));
+const options = (id, values, name) => {
+  const node = $(id), prev = node.value;
+  node.replaceChildren(...values.map(([k,v])=>new Option(v,k)));
+  if (values.some(([k])=>k===prev)) node.value=prev;
+  node.setAttribute("aria-label",name);
+};
+const floor = {exact:0,bp10:10,bp20:20,bp50:50,primary:0,cycles:0};
+const on = (v,p,d) => !!v[1] && v[0] > p &&
+  BigInt(v[0]-p)*10000n >= BigInt(p)*BigInt(floor[d]) && (d!=="cycles" || !!v[3]);
+function panel(raw,d) {
+  const counts = raw.members.map(()=>0);
+  const cells = [];
+  for (const cell of raw.cells) {
+    if ((d==="primary" && cell.category!=="primary") || !on(cell.v[0],cell.p,d)) continue;
+    const hit = [];
+    raw.members.forEach((m,i)=>{
+      if (on(cell.v[i+1],cell.p,d)) { hit.push(i); counts[i]++; }
+    });
+    cells.push({...cell,hit});
+  }
+  const best = Math.max(...counts), idx = counts.indexOf(best);
+  for (const cell of cells) cell.group = cell.hit.includes(idx) ? 0 : cell.hit.length ? 1 : 2;
+  const u = cells.filter(c=>c.hit.length).length;
+  cells.sort((x,y)=>x.group-y.group || x.id-y.id);
+  return {...raw,cells,counts,d:cells.length,best,idx,u,gain:u-best};
+}
+function ordered(e,order) {
+  const m=e.members;
+  const seq=m.map((_,i)=>i);
+  if(order!=="roster") seq.sort((i,j)=>
+    (order==="path" ? m[i].tier-m[j].tier : 0) || m[j].churn-m[i].churn || i-j);
+  const found = new Set();
+  return seq.map(i=>{
+    const start=found.size;
+    for (const c of e.cells) if(c.hit.includes(i))found.add(c.id);
+    return {i,total:found.size,plus:found.size-start};
+  });
+}
+function stopAt(e,records,rule) {
+  if (rule==="all") return records.length;
+  let first = null;
+  for (const [k,r] of records.entries()) {
+    if (!r.total) continue;
+    if (first===null) first=k;
+    if (r.total===e.d || rule==="first" || (rule==="one_more" && k>first) ||
+        (rule==="tier" && (!records[k+1] || e.members[r.i].tier!==e.members[records[k+1].i].tier))) return k+1;
+  }
+  return records.length;
+}
+let scope=[], e=null, sequence=[], activeRule="first", cursor=null;
+let selected=Number(location.hash.slice(1)) || 165760;
+const groups = () => [
+  t("最佳单项","Best single"),
+  t("其他成员新增","Additional"),
+  t("无成员匹配","Unmatched")
+];
+const tierName = () => [t("编译器","Compiler"),t("标准库","Library"),t("其他","Other")];
+const orderExplanation = () => ({
+  path:t("优先检查修改编译器 Rust 源码的成员，再查库源码，其余排在最后。同组按增删行数降序，平手时按名单顺序。",
+         "Check compiler Rust files first, then library Rust files, then other changes. Break ties by lines changed and roster order."),
+  churn:t("按增删行数从多到少，平手时按名单顺序。","Sort by additions plus deletions, breaking ties by roster order."),
+  roster:t("平台列出的成员顺序。","Follow the order in Rust’s published roster.")
+});
+function labels(){
+  document.documentElement.lang=t("zh-Hans","en");
+  document.title=t("找到第一个匹配后","Beyond the first match")+" · Rust rollups";
+  for (const el of document.querySelectorAll("[data-zh]")) el.textContent=el.dataset[lang];
+  $("lang").textContent=t("English","中文");
+  const {all,flag,complete}=checks;
+  $("stand").textContent=t(
+    `Rust 的 ${all} 次合并中，${flag} 次出现指令数上升告警。这里可以逐一检查有完整成员测量的 ${complete} 次，看看多查一个成员能否匹配更多告警。`,
+    `Of ${all} Rust rollups, ${flag} had flagged instruction increases. Explore the ${complete} with complete measurements. What else can a second probe reveal?`);
+  options("domain",[
+    ["exact",t("平台指令告警","Service instruction flag")],
+    ["bp10",t("告警且至少 +0.1%","Flag and ≥ +0.1%")],
+    ["bp20",t("告警且至少 +0.2%","Flag and ≥ +0.2%")],
+    ["bp50",t("告警且至少 +0.5%","Flag and ≥ +0.5%")],
+    ["primary",t("仅主要基准","Primary benchmarks only")],
+    ["cycles",t("指令与周期同时告警","Instructions and cycles")],
+  ],t("信号定义","Signal definition"));
+  options("order",[
+    ["path",t("按源码路径","Path priority")],
+    ["roster",t("按成员名单","Roster order")],
+    ["churn",t("按改动行数","Lines changed")]
+  ],t("检查顺序","Probe order"));
+  options("sort",[
+    ["gain",t("按新增数排序","Largest gain")],
+    ["date",t("按合并时间排序","Latest first")],
+    ["size",t("按成员数排序","Largest roster")]
+  ],t("合并排序","Rollup order"));
+  $("search").placeholder=t("查找合并或成员编号","Find rollup or PR");
+  $("search").setAttribute("aria-label",$("search").placeholder);
+  $("caveats").textContent=t(
+    "读图须知　每个格子代表一项 x86-64 配置，包含基准、模式、场景、目标、后端和前端线程数。每次检查把一个成员单独加到共同父版本上。相同方向的告警提供排查线索，不能单独证明因果关系、独立故障数或修复效果。阈值变化只在完整样本内重算。页面无需联网，点击带箭头的链接会访问 GitHub。",
+    "Each tile is one x86-64 configuration defined by benchmark, profile, scenario, target, backend and frontend threads. Each probe adds one member to the same parent. A match is evidence for triage. It cannot establish causality, a defect count or a successful fix. Sensitivity analyses use the complete panels only. The file runs offline. Arrow links open GitHub."
+  );
+}
+function adaptDefinition(d){
+  $("definition").textContent=d==="cycles"
+   ? t("同一配置在合并和单项上均须通过两种计数器的筛选。","Both counters must flag both the rollup and the individual member.")
+   : d==="primary"
+   ? t("只保留性能平台标记为 primary 的基准。","Restrict service flags to primary benchmarks.")
+   : t("合并和成员均须满足所选条件。分母只计仍有告警的合并。","Apply to rollup and member. Include only rollups with a remaining flag.");
+}
+function scopeChanged(){
+  const d=$("domain").value;
+  scope=data.map(q=>panel(q,d)).filter(q=>q.d>0);
+  const hits=scope.filter(q=>q.gain>0).length;
+  $("ratio").textContent=hits+" / "+scope.length;
+  adaptDefinition(d);
+  if (!scope.some(q=>q.id===selected)) {
+    selected=scope.slice().sort((a,b)=>b.gain-a.gain || b.d-a.d)[0].id;
+  }
+  $("search").value="";
+  drawList(true);
+  selectPanel();
+}
+function drawList(reveal=false){
+  const pick=$("sort").value;
+  const q=$("search").value.toLowerCase().replace(/[#\s]/g,"");
+  const list=scope.filter(r=>[r.id,...r.members.map(m=>m.id)].some(n=>String(n).includes(q)));
+  const compare={gain:(a,b)=>b.gain-a.gain,date:(a,b)=>b.merged.localeCompare(a.merged),size:(a,b)=>b.members.length-a.members.length};
+  list.sort((a,b)=>compare[pick](a,b)||b.d-a.d||a.id-b.id);
+  $("nlist").textContent=list.length+" / "+scope.length;
+  $("events").innerHTML=list.map(r=>`<button type="button" class="evt" data-id="${r.id}" aria-current="${selected===r.id}">
+    <span class="pr">#${r.id}</span><span class="evtrack" aria-hidden="true">${
+      [r.best,r.gain,r.d-r.u].map((x,i)=>`<i style="width:${100*x/r.d}%" class="k${i}"></i>`).join("")
+    }</span><b class="${r.gain?"":"zero"}">+${r.gain}</b></button>`).join("")
+    || `<p class="small no">${t("当前条件下没有找到合并。","No rollup in this view.")}</p>`;
+  if(reveal) {
+    const el=$("events").querySelector("[aria-current=true]");
+    if(el){
+      $("events").scrollTop=el.offsetTop-$("events").offsetTop-60;
+      $("events").scrollLeft=el.offsetLeft-$("events").offsetLeft-12;
+    }
+  }
+}
+function selectPanel(keep=false){
+  e=scope.find(q=>q.id===selected);
+  const {id,merged,members,cells,best,u,d,gain,idx}=e;
+  $("heading").innerHTML=`<span class="pr">#${id}</span>`;
+  $("meta").textContent=t(`${merged}　·　${members.length} 个成员　·　${d} 个告警配置`,
+    `${merged}　·　${members.length} members　·　${d} flagged configurations`);
+  $("refs").innerHTML=link(`pull/${id}#issuecomment-${e.comment}`,t("平台原文","Service report"))+
+    `<br>${sha(e.base)} → ${sha(e.sha)}`;
+  $("metrics").innerHTML=[best,gain,d-u].map((x,i)=>
+    `<div class="metric ${["","extra","left"][i]}"><b>${x}<sup>${pct(x,d)}</sup></b><span>${groups()[i]}</span></div>`).join("");
+  const ties=e.counts.filter(x=>x===best).length;
+  const bestPr=pr(members[idx].id);
+  $("legend").textContent=t("每格代表一个告警配置。点格子可查看基准和成员。","One tile per flagged configuration. Select a tile for benchmark and PRs.");
+  $("tiles").style.gridTemplateColumns=`repeat(${Math.min(32,Math.max(12,Math.ceil(d/5)))},1fr)`;
+  $("tiles").innerHTML=cells.map((c,i)=>
+    `<button type="button" class="tile k${c.group}" data-id="${c.id}" title="${escape(c.benchmark)} · ${escape(c.profile)} · ${escape(c.scenario)}"
+      aria-label="${t("配置","Configuration")} ${c.id}, ${groups()[c.group]}, ${escape(c.benchmark)}" aria-current="false" tabindex="${i? -1:0}"></button>`).join("");
+  if (!keep || !cells.some(c=>c.id===cursor)) cursor=(cells.find(c=>c.group===1)||cells[0]).id;
+  inspect(cursor);
+  const note = ties>1 ? t(`有 ${ties} 个并列首位，展示名单中最早的一个。`,` ${ties} tied for first. We display the earliest in the roster.`) : "";
+  $("why").innerHTML=best
+    ? t(`看完全部成员后才知道，${bestPr} 单独能匹配 ${best} 项。${note}继续检查其他成员，最多还能找到 <strong class="em">${gain}</strong> 项。`,
+        `With hindsight, ${bestPr} alone matched ${best} configurations.${note} The remaining members jointly add <strong class="em">${gain}</strong>.`)
+    : t("逐一检查所有成员，也没有成员单独重现这些告警。","No tested member reproduced any of these flags alone.");
+  options("where",[
+    ["all",t("全部配置","All configurations")],...groups().map((g,i)=>[String(i),g]),
+    ["missing",t("此时仍可新增","Still discoverable")]
+  ],t("选择配置分组","Configuration group"));
+  if (!keep) $("where").value="all";
+  $("note").textContent=t("窄屏可横向滑动。变化量按合并版本相对共同父版本计算。CSV 包含当前筛选的配置及每个成员的原始计数。",
+    "Scroll horizontally on narrow screens. Changes compare the merged version to the shared parent. CSV includes raw counts for the filtered configurations and all members.");
+  $("budget").max=members.length;
+  $("end").textContent=members.length;
+  if (!keep && !activeRule) activeRule="first";
+  redraw();
+}
+function inspect(id){
+  const c=e.cells.find(x=>x.id===id);
+  cursor=id;
+  for(const btn of $("tiles").children){
+    const on=+btn.dataset.id===id;
+    btn.setAttribute("aria-current",on?"true":"false");
+    btn.tabIndex=on?0:-1;
+  }
+  const desc=`<b>${escape(c.benchmark)}</b> · ${escape(c.profile)} · ${escape(c.scenario)} · ${c.frontend_threads}T`;
+  const names=c.hit.map(i=>pr(e.members[i].id)).join("　")||t("无","None");
+  const cy=c.z===null?" —":diff(c.z,c.v[0][2]);
+  $("inspect").innerHTML=`<div class="row between"><span>${desc}</span><span class="small">${groups()[c.group]} · ID ${id}</span></div>
+    <div id="point">${t("指令","Instructions")} ${diff(c.p,c.v[0][0])}　${t("周期","Cycles")} ${cy}　·　${t("匹配","Matches")}　${names}</div>`;
+}
+function redraw(){
+  const order=$("order").value;
+  if (activeRule==="tier" && order!=="path") activeRule="first";
+  sequence=ordered(e,order);
+  $("pathExplain").textContent=orderExplanation()[order];
+  const labels=[
+    ["first",t("首次匹配即停","First match")],
+    ["one_more",t("再查一个","One more")],
+    ...(order==="path"?[["tier",t("查完当前组","Finish tier")]]:[]),
+    ["all",t("全部检查","Inspect all")]
+  ];
+  $("rules").innerHTML=labels.map(([rule,label])=>
+    `<button type="button" data-rule="${rule}" aria-pressed="${rule===activeRule}">${label}</button>`).join("");
+  if (activeRule) $("budget").value=stopAt(e,sequence,activeRule);
+  budgetChanged();
+}
+function budgetChanged(){
+  const k=+$("budget").value, m=e.members, r=sequence[k-1];
+  $("budgetNumber").value=`${k} / ${m.length}`;
+  for(const el of $("rules").children) el.setAttribute("aria-pressed",el.dataset.rule===activeRule?"true":"false");
+  $("curve").innerHTML=sequence.map((step,i)=>{
+    const title=`#${m[step.i].id} · ${step.total} / ${e.d} · +${step.plus}`;
+    return `<button type="button" data-pos="${i+1}" class="${i+1===k?"now":i+1<k?"past":""}" aria-label="${i+1}. ${title}" title="${title}"><i style="height:${100*step.total/e.d}%"></i></button>`;
+  }).join("");
+  $("counter").innerHTML=t(
+    `已找到 <b>${r.total} / ${e.d}</b> 个匹配。剩余成员最多能再匹配 <strong class="em">${e.u-r.total}</strong> 个。即使全查，仍有 ${e.d-e.u} 个无法匹配。`,
+    `Matched <b>${r.total} of ${e.d}</b>. Up to <strong class="em">${e.u-r.total}</strong> more can be found. Even testing all members leaves ${e.d-e.u} unmatched.`);
+  $("members").innerHTML=grid(
+    ["#", t("成员","Member"),t("源码组","Tier"),t("增删行","Churn"),t("单项","Alone"),t("新增","New"),t("累计","Total"),t("版本","Version")],
+    sequence.map(({i,total,plus},pos)=>
+      `<tr class="${pos+1===k?"active":pos+1>k?"dim":""}">
+       <td>${pos+1}</td><td>${pr(m[i].id)}</td><td>${tierName()[m[i].tier]}</td><td>${m[i].churn}</td>
+       <td>${e.counts[i]}</td><td>+${plus}</td><td>${total}</td><td>${sha(m[i].sha)}</td></tr>`));
+  rowsChanged();
+}
+function grid(header,rows){
+  return `<table><thead><tr>${header.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+function filtered(){
+  const chosen=new Set(sequence.slice(0,+$("budget").value).map(q=>q.i));
+  const mode=$("where").value;
+  return e.cells.filter(c=>mode==="all" || mode===String(c.group) ||
+    (mode==="missing" && c.hit.length && !c.hit.some(i=>chosen.has(i))));
+}
+function rowsChanged(){
+  const cells=filtered();
+  $("csv").disabled=!cells.length;
+  $("table").innerHTML=cells.length?grid(
+    ["ID",t("基准","Benchmark"),t("模式","Profile"),t("场景","Scenario"),t("线程","Threads"),t("指令","Instructions"),t("周期","Cycles"),t("匹配成员","Matches")],
+    cells.map(c=>`<tr><td><span class="dot k${c.group}"></span> ${c.id}</td>
+      <td>${escape(c.benchmark)}</td><td>${escape(c.profile)}</td><td>${escape(c.scenario)}</td><td>${c.frontend_threads}</td>
+      <td>${diff(c.p,c.v[0][0])}</td><td>${c.z===null?"—":diff(c.z,c.v[0][2])}</td>
+      <td>${c.hit.map(i=>pr(e.members[i].id)).join("　")||"—"}</td></tr>`)):
+    `<p class="small no">${t("这一组没有配置。","No configurations in this group.")}</p>`;
+}
+function saveCsv(){
+  const rows=[["rollup","domain","position","through_probe","group","cell","benchmark","profile","scenario","target","backend","frontend_threads","category",
+    "parent_sha","variant","variant_sha","instructions_parent","instructions","instructions_relevant","cycles_parent","cycles","cycles_positive_flag","match"]];
+  const d=$("domain").value;
+  for (const c of filtered()) {
+    c.v.forEach(([v,relevant,cy,flag],i)=>{
+      const varInfo=i?e.members[i-1]:e;
+      rows.push([e.id,d,i===0?0:1+sequence.findIndex(step=>step.i===i-1),+$("budget").value,
+        ["best","additional","unmatched"][c.group],c.id,c.benchmark,c.profile,c.scenario,c.target,c.backend,c.frontend_threads,c.category,
+        e.base,varInfo.id,varInfo.sha,c.p,v,relevant,c.z,cy,flag,i?Number(c.hit.includes(i-1)):1]);
+    });
+  }
+  const field=x=>{
+    const s=String(x??"");
+    const text=typeof x==="string" && /^[=\-+@\t\r]/.test(s)?"'"+s:s;
+    return '"'+text.replaceAll('"','""')+'"';
+  };
+  const text=rows.map(row=>row.map(field).join(",")).join("\r\n")+"\r\n";
+  const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.download=`rust-${e.id}-${d}-${$("where").value}.csv`;
+  a.href=url;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("lang").onclick=()=>{
+  lang=t("en","zh");
+  labels();drawList(true);selectPanel(true);
+  const d=$("domain").value;
+  adaptDefinition(d);
+};
+$("domain").onchange=scopeChanged;
+$("order").onchange=redraw;
+$("sort").onchange=()=>drawList(true);
+$("search").oninput=()=>drawList();
+$("budget").oninput=()=>{activeRule=null;budgetChanged()};
+$("where").onchange=rowsChanged;
+$("csv").onclick=saveCsv;
+$("events").onclick=evt=>{
+  const btn=evt.target.closest("button");
+  if(!btn)return;
+  selected=+btn.dataset.id;
+  for(const el of $("events").children) el.setAttribute("aria-current",el===btn?"true":"false");
+  if (!activeRule)activeRule="first";
+  selectPanel();
+};
+$("tiles").onclick=evt=>{if(evt.target.dataset.id)inspect(+evt.target.dataset.id)};
+$("tiles").onkeydown=evt=>{
+  const width=getComputedStyle($("tiles")).gridTemplateColumns.split(" ").length;
+  const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width};
+  if (!(evt.key in offsets)) return;
+  evt.preventDefault();
+  const pos=e.cells.findIndex(c=>c.id===cursor)+offsets[evt.key],cell=e.cells[pos];
+  if(cell){inspect(cell.id);$("tiles").children[pos].focus()}
+};
+$("rules").onclick=evt=>{
+  const rule=evt.target.dataset.rule;
+  if(rule){
+    activeRule=rule;
+    $("budget").value=stopAt(e,sequence,rule);
+    budgetChanged();
+  }
+};
+$("curve").onclick=evt=>{
+  const btn=evt.target.closest("button");
+  if(btn){
+    activeRule=null;
+    $("budget").value=+btn.dataset.pos;
+    budgetChanged();
+    $("curve").children[+btn.dataset.pos-1].focus();
+  }
+};
+labels();
+scopeChanged();
+</script>
+</body>
+</html>
