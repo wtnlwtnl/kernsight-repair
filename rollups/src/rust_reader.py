@@ -152,9 +152,6 @@ def report(whole, headers, load, goal, trust, budget, witnesses=False):
 def live(pr, goal="gain", trust="verified", budget=4, witnesses=False):
     import urllib.request
 
-    from github_events import TITLE
-    from perf import METRIC
-
     seen = []
 
     def retrieve(url, payload=None):
@@ -173,6 +170,14 @@ def live(pr, goal="gain", trust="verified", budget=4, witnesses=False):
             )
         )
         return result
+
+    return {**read_rollup(pr, retrieve, goal, trust, budget, witnesses), "requests": seen}
+
+
+def read_rollup(pr, retrieve, goal="gain", trust="verified", budget=4, witnesses=False):
+    """Apply the public reader to an online or recorded transport."""
+    from github_events import TITLE
+    from perf import METRIC
 
     def github(endpoint):
         return json.loads(retrieve("https://api.github.com/repos/rust-lang/rust/" + endpoint))
@@ -216,7 +221,6 @@ def live(pr, goal="gain", trust="verified", budget=4, witnesses=False):
         base=parent,
         merge=end,
         headers=listing,
-        requests=seen,
         assumptions="Recorded instruction flags, comparable parent values and the selected bounds on unopened rows. Unopened measurements were not verified.",
         **response,
     )

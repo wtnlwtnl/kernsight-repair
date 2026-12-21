@@ -1,0 +1,97 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import msgpack
+
+from field_reader import details
+from records import DIMS, X86
+
+P, W, A, B = ("".join([c] * 40) for c in "abcd")
+
+
+class Example:
+    offline = False
+
+    def __init__(self, root, mode):
+        self.root = root
+        self.mode = mode
+        self.calls = []
+
+    def request(self, path, github=None, params=None, perf=None):
+        self.calls.append(github or perf["end"])
+        if github:
+            if "/pulls/" in github:
+                reply = dict(
+                    number=99,
+                    merged=True,
+                    title="Rollup of 2 pull requests",
+                    merge_commit_sha=W,
+                    body=" - #1\n - #2",
+                    comments=1,
+                )
+            elif "/commits/" in github:
+                reply = dict(sha=W, parents=[dict(sha=P)])
+            else:
+                text = f"Perf builds for each rolled up PR\n*parent commit*: [p](https://github.com/rust-lang/rust/commit/{P})\n| #1 |code|\x60{A}\x60|\n| #2 |code|\x60{B}\x60|"
+                reply = [
+                    dict(
+                        body=text if self.mode != "pending" else "",
+                        user=dict(login="rust-timer"),
+                        id=14,
+                        created_at="2026-12-21",
+                    )
+                ]
+            raw = json.dumps(reply).encode()
+        else:
+            v = perf["end"]
+            if self.mode == "missing" and v == B or self.mode == "blocked" and v == A:
+                raise OSError("unpublished")
+            row = dict(zip(DIMS, ["bench", "opt", "full", X86, "llvm", "1"], strict=True))
+            row["comparison"] = dict(statistics=[100, 120], is_relevant=self.mode != "unflagged")
+            doc = dict(
+                a=dict(commit=P),
+                b=dict(commit=v, pr={W: 99, A: 1, B: 2}[v], type="master" if v == W else "try"),
+                is_contiguous=True,
+                compile_benchmark_metadata=[dict(name="bench", category="primary")],
+                compile_comparisons=[row],
+            )
+            if self.mode == "blocked":
+                doc["compile_comparisons"].append(dict(row, profile="debug"))
+            raw = msgpack.packb(doc)
+        return raw, dict(fetched="2026-12-22T00:06:32Z", sha256=hashlib.sha256(raw).hexdigest())
+
+
+class FieldTests(unittest.TestCase):
+    def probe(self, mode):
+        with tempfile.TemporaryDirectory() as d:
+            reader = Example(Path(d), mode)
+            reply = details(reader, 99, 2)
+            return reader, reply
+
+    def test_fixed_before_validation(self):
+        client, r = self.probe("complete")
+        self.assertEqual(r["status"], "decided")
+        self.assertFalse(r["read"]["advice"]["additional_exists"])
+        self.assertEqual(r["read"]["visited"], [])
+        self.assertEqual(client.calls[3:], [W, A, B])
+        self.assertEqual([c["phase"] for c in r["requests"]], ["decision"] * 4 + ["audit"] * 2)
+
+    def test_unobserved_in_audit(self):
+        _, r = self.probe("missing")
+        self.assertEqual(r["status"], "decided")
+        self.assertEqual(len(r["audit"][1]["unknown"]), 1)
+        self.assertNotIn("unpublished", json.dumps(r))
+
+    def test_failures_are_visible(self):
+        for mode, status in (
+            ("pending", "no_table"),
+            ("blocked", "blocked"),
+            ("unflagged", "no_increase"),
+        ):
+            with self.subTest(mode=mode):
+                _, r = self.probe(mode)
+                self.assertEqual(r["status"], status)
+                self.assertTrue(all(c["phase"] == "decision" for c in r["requests"]))
