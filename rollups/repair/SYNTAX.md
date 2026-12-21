@@ -1,0 +1,35 @@
+# Targeted parser differential checks
+
+21 December 2026 UTC. When adding this check, the unmodified build is
+being profiled and a second compiler has finished building. We know the
+patches and the motivation for the span change. The generated files
+below have not been run. We want a check that calls the cached branches
+and stresses error recovery. The 856 UI files were selected by the
+presence of a separator alone, and could miss a changed parse. No
+performance target changes.
+
+* Generate a Cartesian product over six positions (expression, type,
+  import, pattern, bound, macro argument parsed as a path), three
+  prefixes, one to four consecutive colons and twelve continuations
+  including empty input, import couplers, generics and punctuation.
+  Use printed unexpanded syntax trees, a separate edition-2021 compiler
+  invocation per string, including both valid and invalid strings. In
+  the macro-token position do not infer expansion from a printed tree.
+* For a separate expansion check, a macro emits `a::b::c`. Vary each of
+  the five tokens between a macro-body literal and an invocation token.
+  Also vary the order of the invocation tokens, keeping the expansion
+  in path order. Check a correct use and an intentional type mismatch
+  for each. Inspect status, diagnostics and primary error positions in
+  metadata-only compilation. A position change for the removed version
+  would show that this suite can detect a loss of behavior. Keep the
+  duplicate expansions arising from different macro patterns.
+* Schedule the six original versions. Compare to the unmodified rollup.
+  Check compiler digests against the measured versions. Count process
+  failures and internal errors independently of equality. Compare the
+  stdout and stderr byte digests, preserving differences. Report parse
+  success and error counts separately, without adding this generated
+  set to the number of real inputs. Keep this separate from tests of
+  the later dead-code optimization, which does not edit the parser.
+
+This is a finite regression check of a few localized edits, with no
+claim to cover all grammar rules or macro hygiene.
