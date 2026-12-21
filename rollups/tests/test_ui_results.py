@@ -1,0 +1,49 @@
+import json
+import unittest
+
+from ui_results import EXCLUDED, HERE, PREFIX, batches, command, evaluate, read, stream
+
+
+def example():
+    records = [dict(type="suite", event="started", test_count=3)]
+    for note, op in (("a.rs", "ok"), ("b.rs#one", "failed"), ("b.rs#two", "ignored")):
+        records.append(dict(type="test", event="started", name=PREFIX + note))
+        records.append(dict(type="test", event=op, name=PREFIX + note, stdout="scratch path"))
+    records.append(dict(type="suite", event="failed", passed=1, failed=1, ignored=1, exec_time=42.0))
+    return stream("\n".join(json.dumps(x) for x in records))
+
+
+class DriverTests(unittest.TestCase):
+    def test_revision_and_suppression(self):
+        records = example()
+        self.assertEqual(
+            evaluate(["a.rs", "b.rs"], records, 1),
+            {"a.rs": "ok", "b.rs#one": "failed", "b.rs#two": "ignored"},
+        )
+        self.assertNotIn("scratch path", str(records))
+        self.assertNotIn("exec_time", str(records))
+        self.assertEqual(len(records[4]["output_sha256"]), 64)
+
+    def test_incomplete_or_inconsistent(self):
+        data = example()
+        for missing in range(len(data)):
+            with self.assertRaises(ValueError):
+                evaluate(["a.rs", "b.rs"], data[:missing] + data[missing + 1 :], 1)
+        with self.assertRaises(ValueError):
+            evaluate(["a.rs"], data, 1)
+        with self.assertRaises(ValueError):
+            evaluate(["a.rs", "b.rs"], data, 0)
+        with self.assertRaises(ValueError):
+            evaluate(["a.rs", "b.rs"], data[:-1] + [dict(data[-1], ignored=0)], 1)
+
+    def test_fixed_menu(self):
+        spec = read(HERE)
+        names = [name for _, batch in batches(spec["files"]) for name in batch]
+        self.assertEqual(len(names), 2110)
+        self.assertEqual(sorted(set(names)), spec["files"])
+        self.assertNotIn(EXCLUDED, names)
+        self.assertFalse(any("/auxiliary/" in n for n in names))
+        options = command(spec)
+        self.assertIn("--run=never", options)
+        self.assertIn("--exact", options)
+        self.assertNotIn("--bless", options)

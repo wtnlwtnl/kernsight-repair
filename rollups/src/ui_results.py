@@ -1,0 +1,209 @@
+"""Verify and pair Rust compiletest event streams stripped of timings and machine paths."""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+from records import ROOT, check
+from score import write
+
+BASE = ROOT / "repair/ui"
+HERE = BASE / "inputs.json"
+LABELS = ("whole", "joint")
+DIRECTORIES = ("lint/dead-code", "parser", "imports", "resolve", "macros")
+FILES = (
+    "attributes/show_spans_macros.rs",
+    "proc-macro/mixed-site-span.rs",
+    "feature-gates/feature-gate-move-trait.rs",
+)
+EXCLUDED = "parser/survive-peano-lesson-queue.rs"
+BATCH = 60
+STATES = ("ok", "failed", "ignored")
+PREFIX = "[ui] tests/ui/"
+
+
+def read(path):
+    data = path.read_bytes()
+    return json.loads(gzip.decompress(data) if path.suffix == ".gz" else data)
+
+
+def batches(files):
+    for group in ("focused", *DIRECTORIES):
+        names = [
+            x for x in files if (x in FILES if group == "focused" else x.startswith(group + "/"))
+        ]
+        for i in range(0, len(names), BATCH):
+            yield group.replace("/", "-") + "-" + str(i // BATCH), names[i : i + BATCH]
+
+
+def stream(source):
+    """Parse the official JSON messages. Store failure hashes, never the host's raw diagnostics."""
+    rows = []
+    for s in source.splitlines():
+        item = json.loads(s)
+        name = item.get("name")
+        if item["type"] == "test":
+            check(name.startswith(PREFIX), "unexpected test path")
+            rec = dict(name=name[len(PREFIX) :], event=item["event"])
+            if item["event"] == "failed":
+                raw = str((item.get("stdout"), item.get("message")))
+                rec["output_sha256"] = hashlib.sha256(raw.encode()).hexdigest()
+        else:
+            check(item["type"] == "suite", "unexpected event")
+            rec = {
+                k: v
+                for k, v in item.items()
+                if k in {"event", "test_count", "passed", "failed", "ignored", "filtered_out"}
+            }
+        rows.append(rec)
+    return rows
+
+
+def evaluate(files, events, code):
+    start, end = events[0], events[-1]
+    check(start["event"] == "started" and end["event"] in ("ok", "failed"), "missing endpoints")
+    started = set()
+    result = {}
+    for row in events[1:-1]:
+        k, op = row["name"], row["event"]
+        if op == "started":
+            check(k not in started and k not in result, "duplicate test")
+            started.add(k)
+        elif op == "timeout":
+            check(k in started, "timeout on inactive test")
+        else:
+            check(k in started and op in STATES, "unpaired status")
+            started.remove(k)
+            result[k] = op
+    check(not started and len(result) == start["test_count"], "unfinished test")
+    check({k.split("#", 1)[0] for k in result} == set(files), "source roster")
+    counts = Counter(result.values())
+    for key in STATES:
+        check(counts[key] == end["passed" if key == "ok" else key], "status count")
+    good = not counts["failed"]
+    check(good == (code == 0) == (end["event"] == "ok"), "suite returned wrong status")
+    return result
+
+
+def command(spec):
+    TARGET = "x86_64-unknown-linux-gnu"
+    args = [
+        "--compile-lib-path={sysroot}/lib",
+        "--run-lib-path={sysroot}/lib/rustlib/" + TARGET + "/lib",
+        "--rustc-path={sysroot}/bin/rustc",
+        "--rustdoc-path={sysroot}/bin/rustdoc",
+        "--python=/usr/bin/python3",
+        "--src-root={source}",
+        "--src-test-suite-root={source}/tests/ui",
+        "--build-root={work}",
+        "--build-test-suite-root={work}/test/ui",
+        "--sysroot-base={sysroot}",
+        "--stage=1",
+        "--stage-id=stage1-" + TARGET,
+        "--mode=ui",
+        "--suite=ui",
+        "--cc=cc",
+        "--cxx=c++",
+        "--cflags=",
+        "--cxxflags=",
+        "--ar=ar",
+        "--llvm-components=" + spec["components"],
+        "--llvm-version=" + spec["llvm"],
+        "--llvm-filecheck={llvm}/FileCheck",
+        "--llvm-bin-dir={llvm}",
+        "--channel=nightly",
+        "--nightly-branch=main",
+        "--git-merge-commit-email=unused",
+        "--minicore-path={source}/tests/auxiliary/minicore.rs",
+        "--jobs=1",
+        "--host=" + TARGET,
+        "--target=" + TARGET,
+        "--cargo-path={stage0}/cargo",
+        "--stage0-rustc-path={stage0}/rustc",
+        "--run=never",
+        "--force-rerun",
+        "--exact",
+    ]
+    for side in ("host", "target"):
+        args += [
+            "--" + side + "-rustcflags=" + flag
+            for flag in ("-Crpath", "-Cdebuginfo=0", "-Lnative={root}/native")
+        ]
+    return args
+
+
+def pair(folder, builds):
+    source = read(HERE)
+    menu = list(batches(source["files"]))
+    check(sorted(x for _, names in menu for x in names) == sorted(source["files"]), "menu")
+    expected = {f"{label}-{k}.json.gz" for label in LABELS for k, _ in menu}
+    check({p.name for p in folder.glob("*.json.gz")} == expected, "incomplete case set")
+    seen = {}
+    tools = set()
+    for label in LABELS:
+        build = read(builds / f"{label}.json")
+        check(build["label"] == label, "compiler label")
+        complete = {}
+        for k, files in menu:
+            item = read(folder / f"{label}-{k}.json.gz")
+            check(item["batch"] == k and item["label"] == label, "foreign run")
+            check(
+                item["pack"] == build["pack"] and item["binaries"] == build["binaries"],
+                "binary drift",
+            )
+            check(item["inputs"] == hashlib.sha256(HERE.read_bytes()).hexdigest(), "input drift")
+            check(item["options"] == command(source), "changed UI invocation")
+            tools.add((item["harness"], item["helper"], tuple(item["options"])))
+            data = evaluate(files, item["events"], item["status"])
+            check(not (set(complete) & set(data)), "duplicated name")
+            complete.update(data)
+        seen[label] = complete
+    check(len(tools) == 1, "different tools or options")
+    check(seen["whole"].keys() == seen["joint"].keys(), "unmatched revisions")
+    for k, v in sorted(seen["whole"].items()):
+        name, _, rev = k.partition("#")
+        group = next((g for g in DIRECTORIES if name.startswith(g + "/")), "focused")
+        other = seen["joint"][k]
+        yield dict(
+            group=group,
+            file=name,
+            revision=rev,
+            whole=v,
+            joint=other,
+            new_failure=int(v != "failed" and other == "failed"),
+            change=int(v != other),
+        )
+
+
+def summarize(records):
+    for group in ("all", "focused", *DIRECTORIES):
+        subset = [r for r in records if group == "all" or r["group"] == group]
+        check(subset, "empty group")
+        yield dict(
+            group=group,
+            files=len({r["file"] for r in subset}),
+            cases=len(subset),
+            **{
+                f"{label}_{s}": sum(r[label] == s for r in subset) for label in LABELS for s in STATES
+            },
+            new_failures=sum(r["new_failure"] for r in subset),
+            transitions=sum(r["change"] for r in subset),
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--observed", type=Path, default=BASE / "observations")
+    p.add_argument("--builds", type=Path, default=ROOT / "repair/transfer/builds")
+    p.add_argument("--output", type=Path, default=BASE / "results")
+    args = p.parse_args()
+    records = list(pair(args.observed, args.builds))
+    summary = list(summarize(records))
+    write(args.output / "cases_by_revision.csv", records)
+    write(args.output / "summary.csv", summary)
+    print(summary[0])
