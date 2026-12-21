@@ -58,3 +58,66 @@ after the perturbation and how often opening the affected row detects
 a violation. Treat a detected violation as a reason to read everything
 and report any remaining misses. These are constructed faults, not
 estimated frequencies. Check formulas against exhaustive small instances.
+## Results
+
+All figures count detailed comparisons after scanning 831 or 50 summaries.
+Every evaluated stopping rule in the first table reached the full
+attainable union. A minimum is a hindsight benchmark. The rows giving
+the fewest displays alone or the mandatory count alone need not be
+sufficient certificates.
+
+| Procedure or reference | Original 73 | Later 6 |
+|---|---:|---:|
+| Fewest rows displaying all matches, no obligation to rule out more | 110 | 7 |
+| Mandatory rows for unmatched categories | 123 | 4 |
+| Fewest sufficient, trusting the upper bounds | 175 | 7 |
+| All positive or missing rows | 234 | 12 |
+| Decreasing total, positive or missing, stopping if all of D is covered | 190 | 7 |
+| Uniform order, skipping exhausted categories, expectation | 200.63 | 9.50 |
+| Path order, skipping exhausted categories | 193 | 9 |
+| Decreasing total, skipping exhausted categories | 182 | 7 |
+| Largest remaining capacity | 180 | 7 |
+| Fewest sufficient if any one row might underreport | 557 | 40 |
+| All rows | 831 | 50 |
+
+The capacity rule meets the trusted minimum in 70/73 original panels.
+Compared with sorting by total and skipping exhausted categories it
+uses fewer details three times and more once. Thus most savings are
+available with simple filters. In #165760 the display counts on the
+five positive rows sum to 147. The attainable number of distinct
+matches is 135. Four rows suffice to exhibit those 135 but all five
+are needed to rule out any further evidence in the stated model.
+The capacity rule inspects them in the order #165458, #164217,
+#165569, #163992 and #165047. No policy identifies the state of an
+unmeasured rollback from these five observations.
+
+The exact uniform expectation follows from the fact that skipping a
+row does not change the union up to that point. A row is opened if
+for at least one key in its permitted categories it precedes every
+other matching member. For any conjunction of such conditions the row
+must precede m distinct others and therefore has probability 1/(1+m).
+Inclusion and exclusion over keys gives the probability it is opened.
+Summing gives the expected number of detailed inspections without
+assuming their independence.
+
+Reducing one of 278 positive category counts by one invalidated its
+bound 161 times. Reading a row revealed 103 contradictions, but
+11 cases in 11 rollups silently lost a match. Replacing one of 233
+positive rows by zeros lost at least one match in 100 cases, spanning
+65 rollups. The largest loss was 141 configurations. The rule never
+visits a row presenting two zeros. A fallback upon finding an
+inconsistency cannot repair that blind spot. The later week gave 1/16
+and 7/12 lost-evidence cases respectively. The sensitivity assumes
+one fault per trial and assigns no likelihood to these artificial faults.
+
+[Per-rollup costs](../results/certificate_costs.csv) ·
+[Policy comparison](../results/certificate_summary.csv) ·
+[Every simulated fault](../results/certificate_stress.csv) ·
+[Fault counts](../results/certificate_corruptions.csv)
+
+The [tests](../tests/test_display.py) enumerate all 729 valid combinations
+of permitted categories and hits on three rows with one key in each of
+two categories. They compare the optimum with an enumeration of all
+open sets and hidden completions, and random-order expectations with
+all six permutations. The implementation shares no subset optimization
+with that check.

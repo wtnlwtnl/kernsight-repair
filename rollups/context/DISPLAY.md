@@ -67,3 +67,91 @@ CI runs. The full comparisons are already published at this point.
   Directly check the assumption and the outcome on each rollup.
 * Repeat for the separate later week. Preserve all denominators and
   forced ties. This check also follows inspection of that week.
+## What we observed
+
+| Cohort | Rollups | Any command | Triage all | First request after the whole-merge report |
+|---|---:|---:|---:|---:|
+| Original | 351 | 109 | 81 | 107 |
+| With an increase | 177 | 95 | 70 | 94 |
+| Complete | 73 | 72 | 66 | 71 |
+| Incomplete, with an increase | 104 | 23 | 4 | 23 |
+| Complete, with a gain | 31 | 31 | 28 | 31 |
+| Later week | 19 | 6 | 6 | 6 |
+| Later complete | 6 | 6 | 6 | 6 |
+
+For every rollup with an explicit all request, the first command already
+requested all. The timing column uses creation times, among events with
+a command and a recorded whole-merge reply. Four original threads had
+an edited command, including one complete panel. We cannot recover all
+the earlier states of a bot table. For instance, the rollup-wide comment
+in [#165760](https://github.com/rust-lang/rust/pull/165760#issuecomment-6788189650)
+was created on 11 November and updated on 12 November. Its creation time
+does not tell us when the results became available. Counting all requests
+describes the observed sampling process. It cannot distinguish whether
+a person read the answers.
+
+Of the original 831 comparisons, 807 had usable summaries on the rollup
+and 23 on the member PR. One [entry for #164823](https://github.com/rust-lang/rust/pull/166004#issuecomment-6910390338)
+still indicated that the build was queued. We kept that row as unknown
+in every ranking based on summaries. In the later week all 50 used the
+rollup display. The later URLs explicitly select `&tab=compile`. Both
+formats require the exact pair of versions and section heading.
+For every one of the 880 available displays the two counts agreed with
+the numbers of rising instruction flags on that comparison, including
+configurations outside the target D. Their being upper bounds on the
+corresponding numbers of matches is the weaker fact needed for our
+[stopping calculation](STOP.md). A live deployment cannot presume
+synchronization. A different version pair or scope should be treated
+as missing.
+
+| Details chosen after the scan | Details opened, of 831 | Coverage of D, mean | Panels missing some attainable evidence |
+|---|---:|---:|---:|
+| Highest total | 73 | 66.75% | 36 |
+| Top two | 146 | 79.80% | 12 |
+| Top three | 218 | 80.84% | 9 |
+| Top five | 348 | 81.40% | 2 |
+| First hit in decreasing count order | 131 | 71.78% | 32 |
+| Every positive or unknown row | 234 | 81.78% | 0 |
+| Recompute remaining capacity | 180 | 81.78% | 0 |
+
+With a detail costing one unit and reading a header costing h, the last
+two have costs 234 + 831h and 180 + 831h. They break even against reading
+831 full details at h = 0.718 and 0.783. The first-hit policy does not
+reach the same coverage. In the later week inspection by decreasing count
+through the first hit required six details, missing three matches in one
+rollup. Following the remaining-capacity rule took seven details and
+recovered all attainable matches. These are post-result comparisons,
+conditional on the actual summaries. A tool that has already downloaded
+every comparison can compute all the intersections directly.
+
+## Reproduce
+
+From `rollups/` the following commands require only Python 3.11+.
+
+```sh
+python -S src/display.py
+python -S src/certificates.py
+PYTHONPATH=src python -S -m unittest discover -s tests -p test_display.py
+```
+
+[Commands](commands.csv) list parsed commands, with their index among
+matching lines in each comment. [Display](display.csv) retains the
+specific IDs, counts and digests of the parsed sections. If the member
+reply is used its update field is absent in the original cache. See
+[requests](../results/display_requests.csv), [workflow](../results/display_workflow.csv),
+[checks](../results/display_counts.csv), [trace](../results/display_replay.csv)
+and [policy summary](../results/display_summary.csv). A missing total is
+never counted as a zero. Mean coverage weights rollups equally.
+
+Optional recollection uses the caches from the [guide](../REPRODUCE.md)
+and the two regenerated cohort tables. Keep private discussions and
+large JSON responses outside the study directory. For fresh caches use
+
+```sh
+python -S src/display_extract.py /path/to/main-cache /path/to/later-cache /path/to/new
+python -S src/display.py --input /path/to/new --output /path/to/results
+```
+
+A discrepancy is possible if comments change. Scope checks stop the
+calculation if the command inventories no longer match. Do not silently
+combine summaries from new requests with old measurements.
