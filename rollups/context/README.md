@@ -34,3 +34,34 @@ They omit participant names and discussion text.
   A subsequent perf comparison must have the expected versions and
   its own parent. In particular, the trial version of #165881 differs
   from the member of #166059.
+
+## Reading beyond the heading
+
+The [exploratory join](ANALYSIS.md) was made after the #165760 case
+was known. Of the 73 complete panels, 45 have at least one weekly
+member heading. There are 18 positive gaps among these 45. In 12 of
+those 18, at least one other member in a regression or mixed section
+can add coverage beyond the best single member. This count holds for
+all choices among best ties. Excluding #165760 gives 11 of 17. Six of
+the 18 appear under the stricter regression-only criterion with a
+member contributing additional coverage. See the [complete cross-tabulation](../results/mention_summary.csv)
+and [event details](../results/mentions.csv).
+
+[Reading notes](attention.csv) cover every one of the 23 distinct possible
+additional members in those sections, with line numbers into the same
+pinned revision as `weekly.csv`. These short interpretations come from
+reading the adjacent prose. There was no second coder or adjudication.
+Do not use them as training labels. Some headings are routine or automated
+and reports can call an ostensibly regressing member harmless.
+
+The clearest disagreement is [#165151](https://github.com/rust-lang/rust/pull/165151#issuecomment-6601391060).
+The [2 November report](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/triage/2026/2026-11-02.md#L243-L245)
+attributes six probes to noise in the common parent. They overlap on
+four configurations of html5ever, including results on the tests-only
+#165020. The best member, #164766, matches 14 of 26. The full union
+covers 21. In addition to the four html5ever configurations, the extra
+seven include three tuple-stress matches from #165072. The header for
+#164766 points to [a proposed optimization](https://github.com/rust-lang/rust/pull/165395#issuecomment-6604794771)
+whose reported trial showed no relevant change. That proposal closed
+without merging. The reported noise interpretation is specific to six
+members. It cannot be applied wholesale to the other changes.
