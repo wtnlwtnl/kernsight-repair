@@ -52,6 +52,10 @@ python -I -S triage.py triage-example.json --trust one-row
 * **[时间上紧接着的一周](later/README.md)**。12 月 14 日至 20 日有 19 次合并，12 次告警，6 次完整观测中只有 1 次可以新增匹配。合并前评测只改变两次首选，一次持平，一次缺测，无法独立证实排序收益。这周跟踪时间更短，单独报告。
 * **证据边界**。相同配置出现同方向告警可以帮助排查。汇总信号可能受到共同参考值、测量噪声、其他改动和版本差异影响。仅有单项构建无法验证组合回退是否充分。配置数、成员数和独立故障数须分开理解。
 
+## 按数字回查论文
+
+下载[数字索引](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/number-index.html)，另存为 `number-index.html` 后用浏览器打开，或直接读[索引表](number-index.csv)。搜索 `25.51` 能看到第一轮按路径排序的覆盖率来自哪一条 CSV 记录、怎样换算、用在哪一行正文。搜索 `sign.reads` 可以追到 85 次查询的来源。索引只收录脚本填入的值，不包括手写的文字数字。
+
 ## 离线重算
 
 [复现步骤和数据字典](REPRODUCE.md) · [相同样本量对照](BALANCE.md) · [预编译版本复测](replication/README.md) · [大型合并的源码实验](factorial/README.md) · [全部四成员组合](powerset/README.md)

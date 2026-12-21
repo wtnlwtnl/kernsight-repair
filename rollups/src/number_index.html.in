@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Where the numbers come from · Rust rollups</title>
+<style>
+:root{color-scheme:light;--paper:#fafbf8;--ink:#173147;--accent:#00665c;--soft:#506672;--line:#d9e3df;--active:#e5f2ed;--mark:#a9441e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.56 system-ui,"Noto Sans",sans-serif}
+main{max-width:1120px;margin:auto;padding:0 34px 22px}header{border-top:5px solid var(--accent);padding-top:18px}
+nav,header div,.head{display:flex;justify-content:space-between;align-items:center;gap:12px}header div{gap:18px;font-size:.87rem}
+header strong{font-size:.74rem;text-transform:uppercase;letter-spacing:1.85px;color:var(--accent)}
+h1{font:normal clamp(2rem,4vw,3rem)/1.12 Georgia,serif;letter-spacing:-1.5px;margin:23px 0 9px}
+p{margin:8px 0 14px}header p{color:var(--soft);max-width:850px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--mark)}
+button,select,input{font:inherit;color:inherit;border:1px solid #afc3c1;padding:8px 11px;background:white;border-radius:5px}
+button,select{cursor:pointer}button:hover{background:#eff7f6}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #dc812d;outline-offset:1px}
+.filters{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:12px;align-items:end;margin:23px 0 18px}
+label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:600;color:var(--soft)}
+input,select,.filters button{height:44px;font-size:1rem;font-weight:400;color:var(--ink)}
+select{min-width:180px}input{width:100%}
+.layout{display:grid;grid-template-columns:minmax(285px,37%) minmax(0,1fr);border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden}
+.list{border-right:1px solid var(--line)}.head{padding:11px 15px;background:#f0f4f2;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--soft)}
+#hits{height:clamp(365px,49vh,590px);overflow:auto}
+#hits button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;line-height:1.35;border:0;border-radius:0;border-bottom:1px solid #edf1ee;width:100%;padding:11px 16px;border-left:4px solid transparent}
+#hits button:focus-visible{outline-offset:-3px}
+#hits button[aria-pressed=true]{border-left-color:var(--accent);background:var(--active);color:var(--accent)}
+#hits small{display:block;color:var(--soft);font:normal .74rem/1.45 system-ui;margin-top:3px}
+#hits b{font-variant-numeric:tabular-nums}#hits code{font-size:.88rem}
+article{padding:19px 26px;min-height:410px}
+code,.mono{font:normal .93em/1.5 "Liberation Mono",Consolas,monospace;overflow-wrap:anywhere}
+small{font-size:.78rem;color:var(--soft)}#sec{font-weight:600;color:var(--accent);overflow-wrap:anywhere;font-size:.85rem}
+#name{display:block;color:var(--soft);margin:5px 0}
+.value{font-weight:650;font-size:2rem;line-height:1.22;letter-spacing:-.6px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#raw{color:var(--mark);font-weight:700}
+dl{margin:17px 0 0;font-size:.92rem}dl div{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:baseline;padding:8px 0;gap:8px;border-top:1px solid var(--line)}
+dt{color:var(--soft);font-size:.82rem}dd{margin:0;overflow-wrap:anywhere}
+#usage a{display:inline-block;margin-right:11px}#sha{font-size:.76em;color:var(--soft)}
+.empty{padding:14px}#none{padding:24px 25px;font-size:1.08rem}
+footer{font-size:.84rem;color:var(--soft);margin-top:12px}
+@media(max-width:760px){main{padding:0 13px 20px}nav{align-items:flex-start}header div{gap:9px}header strong{letter-spacing:1px;font-size:.66rem}header p{font-size:.92rem}h1{letter-spacing:-.9px}.layout{display:flex;flex-direction:column}.filters{margin:15px 0;grid-template-columns:1fr auto;gap:7px}.filters label:first-child{grid-column:1/-1}select{min-width:0}.list{border:0;border-bottom:1px solid var(--line)}#hits{height:170px}#hits button{padding:8px 12px}article{padding:14px}.head{padding:7px 13px}dl div{grid-template-columns:80px minmax(0,1fr);gap:5px}#hits b{font-size:.9rem}header div{font-size:.8rem}.value{font-size:1.7rem}}
+</style>
+</head>
+<body><main>
+<header><nav><strong>Rust rollups　/　Evidence</strong>
+<div><a id="paper" href="manuscript/main.pdf">Article</a><a id="csv" href="number-index.csv" download>CSV</a></div></nav>
+<h1>Where the numbers come from</h1>
+<p>Trace a value from the paper to its CSV field and the arithmetic used for display. The index covers values supplied to LaTeX by the analysis scripts. It leaves out numbers typed directly in the prose.</p>
+</header>
+<div class="filters">
+<label>Find a number, field or study value<input type="search" id="search" placeholder="Try 165760, 25.51, sign.reads or path"></label>
+<label>Article section<select id="sections"><option value="">All sections</option></select></label>
+<button type="button" id="reset">Clear filters</button>
+</div>
+<div class="layout">
+<aside class="list"><div class="head"><span role="status" id="total"></span><span id="sources"></span></div>
+<div id="hits" aria-label="Numerical inputs"></div></aside>
+<article id="detail" aria-live="polite">
+<div id="sec"></div><code id="name"></code>
+<div class="value" id="shown"></div>
+<dl>
+<div><dt>Before display</dt><dd><span id="raw" class="mono"></span>　<span id="conversion"></span></dd></div>
+<div><dt>CSV source</dt><dd><a id="source" class="mono" href="#"></a></dd></div>
+<div><dt>Column or rule</dt><dd class="mono" id="field"></dd></div>
+<div><dt>Rows selected</dt><dd class="mono" id="criteria"></dd></div>
+<div><dt>Used in</dt><dd id="usage"></dd></div>
+<div><dt>LaTeX input</dt><dd><a id="definition" class="mono" href="#"></a></dd></div>
+<div><dt>CSV SHA-256</dt><dd class="mono" id="sha"></dd></div>
+</dl>
+</article>
+<div id="none" hidden>No matching value. Try a shorter search or clear the filters.</div>
+</div>
+<footer>Browsing works offline. Links open the public research branch. Source lines refer to the copy used to make this index and may move as the branch changes. A basis point (bp) is 0.01 percentage points.</footer>
+<noscript>Enable JavaScript to use the filters, or read <a href="number-index.csv">the CSV index</a>.</noscript>
+</main>
+<script type="application/json" id="records">@@RECORDS@@</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const records=JSON.parse(byId("records").textContent);
+const root="https://github.com/wtnlwtnl/kernsight-repair/blob/research/rust-rollups/rollups/";
+const raw="https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/";
+const list=byId("hits");
+const sections=byId("sections");
+const query=byId("search");
+const initial=location.hash.slice(1);
+let current=records.find(x=>x.name===initial)||records[0];
+byId("paper").href=root+"manuscript/main.pdf";
+byId("csv").href=raw+"number-index.csv";
+[...new Set(records.flatMap(r=>r.section.split(" | ")))].sort().forEach(n=>sections.add(new Option(n,n)));
+function assign(id,content){byId(id).textContent=content}
+function link(a,path,label){a.href=root+path;a.textContent=label;a.target="_blank";a.rel="noopener noreferrer"}
+function show(r){
+  current=r;
+  byId("detail").hidden=!r;byId("none").hidden=!!r;
+  for(const b of list.children) b.setAttribute("aria-pressed",String(!!r&&b.dataset.key===r.name));
+  if(!r)return;
+  assign("name",r.name);assign("sec",r.section);assign("shown",r.value);assign("raw",r.raw);
+  assign("conversion",r.conversion);assign("field",r.field);assign("criteria",r.filters||"entire table");
+  assign("sha",r.table_sha256);
+  link(byId("source"),r.source+(r.line?"?plain=1#L"+r.line:""),r.source+(r.line?" · line "+r.line:""));
+  link(byId("definition"),"manuscript/"+r.definition,r.definition);
+  const uses=byId("usage");uses.replaceChildren();
+  for (const p of r.used.split(" ")) {
+    const a=document.createElement("a");link(a,"manuscript/"+p,p);uses.appendChild(a)
+  }
+}
+function filter(){
+ const key=query.value.trim().toLowerCase();
+ const normalize=s=>s.replace(/[,%]/g,"").replaceAll("−","-");
+ const rows=records.filter(r=>{
+   if(sections.value&&!r.section.split(" | ").includes(sections.value))return false;
+   if(!key)return true;
+   if(/^[+−\-\d,.%]+$/.test(key))return normalize(r.value)===normalize(key) || normalize(r.raw)===normalize(key) || r.filters.split(" ").some(v=>v.endsWith("="+key));
+   return [r.name,r.source,r.field,r.section,r.filters,r.conversion].join(" ").toLowerCase().includes(key);
+ });
+ assign("total",rows.length+" of "+records.length+" values");
+ const n=new Set(rows.map(r=>r.source)).size;
+ assign("sources",n+(n===1?" table":" tables"));
+ const fragment=document.createDocumentFragment();
+ for(const r of rows) {
+   const b=document.createElement("button");b.type="button";b.dataset.key=r.name;
+   const group=document.createElement("span"),name=document.createElement("code"),sub=document.createElement("small"),value=document.createElement("b");
+   name.textContent=r.name;sub.textContent=r.section;value.textContent=r.value;
+   group.append(name,sub);b.append(group,value);
+   b.addEventListener("click",()=>show(r));
+   fragment.appendChild(b)
+ }
+ list.replaceChildren(fragment);list.scrollTop=0;
+ show(rows.includes(current)?current:rows[0]);
+ const active=list.querySelector('[aria-pressed="true"]');
+ if(active&&active.offsetTop-list.firstChild.offsetTop>list.clientHeight-active.offsetHeight) list.scrollTop=active.offsetTop-list.firstChild.offsetTop;
+}
+query.addEventListener("input",filter);
+sections.addEventListener("change",filter);
+byId("reset").addEventListener("click",()=>{query.value="";sections.value="";current=records[0];filter();query.focus()});
+filter();
+</script>
+</body>
+</html>

@@ -174,6 +174,7 @@ def regenerate(root, full, archive_only, figures):
             cmd, cwd=root, env=env if event is None else env | {"KSR_ROLLUP": str(event)}, check=True
         )
 
+    call(str(BASE / "literature" / "discovery.py"))
     for name in ARCHIVE_SCRIPTS:
         call("src/" + name + ".py")
     call("src/explore.py")
@@ -234,6 +235,9 @@ def regenerate(root, full, archive_only, figures):
             raise ValueError("article experiment inputs differ from regenerated version")
         print("Article experiment numbers verified", flush=True)
     if full:
+        # The index names SHA-256 hashes of the distributed CSV bytes.
+        # The fresh calculations above can vary in the final decimal.
+        call(str(BASE / "src" / "number_index.py"), "--verify")
         call("-m", "unittest", "discover", "-s", "tests")
     if figures:
         call("src/figures.py")

@@ -168,6 +168,23 @@ and rejects a difference. This check does not cover every number in
 the discussion or validate the interpretation of an observation.
 
 
+The [reviewer index](number-index.csv) identifies the CSV field, source
+row or aggregate, raw value and unit conversion for each named input. It
+also lists where the value is used and the SHA-256 of the corresponding
+table. For an interactive view, [save the standalone file](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/number-index.html)
+as `number-index.html`. Try `sign.reads` or `25.51`. Input IDs are unique
+but a displayed value such as 31 can occur in unrelated comparisons.
+Read the surrounding sentence or table for the unit and denominator.
+
+Use `python -S src/number_index.py --verify` for an offline check. After
+editing a passage, run the same command without `--verify` to update line
+references. The source paths on GitHub track the branch. For historical
+copies use the referenced lines within the same checkout. With Chromium
+and Playwright installed, `python src/check_number_index.py` checks all
+selections, responsive layouts and filters without loading any live site.
+The bounded Crossref [search record](literature/README.md) has its own
+offline check in `python -I -S literature/discovery.py`.
+
 Install the Liberation Sans and DejaVu Sans Mono fonts for the vector figures. Run
 
 ```sh

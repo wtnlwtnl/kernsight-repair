@@ -50,6 +50,7 @@ def tenth(v):
 class Numbers:
     def __init__(self):
         self.rows = {}
+        self.lookups = {}
 
     def add(self, name, v, source):
         value = str(v)
@@ -63,6 +64,14 @@ class Numbers:
         for suffix, spec in fields.items():
             field, fmt = (spec, scalar) if isinstance(spec, str) else spec
             self.add(key + suffix, fmt(data[field]), origin + " " + field)
+            self.lookups[key + suffix] = dict(
+                source=source + ".csv",
+                line=table(source).index(data) + 2,
+                filters=" ".join(f"{k}={v}" for k, v in args.items()),
+                field=field,
+                raw=data[field],
+                conversion=fmt.__name__,
+            )
 
     def tex(self, *, header=True):
         lines = (
@@ -115,7 +124,7 @@ def article_tables(m):
             m.group(
                 "results/abi_cpu",
                 prefix,
-                {name: ("change_bp", lambda v, digits=places: f"{float(v) / 100:+.{digits}f}")},
+                {name: ("change_bp", bp4 if places == 4 else bp3)},
                 transition=stage,
                 input=name,
             )
@@ -167,8 +176,115 @@ def sep(v):
     return f"{int(v):,}"
 
 
+def megabytes(n):
+    return f"{int(n) / 1e6:.2f}"
+
+
+def bp3(v):
+    return f"{float(v) / 100:+.3f}"
+
+
+def bp4(v):
+    return f"{float(v) / 100:+.4f}"
+
+
+def bp4_unsigned(v):
+    return f"{float(v) / 100:.4f}"
+
+
+def prior_first(m):
+    for order in ("path", "overlap"):
+        m.group(
+            "results/prior_summary",
+            "earlier.",
+            {order: ("coverage", percent)},
+            scope="all",
+            order=order,
+            rule=1,
+        )
+    m.group(
+        "estimates/prior_uncertainty",
+        "earlier.",
+        {n: (n, percent) for n in ("mean", "lower", "upper")},
+        scope="complete",
+        left="overlap",
+        right="path",
+        budget=1,
+        endpoint="observed",
+    )
+    m.group(
+        "estimates/prior_uncertainty",
+        "earlier.",
+        {n.replace("_", "-"): (n, percent) for n in ("week_lower", "week_upper")},
+        scope="all",
+        left="overlap",
+        right="path",
+        budget=1,
+        endpoint="low",
+    )
+
+
+def main_example(m):
+    m.group("results/cohort", "case.", {"members": "n"}, event=165760)
+    m.group(
+        "results/signals",
+        "case.",
+        {"total": "d", "covered": "union", "left": "unmatched"},
+        event=165760,
+        domain="exact",
+    )
+    m.group(
+        "results/action_groups",
+        "case.",
+        {"down": "down", "median": ("median_bp", bp4_unsigned)},
+        label="abi_revert",
+        group="other",
+    )
+    for ref, group, fields in (
+        ("whole", "target", {"half": "half", "flagged": "half_flagged", "full": "full"}),
+        ("member", "all", {"isolated": "half", "isolated-full": "full"}),
+    ):
+        m.group(
+            "results/recovery_summary",
+            "case.",
+            fields,
+            label="abi_revert",
+            ref=ref,
+            group=group,
+            sample="observed",
+        )
+    m.group(
+        "results/quality_groups",
+        "double.",
+        {"events": "n", "positive": "any_gain"},
+        group="all",
+        min_d=2,
+    )
+    m.group(
+        "results/remainder_summary",
+        "all.",
+        {"wrong-panel": "wrong_events"},
+        scope="all",
+        method="subtract",
+    )
+    m.group(
+        "results/projection_summary",
+        "effect.",
+        {"excess": "full_subtract_left_keys", "omitted": "empty_sum_missed_keys"},
+        scope="all",
+    )
+    m.group(
+        "results/projection_summary",
+        "effect.",
+        {"by-whole": "subtract_vs_all", "by-parent": "remain_vs_all"},
+        scope="primary",
+    )
+
+
 def report():
     m = Numbers()
+    main_example(m)
+    prior_first(m)
     m.group(
         "results/binary_summary",
         "binary.",
@@ -207,11 +323,9 @@ def report():
         goal="gain",
     )
     for goal in ("gain", "amount", "union"):
-        display = {"opened": "opened", "mb": ("read_bytes", lambda n: f"{int(n) / 1e6:.2f}")}
+        display = {"opened": "opened", "mb": ("read_bytes", megabytes)}
         if goal == "gain":
-            display.update(
-                allMB=("available_bytes", lambda n: f"{int(n) / 1e6:.2f}"), missing="missing"
-            )
+            display.update(allMB=("available_bytes", megabytes), missing="missing")
         m.group(
             "results/thread_summary",
             "thread." + goal + ".",
@@ -236,7 +350,7 @@ def report():
             "complete": "n",
             "multi": "multi",
             "gain": "positive",
-            "flags": ("d", lambda v: f"{int(v):,}"),
+            "flags": ("d", sep),
             "gainRate": ("proportion", tenth),
             "gainLower": ("lower", tenth),
             "gainUpper": ("upper", tenth),

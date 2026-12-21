@@ -2,6 +2,31 @@
 \newcommand{\recordvalue}[2]{\expandafter\def\csname studyvalue#1\endcsname{#2}}
 \DeclareRobustCommand{\rv}[1]{\ifcsname studyvalue#1\endcsname\csname studyvalue#1\endcsname\else\errmessage{Missing measured value #1}\fi}
 
+\recordvalue{case.members}{24}% results/cohort.csv event=165760 n
+\recordvalue{case.total}{158}% results/signals.csv event=165760 domain=exact d
+\recordvalue{case.covered}{135}% results/signals.csv event=165760 domain=exact union
+\recordvalue{case.left}{23}% results/signals.csv event=165760 domain=exact unmatched
+\recordvalue{case.down}{44}% results/action_groups.csv label=abi_revert group=other down
+\recordvalue{case.median}{-0.0074}% results/action_groups.csv label=abi_revert group=other median_bp
+\recordvalue{case.half}{77}% results/recovery_summary.csv label=abi_revert ref=whole group=target sample=observed half
+\recordvalue{case.flagged}{74}% results/recovery_summary.csv label=abi_revert ref=whole group=target sample=observed half_flagged
+\recordvalue{case.full}{20}% results/recovery_summary.csv label=abi_revert ref=whole group=target sample=observed full
+\recordvalue{case.isolated}{81}% results/recovery_summary.csv label=abi_revert ref=member group=all sample=observed half
+\recordvalue{case.isolated-full}{38}% results/recovery_summary.csv label=abi_revert ref=member group=all sample=observed full
+\recordvalue{double.events}{65}% results/quality_groups.csv group=all min_d=2 n
+\recordvalue{double.positive}{31}% results/quality_groups.csv group=all min_d=2 any_gain
+\recordvalue{all.wrong-panel}{47}% results/remainder_summary.csv scope=all method=subtract wrong_events
+\recordvalue{effect.excess}{257}% results/projection_summary.csv scope=all full_subtract_left_keys
+\recordvalue{effect.omitted}{326}% results/projection_summary.csv scope=all empty_sum_missed_keys
+\recordvalue{effect.by-whole}{22}% results/projection_summary.csv scope=primary subtract_vs_all
+\recordvalue{effect.by-parent}{25}% results/projection_summary.csv scope=primary remain_vs_all
+\recordvalue{earlier.path}{25.51}% results/prior_summary.csv scope=all order=path rule=1 coverage
+\recordvalue{earlier.overlap}{37.22}% results/prior_summary.csv scope=all order=overlap rule=1 coverage
+\recordvalue{earlier.mean}{11.71}% estimates/prior_uncertainty.csv scope=complete left=overlap right=path budget=1 endpoint=observed mean
+\recordvalue{earlier.lower}{5.34}% estimates/prior_uncertainty.csv scope=complete left=overlap right=path budget=1 endpoint=observed lower
+\recordvalue{earlier.upper}{18.87}% estimates/prior_uncertainty.csv scope=complete left=overlap right=path budget=1 endpoint=observed upper
+\recordvalue{earlier.week-lower}{1.26}% estimates/prior_uncertainty.csv scope=all left=overlap right=path budget=1 endpoint=low week_lower
+\recordvalue{earlier.week-upper}{6.98}% estimates/prior_uncertainty.csv scope=all left=overlap right=path budget=1 endpoint=low week_upper
 \recordvalue{binary.keys}{52,478}% results/binary_summary.csv floor_bp=0 keys
 \recordvalue{binary.common}{14,100}% results/binary_summary.csv floor_bp=0 common
 \recordvalue{binary.disagree}{678}% results/binary_summary.csv floor_bp=0 disagree
