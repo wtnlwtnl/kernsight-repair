@@ -81,3 +81,33 @@ binomial coefficients. Check minimality separately using the exclusion
 criterion above. A small checklist certifies this particular measured
 decision with hindsight. It offers no guarantee for new actions or
 workloads.
+## Verification and table columns
+
+Run `python -S src/protection.py` from the study root after the
+individual source analyses. Use `--event 162859` to restrict it to
+one experiment. The program takes the raw triplicates and uses the
+[separate decision checker](../src/decision_audit.py) to determine
+failed keys and to verify the full objectives. Its [tests](../tests/test_protection.py)
+compare to literal enumeration for every three-by-three passing matrix
+and for 60 generated examples with 16 actions and fixed constraints.
+Results go to the corresponding `results` folder in `powerset`,
+`controls/164224`, `controls/166613` or `repair/removals`.
+
+* `protection.csv` records the three nested objectives per leader.
+  `n` counts alert keys. `actions` lists every feasible version.
+  `minimum` counts edits and `optima` includes every tie.
+  `none` as a leader means no member matches. As a cost it means no
+  solution. Stage `union` is relative to `first`. Stage `all` is
+  relative to `union`.
+* `checklists.csv` counts subsets by configuration or benchmark name.
+  `minimum` is now the size of a smallest checklist, `witness` gives
+  one such list and `minimum_count` gives the number of minimum lists.
+  `indispensable` contains exactly the entries whose individual omission
+  changes the full optimum. A zero-size checklist is possible when
+  fixed conditions alone suffice.
+* `objectives.csv` counts subsets for each size and set of optima.
+  `same` compares the complete list of optima to the full objective.
+  An empty list of actions is distinct from retaining all members.
+  For benchmark subsets only the **alert** constraints are grouped.
+  The trade-off keys are still fixed, including any that share a name
+  with an omitted alert.

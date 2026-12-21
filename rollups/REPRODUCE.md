@@ -280,6 +280,9 @@ and build instructions are in [manuscript/](manuscript/).
   five cases with informative first choices.
   [powerset/](powerset/) and [controls/](controls/) use complete four-member
   source combinations. Letter assignments are local to each experiment.
+  [Protected alerts](controls/PROTECTION.md) compares the first member,
+  all matched keys and the full set of alerts on measured actions. It
+  counts all workload subsets, including ones with the same minimizers.
   A basis point (suffix `_bp`) is 0.01 percentage points. A miss in a
   replay concerns attainable evidence. A failed cost check concerns a
   specified measurement target. Neither is a confirmed software defect.

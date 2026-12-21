@@ -224,6 +224,7 @@ def regenerate(root, full, archive_only, figures):
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/decision_audit.py")
+        call("src/protection.py")
         call("src/additivity.py", *(["--lp"] if full else []))
         count += compare(root, "controls/results")
         call("src/interventions.py")
