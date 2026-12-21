@@ -131,15 +131,26 @@ def compare_outputs(label, ref, kind, x, y):
         )
 
 
+def candidate_tables(extra):
+    """Keep the two new arms and preserve each table's existing version field."""
+    result = {}
+    for name, observations in extra.items():
+        if name == "syntax":
+            continue
+        key = "variant" if name == "symbols" else "version"
+        selected = [r for r in observations if r[key] in PREVIOUS]
+        check({r[key] for r in selected} == PREVIOUS.keys(), "missing candidate in " + name)
+        result[name] = selected
+    return result
+
+
 def evaluate(original, candidates, probes, source):
     check_design()
     data = {v: read((candidates if v in PREVIOUS else original) / (v + ".json")) for v in VERSIONS}
     control = {v: read(probes / (v + ".json")) for v in VERSIONS}
     extra = evaluate_records(data, source)
     # The two previous arms already have full dumps of all syntax comparisons.
-    tables = {
-        n: [r for r in rows if r["version"] in PREVIOUS] for n, rows in extra.items() if n != "syntax"
-    }
+    tables = candidate_tables(extra)
     costs, seen, aliases = {}, {}, {}
     results, changes, summary, activations = [], [], [], []
     for v, record in data.items():

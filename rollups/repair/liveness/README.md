@@ -115,3 +115,34 @@ new native-state test, compare the `output` field with the archived
   suite and the earlier 101-file suite share one source file, listed in
   `inputs.json`. The syntax invocation is different. Never total the
   three row counts as distinct programs.
+## Outcome
+
+The [activation test](results/activation.csv) changed only the lint
+allowance within each version. Positive savings mean fewer instructions.
+
+| Change | Saved with blanket allowance | Saved with imports alone | Difference | Range of differences |
+|---|---:|---:|---:|---:|
+| Whole → Split | 7,028,752 | −2,322 | 7,031,074 | 7,031,064 to 7,031,079 |
+| Both → Joint | 6,439,181 | 5,774 | 6,433,407 | 6,433,392 to 6,433,412 |
+
+For these two changes the [largest observed median increase](results/paired.csv)
+across the other recorded costs was 0.0152% on the derive documentation
+input for Joint. The early syntax and diagnostic comparisons and the
+241-file field suite showed [no change in outputs](results/behavior.csv)
+or crashes. Both new compilers retained the [four witnesses](results/extended_behavior.csv).
+See also [Rust's upstream test driver](../ui/README.md).
+
+With executable Hello output, the [primary comparison](results/five_inputs.csv)
+for Joint relative to the original parent gave +0.229% (debug Hello),
++0.092% (optimized Hello), −0.047% (unused), +0.029% (derive) and
+−0.136% (eight-segment path). The original 0.2% requirement still
+failed. The debug case was over even with favorable extremes. The
+optimized case also crossed the cap on unfavorable extremes. At 0.5%
+every case passed in both comparisons and on the medians. Split alone
+still missed the original symbol and path **cost** targets, even
+though the corresponding behaviors survived.
+
+While scoring, we corrected the filter on the symbol output table
+to use its existing `variant` column. The other tables use `version`.
+Both candidate labels are required in each retained table. This
+correction did not change the runner or observations.

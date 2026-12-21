@@ -5,11 +5,33 @@ import random
 import unittest
 
 from decisions import Cost
-from liveness_results import check_design, compare_outputs, probe, savings, skip_equality
+from liveness_results import (
+    candidate_tables,
+    check_design,
+    compare_outputs,
+    probe,
+    savings,
+    skip_equality,
+)
 from repair_results import EXTRA, LINT, hashed
 
 
 class ScanTests(unittest.TestCase):
+    def test_symbols_use_variant_and_both_candidates_are_required(self):
+        labels = ["whole", "split", "joint", "both"]
+        data = {
+            "symbols": [dict(variant=v) for v in labels],
+            "five_inputs": [dict(version=v) for v in labels + ["R-111"]],
+            "syntax": [],
+        }
+        actual = candidate_tables(data)
+        self.assertEqual(set(actual), {"symbols", "five_inputs"})
+        self.assertEqual([r["variant"] for r in actual["symbols"]], ["split", "joint"])
+        self.assertEqual([r["version"] for r in actual["five_inputs"]], ["split", "joint"])
+        data["symbols"].remove({"variant": "joint"})
+        with self.assertRaisesRegex(ValueError, "missing candidate"):
+            candidate_tables(data)
+
     def test_all_reachable_memberships(self):
         # For each explicit site the only possibilities are no key,
         # only Yes, and both Yes and No. In the product of the two
