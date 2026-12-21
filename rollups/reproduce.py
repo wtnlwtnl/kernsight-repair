@@ -39,6 +39,7 @@ ARCHIVE_SCRIPTS = (
     "notice_sample",
     "quartets",
     "local",
+    "profile_results",
 )
 OTHER_RESULTS = (
     "confirmation",
