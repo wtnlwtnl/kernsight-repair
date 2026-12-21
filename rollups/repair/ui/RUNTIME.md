@@ -1,0 +1,38 @@
+# Execution check for positive test cases
+
+21 December 2026 UTC, before using `--run auto` for any positive directive.
+By this point we have seen both sets of compile-only outcomes without
+the library link, the linked outcomes on Whole, some linked batches on
+Joint and the original execution checks for expected runtime failures.
+The compiler snapshots, test driver and test set remain fixed. This is
+an exploratory response to a limitation of compile-only comparisons.
+
+## Selection and outcome
+
+From the same 2,110 sources, take all files containing a complete line
+that, stripped of surrounding whitespace, reads `//@ run-pass`. Four
+non-directive mentions of the old directory name in other files do not
+qualify. The [209 files](run_pass.json) include 104 in macros, 47 in
+imports, 32 in parser, 20 in resolve, five in lint and one in
+feature-gates. Include the file marked as a known bug and let the driver
+interpret flags, ignored cases, auxiliaries, revisions and editions. Keep
+the two groups of `run-fail` tests in the [original design](PLAN.md)
+separate. No changes to expected outputs.
+
+Use the same exact filters, clean directories, linked standard library
+sources and upstream harness as in the second condition. Use `--run auto`
+for these inputs. Compare results by file and revision for Whole and
+Joint, against each other and against the original linked, no-execution
+runs. Preserve all failures and ignored outcomes. The unit is a requested
+test revision. A harness pass certifies only its own expectations. Some
+directives can suppress execution, so the count of passes cannot be
+reported as a count of test executables launched. Do not add this count
+to the original 2,148 to estimate coverage.
+
+## Replay
+
+Run only in an environment intended to build and execute the pinned Rust
+tests. We checked the directives, runtime-related operations and inputs.
+The driver receives an explicit environment without inherited credentials.
+It uses a scratch home, offline Cargo and the same test helpers as the
+original runs. The archive scorer does not execute Rust code.
