@@ -73,4 +73,4 @@ python -I -S reproduce.py --archive-only
 
 [比较记录及校验值](archive/) · [主线时间序列](history/) · [公开讨论出处](context/) · [结果表](results/) · [分析代码](src/)
 
-本目录在原项目的独立分支中保留了监测、诊断和修复验证的研究目标。旧的工程实现、实验表和[早期稿件](../paper/)留作历史记录，两轮样本互不混用。
+本目录在原项目的独立分支中保留了监测、诊断和修复验证的研究目标。旧的工程实现、实验表和[早期稿件](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508/paper)留作历史记录，两轮样本互不混用。

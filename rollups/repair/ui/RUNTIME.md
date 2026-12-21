@@ -10,9 +10,8 @@ an exploratory response to a limitation of compile-only comparisons.
 ## Selection and outcome
 
 From the same 2,110 sources, take all files containing a complete line
-that, stripped of surrounding whitespace, reads `//@ run-pass`. Four
-non-directive mentions of the old directory name in other files do not
-qualify. The [209 files](run_pass.json) include 104 in macros, 47 in
+that, stripped of surrounding whitespace, reads `//@ run-pass`.
+Comments mentioning the old directory name do not qualify. The [209 files](run_pass.json) include 104 in macros, 47 in
 imports, 32 in parser, 20 in resolve, five in lint and one in
 feature-gates. Include the file marked as a known bug and let the driver
 interpret flags, ignored cases, auxiliaries, revisions and editions. Keep
@@ -51,3 +50,13 @@ To score the archived records alone, use `python -S src/runtime_pass.py`.
 It verifies the paired estimates from the linked pass, roster, revisions,
 harness, trial code hashes in the manifest, helper and compiler identity.
 The collector checks the source code against the hashes during live runs.
+## Accounting for the upstream directory marker
+
+As in the original comparison, the driver did not discover the six
+files under `imports/issue-26873-multifile/`. All six had a positive
+directive. We corrected the offline join to compare its roster against
+the discovered subset after observing this count. The collection
+already checked the directory marker for each batch. The test list
+and the observed outcomes are unchanged. This leaves 203 files and
+205 revisions after expanding the two files with `std` and `core`
+directives. Both harnesses report 205 passes on these revisions.

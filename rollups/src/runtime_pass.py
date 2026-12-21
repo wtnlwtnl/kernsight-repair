@@ -14,6 +14,7 @@ from ui_results import (
     BASE,
     EDITION,
     HERE,
+    IGNORED_DIR,
     LABELS,
     LIBRARY,
     batches,
@@ -62,10 +63,15 @@ def positive_batches():
     return roster
 
 
+def discovered_inputs():
+    """The upstream directory marker suppresses discovery, before revision expansion."""
+    return {name for name in pinned_files() if not name.startswith(IGNORED_DIR)}
+
+
 def outcomes(folder, linked, builds):
     # The previous paired analysis checks the driver, link and original snapshots.
     original = list(pair(linked, builds, linked=True))
-    names = pinned_files().keys()
+    names = discovered_inputs()
     trials = {case_name(row): row for row in original if row["file"] in names}
     check({r["file"] for r in trials.values()} == set(names), "unpaired files")
     roster = positive_batches()
@@ -132,6 +138,8 @@ if __name__ == "__main__":
     print(
         "Run-pass directives",
         len(pinned_files()),
+        "discovered files",
+        len(discovered_inputs()),
         "revisions",
         len(records),
         {

@@ -3,7 +3,7 @@
 import unittest
 from collections import Counter
 
-from runtime_pass import has_directive, pinned_files, positive_batches, status
+from runtime_pass import discovered_inputs, has_directive, pinned_files, positive_batches, status
 
 
 class RuntimePassTests(unittest.TestCase):
@@ -34,6 +34,14 @@ class RuntimePassTests(unittest.TestCase):
         groups = positive_batches()
         self.assertEqual(len(groups), 7)
         self.assertEqual(sorted(k for batch in groups.values() for k in batch), sorted(locked))
+
+    def test_directory_exclusion_precedes_revision_expansion(self):
+        found = discovered_inputs()
+        self.assertEqual(len(found), 203)
+        self.assertTrue(
+            all(f.startswith("imports/issue-26873-multifile/") for f in set(pinned_files()) - found)
+        )
+        self.assertIn("macros/macro-comma-support-rpass.rs", found)
 
     def test_both_directions_and_ignored(self):
         data = [

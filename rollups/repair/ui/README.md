@@ -12,6 +12,32 @@ from the merged revision. We use the same immutable compilers as in the
 [workload comparison](../transfer/README.md). Keep these results separate
 from the direct parser and diagnostic checks. The inputs overlap.
 
+## What changed when the harness could see the library?
+
+Whole is the merged compiler. Joint uses the upstream symbol replacement,
+the parser lookahead edit and the dead-code scan edit. No test changed
+status between the two compilers in either 2,148-revision condition.
+The archived failure output digests also match in both conditions.
+
+| Harness setup | Revisions per compiler | Passed | Failed | Ignored | New failures on Joint |
+|---|---:|---:|---:|---:|---:|
+| [No standard library link, execution disabled](results/summary.csv) | 2,148 | 2,087 | 50 | 11 | 0 |
+| [Standard library linked, execution disabled](results/summary_linked.csv) | 2,148 | 2,115 | 22 | 11 | 0 |
+| [Unconditional run-fail cases, auto, linked](results/runtime_linked.csv) | 21 | 21 | 0 | 0 | 0 |
+| [Edition controls, auto, linked](results/editions_linked.csv) | 4 | 4 | 0 | 0 | 0 |
+| [Run-pass cases, auto, linked](results/run_pass_summary.csv) | 205 | 205 | 0 | 0 | 0 |
+
+The last three rows revisit cases in the first two. The
+[paired condition counts](results/conditions.csv) show that 28 failures
+became passes with the library path change alone. All 22 remaining
+failures were among the 25 cases in the next two rows. With automatic
+execution enabled, all 25 passed with either library layout. The 11
+ignored revisions remain outside the evidence for equivalence. The last
+row comes from a separate [execution check](RUNTIME.md). There was no
+single run with all tests enabled, and the harness can ignore tests
+or interpret expected failures as success. See the
+[per-revision records](results/cases_linked.csv).
+
 ## Denominators and decisions
 
 We select 2,110 Rust files. The harness skips an entire directory of
