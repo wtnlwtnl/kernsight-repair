@@ -1,0 +1,57 @@
+variant,test,mode,status,expected,reported,matched,conforms
+base,alias_outlives,globally,1,29 37,37,1,0
+base,canonical-type-ops-body-bound,default,0,,,0,1
+base,canonical-type-ops-body-bound,full,0,24,,0,0
+base,canonical-type-ops-body-bound,next,0,,,0,1
+base,canonical-type-ops-outlives-pass,default,0,,,0,1
+base,canonical-type-ops-outlives-pass,full,0,,,0,1
+base,canonical-type-ops-outlives-pass,next,0,,,0,1
+base,normalizing_implied_bounds,globally,1,28,28,1,1
+bundle,alias_outlives,globally,1,29 37,37 29,2,1
+bundle,canonical-type-ops-body-bound,default,0,,,0,1
+bundle,canonical-type-ops-body-bound,full,0,24,,0,0
+bundle,canonical-type-ops-body-bound,next,0,,,0,1
+bundle,canonical-type-ops-outlives-pass,default,0,,,0,1
+bundle,canonical-type-ops-outlives-pass,full,0,,,0,1
+bundle,canonical-type-ops-outlives-pass,next,0,,,0,1
+bundle,normalizing_implied_bounds,globally,1,28,28,1,1
+isolated,alias_outlives,globally,1,29 37,37 29,2,1
+isolated,canonical-type-ops-body-bound,default,0,,,0,1
+isolated,canonical-type-ops-body-bound,full,0,24,,0,0
+isolated,canonical-type-ops-body-bound,next,0,,,0,1
+isolated,canonical-type-ops-outlives-pass,default,0,,,0,1
+isolated,canonical-type-ops-outlives-pass,full,0,,,0,1
+isolated,canonical-type-ops-outlives-pass,next,0,,,0,1
+isolated,normalizing_implied_bounds,globally,1,28,28,1,1
+before_revert,alias_outlives,globally,1,29 37,37 29,2,1
+before_revert,canonical-type-ops-body-bound,default,0,,,0,1
+before_revert,canonical-type-ops-body-bound,full,0,24,,0,0
+before_revert,canonical-type-ops-body-bound,next,0,,,0,1
+before_revert,canonical-type-ops-outlives-pass,default,0,,,0,1
+before_revert,canonical-type-ops-outlives-pass,full,0,,,0,1
+before_revert,canonical-type-ops-outlives-pass,next,0,,,0,1
+before_revert,normalizing_implied_bounds,globally,1,28,28,1,1
+revert,alias_outlives,globally,1,29 37,37,1,0
+revert,canonical-type-ops-body-bound,default,0,,,0,1
+revert,canonical-type-ops-body-bound,full,0,24,,0,0
+revert,canonical-type-ops-body-bound,next,0,,,0,1
+revert,canonical-type-ops-outlives-pass,default,0,,,0,1
+revert,canonical-type-ops-outlives-pass,full,0,,,0,1
+revert,canonical-type-ops-outlives-pass,next,0,,,0,1
+revert,normalizing_implied_bounds,globally,1,28,28,1,1
+before_restore,alias_outlives,globally,1,29 37,37,1,0
+before_restore,canonical-type-ops-body-bound,default,0,,,0,1
+before_restore,canonical-type-ops-body-bound,full,0,24,,0,0
+before_restore,canonical-type-ops-body-bound,next,0,,,0,1
+before_restore,canonical-type-ops-outlives-pass,default,0,,,0,1
+before_restore,canonical-type-ops-outlives-pass,full,0,,,0,1
+before_restore,canonical-type-ops-outlives-pass,next,0,,,0,1
+before_restore,normalizing_implied_bounds,globally,1,28,28,1,1
+restore,alias_outlives,globally,1,29 37,37 29,2,1
+restore,canonical-type-ops-body-bound,default,0,,,0,1
+restore,canonical-type-ops-body-bound,full,1,24,24,1,1
+restore,canonical-type-ops-body-bound,next,0,,,0,1
+restore,canonical-type-ops-outlives-pass,default,0,,,0,1
+restore,canonical-type-ops-outlives-pass,full,0,,,0,1
+restore,canonical-type-ops-outlives-pass,next,0,,,0,1
+restore,normalizing_implied_bounds,globally,1,28,28,1,1
