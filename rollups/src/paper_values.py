@@ -306,6 +306,37 @@ def report():
             label="abi_revert",
             group=group,
         )
+    for goal, policy in (("sign", "display"), ("exact", "capacity")):
+        fields = {"minimum": "minimum", "reads": "details", "attained": "attained"}
+        if goal == "sign":
+            fields.update(immediate="empty", early="before_union")
+        m.group(
+            "results/gain_summary",
+            goal + ".",
+            fields,
+            window="main",
+            subset="all",
+            decision=goal,
+            policy=policy,
+        )
+    m.group(
+        "results/gain_summary",
+        "sign.",
+        {"capacity": "details"},
+        window="main",
+        subset="all",
+        decision="sign",
+        policy="capacity",
+    )
+    m.group(
+        "results/gain_pooled_summary",
+        "sign.",
+        {"pooled": "details"},
+        window="main",
+        subset="all",
+        decision="sign",
+        policy="display",
+    )
     article_tables(m)
     return m
 

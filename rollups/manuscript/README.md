@@ -5,7 +5,7 @@
 [Article PDF](main.pdf) · [Editable sources](editable.zip) ·
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
-This 48-page review copy includes change point checks, stopping conditions
+This 49-page review copy includes change point checks, stopping conditions
 for summary counts, the archival analysis, the following
 week, official compiler cases, interventions on 24 measured variants
 of #165760 and checks of prediction errors on held-out combinations.

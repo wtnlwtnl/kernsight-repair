@@ -719,62 +719,104 @@ def review():
 
 
 def displays():
-    fig, ax = canvas(108)
-    label(ax, 1, 103.9, "a", "Five detail views in Rust #165760")
+    fig, ax = canvas(115)
+    label(ax, 1, 110.9, "a", "How the possible gain narrows in #165760")
     rec = read("display_replay").query("event==165760 and rule=='until_zero'").iloc[0]
     headers = read("display", folder="context").query("event==165760").set_index("member")
     study = read("cells", keep_default_na=False).query("event==165760").set_index("cell")
     keys = read("cells", folder="archive").set_index("cell")
+    bounds = read("gain_steps").query("event==165760 and policy=='capacity'").set_index("opened")
     remaining = set(study.index)
     check(len(remaining) == rec["flags"], "display example target")
     titles = [
         (1, "Member"),
-        (41, "Bot counts"),
-        (64, "Possible"),
-        (94.5, "New"),
-        (117.1, "Still open"),
+        (34.5, "Reported"),
+        (52.5, "New / cap"),
+        (69, "Found"),
+        (117.3, "Possible G"),
     ]
     for x, title in titles:
-        text(ax, x, 96.3, title, FADE, True, "left" if x < 2 else "right", 8)
-    line(ax, 1, 93, 118, 93, GREY)
-    scale = 22 / 85
-    for pos, v in enumerate(map(int, rec.order.split())):
-        y = 88.2 - 6.65 * pos
-        row = headers.loc[v]
-        a, b = int(row.primary), int(row.secondary)
-        hits = {i for i in remaining if str(v) in study.loc[i].matched.split()}
-        p = sum(keys.loc[i].category == "primary" for i in remaining)
-        cap = min(a, p) + min(b, len(remaining) - p)
-        check(len(hits) <= cap, "visible totals")
-        remaining -= hits
-        text(ax, 1, y, f"#{v}", INK, sz=8.15)
-        text(ax, 41, y, f"{a} / {b}", FADE, align="right", sz=8.15)
-        text(ax, 64, y, str(cap), BLUE, True, "right", 8.15)
-        box(ax, 67, y - 1.1, cap * scale, 2.2, LT)
-        if hits:
-            box(ax, 67, y - 1.1, len(hits) * scale, 2.2, TEAL)
-        text(ax, 94.5, y, str(len(hits)), TEAL, True, "right", 8.15)
-        text(ax, 117.1, y, str(len(remaining)), INK, True, "right", 8.15)
+        text(ax, x, 103.4, title, FADE, True, "left" if x == 1 else "right", 8)
+    left, right = 72, 100
+    line(ax, 1, 100.3, 118, 100.3, GREY)
+    scale = (right - left) / bounds.loc[0, "high"]
+    for pos, v in enumerate([0, *map(int, rec.order.split())]):
+        y = 95.7 - 6.26 * pos
+        r = bounds.loc[pos]
+        if pos:
+            row = headers.loc[v]
+            a, b = int(row.primary), int(row.secondary)
+            hits = {i for i in remaining if str(v) in study.loc[i].matched.split()}
+            p = sum(keys.loc[i].category == "primary" for i in remaining)
+            cap = min(a, p) + min(b, len(remaining) - p)
+            check(len(hits) <= cap and int(r.member) == v, "visible totals")
+            remaining -= hits
+            text(ax, 1, y, f"#{v}", INK, sz=8)
+            text(ax, 34.5, y, f"{a} / {b}", FADE, align="right", sz=8)
+            text(ax, 52.5, y, f"{len(hits)} / {cap}", INK, align="right", sz=8)
+        else:
+            text(ax, 1, y, "Before opening any detail", FADE, sz=8)
+        check(len(study) - len(remaining) == r.known_union, "gain union")
+        text(ax, 69, y, str(int(r.known_union)), INK, True, "right", 8.1)
+        line(ax, left, y, right, y, GRID, 1)
+        c = TEAL if r.low > 0 else BLUE
+        lo, hi = left + scale * r.low, left + scale * r.high
+        line(ax, lo, y, hi, y, c, 1.7)
+        ax.scatter([lo, hi], [y, y], color=c, s=14, marker="D" if lo == hi else "o", zorder=3)
+        value = str(int(r.low)) if r.low == r.high else f"{int(r.low)}–{int(r.high)}"
+        text(ax, 117.3, y, value, c, True, "right", 8.2)
     check(len(remaining) == rec["flags"] - rec.attainable, "complete example")
-    line(ax, 1, 56.8, 118, 56.8, GRID)
+    line(ax, 1, 60.6, 118, 60.6, GRID)
     data = read("certificate_summary").query("window=='main'").set_index("method")
-    label(ax, 1, 51.1, "b", "Details needed across all 73 complete rollups")
-    for j, (key, name, col) in enumerate(
+    goals = (
+        read("gain_summary")
+        .query("window=='main' and subset=='all'")
+        .set_index(["decision", "policy"])
+    )
+    label(ax, 1, 55.4, "b", "Detail views across 73 complete rollups")
+    cols = [(53, "Minimum"), (74.5, "Total"), (96, "Capacity"), (117.3, "Path")]
+    text(ax, 1, 48.2, "Question", FADE, True, sz=8)
+    for x, name in cols:
+        text(ax, x, 48.2, name, FADE, True, "right", 8)
+    line(ax, 1, 45.1, 118, 45.1, GREY)
+    for j, (key, desc) in enumerate(
         [
-            ("shown", "Show the union only", GREY),
-            ("minimum", "Certify, fewest possible", BLUE),
-            ("capacity", "Read by remaining capacity", TEAL),
-            ("positive", "Read positive or missing rows", BLUE),
-            ("one_untrusted", "Allow one stale row, fewest", RUST),
-            ("rows", "Read every row", GREY),
+            ("sign", "Is the gain positive?"),
+            ("exact", "How large is it?"),
+            ("union", "Which keys match?"),
         ]
     ):
-        y = 42.9 - j * 7.35
-        cost = data.loc[key, "details"]
-        text(ax, 1, y, name, INK, key == "capacity", sz=8.15)
-        box(ax, 46.4, y - 1.54, 60, 3.08, PALE)
-        box(ax, 46.4, y - 1.54, 60 * cost / data.loc["rows", "details"], 3.08, col)
-        text(ax, 117.1, y, f"{int(cost)}", INK if col == GREY else col, True, "right", 8.3)
+        y = 40.3 - j * 7.55
+        text(ax, 1, y, desc, INK, sz=8.15)
+        for number, ((x, _), order) in enumerate(
+            zip(cols, ["minimum", "display", "capacity", "path"], strict=True)
+        ):
+            if key == "union":
+                v = int(data.loc[order, "details"])
+            else:
+                v = int(
+                    goals.loc[(key, "path"), "minimum"]
+                    if order == "minimum"
+                    else goals.loc[(key, order), "details"]
+                )
+            shade = [FADE, BLUE, TEAL, PURPLE][number]
+            box(ax, x - 18, y - 1.35, 10, 2.7, PALE)
+            box(ax, x - 18, y - 1.35, 10 * v / 200, 2.7, shade)
+            text(ax, x, y, str(v), shade, True, "right", 8.1)
+    line(ax, 1, 21.6, 118, 21.6, GRID)
+    for j, (title, field, c) in enumerate(
+        [
+            ("Read positive or missing summaries in detail", "positive", BLUE),
+            ("Certify the union allowing one stale count, minimum", "one_untrusted", RUST),
+            ("Read every detail", "rows", FADE),
+        ]
+    ):
+        y = 17 - j * 6.45
+        v = int(data.loc[field, "details"])
+        text(ax, 1, y, title, INK, sz=8)
+        box(ax, 75.7, y - 1.3, 33.7, 2.6, PALE)
+        box(ax, 75.7, y - 1.3, 33.7 * v / int(data.loc["rows", "details"]), 2.6, c)
+        text(ax, 117.3, y, str(v), c, True, "right", 8.1)
     save(fig, 9)
 
 
