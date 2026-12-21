@@ -37,6 +37,33 @@ can change the status of many pairs. Counts are descriptive, with no
 claim that the pairs form independent samples. The tests compare these
 identities against direct enumeration on randomly generated small inputs.
 
+## What changed on the smaller match
+
+All nine diagnostic builds with the default settings used 16 units.
+We retained 2,996 names unique and in one unit on every version.
+Of 4,486,510 unordered pairs, 29,851 separated and 30,483 joined on
+#163359 relative to the parent. The merged build had the same pairwise
+grouping as #163359. Each of the other six had the parent's grouping.
+Restricting to the items also eligible under the one-unit override
+gave the same counts. This test has **one workload** and one proposed
+mechanism.
+
+| Compiler setting | Parent median | #163359 median | Change | Observed extremes |
+|---|---:|---:|---:|---:|
+| Default | 47,284,707,875 | 49,253,317,517 | +4.163% | +4.136 to +4.180% |
+| One unit | 29,579,718,063 | 29,591,745,046 | +0.041% | −0.007 to +0.093% |
+
+The [12 counts](results/partition_runs.csv) come from separate
+processes without diagnostic printing. Each row compares the two
+versions at the same setting. The reduction in the relative effect
+was 4.123 percentage points. Even taking the [least favorable
+extremes](results/partition_contrast.csv) gave 4.043 points and met
+the planned half-magnitude criterion. The ranges overlap for the
+single-unit comparison. This is consistent with the explanation by
+the developer. The change in setting can alter other optimizations,
+including implicit ThinLTO. It neither isolates a causal share nor
+tests the cost of the compiled program at run time.
+
 ## Offline calculation
 
 From `rollups/` the following uses only the standard library.
