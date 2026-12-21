@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>KernSight · Rust 源码实验</title>
+<style>
+:root{--ink:#152e41;--muted:#506576;--teal:#036956;--aqua:#ccf0e5;--rust:#a23b21;--sand:#ffede3;--line:#d6e2e6;--sea:#e9f6f4;--blue:#215f82;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.58 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(26px,3.1vw,38px);line-height:1.29;letter-spacing:-.025em;font-weight:710}
+h2{font-size:18px} h3{font-size:15px} .muted,.note,small,.label{color:var(--muted)} .note,small{font-size:13px}
+header{background:#122f42;color:white}
+.box{max-width:1330px;width:95%;margin:auto}
+.top,.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top{min-height:66px}.brand{display:flex;align-items:center;gap:11px;font-weight:670;letter-spacing:.04em}
+.glyph{width:30px;height:26px;display:grid;gap:3px;transform:skew(-14deg);padding-left:3px}
+.glyph i{height:6px;background:#83dbc5;display:block}.glyph i:nth-child(1){width:65%}.glyph i:nth-child(2){width:97%;background:#f5c796}.glyph i:nth-child(3){width:78%}
+.top .crumb{color:#bdd4db;font-size:13px;font-weight:430;letter-spacing:0}
+main{padding:26px 0 32px}
+.intro{margin:7px 0 20px;max-width:970px;color:var(--muted)}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bdcfd6;border-radius:7px;padding:7px 11px}
+button,select{cursor:pointer} button{font-weight:600} button:hover,select:hover{border-color:var(--teal);background:var(--sea)}
+button:disabled{cursor:default;opacity:.45}select{width:100%;min-height:39px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d39326;outline-offset:2px}
+:disabled{cursor:default}
+#lang{background:#1e4255;border-color:#527485;font-size:14px}#lang:hover{background:#29556c}
+.pills,.flex{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pills button{font:600 15px var(--mono);padding:12px 15px}
+.pills button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px 21px;min-width:0}
+.panel{margin-top:12px} .panel h2{margin-bottom:2px}
+#purpose{max-width:1020px}
+#members{margin:11px 0 15px;gap:6px}
+#members a{font-size:13px;color:var(--blue);padding:4px 9px;background:#f2f6f9;border-radius:5px;text-decoration:none;border-bottom:1px solid #dce6ec}
+#members a:hover,a{text-decoration:underline}a{color:var(--blue)}
+.control{display:grid;gap:13px;grid-template-columns:minmax(0,1.2fr) minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,1.2fr)}
+label.field{min-width:0;display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:620}
+label.field select{font-size:14px;font-weight:460}
+#bp{width:88px}input[type=range]{padding:0;width:110px;accent-color:var(--teal)}
+#caprow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:14px}
+#caprow .dot{width:5px;height:5px;background:var(--teal);display:inline-block;border-radius:50%}
+#caprow button{padding:6px 13px;font-weight:520}
+#caprow button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#caprow output{font:600 14px var(--mono);min-width:60px} #caprow{border-top:1px solid #e3ecef;padding-top:13px;margin-top:14px}
+#caprow strong{min-width:5em}
+#rule{margin-top:9px}
+.shelf{display:grid;gap:1px;background:#355468;grid-template-columns:1fr 1.12fr 1.1fr 1.4fr;overflow:hidden;border-radius:12px;margin:16px 0;color:white}
+.shelf>div{background:#17394c;padding:14px 20px;min-width:0}
+.shelf>div:first-child{background:#076459}
+.shelf b{display:block;font-size:25px;font-weight:630;line-height:1.25;overflow-wrap:anywhere;margin:3px 0}
+.shelf small{color:#d0e4e9;display:block}
+.shelf .code{font:600 16px/1.5 var(--mono);margin-top:6px}
+.duo{display:grid;gap:16px;grid-template-columns:minmax(425px,.97fr) minmax(475px,1.13fr);align-items:start}
+#detail{position:sticky;top:8px}.out{padding:0;border-radius:12px;overflow:hidden}
+.hd{padding:18px 19px 11px} .hd p{margin-top:3px}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#f1f6f8;color:#415768;font-size:12px;font-weight:600;text-align:right;padding:9px 7px;border-block:1px solid var(--line)}
+td{padding:7px;border-bottom:1px solid #e8eff1;text-align:right}
+td:first-child,th:first-child{padding-left:18px;text-align:left} td:last-child,th:last-child{padding-right:18px}
+tr:last-child td{border-bottom:0}
+.row:hover{background:#f3f8fa;cursor:pointer}.row.selected{background:#e3f3f3;box-shadow:inset 4px 0 var(--teal)}
+.row button{padding:1px 3px;font:600 14px var(--mono);color:#1b4c65;background:transparent;border:1px solid transparent;text-align:left}
+.row button[aria-pressed=true]{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.row .rate{min-width:80px;font:13px var(--mono)}
+.tag{border-radius:5px;font-size:12px;line-height:1.55;display:inline-block;padding:1px 7px;font-weight:590;white-space:nowrap}
+.ok{background:var(--aqua);color:#045745}.no{color:var(--rust);background:var(--sand)}.neutral{color:#425e6e;background:#eef3f5}
+.best{background:var(--teal);color:white}.yes{color:var(--teal)}.fail{color:var(--rust)}
+#why{margin-top:7px;color:var(--muted)}#proof{margin:9px 0 5px}
+.evidence{padding:0 18px 13px;display:grid;gap:5px}.met{display:flex;justify-content:space-between;gap:4px;align-items:center;color:var(--muted);font-size:13px}
+#graph{padding:8px 17px 4px}.chartrow{display:grid;grid-template-columns:1.35fr 1fr 83px;align-items:center;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #e7edef}
+.chartrow:last-child{border:0}.item{min-width:0;overflow-wrap:anywhere;line-height:1.35}.item b{font-weight:610}.item small{display:block;font-size:12px;margin-top:2px}
+.bar{height:9px;background:#edf2f4;border-radius:3px;position:relative}.bar i,.bar span,.bar em{position:absolute;border-radius:2px;display:block}
+.bar i{top:0;height:9px;background:#289982}.bar .bad{background:#cb6443}
+.bar span{top:-3px;bottom:-3px;width:1px;background:#7c939e}.bar em{top:-4px;bottom:-4px;width:2px;background:#293f5b}
+.num{font:600 13px var(--mono);text-align:right}
+.sub{padding:10px 18px 16px}.sub .note{margin-top:4px}summary{cursor:pointer;font-size:14px;font-weight:610;color:var(--blue)}details[open] summary{margin-bottom:7px}
+.measure{margin:5px 0 4px;padding:7px 0;border-top:1px solid #dde8ec;overflow-wrap:anywhere}
+.measure code{font-size:12px}code{font-family:var(--mono)}
+.notes{margin-top:17px;font-size:14px;color:var(--muted)} .notes p{margin:9px 0}.notes summary{color:var(--ink);font-size:16px}
+.fine{font-size:12px;letter-spacing:.01em;padding:13px 0;color:var(--muted)}
+#export{font-size:14px;color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:990px){
+.duo{grid-template-columns:1fr 1fr;gap:11px}.control,.shelf{grid-template-columns:1fr 1fr}
+#detail{position:static}.chartrow{grid-template-columns:1fr 72px 72px;gap:6px}
+td,th{padding-inline:5px}td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-right:12px}
+}
+@media(max-width:820px){.duo{grid-template-columns:1fr}.duo .out:last-child{grid-row:1} .left .scroll{max-height:440px} }
+@media(max-width:600px){
+.box{width:93%}.top{min-height:54px}.top .crumb{display:none}main{padding-top:18px}body{font-size:14px}
+.control{grid-template-columns:1fr}.control .field{min-width:0} .card{padding:14px}
+.out{padding:0}.intro{margin:6px 0 14px}.shelf>div{padding:12px 11px}.shelf b{font-size:20px}.shelf .code{font-size:14px}
+.pills{justify-content:space-between;width:100%;gap:3px}.pills button{font-size:13px;padding:10px 4px;flex:auto}
+.hd{padding:12px}.chartrow{font-size:12px;grid-template-columns:minmax(0,1fr) 20% 75px}.num{font-size:12px}
+th{font-size:11px}td{font-size:12px}.row .rate{font-size:12px;min-width:65px}.row button{font-size:12px}
+td,th{padding-inline:4px}.row .tag{font-size:11px;padding:1px 4px}.sub,#graph,.evidence{padding-inline:12px}
+#caprow{gap:7px}#caprow button{padding:6px 9px}#caprow strong{width:100%}
+}
+@media print{body{background:white}.duo{display:block}#detail{position:static;break-inside:avoid}#lang,#export,input[type=range]{display:none}.scroll{max-height:none!important}.shelf>div{color:var(--ink);background:white}.shelf small{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="box top">
+<div class="brand"><span aria-hidden="true" class="glyph"><i></i><i></i><i></i></span>KernSight <span class="crumb" id="crumb"></span></div>
+<button id="lang" type="button">English</button>
+</div></header>
+<main class="box">
+<h1 id="title"></h1><p class="intro" id="intro"></p>
+<div class="between"><nav id="cases" class="pills"></nav><button id="export"></button></div>
+<section class="card panel">
+<div class="between"><h2 id="purpose"></h2><small id="mode-note"></small></div>
+<div id="members" class="flex"></div>
+<div class="control">
+<label class="field"><span id="policy-label"></span><select id="policy"></select></label>
+<label class="field"><span id="scope-label"></span><select id="scope"></select></label>
+<label class="field"><span id="source-label"></span><select id="source"></select></label>
+<label class="field"><span id="how-label"></span><select id="how"></select></label>
+</div>
+<div id="caprow"><strong id="capname"></strong>
+<div id="presets" class="flex"></div>
+<label class="flex"><span id="own"></span><input id="bp" type="number" min="0" max="10000" step="1" inputmode="numeric"></label>
+<input id="slider" type="range" min="0" max="500" step="1">
+<output for="bp slider" id="level"></output></div>
+<p class="note" id="rule"></p>
+</section>
+<div class="shelf" id="summary" aria-live="polite"></div>
+<div class="duo">
+<section class="card out left">
+<div class="hd"><h2 id="option-title"></h2><p class="note" id="option-note"></p></div>
+<div class="scroll"><table id="table"><thead id="cols"></thead><tbody id="choices"></tbody></table></div>
+</section>
+<section class="card out" id="detail" aria-live="polite">
+<div class="hd"><div class="between"><h2 id="selection"></h2><span id="selected-tag"></span></div>
+<p id="why"></p><p id="proof" class="note"></p>
+<div class="between"><button id="prev" type="button"></button>
+<button id="best" type="button"></button><button id="next" type="button"></button></div>
+</div><div id="witnesses" class="evidence"></div>
+<div class="sub"><h3 id="ir-title"></h3><p class="note" id="caption"></p></div>
+<div id="graph"></div>
+<div class="sub"><details id="raw"><summary id="raw-title"></summary><div id="raw-list"></div></details></div>
+</section>
+</div>
+<details class="card notes" id="notes"><summary id="read-title"></summary><div id="read-list"></div></details>
+<p class="fine" id="fine"></p><noscript>请在本地浏览器开启 JavaScript。 Enable JavaScript in your local browser.</noscript>
+</main>
+<script id="payload" type="application/json">__MENUS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('payload').textContent);
+const events = [...new Set(data.map(m=>m.event))];
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const html = (id, s) => el(id).innerHTML=s;
+const put = (id,s) => el(id).textContent=s;
+let en=false;
+const t=(zh,eng)=>en?eng:zh;
+const none=()=>t('无','None');
+const nfmt = x=>Number(x).toLocaleString('en-US');
+const label = (m,key)=>({
+  hello_debug:'hello · debug',hello_opt:'hello · opt',unused:'unused-warnings',derive_doc:'derive · rustdoc',path8:t('8 段路径','8-part paths')
+}[key]||m.keys[key].label);
+const witness = k=>({
+  symbol:t('两种 Windows 目标的六处符号后缀','Six Windows symbol suffixes'),
+  diagnostic:t('分组诊断及三处注释','Grouped diagnostic and three notes'),
+  move:t('Move 特性示例通过编译','Move fixture compiles'),
+  span:t('宏路径标注在正确的行和列','Exact macro path location'),
+  doc:t('文档链接及三个片段均保留','Documentation link and three fragments')
+}[k]);
+const rules = code=>({
+  remove:t('只允许撤回','Removal only'),
+  spell:t('撤回并保留符号','Removal + symbols'),
+  replace:t('可替换且保留符号','Allow replacement + symbols'),
+  all_witnesses:t('可替换且保留四项功能','Allow replacement + all four checks'),
+  cost:t('只限制指令数','Cost only'),
+  docs:t('保留文档内容','Retain documentation'),
+  docs_gains:t('保留文档与四项性能收益','Keep docs and four gains')
+}[code]);
+const strings = ()=>({
+  crumb:t('Rust 编译器  /  源码干预实验','Rust compiler  /  Source interventions'),
+  lang:t('English','中文'),
+  title:t('最少需要撤回或替换几项改动？','Which changes need to be removed or replaced?'),
+  intro:t('从一次真实的批量合并出发，检查每一种实测组合。选择要保留的行为和性能上限，再看哪些方案可行、哪些输入会让方案失效。','Start with a real Rust rollup. Set a cost limit and choose which behavior to preserve. Inspect each measured combination and see exactly which input rules one out.'),
+  'policy-label':t('保留条件','Required behavior'),
+  'scope-label':t('目标输入','Target inputs'),
+  'how-label':t('三次测量的取值','Three-run comparison'),
+  capname:t('允许增幅','Allowed increase'),
+  own:t('自定义基点','Custom bp'),
+  export:t('导出当前比较 CSV','Export current CSV'),
+  'option-title':t('全部候选组合','All eligible alternatives'),
+  'ir-title':t('每个输入相对参考版本的变化','Change from each reference'),
+  'raw-title':t('查看三次原始指令数与精确判定','Show all three counts and the exact comparison'),
+  'read-title':t('判定方法、实验范围和数据来源','Rules, scope and evidence'),
+  prev:t('上一项','Previous'),
+  next:t('下一项','Next'),
+  best:t('定位最少改动','Fewest edits'),
+  fine:t('离线数据页 · 计量单位为编译器的用户态指令引用次数。没有测量生成程序的运行速度。','Offline artifact · Counts are user-mode compiler instruction references. The generated programs were never timed.')
+});
+function fill(id, opts, value){
+  html(id,opts.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join(''));
+  el(id).value=value;
+  if(el(id).selectedIndex===-1)el(id).selectedIndex=0;
+}
+function initial(event){
+  let large=event===165760;
+  return {event,mode:large?'link':'single',rebuilt:false,condition:large?'all_witnesses':event===162859?'docs_gains':'cost',scope:'all',bp:20,how:1,selected:large?'R-111':'1111'};
+}
+let state=initial(events[0]), current, view;
+const getMenu=s=>data.find(d=>d.event===s.event&&d.mode===s.mode);
+function compute(menu, opt){
+  const eligible=menu.tests[opt.condition];
+  const needed=menu.order.filter(k=>{
+    const task=menu.keys[k];
+    if(task.group==='protect')return opt.condition==='docs_gains';
+    return opt.scope==='all'||opt.scope===k||(opt.scope==='core'&&task.group==='core')||(opt.scope==='primary'&&task.primary)||(opt.scope.startsWith('omit:')&&task.family!==opt.scope.slice(5));
+  }).filter(k=>!opt.scope.startsWith('omit:')||menu.keys[k].family!==opt.scope.slice(5));
+  if(!eligible||!needed.some(k=>menu.keys[k].group!=='protect'))throw new Error('empty scope or unknown policy');
+  const values=(id,k)=>menu.counts[opt.rebuilt&&id===menu.whole?'rebuild':id][k];
+  const rows=[];
+  for(const [id,rule] of Object.entries(menu.options)){
+    if(rule.forward&&!['replace','all_witnesses'].includes(opt.condition))continue;
+    const missing=eligible.filter(w=>!rule.witnesses.includes(w));
+    const evidence=needed.map(k=>{
+      const meta=menu.keys[k], protect=meta.group==='protect';
+      const ref=protect?menu.whole:menu.parent;
+      let [a,b]=opt.bp===null?meta.transferred:[opt.bp,10000];
+      const x=values(id,k), y=values(ref,k);
+      const pairs=[0,1,2].map(i=>{
+        const c=x[i], d=y[id===ref?i:2-i];
+        const left=BigInt(c)*BigInt(b), right=BigInt(d)*(BigInt(b)+BigInt(a));
+        return {c,d,pct:100*(c/d-1),pass:left<=right,left:String(left),right:String(right)};
+      });
+      return {k,ref,x,y,protect,pairs,a,b,pct:100*a/b};
+    });
+    const fails=[0,1,2].map(i=>evidence.filter(v=>!v.pairs[i].pass).length);
+    const pass=fails.map(f=>!missing.length&&!f);
+    rows.push({id,edits:rule.edits,missing,evidence,fails,pass,witnesses:rule.witnesses});
+  }
+  rows.sort((a,b)=>a.edits-b.edits||(a.id<b.id?-1:1));
+  const stats=[0,1,2].map(i=>{
+    const ok=rows.filter(r=>r.pass[i]);
+    const min=ok.length?ok[0].edits:null;
+    return {min,ok:ok.map(r=>r.id),ties:ok.filter(r=>r.edits===min).map(r=>r.id)};
+  });
+  const uniform=rows.filter(r=>r.pass[2]&&r.edits===stats[0].min).map(r=>r.id);
+  const floor=[0,1,2].map(i=>{
+    let bp=Infinity, ids=[];
+    for(const r of rows){
+      if(r.missing.length)continue;
+      const level=Math.max(0,...r.evidence.map(v=>{
+        const {c,d}=v.pairs[i];
+        return c<=d?0:Number((BigInt(c-d)*10000n+BigInt(d)-1n)/BigInt(d));
+      }));
+      if(level<bp){ids=[r.id];bp=level}
+      else if(level===bp)ids.push(r.id);
+    }
+    return {bp,ids};
+  });
+  return {rows,stats,uniform,needed,floor};
+}
+function setup(){
+  const m=getMenu(state), large=m.event===165760, docs=m.event===162859;
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.title=t('KernSight · Rust 源码实验','KernSight · Rust source studies');
+  for(const [key,value] of Object.entries(strings()))put(key,value);
+  el('cases').setAttribute('aria-label',t('选择合并','Select a rollup'));
+  html('cases',events.map(e=>`<button data-event="${e}" aria-pressed="${e===m.event}">#${e}</button>`).join(''));
+  const profile={
+    165760:t('24 个成员，固定其中 20 个。其余 4 个可以撤回，首项还可换用上游的替代实现。','Hold 20 of 24 members fixed. Each of the other four can be removed. The first also has an upstream replacement.'),
+    162859:t('4 个成员共有 16 种组合。除 14 个告警输入外，还能要求保留文档内容和 4 项已有的性能收益。','All 16 subsets of four members. Besides 14 flagged inputs, you can protect the rendered documentation and four improvements.'),
+    164224:t('4 个成员，16 种组合。4 个告警来自两个基准，单个成员最多匹配 2 项，其他成员没有新增匹配。','All 16 subsets. Four alerts on two benchmarks. One member matched two alerts. Others added none.'),
+    166613:t('4 个成员，16 种组合。4 个告警都来自 include-blob，单独测量各成员时没有匹配。','All 16 subsets. Four alerts on include-blob. No member had a matching alert in isolation.')
+  };
+  put('purpose',profile[m.event]);
+  put('mode-note',t('源码重建 · 单机','Source builds · one host'));
+  const desc=large?[t('符号','Symbols'),t('诊断','Diagnostic'),t('Move 特性','Move'),t('路径','Paths')]:docs?[t('借用检查','Borrows'),t('再导出','Reexports'),t('宏','Macros'),t('降级转换','Lowering')]:[];
+  const href=(c,n,h)=>`<a href="https://github.com/rust-lang/rust/pull/${n}" rel="noopener noreferrer" target="_blank">${c} · #${n} ${esc(h)}</a>`;
+  html('members',m.members.map((n,i)=>href('ABCD'[i],n,desc[i]||'')).join('')+(large?href('R',165881,t('替代 A','Replaces A')):''));
+  fill('policy',Object.keys(m.tests).map(k=>[k,rules(k)]),state.condition);
+  let items=[['all',t('全部目标','All targets')]];
+  let ts=m.order.filter(k=>m.keys[k].group!=='protect');
+  if(docs)items.push(['core',t('每种成员方向取一项','One per sign pattern')]);
+  if(ts.some(k=>m.keys[k].primary))items.push(['primary',t('仅平台主基准','Primary benchmarks')]);
+  const targetFamilies=[...new Set(ts.map(k=>m.keys[k].family))];
+  const families=state.condition==='docs_gains'?[...new Set(m.order.map(k=>m.keys[k].family))]:targetFamilies;
+  for(const f of families){
+    if(targetFamilies.every(h=>h===f))continue;
+    items.push(['omit:'+f,t('去掉 ','Drop ')+f]);
+  }
+  for(const k of ts)items.push([k,(large?'':k+' · ')+label(m,k)]);
+  fill('scope',items,state.scope);state.scope=el('scope').value;
+  put('source-label',large?t('Hello 输出模式','Hello output'):t('合并版本','Whole build'));
+  fill('source',large?[['link',t('生成可执行文件','Executable')],['object',t('只生成目标文件','Object only')]]:[['first',t('第一次构建','First build')],['rebuild',t('独立重建','Rebuild')]],large?m.mode:state.rebuilt?'rebuild':'first');
+  fill('how',[[1,t('中位数','Medians')],[2,t('最不利取值','Least favorable')],[0,t('最有利取值','Most favorable')]],state.how);
+  let levels=[10,20,50,100];if(!large)levels.push(null);
+  html('presets',levels.map(i=>`<button data-cap="${i}" aria-pressed="${i===state.bp}">${i===null?t('按配置换算','By input'):i/100+'%'}</button>`).join(''));
+  el('slider').setAttribute('aria-label',t('选择 0 到 500 基点','Set zero through 500 basis points'));
+  put('option-note',large?t('A 为原实现，Z 为撤回，R 为替代。后三位依次为 B、C、D。1 保留，0 撤回。点击行可查证据。','A original, Z removed, R replacement. The last bits represent B, C and D. A 1 retains a change. Select any row.'):t('从左到右依次是 A、B、C、D。1 为保留，0 为撤回。点击行可查证据。','Bits represent A, B, C, D in order. A 1 keeps a member. A 0 removes it. Select any row.'));
+  html('cols','<tr>'+[t('组合','State'),t('改动','Edits'),t('缺项','Missing'),t('超限','Over'),t('最大增幅','Peak Δ'),t('判定','Verdict')].map(h=>`<th scope="col">${h}</th>`).join('')+'</tr>');
+  const text=[
+    t('各组合在当前目标上的指令数必须小于或等于参考值乘以一加允许增幅。每次撤回计 1 项，替换 A 也计 1 项。先检查功能条件，再从全部可行组合中找改动数最少的。参考标记 P 指合并前版本，W 指整批合并。多个方案可能并列。','Each target must stay at or below its reference times one plus the tolerance. Each removal costs one edit. Replacing A also costs one. Among states meeting the behavior and cost requirements, minimize the number of edits. Ties are retained. P denotes the parent and W the whole merge.'),
+    t('1 个基点是 0.01%。按配置换算采用当时平台未越界的最大整数增量与旧参考值之比，作为本地对照的容许幅度。原始计数均为整数。判定使用精确的整数交叉乘法，屏幕上的百分数经过舍入。','One basis point is 0.01%. The per-input option transfers the archived largest unflagged integer increase divided by the old reference as a tolerance for the local data. Comparisons use exact integer products. Displayed percentages are rounded.'),
+    t('最不利取值用候选的最大值和参考的最小值。最有利取值反过来。同一版本和自己比较时始终相等。“始终最优”要求在这两种极端间所有可能取值下都可行，且改动数等于最有利时的最低值。所用范围只来自三次测量，不能当成置信区间。','Least favorable uses the largest candidate and smallest reference. Most favorable reverses these choices. A version compared with itself always ties. Uniform optima remain feasible throughout the three-run intervals and match the most favorable minimum edit count. The intervals have no confidence interpretation.'),
+    large?t('原合并版本为 A-111。参考值来自真正的合并前版本。Z-000 仍保留另外 20 个成员。只有 Hello 的两个目标会切换输出方式。链接模式下，整批版本使用再次构建的同一棵源码树。链接模式的计数不含外部链接器。','A-111 is the whole merge. Targets use the true pre-merge parent, even though Z-000 still keeps 20 members. Only the two hello inputs switch output mode. Executable mode uses the rebuilt whole tree and excludes a separate count for the external linker.'):t('0000 是合并前版本，1111 是完整合并。重建选项将候选和参考中的 1111 同时替换为另一次构建。','0000 is the pre-merge parent and 1111 is the whole. Rebuild replaces 1111 everywhere, including where it serves as a reference.'),
+    t('只允许本页列出的改动，功能条件也仅覆盖指定测试。“无可行解”仅针对这些实测组合和当前输入。其他修复仍可能成功。没有把另行开发的路径优化混到这个实验里。','Only the listed changes are allowed. Behavior is evaluated on named tests. An empty set rules out only these measured choices on the current inputs. The separately developed span optimization is outside this menu.')
+  ];
+  html('read-list',text.map(p=>'<p>'+esc(p)+'</p>').join('')+
+    `<a href="https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups/${large?'factorial':docs?'powerset':'controls/'+m.event}" target="_blank" rel="noopener noreferrer">${t('实验记录与代码','Raw observations and code')} ↗</a>`);
+  update();
+}
+const signed = n => (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(3)+'%';
+const peak = (r,i)=>Math.max(...r.evidence.map(e=>e.pairs[i].pct));
+function tag(r){
+  const i=state.how, ok=r.pass[i];
+  let text=ok?t('可行','Pass'):t('超限','Over');
+  let css=ok?'ok':'no';
+  if(r.missing.length){text=t('缺项','Missing');css='neutral'}
+  if(ok&&view.stats[i].min===r.edits){text=t('最少','Best');css='best'}
+  return `<span class="tag ${css}">${text}</span>`;
+}
+function update(){
+  current=getMenu(state);
+  const m=current, i=state.how, service=state.bp===null;
+  for(const b of el('presets').children)b.setAttribute('aria-pressed',String(b.dataset.cap===String(state.bp)));
+  el('bp').value=service?'':state.bp;el('slider').value=service?0:Math.min(500,state.bp);
+  put('level',service?t('各异','Varies'):(state.bp/100).toFixed(2)+'%');
+  put('rule',t('1 基点 = 0.01%。目标输入与合并前版本比较。','1 bp = 0.01%. Targets are compared with the pre-merge parent.')+
+    (state.condition==='docs_gains'?t('已有收益与完整合并比较。',' Gains are compared with the whole merge.'):'')+
+    (service?t('按配置使用原平台阈值比例，仅作敏感性分析。',' Per-input tolerance ratios come from the original service. Use this for sensitivity only.'):'')+
+    (state.bp!==null&&![10,20,50,100].includes(state.bp)?t('当前是自行设定的探索值。',' This is an exploratory tolerance.'):''));
+  view=compute(m,state);
+  const now=view.stats[i], rows=view.rows;
+  if(!rows.some(r=>r.id===state.selected))state.selected=m.whole;
+  const cell=(k,n,s,kind='')=>`<div><small>${k}</small><b class="${kind}">${n}</b><small>${s}</small></div>`;
+  const cost=v=>v.min===null?'∞':v.min;
+  const rangeText=view.stats[0].min===null?t('最有利取值下也无解','Even the best case fails'):t('最有利至最不利','Best to worst')+'   '+cost(view.stats[0])+' – '+cost(view.stats[2]);
+  const minimum=view.floor[i], exists=now.ok.length>0;
+  const hint=minimum.ids.length?t('单一上限至少需 ','A common cap needs ')+(minimum.bp/100).toFixed(2)+'%'+t('（整基点）',' (whole bp)'):t('仅功能条件已排除全部方案','No state passes behavior checks');
+  html('summary',
+    cell(t('最少改动数','Minimum edits'),now.min===null?t('无可行解','Infeasible'):now.min,
+         rangeText)+
+    cell(t('可行组合','Feasible states'),now.ok.length+' / '+rows.length,t('检查输入数','Inputs tested')+'   '+view.needed.length)+
+    cell(t('当前最优组合','Minimum states'),now.ties.join(' · ')||none(),exists?t('并列项全部列出','Includes every tie'):hint,'code')+
+    cell(t('取值变化时始终最优','Uniform optima'),view.uniform.join(' · ')||none(),t('以三次实测范围为界','Over the three-run ranges'),'code'));
+  html('choices',rows.map(r=>`<tr class="row" data-row="${r.id}"><td><button aria-pressed="false">${r.id}</button></td><td>${r.edits}</td><td>${r.missing.length}</td><td>${r.fails[i]}</td><td class="rate ${r.fails[i]?'fail':'yes'}">${signed(peak(r,i))}</td><td>${tag(r)}</td></tr>`).join(''));
+  el('best').disabled=!exists&&!minimum.ids.length;
+  put('best',exists?t('定位最少改动','Fewest edits'):t('查看所需上限最低的组合','Smallest cap needed'));
+  show(state.selected);
+}
+function show(id){
+  const m=current,i=state.how,xx=view.rows;
+  const r=xx.find(a=>a.id===id);if(!r)return;
+  state.selected=id;
+  for(const a of el('choices').children){
+    const match=a.dataset.row===id;
+    a.classList.toggle('selected', match);a.querySelector('button').setAttribute('aria-pressed',String(match));
+  }
+  put('selection',t('组合 ','State ')+id);
+  html('selected-tag',tag(r));
+  const large=m.event===165760, required=m.tests[state.condition], removed=[];
+  if(id.startsWith('Z'))removed.push(m.members[0]);
+  const digits=id.substring(large?2:0);
+  for(let index=0;index<digits.length;index++)if(digits[index]==='0')removed.push(m.members[index+(large?1:0)]);
+  const text=[];
+  if(id[0]==='R')text.push(t('用 #165881 替代 #165458','Replace #165458 with #165881'));
+  if(removed.length)text.push(t('撤回 ','Remove ')+removed.map(n=>'#'+n).join(' · '));
+  put('why',text.join(t('。','. '))||t('保留整批改动','Keep the complete merge'));
+  put('proof',t(`检查 ${r.evidence.length} 个输入，${r.fails[i]} 个超限。${r.missing.length} 项必要的功能检查未满足。`,
+    `${r.fails[i]} of ${r.evidence.length} inputs exceed the limit. ${r.missing.length} required behavior checks fail.`));
+  const available=[...new Set(Object.values(m.tests).flat())];
+  html('witnesses',available.map(w=>{
+    const ok=r.witnesses.includes(w),req=required.includes(w);
+    return `<div class="met"><span>${esc(witness(w))}</span><span class="tag ${req?ok?'ok':'no':'neutral'}">${ok?'✓':'×'} ${req?t('必需','Required'):t('仅展示','Shown only')}</span></div>`;
+  }).join(''));
+  const ev=[...r.evidence].sort((a,b)=>(b.pairs[i].pct-b.pct)-(a.pairs[i].pct-a.pct));
+  const max=Math.max(.001,...ev.map(v=>Math.max(Math.abs(v.pairs[i].pct),v.pct)));
+  const left=Math.min(-max*.18,...ev.map(e=>e.pairs[i].pct))*1.03;
+  const right=Math.max(max*.18,...ev.map(e=>Math.max(e.pairs[i].pct,e.pct)))*1.03;
+  const place=p=>100*(p-left)/(right-left), zero=place(0);
+  put('caption',t('负值表示指令减少。细灰线为零，深色短线为上限，按距离上限由高到低排列。','Negative values use fewer instructions. Gray marks zero, navy marks the cap. Sorted by excess over each cap.'));
+  html('graph',ev.map(v=>{
+    const pair=v.pairs[i],x=pair.pct;
+    const k=label(m,v.k),parts=k.split(' · '), name=parts.shift();
+    const hint=[...parts,(v.protect?'W':'P')+' · '+t('上限 ','cap ')+(Math.round(v.pct*10000)/10000)+'%'].join(' · ');
+    const txt=(v.protect?t('保护 ','Gain '):'')+name;
+    return `<div class="chartrow"><span class="item"><b>${esc(txt)}</b><small>${esc(hint)}</small></span><div aria-hidden="true" class="bar"><i class="${pair.pass?'':'bad'}" style="left:${Math.min(zero,place(x))}%;width:${Math.abs(zero-place(x))}%"></i><span style="left:${zero}%"></span><em style="left:${place(v.pct)}%"></em></div><span class="num ${pair.pass?'yes':'fail'}">${signed(x)} ${pair.pass?'✓':'×'}</span></div>`;
+  }).join(''));
+  html('raw-list',ev.map(v=>{
+    const q=v.pairs[i];
+    return `<div class="measure"><b>${esc(label(m,v.k))}</b><br>
+         <small>${r.id} · ${v.x.map(nfmt).join(' / ')}</small><br>
+         <small>${v.ref} · ${v.y.map(nfmt).join(' / ')}</small><br>
+         <code>${q.c} × ${v.b} ${q.pass?'≤':'>'} ${q.d} × ${BigInt(v.a)+BigInt(v.b)}</code></div>`;
+  }).join(''));
+}
+function saveCSV(){
+ const i=state.how;
+ let lines=[['event','mode','whole_rebuilt','policy','scope','comparison','bp','state','edits','missing','feasible','min_edits_here','always_optimal','input','name','reference','x1','x2','x3','ref1','ref2','ref3','candidate','base','cap_delta','cap_base','left_product','right_product','within_limit']];
+ for(const r of view.rows)for(const v of r.evidence){
+   const p=v.pairs[i];
+   lines.push([current.event,current.mode,+state.rebuilt,state.condition,state.scope,['low','median','high'][i],state.bp??'service',r.id,r.edits,r.missing.join(' '),+r.pass[i],+view.stats[i].ties.includes(r.id),+view.uniform.includes(r.id),v.k,current.keys[v.k].label,v.ref,...v.x,...v.y,p.c,p.d,v.a,v.b,p.left,p.right,+p.pass]);
+ }
+ const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+ const blob=new Blob([lines.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rust-${current.event}-${current.mode}-${state.condition}.csv`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+el('lang').onclick=()=>{en=!en;setup()};
+el('cases').onclick=e=>{if(e.target.dataset.event){state=initial(Number(e.target.dataset.event));setup();}};
+el('export').onclick=saveCSV;
+el('policy').onchange=e=>{state.condition=e.target.value;setup()};
+el('scope').onchange=e=>{state.scope=e.target.value;update()};
+el('source').onchange=e=>{
+  if(state.event===165760)state.mode=e.target.value;
+  else state.rebuilt=e.target.value==='rebuild';
+  update();
+};
+el('how').onchange=e=>{state.how=Number(e.target.value);update()};
+el('presets').onclick=e=>{const v=e.target.dataset.cap;if(v){state.bp=v==='null'?null:Number(v);update();}};
+el('slider').oninput=e=>{state.bp=Number(e.target.value);update()};
+el('bp').onchange=e=>{
+  const b=e.target.valueAsNumber;
+  if(Number.isFinite(b))state.bp=Math.round(Math.max(0,Math.min(10000,b)));
+  update();
+};
+el('choices').onclick=e=>{
+ const a=e.target.closest('[data-row]');if(a){show(a.dataset.row);if(window.innerWidth<=820)el('detail').scrollIntoView({block:'start'});}
+};
+function step(d){const q=view.rows,i=q.findIndex(r=>r.id===state.selected);show(q[(i+q.length+d)%q.length].id)}
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+el('best').onclick=()=>show(view.stats[state.how].ties[0]||view.floor[state.how].ids[0]);
+setup();
+</script>
+</body>
+</html>
