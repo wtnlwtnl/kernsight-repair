@@ -40,6 +40,7 @@ scripts, paths and inputs.
 
 The analysis input files contain the retained observations. A new run
 does not need to simulate this interruption.
+
 ## UI driver and diagnostic output
 
 On the original compiler, the first failing test triggered Rust's
@@ -50,3 +51,33 @@ and repeated the entire 60-source batch. The recorded result includes
 the failure. Earlier successful batches were already complete and were
 retained. We then added a separately reported execution check for
 all 20 inputs marked run-fail. See the [UI plan](repair/ui/PLAN.md).
+
+## 21 December 2026, around 19:18
+
+The session was interrupted again. We confirmed that the earlier
+processes had stopped before restarting. The same scratch volumes,
+affinities and pinned inputs were available. No elapsed-time
+comparisons use the interrupted jobs.
+
+* #164187, parent, had a complete original triplicate and two of three
+  controlled counts. We retained the first and repeated **all three**
+  controlled runs. The partition measurements retained three complete
+  counts on the parent and repeated the unfinished fourth run. The
+  image compilation for #164609 had yet to return its first count.
+* Both had a complete build and a sealed installation. Its main
+  profile had logged all 75 initial counts, the syntax comparison,
+  six link counts and 13 of 18 library counts. The profile had not
+  been saved. We repeated all of it using the frozen installation,
+  first verifying its hashes against the sealed package. The build
+  object for this installation records the announcement of the build
+  and the start of its first profile as outer time bounds. The precise
+  build completion time was lost. These times are not outcomes.
+* The separate measurements on Whole restarted cell 302 at repetition
+  one, discarding the first repetition from the incomplete triplicate.
+  The Replacement build resumed from its existing Cargo artifacts.
+* The UI harness repeated the incomplete second imports batch. The
+  third revealed six files under an upstream `compiletest-ignore-dir`
+  marker. We verified the marker and the collector source, corrected
+  the expected roster and repeated this batch with the same inputs.
+  See [the follow-up](repair/ui/PLAN.md) for the paired check of
+  standard library paths.
