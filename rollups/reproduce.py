@@ -34,7 +34,7 @@ ARCHIVE_SCRIPTS = (
     "quartets",
     "local",
 )
-OTHER_RESULTS = ("replication", "factorial", *SOURCE_GROUPS)
+OTHER_RESULTS = ("replication", "factorial", "repair", *SOURCE_GROUPS)
 
 
 def same_field(x, y):
@@ -92,6 +92,7 @@ def prepare(root):
         "mechanism",
         "replication",
         "factorial",
+        "repair",
         "powerset",
         "controls",
     ):
@@ -151,6 +152,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/transport.py")
         call("src/comparator.py")
         call("src/factorial_results.py")
+        call("src/repair_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         for folder in OTHER_RESULTS:

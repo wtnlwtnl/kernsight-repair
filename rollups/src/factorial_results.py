@@ -38,7 +38,7 @@ def summarize_runs(label, runs, link=False):
     return {k: cost(group[k]) for k in keys}
 
 
-def witnesses(d, symbols):
+def diagnostic_witnesses(d):
     for k, n in UI.items():
         check(d[k]["file"] == n and d[k]["status"] in (0, 1), "diagnostic input or tool failure")
     b, c, h = (d[k] for k in "BCD")
@@ -59,15 +59,18 @@ def witnesses(d, symbols):
         and r["positions"] == [[20, 17, 20, 23]]
         for r in h["reports"]
     )
+    return dict(diagnostic=int(grouped), move=int(accepted), path=int(path))
+
+
+def witnesses(d, symbols):
+    behavior = diagnostic_witnesses(d)
     check(len(symbols) == 9 and all(x["supported"] for x in symbols), "unsupported target")
     values = {x["target"].split("-")[-1] + "_" + x["test"]: x["matched"] for x in symbols}
     spelling = values["msvc_assembly_target"] == values["gnu_assembly_target"] == 3
     return dict(
         spelling=int(spelling),
-        diagnostic=int(grouped),
-        move=int(accepted),
-        path=int(path),
-        all_four=int(spelling and grouped and accepted and path),
+        **behavior,
+        all_four=int(spelling and all(behavior.values())),
         **values,
     )
 

@@ -1,0 +1,8 @@
+--- a/compiler/rustc_span/src/lib.rs
++++ b/compiler/rustc_span/src/lib.rs
+@@ -1180,4 +1180,5 @@
+     ///     ^^^^^^^^^^^^^^^^^^^^
+     /// ```
++    #[inline]
+     pub fn to(self, end: Span) -> Span {
+         // Inline-only fast path. Inline contexts are by far the most common case, checking for them

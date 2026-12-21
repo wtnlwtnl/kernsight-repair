@@ -1,0 +1,621 @@
+{
+  "bootstrap": "8a28c3a04fbeb001d68a466e92e890c26fe6a462428bfb1918804175276eeb76",
+  "builds": {
+    "inline": {
+      "files": {
+        "compiler/rustc_span/src/lib.rs": "1c243ff9c073addca2da446907e07df24ef21f025c251afb271ed9b516cbf8a2"
+      },
+      "patch": "2fad07c0c347f88e317e4b942dcd871ed66a6c5b7a3cf0fdacbacae0624e4048",
+      "tree": "b3185b22a7f45454c545fa63505029be76468431e2f08bcf39343fbaa69a21a8"
+    },
+    "ordered": {
+      "files": {
+        "compiler/rustc_parse/src/parser/path.rs": "9151d88b985fbd4d470a746d885373b42a649e974714cd8385e21e0d7c27a935",
+        "compiler/rustc_span/src/lib.rs": "15aaaa5d031e5738b50e4a4907010e1c3f7a470fe1b41e78f2e3e482256f3825"
+      },
+      "patch": "e989ad754a049dd210f82f482f8c4661abd2a99c02b028cfde1ae944a45b2372",
+      "tree": "8e857aa905be59baadb281b06db5c964d9e9151c4babbfda302c24fff0bd8d9b"
+    },
+    "removed": {
+      "files": {},
+      "patch": null,
+      "tree": "ad5e29ce1d031986d77cf30fcb4840c6981f943146401dec944a5e7f2fcc412a"
+    },
+    "whole": {
+      "files": {},
+      "patch": null,
+      "tree": "8abfdbc206f01eb3e07596c87801e7340e52cb44dc6975c53bc5426750747374"
+    }
+  },
+  "driver": "1a92004a26062a8d7d27c88bb96cb82a78130ea3d63dfd4a3092770b2e398ccd",
+  "extra_files_without_candidate": [
+    "ripgrep-14.1.1",
+    "unicode-normalization-0.1.24"
+  ],
+  "inputs": {
+    "bitmaps-3.2.1": {
+      "bytes": 22879,
+      "eligible": 2,
+      "kind": "file",
+      "path": "src/bitmap.rs",
+      "separators": 138,
+      "sha256": "9480c793de91a188384cfa375664dc50fd72451ca4f2093b065a9242e14181e5"
+    },
+    "cargo-0.87.1": {
+      "bytes": 46557,
+      "eligible": 63,
+      "kind": "file",
+      "path": "src/cargo/core/compiler/build_context/target_info.rs",
+      "separators": 160,
+      "sha256": "aba52e22abed64d9042824893a9fe46415aa79f6198c6b57075eb627eca97537"
+    },
+    "clap_derive-4.5.32": {
+      "bytes": 28532,
+      "eligible": 3,
+      "kind": "file",
+      "path": "src/derives/args.rs",
+      "separators": 236,
+      "sha256": "53245b3bd9223a13c0a9ee9ab401c053ba0671fea01ec6eccd76adb1f61e3267"
+    },
+    "cranelift-codegen-0.119.0": {
+      "bytes": 22075,
+      "eligible": 52,
+      "kind": "file",
+      "path": "src/isa/riscv64/inst/encode.rs",
+      "separators": 38,
+      "sha256": "b2a633299da54b9afa1b1d6e3f9b27425dc1d378eabf8b457cd1716019de3fba"
+    },
+    "derive": {
+      "kind": "suite",
+      "path": "derive.rs",
+      "sha256": "2a6821f3236f5bcd523220b0def20c39552ea72d9f008654a18f527bda5eb997"
+    },
+    "diesel-2.2.10": {
+      "bytes": 23185,
+      "eligible": 31,
+      "kind": "file",
+      "path": "src/upsert/on_conflict_extension.rs",
+      "separators": 180,
+      "sha256": "fd94da7cf13f49791da82684e70cea75b72b3c3ea561d45b68948f227692f955"
+    },
+    "eza-0.21.2": {
+      "bytes": 25996,
+      "eligible": 13,
+      "kind": "file",
+      "path": "src/options/config.rs",
+      "separators": 152,
+      "sha256": "d0f97563d97aa5f9a94ce7eb944f0817b93f15a4b1560c5019cca138f2ef0e9e"
+    },
+    "helloworld": {
+      "kind": "suite",
+      "path": "helloworld.rs",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    "html5ever-0.31.0": {
+      "bytes": 58701,
+      "eligible": 3,
+      "kind": "file",
+      "path": "src/tree_builder/rules.rs",
+      "separators": 26,
+      "sha256": "d52eae2b8ed5a1722309fc384f7f718d3e8098d4ad9554066317278b5d7643e0"
+    },
+    "hyper-1.6.0": {
+      "bytes": 52712,
+      "eligible": 14,
+      "kind": "file",
+      "path": "src/proto/h1/conn.rs",
+      "separators": 471,
+      "sha256": "212bff0bccb833420d904bb0307e7cf709dfa5e171c1db3fa2b5a8747cfe54d9"
+    },
+    "image-0.25.6": {
+      "bytes": 31048,
+      "eligible": 22,
+      "kind": "file",
+      "path": "src/color.rs",
+      "separators": 198,
+      "sha256": "2b504e7e3bca6e2769eb57429c2c6ac55c97b4db2b98cb869f9078c4d9a5b899"
+    },
+    "libc-0.2.172": {
+      "bytes": 23729,
+      "eligible": 68,
+      "kind": "file",
+      "path": "src/unix/linux_like/linux/musl/b64/riscv64/mod.rs",
+      "separators": 89,
+      "sha256": "a76a7a24d52f2fc3811d72f69e9a369d0547bdee166a5a943b94396e320b077c"
+    },
+    "nalgebra-0.33.0": {
+      "bytes": 39547,
+      "eligible": 34,
+      "kind": "file",
+      "path": "src/geometry/dual_quaternion_ops.rs",
+      "separators": 202,
+      "sha256": "ffd062df896e5a1af19ca6c41dcd2cbcdfd2219f288cf31b7fc73f2018695bb9"
+    },
+    "path1": {
+      "kind": "generated",
+      "path": "path1.rs",
+      "sha256": "3da05dcdb3156b863618ac898c7fe2695727c0110561c339de638b49aebb2bef"
+    },
+    "path4": {
+      "kind": "generated",
+      "path": "path4.rs",
+      "sha256": "1df67a0c443beb94007ddcd72fca20459c80af822be226c20725f9c7193bde4b"
+    },
+    "path8": {
+      "kind": "generated",
+      "path": "path8.rs",
+      "sha256": "9e76458c15d81d60b1be6c5f1cbe38bb41fc0c4c17ac8bdb6f41e7b8fb6b5082"
+    },
+    "regex-automata-0.4.8": {
+      "bytes": 18026,
+      "eligible": 36,
+      "kind": "file",
+      "path": "src/dfa/minimize.rs",
+      "separators": 39,
+      "sha256": "b5cadb462b9f24cd4aa7a665e75fb813cd06858a92b8986c9c5ae7fd9a60dfab"
+    },
+    "serde-1.0.219": {
+      "bytes": 97685,
+      "eligible": 7,
+      "kind": "file",
+      "path": "src/de/impls.rs",
+      "separators": 671,
+      "sha256": "18ed2d8221b04c7fe8f7a757445a04cd1d28c887f46f7a8717afff10eada146f"
+    },
+    "serde_derive-1.0.219": {
+      "bytes": 45500,
+      "eligible": 3,
+      "kind": "file",
+      "path": "src/ser.rs",
+      "separators": 449,
+      "sha256": "7ecc28b3829ec87f73a71be74c04bdb8657351ddd817b43819fed90f6ac11da0"
+    },
+    "stm32f4-0.15.1": {
+      "bytes": 18462,
+      "eligible": 651,
+      "kind": "file",
+      "path": "src/stm32f410/tim5/cr1.rs",
+      "separators": 128,
+      "sha256": "032d52ff2418cce14c705449eb20a4eaebdde120728ce52b561ad50b4e3d30d0"
+    },
+    "syn-2.0.101": {
+      "bytes": 27533,
+      "eligible": 15,
+      "kind": "file",
+      "path": "src/fixup.rs",
+      "separators": 229,
+      "sha256": "305588a36da23a566bb9f49ac8a4d26f957082c358692888313f08571f8c39b2"
+    },
+    "tokio-1.53.1": {
+      "bytes": 20942,
+      "eligible": 57,
+      "kind": "file",
+      "path": "src/runtime/io/scheduled_io.rs",
+      "separators": 109,
+      "sha256": "f7303b8a2164aa8fa24405f071043e2e8a0009419f4eb50b1f2abcfd57fc7389"
+    },
+    "typenum-1.18.0": {
+      "bytes": 65811,
+      "eligible": 5,
+      "kind": "file",
+      "path": "src/uint.rs",
+      "separators": 533,
+      "sha256": "fd204d6fdaed7b342efabf996f8be065be511240736d651d5ac57cf3bc9df495"
+    },
+    "unused-warnings": {
+      "kind": "suite",
+      "path": "unused-warnings.rs",
+      "sha256": "0a3865398b4f7f1e4af6d70db3e59cdb6880ee8e18c84595abf182c45d6ddfd4"
+    }
+  },
+  "revision": "6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b",
+  "suite": "bdea34a4519f5e23bdcd651966219c3281ac534a",
+  "suite_sha256": "1ae69d78dc7a9c2a9944a875dc83596538700fc72937472b5b3a91fb9be8ec6c",
+  "ui": [
+    {
+      "name": "attributes/show_spans_macros.rs",
+      "sha256": "fa7bfcb3ec81b276f67b783fc4799255d834dca54edc78c55494503190565fff"
+    },
+    {
+      "name": "derives/eq-ord/derives-span-PartialEq.rs",
+      "sha256": "58109fd82992236e70d9cc7c350d7672db20d4b3468c4cdcff78dd4553bd22c4"
+    },
+    {
+      "name": "proc-macro/meta-macro-hygiene.rs",
+      "sha256": "7a07e837e0cdea6f56645ff16afb2b6bcbe3bccd7e3b8e091d838015def0da78"
+    },
+    {
+      "name": "proc-macro/shadow.rs",
+      "sha256": "f932fae8b9aece4085f571e18c4574680c0ba3992b611f917942a701d465c4be"
+    },
+    {
+      "name": "macros/deref-raw-pointer-issue-158158.rs",
+      "sha256": "633d3704713ef32abf9be855b510caf02f82feea188d8fe31a19c81d8a15bbde"
+    },
+    {
+      "name": "span/E0539.rs",
+      "sha256": "b0c931535535b3ea6180c1af261cc27118f9a508d0f2ffd80eaf879cdffaaed3"
+    },
+    {
+      "name": "macros/issue-41803.rs",
+      "sha256": "fc3e2b4bd5f2c0d90e3f13ba9e858da16c57bb459aed13e18ea868513dc03e4d"
+    },
+    {
+      "name": "span/issue-42234-unknown-receiver-type.rs",
+      "sha256": "2bd94826b701273d3914171334b46b96f51a3ad23ebc4a0df6af9f3f439a1cef"
+    },
+    {
+      "name": "macros/cfg_select-expr.rs",
+      "sha256": "ef2f2128d06d25d2e6f4c0861c7a005ea6fcdb8be8c053ce4d033fdf37877644"
+    },
+    {
+      "name": "imports/import-after-macro-expand-9.rs",
+      "sha256": "44896a546a8515f7b4ff4ddfd6ef128c2cd2e9cdf988a6536fb1bbbb49eec7f5"
+    },
+    {
+      "name": "associated-type-bounds/return-type-notation/path-non-param-qself.rs",
+      "sha256": "adcbc2c3f011b520f7461990d26ca2b673db27848a498c87906c0ae37f5b473f"
+    },
+    {
+      "name": "proc-macro/auxiliary/external-crate-var.rs",
+      "sha256": "a001737e8e4e7210a6ba08d0bf331f4ca2e0d1ae50f623e3dd67b6bbc768d14b"
+    },
+    {
+      "name": "associated-type-bounds/return-type-notation/path-higher-ranked.rs",
+      "sha256": "a029696406c8f5560d34267bd3d2a75d261303b7050cb56b54a7fc0b00a0b60c"
+    },
+    {
+      "name": "span/issue-29595.rs",
+      "sha256": "be7cf16648eb4f22443d7d4c7807a9b5e42e368bf4e9fc100dade667ab75ed29"
+    },
+    {
+      "name": "macros/issue-86865.rs",
+      "sha256": "61c92f085ad53ece22905bdab8403e5597bf159514fafaf099ae6385b8b3163e"
+    },
+    {
+      "name": "macros/two-macro-use.rs",
+      "sha256": "2e34aefab9f60f82d04ccbaadf7dbda04512befa231a30dc049eaad27ae47860"
+    },
+    {
+      "name": "proc-macro/issue-104884-trait-impl-sugg-err.rs",
+      "sha256": "4b370af1ea6032e7bc08375aa09b803c133a52c4ded470a6a6a861d67f5032e9"
+    },
+    {
+      "name": "proc-macro/ambiguous-builtin-attrs-test.rs",
+      "sha256": "2995e7bc8e5e0eb2ba64d4d28a3584982551f8ba430ebab5a32a1b9b31044c7b"
+    },
+    {
+      "name": "structs/struct-path-associated-type-2.rs",
+      "sha256": "e769119eb99e8b52bb16d8c873191c1b2354f76ff180d30f336bf34ef973814c"
+    },
+    {
+      "name": "modules/path-attr-inner-attr-nested-mod-rs/name/name/mod.rs",
+      "sha256": "7e893aa8ba84bd844cc1830ce210b69458c3d437b1fcc3022b00793aa134d18a"
+    },
+    {
+      "name": "macros/macro-local-data-key-priv.rs",
+      "sha256": "98d988ef60d78c1765a92cbc042b3ae256bcc76c4ab55b38fd864ee21e593cd3"
+    },
+    {
+      "name": "const-generics/mgca/struct_expr_with_macros.rs",
+      "sha256": "703e30e2e32e8d8037fa851e56207175e26af1d76e5c533f3b0ad450cb0c7e10"
+    },
+    {
+      "name": "macros/issue-52169.rs",
+      "sha256": "8ff83b6289ec65746ac8a0409e9cd175e50e9298932b730fe883bdfc60e4e9b7"
+    },
+    {
+      "name": "macros/no-std-macros.rs",
+      "sha256": "fd5bce6a377b50f1e6663bcd4d43ef883bfb56655b292c0713da2a632f1efbd4"
+    },
+    {
+      "name": "check-cfg/allow-macro-cfg.rs",
+      "sha256": "b8c7ffaf6ae88a6c7fb03e65e38f29e812e7801c4b13c14a30125600fe5e2898"
+    },
+    {
+      "name": "parser/dotdotdot-rest-pattern-suggestion-span.rs",
+      "sha256": "593183e592e81713c1e49ec1e7c96089ea965020980fb46691ca81300671325a"
+    },
+    {
+      "name": "lexer/dont-ice-on-invalid-lifetime-in-macro-definition.rs",
+      "sha256": "cc4c77c58ce082d16e384fa782ba13cce43b6aa6fe9be3d06d0533351ede685c"
+    },
+    {
+      "name": "macros/macro-lifetime-used-with-labels.rs",
+      "sha256": "b26d1c7705420ae8f44e95a0f2d005fe1344feffb60c4d5d71d8f4dd9451f048"
+    },
+    {
+      "name": "proc-macro/proc-macro-sanitizer.rs",
+      "sha256": "2813fa8825a8a412dfd1c730d0cf3e16ee3fbc415be445fc4f357a8994364f53"
+    },
+    {
+      "name": "proc-macro/issue-78675-captured-inner-attrs.rs",
+      "sha256": "567fbcbcb80eb767b0bf78d5505c1861e05ebd5385564e2e37d4ba2b5c6595a0"
+    },
+    {
+      "name": "proc-macro/nonterminal-expansion.rs",
+      "sha256": "01e6273ac5f5ae1e35e8daa4476a02177c6db1c4988e468e3e5630224ce098ba"
+    },
+    {
+      "name": "generic-associated-types/parse/trait-path-missing-gen_arg.rs",
+      "sha256": "ed616cf71bb12783b2ca2bddc9e7a2a1ce73b0487eb01b0be23a0ef3cb8924c9"
+    },
+    {
+      "name": "span/regions-infer-borrow-scope-within-loop.rs",
+      "sha256": "cf9d5256a42b3ab1094bf3890c88c3edd2827307b67ac8e2e54b8da58350c998"
+    },
+    {
+      "name": "parser/macro/trait-non-item-macros.rs",
+      "sha256": "5f4dad2f8d807612f30854656b82a1410bd8adb66add61846142ad668d17148c"
+    },
+    {
+      "name": "macros/auxiliary/nested-macro-rules-definition.rs",
+      "sha256": "8a230c871e7053565be4b41973651d381b4eecc3a0aba95d5f06f50760cca4f6"
+    },
+    {
+      "name": "macros/metavar-expressions/concat-trace-errors.rs",
+      "sha256": "0a6fe45427f900081b2820bc6c9936f057449e84291bbd72461df0b6cbdb07e1"
+    },
+    {
+      "name": "macros/trace_faulty_macros.rs",
+      "sha256": "42aa7a1860cf18dd481d5769de104196c33b5627998982d84ce8276fcbddaf4c"
+    },
+    {
+      "name": "macros/metavar-expressions/concat-repetitions.rs",
+      "sha256": "8f57935c71cbcb08458e6ebdb1eed12dae6d1df544de91325d3905394ef0199c"
+    },
+    {
+      "name": "suggestions/semi-suggestion-when-stmt-and-expr-span-equal.rs",
+      "sha256": "5ec8c9c64238cf31e090d85a43ae67bb926505b2a816ec0b99380b88cf8381a8"
+    },
+    {
+      "name": "proc-macro/auxiliary/api/literal.rs",
+      "sha256": "5aef052573121a0ac3c65b32bec313b823880565862c179fe705078bfbc12dd5"
+    },
+    {
+      "name": "uniform-paths/macros-nested.rs",
+      "sha256": "ea62a28d17bbc12ac3645a7c3c1ca0f2cfa174af23ce0ec87528d112acf42b2b"
+    },
+    {
+      "name": "proc-macro/issue-38586.rs",
+      "sha256": "c2e676eff8251aaf9952c9aa094581d70e2020ff182efbc9b53bb6d78171dec1"
+    },
+    {
+      "name": "macros/macro-use-empty.rs",
+      "sha256": "4ffe823f5a9303104eed63807db52ef452dc9086d2f09cb6d1d705cff2044666"
+    },
+    {
+      "name": "typeck/suggestions/macro-shorthand-issue-140659.rs",
+      "sha256": "76c20348e6bc05923dae8eadef088f2d5dbf78cfab4309709f0ec5cf65c21307"
+    },
+    {
+      "name": "proc-macro/auxiliary/inner_attr_file_mod_cfg_attr_child.rs",
+      "sha256": "1951ce4de2f23cc460429ed4652a2aeb66948fd518631a8a8b6e1dc6c0d3c215"
+    },
+    {
+      "name": "macros/macro_path_as_generic_bound.rs",
+      "sha256": "429159462012b8fed0d4ad971e1f77c29e185a7d9e417bc3faaede2872495a1a"
+    },
+    {
+      "name": "parser/issues/issue-48137-macros-cannot-interpolate-impl-items.rs",
+      "sha256": "6dfaa257b8ea0d08929604355c415cef469a2702f627ae40419c1681ce98c066"
+    },
+    {
+      "name": "macros/macro-deprecation.rs",
+      "sha256": "97236f9db20686ec5a4aad7c91a14009a68eacc86a8d2a146bf7cc6a2ba3d46a"
+    },
+    {
+      "name": "lint/unused/unused-macro-rules-compile-error.rs",
+      "sha256": "64796c23d2c6b0fb0cf7327849ab7cdcb6068acaeb173ed8b9855fb0ed92fb8e"
+    },
+    {
+      "name": "unsafe/issue-106126-good-path-bug.rs",
+      "sha256": "fcb5b4752d224d185efbc690904e6df7d605ff35363a73a7d460b29fecc3b182"
+    },
+    {
+      "name": "imports/auxiliary/dummy-import-ice-macro.rs",
+      "sha256": "32412eafcc7d8ef5b5c1a66d51add844ef4e32e4323533fc19ab04a758d556d4"
+    },
+    {
+      "name": "proc-macro/auxiliary/macro_rules_edition_pm.rs",
+      "sha256": "d6f95e098ce0100db70e928581b9eabc285d2ea647355613a1697f3a889f7027"
+    },
+    {
+      "name": "macros/typo-in-repeat-expr.rs",
+      "sha256": "4d9dba2d95ed0f609699917b3cd7eb9df53024a0ddfa45de40deef7f6f964e4d"
+    },
+    {
+      "name": "parser/macro/macros-no-semicolon-items.rs",
+      "sha256": "4003689a16ef4bad7e69e20876b1bdd5b7f21546f443759d3e55c1e758a657d8"
+    },
+    {
+      "name": "macros/macro-expansion-module-structure-9110.rs",
+      "sha256": "337c624fc802461ce938fab6f7e01b8d314cb03aebf8f9e069b22becc3a977c0"
+    },
+    {
+      "name": "rust-2021/reserved-prefixes-via-macro.rs",
+      "sha256": "b379677351cbee6ae584d994b192b96e01de56842ed5ddb3443cbfddac30cffc"
+    },
+    {
+      "name": "proc-macro/out-of-line-mod.rs",
+      "sha256": "06b8d310c1d7db8ffc1b0778af3525a8634fa263007d583769ce40622f59fd6e"
+    },
+    {
+      "name": "span/auxiliary/transitive_dep_two.rs",
+      "sha256": "c4d41329312b41b68f0ba87e636dbe036e9c1c5482da9919da883ba35f6c88ff"
+    },
+    {
+      "name": "resolve/auxiliary/macro_helpers.rs",
+      "sha256": "fdceeadc53e65a1a6226c5a34a278e723333ff40554e49c60c9303534e919e38"
+    },
+    {
+      "name": "const-generics/early/trivial-const-arg-macro-nested-braces.rs",
+      "sha256": "86d9a706a47175c1179b969635cb89423a48d27e613de4c077ca072145aa7da6"
+    },
+    {
+      "name": "traits/item-inside-macro.rs",
+      "sha256": "a8c97353c176124a313ce5ab5e573ae611d782734b61eb415d34e31221636150"
+    },
+    {
+      "name": "macros/auxiliary/deprecated-macros.rs",
+      "sha256": "8a1f4972610067df16630ed5a50e152d59253524fc0e0b43449187e903f79e40"
+    },
+    {
+      "name": "traits/default-method/macro.rs",
+      "sha256": "f3e380db2a2ce505338b2769bb888b538a63a9c993037ee8944a44b0ad285181"
+    },
+    {
+      "name": "proc-macro/auxiliary/generate-dollar-ident.rs",
+      "sha256": "6def1a1a0d507971916b48a152987d5acfbbe86498efefcc5f2c914d9591b721"
+    },
+    {
+      "name": "associated-types/ident-from-macro-expansion.rs",
+      "sha256": "7dcb455719c5d5582c94317316ae130cbfa7f832a7d1e34957f29987d64a345a"
+    },
+    {
+      "name": "fmt/unicode-escape-spans.rs",
+      "sha256": "d8172b27d7ce8ad71be867d7fc5fd820e01ee75884093c4e17d5803ed60cb42d"
+    },
+    {
+      "name": "rust-2018/uniform-paths/macro-rules.rs",
+      "sha256": "448c51c0dbbcd1f7c29a786f1dfcbc7e495be2e02261ed3f31b52a930f7f0fc6"
+    },
+    {
+      "name": "macros/macro-rules-attr-error.rs",
+      "sha256": "d24c3f2b0f85ea36e323b668ef5780979a19a2ecd2b665598026668da859e104"
+    },
+    {
+      "name": "rust-2018/uniform-paths/redundant.rs",
+      "sha256": "b9becfe9acdcb92e703a58b537ef975b8e3acd41d9dd0c40794d6d85f6dccf0c"
+    },
+    {
+      "name": "fn_traits/parenthesized-fn-trait-in-qualified-path.rs",
+      "sha256": "953f3a8333c404b88049df5da69173087b82d38d73c3571b5412bf5074853bd9"
+    },
+    {
+      "name": "typeck/issue-112007-leaked-writeln-macro-internals.rs",
+      "sha256": "cea1052600ec2cb4e32030da171ffb43268fdac67b516a07cb2688ef345ef100"
+    },
+    {
+      "name": "attributes/crate-type-macro-call.rs",
+      "sha256": "94c8deaff33f982725d13cb0911754b4715a885ab54631425593b87b99029bb4"
+    },
+    {
+      "name": "macros/metavar-expressions/concat-str.rs",
+      "sha256": "f35bb8ec11dac71584ec13d8fe72cb255c5c1d9812cceab9c12a2cdfe22c6b14"
+    },
+    {
+      "name": "macros/auxiliary/two_macros-rpass.rs",
+      "sha256": "28de41175fc3d297c21e7219cf1243194a7e8b3d61fc8068eb8372077150401b"
+    },
+    {
+      "name": "span/borrowck-let-suggestion-suffixes.rs",
+      "sha256": "c865ce27e58a761a07df94036542dbac0a276a895f3a3f69a03358c12bc546f9"
+    },
+    {
+      "name": "resolve/pub-in-path-153848.rs",
+      "sha256": "d4ea40f31dfcd24ffb40aaac68aac308234fd8008e5e830736ebe205494ed592"
+    },
+    {
+      "name": "proc-macro/load-panic.rs",
+      "sha256": "ee30b0f6c3ac902415bc9ec040fb4d8e78a18bff66dfe30c36b555307705fc8f"
+    },
+    {
+      "name": "resolve/raw-ident-in-path.rs",
+      "sha256": "845d733324573a4f4d061b1b6d839353d02e8a3f1e1ad5ec5535276a8f124633"
+    },
+    {
+      "name": "panics/panic-macro-any.rs",
+      "sha256": "1e0216ce35e507064cbeccea7ce4b1234cc46c057d4bfe912b9a5e3fa1de085e"
+    },
+    {
+      "name": "delegation/impl-reuse-bad-path.rs",
+      "sha256": "6cd1fefd9b81f3fa37073cc009ee67fdc9230a6c291f936cfaae900be295998b"
+    },
+    {
+      "name": "proc-macro/proc-macro-abi.rs",
+      "sha256": "26ed7753c6d24ced10b0dd0e8b7e2e10527e28efd5966fb1a777f9d411c3f373"
+    },
+    {
+      "name": "collections/hashmap/hashmap-path-key.rs",
+      "sha256": "6eb61562a940d395acc2fffcb9b1a3ecaad35bbdb125ff8c5b678be155f746e4"
+    },
+    {
+      "name": "span/issue-27522.rs",
+      "sha256": "fdddcbf79e2821c7b1ad80db0334f7ae1444a7d05baa55f7e8d6d6a3d5c707f2"
+    },
+    {
+      "name": "macros/issue-98466.rs",
+      "sha256": "5573527553d3cc2767b0755fb7a1fdc94be1aebd1242bc9a94b96aa4ab245089"
+    },
+    {
+      "name": "macros/rfc-2011-nicer-assert-messages/all-not-available-cases.rs",
+      "sha256": "cd65ea6e54f2fde4d80d9f4307810fdac9371a0739aa25ce2354f2b00ee2f38c"
+    },
+    {
+      "name": "generic-associated-types/parse/trait-path-types.rs",
+      "sha256": "5b6950bd4b17273b069df2225c5a655fc8ce57990e29506c2afc6fdb5d6a8fa1"
+    },
+    {
+      "name": "lint/inert-attr-macro.rs",
+      "sha256": "b7ee03562d3294455220c49c3de34bcc10a47ce657b1f13e4b50653422f9dd1e"
+    },
+    {
+      "name": "imports/private-import-suggestion-path-156244.rs",
+      "sha256": "62356164ffa9d1b22cba77fda67f1d6bed162118327490aa6b2a1250cecb77ee"
+    },
+    {
+      "name": "async-await/async-fn-path-elision.rs",
+      "sha256": "976cd547d6f55a2ec21b2d00adb70a26d022324380d90d910f9fbf8f3cb35052"
+    },
+    {
+      "name": "proc-macro/derive-helper-vs-legacy.rs",
+      "sha256": "1d12b293f871016d2891082876d6717e1483228564e98c78daa8c1588a694299"
+    },
+    {
+      "name": "macros/no-field-error-in-macro-expansion-for-generic.rs",
+      "sha256": "47d5d778b530728e652342f4ecd5d7357dc2327ba2fbf11927be5fe750e74238"
+    },
+    {
+      "name": "proc-macro/auxiliary/parent-source-spans.rs",
+      "sha256": "13b08c90d59a9a70499e686acb3abdb94263cc910540c06f8ec7460759271522"
+    },
+    {
+      "name": "proc-macro/meta-delim.rs",
+      "sha256": "6ac7bacf7678f408794d13417ce68d5e9020a5919bc924f471f58e876cb6b3d8"
+    },
+    {
+      "name": "rust-2018/auxiliary/macro-use-warned-against.rs",
+      "sha256": "8f85e30acd8392074979850e57fa28d4dd2c97d4daf263f61fd6a645bb10df2d"
+    },
+    {
+      "name": "editions/auxiliary/nested_macro_rules_dep_2024.rs",
+      "sha256": "d75cdae086ce6d5c4d274e11fc4639fb8d51dc71dd043623b9bf65c28d6f6907"
+    },
+    {
+      "name": "nll/decl-macro-illegal-copy.rs",
+      "sha256": "57a626991fb7e42a123dd5b4c0ee45e6247ae17003bef1d2802eb56267f821cf"
+    },
+    {
+      "name": "parser/macro/macro-in-attribute.rs",
+      "sha256": "f232e8c03dd5f3bdd31bb218fa25a4ab0fabe35dda18eea15c3c08811deca477"
+    },
+    {
+      "name": "pattern/issue-92074-macro-ice.rs",
+      "sha256": "dc1660bacdca84c5290096edfff6b23f84fb74eafea476206222e4dfeeace9c5"
+    },
+    {
+      "name": "methods/ident-from-macro-expansion.rs",
+      "sha256": "a9bd09ce84706a6764a95da1f72a03eb062e76fee3f5b3725a9cb7b8c1cbc550"
+    },
+    {
+      "name": "const-generics/early/trivial-const-arg-macro-res-error.rs",
+      "sha256": "d5b65330838b6ba250980ba19cfacfcaf57ae6c91122c136f391f54386b0ae56"
+    },
+    {
+      "name": "proc-macro/auxiliary/derive-b-rpass.rs",
+      "sha256": "2b7f5c4e1f881a5ad82237ce9f7e5eccbd9f81daa02616fd6a62fb5a438de3b8"
+    }
+  ],
+  "ui_candidates": 1880
+}

@@ -1,0 +1,36 @@
+--- a/compiler/rustc_span/src/lib.rs
++++ b/compiler/rustc_span/src/lib.rs
+@@ -1170,4 +1170,25 @@
+     }
+
++    /// Like `to`, specialized for accumulating path components in source order.
++    /// General spans still need context reconciliation and parent tracking.
++    #[inline]
++    pub fn to_path_component(self, next: Span) -> Span {
++        use rustc_serialize::int_overflow::{DebugStrictAdd, DebugStrictSub};
++        if let Some(a) = InlineCtxt::try_from_span(self)
++            && let Some(b) = InlineCtxt::try_from_span(next)
++            && a.ctxt == 0
++            && b.ctxt == 0
++            && a.lo <= b.lo
++        {
++            let len = b.lo.debug_strict_add(b.len).debug_strict_sub(a.lo);
++            if a.len <= len
++                && let Some(span) = InlineCtxt::try_new_span(a.lo, len, 0)
++            {
++                return span;
++            }
++        }
++        self.to(next)
++    }
++
+     /// Returns a `Span` that would enclose both `self` and `end`.
+     ///
+--- a/compiler/rustc_parse/src/parser/path.rs
++++ b/compiler/rustc_parse/src/parser/path.rs
+@@ -1058,4 +1058,4 @@
+ /// Chains `span` into `node_span`.
+ fn chain_span(node_span: &mut Option<Span>, span: Span) {
+-    *node_span = Some(node_span.map_or(span, |s| s.to(span)));
++    *node_span = Some(node_span.map_or(span, |s| s.to_path_component(span)));
+ }
