@@ -112,8 +112,11 @@ def diagnostic(rustc, lab, env, cwd, label):
     return dict(file=UI[label], sha256=sha256(src), status=r.returncode, reports=reports)
 
 
-def sample(kind, lab, bins, env, cwd):
+def sample(kind, lab, bins, env, cwd, *, link=False):
     cmd, *args = arguments(kind)
+    if link:
+        check(kind in ("hello_debug", "hello_opt"), "link experiment input")
+        args[args.index("--emit=obj")] = "--emit=link"
     cmd = [
         lab / "vg/usr/bin/valgrind",
         "--tool=cachegrind",
@@ -139,7 +142,7 @@ def sample(kind, lab, bins, env, cwd):
     if kind == "derive_doc":
         check((cwd / "doc/derive.json").is_file(), "no JSON documentation artifact")
     if kind.startswith("hello"):
-        check((cwd / "helloworld.o").stat().st_size > 0, "no object file")
+        check((cwd / ("helloworld" if link else "helloworld.o")).stat().st_size > 0, "no output file")
     return r.returncode, counts[0]
 
 

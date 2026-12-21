@@ -11,6 +11,7 @@ from pathlib import Path
 
 from design import HERE, TARGET, variants
 from measure import install, profile, workspace
+from output_mode import linked
 from rerun import stamp
 from trees import build, fingerprint, inputs_tree, prepare_reference, select, setup
 
@@ -25,7 +26,29 @@ def verify(r, label):
     check(all(u["status"] == 0 for u in r["observations"]), "inspect unsupported profile")
 
 
-def pipeline(lab, output, jobs, profile_core, only):
+def paired(result, directory):
+    label = result["label"]
+    if directory and label != "A-111":
+        target = directory / (label + ".json")
+        check(target.is_file(), f"{label} lacks paired run. Rebuild in two fresh output directories.")
+        record = json.loads(target.read_bytes())
+        check(record["binaries"] == result["binaries"] and record["label"] == label, "link compiler")
+        check(record["source"] == result["inputs"]["helloworld.rs"], "source differs")
+        check(
+            len(record["runs"]) == 6 and all(u["status"] == 0 for u in record["runs"]), "link failed"
+        )
+
+
+def collect(lab, label, source, output, core, link_output):
+    result = profile(lab, label, source, output, core)
+    if link_output:
+        linked(lab, label, link_output)
+        paired(result, link_output)
+    return result
+
+
+def pipeline(lab, output, jobs, profile_core, only, link_output=None):
+    check(output != link_output, "use distinct output directories")
     setup(lab)
     if not (lab / "reference.json").exists():
         print(prepare_reference(lab), flush=True)
@@ -42,7 +65,9 @@ def pipeline(lab, output, jobs, profile_core, only):
                 continue
             target = output / (label + ".json")
             if target.exists():
-                verify(json.loads(target.read_bytes()), label)
+                existing = json.loads(target.read_bytes())
+                verify(existing, label)
+                paired(existing, link_output)
                 continue
             print(stamp(), "build", label, flush=True)
             os.sched_setaffinity(0, compile_cores)
@@ -64,7 +89,7 @@ def pipeline(lab, output, jobs, profile_core, only):
             snapshot = active.enter_context(workspace(lab / "frozen"))
             install(lab / "source/build" / TARGET / "stage1", snapshot)
             print(stamp(), "profile", label, flush=True)
-            running = pool.submit(profile, lab, label, source, output, profile_core)
+            running = pool.submit(collect, lab, label, source, output, profile_core, link_output)
             previous = label
         if running:
             verify(running.result(), previous)
@@ -79,10 +104,20 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=max(1, min(3, len(os.sched_getaffinity(0)) - 1)))
     p.add_argument("--profile-core", type=int, default=max(os.sched_getaffinity(0)))
     p.add_argument("--only", nargs="+", choices=tuple(variants()))
+    p.add_argument(
+        "--link-output", type=Path, help="fresh directory for the additional link-mode exercise"
+    )
     p.add_argument("--prepare-only", action="store_true")
     args = p.parse_args()
     if args.prepare_only:
         setup(args.lab.resolve())
         print(prepare_reference(args.lab.resolve()))
     else:
-        pipeline(args.lab.resolve(), args.output.resolve(), args.jobs, args.profile_core, args.only)
+        pipeline(
+            args.lab.resolve(),
+            args.output.resolve(),
+            args.jobs,
+            args.profile_core,
+            args.only,
+            args.link_output and args.link_output.resolve(),
+        )
