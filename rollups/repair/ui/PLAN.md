@@ -55,3 +55,34 @@ outcomes by test and revision across modes. The tests deliberately
 fail at runtime. The harness verifies the required behavior. Report
 all four counts per status separately. Do not replace results in the
 original disabled-execution table. Do not claim run-pass coverage.
+## Source-location control
+
+21 December, before measuring Joint. An unmodified Whole run first
+produced differences for `parser/misspelled-keywords/ref.rs` and
+several ambiguous-import diagnostics. The first case printed
+`library/core/src/option.rs` with source text instead of an external
+location. A direct compiler reproduction on Whole changed that path to
+`/rustc/FAKE_PREFIX/library/core/src/option.rs` by installing the
+standard `lib/rustlib/src/rust` symlink. See the implementation in
+`rustc_session/src/config.rs` (lookup of `real_rust_source_base_dir`),
+`rustc_metadata/src/rmeta/decoder.rs` (real to virtual remapping) and
+`src/tools/compiletest/src/runtest.rs` (`simulate-remapped-rust-src-base`).
+
+Preserve the full paired study above. In a separate directory repeat
+**all files**, under both compilers, with this link to the same checked
+source root. Repeat the same 20 runtime controls as well. Change no
+expected output and keep the same commands. Check the full library
+source subtree digest across passes. Leave the compiler-source link
+absent because the compiler source varies across builds. Record any
+remaining failures, newly failing cases and changed failure text.
+These are correlated configuration checks, never additional cases.
+Both configurations are exploratory, including the additional pass
+prompted by inspection of the reference.
+The frozen manifest and commands still request 2,110 Rust files. The
+first run of the third imports batch triggered a roster check. In
+`src/tools/compiletest/src/lib.rs` the collector returns no tests below
+a `compiletest-ignore-dir` marker. There is exactly one under these
+directories. It covers six files in `imports/issue-26873-multifile`.
+Check this marker against the source and expect **2,104 discovered
+files**, before test revisions. Keep these six in the input manifest
+and invocation. They are not driver-reported ignores.

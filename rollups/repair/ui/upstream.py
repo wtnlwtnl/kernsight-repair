@@ -22,6 +22,7 @@ from ui_results import (
     EXCLUDED,
     FILES,
     HERE,
+    IGNORED_DIR,
     LABELS,
     batches,
     command,
@@ -37,6 +38,12 @@ def catalog(lab):
     verify_lab(lab)
     source = lab / "source"
     ui = source / "tests/ui"
+    markers = [
+        f.parent.relative_to(ui).as_posix() + "/"
+        for d in DIRECTORIES
+        for f in (ui / d).rglob("compiletest-ignore-dir")
+    ]
+    check(markers == [IGNORED_DIR], "upstream discovery markers")
     names = list(FILES)
     for name in DIRECTORIES:
         for p in (ui / name).rglob("*.rs"):

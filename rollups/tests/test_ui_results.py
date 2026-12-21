@@ -4,10 +4,12 @@ import unittest
 from ui_results import (
     EXCLUDED,
     HERE,
+    IGNORED_DIR,
     PREFIX,
     batches,
     command,
     evaluate,
+    failure_comparison,
     panic_files,
     panic_options,
     read,
@@ -65,12 +67,29 @@ class DriverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate(["a.rs", "b.rs"], data[:-1] + [dict(data[-1], ignored=0)], 1)
 
+    def test_failure_only_comparison(self):
+        key = "b.rs#one"
+        failures = {("whole", key): "a"}
+        self.assertEqual(failure_comparison(failures, key), "")
+        for digest, verdict in (("a", "same"), ("b", "different")):
+            failures["joint", key] = digest
+            self.assertEqual(failure_comparison(failures, key), verdict)
+        events = example()
+        events[4].pop("output_sha256")
+        with self.assertRaises(ValueError):
+            evaluate(["a.rs", "b.rs"], events, 1)
+
     def test_fixed_menu(self):
         spec = read(HERE)
         names = [name for _, batch in batches(spec["files"]) for name in batch]
         self.assertEqual(len(names), 2110)
         self.assertEqual(sorted(set(names)), spec["files"])
         self.assertNotIn(EXCLUDED, names)
+        skipped = [name for name in names if name.startswith(IGNORED_DIR)]
+        self.assertEqual(len(skipped), 6)
+        self.assertEqual(len(evaluate(["a.rs", "b.rs", *skipped], example(), 1)), 3)
+        with self.assertRaises(ValueError):
+            evaluate(["a.rs", "b.rs", "other.rs"], example(), 1)
         self.assertFalse(any("/auxiliary/" in n for n in names))
         options = command(spec)
         self.assertIn("--run=never", options)

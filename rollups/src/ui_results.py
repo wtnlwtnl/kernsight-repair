@@ -6,6 +6,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +23,7 @@ FILES = (
     "feature-gates/feature-gate-move-trait.rs",
 )
 EXCLUDED = "parser/survive-peano-lesson-queue.rs"
+IGNORED_DIR = "imports/issue-26873-multifile/"
 BATCH = 60
 STATES = ("ok", "failed", "ignored")
 PREFIX = "[ui] tests/ui/"
@@ -83,10 +85,18 @@ def evaluate(files, events, code):
             check(k in started, "timeout on inactive test")
         else:
             check(k in started and op in STATES, "unpaired status")
+            if op == "failed":
+                check(
+                    bool(re.fullmatch("[0-9a-f]{64}", row.get("output_sha256", ""))), "failure digest"
+                )
+            else:
+                check("output_sha256" not in row, "digest on a passing or ignored case")
             started.remove(k)
             result[k] = op
     check(not started and len(result) == start["test_count"], "unfinished test")
-    check({k.split("#", 1)[0] for k in result} == set(files), "source roster")
+    # The harness does not register any test under compiletest-ignore-dir.
+    listed = {x for x in files if not x.startswith(IGNORED_DIR)}
+    check({k.split("#", 1)[0] for k in result} == listed, "source roster")
     counts = Counter(result.values())
     for key in STATES:
         check(counts[key] == end["passed" if key == "ok" else key], "status count")
@@ -194,6 +204,14 @@ def runtime(folder, builds, records):
     ]
 
 
+def failure_comparison(failures, key):
+    """Only compare output for cases that failed under both compilers."""
+    a, b = (failures.get((label, key)) for label in LABELS)
+    if a and b:
+        return "same" if a == b else "different"
+    return ""
+
+
 def pair(folder, builds):
     source = read(HERE)
     menu = list(batches(source["files"]))
@@ -203,6 +221,7 @@ def pair(folder, builds):
     check({p.name for p in folder.glob("*.json.gz")} == expected, "incomplete case set")
     seen = {}
     tools = set()
+    failures = {}
     for label in LABELS:
         build = read(builds / f"{label}.json")
         check(build["label"] == label, "compiler label")
@@ -220,6 +239,9 @@ def pair(folder, builds):
             data = evaluate(files, item["events"], item["status"])
             check(not (set(complete) & set(data)), "duplicated name")
             complete.update(data)
+            for row in item["events"][1:-1]:
+                if row["event"] == "failed":
+                    failures[label, row["name"]] = row["output_sha256"]
         seen[label] = complete
     check(len(tools) == 1, "different tools or options")
     check(seen["whole"].keys() == seen["joint"].keys(), "unmatched revisions")
@@ -233,6 +255,7 @@ def pair(folder, builds):
             revision=rev,
             whole=v,
             joint=other,
+            failure_output=failure_comparison(failures, k),
             new_failure=int(v != "failed" and other == "failed"),
             change=int(v != other),
         )
@@ -251,6 +274,8 @@ def summarize(records):
             },
             new_failures=sum(r["new_failure"] for r in subset),
             transitions=sum(r["change"] for r in subset),
+            same_failure_text=sum(r["failure_output"] == "same" for r in subset),
+            different_failure_text=sum(r["failure_output"] == "different" for r in subset),
         )
 
 
