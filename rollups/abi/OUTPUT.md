@@ -47,3 +47,37 @@ this boundary, it cannot distinguish these modes. Agreement can locate
 a step but cannot give the cost of an individual query. The two
 programs are selected mechanism probes with known outcomes for full
 linking.
+## Replay and incomplete files
+
+Two setup attempts stopped on the base compiler. The first returned
+a profile without all required measureme streams. A diagnostic edit
+then broke collection of the first instruction result. Neither attempt
+produced a complete record or entered the comparison. The reader checks
+the header and all three streams. A successful compiler invocation can
+still leave an unreadable self-profile. The reason for that intermittent
+behavior is unknown. The runner retries only missing or malformed stream
+frames, at most twice, recording each failure in `unreadable`. It accepts
+the first readable profile regardless of the counts. Cost measurements
+do not use this retry mechanism.
+
+From `rollups/`, use the [same platform and setup](../REPRODUCE.md) as
+for the other official CI binary checks. Pick an available logical CPU.
+Only the run command fetches the pinned archives and invokes compilers.
+The calculation reads the original ABI study for comparison.
+
+```sh
+export PYTHONPATH=src:case:abi
+temp=$(mktemp -d)
+taskset -c 4 python abi/output_probe.py "$temp/cache" "$temp/data"
+python -S src/output_results.py --observed "$temp/data" --output "$temp/tables"
+```
+
+The calculation produces `output_counts.csv` (one row per compiler,
+input and mode), `output_pairs.csv` (six fixed transitions) and
+`output_differences.csv` (differences between log changes in natural
+log percentage units). In the counts table `providers` is the number
+for the specific ABI query. `events` counts all query provider events.
+The cost and count of the earlier full-link run are included for
+comparison. All raw instruction counts and provider counts remain
+separate. The output names in the records refer to the temporary
+products that the runner checks before discarding each compiler run.
