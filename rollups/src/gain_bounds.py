@@ -157,12 +157,15 @@ def optima(panel, hits):
     raise ValueError("no full certificate")
 
 
-def record(window, e, headers):
+def record(window, e, headers, *, pooled=False):
     keys = e.flags()
     hits, unknown = e.bits(keys)
     check(not any(unknown), "requires complete rows")
     primary = sum(1 << j for j, k in enumerate(keys) if e.cells[k]["category"] == "primary")
     path = e.orders()["path"]
+    if pooled:
+        primary = (1 << len(keys)) - 1
+        headers = [None if b is None else (sum(b), 0) for b in headers]
     p = Panel(headers, primary, len(keys), path)
     complete = p.evaluate(dict(enumerate(hits)))
     check(complete.exact, "uncertain final answer")
@@ -266,6 +269,7 @@ def groups(data):
 def analyze(folder):
     cases = []
     details = []
+    pooled = []
     for window, base in (("main", ROOT), ("later", ROOT / "later")):
         reader = Reader(base / "archive")
         display = summaries(reader, window, folder)
@@ -277,7 +281,22 @@ def analyze(folder):
             case, trace = record(window, event, headers)
             cases.append(case)
             details.extend(trace)
-    return dict(panels=cases, steps=details, summary=list(groups(cases)))
+            basic, _ = record(window, event, headers, pooled=True)
+            check(
+                all(
+                    case[k] <= basic[k]
+                    for k in ("sign_min", "exact_min", "union_min", "initial_upper")
+                ),
+                "ignoring categories improved the bound",
+            )
+            pooled.append(basic)
+    return dict(
+        panels=cases,
+        steps=details,
+        summary=list(groups(cases)),
+        pooled=pooled,
+        pooled_summary=list(groups(pooled)),
+    )
 
 
 if __name__ == "__main__":
