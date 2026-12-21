@@ -50,11 +50,11 @@
 \date{Research manuscript \,\textperiodcentered\, 21 December 2026}
 \maketitle
 \begin{abstract}\mbox{}\par\smallskip\noindent
-\textit{Context}\enspace After a batch merge, finding one change that reproduces a performance alert leaves open whether it accounts for all affected configurations.
-\par\noindent\textit{Objective}\enspace We ask when to stop inspecting results and what matches imply for intervention.
-\par\noindent\textit{Method}\enspace We reconstruct \rv{rollups} Rust batch merges (rollups), replay stopping rules, bound the effects of missing comparisons and rebuild selected source combinations. Of \rv{flagged} rollups with flagged increases in x86-64 instruction counts, \rv{complete} have comparisons for every member and affected configuration.
-\par\noindent\textit{Results}\enspace In \rv{gain} of \rv{complete} rollups the union of member matches exceeded the best single match. Mean coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, with zero median gain. Requiring increases of at least 0.5\% left \rv{floorGain} of \rv{floorEligible} with a gain. Requiring simultaneous cycle flags left \rv{cyclesGain} of \rv{cyclesEligible}. Assuming the reported counts are upper bounds, scanning \rv{read.rows} summaries and opening \rv{sign.reads} details sufficed to decide which rollups benefited, against a minimum of \rv{sign.minimum}. Identifying all matched configurations took \rv{read.capacity} details, against \rv{read.minimum}. In a 24-member rollup, reverting the leading match yielded flagged improvements on \rv{target.reduced} of its \rv{target.keys} configurations and \rv{other.reduced} of \rv{other.keys} additional ones. The revert lost a Windows symbol correction. None of 24 source combinations passed four behavioral checks while staying within 1\% of the parent on five probes.
-\par\noindent\textit{Conclusions}\enspace The value of continuing depends on the counter, tolerance and workloads. A selective reversal can support a diagnosis while failing a functional requirement.
+\textit{Context}\enspace After a batch merge, testing its changes separately against the same parent may reveal several matches to a performance alert.
+\par\noindent\textit{Objective}\enspace We ask what even the best first choice misses, when to stop inspecting results and how matches inform repair.
+\par\noindent\textit{Method}\enspace We reconstructed \rv{rollups} Rust batch merges, bounded the impact of missing comparisons and rebuilt selected combinations. Of \rv{flagged} merges with flagged increases in compiler instruction counts, \rv{complete} had results for every member on every flagged configuration.
+\par\noindent\textit{Results}\enspace In \rv{gain} of \rv{complete} merges, other members reproduced alerts the best member missed. Mean coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, with zero median gain. Requiring increases of at least 0.5\% left \rv{floorGain} of \rv{floorEligible} with a gain. Requiring simultaneous cycle alerts left \rv{cyclesGain} of \rv{cyclesEligible}. Given summary information on \rv{read.rows} comparisons, \rv{sign.reads} detail views identified every merge with a gain, against a minimum of \rv{sign.minimum}. This assumes no undercount. Finding all matched configurations took \rv{read.capacity} views. In one merge, reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches and \rv{other.reduced} of \rv{other.keys} additional matches under the service rule. The revert lost a Windows symbol correction. Combining a later implementation with a parser edit preserved four required behaviors and kept five probes within 0.5\% of the parent, missing a 0.2\% target.
+\par\noindent\textit{Conclusions}\enspace Counts can guide how far to investigate. Choosing a repair also requires specifying the workloads and behaviors to protect.
 
 \keywords{Performance regression \and Continuous integration \and Regression localization \and Compiler testing \and Software maintenance}
 \end{abstract}
@@ -65,7 +65,9 @@
 \input{replay}
 \input{intervention}
 \input{rebuilding}
+\input{repair}
 \input{discussion}
+\input{appendix}
 \bibliographystyle{spbasic}
 \bibliography{rollups}
 \end{document}

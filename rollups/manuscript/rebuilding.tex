@@ -1,6 +1,6 @@
 \section{RQ5. Which edits meet both cost and behavioral requirements?}\label{sec:rebuild}
 
-The comparison on retained singletons leaves a practical question unanswered. Suppose a team takes the matching changes seriously and can edit the compiler. What would actually work? We built new versions to examine this question. We begin with a deliberately selected case that has many additional matches. Each conclusion below concerns a finite set of versions and explicit requirements.
+The withheld singletons leave a practical question unanswered. Suppose a team takes the matching changes seriously and can edit the compiler. What would actually work? We built new versions to examine this question. We begin with a deliberately selected case that has many additional matches. Each conclusion below concerns a finite set of versions and explicit requirements.
 
 \subsection{How to evaluate an intervention}
 
@@ -60,14 +60,4 @@ In \pr{165760} we withheld all 11 versions removing two or more of the four PRs.
 
 At all four tolerances both additive models recovered the cheapest removal set for executable output. For object output at 0.2\%, subtracting isolated effects suggested that removing only \code{B} and \code{D} would suffice. The optimized Hello task took 41,943,536 instructions, exceeding the integer limit by 1,774. Using the largest observed parent count would change the answer. The model using single removals chose the correct minima here, but at 0.1\% predicted that removing all four would work when no combination met that requirement. Thus prediction errors can be small and still change the decision.
 
-\paragraph{Could different additive weights remove the error?}
-A failed prediction need not imply that every additive model fails. As a separate descriptive check we gave a model access to all 16 costs on one input. Let $x_v$ be an intercept and four presence bits, and $[l_v,h_v]$ the observed range for version $v$. We minimized $t\geq0$ subject to
-\[
- l_v-t\ \leq\ x_v^\top\beta\ \leq\ h_v+t\qquad(v=1,\ldots,16).
-\]
-All coefficients are free. A useful lower bound comes from comparing two groups with identical sums of $x_v$. Their predicted totals must agree.
-
-For example, on Unused the medians of \code{A-010} and \code{A-100} sum to 2,751,150,962 instructions. The medians of \code{A-000} and \code{A-110} sum to 2,748,002,509. Both pairs contain \code{A} twice, \code{B} and \code{C} once, and no \code{D}. One of the four errors must be at least a quarter of the difference. Allowing movement over the observed ranges still leaves a difference of 3,148,449 instructions. The resulting lower bound of 5.73 basis points of the parent is sharp on these 16 builds. Our \data{controls/BALANCES.md}{exact calculation} enumerates 1,348 minimal linear dependencies of the design rows and checks the result against a separate linear program.
-
-We also tested whether an affine score could separate the versions passing a cost cap on one task from those failing it \citep{chow}. At 0.2\%, such a score exists for each task in each mode, even on the medians. At 0.1\% for the debug object, \code{Z-010} and \code{A-000} pass while \code{Z-000} and \code{A-010} fail. The same balance argument rules out separation. The contradiction disappears when we require each label to be stable across runs. Errors in approximating costs and errors in classifying versions are distinct. In particular, being able to fit the labels after seeing all the costs gives no procedure for predicting an unmeasured version.
-\answer{5}{At the 0.2\% limit on the five probes, the choice of edits depends on the requested output and which behavior must survive. With executable output and correct Windows names, replacing \code{A} and removing \code{B} and \code{D} is the unique minimum in this design. With all four witnesses, none of the 24 versions qualifies even at 1\%.}
+Even fitting additive weights to all 16 versions cannot eliminate the numerical errors. On Unused, at least one prediction must miss its observed range by 5.73 basis points or more, to the precision shown. Nevertheless, on each task separately an additive score can distinguish the measured passing versions from the failing ones at 0.2\% (Appendix~\ref{app:balances}). Knowing that such a score exists after measurement gives no recipe for finding it in advance.

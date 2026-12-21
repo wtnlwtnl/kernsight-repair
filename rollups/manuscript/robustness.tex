@@ -27,12 +27,7 @@ We found 74 measured members changing only files under \code{tests/} with matchi
 \paragraph{Changing the reference.}
 Our 38 complete panels with these controls contain 598 target keys and 61 tests-only members, 12 of which match. Excluding all 61 still leaves 16 panels with additional matches. For each key we then allowed $P$ or any tests-only member as the reference for \emph{all} remaining members. Thresholds and denominators stay fixed. In the split comparison $W$ retains its original reference. In the shared comparison $W$ must also flag against the chosen reference for any match to count.
 
-\paragraph{Attainable extremes.}
-Let $S_k(q)$ be the matching members on configuration $k$ at reference count $q$. These sets are nested. Raising $q$ can only remove members because each required increase is relative to $q$ and its cutoff is fixed. In the shared comparison, once the whole merge ceases to flag, the set stays empty. Rewrite the additional count as
-\[
-G=\min_i\sum_{k\in D}\mathbf{1}\{S_k(q_k)\ne\varnothing,\ i\notin S_k(q_k)\}.
-\]
-For the smallest possible $G$, fix $i$. A configuration must contribute one exactly when it has a match at the highest reference and $i$ fails to match even at the lowest. Otherwise we can choose a reference that includes $i$ or leaves the key empty. Minimize the sum over $i$. For the largest possible $G$, choose the smallest nonempty set on each configuration, if one exists. This choice simultaneously maximizes every member's loss there. Both choices are attainable when references may vary between configurations. A second implementation enumerated the possible vectors of losses and confirmed all 76 ranges.
+We kept the reference common to all comparisons on a key. For instance, two members might each match at the smallest reference and both fail at the largest. Counting their matches as independently uncertain could make it appear possible to select just one. We computed the attainable extremes with a common choice for each key (Appendix~\ref{app:bounds}).
 
 \graphic{Fig5}{References shared within a configuration. (a) In \pr{166265} each column is one of the three retained PRs, each row one configuration of \code{include-blob}. A filled square is a match. Mixing different references on one row can suggest two additional matches that cannot occur together. (b) Split comparison for the 20 panels with a positive upper limit under either rule. Bars span attainable extrema. Arrows extend to the upper limit when each disputed entry can vary separately. The remaining 18 panels have zero gain throughout. Shading marks examples discussed in the text}{references}
 

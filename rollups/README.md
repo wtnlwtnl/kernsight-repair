@@ -1,6 +1,6 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[英文阶段稿 · 49 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md)
+[英文阶段稿 · 50 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md)
 
 本版收入完整历史的变点对照、机器人汇总下的停止条件、[合并讨论串读取工具](context/READER.md)、24 个源码组合的实测、实际回退与替代实现和合并前评测。新补丁验证、另三次合并的全部组合和 31 次合并的跨版本复测还在进行。
 
@@ -37,6 +37,8 @@ python -I -S triage.py triage-example.json --trust one-row
 [下载修复对照页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/interventions.html)，另存为 `interventions.html` 后离线使用。数据来自 Rust #165760 的 [30 次源码构建](factorial/README.md)。其中 24 个可选组合、真正的父版本、四次单独加回与一次整批重建，对应 29 个不同源码状态。
 
 固定生成可执行文件，选择 0.2% 的性能上限并保护五个输入。只考虑删除时，需要删去 A、B 和 D。此时 Windows 符号修正也会丢失。若要求保留符号修正，单靠删除便无解。允许替换 A 后，替换 A 并删除 B 和 D 能满足性能和符号两项要求。但加上三个诊断和特性检查后，24 个组合全都达不到要求，连 1% 的上限也不够。交互页可以逐一查看限制来自哪个输入、哪些行为被改变。这里的性能指编译器进程的指令数，不能换算为用户程序提速。
+
+[尝试向前修复](repair/README.md)后，保留四项行为的组合首次通过 0.5% 限制，但仍有两项超过 0.2%。单测长路径容易高估优化效果。复用向前查看的结果让长路径的指令数下降 3.19%，可在单独解析的 18 个项目文件中，有 17 个文件的开销小幅上升。只看编译是否成功也会漏掉错误标注的位置变化。
 
 ## 数据快照
 
