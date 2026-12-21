@@ -1,0 +1,159 @@
+event,cell,benchmark,profile,scenario,target,backend,frontend_threads,category,parent,whole,matches,group,reason,selected
+165760,10,await-call-tree,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,28245552,29135845,165458,leader,cheapest_leader,1
+165760,24,bitmaps-3.2.1,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,668915440,675528942,165458,leader,cheapest_leader,1
+165760,25,bitmaps-3.2.1-new-solver,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1614365221,1618557152,,unmatched,above_limit,0
+165760,26,bitmaps-3.2.1-new-solver,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1801760922,1805766147,,unmatched,above_limit,0
+165760,41,cargo-0.87.1,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,12727573617,12913107418,165458,leader,above_limit,0
+165760,49,clap_derive-4.5.32,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,1445851331,1450916990,165458,leader,above_limit,0
+165760,51,clap_derive-4.5.32,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,1198487408,1200038434,,unmatched,above_limit,0
+165760,54,clap_derive-4.5.32,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,1608007347,1614218977,165458,leader,above_limit,0
+165760,55,clap_derive-4.5.32,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,1335834089,1351627625,165458,leader,above_limit,0
+165760,65,coercions,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,694305161,699437771,165458,leader,other_leader,0
+165760,72,coercions,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,645594148,650777410,165458,leader,cheapest_leader,1
+165760,75,cranelift-codegen-0.119.0,check,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,5166515541,5179306835,164217,additional,above_limit,0
+165760,81,cranelift-codegen-0.119.0,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,7571125187,7584375581,165569,additional,above_limit,0
+165760,82,cranelift-codegen-0.119.0,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,6651881604,6662355227,,unmatched,above_limit,0
+165760,85,cranelift-codegen-0.119.0,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,12939879769,13007479062,165458,leader,above_limit,0
+165760,86,cranelift-codegen-0.119.0,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,6754493637,6878822287,165458,leader,above_limit,0
+165760,105,deep-vector,debug,incr-patched: add vec item,x86_64-unknown-linux-gnu,llvm,1,secondary,2278106348,2291913925,165458,leader,above_limit,0
+165760,106,deep-vector,debug,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,secondary,2285409501,2299071450,165458,leader,above_limit,0
+165760,125,deeply-nested-multi,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,72588264,79179221,165458,leader,cheapest_leader,1
+165760,136,derive,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1680426975,1688080574,165569,additional,above_limit,0
+165760,142,diesel-2.2.10,check,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,6247979583,6261665180,164217,additional,above_limit,0
+165760,152,diesel-2.2.10,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,7315053043,7335896998,,unmatched,above_limit,0
+165760,153,diesel-2.2.10,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,6509780654,6533219849,165458,leader,above_limit,0
+165760,175,eza-0.21.2,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,3078033895,3085106805,165458,leader,above_limit,0
+165760,186,helloworld,debug,full,x86_64-unknown-linux-gnu,llvm,1,primary,110604647,111369359,165458,leader,other_leader,0
+165760,187,helloworld,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,131181029,132474315,165458,leader,other_leader,0
+165760,188,helloworld,debug,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,115534646,117546660,165458,leader,other_leader,0
+165760,189,helloworld,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,108456264,110738987,165458,leader,other_leader,0
+165760,192,helloworld,opt,full,x86_64-unknown-linux-gnu,llvm,1,primary,79385105,80321939,165458,leader,other_leader,0
+165760,193,helloworld,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,100814107,102335154,165458,leader,other_leader,0
+165760,194,helloworld,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,84215091,86420924,165458,leader,other_leader,0
+165760,195,helloworld,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,69317342,71770811,165458,leader,cheapest_leader,1
+165760,200,html5ever-0.31.0,check,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,810679452,812034796,165047,additional,all_other,1
+165760,201,html5ever-0.31.0,check,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,769551360,771447804,165047,additional,all_other,1
+165760,206,html5ever-0.31.0,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,1926841687,1931308757,165569,additional,above_limit,0
+165760,207,html5ever-0.31.0,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,1099739164,1101085975,,unmatched,above_limit,0
+165760,210,html5ever-0.31.0,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,937889055,943059989,165458,leader,cheapest_leader,1
+165760,211,html5ever-0.31.0,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,868353977,875921466,165047 165458,overlap,all_other,1
+165760,241,image-0.25.6,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,6309203321,6334198969,165458,leader,above_limit,0
+165760,242,image-0.25.6,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,2448623846,2488772676,165458,leader,above_limit,0
+165760,282,issue-46449,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,34028460,35672487,165458,leader,cheapest_leader,1
+165760,283,issue-58319,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,136259984,137490647,164217,additional,all_other,1
+165760,284,issue-58319,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,180351369,181804152,164217,additional,all_other,1
+165760,286,issue-58319,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,232699946,234765475,164217 165458,overlap,all_other,1
+165760,287,issue-58319,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,291643491,294667326,164217 165458,overlap,all_other,1
+165760,288,issue-58319,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,154686233,156934468,165458,leader,other_leader,0
+165760,291,issue-58319,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,202961814,205186854,164217 165458,overlap,all_other,1
+165760,292,issue-58319,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,265512252,268578883,164217 165458,overlap,all_other,1
+165760,293,issue-58319,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,115922559,118416067,165458,leader,cheapest_leader,1
+165760,297,issue-88862,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,231490095,232286249,165458,leader,other_leader,0
+165760,298,issue-88862,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,329679850,330823067,165458,leader,other_leader,0
+165760,299,issue-88862,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,147418280,149354243,165458,leader,other_leader,0
+165760,300,issue-88862,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,376806445,377679432,165569,additional,all_other,1
+165760,301,issue-88862,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,342167766,342654263,,unmatched,all_other,1
+165760,302,issue-88862,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,203022018,203863017,,unmatched,all_other,1
+165760,304,issue-88862,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,106633543,110136933,165458,leader,cheapest_leader,1
+165760,311,large-workspace,debug,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,secondary,983083184,986291616,165458,leader,other_leader,0
+165760,312,large-workspace,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,666333170,670962504,165458,leader,other_leader,0
+165760,318,large-workspace,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,524499426,532337391,165458,leader,cheapest_leader,1
+165760,319,libc-0.2.172,check,full,x86_64-unknown-linux-gnu,llvm,1,primary,1432563669,1435432291,164217,additional,above_limit,0
+165760,320,libc-0.2.172,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,2002453900,2009039601,164217 163992,additional,above_limit,0
+165760,324,libc-0.2.172,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,2122339916,2129354084,164217,additional,above_limit,0
+165760,327,libc-0.2.172,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,4080689589,4093194937,165569,additional,above_limit,0
+165760,328,libc-0.2.172,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,2172718006,2179638290,165569,additional,above_limit,0
+165760,330,libc-0.2.172,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,2167297650,2174176901,,unmatched,above_limit,0
+165760,377,projection-caching,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,134686060,137104458,165458,leader,other_leader,0
+165760,382,projection-caching,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,85106656,88008186,165458,leader,cheapest_leader,1
+165760,386,regex-automata-0.4.8,check,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,1785374744,1789011269,164217,additional,above_limit,0
+165760,397,regex-automata-0.4.8,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,3571948274,3578858052,,unmatched,above_limit,0
+165760,398,regex-automata-0.4.8,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,3034474740,3040222276,165569,additional,above_limit,0
+165760,401,regex-automata-0.4.8,opt,incr-patched: add empty block,x86_64-unknown-linux-gnu,llvm,1,primary,2872224587,2908782529,165458,leader,above_limit,0
+165760,405,regex-automata-0.4.8,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,2272120790,2316404494,165458,leader,above_limit,0
+165760,414,regression-31157,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,393595881,394221165,,unmatched,all_other,1
+165760,419,regression-31157,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,148710476,155263665,165458,leader,cheapest_leader,1
+165760,428,ripgrep-14.1.1,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,1688018864,1695684028,165569,additional,above_limit,0
+165760,429,ripgrep-14.1.1,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,1250976676,1254172086,165569,additional,above_limit,0
+165760,433,ripgrep-14.1.1,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,1646001282,1655527506,165458,leader,above_limit,0
+165760,434,ripgrep-14.1.1-tiny,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1250975355,1254173297,165569,additional,above_limit,0
+165760,448,serde-1.0.219,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,primary,2805046462,2812747032,165458,leader,above_limit,0
+165760,449,serde-1.0.219,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,1947542522,1958811658,165458,leader,above_limit,0
+165760,474,serde_derive-1.0.219,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,2283578956,2290951185,165458,leader,above_limit,0
+165760,476,serde_derive-1.0.219,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,1869705063,1872601934,,unmatched,above_limit,0
+165760,480,serde_derive-1.0.219,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,2150237073,2162436325,165458,leader,above_limit,0
+165760,483,stm32f4-0.15.1,check,incr-patched: negate,x86_64-unknown-linux-gnu,llvm,1,primary,5734440337,5745713284,164217,additional,above_limit,0
+165760,487,stm32f4-0.15.1,debug,incr-patched: negate,x86_64-unknown-linux-gnu,llvm,1,primary,6289527189,6299364394,164217,additional,above_limit,0
+165760,489,stm32f4-0.15.1,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,11482652506,11552312523,165569,additional,above_limit,0
+165760,490,stm32f4-0.15.1,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,7408314901,7436418952,165569,additional,above_limit,0
+165760,493,stm32f4-0.15.1,opt,incr-patched: negate,x86_64-unknown-linux-gnu,llvm,1,primary,6280471773,6293559896,164217,additional,above_limit,0
+165760,503,syn-2.0.101,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,3521785387,3535914469,165569,additional,above_limit,0
+165760,504,syn-2.0.101,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,2834361241,2839541730,165569,additional,above_limit,0
+165760,508,syn-2.0.101,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,1549004015,1605389392,165458,leader,above_limit,0
+165760,515,token-stream-stress,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,144307491,145196431,165458,leader,other_leader,0
+165760,516,token-stream-stress,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,161943829,163373026,165458,leader,other_leader,0
+165760,517,token-stream-stress,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,144625987,146790848,165458,leader,other_leader,0
+165760,520,token-stream-stress,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,114481481,115476578,165458,leader,other_leader,0
+165760,521,token-stream-stress,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,135674036,137384066,165458,leader,other_leader,0
+165760,522,token-stream-stress,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,105854400,108337482,165458,leader,cheapest_leader,1
+165760,523,tt-muncher,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,2055215840,2059338833,165458,leader,above_limit,0
+165760,528,tt-muncher,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1875355539,1878930810,165458,leader,above_limit,0
+165760,530,tt-muncher,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1924318411,1925190335,,unmatched,above_limit,0
+165760,533,tt-muncher,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1813297851,1816390454,,unmatched,above_limit,0
+165760,548,typenum-1.18.0,check,full,x86_64-unknown-linux-gnu,llvm,1,primary,2167663023,2171110872,164217,additional,above_limit,0
+165760,552,typenum-1.18.0,debug,full,x86_64-unknown-linux-gnu,llvm,1,primary,2233512037,2236965750,164217,additional,above_limit,0
+165760,554,typenum-1.18.0,debug,incr-patched: add fn,x86_64-unknown-linux-gnu,llvm,1,primary,1365507981,1367809911,164217,additional,above_limit,0
+165760,558,typenum-1.18.0,opt,full,x86_64-unknown-linux-gnu,llvm,1,primary,2281177463,2284658009,,unmatched,above_limit,0
+165760,559,typenum-1.18.0,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,primary,3002740071,3006022564,164217,additional,above_limit,0
+165760,560,typenum-1.18.0,opt,incr-patched: add fn,x86_64-unknown-linux-gnu,llvm,1,primary,1366075093,1368384096,164217,additional,above_limit,0
+165760,562,typenum-1.18.0-new-solver,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,3965017517,3973222834,,unmatched,above_limit,0
+165760,563,typenum-1.18.0-new-solver,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,4022952291,4031203991,,unmatched,above_limit,0
+165760,564,typenum-1.18.0-new-solver,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,4074961287,4083187051,,unmatched,above_limit,0
+165760,594,unify-linearly,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,155289647,156204640,165458,leader,other_leader,0
+165760,595,unify-linearly,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,188090329,189579381,165458,leader,other_leader,0
+165760,596,unify-linearly,debug,incr-patched: dummy fn,x86_64-unknown-linux-gnu,llvm,1,secondary,117644980,119750788,165458,leader,other_leader,0
+165760,597,unify-linearly,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,113784778,116063066,165458,leader,other_leader,0
+165760,600,unify-linearly,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,124968595,126072886,165458,leader,other_leader,0
+165760,601,unify-linearly,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,161902056,163591229,165458,leader,other_leader,0
+165760,602,unify-linearly,opt,incr-patched: dummy fn,x86_64-unknown-linux-gnu,llvm,1,secondary,78160039,80529894,165458,leader,other_leader,0
+165760,603,unify-linearly,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,74222968,76753446,165458,leader,cheapest_leader,1
+165760,604,unused-warnings,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,852592167,855556097,164217,additional,all_other,1
+165760,605,unused-warnings,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,1217133265,1220253185,164217,additional,above_limit,0
+165760,606,unused-warnings,check,incr-patched: dummy fn,x86_64-unknown-linux-gnu,llvm,1,secondary,1320414808,1323454107,164217,additional,above_limit,0
+165760,608,unused-warnings,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,946794405,950746836,164217,additional,all_other,1
+165760,609,unused-warnings,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,1329468768,1334063743,164217,additional,above_limit,0
+165760,610,unused-warnings,debug,incr-patched: dummy fn,x86_64-unknown-linux-gnu,llvm,1,secondary,1417029309,1422160549,164217,additional,above_limit,0
+165760,611,unused-warnings,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1182540185,1185760232,165458,leader,above_limit,0
+165760,614,unused-warnings,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,917140763,921075736,164217,additional,all_other,1
+165760,615,unused-warnings,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,1302665394,1307527200,164217,additional,above_limit,0
+165760,616,unused-warnings,opt,incr-patched: dummy fn,x86_64-unknown-linux-gnu,llvm,1,secondary,1377794845,1383205792,164217,additional,above_limit,0
+165760,617,unused-warnings,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1143426543,1146830555,165458,leader,above_limit,0
+165760,639,wg-grammar,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,322073552,324135742,165458,leader,cheapest_leader,1
+165760,650,clap_derive-4.5.32-nll,debug,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1445808180,1451041530,165458,leader,above_limit,0
+165760,652,clap_derive-4.5.32-nll,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1198487230,1200077394,,unmatched,above_limit,0
+165760,655,clap_derive-4.5.32-nll,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,secondary,1607806967,1614270639,165458,leader,above_limit,0
+165760,656,clap_derive-4.5.32-nll,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1335587636,1351689726,165458,leader,above_limit,0
+165760,665,ripgrep-14.1.1-nll,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1687993889,1695673928,165569,additional,above_limit,0
+165760,666,ripgrep-14.1.1-nll,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,1250974630,1254174497,165569,additional,above_limit,0
+165760,670,ripgrep-14.1.1-nll,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1645258294,1654904458,165458,leader,above_limit,0
+165760,683,serde-1.0.219-nll,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,1,secondary,2803546602,2811255034,165458,leader,above_limit,0
+165760,684,serde-1.0.219-nll,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,secondary,1947324635,1958612946,165458,leader,above_limit,0
+165760,1387,tokio-1.53.1,doc,full,x86_64-unknown-linux-gnu,llvm,1,primary,5593181132,5601142922,165569,additional,above_limit,0
+165760,1389,tokio-1.53.1,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,primary,5261848540,5272016902,165569,additional,above_limit,0
+165760,1395,tokio-1.53.1,opt,incr-patched: add println,x86_64-unknown-linux-gnu,llvm,1,primary,8118735904,8173107225,165458,leader,above_limit,0
+165760,1397,tokio-1.53.1,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,1,primary,4010907159,4080746573,165458,leader,above_limit,0
+165760,1423,serde-1.0.219,opt,incr-patched: println,x86_64-unknown-linux-gnu,llvm,4,primary,2854431631,2862559378,,unmatched,above_limit,0
+165760,1425,serde-1.0.219,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,4,primary,1966207932,1977482200,165458,leader,above_limit,0
+165760,1427,deref-sidebar-stress,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,19605013242,19701852337,165569,additional,above_limit,0
+165760,1429,enum-stress,check,full,x86_64-unknown-linux-gnu,llvm,1,secondary,9599746993,9614745616,164217,additional,above_limit,0
+165760,1431,enum-stress,check,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,10170010589,10187993176,164217,additional,above_limit,0
+165760,1435,enum-stress,debug,full,x86_64-unknown-linux-gnu,llvm,1,secondary,9803120880,9818011644,164217,additional,above_limit,0
+165760,1437,enum-stress,debug,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,10429803669,10447565106,164217,additional,above_limit,0
+165760,1441,enum-stress,doc,full,x86_64-unknown-linux-gnu,llvm,1,secondary,2455987052,2465402697,165569,additional,above_limit,0
+165760,1443,enum-stress,doc-json,full,x86_64-unknown-linux-gnu,llvm,1,secondary,2267609484,2272596068,165569,additional,above_limit,0
+165760,1445,enum-stress,opt,full,x86_64-unknown-linux-gnu,llvm,1,secondary,9969364622,9981183557,164217,additional,above_limit,0
+165760,1447,enum-stress,opt,incr-full,x86_64-unknown-linux-gnu,llvm,1,secondary,10549033294,10560459665,164217,additional,above_limit,0
+165760,1477,cargo-0.87.1,opt,incr-unchanged,x86_64-unknown-linux-gnu,llvm,4,primary,12964057581,13158276756,165458,leader,above_limit,0
+165760,1507,typenum-1.18.0-new-solver,check,full,x86_64-unknown-linux-gnu,llvm,4,secondary,4036236530,4045231808,,unmatched,above_limit,0
+165760,1509,typenum-1.18.0-new-solver,debug,full,x86_64-unknown-linux-gnu,llvm,4,secondary,4095432713,4104548821,,unmatched,above_limit,0
+165760,1511,typenum-1.18.0-new-solver,opt,full,x86_64-unknown-linux-gnu,llvm,4,secondary,4149094539,4159202162,,unmatched,above_limit,0

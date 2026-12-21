@@ -159,7 +159,7 @@ def call(args, cwd, env, limit=900):
     return r
 
 
-def capture(lab, root, r, env, *, versioned=False):
+def capture(lab, root, r, env, *, versioned=False, use_cargo_options=False):
     profile = r["profile"]
     project = root / "project"
     shutil.copytree(lab / "benchmarks" / r["benchmark"], project)
@@ -170,6 +170,10 @@ def capture(lab, root, r, env, *, versioned=False):
     if versioned:
         name += "@" + package["version"]
     args = ["rustdoc" if profile.startswith("doc") else "rustc", "--locked", "-p", name]
+    if use_cargo_options:
+        options = shlex.split(cfg.get("cargo_opts", ""))
+        check(not options or options == ["--bin", "token-stream-stress-bin"], "Cargo target")
+        args.extend(options)
     if profile == "check":
         args += ["--profile", "check"]
     if profile == "opt":

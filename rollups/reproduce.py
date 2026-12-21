@@ -53,6 +53,7 @@ OTHER_RESULTS = (
     "factorial",
     "repair",
     "repair/liveness",
+    "repair/transfer",
     *SOURCE_GROUPS,
 )
 
@@ -129,6 +130,7 @@ def prepare(root):
         )
     for filename in ("menu.csv", "legacy.csv"):
         (root / "confirmation" / filename).unlink()
+    (root / "repair/transfer/menu.csv").unlink()
     (root / "manuscript").mkdir()
 
 
@@ -171,7 +173,9 @@ def regenerate(root, full, archive_only, figures):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"
         verify_csv(BASE / path, root / path)
-    count = 2 + compare(root, "later/results") + compare(root, "confirmation")
+    call("src/transfer_inputs.py")
+    verify_csv(BASE / "repair/transfer/menu.csv", root / "repair/transfer/menu.csv")
+    count = 3 + compare(root, "later/results") + compare(root, "confirmation")
     if full:
         call("src/continuation.py")
         call("src/summarize.py")
@@ -192,6 +196,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/peek_results.py")
         call("src/syntax_results.py")
         call("src/liveness_results.py")
+        call("src/transfer_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/decision_audit.py")
