@@ -10,6 +10,7 @@ from pathlib import Path
 
 from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
 from envelope import analyze as envelope_audit
+from prefix_search import analyze as prefix_audit
 from quartets import STUDY
 from records import check, rows
 from score import write
@@ -100,6 +101,7 @@ def read(build_dir, observations):
                     cell=k,
                     cpu=r["cpu"][0],
                     command=h,
+                    first=r["runs"][0]["instructions"],
                     **point._asdict(),
                     spread_bp=10000 * (point.high - point.low) / point.mid,
                 )
@@ -230,6 +232,7 @@ def analyze(menu, repeat, builds, readings):
         prediction=prediction,
         search=list(searches(choices)),
         **envelope_audit(menu, ALERTS, CAPS),
+        **prefix_audit(menu, ALERTS, CAPS, readings),
     )
 
 
