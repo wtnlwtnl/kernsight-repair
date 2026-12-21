@@ -24,6 +24,7 @@ from ui_results import (
     HERE,
     IGNORED_DIR,
     LABELS,
+    LIBRARY,
     batches,
     command,
     evaluate,
@@ -107,7 +108,11 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
     record = dict(**info, batch=key, options=options)
     if dest.exists():
         prior = read(dest)
-        check(all(prior[k] == v for k, v in record.items()), "changed prior run")
+        check(
+            all(prior[k] == v for k, v in record.items())
+            and prior.get("library") == record.get("library"),
+            "changed prior run",
+        )
         evaluate(files, prior["events"], prior["status"])
         return
     print(stamp(), info["label"], key, len(files), flush=True)
@@ -145,7 +150,7 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
     part.replace(dest)
 
 
-def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls):
+def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls, rust_src):
     spec = read(HERE)
     check(catalog(lab) == spec, "inputs changed")
     source = lab / "source"
@@ -190,10 +195,22 @@ def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls):
                 binaries=data["binaries"],
                 pack=data["pack"],
             )
+            if rust_src:
+                location = sysroot / "lib/rustlib/src/rust"
+                location.parent.mkdir()
+                check(digest(source / "library") == LIBRARY, "unexpected library tree")
+                location.symlink_to(source, target_is_directory=True)
+                info["library"] = LIBRARY
+                check((location / "library/std/src/lib.rs").is_file(), "missing std source")
             menu = [("panic", list(panic_files()))] if panic_controls else batches(spec["files"])
             for key, files in menu:
                 if not only or key in only:
                     check_batch(root, source, env, key, files, spec, driver, out, info)
+            if rust_src:
+                check(
+                    location.readlink() == source and digest(source / "library") == LIBRARY,
+                    "changed standard library",
+                )
             check(details(sysroot) == data["binaries"], "compiler changed")
     check(catalog(lab) == spec, "source changed")
 
@@ -209,10 +226,16 @@ if __name__ == "__main__":
         action="store_true",
         help="run the separate 20-file panic experiment, including execution of the test binaries",
     )
+    p.add_argument(
+        "--rust-src",
+        action="store_true",
+        help="repeat with the standard library sources linked into the sysroot",
+    )
     a = p.parse_args()
     run(
         *(f.resolve() for f in (a.lab, a.builds, a.packs, a.driver, a.scratch, a.out)),
         a.labels,
         a.only,
         a.panic_controls,
+        a.rust_src,
     )

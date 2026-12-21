@@ -24,6 +24,7 @@ FILES = (
 )
 EXCLUDED = "parser/survive-peano-lesson-queue.rs"
 IGNORED_DIR = "imports/issue-26873-multifile/"
+LIBRARY = "9bb0a26d73c1a7cb573f797dfa0dab2cda5684aa2f703496966246338801d32a"
 BATCH = 60
 STATES = ("ok", "failed", "ignored")
 PREFIX = "[ui] tests/ui/"
@@ -187,6 +188,7 @@ def runtime(folder, builds, records):
             and run["pack"] == build["pack"]
             and run["binaries"] == build["binaries"]
             and run["options"] == panic_options(spec)
+            and run.get("library") == paired.get("library")
             and all(run[f] == paired[f] for f in ("harness", "helper", "inputs")),
             "runtime settings",
         )
@@ -212,7 +214,7 @@ def failure_comparison(failures, key):
     return ""
 
 
-def pair(folder, builds):
+def pair(folder, builds, linked=False):
     source = read(HERE)
     menu = list(batches(source["files"]))
     check(sorted(x for _, names in menu for x in names) == sorted(source["files"]), "menu")
@@ -235,6 +237,7 @@ def pair(folder, builds):
             )
             check(item["inputs"] == hashlib.sha256(HERE.read_bytes()).hexdigest(), "input drift")
             check(item["options"] == command(source), "changed UI invocation")
+            check(item.get("library") == (LIBRARY if linked else None), "source link mismatch")
             tools.add((item["harness"], item["helper"], tuple(item["options"])))
             data = evaluate(files, item["events"], item["status"])
             check(not (set(complete) & set(data)), "duplicated name")
@@ -283,6 +286,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--observed", type=Path, default=BASE / "observations")
     p.add_argument("--builds", type=Path, default=ROOT / "repair/transfer/builds")
+    p.add_argument("--linked", type=Path, default=BASE / "linked")
     p.add_argument("--output", type=Path, default=BASE / "results")
     args = p.parse_args()
     records = list(pair(args.observed, args.builds))
@@ -296,3 +300,50 @@ if __name__ == "__main__":
     write(args.output / "cases_by_revision.csv", records)
     write(args.output / "summary.csv", summary)
     print(summary[0])
+    linked = list(pair(args.linked, args.builds, linked=True))
+    linked_extra = runtime(args.linked, args.builds, linked)
+    visible = list(summarize(linked))
+    plain = read(args.observed / "whole-focused-0.json.gz")
+    control = read(args.linked / "whole-focused-0.json.gz")
+    check(
+        all(control[k] == plain[k] for k in ("inputs", "helper", "harness", "options")),
+        "changed test harness",
+    )
+    transitions = []
+    for a, b in zip(records, linked, strict=True):
+        check(all(a[k] == b[k] for k in ("group", "file", "revision")), "different case menus")
+        for label in LABELS:
+            if a[label] != b[label]:
+                transitions.append(
+                    dict(
+                        label=label,
+                        file=a["file"],
+                        revision=a["revision"],
+                        original=a[label],
+                        linked=b[label],
+                    )
+                )
+    write(args.output / "runtime_linked.csv", linked_extra)
+    write(args.output / "cases_linked.csv", linked)
+    write(args.output / "summary_linked.csv", visible)
+    counts = Counter((row["label"], row["original"], row["linked"]) for row in transitions)
+    # Keep the table schema usable even if every case retains its status.
+    write(
+        args.output / "path_changes.csv",
+        [
+            dict(label=label, original=a, linked=b, cases=counts[label, a, b])
+            for label in LABELS
+            for a in STATES
+            for b in STATES
+            if a != b
+        ],
+    )
+    print("Linked", visible[0])
+    print(
+        "Linked runtime controls",
+        {
+            k: dict(Counter(r[k] for r in linked_extra))
+            for k in ("whole", "joint", "run_whole", "run_joint")
+        },
+    )
+    print("Path changes", dict(counts))
