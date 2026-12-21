@@ -197,6 +197,15 @@ def report():
             window="main",
             scope=scope,
         )
+    m.group(
+        "results/reader_costs",
+        "limited.",
+        {"minimum": "minimum", "optimal": "optimal"},
+        window="main",
+        scope="thread",
+        tie="roster",
+        goal="gain",
+    )
     for goal in ("gain", "amount", "union"):
         display = {"opened": "opened", "mb": ("read_bytes", lambda n: f"{int(n) / 1e6:.2f}")}
         if goal == "gain":

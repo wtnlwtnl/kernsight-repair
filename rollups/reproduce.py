@@ -37,6 +37,7 @@ ARCHIVE_SCRIPTS = (
     "thread_check",
     "certificates",
     "gain_bounds",
+    "reader_inputs",
     "sign_errors",
     "cycles",
     "thinning",

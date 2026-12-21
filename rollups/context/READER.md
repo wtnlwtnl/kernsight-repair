@@ -78,8 +78,26 @@ and 1.94 MB in the following week, independent of the method.
 The thread reader lacked a usable summary for 24 main members, compared
 with one after searching member discussions. The first row's 98 calls
 are the cost with those omissions and roster tie-breaking. The
-85-detail result elsewhere assumes the richer input. The two costs
-are not interchangeable.
+85-detail result elsewhere assumes the richer input. An additional check after observing this difference
+separates the two inputs. In #162117, 13 summaries were unavailable
+in the rollup thread. Deciding whether any gain was possible required
+13 reads instead of two under either tie rule. In #163244, four
+instead of two sufficed when ties used the roster, with the same
+summaries. All other main panels took the same number of reads for
+that question.
+
+| Source of summaries | Tie order | Any gain? | Exact amount | Union |
+|---|---|---:|---:|---:|
+| Rollup | Roster | 98 (95) | 159 (156) | 193 (183) |
+| Rollup | Path | 96 (95) | 158 (156) | 191 (183) |
+| Plus member threads | Roster | 87 (84) | 151 (148) | 181 (175) |
+| Plus member threads | Path | 85 (84) | 150 (148) | 180 (175) |
+
+Numbers in parentheses are the hindsight minima given those counts.
+The path rule uses information external to the new reader. See
+[per-rollup decisions](../results/reader_inputs.csv) and [totals](../results/reader_costs.csv).
+Run `python -S src/reader_inputs.py` after the two main replays
+to check the four rows.
 
 [All panels](../results/thread_panels.csv) · [Totals](../results/thread_summary.csv) ·
 [Published counts, versions, digests and lengths](thread_menu.csv)
