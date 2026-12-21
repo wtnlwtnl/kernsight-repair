@@ -66,14 +66,14 @@ def selected(probes, reports, reader):
     return by
 
 
-def archive(reader):
-    for line in (HERE / "SHA256SUMS").read_text().splitlines():
+def archive(reader, folder=HERE):
+    for line in (folder / "SHA256SUMS").read_text().splitlines():
         h, name = line.split("  ")
         check(
-            Path(name).name == name and hashlib.sha256((HERE / name).read_bytes()).hexdigest() == h,
+            Path(name).name == name and hashlib.sha256((folder / name).read_bytes()).hexdigest() == h,
             "prior archive",
         )
-    table = list(rows(HERE / "members.csv"))
+    table = list(rows(folder / "members.csv"))
     probes = {key(r): r for r in table}
     check(len(probes) == len(table), "duplicated member")
     for (n, m), r in probes.items():
@@ -84,10 +84,10 @@ def archive(reader):
             and all(r[col] == member["actual_" + col] for col in ("files", "added", "deleted")),
             "merge probe metadata",
         )
-    chosen = selected(probes, rows(HERE / "reports.csv"), reader)
+    chosen = selected(probes, rows(folder / "reports.csv"), reader)
     meta = {}
     data = defaultdict(dict)
-    for r in rows(HERE / "sources.csv"):
+    for r in rows(folder / "sources.csv"):
         k = key(r)
         src = chosen[k]
         check(
@@ -108,7 +108,7 @@ def archive(reader):
             )
         meta[k] = {**r, "overall": src["overall"]}
     check(set(meta) == set(chosen), "prior comparison lost")
-    for row in rows(HERE / "measurements.csv"):
+    for row in rows(folder / "measurements.csv"):
         k = key(row)
         cell = int(row["cell"])
         p, q = int(row["base"]), int(row["value"])

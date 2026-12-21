@@ -81,19 +81,30 @@ policies. The top partition uses the best member in hindsight, with ties
 broken in roster order. The chart below uses cumulative matches in the
 selected order. Their numbers answer different questions.
 
+With the original service definition only, choose **Shared flag count**
+or any of three other review priorities. A separate box compares the
+result of exactly one probe with path order, regardless of the active
+stopping rule. The next-case button cycles through changed first choices,
+including ties in coverage. Sources in the member table link directly
+to selected pre-merge reports. Each uses a different reference.
+
 The CSV button exports all member comparisons and the joint version for
 each currently displayed key. Position 0 denotes the joint version. The
 columns `instructions_relevant` and `cycles_positive_flag` use the original
 service rules, with a direction requirement only for the latter. The
 `match` column incorporates direction and the selected definition. Blank
 cycle fields mean a common cycle comparison could not be formed. A
-zero flag is distinct from missing data.
+zero flag is distinct from missing data. Under the original rule the
+`review_` fields expose the selected earlier report, parent, version,
+counts and direction-filtered service flag. A blank count means no
+paired observation. The eligibility rules are in [tries/](tries/).
 
 The ordinary replay rebuilds the file from the verified release and
 compares its digest. The optional `python src/check_explorer.py` loads
 the page into a disconnected browser, verifies 320 nonempty panels across
-six settings, 584 stopping decisions including exhaustive search and
-2,544 prefix entries against the output tables, then exercises the
+six settings, 584 stopping decisions including exhaustive search,
+2,544 prefix entries and 2,044 paired review-priority comparisons against
+the output tables, then exercises the
 language switch, filters and CSV export on desktop and mobile layouts.
 This separate UI check was run with Playwright 1.62.0 and Chromium 156.
 

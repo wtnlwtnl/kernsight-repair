@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 import cycles
+from earlier import archive
 from records import DIMS, ROOT, Reader, check, rows
 
 
@@ -22,9 +23,26 @@ def pack_obs(v, z):
 def dataset(root=ROOT):
     reader = Reader(root / "archive")
     meta, cyc = cycles.load(root / "cycles")
+    _, sources, previous = archive(reader, root / "tries")
     data = []
     seen = set()
     checks = Counter()
+
+    def reviewed(n, m, keys):
+        source = sources.get((n, m))
+        if not source:
+            return None
+        values = previous[n, m]
+        check(set(values) <= set(keys), "review event support")
+        check(all(0 < v.a < 2**53 and 0 < v.b < 2**53 for v in values.values()), "prior magnitude")
+        return dict(
+            comment=int(source["comment"]),
+            heading=source["overall"],
+            base=source["reference"],
+            sha=source["version"],
+            values={k: [v.a, v.b, int(v.relevant)] for k, v in sorted(values.items())},
+        )
+
     for e in reader.cohort():
         checks["all"] += 1
         keys = sorted(e.flags())
@@ -44,6 +62,7 @@ def dataset(root=ROOT):
         members = [
             dict(
                 id=m.number,
+                prior=reviewed(e.pr, m.number, keys),
                 tier=m.tier,
                 churn=m.churn,
                 sha=reader.variants[e.pr, m.number]["version"],

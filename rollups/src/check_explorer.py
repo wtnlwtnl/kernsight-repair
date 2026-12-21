@@ -23,8 +23,10 @@ JS = """
       if (domain==="exact"){
         obj.prefix={};
         obj.stops={};
-        for(const order of ["path","churn","roster"]){
+        obj.prs={};
+        for(const order of ["path","churn","roster",...priorOrders]){
           const rec=ordered(q,order);
+          obj.prs[order]=rec.map(r=>q.members[r.i].id);
           obj.prefix[order]=rec.map(r=>r.total);
           for(const rule of ["first","one_more",...(order==="path"?["tier"]:[]),"all"]){
             const end=stopAt(q,rec,rule);
@@ -70,6 +72,20 @@ def validate(rows_in_page):
             actual = lookup["exact", int(r["event"])]["prefix"][order][int(r["queries"]) - 1]
             check(actual == int(r[order]), "prefix match count")
             nbudget += 1
+    matched = 0
+    for row in rows(ROOT / "results/prior_bounds.csv"):
+        if row["complete"] != "1" or row["left"].startswith("raw"):
+            continue
+        q = lookup["exact", int(row["event"])]
+        a, b = row["left"], row["right"]
+        k = int(row["queries"])
+        for rule, name in [(a, "left_set"), (b, "right_set")]:
+            check(q["prs"][rule][:k] == [int(x) for x in row[name].split()], "prior recommendation")
+        change = q["prefix"][a][k - 1] - q["prefix"][b][k - 1]
+        check(change == int(row["low"]) == int(row["high"]), "prior coverage")
+        matched += 1
+    check(matched == 73 * 7 * 4, "prior cases")
+    print(matched, "fixed review priority comparisons")
     print(len(expected), "panels,", nstop, "stopping decisions,", nbudget, "prefix checks")
 
 
@@ -90,6 +106,23 @@ def test(browser, screen, folder, dump):
     check("35 / 158" in page.inner_text("#counter"), "first match")
     if dump:
         page.screenshot(path=str(dump / f"{screen['width']}-zh.png"), full_page=True)
+    page.select_option("#order", "overlap")
+    check("37.22%" in page.inner_text("#priorAll"), "first mean")
+    check("21/158" in page.inner_text("#priorPair"), "review choice")
+    check("35/158" in page.inner_text("#priorPair"), "path comparator")
+    check(page.locator("#priorPair .down").count() == 1, "review decrease")
+    if dump:
+        page.screenshot(path=str(dump / f"{screen['width']}-overlap.png"), full_page=True)
+    page.click("#nextCase")
+    check(
+        page.inner_text("#heading") != "#165760" and page.locator("#budget").input_value() == "1",
+        "next event",
+    )
+    page.select_option("#domain", "bp20")
+    check(
+        page.locator("#order").input_value() == "path" and not page.locator("#priorBox").is_visible(),
+        "scope",
+    )
     for domain in ("bp10", "bp20", "bp50", "cycles", "primary", "exact"):
         page.select_option("#domain", domain)
         check(
@@ -125,6 +158,18 @@ def test(browser, screen, folder, dump):
         records = list(csv.DictReader(f))
     check(len(records) == 54 * 25 and all(r["group"] == "additional" for r in records), "CSV")
     check(len({r["cell"] for r in records}) == 54, "selected configuration count")
+    check(all(r["order"] == "roster" for r in records), "export order")
+    expected = {
+        (r["member"], r["cell"]): (r["base"], r["value"])
+        for r in rows(ROOT / "tries/measurements.csv")
+        if r["event"] == "165760" and r["cell"] in {x["cell"] for x in records}
+    }
+    actual = {
+        (r["variant"], r["cell"]): (r["review_instructions_parent"], r["review_instructions"])
+        for r in records
+        if r["review_instructions"]
+    }
+    check(actual == expected and bool(expected), "export review values")
     check(not errors, str(errors))
     context.close()
     print("Offline rendering, controls and CSV validated at", screen)

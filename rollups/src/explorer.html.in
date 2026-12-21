@@ -124,6 +124,14 @@ td span.dot{border-radius:50%;display:inline-block;width:.68em;height:.68em;marg
 .footer{padding-block:20px 36px;max-width:78em;line-height:1.75}
 .no{padding:16px}
 .hint{margin-top:10px}
+#priorBox{background:#f2f6f4;padding:12px 15px;margin-block:12px;border-radius:8px}
+#priorBox b{color:var(--ink)}
+#priorBox p+p{margin-top:5px}
+#nextCase{font-size:.86rem;color:var(--teal)}
+#priorBox .row{gap:8px;margin-bottom:7px}
+#earlierView{display:block;margin-top:4px}
+#priorBox .down{color:var(--orange)}
+#priorBox .up{color:var(--teal)}
 @media(max-width:1060px){.wrap{padding-inline:22px}.grid{grid-template-columns:213px minmax(0,1fr);gap:14px}.card{padding:20px}.intro{gap:20px;grid-template-columns:1fr 1fr}.metrics{gap:15px}}
 @media(max-width:850px){
   .intro{grid-template-columns:1fr;gap:15px;padding-block:19px}.grid{display:block}
@@ -215,6 +223,13 @@ td span.dot{border-radius:50%;display:inline-block;width:.68em;height:.68em;marg
         <select id="order"></select>
       </div>
       <p id="pathExplain" class="small hint"></p>
+      <aside id="priorBox" hidden aria-live="polite">
+        <div class="row between"><b data-zh="只查一个成员时" data-en="After one probe"></b>
+          <button id="nextCase" type="button" data-zh="下一个首选改变的案例 →" data-en="Next change of first choice →"></button>
+        </div>
+        <p id="priorPair"></p>
+        <p id="priorAll" class="small"></p>
+      </aside>
       <div class="rule" id="rules"></div>
       <div id="budgetLine">
         <label for="budget" data-zh="检查成员数" data-en="Probes"></label>
@@ -266,6 +281,14 @@ const options = (id, values, name) => {
 const floor = {exact:0,bp10:10,bp20:20,bp50:50,primary:0,cycles:0};
 const on = (v,p,d) => !!v[1] && v[0] > p &&
   BigInt(v[0]-p)*10000n >= BigInt(p)*BigInt(floor[d]) && (d!=="cycles" || !!v[3]);
+const priorOrders = ["overlap","any","aggregate","availability"];
+const wasPositive = v => !!(v && v[2] && v[1]>v[0]);
+function priority(m) {
+  const vals=Object.values(m.prior?.values??{}), n=vals.filter(wasPositive).length;
+  return {path:0,roster:0,churn:0,overlap:n,any:Number(n>0),
+    aggregate:Number(["mixed","regression"].includes(m.prior?.heading)),
+    availability:Number(vals.length>0)};
+}
 function panel(raw,d) {
   const counts = raw.members.map(()=>0);
   const cells = [];
@@ -281,13 +304,14 @@ function panel(raw,d) {
   for (const cell of cells) cell.group = cell.hit.includes(idx) ? 0 : cell.hit.length ? 1 : 2;
   const u = cells.filter(c=>c.hit.length).length;
   cells.sort((x,y)=>x.group-y.group || x.id-y.id);
-  return {...raw,cells,counts,d:cells.length,best,idx,u,gain:u-best};
+  return {...raw,cells,counts,d:cells.length,best,idx,u,gain:u-best,rank:raw.members.map(priority)};
 }
 function ordered(e,order) {
   const m=e.members;
   const seq=m.map((_,i)=>i);
   if(order!=="roster") seq.sort((i,j)=>
-    (order==="path" ? m[i].tier-m[j].tier : 0) || m[j].churn-m[i].churn || i-j);
+    e.rank[j][order]-e.rank[i][order] || (order==="churn"?0:m[i].tier-m[j].tier) ||
+    m[j].churn-m[i].churn || i-j);
   const found = new Set();
   return seq.map(i=>{
     const start=found.size;
@@ -318,7 +342,11 @@ const orderExplanation = () => ({
   path:t("优先检查修改编译器 Rust 源码的成员，再查库源码，其余排在最后。同组按增删行数降序，平手时按名单顺序。",
          "Check compiler Rust files first, then library Rust files, then other changes. Break ties by lines changed and roster order."),
   churn:t("按增删行数从多到少，平手时按名单顺序。","Sort by additions plus deletions, breaking ties by roster order."),
-  roster:t("平台列出的成员顺序。","Follow the order in Rust’s published roster.")
+  roster:t("平台列出的成员顺序。","Follow the order in Rust’s published roster."),
+  overlap:t("同一 PR 版本在合并前的评测中，与当前告警重合的项数越多，越先检查。平手按源码路径排。", "Count shared flags in earlier tests of the same PR revision. More flags go first. Break ties by path priority."),
+  any:t("先查合并前至少有一个重叠告警的成员。平手按源码路径排。","Promote a PR with any shared flag in review. Break ties by path priority."),
+  aggregate:t("先查合并前评测标题提到性能退化的成员。平手按源码路径排。","Promote PRs whose earlier report heading mentions regressions. Break ties by path priority."),
+  availability:t("先查合并前测过任一相关配置的成员。平手按源码路径排。","Promote PRs measured in review on any currently flagged configuration. Break ties by path priority.")
 });
 function labels(){
   document.documentElement.lang=t("zh-Hans","en");
@@ -340,7 +368,11 @@ function labels(){
   options("order",[
     ["path",t("按源码路径","Path priority")],
     ["roster",t("按成员名单","Roster order")],
-    ["churn",t("按改动行数","Lines changed")]
+    ["churn",t("按改动行数","Lines changed")],
+    ["overlap",t("按合并前重叠告警数","Shared flag count")],
+    ["any",t("有重叠告警优先","Any shared flag")],
+    ["aggregate",t("按合并前报告标题","Review heading")],
+    ["availability",t("有合并前评测优先","Review test available")]
   ],t("检查顺序","Probe order"));
   options("sort",[
     ["gain",t("按新增数排序","Largest gain")],
@@ -355,6 +387,8 @@ function labels(){
   );
 }
 function adaptDefinition(d){
+  for (const opt of $("order").options) opt.disabled=d!=="exact" && priorOrders.includes(opt.value);
+  if (d!=="exact" && priorOrders.includes($("order").value)) $("order").value="path";
   $("definition").textContent=d==="cycles"
    ? t("同一配置在合并和单项上均须通过两种计数器的筛选。","Both counters must flag both the rollup and the individual member.")
    : d==="primary"
@@ -430,6 +464,15 @@ function selectPanel(keep=false){
   if (!keep && !activeRule) activeRule="first";
   redraw();
 }
+function priorKeys(q,cell) {
+  const seen=[], flagged=[];
+  q.members.forEach(m=>{
+    const v=m.prior?.values?.[cell.id];
+    if(v)seen.push(m.id);
+    if(wasPositive(v))flagged.push(m.id);
+  });
+  return {seen,flagged};
+}
 function inspect(id){
   const c=e.cells.find(x=>x.id===id);
   cursor=id;
@@ -443,12 +486,57 @@ function inspect(id){
   const cy=c.z===null?" —":diff(c.z,c.v[0][2]);
   $("inspect").innerHTML=`<div class="row between"><span>${desc}</span><span class="small">${groups()[c.group]} · ID ${id}</span></div>
     <div id="point">${t("指令","Instructions")} ${diff(c.p,c.v[0][0])}　${t("周期","Cycles")} ${cy}　·　${t("匹配","Matches")}　${names}</div>`;
+  if($("domain").value==="exact"){
+    const old=priorKeys(e,c);
+    const ids=old.flagged.map(pr).join("　")||t("无","None");
+    $("inspect").insertAdjacentHTML("beforeend",`<small id="earlierView">${t("合并前测过的成员","PRs tested in review")} ${old.seen.length} / ${e.members.length}　·　${t("早先告警","Earlier flags")}　${ids}</small>`);
+  }
+}
+function change(q,order){
+  const a=ordered(q,"path")[0], b=ordered(q,order)[0];
+  return {a,b,id:q.id,base:a.total/q.d,after:b.total/q.d};
+}
+function comparePrior(order){
+  const show=priorOrders.includes(order);
+  $("priorBox").hidden=!show;
+  if(!show)return;
+  const rows=scope.map(q=>change(q,order));
+  const cases=rows.filter(r=>r.a.i!==r.b.i);
+  const {a,b}=rows.find(r=>r.id===e.id);
+  const first=e.members[a.i], choice=e.members[b.i];
+  const sign=b.total-a.total;
+  const color=sign>0?"up":sign<0?"down":"";
+  const pointer=choice.prior?link(`pull/${choice.id}#issuecomment-${choice.prior.comment}`,t("查看合并前报告","Review report")):"";
+  const shared=e.rank[b.i].overlap;
+  const tag=first.id===choice.id?t("首选相同","Same PR"):t("当前顺序","Selected order");
+  $("priorPair").innerHTML=`${t("路径","Path")} ${pr(first.id)} · ${a.total}/${e.d}　→　${tag} ${pr(choice.id)} · <b class="${color}">${b.total}/${e.d}</b>`+
+    (pointer?t(`　早先重叠 ${shared} 项 · ${pointer}`,`　${shared} shared flags · ${pointer}`):"");
+  const count=rows.length;
+  const hi=rows.filter(r=>r.after>r.base).length;
+  const lo=rows.filter(r=>r.after<r.base).length;
+  const mean=key=>(100*rows.reduce((sum,r)=>sum+r[key],0)/count).toFixed(2)+"%";
+  $("priorAll").textContent=t(
+    `在 ${count} 次合并中，${cases.length} 次换了首选。覆盖率均值 ${mean("base")} → ${mean("after")}。${hi} 次提高，${count-hi-lo} 次持平，${lo} 次降低。合并前的评测使用不同的父版本。`,
+    `The first PR changes in ${cases.length} of ${count} rollups. Mean coverage ${mean("base")} → ${mean("after")}. ${hi} wins, ${count-hi-lo} ties, ${lo} losses. Earlier tests use a different parent.`);
+  $("nextCase").disabled=!cases.length;
+  $("nextCase").onclick=()=>{
+    const next=cases[(cases.findIndex(r=>r.id===selected)+1)%cases.length];
+    selected=next.id;
+    $("search").value="";
+    activeRule=null;
+    $("budget").value=1;
+    drawList(true);
+    selectPanel(true);
+    $("heading").scrollIntoView({block:"nearest"});
+  };
 }
 function redraw(){
   const order=$("order").value;
   if (activeRule==="tier" && order!=="path") activeRule="first";
   sequence=ordered(e,order);
-  $("pathExplain").textContent=orderExplanation()[order];
+  $("pathExplain").textContent=orderExplanation()[order]+($("domain").value==="exact" ? "" :
+    t(" 合并前评测仅用于原始平台告警。"," Review priorities use only the original flag definition."));
+  comparePrior(order);
   const labels=[
     ["first",t("首次匹配即停","First match")],
     ["one_more",t("再查一个","One more")],
@@ -471,11 +559,19 @@ function budgetChanged(){
   $("counter").innerHTML=t(
     `已找到 <b>${r.total} / ${e.d}</b> 个匹配。剩余成员最多能再匹配 <strong class="em">${e.u-r.total}</strong> 个。即使全查，仍有 ${e.d-e.u} 个无法匹配。`,
     `Matched <b>${r.total} of ${e.d}</b>. Up to <strong class="em">${e.u-r.total}</strong> more can be found. Even testing all members leaves ${e.d-e.u} unmatched.`);
+  const original=$("domain").value==="exact";
+  function historyTag(i) {
+    if(!original)return "";
+    const h=m[i].prior;
+    if(!h)return "<td>—</td>";
+    const text=e.rank[i].overlap+" / "+Object.keys(h.values).length;
+    return "<td>"+link(`pull/${m[i].id}#issuecomment-${h.comment}`,text)+"</td>";
+  }
   $("members").innerHTML=grid(
-    ["#", t("成员","Member"),t("源码组","Tier"),t("增删行","Churn"),t("单项","Alone"),t("新增","New"),t("累计","Total"),t("版本","Version")],
+    ["#", t("成员","Member"),t("源码组","Tier"),t("增删行","Churn"),...(original?[t("早先重叠 / 已测","Earlier flags / tested")]:[]),t("单项","Alone"),t("新增","New"),t("累计","Total"),t("版本","Version")],
     sequence.map(({i,total,plus},pos)=>
       `<tr class="${pos+1===k?"active":pos+1>k?"dim":""}">
-       <td>${pos+1}</td><td>${pr(m[i].id)}</td><td>${tierName()[m[i].tier]}</td><td>${m[i].churn}</td>
+       <td>${pos+1}</td><td>${pr(m[i].id)}</td><td>${tierName()[m[i].tier]}</td><td>${m[i].churn}</td>${historyTag(i)}
        <td>${e.counts[i]}</td><td>+${plus}</td><td>${total}</td><td>${sha(m[i].sha)}</td></tr>`));
   rowsChanged();
 }
@@ -501,14 +597,17 @@ function rowsChanged(){
 }
 function saveCsv(){
   const rows=[["rollup","domain","position","through_probe","group","cell","benchmark","profile","scenario","target","backend","frontend_threads","category",
-    "parent_sha","variant","variant_sha","instructions_parent","instructions","instructions_relevant","cycles_parent","cycles","cycles_positive_flag","match"]];
+    "parent_sha","variant","variant_sha","instructions_parent","instructions","instructions_relevant","cycles_parent","cycles","cycles_positive_flag","match",
+    "order","review_comment","review_parent","review_version","review_instructions_parent","review_instructions","review_positive_flag"]];
   const d=$("domain").value;
   for (const c of filtered()) {
     c.v.forEach(([v,relevant,cy,flag],i)=>{
       const varInfo=i?e.members[i-1]:e;
+      const h=i && d==="exact"?varInfo.prior:null, old=h?.values?.[c.id];
       rows.push([e.id,d,i===0?0:1+sequence.findIndex(step=>step.i===i-1),+$("budget").value,
         ["best","additional","unmatched"][c.group],c.id,c.benchmark,c.profile,c.scenario,c.target,c.backend,c.frontend_threads,c.category,
-        e.base,varInfo.id,varInfo.sha,c.p,v,relevant,c.z,cy,flag,i?Number(c.hit.includes(i-1)):1]);
+        e.base,varInfo.id,varInfo.sha,c.p,v,relevant,c.z,cy,flag,i?Number(c.hit.includes(i-1)):1,
+        $("order").value,h?.comment,h?.base,h?.sha,old?.[0],old?.[1],old?Number(wasPositive(old)):null]);
     });
   }
   const field=x=>{
