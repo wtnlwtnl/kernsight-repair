@@ -34,6 +34,7 @@ ARCHIVE_SCRIPTS = (
     "discussion",
     "display",
     "certificates",
+    "gain_bounds",
     "cycles",
     "thinning",
     "concordance",
