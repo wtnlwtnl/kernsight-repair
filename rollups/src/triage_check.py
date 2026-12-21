@@ -28,6 +28,33 @@ def initial(panel):
     return dict(targets=targets, rows=records), names
 
 
+def check_endpoints(state, result):
+    values = result["completions"]
+    if result["assumption_failed"]:
+        check(values is None, "no witness under an inconsistent assumption")
+        return
+    lo, hi = result["additional_bounds"]
+    u, v = result["union_bounds"]
+    check(
+        (values["minimum"]["additional"], values["maximum"]["additional"]) == (lo, hi)
+        and values["minimum"]["union"] == u
+        and max(row["union"] for row in values.values()) == v,
+        "wrong endpoint",
+    )
+    for example in values.values():
+        fill = example["hypothetical"]
+        expected = {r["id"] for r in state["rows"] if "matches" not in r}
+        check(set(fill) == expected, "incorrect hidden roster")
+        rows = [r if "matches" in r else dict(r, matches=fill[r["id"]]) for r in state["rows"]]
+        verified = advise(state | dict(rows=rows), trust=result["trust"])
+        check(
+            not verified["assumption_failed"]
+            and verified["additional_bounds"] == [example["additional"]] * 2
+            and verified["union_bounds"] == [example["union"]] * 2,
+            "infeasible example",
+        )
+
+
 def walk(panel, goal, trust="verified", order=None, fault=None):
     state, names = initial(panel)
     pending = {r["id"]: r for r in state["rows"]}
@@ -39,7 +66,8 @@ def walk(panel, goal, trust="verified", order=None, fault=None):
             counts[int(fault["part"] == "secondary")] -= 1
     previous = None
     for _ in range(len(pending) + 1):
-        result = advise(state, goal, trust, order)
+        result = advise(state, goal, trust, order, witnesses=True)
+        check_endpoints(state, result)
         yield result, state, previous
         if result["stop"]:
             return

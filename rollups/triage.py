@@ -115,7 +115,60 @@ def scenarios(total, caps, remaining):
                     yield caps[:i] + [raised] + caps[i + 1 :]
 
 
-def advise(doc, goal="gain", trust="verified", order=None):
+def endpoints(groups, opened, pending, remaining, answers):
+    """Construct completions using only the visible data, never a stored answer."""
+    covered = set().union(*opened.values())
+    used = [sorted(group & covered) for group in groups]
+    total = list(map(len, groups))
+    rows = [name for name, _, _ in pending]
+    scenarios_for_answers = list(scenarios(total, [x[2] for x in pending], remaining))
+
+    def outcome(hypothetical, bounds, maximize):
+        all_sets = list(opened.values()) + list(hypothetical.values())
+        union = len(set().union(*all_sets))
+        gain = union - max(map(len, all_sets))
+        expected = (bounds[1], bounds[2]) if maximize else (bounds[0], len(covered))
+        require((gain, union) == expected, "unable to construct bound witness")
+        return dict(union=union, additional=gain, hypothetical=hypothetical)
+
+    def low(i):
+        hypothetical = {name: [] for name in rows}
+        caps = scenarios_for_answers[i]
+        if rows:
+            candidate = [used[0][:a] + used[1][:b] for a, b in caps]
+            j = max(range(len(rows)), key=lambda t: len(candidate[t]))
+            hypothetical[rows[j]] = candidate[j]
+        return outcome(hypothetical, answers[i], False)
+
+    def high(i):
+        # Use primary slots that displace no secondary capacity first.
+        caps = scenarios_for_answers[i]
+        limit = answers[i][2] - answers[i][1]
+        pool = [sorted(group - covered, reverse=True) for group in groups]
+        invented = {name: [] for name in rows}
+
+        def take(name, j, n):
+            for _ in range(min(len(pool[j]), n)):
+                invented[name].append(pool[j].pop())
+
+        for name, (a, b) in zip(rows, caps):
+            take(name, 0, min(a, max(0, limit - b)))
+        for name, (a, b) in zip(rows, caps):
+            take(name, 0, min(a, limit) - len(invented[name]))
+            take(name, 1, min(b, limit - len(invented[name])))
+        return outcome(invented, answers[i], True)
+
+    options = range(len(answers))
+    smallest = min(options, key=lambda i: answers[i][0])
+    biggest = max(options, key=lambda i: answers[i][1:])
+    union = max(options, key=lambda i: answers[i][2])
+    result = dict(minimum=low(smallest), maximum=high(biggest))
+    if answers[biggest][2] != answers[union][2]:
+        result["largest_union"] = high(union)
+    return result
+
+
+def advise(doc, goal="gain", trust="verified", order=None, *, witnesses=False):
     order = order or ("total" if goal == "gain" else "capacity")
     require(goal in GOALS and trust in TRUST and order in ORDERS, "unknown decision setting")
     groups, opened, pending, violations = inputs(doc)
@@ -152,7 +205,7 @@ def advise(doc, goal="gain", trust="verified", order=None):
         ]
         choice = choices[0][0] if not score else max(choices, key=lambda x: x[score])[0]
 
-    return dict(
+    result = dict(
         goal=goal,
         trust=trust,
         order=order,
@@ -169,6 +222,11 @@ def advise(doc, goal="gain", trust="verified", order=None):
         union_bounds=[len(covered), possible],
         not_yet_matched=sorted(set.union(*groups) - covered),
     )
+    if witnesses:
+        result["completions"] = (
+            None if invalid else endpoints(groups, opened, pending, remaining, answers)
+        )
+    return result
 
 
 def main():
@@ -177,11 +235,12 @@ def main():
     p.add_argument("--goal", choices=GOALS, default="gain")
     p.add_argument("--trust", choices=TRUST, default="verified")
     p.add_argument("--order", choices=ORDERS)
+    p.add_argument("--witnesses", action="store_true", help="show hypothetical endpoint completions")
     args = p.parse_args()
     try:
         raw = sys.stdin.buffer.read() if args.file is None else args.file.read_bytes()
         state = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
-        result = advise(state, args.goal, args.trust, args.order)
+        result = advise(state, args.goal, args.trust, args.order, witnesses=args.witnesses)
     except (ValueError, OSError) as e:
         p.error(str(e))
     print(json.dumps(result, indent=2, ensure_ascii=True, allow_nan=False))

@@ -113,3 +113,44 @@ decisions, and fault outcomes against the other implementation.
 python -I -S -m unittest discover -s tests -p test_adviser.py
 python -S src/triage_check.py
 ```
+
+## Showing why the interval cannot yet be narrowed
+
+Add `--witnesses` to any decision. For the example file, this command
+also gives a possible set of matches on **every unread row** at each
+end of the interval. Opened data are unchanged.
+
+```sh
+python -I -S triage.py triage-example.json --witnesses
+```
+
+One completion makes the gain 31 and another makes it 58. Each is
+compatible with what this observer has seen. The hypothetical entries
+are mathematical examples. They do not predict what an actual measurement
+would find. When a different completion is needed to reach the largest
+union size, it appears as `largest_union`. When the observed data
+contradict the selected assumptions, `completions` is null. Do not join
+these examples to an observation table.
+
+To attain the lower bound, let one unread row match as much of the
+already known union as possible and leave the others empty. If a known
+row is already larger the same construction still works. To attain
+the upper bound, select the placement of any allowed count error and
+the smallest row-size limit $L$ that achieves the desired new coverage.
+Give each row as many primary keys as will fit without reducing its
+secondary capacity first. For category bounds $a_i,b_i$ these free
+slots number $f_i=\min(a_i,\max(0,L-b_i))$. Any further primary key
+displaces exactly one available secondary slot, until either all
+primary keys are placed or their capacity is full. The latter failure
+is ruled out by the first category cut. With $p$ primary keys placed,
+remaining secondary capacity is
+$\sum_i\min(b_i,L)-\max(0,p-\sum_i f_i)$.
+Since $f_i+\min(b_i,L)=\min(a_i+b_i,L)$, the second-category and
+combined cuts ensure this suffices. Assign distinct unseen keys within
+each category. These operations take linear time in the number of
+rows and selected keys once the limits are known and identifiers
+ordered. See the [interval derivation](context/GAIN.md).
+
+The replay check fills the hidden rows with each construction and
+rescores the completed input. It verifies the claimed endpoints, the
+error allowance, and the absence of any edits to the visible matches.

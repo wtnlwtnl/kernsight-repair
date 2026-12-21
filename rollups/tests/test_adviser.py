@@ -54,6 +54,23 @@ def brute(doc):
 
 
 class AdviserTests(unittest.TestCase):
+    def check_completions(self, doc, mode, g, u):
+        result = advise(doc, trust=mode, witnesses=True)
+        examples = result["completions"]
+        self.assertEqual([examples[k]["additional"] for k in ("minimum", "maximum")], g)
+        self.assertEqual(examples["minimum"]["union"], u[0])
+        self.assertEqual(max(v["union"] for v in examples.values()), u[1])
+        for proposal in examples.values():
+            data = proposal["hypothetical"]
+            self.assertEqual(set(data), {row["id"] for row in doc["rows"] if "matches" not in row})
+            completed = [
+                dict(r, matches=data[r["id"]]) if r["id"] in data else r.copy() for r in doc["rows"]
+            ]
+            scored = advise(doc | {"rows": completed}, trust=mode)
+            self.assertFalse(scored["assumption_failed"])
+            self.assertEqual(scored["additional_bounds"], [proposal["additional"]] * 2)
+            self.assertEqual(scored["union_bounds"], [proposal["union"]] * 2)
+
     def test_three_rows_all_questions(self):
         n = 0
         for split in (True, False):
@@ -61,6 +78,7 @@ class AdviserTests(unittest.TestCase):
             for pattern in product([*range(4), *closed], repeat=3):
                 doc = state(pattern, split)
                 for mode, g, u in brute(doc):
+                    self.check_completions(doc, mode, g, u)
                     for goal, resolved in (
                         ("gain", g[0] > 0 or g[1] == 0),
                         ("amount", g[0] == g[1]),
@@ -76,14 +94,27 @@ class AdviserTests(unittest.TestCase):
                         n += 1
         self.assertEqual(n, 855 * 9)
 
+    def test_use_room_that_does_not_displace_other_keys(self):
+        doc = dict(
+            targets=dict(primary=["a", "b", "c"], secondary=["d", "e", "f"]),
+            rows=[dict(id="flexible", counts=[3, 3]), dict(id="restricted", counts=[3, 0])],
+        )
+        self.check_completions(doc, "verified", [0, 3], [0, 6])
+        self.assertEqual(
+            advise(doc, witnesses=True)["completions"]["maximum"]["hypothetical"],
+            {"flexible": ["d", "e", "f"], "restricted": ["a", "b", "c"]},
+        )
+
     def test_spent(self):
         doc = state([1, (0, 0), (1, 0)], True)
         doc["rows"][0]["counts"] = [0, 0]
         for mode, g, u in brute(doc):
+            self.check_completions(doc, mode, g, u)
             r = advise(doc, "amount", mode)
             self.assertEqual((r["additional_bounds"], r["union_bounds"]), (g, u))
             self.assertFalse(r["assumption_failed"])
-        r = advise(doc)
+        r = advise(doc, witnesses=True)
+        self.assertIsNone(r["completions"])
         self.assertTrue(r["assumption_failed"])
         self.assertFalse(r["stop"])
         doc["rows"][1]["matches"] = ["b"]
