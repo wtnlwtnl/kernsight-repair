@@ -43,6 +43,14 @@ class FourCompilerStudies(unittest.TestCase):
             for a, b in zip(r.order, r.order[1:]):
                 self.assertEqual(sum(x != y for x, y in zip(a, b)), 1)
 
+    def test_doc_requirement(self):
+        # The only witness requiring rustdoc belongs to #162859.
+        for item in CASES.values():
+            flags = {row["profile"] for row in rows(item.series / "menu.csv")}
+            self.assertEqual(any(kind.startswith("doc") for kind in flags), item.main)
+            if not item.main:
+                self.assertEqual(flags, {"check", "debug"})
+
     def test_control_menus(self):
         for n, r in CASES.items():
             with (r.series / "menu.csv").open(encoding="utf8") as f:

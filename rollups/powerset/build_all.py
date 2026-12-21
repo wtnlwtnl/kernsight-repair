@@ -95,13 +95,13 @@ def reexports(lab, sysroot, env):
 def inspect_sysroot(lab, sysroot):
     env = system(lab)
     r = {}
-    for cmd in ("rustc", "rustdoc"):
+    for cmd in ("rustc", "rustdoc") if STUDY.main else ("rustc",):
         v = call([sysroot / "bin" / cmd, "-vV"], lab, env)
         check(TARGET in v.stdout, "compiler host")
         r[cmd] = v.stdout
     return dict(
         tools=r,
-        binaries=details(sysroot),
+        binaries=details(sysroot, with_rustdoc=STUDY.main),
         witness=reexports(lab, sysroot, env) if STUDY.main else None,
     )
 
@@ -122,11 +122,11 @@ def pack(lab, label, output, bins, jobs):
     print(stamp(), "building", label, flush=True)
     rec = select(lab, label)
     rec.update(started=stamp(), jobs=jobs, cores=sorted(os.sched_getaffinity(0)))
-    build(lab, jobs)
+    build(lab, jobs, with_rustdoc=STUDY.main)
     rec["ended"] = stamp()
     check(fingerprint(inputs_tree(lab / "source")) == rec["tree"], "mutation during build")
     with workspace(lab / "frozen") as installed:
-        install(lab / "source/build" / TARGET / "stage1", installed)
+        install(lab / "source/build" / TARGET / "stage1", installed, with_rustdoc=STUDY.main)
         result = inspect_sysroot(lab, installed)
         tmp = sealed.with_suffix(".partial")
         subprocess.run(["tar", "--zstd", "-cf", tmp, "-C", installed, "bin", "lib"], check=True)

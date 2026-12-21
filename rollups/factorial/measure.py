@@ -158,9 +158,9 @@ def system(lab):
     )
 
 
-def install(source, dest):
+def install(source, dest, *, with_rustdoc=True):
     """Make an isolated copy. Never run the next build against files used for a measurement."""
-    for leaf in ("rustc", "rustdoc"):
+    for leaf in ("rustc", "rustdoc") if with_rustdoc else ("rustc",):
         (dest / "bin").mkdir(parents=True, exist_ok=True)
         shutil.copy2(source / "bin" / leaf, dest / "bin" / leaf)
     lib = Path("lib/rustlib") / TARGET / "lib"
@@ -170,12 +170,13 @@ def install(source, dest):
     shutil.copy2(files[0], dest / "lib" / files[0].name)
 
 
-def details(dest):
+def details(dest, *, with_rustdoc=True):
     d = {f.relative_to(dest).as_posix(): sha256(f) for f in dest.rglob("*") if f.is_file()}
+    check(with_rustdoc or "bin/rustdoc" not in d, "unexpected rustdoc binary")
     return dict(
         sysroot=fingerprint(d),
         rustc=d["bin/rustc"],
-        rustdoc=d["bin/rustdoc"],
+        **({"rustdoc": d["bin/rustdoc"]} if with_rustdoc else {}),
         driver=next(v for k, v in d.items() if k.startswith("lib/librustc_driver")),
     )
 

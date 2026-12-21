@@ -24,6 +24,10 @@ from quartets import STUDY
 from records import check
 
 KEYS = menu()
+check(
+    STUDY.main or all(not r["profile"].startswith("doc") for r in KEYS.values()),
+    "control requires rustdoc",
+)
 GROUPS = ("core", "protect", "extended")
 ORDERED = ORDER + [REPEAT]
 TREES = json.loads((HERE / "trees.json").read_bytes())["variants"]
@@ -60,7 +64,7 @@ def prepare_compiler(lab, root, bins, build, label):
     sysroot = root / "sysroot"
     sysroot.mkdir()
     subprocess.run(["tar", "--zstd", "-xf", pack, "-C", sysroot], check=True)
-    check(details(sysroot) == build["binaries"], "wrong installation")
+    check(details(sysroot, with_rustdoc=STUDY.main) == build["binaries"], "wrong installation")
     env = env_for(lab, root)
     env.update(VERSION_CONTROLS, LD_LIBRARY_PATH=str(lab / "llvm/lib"), CARGO_NET_OFFLINE="true")
     return env
@@ -124,7 +128,10 @@ def record_one(lab, builds, bins, output, label, cell, sources):
                 check(sha256(root / "project" / key) == before, "patch not reversed")
             rec["runs"].append(s)
             print(stamp(), tag, rep, s["instructions"], flush=True)
-        check(details(root / "sysroot") == build["binaries"], "measurement changed compiler")
+        check(
+            details(root / "sysroot", with_rustdoc=STUDY.main) == build["binaries"],
+            "measurement changed compiler",
+        )
         verify(rec, label, cell, build, source)
         store_json(target, rec)
 

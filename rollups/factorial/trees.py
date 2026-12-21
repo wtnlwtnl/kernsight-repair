@@ -233,7 +233,7 @@ def select(lab, label):
     )
 
 
-def build(lab, jobs):
+def build(lab, jobs, *, with_rustdoc=True):
     env = {
         k: os.environ[k]
         for k in (
@@ -275,7 +275,7 @@ def build(lab, jobs):
             "--jobs",
             str(jobs),
             "library",
-            "src/tools/rustdoc",
+            *(["src/tools/rustdoc"] if with_rustdoc else []),
         ],
         cwd=lab / "source",
         env=env,

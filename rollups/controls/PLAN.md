@@ -57,3 +57,15 @@ primary subset where present. Reuse the query accounting and search
 baselines of ../DECISIONS.md. Report failures or missing cases. Work in
 order #162859, #164224, #166613, retaining available outputs if an
 external resource limit interrupts the study.
+## Build scope recorded before the first subset build
+
+The two controls require only `check` and `debug` invocations. No
+functional witness in either control needs a documentation tool.
+On 21 December UTC before collecting any subset builds in these three
+cases, we limited the control builds to `x.py build --stage 1 library`,
+which produces the compiler and standard library used for the checks.
+This avoids compiling, packaging and hashing an unused `rustdoc`
+34 times. Each control retains the same bootstrap settings, including
+compiler optimization, a separate build per label and the whole-merge
+rebuild. We validate the binary inventory. #162859 retains `rustdoc`
+for the documentation benchmark and the reexport check.

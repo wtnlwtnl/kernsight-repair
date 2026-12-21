@@ -20,6 +20,11 @@ include test changes. The audit requires the all-present contents to
 agree with the corresponding merged files. Each case uses a fixed
 bootstrap, settings and suite snapshot within the experiment.
 
+For #162859 the snapshots contain both compiler and documentation
+tool. The two controls use only the compiler. See the [build scope
+record](../controls/PLAN.md#build-scope-recorded-before-the-first-subset-build)
+for why the standard library and compiler suffice there.
+
 ## Offline checks
 
 From `rollups/` run

@@ -49,6 +49,12 @@ def check_build(label, record):
         and src["content"] == TREES[key]["content"],
         "wrong files",
     )
+    required = {"rustc", "rustdoc"} if STUDY.main else {"rustc"}
+    check(
+        set(record["tools"]) == required
+        and set(record["binaries"]) == required | {"driver", "sysroot"},
+        "unexpected compiler inventory",
+    )
     w = record["witness"]
     if not STUDY.main:
         check(w is None, "unexpected functional claim")
@@ -92,7 +98,7 @@ def read(build_dir, observations):
             )
             h = command(r, row, True)
             check(argv.setdefault(k, h) == h, "command changed for " + tag)
-            tools.add((r["cargo"], r["valgrind"], b["tools"]["rustc"], b["tools"]["rustdoc"]))
+            tools.add((r["cargo"], r["valgrind"], b["tools"]["rustc"], b["tools"].get("rustdoc")))
             order = [1, 2, 3]
             random.Random(f"{STUDY.event}:repeats:" + tag).shuffle(order)
             check(order == [x["repeat"] for x in r["runs"]], "run order")
