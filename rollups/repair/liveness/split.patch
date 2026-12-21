@@ -1,0 +1,74 @@
+--- a/compiler/rustc_passes/src/dead.rs
++++ b/compiler/rustc_passes/src/dead.rs
+@@ -16,6 +16,7 @@
+ use rustc_hir::def_id::{DefId, LocalDefId, LocalDefIdMap, LocalModId};
+ use rustc_hir::intravisit::{self, Visitor};
+ use rustc_hir::{self as hir, ForeignItemId, ItemId, Node, PatKind, QPath};
++use rustc_index::bit_set::GrowableBitSet;
+ use rustc_lint_defs::builtin::{DEAD_CODE, DEAD_CODE_PUB_IN_BINARY};
+ use rustc_lint_defs::{self as lint, Lint, StableLintExpectationId};
+ use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
+@@ -173,7 +174,10 @@
+     worklist: Vec<WorkItem>,
+     tcx: TyCtxt<'tcx>,
+     maybe_typeck_results: Option<&'tcx ty::TypeckResults<'tcx>>,
+-    scanned: FxHashSet<ScannedItem>,
++    // An unconditional scan subsumes every later scan of the same definition.
++    scanned_live: GrowableBitSet<LocalDefId>,
++    scanned_allowed: GrowableBitSet<LocalDefId>,
++    scanned_with_site: FxHashSet<ScannedItem>,
+     live_symbols: LiveSymbols,
+     repr_unconditionally_treats_fields_as_live: bool,
+     repr_has_repr_simd_or_scalable: bool,
+@@ -499,25 +503,29 @@
+         propagated: ComesFromAllowExpect,
+         trivial_usage_site: Option<LocalDefId>,
+     ) -> bool {
+-        // If the item was previously scanned from a normal live seed,
+-        // we don't need to scan it again.
+-        if self.scanned.contains(&ScannedItem {
+-            id,
+-            propagated: ComesFromAllowExpect::No,
+-            trivial_usage_site: None,
+-        }) {
++        if self.scanned_live.contains(id) {
+             return true;
+         }
+-        // If the item was scanned from the same allow/expect context and the same
+-        // trivial usage site, we don't need to scan it again
+-        if !self.scanned.insert(ScannedItem { id, propagated, trivial_usage_site }) {
++        // Without a usage site, only the local definition and the lint context matter.
++        // A scan from an allow/expect seed cannot suppress a later ordinary scan.
++        if trivial_usage_site.is_none() {
++            return match propagated {
++                ComesFromAllowExpect::No => {
++                    self.scanned_live.insert(id);
++                    false
++                }
++                ComesFromAllowExpect::Yes => !self.scanned_allowed.insert(id),
++            };
++        }
++        // Distinct sites can contribute distinct diagnostic notes.
++        if !self.scanned_with_site.insert(ScannedItem { id, propagated, trivial_usage_site }) {
+             return true;
+         }
+         // If the item is not coming from an `#[allow]` or `#[expect]`,
+         // we also mark it as scanned with `ComesFromAllowExpect::Yes`
+         // to avoid re-scanning it in the future.
+         if propagated == ComesFromAllowExpect::No {
+-            self.scanned.insert(ScannedItem {
++            self.scanned_with_site.insert(ScannedItem {
+                 id,
+                 propagated: ComesFromAllowExpect::Yes,
+                 trivial_usage_site,
+@@ -1165,7 +1173,9 @@
+         worklist,
+         tcx,
+         maybe_typeck_results: None,
+-        scanned: Default::default(),
++        scanned_live: Default::default(),
++        scanned_allowed: Default::default(),
++        scanned_with_site: Default::default(),
+         live_symbols: Default::default(),
+         repr_unconditionally_treats_fields_as_live: false,
+         repr_has_repr_simd_or_scalable: false,
