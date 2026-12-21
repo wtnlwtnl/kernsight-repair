@@ -10,7 +10,7 @@ from typing import NamedTuple
 from bounds import union_masks
 from certificates import changes, valid
 from display import summaries
-from gain_bounds import Panel, capacity, envelope, split
+from gain_bounds import Panel, capacity, split
 from records import ROOT, Reader, check
 from score import write
 
@@ -33,6 +33,32 @@ def excess(mask, primary, bounds):
     return sum(max(c - b, 0) for c, b in zip(counts, bounds, strict=True))
 
 
+def trusted_sign(total, seen, largest, pending):
+    """Decide only the sign in one scan, without optimizing the amount or sorting."""
+    v = sum(seen)
+    if v == 0:
+        # A positive completion needs two rows and two distinct feasible keys.
+        active = 0
+        possible = [False] * len(total)
+        for bound in pending:
+            useful = False
+            for t, (cap, count) in enumerate(zip(bound, total, strict=True)):
+                if cap and count:
+                    useful = possible[t] = True
+            active += useful
+        keys = sum(n for n, present in zip(total, possible, strict=True) if present)
+        return None if active >= 2 and keys >= 2 else False
+    if largest == v:
+        # One more singleton outside V would suffice to extend the union.
+        left = tuple(n - x for n, x in zip(total, seen, strict=True))
+        extends = any(cap and need for b in pending for cap, need in zip(b, left, strict=True))
+        return None if extends else False
+    # Empty unread rows preserve the current gain. A row that can contain
+    # the whole observed union yields a zero-gain completion.
+    can_cover = any(all(cap >= count for cap, count in zip(b, seen, strict=True)) for b in pending)
+    return None if can_cover else True
+
+
 def decide(total, seen, largest, pending, allowance):
     """Decide G > 0 under any unspent allowance. None means both signs remain possible."""
     check(allowance in MODES, "unknown error model")
@@ -43,8 +69,7 @@ def decide(total, seen, largest, pending, allowance):
     if not pending:
         return v > largest
     if allowance == "trusted":
-        state = envelope(total, seen, largest, pending)
-        return state.low > 0 if state.sign else None
+        return trusted_sign(total, seen, largest, pending)
     if not v:
         # With the one fault, two different singletons are necessary and sufficient.
         return None if len(pending) >= 2 and any(map(any, pending)) else False
@@ -71,8 +96,13 @@ def replay(panel, mode, lookup):
         if allowance == "trusted":
             # Identical order and skip rule to the unperturbed replay, even if
             # an already inspected bound proved wrong and consumed the allowance.
-            state = envelope(panel.total, seen, biggest, pending)
-            i = panel.choose("display", state, opened)
+            room = tuple(n - x for n, x in zip(panel.total, seen, strict=True))
+            i = next(
+                i
+                for i in panel.display
+                if i not in opened
+                and (capacity(panel.bounds[i], room) or sum(panel.bounds[i]) > biggest)
+            )
         else:
             i = next(i for i in panel.display if i not in opened)
         mask = lookup(i)

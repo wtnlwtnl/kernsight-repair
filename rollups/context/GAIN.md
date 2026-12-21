@@ -152,3 +152,39 @@ at run time.
   continuing is unhelpful. Intervals are identification bounds under the
   summary assumptions. There is no confidence level, no guarantee under
   stale counts and no measurement of actual reader effort.
+## Direct decision without computing the amount
+
+After the replay we replaced the call to the numerical envelope in
+[the binary check](../src/sign_errors.py) with a direct test. Rerunning
+that check on all 79 complete panels regenerated the previous panel,
+fault, summary and stress tables byte for byte. This simplification is
+for the question G > 0 under upper bounds only. The full amount and
+its witnesses still use [the bounds](../src/gain_bounds.py).
+
+Write V for the union of observed matches and m for the largest observed
+match count, initially zero. Use only inspected matches, the partition
+of the targets into categories and bounds on unopened rows.
+
+1. **V is empty.** Check whether at least two unopened rows can match
+   something and whether their combined support includes at least two
+   distinct target keys. If either test fails, G = 0. If both hold,
+   assigning one distinct key to each of two rows gives G = 1, whereas
+   leaving all rows empty gives G = 0. To see that the assignment is
+   possible, take any two active rows. If their only possible key is the
+   same singleton, a third row supports a different key. Checking the
+   size of the support requires no list of feasible row pairs.
+2. **m = |V| > 0.** A row already contains all observed keys. If a new
+   key is possible, an unread row can take just that key. This changes
+   the gain from zero to one. Otherwise the answer is zero.
+3. **m < |V|.** Empty unread rows preserve the gain. The only way to
+   eliminate it is for an unread row to contain all of V. If a row
+   has enough room in every category, give it V and leave every other
+   unread row empty. Otherwise every completion has positive gain.
+
+Each test takes a single scan of the effective bounds. For fixed
+categories it costs linear time in the number of rows after updating
+V and m. The argument works with more than two disjoint categories.
+The [tests](../tests/test_sign_errors.py) include enumeration on all
+855 small two-key states and 400 generated states with three categories.
+The independent replay, tool and numerical bounds keep their separate
+implementations.

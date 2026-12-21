@@ -5,7 +5,7 @@ from itertools import combinations, product
 from operator import or_
 
 from gain_bounds import Panel
-from sign_errors import MODES, decide, minimum, replay
+from sign_errors import MODES, decide, minimum, replay, trusted_sign
 
 
 def counts(mask, primary):
@@ -83,6 +83,35 @@ class RobustSignTests(unittest.TestCase):
                 self.check_state(2, primary, shown, pending)
                 n += 1
         self.assertEqual(n, 855)
+
+    def test_sign_only_across_three_categories(self):
+        rng = random.Random(167019)
+
+        # Categories of sizes 1,2,1. Give each unopened row bounds,
+        # including bounds larger than the available category.
+        def count(v):
+            return tuple((mask & v).bit_count() for mask in (1, 6, 8))
+
+        for _ in range(400):
+            observed = [rng.randrange(16) for _ in range(rng.randrange(3))]
+            pending = [tuple(rng.randrange(4) for _ in range(3)) for _ in range(rng.randrange(4))]
+            sets = [
+                [v for v in range(16) if all(a <= b for a, b in zip(count(v), row, strict=True))]
+                for row in pending
+            ]
+            verdicts = set()
+            for choice in product(*sets):
+                rows = observed + list(choice)
+                union = reduce(or_, rows, 0)
+                verdicts.add(union.bit_count() > max(map(int.bit_count, rows), default=0))
+            expected = next(iter(verdicts)) if len(verdicts) == 1 else None
+            result = trusted_sign(
+                count(15),
+                count(reduce(or_, observed, 0)),
+                max(map(int.bit_count, observed), default=0),
+                pending,
+            )
+            self.assertIs(result, expected)
 
     def test_hindsight_and_skip(self):
         rng = random.Random(2226)
