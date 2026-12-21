@@ -89,7 +89,8 @@ def pack(output):
         raise ValueError("Run inside the study checkout")
     tree = git("rev-parse", commit + ":rollups").decode().strip()
     content = {}
-    raw = git("archive", "--format=tar", tree)
+    # An archive from the subdirectory would apply the rollups prefix twice.
+    raw = git("-C", str(ROOT.parent), "archive", "--format=tar", tree)
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as t:
         for entry in t:
             if entry.isdir() or entry.name == ZIP:
