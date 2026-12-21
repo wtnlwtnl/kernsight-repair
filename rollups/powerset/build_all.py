@@ -1,4 +1,4 @@
-"""Build all 16 Rust #162859 subsets and preserve separate, hashed compiler snapshots."""
+"""Build all 16 Rust subsets and preserve separate, hashed compiler snapshots."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from runner import call
 from trees import build, fingerprint, inputs_tree
 from workloads import prefetch
 
+from quartets import STUDY
 from records import check
 
 
@@ -98,7 +99,11 @@ def inspect_sysroot(lab, sysroot):
         v = call([sysroot / "bin" / cmd, "-vV"], lab, env)
         check(TARGET in v.stdout, "compiler host")
         r[cmd] = v.stdout
-    return dict(tools=r, binaries=details(sysroot), witness=reexports(lab, sysroot, env))
+    return dict(
+        tools=r,
+        binaries=details(sysroot),
+        witness=reexports(lab, sysroot, env) if STUDY.main else None,
+    )
 
 
 def store_json(target, record):
@@ -128,7 +133,14 @@ def pack(lab, label, output, bins, jobs):
         tmp.replace(sealed)
         result.update(source=rec, pack=sha256(sealed), bytes=sealed.stat().st_size)
     store_json(target, result)
-    print(stamp(), "snapshot", label, result["witness"]["preserved"], result["bytes"], flush=True)
+    print(
+        stamp(),
+        "snapshot",
+        label,
+        (result["witness"] or {}).get("preserved"),
+        result["bytes"],
+        flush=True,
+    )
 
 
 def prepare_lab(lab, archives):

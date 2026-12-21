@@ -15,16 +15,17 @@ from runner import call, digest
 
 from opposition import direction
 from projections import cap
-from records import Reader, check, rows
+from quartets import STUDY
+from records import ROOT, Reader, check, rows
 from score import write
 
-CORE = (14, 185, 295, 347, 525)
-PROTECT = (436, 111, 646, 157)
-ADDED = (63, 70, 184, 345, 352, 524, 529, 533, 583)
+CORE = (14, 185, 295, 347, 525) if STUDY.main else STUDY.keys
+PROTECT = (436, 111, 646, 157) if STUDY.main else ()
+ADDED = (63, 70, 184, 345, 352, 524, 529, 533, 583) if STUDY.main else ()
 
 
 def pick(reader):
-    e = next(v for v in reader.cohort() if v.pr == 162859)
+    e = next(v for v in reader.cohort() if v.pr == STUDY.event)
     check(
         e.row["base"] == P and e.row["version"] == W and tuple(v.number for v in e.meta) == MEMBERS,
         "wrong experiment",
@@ -41,7 +42,8 @@ def pick(reader):
     classes = defaultdict(list)
     for k in up:
         classes[votes(k)].append(k)
-    check(set(CORE) == {min(z, key=key) for z in classes.values()}, "wrong signs")
+    if STUDY.main:
+        check(set(CORE) == {min(z, key=key) for z in classes.values()}, "wrong signs")
     candidates = [
         k
         for k, v in e.whole.items()
@@ -49,7 +51,7 @@ def pick(reader):
         and e.cells[k]["target"] == TARGET
         and int(e.cells[k]["frontend_threads"]) == 1
     ]
-    for i in range(4):
+    for i in range(len(PROTECT)):
         check(
             min((k for k in candidates if votes(k)[i] == -1), key=key) == PROTECT[i], "trade-off key"
         )
@@ -101,10 +103,8 @@ def prepare(lab, record=False):
     for name in ("rustc", "rustdoc"):
         script = lab / name
         if not script.exists():
-            shutil.copyfile(HERE.parent / "replication/capture.py", script)
-        check(
-            sha256(script) == sha256(HERE.parent / "replication/capture.py"), "unrecognized wrapper"
-        )
+            shutil.copyfile(ROOT / "replication/capture.py", script)
+        check(sha256(script) == sha256(ROOT / "replication/capture.py"), "unrecognized wrapper")
         script.chmod(0o700)
     for folder in ["cargo", "home", "tmp"]:
         (lab / folder).mkdir(exist_ok=True)

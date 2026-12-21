@@ -1,4 +1,4 @@
-"""Measure the same 18 frozen workload definitions across the 16 source subsets and rebuild."""
+"""Measure a fixed input menu across the 16 source subsets and rebuild."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from revisions import HERE, ORDER, REPEAT, mark
 from runner import VERSION_CONTROLS, call, capture, env_for, fresh, measure
 from workloads import menu, prepare
 
+from quartets import STUDY
 from records import check
 
 KEYS = menu()
@@ -36,7 +37,7 @@ def schedule(labels, groups, keys):
             if labels and label not in labels:
                 continue
             batch = [n for n, r in KEYS.items() if r["group"] == group and (not keys or n in keys)]
-            random.Random("162859:" + label + ":" + group).shuffle(batch)
+            random.Random(f"{STUDY.event}:" + label + ":" + group).shuffle(batch)
             for cell in batch:
                 yield label, cell
 
@@ -112,11 +113,11 @@ def record_one(lab, builds, bins, output, label, cell, sources):
             controls=VERSION_CONTROLS,
             runs=[],
         )
-        key = "src/main.rs"
+        key = "src/primitives.rs" if row["scenario"] == "incr-patched: add fn" else "src/main.rs"
         patched = row["scenario"].startswith("incr-patched")
         before = sha256(root / "project" / key) if patched else None
         order = [1, 2, 3]
-        random.Random("162859:repeats:" + tag).shuffle(order)
+        random.Random(f"{STUDY.event}:repeats:" + tag).shuffle(order)
         for rep in order:
             s = measure(lab, root, row, leaf, rep, accumulated=True)
             if patched:

@@ -212,6 +212,7 @@ def measure(lab, root, r, leaf, rep, *, accumulated=False):
                 check(warm, "expected an incremental state")
                 # Reproduce the preceding unchanged step and earlier patches.
                 call(argv, project, env)
+                choices["incr-patched: add fn"] = ["0-add-fn.patch"]
                 choices["incr-patched: add static arr item"] = [
                     "0-println.patch",
                     "1-add-static-arr-item.patch",

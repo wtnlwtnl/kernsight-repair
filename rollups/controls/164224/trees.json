@@ -1,0 +1,256 @@
+{
+  "bundle": "e9bbadf6824e65b3583c2dda3a0926ec76df9143",
+  "changed": [
+    "compiler/rustc_borrowck/src/dataflow.rs",
+    "compiler/rustc_mir_dataflow/src/value_analysis.rs",
+    "compiler/rustc_resolve/src/late.rs",
+    "compiler/rustc_resolve/src/late/diagnostics.rs",
+    "compiler/rustc_span/src/symbol.rs",
+    "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff",
+    "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff",
+    "tests/mir-opt/dataflow-const-prop/union_field.rs",
+    "tests/mir-opt/jump_threading.rs",
+    "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff",
+    "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff"
+  ],
+  "end_files": 63614,
+  "parent": "d64de46d0aab619b69efe68a99d43d11434b6924",
+  "parent_digest": "7b06523cb67bae80faef13c9d95a7bd635dd9a8d291c43f1cb85ad9e6898cdfe",
+  "start_files": 63609,
+  "suite": "a2e39e706a070740555a91ce795ae94e99cc927d",
+  "variants": {
+    "0000": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "2a4c647483585ec62f884100b2aea55cd307df783fd2693260927eb9b46783ae",
+      "content": "7b06523cb67bae80faef13c9d95a7bd635dd9a8d291c43f1cb85ad9e6898cdfe"
+    },
+    "0001": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "ff14f91bf3c5e23233f5338437ebf0b2fa40fb1633ca53cfb53e5c34b142004e",
+      "content": "3f7ca18215151dcaf988c2a3a2232ed32db781bc154e9584825ec5cf81481a61"
+    },
+    "0010": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "8457e5cad03dce4ffdf0d7e102d4024e8610feb460d5cb15892cfb12137f69b2",
+      "content": "45704ad43ced6d6216a901ca3dd6bfd3ba73de2197e601e9d035d6255dcba68b"
+    },
+    "0011": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "37d2b8ec129d79493e7a9a23aecec6a0e3bdc1a373a9aadae96b832fde6a0d2f",
+      "content": "ee47a9bf11293b5f28ebd6f3aad9eb27d06cefae9d46fb3a6490df9ac4003935"
+    },
+    "0100": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "1b291abe1319e2b9d32d662209d06ebc530c080cccce810f1bf5cce91c6a7170",
+      "content": "51f2837fd5eedb115aba9fd13437a3c41a62a147ea53aab8de02460b2c52e798"
+    },
+    "0101": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "c4de062775d2aa19a833448aa9f4ca248b254c923b9516b5b48b9795ff66faa0",
+      "content": "eb1890f8b891b377914b510b67a7bf77a23bfcf73b28a3122ebe14c49b388a33"
+    },
+    "0110": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "d5a8bcf395a64a40c9ee3cc22f062f25fcd7a46e8ae78c346cbb24c67dc4be43",
+      "content": "79d5591034f8f1ffa0a8b312e7ea531af2509565bba6b52bf59acc3cc66372c8"
+    },
+    "0111": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "4d4badb640325993d0a76ed4ece512ab83202b572e499ec460d386f32d40dc7d",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/jump_threading.rs": "42797f7265504dd15a9eec3e36160e51964763cda944b165a1d13cdfb382d670"
+      },
+      "compiled": "2e89e1cc559f2e4aca69ae38526d90c2612cddfbb91fa029cebfc886ce950742",
+      "content": "4c78cdecf7d5196409fa639b2d6e7d3b18b16874cb0bf03d368b813c67ab9c77"
+    },
+    "1000": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "b69e52f5f26f59f3931b66ac6ad8d05522d7f3aa692cee4f1368f2faa7698acb",
+      "content": "4695dc3ad5ff7a076800270a7ac3f7f8fde94b5f947cf21f44b7dc33371dbb70"
+    },
+    "1001": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "78d6e0214d03d4eef0ddba35f480aa7c9fc37993f9b68f95ae083664e60b8f42",
+      "content": "eab6229c3ae678bf88bac6460b8479adc5dbfeba1ae6cc1c9e31bceb459959aa"
+    },
+    "1010": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "2ab0ee5963ba748f0cf81fdc69fa81e5c94ba40112decc79450b2d0867f68cd3",
+      "content": "34a359e2726e95f8258d385c240fae4759736d2b2f30ea8fa1d1942a1698f8e7"
+    },
+    "1011": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "0c8560d97898126597085247c6255a1ba166c35859d9ba9e7a2a03613e5127e9",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0b7a90a8d58cc05791452fc90e8b8ff0bf33bc16fe42a069db58ded9dd9360e9",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "8bfe15aae0633d453044f7861463dc60bf0b77a688c422a89d14133d63438ae6",
+      "content": "a6471946ba4c0044f11f535dc6e2b9cd8b5c11ac88baea1762d0c1d943e51c5d"
+    },
+    "1100": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "7052997ec1432a79aee570c48c9ceca5c0b310385192cc14efeeaeff8dd850f5",
+      "content": "d584df9083741f274a00975c6e2e99230c517c36ae2acee0821bbf78dbd5c887"
+    },
+    "1101": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "d1f7ef323d4736054986c403e6290c05a3cececbbd7ee9ef82beb9e24a341c19",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "2ef7269d94db9091900a84e2b0dd4b03f8a3a32e61fbfc405005019379f5dd2c",
+      "content": "ee9f5f01e8f67db2159c356458dc6232ca770176ddb9a3155ad4ee862cb6df67"
+    },
+    "1110": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "3c6e91798ff2eb4c2e3af8354034fb295410c3ff20bfdbad5106af527aaa5418",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "13710ba891a294517031e8c20aed39d113b64f1fbb7328a480449360ef1eab03",
+      "content": "e51f3b1bd49bdfe7ed0c78a6750606a7311a04bd49f41666aab9bd926fd232e2"
+    },
+    "1111": {
+      "changed": {
+        "compiler/rustc_borrowck/src/dataflow.rs": "12ccc7b10147f3155e3da3211a991c50c956ef340baa928ad3a0c3643f740a05",
+        "compiler/rustc_mir_dataflow/src/value_analysis.rs": "d9719b737d6aaa64a248a13b63cd490ca8ee8e0d721124f2303b0ea0f8720588",
+        "compiler/rustc_resolve/src/late.rs": "37203cd13dfeb01fb62dee8f98167108cc5b3ca3f0899526f9b8f3db04be4f2e",
+        "compiler/rustc_resolve/src/late/diagnostics.rs": "0449d6deec10424f2dd8e1b8881accd83579c50c2d96ab747ac2f60cbcd90c80",
+        "compiler/rustc_span/src/symbol.rs": "4a949df094ffefc085461de9d7172bdb36ad6e8d0b898c968767280ff7afb64b",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-abort.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.read_other_field.DataflowConstProp.panic-unwind.diff": "aa5d3c2881d16f6c0a1c6cc82d5c1fc4ca82d8b038e26e7f835afb5a0ee74e77",
+        "tests/mir-opt/dataflow-const-prop/union_field.rs": "e9032ae63b1747507d9867fc123d3fd83cd63ae4b897c95cb48dcc320f8ddfcf",
+        "tests/mir-opt/jump_threading.rs": "6d917f7699c409188bd08c6b4a5b02e1d9776f2ff95f9d66344aa6d28993c6d0",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-abort.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab",
+        "tests/mir-opt/jump_threading.union_field.JumpThreading.panic-unwind.diff": "3581ac93de4273db9e6b4598327fe233bbbfe03a700331431905bcdbdaa6deab"
+      },
+      "compiled": "519730503edd1b194bae64c6c5a2e4a7afe964a70a5560b4329f3cd9e7aa4b2b",
+      "content": "fdf334f8c4a08d9ad2b4ec03856b93c62ec73d5c84085dd7143a3d7c32b97dcc"
+    }
+  },
+  "whole_digest": "fdf334f8c4a08d9ad2b4ec03856b93c62ec73d5c84085dd7143a3d7c32b97dcc"
+}

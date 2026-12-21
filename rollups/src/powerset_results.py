@@ -1,4 +1,4 @@
-"""Offline analysis of every four-member subset of #162859 including held-out forecasts."""
+"""Offline analysis of every subset of a four-member rollup including held-out forecasts."""
 
 from __future__ import annotations
 
@@ -9,12 +9,13 @@ from fractions import Fraction
 from pathlib import Path
 
 from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
-from records import ROOT, check, rows
+from quartets import STUDY
+from records import check, rows
 from score import write
 from search import summaries
 from transport import command
 
-HERE = ROOT / "powerset"
+HERE = STUDY.series
 META = {int(r["cell"]): r for r in rows(HERE / "menu.csv")}
 CORE = tuple(k for k, v in META.items() if v["group"] == "core")
 ALERTS = tuple(k for k, v in META.items() if v["group"] != "protect")
@@ -22,7 +23,13 @@ PROTECTED = tuple(k for k, v in META.items() if v["group"] == "protect")
 PRIMARY = tuple(k for k in ALERTS if META[k]["category"] == "primary")
 STATES = {s: "".join("0" if c in s else "1" for c in LETTERS) for s in DROPS}
 ADDITIONS = {c: STATES[LETTERS.replace(c, "")] for c in LETTERS}
-SCOPES = {str(k): (k,) for k in ALERTS} | {"core": CORE, "primary": PRIMARY, "all": ALERTS}
+SCOPES = {str(k): (k,) for k in ALERTS}
+if STUDY.main:
+    SCOPES["core"] = CORE
+if PRIMARY:
+    SCOPES["primary"] = PRIMARY
+SCOPES["all"] = ALERTS
+check(set(ALERTS) == set(STUDY.keys), "wrong input menu")
 CAPS = {k: Fraction(int(r["max_unflagged_delta"]), int(r["parent"])) for k, r in META.items()}
 TREES = json.loads((HERE / "trees.json").read_bytes())["variants"]
 INPUTS = json.loads((HERE / "inputs.json").read_bytes())
@@ -38,6 +45,9 @@ def check_build(label, record):
         "wrong files",
     )
     w = record["witness"]
+    if not STUDY.main:
+        check(w is None, "unexpected functional claim")
+        return dict(state=label, tree=src["tree"], driver=record["binaries"]["driver"])
     ok = w["entries"] == ["Type"] and w["links"] == ["struct.Type.html"] and len(w["summaries"]) == 1
     passed = ok and w["summaries"] == ["foo bar baz"]
     check(w["preserved"] == passed and w["structure"] == ok, "rendered documentation mismatch")
@@ -79,7 +89,7 @@ def read(build_dir, observations):
             check(argv.setdefault(k, h) == h, "command changed for " + tag)
             tools.add((r["cargo"], r["valgrind"], b["tools"]["rustc"], b["tools"]["rustdoc"]))
             order = [1, 2, 3]
-            random.Random("162859:repeats:" + tag).shuffle(order)
+            random.Random(f"{STUDY.event}:repeats:" + tag).shuffle(order)
             check(order == [x["repeat"] for x in r["runs"]], "run order")
             point = cost(r["runs"])
             data[label][k] = point
@@ -186,12 +196,14 @@ def searches(choices):
 
 
 def analyze(menu, repeat, builds, readings):
-    allowed = {b["state"] for b in builds if b["preserved"]}
+    allowed = {b["state"] for b in builds if b.get("preserved")}
     conditions = [
         ("cost", set(menu.values), (), False),
         ("docs", allowed, (), False),
         ("docs_gains", allowed, PROTECTED, False),
     ]
+    if not STUDY.main:
+        conditions = conditions[:1]
     choices, critical = decisions(menu, SCOPES, conditions, transferred=CAPS)
     errors = list(menu.point_errors(META))
     prediction = []
@@ -201,6 +213,8 @@ def analyze(menu, repeat, builds, readings):
         ("primary", PRIMARY),
         ("tradeoffs", PROTECTED),
     ]:
+        if not keys or (not STUDY.main and label == "core"):
+            continue
         subset = [row for row in errors if row["input"] in keys]
         for result in error_summary(subset):
             prediction.append(dict(scope=label, **result))

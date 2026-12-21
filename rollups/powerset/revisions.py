@@ -1,4 +1,4 @@
-"""Hash-check, construct and audit the complete Rust #162859 four-change lattice."""
+"""Hash-check, construct and audit each complete Rust four-change lattice."""
 
 from __future__ import annotations
 
@@ -14,16 +14,14 @@ from tempfile import TemporaryDirectory
 from assets import TARGET, fetch, sha256
 from trees import digest, fingerprint, inputs_tree, scope
 
+from quartets import STUDY
 from records import ROOT, check
 
-HERE = ROOT / "powerset"
+HERE = STUDY.series
 RESOURCES = json.loads((HERE / "resources.json").read_bytes())
-W = "c999cef531ea9059e189e82fe0e82c5daf249bc9"
-P = "923c95cdf5ba65cea505aa2ea829f578e1506ed8"
-SUITE = "abbaa50fbaeb412a570119cdf56ca7f4d3463382"
-MEMBERS = (162450, 162543, 162712, 162747)
-MARKER = "Disposable workspace for the Rust #162859 subset study"
-ORDER = "1111 0111 0011 0001 0000 0010 0110 0100 0101 1101 1100 1000 1001 1011 1010 1110".split()
+W, P, SUITE, MEMBERS = STUDY.bundle, STUDY.parent, STUDY.suite, STUDY.members
+MARKER = f"Disposable workspace for the Rust #{STUDY.event} subset study"
+ORDER = STUDY.order
 REPEAT = "rebuild"
 TEST = "tests/rustdoc-html/reexport/"
 
@@ -59,9 +57,19 @@ def patches(lab):
         p = lab / (c + ".diff")
         check(sha256(p) == RESOURCES[p.name]["sha256"], "patch bytes")
         for a, b in re.findall(r"^diff --git a/(\S+) b/(\S+)", p.read_text(), re.M):
-            check(a == b and (scope(a) or a.startswith(TEST)) and ".." not in Path(a).parts, "path")
+            check(
+                a == b
+                and (
+                    scope(a)
+                    or a.startswith(
+                        (TEST, "tests/mir-opt/", "tests/crashes/", "src/tools/clippy/clippy_utils/")
+                    )
+                )
+                and ".." not in Path(a).parts,
+                "path",
+            )
             files.append(a)
-    check(len(files) == len(set(files)) == 17, "overlap")
+    check(len(files) == len(set(files)) == STUDY.files, "overlap")
     return sorted(files)
 
 
@@ -102,7 +110,11 @@ def assemble(lab, delta, old, bits):
         write_files(dest, old)
         for c, b in zip("ABCD", bits, strict=True):
             if b == "1":
-                subprocess.run(["git", "apply", str(lab / (c + ".diff"))], cwd=dest, check=True)
+                subprocess.run(
+                    ["git", "apply", "--whitespace=nowarn", str(lab / (c + ".diff"))],
+                    cwd=dest,
+                    check=True,
+                )
         out = {p.relative_to(dest).as_posix(): p.read_bytes() for p in dest.rglob("*") if p.is_file()}
         check(set(out) <= set(delta), "unmanaged file")
         return out
@@ -179,7 +191,8 @@ def select(lab, label):
         if n not in data:
             if p.exists():
                 check(
-                    n.startswith(TEST) and sha256(p) == sha256(lab / "whole" / n),
+                    n.startswith(("tests/", "src/tools/clippy/"))
+                    and sha256(p) == sha256(lab / "whole" / n),
                     "unmanaged test content",
                 )
                 p.unlink()
@@ -209,7 +222,9 @@ def setup(lab):
         ld = lab / "llvm/bin/ld.lld"
         if not ld.exists():
             ld.symlink_to("lld")
-        cache = lab / "source/build/cache/2026-08-30"
+        version = RESOURCES["rustc.tar.xz"]["url"].split("/")[-2]
+        check(re.fullmatch(r"2026-\d\d-\d\d", version), "invalid bootstrap date")
+        cache = lab / "source/build/cache" / version
         cache.mkdir(exist_ok=True, parents=True)
         for tool in ("cargo", "rustc", "rust-std"):
             f = cache / (tool + "-beta-" + TARGET + ".tar.xz")
