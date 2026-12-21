@@ -452,34 +452,76 @@ def review():
     base = float(
         read("prior_summary").query("scope=='all' and order=='path' and rule=='1'").coverage.iloc[0]
     )
-    full = limits[
-        (limits.scope == "complete") & (limits.right == "path") & (limits.budget == 1)
-    ].set_index("left")
-    fig, ax = canvas(112)
-    label(ax, 0.1, 108, "a", "One comparison on each of 73 complete rollups")
-    text(ax, 0.5, 101.5, "Priority", FADE, True, sz=8.0)
-    text(ax, 37, 101.5, "Mean coverage", FADE, True, sz=8.0)
-    for x, title in [(87, "Win"), (100, "Tie"), (113, "Loss")]:
-        text(ax, x, 101.5, title, FADE, True, "center", 8.0)
-    for i, (order, desc, color) in enumerate(
-        [
-            ("path", "Path", FADE),
-            ("availability", "Test available", BLUE),
-            ("aggregate", "Report heading", BLUE),
-            ("any", "Any shared flag", TEAL),
-            ("overlap", "Shared flag count", TEAL),
-        ]
-    ):
-        y = 96 - i * 5.3
-        row = full.loc[order] if i else None
-        val = base + (row.mean_low if i else 0)
-        text(ax, 0.5, y, desc, b=i == 4)
-        box(ax, 32, y - 1.05, 32, 2.1, PALE)
-        box(ax, 32, y - 1.05, 80 * val, 2.1, color)
-        text(ax, 77, y, f"{val:.1%}", color, True, "right")
-        wins, losses = (int(row.positive_min), int(row.negative_min)) if i else (0, 0)
-        for x, count in zip((87, 100, 113), (wins, 73 - wins - losses, losses), strict=True):
-            text(ax, x, y, str(count) if i else "–", align="center")
+    newer = read("chronology_limits").query("window=='main'")
+
+    def versus(order, scope):
+        if order == "path":
+            return 0, 0
+        source = (
+            limits[limits.budget == 1]
+            if order in ("overlap", "availability", "aggregate", "any")
+            else newer
+        )
+        row = source[(source.left == order) & (source.right == "path") & (source.scope == scope)]
+        check(len(row) == 1, "review plot table")
+        return float(row.mean_low.iloc[0]), float(row.mean_high.iloc[0])
+
+    layout = [
+        ("path", "Path", FADE),
+        ("churn", "Lines changed", FADE),
+        ("roster", "Roster", FADE),
+        ("availability", "Test available", BLUE),
+        ("eligible_mode", "Bot directive", BLUE),
+        ("aggregate", "Report heading", BLUE),
+        ("any", "Any shared flag", TEAL),
+        ("overlap", "Shared flag count", TEAL),
+        ("ever_warned", "Any directive", PURPLE),
+        ("latest_heading", "Latest heading", PURPLE),
+    ]
+    height = 154
+    fig, ax = canvas(height)
+    label(ax, 0.1, 150, "a", "Coverage after a single comparison")
+    for x, title in [
+        (0.4, "First choice"),
+        (33, "Mean on 73 complete"),
+        (78, "Range vs. path on all 177"),
+    ]:
+        text(ax, x, 143.7, title, FADE, True, sz=8)
+    line(ax, 0.2, 140.6, 118, 140.6)
+    y = 137
+    for i, (order, desc, color) in enumerate(layout):
+        if i in (3, 8):
+            line(ax, 0.2, y + 1.35, 118, y + 1.35)
+            y -= 2.2
+            text(
+                ax,
+                0.4,
+                y,
+                "Same PR revision in review" if i == 3 else "Any reviewed revision of the PR",
+                color,
+                True,
+                sz=8.1,
+            )
+            y -= 5.2
+        full = versus(order, "complete")
+        check(full[0] == full[1], "unresolved complete case")
+        val = base + full[0]
+        low, high = versus(order, "all")
+        text(ax, 0.5, y, desc, b=order == "overlap")
+        box(ax, 33, y - 1, 27.2, 2, PALE)
+        box(ax, 33, y - 1, 68 * val, 2, color)
+        text(ax, 73, y, f"{val:.2%}", color, True, "right", 8.05)
+        if i == 0:
+            text(ax, 96.5, y, "Reference", FADE, align="center", sz=8.05)
+        else:
+
+            def fmt(v):
+                return f"{100 * v:+.2f}".replace("-", "−")
+
+            text(ax, 91.5, y, fmt(low), TEAL if low > 0 else FADE, low > 0, "right", 8.05)
+            text(ax, 97.3, y, "to", FADE, align="center", sz=8.05)
+            text(ax, 113, y, fmt(high), TEAL if low > 0 else FADE, low > 0, "right", 8.05)
+        y -= 5.1
     line(ax, 0.2, 70.2, 118, 70.2)
     label(ax, 0.1, 65.7, "b", "Shared flag count versus path across all 177 rollups")
     s = detail[(detail.left == "overlap") & (detail.right == "path") & (detail.budget == 1)]
@@ -496,7 +538,7 @@ def review():
         FADE,
         sz=8.05,
     )
-    chart = fig.add_axes([0.097, 0.048, 0.888, 0.446])
+    chart = fig.add_axes([0.097, 5.38 / height, 0.888, 50 / height])
     chart.set(
         xlim=(-0.75, 20.73),
         ylim=(-110, 110),

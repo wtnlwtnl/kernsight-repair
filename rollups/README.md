@@ -1,6 +1,6 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[英文阶段稿 · 34 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md)
+[英文阶段稿 · 35 页](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md)
 
 本版纳入历史数据、合并前评测、案例复测与预测验证。其余源码组合实验和 31 次合并的跨版本复测还在进行。
 

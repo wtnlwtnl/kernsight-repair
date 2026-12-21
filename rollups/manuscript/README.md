@@ -6,7 +6,8 @@
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
 The current review copy covers the historical panels, counter and
-platform checks, pre-merge evidence, follow-up changes, official compiler case measurements
+platform checks, pre-merge evidence, the next week of rollups, follow-up
+changes, official compiler case measurements
 and prediction audit. The CI repetitions and source-combination studies
 are still running and are outside this version.
 
