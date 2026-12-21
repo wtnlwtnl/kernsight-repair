@@ -1,4 +1,4 @@
-"""Direct performance comparisons for public, linked actions in the two case narratives."""
+"""Direct performance comparisons for public, linked actions in the linked case narratives."""
 
 from __future__ import annotations
 
@@ -27,6 +27,18 @@ ACTIONS = {
         7039709285,
         "ec65cd52bba13d491ff65c9d218b39753755c84a",
         "0a666e4aea703a8e0818ac892e742ed40e27042b",
+    ),
+    "abi_revert": (
+        165856,
+        6827696920,
+        "b4fe65c19d1bb6e720c843086b785493c453028d",
+        "29a5d066d98b58d948d285ba22390a5f849f5938",
+    ),
+    "abi_try": (
+        165881,
+        6836479873,
+        "29a5d066d98b58d948d285ba22390a5f849f5938",
+        "ff44e1dec9bdd86148fbb44c7a420e4a7c759411",
     ),
 }
 

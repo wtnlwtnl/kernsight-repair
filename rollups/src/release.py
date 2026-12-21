@@ -160,7 +160,7 @@ class Export:
             return
         data, meta = comparison(self.client, base, sha)
         b = data["b"]
-        if role == "try":
+        if role in {"try", "abi_try"}:
             member = {"verified_parent_and_title": True}
         verdict = status(pr, member, n, data)
         self.variants.append(
