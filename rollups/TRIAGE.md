@@ -5,6 +5,10 @@ the complete study panels or any network. Copy it and the
 [example input](triage-example.json) to an empty directory. Use Python 3.11
 or newer. There are no dependencies to install.
 
+For a fresh public Rust thread the [optional reader](context/READER.md)
+retrieves the current summaries and only the selected member comparisons.
+It can export the same input format for independent offline checks.
+
 ## Example from Rust
 
 A reviewer has read the 24 summary rows on

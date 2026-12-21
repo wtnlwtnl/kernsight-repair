@@ -34,6 +34,7 @@ ARCHIVE_SCRIPTS = (
     "discussion",
     "display",
     "request_lists",
+    "thread_check",
     "certificates",
     "gain_bounds",
     "sign_errors",
@@ -60,6 +61,7 @@ OTHER_RESULTS = (
     "repair",
     "repair/liveness",
     "repair/transfer",
+    "repair/ui",
     *SOURCE_GROUPS,
 )
 
@@ -208,6 +210,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/syntax_results.py")
         call("src/liveness_results.py")
         call("src/transfer_results.py")
+        call("src/ui_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/decision_audit.py")

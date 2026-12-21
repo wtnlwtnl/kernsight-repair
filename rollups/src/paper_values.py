@@ -197,6 +197,20 @@ def report():
             window="main",
             scope=scope,
         )
+    for goal in ("gain", "amount", "union"):
+        display = {"opened": "opened", "mb": ("read_bytes", lambda n: f"{int(n) / 1e6:.2f}")}
+        if goal == "gain":
+            display.update(
+                allMB=("available_bytes", lambda n: f"{int(n) / 1e6:.2f}"), missing="missing"
+            )
+        m.group(
+            "results/thread_summary",
+            "thread." + goal + ".",
+            display,
+            window="main",
+            goal=goal,
+            trust="verified",
+        )
     events = table("results/cohort")
     flagged = [d for d in events if int(d["d"])]
     full = [d for d in events if int(d["complete"])]
