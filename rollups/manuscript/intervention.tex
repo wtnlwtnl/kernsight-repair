@@ -37,18 +37,20 @@ For an over-aligned argument on the i686 MSVC target the suffix should be 8 for 
 \toprule
 Transition & Hello & 64 exports & \code{itoa} & Suffixes\\
 \midrule
-Isolated \pr{165458} & $+2.448$ & $+1.473$ & $+0.003$ & $0\to3$\\
-Rollup \pr{165760} & $+2.624$ & $+1.684$ & $+0.037$ & $0\to3$\\
-Revert \pr{165856} & $-2.350$ & $-1.632$ & $-0.036$ & $3\to0$\\
-Trial of \pr{165881} & $+0.092$ & $+0.364$ & $-0.0001$ & $0\to3$\\
-Isolated \pr{165881} & $-0.075$ & $+0.015$ & $-0.017$ & $0\to3$\\
-Rollup \pr{166059} & $+0.012$ & $+0.145$ & $-0.009$ & $0\to3$\\
+Isolated \pr{165458} & $\rv{abi.member.hello}$ & $\rv{abi.member.exports}$ & $\rv{abi.member.itoa}$ & $\rv{abi.member.start}\to\rv{abi.member.end}$\\
+Rollup \pr{165760} & $\rv{abi.bundle.hello}$ & $\rv{abi.bundle.exports}$ & $\rv{abi.bundle.itoa}$ & $\rv{abi.bundle.start}\to\rv{abi.bundle.end}$\\
+Revert \pr{165856} & $\rv{abi.revert.hello}$ & $\rv{abi.revert.exports}$ & $\rv{abi.revert.itoa}$ & $\rv{abi.revert.start}\to\rv{abi.revert.end}$\\
+Trial of \pr{165881} & $\rv{abi.trial.hello}$ & $\rv{abi.trial.exports}$ & $\rv{abi.trial.itoa}$ & $\rv{abi.trial.start}\to\rv{abi.trial.end}$\\
+Isolated \pr{165881} & $\rv{abi.replacement.hello}$ & $\rv{abi.replacement.exports}$ & $\rv{abi.replacement.itoa}$ & $\rv{abi.replacement.start}\to\rv{abi.replacement.end}$\\
+Rollup \pr{166059} & $\rv{abi.new-bundle.hello}$ & $\rv{abi.new-bundle.exports}$ & $\rv{abi.new-bundle.itoa}$ & $\rv{abi.new-bundle.start}\to\rv{abi.new-bundle.end}$\\
 \bottomrule
 \end{tabular*}
 \end{table}
 
 \paragraph{Why could a Windows fix cost instructions on Linux?}
 We used three fresh Cachegrind runs on each of three native inputs per compiler and separate compiler self-profiles. The first implementation performed extra work to obtain calling-convention information. Compiling a small Hello World program, executions of the query provider \code{fn\_abi\_of\_instance\_raw} rose from 12 to 26 on the isolated change and fell from 26 to 12 on the revert. The trial of \pr{165881}, directly on the revert, retained the count of 12. The larger exports input went from 64 to 79 and back. The counts locate a plausible mechanism. They do not assign a cost to each query. The small effects on \code{itoa} illustrate the dependence on input.
+
+Could the external linker account for the increase? In a \data{abi/OUTPUT.md}{follow-up on all nine compilers}, we requested an object file, link inputs serialized by the compiler before calling the linker (\code{-Zno-link}), or an executable or shared library. We made three fresh measurements and one separate profile per combination. For Hello, the isolated PR increased instructions by \rv{prelink.hello.obj}\%, \rv{prelink.hello.stop}\% and \rv{prelink.hello.link}\%, respectively. For the exports program the changes were $\rv{prelink.exports.obj}$\%, \rv{prelink.exports.stop}\% and \rv{prelink.exports.link}\%. Both the additional 14 and 15 provider calls and their disappearance on reversal were visible before calling the linker. Neither difference appeared for object output alone. Link preparation and serialization involve other work too.
 
 The project makes some compiler profiles public. We recovered \data{abi/SERVICE.md}{24 of 27} for the nine versions compiling \code{helloworld} in three modes. All three missing profiles concerned the replacement on its later parent. The project recorded the same 12 to 26 change in cache misses for the raw query on the optimized input, the reverse on reversion and no change on the trial. In debug builds the raw query was absent. After inspecting the parent we added the underlying query without inferred attributes to the protocol. Its misses moved from 19 to 33, back to 19 and stayed at 19 on the trial. Neither query appeared in any of eight available check-mode profiles. We treat absence as unreported. These aggregate profiles need not come from the same repetitions as the service's instruction counts.
 
@@ -103,10 +105,10 @@ Extrapolating to the endpoints reveals the stakes. Adding all changes to $P$ mis
 \toprule
 Inputs & Events & From $W$ & From $P$ & Size differs & One differs\\
 \midrule
-All flags & 73 & 32 & 29 & 45 & 23\\
-Primary & 49 & 32 & 27 & 24 & 15\\
-Full & 63 & 37 & 30 & 32 & 21\\
-Incremental & 60 & 35 & 33 & 33 & 21\\
+All flags & \rv{project.all.events} & \rv{project.all.w} & \rv{project.all.p} & \rv{project.all.different} & \rv{project.all.one}\\
+Primary & \rv{project.primary.events} & \rv{project.primary.w} & \rv{project.primary.p} & \rv{project.primary.different} & \rv{project.primary.one}\\
+Full & \rv{project.full.events} & \rv{project.full.w} & \rv{project.full.p} & \rv{project.full.different} & \rv{project.full.one}\\
+Incremental & \rv{project.incremental.events} & \rv{project.incremental.w} & \rv{project.incremental.p} & \rv{project.incremental.different} & \rv{project.incremental.one}\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -122,10 +124,10 @@ The last example exposes a way to check the predictions on \emph{every} complete
 \toprule
 Prediction & False clear & False alarm & Mean error (\%)\\
 \midrule
-Parent (all clear) & 204 & 0 & 29.8\\
-Whole (none clear) & 0 & 627 & 70.2\\
-Subtract other effects & 54 & 373 & 43.8\\
-Subtract only flagged effects & 32 & 399 & 43.7\\
+Parent (all clear) & \rv{remain.parent.clear} & \rv{remain.parent.alarm} & \rv{remain.parent.error}\\
+Whole (none clear) & \rv{remain.whole.clear} & \rv{remain.whole.alarm} & \rv{remain.whole.error}\\
+Subtract other effects & \rv{remain.subtract.clear} & \rv{remain.subtract.alarm} & \rv{remain.subtract.error}\\
+Subtract only flagged effects & \rv{remain.sparse.clear} & \rv{remain.sparse.alarm} & \rv{remain.sparse.error}\\
 \bottomrule
 \end{tabular*}
 \end{table}

@@ -35,10 +35,10 @@ Table~\ref{tab:missing} shows what the known entries alone imply. Among the inco
 \toprule
 Group & Rollups & Fixed & With $G>0$ & Mean $100G/d$\\
 \midrule
-All flagged & 177 & 121 & 31--87 & 3.49--20.91\\
-Any member data & 99 & 81 & 31--49 & 6.24--13.59\\
-All members measured$^{a}$ & 74 & 74 & 31 & 8.34\\
-Complete & 73 & 73 & 31 & 8.46\\
+All flagged & \rv{bound.allEvents} & \rv{bound.allFixed} & \rv{bound.allFrom}--\rv{bound.allTo} & \rv{bound.allMin}--\rv{bound.allMax}\\
+Any member data & \rv{bound.anyEvents} & \rv{bound.anyFixed} & \rv{bound.anyFrom}--\rv{bound.anyTo} & \rv{bound.anyMin}--\rv{bound.anyMax}\\
+All members measured$^{a}$ & \rv{bound.rosterEvents} & \rv{bound.rosterFixed} & \rv{bound.rosterFrom} & \rv{bound.rosterMin}\\
+Complete & \rv{bound.completeEvents} & \rv{bound.completeFixed} & \rv{bound.completeFrom} & \rv{bound.completeMin}\\
 \bottomrule
 \end{tabular*}
 \par\smallskip\noindent\footnotesize $^{a}$One rollup lacks observations on two of its flagged configurations for some members. Its gain is nevertheless fixed. Groups are nested.

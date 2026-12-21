@@ -31,12 +31,12 @@ We picked four tasks related to known service matches from a pinned performance 
 \toprule
 PR & Task & Service & Local parent & Last & Range\\
 \midrule
-A & Hello debug & 0.680 & 2.745 & 2.804 & 2.717 to 2.813\\
-A & Hello optimized & 1.166 & 2.963 & 3.014 & 2.942 to 3.020\\
-B & Unused & 0.349 & 0.408 & 0.418 & 0.302 to 0.532\\
-C & Derive docs & 0.358 & $-0.006$ & $-0.003$ & $-0.013$ to 0.005\\
-D & Eight segments & -- & 3.128 & 3.127 & 3.127 to 3.131\\
-D & One segment & -- & $-0.169$ & $-0.169$ & $-0.169$ to $-0.161$\\
+A & Hello debug & \rv{context.hello-debug.service} & \rv{context.hello-debug.parent} & \rv{context.hello-debug.last} & \rv{context.hello-debug.min} to \rv{context.hello-debug.max}\\
+A & Hello optimized & \rv{context.hello-opt.service} & \rv{context.hello-opt.parent} & \rv{context.hello-opt.last} & \rv{context.hello-opt.min} to \rv{context.hello-opt.max}\\
+B & Unused & \rv{context.unused.service} & \rv{context.unused.parent} & \rv{context.unused.last} & \rv{context.unused.min} to \rv{context.unused.max}\\
+C & Derive docs & \rv{context.derive-doc.service} & $\rv{context.derive-doc.parent}$ & $\rv{context.derive-doc.last}$ & $\rv{context.derive-doc.min}$ to \rv{context.derive-doc.max}\\
+D & Eight segments & -- & \rv{context.path8.parent} & \rv{context.path8.last} & \rv{context.path8.min} to \rv{context.path8.max}\\
+D & One segment & -- & $\rv{context.path1.parent}$ & $\rv{context.path1.last}$ & $\rv{context.path1.min}$ to $\rv{context.path1.max}$\\
 \bottomrule
 \end{tabular*}
 \end{table}

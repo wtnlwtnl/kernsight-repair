@@ -209,6 +209,11 @@ def regenerate(root, full, archive_only, figures):
         print("Intervention explorer verified", flush=True)
         for folder in OTHER_RESULTS:
             count += compare(root, folder + "/results")
+        call("src/experiment_values.py")
+        local_numbers = "manuscript/experiments.tex"
+        if digest(root / local_numbers) != digest(BASE / local_numbers):
+            raise ValueError("article experiment inputs differ from regenerated version")
+        print("Article experiment numbers verified", flush=True)
     if full:
         call("-m", "unittest", "discover", "-s", "tests")
     if figures:

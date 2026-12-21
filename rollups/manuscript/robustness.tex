@@ -80,11 +80,11 @@ We retrieved cycle counts for the same 904 revision comparisons (73 whole merges
 \toprule
 Whole merge & Member & Rollups & Keys & Pairs & With gain\\
 \midrule
-Any & Any & 73 & 1,270 & 1,347 & 31\\
-Rise & Any & 64 & 817 & 787 & 21\\
-Rise & Rise & 64 & 817 & 604 & 20\\
-Flag & Any & 16 & 82 & 90 & 1\\
-Flag & Flag & 16 & 82 & 64 & 0\\
+Any & Any & \rv{cycle0.events} & \rv{cycle0.keys} & \rv{cycle0.pairs} & \rv{cycle0.gain}\\
+Rise & Any & \rv{cycle1.events} & \rv{cycle1.keys} & \rv{cycle1.pairs} & \rv{cycle1.gain}\\
+Rise & Rise & \rv{cycle2.events} & \rv{cycle2.keys} & \rv{cycle2.pairs} & \rv{cycle2.gain}\\
+Flag & Any & \rv{cycle3.events} & \rv{cycle3.keys} & \rv{cycle3.pairs} & \rv{cycle3.gain}\\
+Flag & Flag & \rv{cycle4.events} & \rv{cycle4.keys} & \rv{cycle4.pairs} & \rv{cycle4.gain}\\
 \bottomrule
 \end{tabular*}
 \end{table}
