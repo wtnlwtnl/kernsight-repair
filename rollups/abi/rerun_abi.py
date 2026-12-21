@@ -18,6 +18,7 @@ from fixtures import HERE, REV, obtain
 from queries import queries
 from rerun import execute, stamp
 
+from local import OVERALIGNED
 from records import ROOT, check
 
 SEED = 165458
@@ -79,6 +80,13 @@ def windows(rustc, work, env, fixtures, target):
     if asm.returncode == 0:
         expected = re.findall(r"^// CHECK-LABEL: (.+):$", (cwd / "assembly.rs").read_text(), re.M)
         check(len(set(expected)) == 49, "assembly test changed")
+        prefix = target.removeprefix("i686-pc-")
+        custom = set(
+            re.findall(rf"^// {prefix}-LABEL: (.+):$", (cwd / "assembly.rs").read_text(), re.M)
+        )
+        check(custom == OVERALIGNED, "target-specific labels changed")
+        # Keep common labels and all actual labels. The separate target
+        # contrast is recomputed offline from observed, including early runs.
         labels = re.findall(r"^([^\s:.]+):(?:\s*#.*)?$", (cwd / "assembly.s").read_text(), re.M)
         result["assembly"] = observed(expected, labels)
     ir = execute([*args, "-Zmerge-functions=disabled", "--emit=llvm-ir,obj", "codegen.rs"], cwd, env)

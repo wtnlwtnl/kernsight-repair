@@ -218,6 +218,20 @@ def mechanism(folder, versions):
     return dict(mechanism_effects=outcomes, mechanism_runs=list(ranges(span)))
 
 
+# Additional explicit assertions use the windows-msvc and windows-gnu
+# prefixes in win32-byte-count-suffix.rs at the archived revision.
+# Each launch already saved its entire assembly label list.
+OVERALIGNED = {"@overaligned_fastcall@8", "_overaligned_stdcall@8", "overaligned_vectorcall@@8"}
+
+
+def target_check(assembly):
+    if not assembly:
+        return None
+    keys = set(assembly["observed"])
+    missing = sorted(OVERALIGNED - keys)
+    return dict(checks=len(OVERALIGNED), matches=len(OVERALIGNED) - len(missing), missing=missing)
+
+
 def abi(folder, versions):
     data = {}
     checks = []
@@ -228,11 +242,13 @@ def abi(folder, versions):
         check(len(r["abi"]) == 2, "target coverage")
         for x in r["abi"]:
             target = x["target"]
-            tests = {"assembly": 49, "llvm_ir": 6, "coff": 6}
+            tests = {"assembly": 49, "assembly_target": 3, "llvm_ir": 6, "coff": 6}
             if target.endswith("msvc"):
                 tests["lto"] = 3
             for kind, n in tests.items():
-                evidence = x.get(kind)
+                evidence = (
+                    target_check(x.get("assembly")) if kind == "assembly_target" else x.get(kind)
+                )
                 if evidence:
                     check(
                         evidence["checks"] == n

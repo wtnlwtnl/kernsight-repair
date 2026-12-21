@@ -9,6 +9,8 @@ sys.path.extend(str(BASE / name) for name in ("abi", "mechanism"))
 from inputs import REPEATS, VALUE_BYTES, sources  # noqa: E402
 from queries import FIRST, queries  # noqa: E402
 
+from local import target_check  # noqa: E402
+
 
 def fixture(event_kind=b"Query"):
     text = b"MMSD\x09\0\0\0" + event_kind + b"\xff" + "test".encode() + b"\xff"
@@ -21,6 +23,13 @@ def fixture(event_kind=b"Query"):
 
 
 class ExerciseTests(unittest.TestCase):
+    def test_windows_labels(self):
+        names = ["_overaligned_stdcall@8", "@overaligned_fastcall@8", "overaligned_vectorcall@@8"]
+        for word, n in [("8", 3), ("4", 0)]:
+            labels = ["_overaligned", *(x.replace("8", word) for x in names)]
+            self.assertEqual(target_check({"observed": labels})["matches"], n)
+        self.assertIsNone(target_check(None))
+
     def test_layout(self):
         self.assertEqual(queries(fixture()), {"test": 3})
         for sample in (b"", fixture()[:-1], fixture(b"Other"), fixture().replace(b"MMES", b"MMSD")):
