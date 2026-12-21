@@ -167,6 +167,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/repair_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
+        call("src/decision_audit.py")
         for folder in OTHER_RESULTS:
             count += compare(root, folder + "/results")
     if full:
