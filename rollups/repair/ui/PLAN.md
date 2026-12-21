@@ -37,3 +37,21 @@ after inspection of failures.
   newly introduced ones. The reference may itself fail in this build
   environment. This is a selected portion of the UI suite with overlap
   with the differential probes. Do not sum these counts.
+## Additional runtime check after observing a disabled-execution failure
+
+21 December 2026 UTC. Whole has reported a failure on
+`parser/encode-symbol-ice-12920.rs`. The test explicitly requires a panic
+message. With `--run never` the compiler succeeded and the harness
+could not find the required text. We did not change this option or
+drop the row. Joint has not run. A scan of the selected sources found
+20 files with a `run-fail` directive. We inspected all 20. They have
+simple entry points that assert, panic or unconditionally reach
+a failing macro. The list includes all such sources regardless of
+the first run's outcome.
+
+In **a separate pass** run only these exact, hash-checked files on the
+two snapshots with `--run auto` on the Linux host. Compare driver
+outcomes by test and revision across modes. The tests deliberately
+fail at runtime. The harness verifies the required behavior. Report
+all four counts per status separately. Do not replace results in the
+original disabled-execution table. Do not claim run-pass coverage.

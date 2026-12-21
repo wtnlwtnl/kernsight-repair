@@ -1,7 +1,18 @@
 import json
 import unittest
 
-from ui_results import EXCLUDED, HERE, PREFIX, batches, command, evaluate, read, stream
+from ui_results import (
+    EXCLUDED,
+    HERE,
+    PREFIX,
+    batches,
+    command,
+    evaluate,
+    panic_files,
+    panic_options,
+    read,
+    stream,
+)
 
 
 def example():
@@ -14,6 +25,24 @@ def example():
 
 
 class DriverTests(unittest.TestCase):
+    def test_failure_footer(self):
+        messages = [
+            dict(type="suite", event="started", test_count=1),
+            dict(type="test", event="started", name=PREFIX + "a.rs"),
+            dict(type="test", event="failed", name=PREFIX + "a.rs", stdout="bad\u2028data"),
+            dict(type="suite", event="failed", passed=0, ignored=0, failed=1),
+        ]
+        source = "\n".join(json.dumps(v, ensure_ascii=False) for v in messages)
+        parsed = stream(source + "\nSome tests failed in compiletest suite=ui mode=ui\n")
+        self.assertEqual(evaluate(["a.rs"], parsed, 1), {"a.rs": "failed"})
+        self.assertRaises(ValueError, stream, source + "\nUnknown text")
+        self.assertRaises(
+            ValueError,
+            stream,
+            source.replace('"event": "failed"', '"event": "ok"')
+            + "\nSome tests failed in compiletest suite=ui mode=ui",
+        )
+
     def test_revision_and_suppression(self):
         records = example()
         self.assertEqual(
@@ -47,3 +76,7 @@ class DriverTests(unittest.TestCase):
         self.assertIn("--run=never", options)
         self.assertIn("--exact", options)
         self.assertNotIn("--bless", options)
+        self.assertEqual(len(panic_files()), 20)
+        auto = panic_options(spec)
+        self.assertIn("--run=auto", auto)
+        self.assertEqual(len(set(auto) ^ set(options)), 2)

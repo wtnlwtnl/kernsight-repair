@@ -26,6 +26,8 @@ from ui_results import (
     batches,
     command,
     evaluate,
+    panic_files,
+    panic_options,
     read,
     stream,
 )
@@ -84,7 +86,16 @@ def native(source, root, env):
 
 
 def check_batch(root, source, env, key, files, spec, driver, out, info):
-    options = command(spec)
+    if key == "panic":
+        pins = panic_files()
+        check(
+            files == list(pins)
+            and all(sha256(source / "tests/ui" / n) == h for n, h in pins.items()),
+            "runtime source mismatch",
+        )
+        options = panic_options(spec)
+    else:
+        options = command(spec)
     dest = out / f"{info['label']}-{key}.json.gz"
     record = dict(**info, batch=key, options=options)
     if dest.exists():
@@ -113,13 +124,12 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
         if process.returncode:
             print(process.stderr.decode(errors="replace")[:1300], flush=True)
         output = process.stdout.decode()
+        if process.returncode:
+            (out / f"{info['label']}-{key}.raw").write_text(output)
         events = stream(output)
         evaluate(files, events, process.returncode)
         if process.returncode:
             print([r["name"] for r in events if r["event"] == "failed" and "name" in r], flush=True)
-            if out.is_relative_to(ROOT):
-                raise ValueError("keep raw test output outside repository")
-            (out / f"{info['label']}-{key}.raw").write_text(output)
         record["events"] = events
         record["stderr_sha256"] = hashlib.sha256(process.stderr).hexdigest()
         print(stamp(), key, events[-1], flush=True)
@@ -128,7 +138,7 @@ def check_batch(root, source, env, key, files, spec, driver, out, info):
     part.replace(dest)
 
 
-def run(lab, builds, packs, driver, scratch, out, labels, only):
+def run(lab, builds, packs, driver, scratch, out, labels, only, panic_controls):
     spec = read(HERE)
     check(catalog(lab) == spec, "inputs changed")
     source = lab / "source"
@@ -173,7 +183,8 @@ def run(lab, builds, packs, driver, scratch, out, labels, only):
                 binaries=data["binaries"],
                 pack=data["pack"],
             )
-            for key, files in batches(spec["files"]):
+            menu = [("panic", list(panic_files()))] if panic_controls else batches(spec["files"])
+            for key, files in menu:
                 if not only or key in only:
                     check_batch(root, source, env, key, files, spec, driver, out, info)
             check(details(sysroot) == data["binaries"], "compiler changed")
@@ -186,9 +197,15 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--labels", choices=LABELS, nargs="+", default=LABELS)
     p.add_argument("--only", nargs="+")
+    p.add_argument(
+        "--panic-controls",
+        action="store_true",
+        help="run the separate 20-file panic experiment, including execution of the test binaries",
+    )
     a = p.parse_args()
     run(
         *(f.resolve() for f in (a.lab, a.builds, a.packs, a.driver, a.scratch, a.out)),
         a.labels,
         a.only,
+        a.panic_controls,
     )

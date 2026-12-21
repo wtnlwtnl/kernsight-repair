@@ -40,3 +40,13 @@ scripts, paths and inputs.
 
 The analysis input files contain the retained observations. A new run
 does not need to simulate this interruption.
+## UI driver and diagnostic output
+
+On the original compiler, the first failing test triggered Rust's
+additional plain-text line after the JSON event stream. The initial
+reader expected only JSON and did not save the parser-2 batch. We added
+support for the failure trailer from `src/tools/compiletest/src/lib.rs`
+and repeated the entire 60-source batch. The recorded result includes
+the failure. Earlier successful batches were already complete and were
+retained. We then added a separately reported execution check for
+all 20 inputs marked run-fail. See the [UI plan](repair/ui/PLAN.md).

@@ -44,7 +44,11 @@ def batches(files):
 def stream(source):
     """Parse the official JSON messages. Store failure hashes, never the host's raw diagnostics."""
     rows = []
-    for s in source.splitlines():
+    lines = source.rstrip("\r\n").split("\n")
+    trailer = lines and lines[-1].startswith("Some tests failed in compiletest suite=")
+    if trailer:
+        lines.pop()
+    for s in lines:
         item = json.loads(s)
         name = item.get("name")
         if item["type"] == "test":
@@ -61,6 +65,7 @@ def stream(source):
                 if k in {"event", "test_count", "passed", "failed", "ignored", "filtered_out"}
             }
         rows.append(rec)
+    check(not trailer or rows and rows[-1]["event"] == "failed", "unexpected failure trailer")
     return rows
 
 
@@ -137,11 +142,64 @@ def command(spec):
     return args
 
 
+def panic_files():
+    path = HERE.with_name("panics.json")
+    check(
+        hashlib.sha256(path.read_bytes()).hexdigest()
+        == "b3e3dee4ca05175cf55a9bfa9842f5d09f87bbdd9d4cabdf28d1579d40c0a86f",
+        "expected runtime test list",
+    )
+    files = read(path)
+    check(len(files) == 20 and files.keys() <= set(read(HERE)["files"]), "runtime subset")
+    return files
+
+
+def panic_options(spec):
+    return ["--run=auto" if arg == "--run=never" else arg for arg in command(spec)]
+
+
+def runtime(folder, builds, records):
+    names = list(panic_files())
+    spec = read(HERE)
+    trials = {
+        f"{r['file']}" + ("#" + r["revision"] if r["revision"] else ""): r
+        for r in records
+        if r["file"] in names
+    }
+    values = {}
+    for label in LABELS:
+        run = read(folder / f"{label}-panic.json.gz")
+        build = read(builds / f"{label}.json")
+        paired = read(folder / f"{label}-focused-0.json.gz")
+        check(
+            run["batch"] == "panic"
+            and run["label"] == label
+            and run["pack"] == build["pack"]
+            and run["binaries"] == build["binaries"]
+            and run["options"] == panic_options(spec)
+            and all(run[f] == paired[f] for f in ("harness", "helper", "inputs")),
+            "runtime settings",
+        )
+        values[label] = evaluate(names, run["events"], run["status"])
+        check(values[label].keys() == trials.keys(), "unpaired runtime cases")
+    return [
+        dict(
+            test=k,
+            whole=row["whole"],
+            joint=row["joint"],
+            run_whole=values["whole"][k],
+            run_joint=values["joint"][k],
+        )
+        for k, row in trials.items()
+    ]
+
+
 def pair(folder, builds):
     source = read(HERE)
     menu = list(batches(source["files"]))
     check(sorted(x for _, names in menu for x in names) == sorted(source["files"]), "menu")
     expected = {f"{label}-{k}.json.gz" for label in LABELS for k, _ in menu}
+    expected.update(f"{label}-panic.json.gz" for label in LABELS)
     check({p.name for p in folder.glob("*.json.gz")} == expected, "incomplete case set")
     seen = {}
     tools = set()
@@ -204,6 +262,12 @@ if __name__ == "__main__":
     args = p.parse_args()
     records = list(pair(args.observed, args.builds))
     summary = list(summarize(records))
+    extra = runtime(args.observed, args.builds, records)
+    write(args.output / "runtime.csv", extra)
+    print(
+        "Runtime controls",
+        {k: dict(Counter(r[k] for r in extra)) for k in ("whole", "joint", "run_whole", "run_joint")},
+    )
     write(args.output / "cases_by_revision.csv", records)
     write(args.output / "summary.csv", summary)
     print(summary[0])
