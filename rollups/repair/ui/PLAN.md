@@ -86,3 +86,25 @@ directories. It covers six files in `imports/issue-26873-multifile`.
 Check this marker against the source and expect **2,104 discovered
 files**, before test revisions. Keep these six in the input manifest
 and invocation. They are not driver-reported ignores.
+## Two additional edition-specific cases
+
+After the first complete Whole pass we inspected its 50 failures. A
+second search for **any** line containing `run-fail` in all 2,110 files
+found two conditional directives outside the 20-file pass. The first
+scan matched only directives that were not qualified by revision. Our
+earlier description of 20 as exhaustive was incorrect. Keep those 20,
+the two compiler comparisons, both paths and the driver options
+unchanged. Alongside them add a **separate** `--edition-controls` batch
+for both compilers in both path conditions. Neither Joint nor these
+two extra execution tests has run.
+
+* `macros/unreachable-arg.rs` requests a failing program under edition
+  2015 and a compile-time error under 2021.
+* `macros/unreachable-format-args.rs` asks for a compile-time error
+  under edition 2015 and a failing program under 2021.
+
+Both sources contain only local variable bindings followed by an
+unconditional `unreachable!` macro in `main`. Pin the source bytes,
+run both revisions with `--run auto`, and report all four outcomes.
+No compiled test programs outside the two explicit lists are executed.
+The supplementary observation uses the same cases as the full pass.
