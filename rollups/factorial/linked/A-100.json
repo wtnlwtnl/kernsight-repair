@@ -1,0 +1,69 @@
+{
+  "binaries": {
+    "driver": "1ddc3ae9af180d3efbc27d1b9f71eb40eba1fbcb7f256ca512635065cd31f2e6",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "9e06ca25a2b583f4fad5da9898a8cdba6ae80dd1a0cd1134ccc3bbf31a9c6a1f",
+    "sysroot": "556a687eb37022d776e3110fd0a423d9284f76561f8d799619fda0e77f18ea09"
+  },
+  "cpus": [
+    3
+  ],
+  "label": "A-100",
+  "runs": [
+    {
+      "ended": "2026-12-21T12:09:46+00:00",
+      "input": "hello_debug",
+      "instructions": 43790666,
+      "position": 1,
+      "repeat": 1,
+      "started": "2026-12-21T12:09:03+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T12:10:39+00:00",
+      "input": "hello_opt",
+      "instructions": 48783833,
+      "position": 2,
+      "repeat": 1,
+      "started": "2026-12-21T12:09:46+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T12:11:24+00:00",
+      "input": "hello_debug",
+      "instructions": 43785801,
+      "position": 3,
+      "repeat": 3,
+      "started": "2026-12-21T12:10:39+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T12:12:12+00:00",
+      "input": "hello_opt",
+      "instructions": 48795209,
+      "position": 4,
+      "repeat": 3,
+      "started": "2026-12-21T12:11:24+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T12:12:59+00:00",
+      "input": "hello_opt",
+      "instructions": 48793854,
+      "position": 5,
+      "repeat": 2,
+      "started": "2026-12-21T12:12:12+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T12:13:47+00:00",
+      "input": "hello_debug",
+      "instructions": 43781555,
+      "position": 6,
+      "repeat": 2,
+      "started": "2026-12-21T12:12:59+00:00",
+      "status": 0
+    }
+  ],
+  "source": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+}

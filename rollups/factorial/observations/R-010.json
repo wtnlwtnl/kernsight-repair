@@ -1,0 +1,647 @@
+{
+  "abi": [
+    {
+      "assembly": {
+        "checks": 49,
+        "matches": 49,
+        "missing": [],
+        "observed": [
+          "\"?question_mark\"",
+          "\"?question_mark_fastcall\"",
+          "\"?question_mark_stdcall\"",
+          "\"?question_mark_vectorcall\"",
+          "@basic_fastcall@8",
+          "@bytes_fastcall@12",
+          "@four_vectors_fastcall@64",
+          "@int128_fastcall@16",
+          "@no_arguments_fastcall@0",
+          "@overaligned_fastcall@8",
+          "@rounding_fastcall@12",
+          "@sret_fastcall@8",
+          "@zst_array_fastcall@0",
+          "@zst_struct_fastcall@0",
+          "_basic",
+          "_basic_stdcall@8",
+          "_basic_system@8",
+          "_basic_thiscall",
+          "_bytes",
+          "_bytes_stdcall@12",
+          "_four_vectors",
+          "_four_vectors_stdcall@64",
+          "_int128",
+          "_int128_stdcall@16",
+          "_no_arguments",
+          "_no_arguments_stdcall@0",
+          "_overaligned",
+          "_overaligned_stdcall@8",
+          "_rounding",
+          "_rounding_stdcall@12",
+          "_sret",
+          "_sret_stdcall@8",
+          "_variadic",
+          "_zst_array",
+          "_zst_array_stdcall@0",
+          "_zst_struct",
+          "_zst_struct_stdcall@0",
+          "basic_vectorcall@@8",
+          "bytes_vectorcall@@12",
+          "eight_vectors_vectorcall@@128",
+          "four_vectors_vectorcall@@64",
+          "int128_vectorcall@@16",
+          "no_arguments_vectorcall@@0",
+          "overaligned_vectorcall@@8",
+          "raw",
+          "raw_fastcall",
+          "raw_stdcall",
+          "raw_vectorcall",
+          "rounding_vectorcall@@12",
+          "sret_vectorcall@@8",
+          "zst_array_vectorcall@@0",
+          "zst_struct_vectorcall@@0"
+        ]
+      },
+      "assembly_status": 0,
+      "codegen_status": 0,
+      "coff": {
+        "checks": 6,
+        "matches": 6,
+        "missing": [],
+        "observed": [
+          "?special",
+          "@fast_big@32",
+          "_std_big@32",
+          "special",
+          "vec_big@@32",
+          "vec_u64@@8"
+        ]
+      },
+      "llvm_ir": {
+        "checks": 6,
+        "matches": 6,
+        "missing": [],
+        "observed": [
+          "@\"?special\"",
+          "@\"\\01@fast_big@32\"",
+          "@\"\\01_std_big@32\"",
+          "@\"\\01special\"",
+          "@\"\\01vec_big@@32\"",
+          "@\"\\01vec_u64@@8\""
+        ]
+      },
+      "lto": {
+        "checks": 3,
+        "matches": 3,
+        "missing": [],
+        "observed": [
+          "_RUST_LTO_PRESERVE_DATA",
+          "___rust_lto_preserve_plain",
+          "__imp__RUST_LTO_PRESERVE_DATA",
+          "_rust_lto_preserve_stdcall@8"
+        ]
+      },
+      "lto_status": 0,
+      "minicore": 0,
+      "target": "i686-pc-windows-msvc"
+    },
+    {
+      "assembly": {
+        "checks": 49,
+        "matches": 49,
+        "missing": [],
+        "observed": [
+          "\"?question_mark\"",
+          "\"?question_mark_fastcall\"",
+          "\"?question_mark_stdcall\"",
+          "\"?question_mark_vectorcall\"",
+          "@basic_fastcall@8",
+          "@bytes_fastcall@12",
+          "@four_vectors_fastcall@64",
+          "@int128_fastcall@16",
+          "@no_arguments_fastcall@0",
+          "@overaligned_fastcall@8",
+          "@rounding_fastcall@12",
+          "@sret_fastcall@8",
+          "@zst_array_fastcall@0",
+          "@zst_struct_fastcall@0",
+          "_basic",
+          "_basic_stdcall@8",
+          "_basic_system@8",
+          "_basic_thiscall",
+          "_bytes",
+          "_bytes_stdcall@12",
+          "_four_vectors",
+          "_four_vectors_stdcall@64",
+          "_int128",
+          "_int128_stdcall@16",
+          "_no_arguments",
+          "_no_arguments_stdcall@0",
+          "_overaligned",
+          "_overaligned_stdcall@8",
+          "_rounding",
+          "_rounding_stdcall@12",
+          "_sret",
+          "_sret_stdcall@8",
+          "_variadic",
+          "_zst_array",
+          "_zst_array_stdcall@0",
+          "_zst_struct",
+          "_zst_struct_stdcall@0",
+          "basic_vectorcall@@8",
+          "bytes_vectorcall@@12",
+          "eight_vectors_vectorcall@@128",
+          "four_vectors_vectorcall@@64",
+          "int128_vectorcall@@16",
+          "no_arguments_vectorcall@@0",
+          "overaligned_vectorcall@@8",
+          "raw",
+          "raw_fastcall",
+          "raw_stdcall",
+          "raw_vectorcall",
+          "rounding_vectorcall@@12",
+          "sret_vectorcall@@8",
+          "zst_array_vectorcall@@0",
+          "zst_struct_vectorcall@@0"
+        ]
+      },
+      "assembly_status": 0,
+      "codegen_status": 0,
+      "coff": {
+        "checks": 6,
+        "matches": 6,
+        "missing": [],
+        "observed": [
+          "?special",
+          "@fast_big@32",
+          "_std_big@32",
+          "special",
+          "vec_big@@32",
+          "vec_u64@@8"
+        ]
+      },
+      "llvm_ir": {
+        "checks": 6,
+        "matches": 6,
+        "missing": [],
+        "observed": [
+          "@\"?special\"",
+          "@\"\\01@fast_big@32\"",
+          "@\"\\01_std_big@32\"",
+          "@\"\\01special\"",
+          "@\"\\01vec_big@@32\"",
+          "@\"\\01vec_u64@@8\""
+        ]
+      },
+      "minicore": 0,
+      "target": "i686-pc-windows-gnu"
+    }
+  ],
+  "binaries": {
+    "driver": "a9309da4d21e8dbfe508bf0835b7f3c6f16508b426bfd061f36f7a4edc1ec0b8",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "b1b6522b7425d2fa85dfdba2ea01c7194320f2cd6ebccd36f9793e93b7e98a51",
+    "sysroot": "2834930380563276dc4d90d65f5d7b8fd8b38a1fca5173ef37b13cc2aecab3dc"
+  },
+  "binutils": "GNU objcopy (GNU Binutils for Debian) 2.44",
+  "bootstrap": "8a28c3a04fbeb001d68a466e92e890c26fe6a462428bfb1918804175276eeb76",
+  "compiler": "rustc 1.102.0-nightly\nbinary: rustc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "core": 3,
+  "emitted": [
+    {
+      "bytes": 16384,
+      "depth": 1,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    },
+    {
+      "bytes": 16384,
+      "depth": 4,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    },
+    {
+      "bytes": 16384,
+      "depth": 8,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    }
+  ],
+  "ended": "2026-12-21T14:14:39+00:00",
+  "fixtures": {
+    "assembly": "2a309cef88f51bce6da7c8b5cc7a91d0acc75a9923f1859ddd4d5895c6e053e7",
+    "codegen": "ca01f9c1387fd41e063971754b13877b70ea3a4d3890ef55ea92b05c2e2bf1c2",
+    "lto": "987f5271aefff5c8afd19f6d59e94f82013739418c5a46d27e548d7b5b640e45",
+    "lto_spec": "04e888fd1581601faa623c6ced6f3e98a0ab7801478336a1089e63ea21d3aabe",
+    "minicore": "adf8c87030ff34da875a074c7b491381fd382b47c9e52f78d670bb952ce553a4"
+  },
+  "inputs": {
+    "derive.rs": "2a6821f3236f5bcd523220b0def20c39552ea72d9f008654a18f527bda5eb997",
+    "helloworld.rs": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+    "path1.rs": "3da05dcdb3156b863618ac898c7fe2695727c0110561c339de638b49aebb2bef",
+    "path8.rs": "9e76458c15d81d60b1be6c5f1cbe38bb41fc0c4c17ac8bdb6f41e7b8fb6b5082",
+    "unused-warnings.rs": "0a3865398b4f7f1e4af6d70db3e59cdb6880ee8e18c84595abf182c45d6ddfd4"
+  },
+  "label": "R-010",
+  "observations": [
+    {
+      "ended": "2026-12-21T14:06:37+00:00",
+      "input": "path8",
+      "instructions": 79936004,
+      "position": 1,
+      "repeat": 3,
+      "started": "2026-12-21T14:06:21+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:07:21+00:00",
+      "input": "unused",
+      "instructions": 1372125653,
+      "position": 2,
+      "repeat": 2,
+      "started": "2026-12-21T14:06:37+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:08:13+00:00",
+      "input": "hello_opt",
+      "instructions": 41944884,
+      "position": 3,
+      "repeat": 2,
+      "started": "2026-12-21T14:07:21+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:08:58+00:00",
+      "input": "hello_debug",
+      "instructions": 37053149,
+      "position": 4,
+      "repeat": 1,
+      "started": "2026-12-21T14:08:13+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:09:55+00:00",
+      "input": "hello_opt",
+      "instructions": 41952972,
+      "position": 5,
+      "repeat": 1,
+      "started": "2026-12-21T14:08:58+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:10:44+00:00",
+      "input": "hello_opt",
+      "instructions": 41952812,
+      "position": 6,
+      "repeat": 3,
+      "started": "2026-12-21T14:09:55+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:11:27+00:00",
+      "input": "hello_debug",
+      "instructions": 37055626,
+      "position": 7,
+      "repeat": 2,
+      "started": "2026-12-21T14:10:44+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:11:37+00:00",
+      "input": "path1",
+      "instructions": 31088060,
+      "position": 8,
+      "repeat": 2,
+      "started": "2026-12-21T14:11:27+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:11:45+00:00",
+      "input": "path8",
+      "instructions": 79936013,
+      "position": 9,
+      "repeat": 1,
+      "started": "2026-12-21T14:11:37+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:12:16+00:00",
+      "input": "derive_doc",
+      "instructions": 1773372213,
+      "position": 10,
+      "repeat": 1,
+      "started": "2026-12-21T14:11:45+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:12:22+00:00",
+      "input": "path8",
+      "instructions": 79936013,
+      "position": 11,
+      "repeat": 2,
+      "started": "2026-12-21T14:12:16+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:12:28+00:00",
+      "input": "path1",
+      "instructions": 31088060,
+      "position": 12,
+      "repeat": 3,
+      "started": "2026-12-21T14:12:22+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:12:47+00:00",
+      "input": "unused",
+      "instructions": 1372125658,
+      "position": 13,
+      "repeat": 1,
+      "started": "2026-12-21T14:12:28+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:13:26+00:00",
+      "input": "derive_doc",
+      "instructions": 1773372251,
+      "position": 14,
+      "repeat": 2,
+      "started": "2026-12-21T14:12:47+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:13:35+00:00",
+      "input": "path1",
+      "instructions": 31088060,
+      "position": 15,
+      "repeat": 1,
+      "started": "2026-12-21T14:13:26+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:13:53+00:00",
+      "input": "unused",
+      "instructions": 1372125658,
+      "position": 16,
+      "repeat": 3,
+      "started": "2026-12-21T14:13:35+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:14:22+00:00",
+      "input": "derive_doc",
+      "instructions": 1773371675,
+      "position": 17,
+      "repeat": 3,
+      "started": "2026-12-21T14:13:53+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T14:14:39+00:00",
+      "input": "hello_debug",
+      "instructions": 37052565,
+      "position": 18,
+      "repeat": 3,
+      "started": "2026-12-21T14:14:22+00:00",
+      "status": 0
+    }
+  ],
+  "rustdoc": "rustdoc 1.102.0-nightly\nbinary: rustdoc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "source": {
+    "ended": "2026-12-21T14:03:17+00:00",
+    "jobs": 3,
+    "present": "RC",
+    "rebuilt_files": [
+      "compiler/rustc_codegen_llvm/src/declare.rs",
+      "compiler/rustc_codegen_ssa/src/back/lto.rs",
+      "compiler/rustc_codegen_ssa/src/back/symbol_export.rs",
+      "compiler/rustc_codegen_ssa/src/common.rs"
+    ],
+    "revision": "6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b",
+    "started": "2026-12-21T13:58:52+00:00",
+    "tree": "6215f8846c1cea9a345d1868e91ce8a99572d540bd5f82c72c80d2d173ad3ed6"
+  },
+  "started": "2026-12-21T14:06:20+00:00",
+  "ui": {
+    "B": {
+      "file": "lint/dead-code/trivial-field-reads/grouped-diagnostic.rs",
+      "reports": [
+        {
+          "children": [],
+          "level": "error",
+          "message": "the `rustc_trivial_field_reads` attribute cannot be used on functions",
+          "positions": [
+            [
+              10,
+              3,
+              10,
+              28
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "error",
+          "message": "the `rustc_trivial_field_reads` attribute cannot be used on functions",
+          "positions": [
+            [
+              15,
+              3,
+              15,
+              28
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "error",
+          "message": "the `rustc_trivial_field_reads` attribute cannot be used on functions",
+          "positions": [
+            [
+              20,
+              3,
+              20,
+              28
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "error",
+          "message": "aborting due to 3 previous errors",
+          "positions": []
+        }
+      ],
+      "sha256": "4a2e107cc6e71854affd495f44f493874e783c0452fce39cba72fb0c1c35272e",
+      "status": 1
+    },
+    "C": {
+      "file": "feature-gates/feature-gate-move-trait.rs",
+      "reports": [
+        {
+          "children": [
+            {
+              "level": "note",
+              "message": "see issue #149607 <https://github.com/rust-lang/rust/issues/149607> for more information",
+              "positions": []
+            },
+            {
+              "level": "note",
+              "message": "`#[warn(incomplete_features)]` on by default",
+              "positions": []
+            }
+          ],
+          "level": "warning",
+          "message": "the feature `move_trait` is incomplete and may not be safe to use and/or cause compiler crashes",
+          "positions": [
+            [
+              2,
+              12,
+              2,
+              22
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "warning",
+          "message": "1 warning emitted",
+          "positions": []
+        }
+      ],
+      "sha256": "7b9523ef3406eed6d2da19a572e5a18496e9ea436ff8de14b6713491798d5a90",
+      "status": 0
+    },
+    "D": {
+      "file": "attributes/show_spans_macros.rs",
+      "reports": [
+        {
+          "children": [],
+          "level": "note",
+          "message": "showing the spans of the path",
+          "positions": [
+            [
+              26,
+              11,
+              26,
+              19
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "note",
+          "message": "showing the spans of the expr",
+          "positions": [
+            [
+              40,
+              12,
+              40,
+              16
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "note",
+          "message": "showing the spans of the expr",
+          "positions": [
+            [
+              40,
+              12,
+              40,
+              13
+            ]
+          ]
+        },
+        {
+          "children": [
+            {
+              "level": "note",
+              "message": "using it is strongly discouraged",
+              "positions": []
+            },
+            {
+              "level": "note",
+              "message": "`#[warn(internal_features)]` on by default",
+              "positions": []
+            }
+          ],
+          "level": "warning",
+          "message": "the feature `rustc_attrs` is internal to the compiler or standard library",
+          "positions": [
+            [
+              12,
+              12,
+              12,
+              23
+            ]
+          ]
+        },
+        {
+          "children": [
+            {
+              "level": "note",
+              "message": "`#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+              "positions": []
+            }
+          ],
+          "level": "warning",
+          "message": "function `path_from_tts` is never used",
+          "positions": [
+            [
+              25,
+              4,
+              25,
+              17
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "warning",
+          "message": "constant `T` is never used",
+          "positions": [
+            [
+              36,
+              7,
+              36,
+              8
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "warning",
+          "message": "function `field_access` is never used",
+          "positions": [
+            [
+              39,
+              4,
+              39,
+              16
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "warning",
+          "message": "constant `BAR` is never used",
+          "positions": [
+            [
+              15,
+              15,
+              15,
+              18
+            ]
+          ]
+        },
+        {
+          "children": [],
+          "level": "warning",
+          "message": "5 warnings emitted",
+          "positions": []
+        }
+      ],
+      "sha256": "fa7bfcb3ec81b276f67b783fc4799255d834dca54edc78c55494503190565fff",
+      "status": 0
+    }
+  },
+  "valgrind": "valgrind-3.24.0"
+}

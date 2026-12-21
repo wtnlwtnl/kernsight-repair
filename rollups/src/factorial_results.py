@@ -157,6 +157,35 @@ def pairs(menu):
                     )
 
 
+def paired_modes(objects, links):
+    """Compare link and object costs within each binary, using repeat for W in both."""
+    for item in pairs(objects):
+        k = item["input"]
+        if k not in HELLO:
+            continue
+        a, b = item["start"], item["end"]
+        other = contrast(links, a, b, k)
+        oa, ob = objects.values[a][k], objects.values[b][k]
+        la, lb = links.values[a][k], links.values[b][k]
+
+        def ratio(numerator, denominator):
+            # The difference of two integer products retains even small gaps.
+            return 10000 * (numerator - denominator) / denominator
+
+        yield dict(
+            effect=item["effect"],
+            context=item["context"],
+            input=k,
+            left="repeat" if a == objects.whole else a,
+            right="repeat" if b == objects.whole else b,
+            object_bp=item["relative_bp"],
+            link_bp=other["relative_bp"],
+            excess_bp=ratio(lb.mid * oa.mid, la.mid * ob.mid),
+            min_excess_bp=ratio(lb.low * oa.low, la.high * ob.high),
+            max_excess_bp=ratio(lb.high * oa.high, la.low * ob.low),
+        )
+
+
 def ranges(paired):
     groups = defaultdict(list)
     for item in paired:
@@ -240,9 +269,13 @@ def load(measured, linked):
                 separated=int(a.high < b.low or b.high < a.low),
             )
         )
+    obj, link = as_menu(originals), as_menu(true_link)
+    matched = as_menu(originals | {obj.whole: repeated})
+    mode_effects = list(paired_modes(matched, link))
+    check(len(mode_effects) == 96, "incomplete mode pairs")
     return (
-        {"object": as_menu(originals), "link": as_menu(true_link)},
-        dict(builds=functional, checks=symbols, counts=counts, drift=drift),
+        {"object": obj, "link": link},
+        dict(builds=functional, checks=symbols, counts=counts, drift=drift, paired_mode=mode_effects),
     )
 
 

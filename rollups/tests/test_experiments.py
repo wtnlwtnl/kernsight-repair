@@ -115,6 +115,31 @@ class InterventionTests(unittest.TestCase):
             self.assertEqual(r["n_solved"], 0)
             self.assertEqual(r["ties"], "0111 1101 1110")
 
+    def test_paired_output_ratios(self):
+        d = {k: Cost(99, 100, 101) for k in factorial.INPUTS}
+        obj = factorial.as_menu({k: d.copy() for k in factorial.ORDER if k != "repeat"})
+        links = deepcopy(obj)
+        obj.values["A-111"]["hello_debug"] = Cost(101, 102, 104)
+        links.values["A-111"]["hello_debug"] = Cost(109, 110, 111)
+        rows = list(factorial.paired_modes(obj, links))
+        self.assertEqual(len(rows), 96)
+        sample = next(
+            r
+            for r in rows
+            if r["effect"] == "A" and r["right"] == "repeat" and r["input"] == "hello_debug"
+        )
+        self.assertEqual((sample["object_bp"], sample["link_bp"]), (200, 1000))
+        self.assertAlmostEqual(sample["excess_bp"], 10000 * (110 / 102 - 1))
+        self.assertAlmostEqual(sample["min_excess_bp"], 10000 * (109 * 99 / 101 / 104 - 1))
+        self.assertAlmostEqual(sample["max_excess_bp"], 10000 * (111 * 101 / 99 / 101 - 1))
+        # Reversing the paired comparison should invert the ratio.
+        back = next(
+            r
+            for r in rows
+            if r["effect"] == "A_to_R" and r["left"] == "repeat" and r["input"] == "hello_debug"
+        )
+        self.assertAlmostEqual((1 + sample["excess_bp"] / 10000) * (1 + back["excess_bp"] / 10000), 1)
+
     def test_bundled_cube(self):
         d = {k: Cost(200, 200, 200) for k in factorial.INPUTS}
         flags = [

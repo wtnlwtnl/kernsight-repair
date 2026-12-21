@@ -1,0 +1,673 @@
+mode,scope,condition,targets,gains,tolerance,method,min_edits,ties,n_feasible,feasible,extra,missed,size_agrees,ties_agree,invalid_ties
+object,hello_debug,remove,1,0,0.1%,observed,3,A-000 Z-010,2,A-000 Z-010,0,0,1,1,0
+object,hello_debug,remove,1,0,0.2%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.1%,range,none,,0,,0,2,0,0,0
+object,hello_debug,remove,1,0,0.2%,range,1,A-011 A-101 A-110 Z-111,15,A-000 A-001 A-010 A-011 A-100 A-101 A-110 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,1,0,0,0
+object,hello_debug,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.1%,constant,none,,0,,0,2,0,0,0
+object,hello_debug,remove,1,0,0.2%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.1%,subtract,none,,0,,0,2,0,0,0
+object,hello_debug,remove,1,0,0.2%,subtract,0,A-111,7,A-000 A-001 A-010 A-011 A-110 A-111 Z-010,0,9,1,1,0
+object,hello_debug,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.1%,backout,2,A-001 Z-101,7,A-000 A-001 Z-000 Z-001 Z-010 Z-100 Z-101,5,0,0,0,2
+object,hello_debug,remove,1,0,0.2%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.1%,observed,3,A-000,1,A-000,0,0,1,1,0
+object,hello_debug,spell,1,0,0.2%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.1%,range,none,,0,,0,1,0,0,0
+object,hello_debug,spell,1,0,0.2%,range,1,A-011 A-101 A-110,7,A-000 A-001 A-010 A-011 A-100 A-101 A-110,0,1,0,0,0
+object,hello_debug,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.1%,constant,none,,0,,0,1,0,0,0
+object,hello_debug,spell,1,0,0.2%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.1%,subtract,none,,0,,0,1,0,0,0
+object,hello_debug,spell,1,0,0.2%,subtract,0,A-111,6,A-000 A-001 A-010 A-011 A-110 A-111,0,2,1,1,0
+object,hello_debug,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.1%,backout,2,A-001,2,A-000 A-001,1,0,0,0,1
+object,hello_debug,spell,1,0,0.2%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_debug,replace,1,0,0.1%,observed,3,A-000 R-001,3,A-000 R-000 R-001,0,0,1,1,0
+object,hello_debug,replace,1,0,0.2%,observed,0,A-111,14,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101,0,0,1,1,0
+object,hello_debug,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_debug,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_debug,replace,1,0,0.1%,range,none,,0,,0,3,0,0,0
+object,hello_debug,replace,1,0,0.2%,range,1,A-011 A-101 A-110,12,A-000 A-001 A-010 A-011 A-100 A-101 A-110 R-000 R-001 R-010 R-100 R-101,0,2,0,0,0
+object,hello_debug,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_debug,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,0.2%,observed,0,A-111,1,A-111,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,0.2%,range,none,,0,,0,1,0,0,0
+object,hello_debug,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_debug,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.1%,observed,1,A-101,2,A-100 A-101,0,0,1,1,0
+object,hello_opt,remove,1,0,0.2%,observed,0,A-111,13,A-000 A-001 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.1%,range,2,A-100,1,A-100,0,1,0,0,0
+object,hello_opt,remove,1,0,0.2%,range,0,A-111,12,A-000 A-001 A-100 A-101 A-110 A-111 Z-000 Z-010 Z-100 Z-101 Z-110 Z-111,0,1,1,1,0
+object,hello_opt,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.1%,constant,none,,0,,0,2,0,0,0
+object,hello_opt,remove,1,0,0.2%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,3,0,1,1,0
+object,hello_opt,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.1%,subtract,none,,0,,0,2,0,0,0
+object,hello_opt,remove,1,0,0.2%,subtract,0,A-111,12,A-000 A-001 A-010 A-011 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-110 Z-111,3,4,1,1,0
+object,hello_opt,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,0.1%,backout,1,A-101,6,A-100 A-101 Z-000 Z-001 Z-100 Z-101,4,0,1,1,0
+object,hello_opt,remove,1,0,0.2%,backout,0,A-111,14,A-000 A-001 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,1,0,1,1,0
+object,hello_opt,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.1%,observed,1,A-101,2,A-100 A-101,0,0,1,1,0
+object,hello_opt,spell,1,0,0.2%,observed,0,A-111,6,A-000 A-001 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.1%,range,2,A-100,1,A-100,0,1,0,0,0
+object,hello_opt,spell,1,0,0.2%,range,0,A-111,6,A-000 A-001 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.1%,constant,none,,0,,0,2,0,0,0
+object,hello_opt,spell,1,0,0.2%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,2,0,1,1,0
+object,hello_opt,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.1%,subtract,none,,0,,0,2,0,0,0
+object,hello_opt,spell,1,0,0.2%,subtract,0,A-111,6,A-000 A-001 A-010 A-011 A-110 A-111,2,2,1,1,0
+object,hello_opt,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.1%,backout,1,A-101,2,A-100 A-101,0,0,1,1,0
+object,hello_opt,spell,1,0,0.2%,backout,0,A-111,6,A-000 A-001 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,hello_opt,replace,1,0,0.1%,observed,1,A-101,4,A-100 A-101 R-100 R-101,0,0,1,1,0
+object,hello_opt,replace,1,0,0.2%,observed,0,A-111,12,A-000 A-001 A-100 A-101 A-110 A-111 R-000 R-001 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_opt,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_opt,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_opt,replace,1,0,0.1%,range,2,A-100 R-101,3,A-100 R-100 R-101,0,1,0,0,0
+object,hello_opt,replace,1,0,0.2%,range,0,A-111,11,A-000 A-001 A-100 A-101 A-110 A-111 R-000 R-001 R-100 R-101 R-110,0,1,1,1,0
+object,hello_opt,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_opt,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,0.2%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,0.2%,range,0,A-111,1,A-111,0,1,1,1,0
+object,hello_opt,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,hello_opt,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,unused,remove,1,0,0.1%,observed,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.2%,observed,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,0.1%,range,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.2%,range,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,0.1%,constant,none,,0,,0,8,0,0,0
+object,unused,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+object,unused,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,0.1%,subtract,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.2%,subtract,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,0.1%,backout,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.2%,backout,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+object,unused,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,unused,spell,1,0,0.1%,observed,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.2%,observed,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,0.1%,range,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.2%,range,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,0.1%,constant,none,,0,,0,4,0,0,0
+object,unused,spell,1,0,0.2%,constant,none,,0,,0,4,0,0,0
+object,unused,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,0.1%,subtract,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.2%,subtract,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,0.1%,backout,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.2%,backout,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+object,unused,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,unused,replace,1,0,0.1%,observed,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+object,unused,replace,1,0,0.2%,observed,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+object,unused,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,unused,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,unused,replace,1,0,0.1%,range,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+object,unused,replace,1,0,0.2%,range,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+object,unused,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,unused,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,unused,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.2%,range,none,,0,,0,0,1,1,0
+object,unused,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,unused,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.2%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.2%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.2%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.2%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.2%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.2%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.2%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.2%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.2%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.2%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.2%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.2%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.2%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.2%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,derive_doc,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+object,path8,remove,1,0,0.1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.2%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.1%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.2%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.1%,constant,none,,0,,0,8,0,0,0
+object,path8,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+object,path8,remove,1,0,0.5%,constant,none,,0,,0,8,0,0,0
+object,path8,remove,1,0,1%,constant,none,,0,,0,8,0,0,0
+object,path8,remove,1,0,0.1%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.2%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.5%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,1%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.1%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.2%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,0.5%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,remove,1,0,1%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,path8,spell,1,0,0.1%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.2%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.5%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,1%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.1%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.2%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.5%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,1%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.1%,constant,none,,0,,0,4,0,0,0
+object,path8,spell,1,0,0.2%,constant,none,,0,,0,4,0,0,0
+object,path8,spell,1,0,0.5%,constant,none,,0,,0,4,0,0,0
+object,path8,spell,1,0,1%,constant,none,,0,,0,4,0,0,0
+object,path8,spell,1,0,0.1%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.2%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.5%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,1%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.1%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.2%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,0.5%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,spell,1,0,1%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,path8,replace,1,0,0.1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,0.2%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,0.1%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,0.2%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,replace,1,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.5%,observed,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,1%,observed,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.2%,range,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,0.5%,range,none,,0,,0,0,1,1,0
+object,path8,all_witnesses,1,0,1%,range,none,,0,,0,0,1,1,0
+object,all,remove,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,all,remove,5,0,0.2%,observed,3,A-000 Z-010,3,A-000 Z-000 Z-010,0,0,1,1,0
+object,all,remove,5,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,0.1%,range,none,,0,,0,0,1,1,0
+object,all,remove,5,0,0.2%,range,3,A-000 Z-010,3,A-000 Z-000 Z-010,0,0,1,1,0
+object,all,remove,5,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,0.1%,constant,none,,0,,0,0,1,1,0
+object,all,remove,5,0,0.2%,constant,none,,0,,0,3,0,0,0
+object,all,remove,5,0,0.5%,constant,none,,0,,0,8,0,0,0
+object,all,remove,5,0,1%,constant,none,,0,,0,8,0,0,0
+object,all,remove,5,0,0.1%,subtract,none,,0,,0,0,1,1,0
+object,all,remove,5,0,0.2%,subtract,2,A-010,3,A-000 A-010 Z-010,1,1,0,0,1
+object,all,remove,5,0,0.5%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,1%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,0.1%,backout,4,Z-000,1,Z-000,1,0,0,0,1
+object,all,remove,5,0,0.2%,backout,3,A-000 Z-010,3,A-000 Z-000 Z-010,0,0,1,1,0
+object,all,remove,5,0,0.5%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,remove,5,0,1%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+object,all,spell,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,all,spell,5,0,0.2%,observed,3,A-000,1,A-000,0,0,1,1,0
+object,all,spell,5,0,0.5%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,1%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,0.1%,range,none,,0,,0,0,1,1,0
+object,all,spell,5,0,0.2%,range,3,A-000,1,A-000,0,0,1,1,0
+object,all,spell,5,0,0.5%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,1%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,0.1%,constant,none,,0,,0,0,1,1,0
+object,all,spell,5,0,0.2%,constant,none,,0,,0,1,0,0,0
+object,all,spell,5,0,0.5%,constant,none,,0,,0,4,0,0,0
+object,all,spell,5,0,1%,constant,none,,0,,0,4,0,0,0
+object,all,spell,5,0,0.1%,subtract,none,,0,,0,0,1,1,0
+object,all,spell,5,0,0.2%,subtract,2,A-010,2,A-000 A-010,1,0,0,0,1
+object,all,spell,5,0,0.5%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,1%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,0.1%,backout,none,,0,,0,0,1,1,0
+object,all,spell,5,0,0.2%,backout,3,A-000,1,A-000,0,0,1,1,0
+object,all,spell,5,0,0.5%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,spell,5,0,1%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+object,all,replace,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,all,replace,5,0,0.2%,observed,3,A-000,2,A-000 R-000,0,0,1,1,0
+object,all,replace,5,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,all,replace,5,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,all,replace,5,0,0.1%,range,none,,0,,0,0,1,1,0
+object,all,replace,5,0,0.2%,range,3,A-000,2,A-000 R-000,0,0,1,1,0
+object,all,replace,5,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,all,replace,5,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+object,all,all_witnesses,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,0.2%,observed,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,0.5%,observed,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,1%,observed,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,0.1%,range,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,0.2%,range,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,0.5%,range,none,,0,,0,0,1,1,0
+object,all,all_witnesses,5,0,1%,range,none,,0,,0,0,1,1,0
+link,hello_debug,remove,1,0,0.1%,observed,2,Z-011 Z-101 Z-110,7,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110,0,0,1,1,0
+link,hello_debug,remove,1,0,0.2%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.5%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,1%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.1%,range,2,Z-101,5,Z-000 Z-001 Z-010 Z-100 Z-101,0,2,1,0,0
+link,hello_debug,remove,1,0,0.2%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.5%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,1%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.1%,constant,none,,0,,0,7,0,0,0
+link,hello_debug,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+link,hello_debug,remove,1,0,0.5%,constant,none,,0,,0,8,0,0,0
+link,hello_debug,remove,1,0,1%,constant,none,,0,,0,8,0,0,0
+link,hello_debug,remove,1,0,0.1%,subtract,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,0,3,1,0,0
+link,hello_debug,remove,1,0,0.2%,subtract,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.5%,subtract,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,1%,subtract,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.1%,backout,2,Z-011 Z-101,6,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101,0,1,1,0,0
+link,hello_debug,remove,1,0,0.2%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,0.5%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,remove,1,0,1%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_debug,spell,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.5%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,1%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.1%,range,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.2%,range,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.5%,range,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,1%,range,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.1%,constant,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.2%,constant,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.5%,constant,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,1%,constant,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.1%,subtract,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.2%,subtract,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.5%,subtract,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,1%,subtract,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.1%,backout,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.2%,backout,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,0.5%,backout,none,,0,,0,0,1,1,0
+link,hello_debug,spell,1,0,1%,backout,none,,0,,0,0,1,1,0
+link,hello_debug,replace,1,0,0.1%,observed,3,R-001,2,R-000 R-001,0,0,1,1,0
+link,hello_debug,replace,1,0,0.2%,observed,2,R-011 R-101,6,R-000 R-001 R-010 R-011 R-100 R-101,0,0,1,1,0
+link,hello_debug,replace,1,0,0.5%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_debug,replace,1,0,1%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_debug,replace,1,0,0.1%,range,3,R-001,2,R-000 R-001,0,0,1,1,0
+link,hello_debug,replace,1,0,0.2%,range,2,R-011 R-101,6,R-000 R-001 R-010 R-011 R-100 R-101,0,0,1,1,0
+link,hello_debug,replace,1,0,0.5%,range,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_debug,replace,1,0,1%,range,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.5%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,1%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.2%,range,none,,0,,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,0.5%,range,1,R-111,1,R-111,0,0,1,1,0
+link,hello_debug,all_witnesses,1,0,1%,range,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.1%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.2%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.5%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,1%,observed,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.1%,range,1,Z-111,7,Z-000 Z-001 Z-010 Z-100 Z-101 Z-110 Z-111,0,1,1,1,0
+link,hello_opt,remove,1,0,0.2%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.5%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,1%,range,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.1%,constant,none,,0,,0,8,0,0,0
+link,hello_opt,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+link,hello_opt,remove,1,0,0.5%,constant,none,,0,,0,8,0,0,0
+link,hello_opt,remove,1,0,1%,constant,none,,0,,0,8,0,0,0
+link,hello_opt,remove,1,0,0.1%,subtract,1,Z-111,4,Z-010 Z-011 Z-110 Z-111,0,4,1,1,0
+link,hello_opt,remove,1,0,0.2%,subtract,1,Z-111,7,Z-000 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,1,1,1,0
+link,hello_opt,remove,1,0,0.5%,subtract,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,1%,subtract,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.1%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.2%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,0.5%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,remove,1,0,1%,backout,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,hello_opt,spell,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.5%,observed,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,1%,observed,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.1%,range,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.2%,range,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.5%,range,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,1%,range,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.1%,constant,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.2%,constant,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.5%,constant,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,1%,constant,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.1%,subtract,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.2%,subtract,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.5%,subtract,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,1%,subtract,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.1%,backout,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.2%,backout,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,0.5%,backout,none,,0,,0,0,1,1,0
+link,hello_opt,spell,1,0,1%,backout,none,,0,,0,0,1,1,0
+link,hello_opt,replace,1,0,0.1%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,0.2%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,0.5%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,1%,observed,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,0.1%,range,2,R-101,4,R-000 R-001 R-100 R-101,0,4,0,0,0
+link,hello_opt,replace,1,0,0.2%,range,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,0.5%,range,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,replace,1,0,1%,range,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,0.1%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,0.2%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,0.5%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,1%,observed,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,0.1%,range,none,,0,,0,1,0,0,0
+link,hello_opt,all_witnesses,1,0,0.2%,range,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,0.5%,range,1,R-111,1,R-111,0,0,1,1,0
+link,hello_opt,all_witnesses,1,0,1%,range,1,R-111,1,R-111,0,0,1,1,0
+link,unused,remove,1,0,0.1%,observed,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.2%,observed,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,0.1%,range,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.2%,range,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,0.1%,constant,none,,0,,0,8,0,0,0
+link,unused,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+link,unused,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,0.1%,subtract,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.2%,subtract,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,0.1%,backout,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.2%,backout,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,0,0,1,1,0
+link,unused,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,unused,spell,1,0,0.1%,observed,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.2%,observed,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,0.1%,range,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.2%,range,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,0.1%,constant,none,,0,,0,4,0,0,0
+link,unused,spell,1,0,0.2%,constant,none,,0,,0,4,0,0,0
+link,unused,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,0.1%,subtract,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.2%,subtract,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,0.1%,backout,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.2%,backout,1,A-011,4,A-000 A-001 A-010 A-011,0,0,1,1,0
+link,unused,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,unused,replace,1,0,0.1%,observed,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+link,unused,replace,1,0,0.2%,observed,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+link,unused,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,unused,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,unused,replace,1,0,0.1%,range,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+link,unused,replace,1,0,0.2%,range,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,0,0,1,1,0
+link,unused,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,unused,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,unused,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.2%,range,none,,0,,0,0,1,1,0
+link,unused,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,unused,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.2%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.2%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.2%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.5%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,1%,constant,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.2%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.5%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,1%,subtract,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.2%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,0.5%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,remove,1,0,1%,backout,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.2%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.5%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,1%,observed,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.2%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.5%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,1%,range,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.2%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.5%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,1%,constant,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.2%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.5%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,1%,subtract,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.2%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,0.5%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,spell,1,0,1%,backout,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.2%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.5%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,1%,observed,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.2%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,0.5%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,replace,1,0,1%,range,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.2%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.5%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,1%,observed,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.2%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,0.5%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,derive_doc,all_witnesses,1,0,1%,range,0,A-111,2,A-111 R-111,0,0,1,1,0
+link,path8,remove,1,0,0.1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.2%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.1%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.2%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.1%,constant,none,,0,,0,8,0,0,0
+link,path8,remove,1,0,0.2%,constant,none,,0,,0,8,0,0,0
+link,path8,remove,1,0,0.5%,constant,none,,0,,0,8,0,0,0
+link,path8,remove,1,0,1%,constant,none,,0,,0,8,0,0,0
+link,path8,remove,1,0,0.1%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.2%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.5%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,1%,subtract,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.1%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.2%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,0.5%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,remove,1,0,1%,backout,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,path8,spell,1,0,0.1%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.2%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.5%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,1%,observed,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.1%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.2%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.5%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,1%,range,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.1%,constant,none,,0,,0,4,0,0,0
+link,path8,spell,1,0,0.2%,constant,none,,0,,0,4,0,0,0
+link,path8,spell,1,0,0.5%,constant,none,,0,,0,4,0,0,0
+link,path8,spell,1,0,1%,constant,none,,0,,0,4,0,0,0
+link,path8,spell,1,0,0.1%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.2%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.5%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,1%,subtract,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.1%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.2%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,0.5%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,spell,1,0,1%,backout,1,A-110,4,A-000 A-010 A-100 A-110,0,0,1,1,0
+link,path8,replace,1,0,0.1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,0.2%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,0.5%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,1%,observed,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,0.1%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,0.2%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,0.5%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,replace,1,0,1%,range,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.5%,observed,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,1%,observed,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.1%,range,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.2%,range,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,0.5%,range,none,,0,,0,0,1,1,0
+link,path8,all_witnesses,1,0,1%,range,none,,0,,0,0,1,1,0
+link,all,remove,5,0,0.1%,observed,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.2%,observed,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.5%,observed,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,1%,observed,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,0.1%,range,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.2%,range,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.5%,range,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,1%,range,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,0.1%,constant,none,,0,,0,2,0,0,0
+link,all,remove,5,0,0.2%,constant,none,,0,,0,2,0,0,0
+link,all,remove,5,0,0.5%,constant,none,,0,,0,4,0,0,0
+link,all,remove,5,0,1%,constant,none,,0,,0,4,0,0,0
+link,all,remove,5,0,0.1%,subtract,3,Z-010,1,Z-010,0,1,1,1,0
+link,all,remove,5,0,0.2%,subtract,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.5%,subtract,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,1%,subtract,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,0.1%,backout,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.2%,backout,3,Z-010,2,Z-000 Z-010,0,0,1,1,0
+link,all,remove,5,0,0.5%,backout,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,remove,5,0,1%,backout,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,0,0,1,1,0
+link,all,spell,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.5%,observed,none,,0,,0,0,1,1,0
+link,all,spell,5,0,1%,observed,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.1%,range,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.2%,range,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.5%,range,none,,0,,0,0,1,1,0
+link,all,spell,5,0,1%,range,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.1%,constant,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.2%,constant,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.5%,constant,none,,0,,0,0,1,1,0
+link,all,spell,5,0,1%,constant,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.1%,subtract,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.2%,subtract,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.5%,subtract,none,,0,,0,0,1,1,0
+link,all,spell,5,0,1%,subtract,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.1%,backout,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.2%,backout,none,,0,,0,0,1,1,0
+link,all,spell,5,0,0.5%,backout,none,,0,,0,0,1,1,0
+link,all,spell,5,0,1%,backout,none,,0,,0,0,1,1,0
+link,all,replace,5,0,0.1%,observed,4,R-000,1,R-000,0,0,1,1,0
+link,all,replace,5,0,0.2%,observed,3,R-010,2,R-000 R-010,0,0,1,1,0
+link,all,replace,5,0,0.5%,observed,2,R-110,4,R-000 R-010 R-100 R-110,0,0,1,1,0
+link,all,replace,5,0,1%,observed,2,R-110,4,R-000 R-010 R-100 R-110,0,0,1,1,0
+link,all,replace,5,0,0.1%,range,4,R-000,1,R-000,0,0,1,1,0
+link,all,replace,5,0,0.2%,range,3,R-010,2,R-000 R-010,0,0,1,1,0
+link,all,replace,5,0,0.5%,range,2,R-110,4,R-000 R-010 R-100 R-110,0,0,1,1,0
+link,all,replace,5,0,1%,range,2,R-110,4,R-000 R-010 R-100 R-110,0,0,1,1,0
+link,all,all_witnesses,5,0,0.1%,observed,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,0.2%,observed,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,0.5%,observed,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,1%,observed,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,0.1%,range,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,0.2%,range,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,0.5%,range,none,,0,,0,0,1,1,0
+link,all,all_witnesses,5,0,1%,range,none,,0,,0,0,1,1,0

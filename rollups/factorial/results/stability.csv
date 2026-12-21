@@ -1,0 +1,161 @@
+mode,variation,omitted,condition,tolerance,targets,gains,low,low_ties,low_pass,low_states,median,median_ties,median_pass,median_states,high,high_ties,high_pass,high_states,always_optimal,status
+object,original,,remove,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,remove,0.2%,5,0,2,A-010,4,A-000 A-010 Z-000 Z-010,3,A-000 Z-010,3,A-000 Z-000 Z-010,3,A-000 Z-010,3,A-000 Z-000 Z-010,,variable
+object,original,,remove,0.5%,5,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,original,,remove,1%,5,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,original,,spell,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,spell,0.2%,5,0,2,A-010,2,A-000 A-010,3,A-000,1,A-000,3,A-000,1,A-000,,variable
+object,original,,spell,0.5%,5,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,original,,spell,1%,5,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,original,,replace,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,replace,0.2%,5,0,2,A-010,4,A-000 A-010 R-000 R-010,3,A-000,2,A-000 R-000,3,A-000,2,A-000 R-000,,variable
+object,original,,replace,0.5%,5,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,original,,replace,1%,5,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,original,,all_witnesses,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,all_witnesses,0.2%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,all_witnesses,0.5%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,original,,all_witnesses,1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,remove,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,remove,0.2%,4,0,2,A-010,4,A-000 A-010 Z-000 Z-010,3,A-000 Z-010,3,A-000 Z-000 Z-010,3,A-000 Z-010,3,A-000 Z-000 Z-010,,variable
+object,omit,derive_doc,remove,0.5%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,derive_doc,remove,1%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,derive_doc,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,spell,0.2%,4,0,2,A-010,2,A-000 A-010,3,A-000,1,A-000,3,A-000,1,A-000,,variable
+object,omit,derive_doc,spell,0.5%,4,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,derive_doc,spell,1%,4,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,derive_doc,replace,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,replace,0.2%,4,0,2,A-010,4,A-000 A-010 R-000 R-010,3,A-000,2,A-000 R-000,3,A-000,2,A-000 R-000,,variable
+object,omit,derive_doc,replace,0.5%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,derive_doc,replace,1%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,derive_doc,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,all_witnesses,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,derive_doc,all_witnesses,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,helloworld,remove,0.1%,3,0,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,A-010,stable
+object,omit,helloworld,remove,0.2%,3,0,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,A-010,stable
+object,omit,helloworld,remove,0.5%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,helloworld,remove,1%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,helloworld,spell,0.1%,3,0,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,A-010,stable
+object,omit,helloworld,spell,0.2%,3,0,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,A-010,stable
+object,omit,helloworld,spell,0.5%,3,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,helloworld,spell,1%,3,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,helloworld,replace,0.1%,3,0,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,A-010,stable
+object,omit,helloworld,replace,0.2%,3,0,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,A-010,stable
+object,omit,helloworld,replace,0.5%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,helloworld,replace,1%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,helloworld,all_witnesses,0.1%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,helloworld,all_witnesses,0.2%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,helloworld,all_witnesses,0.5%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,helloworld,all_witnesses,1%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,remove,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,remove,0.2%,4,0,1,A-011,8,A-000 A-001 A-010 A-011 Z-000 Z-001 Z-010 Z-011,2,A-001,5,A-000 A-001 Z-000 Z-001 Z-010,2,A-001,4,A-000 A-001 Z-000 Z-010,,variable
+object,omit,path8,remove,0.5%,4,0,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,A-111,stable
+object,omit,path8,remove,1%,4,0,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,A-111,stable
+object,omit,path8,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,spell,0.2%,4,0,1,A-011,4,A-000 A-001 A-010 A-011,2,A-001,2,A-000 A-001,2,A-001,2,A-000 A-001,,variable
+object,omit,path8,spell,0.5%,4,0,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,A-111,stable
+object,omit,path8,spell,1%,4,0,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,0,A-111,8,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111,A-111,stable
+object,omit,path8,replace,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,replace,0.2%,4,0,1,A-011,8,A-000 A-001 A-010 A-011 R-000 R-001 R-010 R-011,2,A-001,4,A-000 A-001 R-000 R-001,2,A-001,4,A-000 A-001 R-000 R-001,,variable
+object,omit,path8,replace,0.5%,4,0,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,A-111,stable
+object,omit,path8,replace,1%,4,0,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,0,A-111,16,A-000 A-001 A-010 A-011 A-100 A-101 A-110 A-111 R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,A-111,stable
+object,omit,path8,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,path8,all_witnesses,0.5%,4,0,0,A-111,2,A-111 R-111,0,A-111,2,A-111 R-111,0,A-111,2,A-111 R-111,A-111,stable
+object,omit,path8,all_witnesses,1%,4,0,0,A-111,2,A-111 R-111,0,A-111,2,A-111 R-111,0,A-111,2,A-111 R-111,A-111,stable
+object,omit,unused,remove,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,remove,0.2%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,7,A-000 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,7,A-000 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,unused,remove,0.5%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,unused,remove,1%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+object,omit,unused,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,spell,0.2%,4,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,3,A-000 A-100 A-110,1,A-110,3,A-000 A-100 A-110,A-110,stable
+object,omit,unused,spell,0.5%,4,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,unused,spell,1%,4,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+object,omit,unused,replace,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,replace,0.2%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,5,A-000 A-100 A-110 R-000 R-100,1,A-110,5,A-000 A-100 A-110 R-000 R-100,A-110,stable
+object,omit,unused,replace,0.5%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,unused,replace,1%,4,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+object,omit,unused,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,all_witnesses,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+object,omit,unused,all_witnesses,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,remove,0.1%,5,0,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,Z-010,stable
+link,original,,remove,0.2%,5,0,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,Z-010,stable
+link,original,,remove,0.5%,5,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,original,,remove,1%,5,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,original,,spell,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,spell,0.2%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,spell,0.5%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,spell,1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,replace,0.1%,5,0,4,R-000,1,R-000,4,R-000,1,R-000,4,R-000,1,R-000,R-000,stable
+link,original,,replace,0.2%,5,0,3,R-010,2,R-000 R-010,3,R-010,2,R-000 R-010,3,R-010,2,R-000 R-010,R-010,stable
+link,original,,replace,0.5%,5,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,original,,replace,1%,5,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,original,,all_witnesses,0.1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,all_witnesses,0.2%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,all_witnesses,0.5%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,original,,all_witnesses,1%,5,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,remove,0.1%,4,0,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,Z-010,stable
+link,omit,derive_doc,remove,0.2%,4,0,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,3,Z-010,2,Z-000 Z-010,Z-010,stable
+link,omit,derive_doc,remove,0.5%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,omit,derive_doc,remove,1%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,omit,derive_doc,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,spell,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,spell,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,spell,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,replace,0.1%,4,0,4,R-000,1,R-000,4,R-000,1,R-000,4,R-000,1,R-000,R-000,stable
+link,omit,derive_doc,replace,0.2%,4,0,3,R-010,2,R-000 R-010,3,R-010,2,R-000 R-010,3,R-010,2,R-000 R-010,R-010,stable
+link,omit,derive_doc,replace,0.5%,4,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,omit,derive_doc,replace,1%,4,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,omit,derive_doc,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,all_witnesses,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,derive_doc,all_witnesses,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,helloworld,remove,0.1%,3,0,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,A-010,stable
+link,omit,helloworld,remove,0.2%,3,0,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,2,A-010,4,A-000 A-010 Z-000 Z-010,A-010,stable
+link,omit,helloworld,remove,0.5%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+link,omit,helloworld,remove,1%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,1,A-110,8,A-000 A-010 A-100 A-110 Z-000 Z-010 Z-100 Z-110,A-110,stable
+link,omit,helloworld,spell,0.1%,3,0,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,A-010,stable
+link,omit,helloworld,spell,0.2%,3,0,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,2,A-010,2,A-000 A-010,A-010,stable
+link,omit,helloworld,spell,0.5%,3,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+link,omit,helloworld,spell,1%,3,0,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,1,A-110,4,A-000 A-010 A-100 A-110,A-110,stable
+link,omit,helloworld,replace,0.1%,3,0,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,A-010,stable
+link,omit,helloworld,replace,0.2%,3,0,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,2,A-010,4,A-000 A-010 R-000 R-010,A-010,stable
+link,omit,helloworld,replace,0.5%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+link,omit,helloworld,replace,1%,3,0,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,1,A-110,8,A-000 A-010 A-100 A-110 R-000 R-010 R-100 R-110,A-110,stable
+link,omit,helloworld,all_witnesses,0.1%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,helloworld,all_witnesses,0.2%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,helloworld,all_witnesses,0.5%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,helloworld,all_witnesses,1%,3,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,remove,0.1%,4,0,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,3,Z-001 Z-010,3,Z-000 Z-001 Z-010,,variable
+link,omit,path8,remove,0.2%,4,0,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,2,Z-011,4,Z-000 Z-001 Z-010 Z-011,Z-011,stable
+link,omit,path8,remove,0.5%,4,0,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,Z-111,stable
+link,omit,path8,remove,1%,4,0,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,1,Z-111,8,Z-000 Z-001 Z-010 Z-011 Z-100 Z-101 Z-110 Z-111,Z-111,stable
+link,omit,path8,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,spell,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,spell,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,spell,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,replace,0.1%,4,0,3,R-001,2,R-000 R-001,3,R-001,2,R-000 R-001,3,R-001,2,R-000 R-001,R-001,stable
+link,omit,path8,replace,0.2%,4,0,2,R-011,4,R-000 R-001 R-010 R-011,2,R-011,4,R-000 R-001 R-010 R-011,2,R-011,4,R-000 R-001 R-010 R-011,R-011,stable
+link,omit,path8,replace,0.5%,4,0,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,R-111,stable
+link,omit,path8,replace,1%,4,0,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,1,R-111,8,R-000 R-001 R-010 R-011 R-100 R-101 R-110 R-111,R-111,stable
+link,omit,path8,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,path8,all_witnesses,0.5%,4,0,1,R-111,1,R-111,1,R-111,1,R-111,1,R-111,1,R-111,R-111,stable
+link,omit,path8,all_witnesses,1%,4,0,1,R-111,1,R-111,1,R-111,1,R-111,1,R-111,1,R-111,R-111,stable
+link,omit,unused,remove,0.1%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,3,Z-010 Z-100,3,Z-000 Z-010 Z-100,,variable
+link,omit,unused,remove,0.2%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,omit,unused,remove,0.5%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,omit,unused,remove,1%,4,0,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,2,Z-110,4,Z-000 Z-010 Z-100 Z-110,Z-110,stable
+link,omit,unused,spell,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,spell,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,spell,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,spell,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,replace,0.1%,4,0,4,R-000,1,R-000,4,R-000,1,R-000,4,R-000,1,R-000,R-000,stable
+link,omit,unused,replace,0.2%,4,0,3,R-010 R-100,3,R-000 R-010 R-100,3,R-010 R-100,3,R-000 R-010 R-100,3,R-010 R-100,3,R-000 R-010 R-100,R-010 R-100,stable
+link,omit,unused,replace,0.5%,4,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,omit,unused,replace,1%,4,0,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,2,R-110,4,R-000 R-010 R-100 R-110,R-110,stable
+link,omit,unused,all_witnesses,0.1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,all_witnesses,0.2%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,all_witnesses,0.5%,4,0,none,,0,,none,,0,,none,,0,,,infeasible
+link,omit,unused,all_witnesses,1%,4,0,none,,0,,none,,0,,none,,0,,,infeasible

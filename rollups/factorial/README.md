@@ -31,6 +31,21 @@ predictions evaluated on the common holdout from data used in the fit.
 `prediction` covers the 11 states with at least two removals. None of
 these predictions is fitted on the alternative implementation.
 
+### Pairing the modes
+
+[paired_mode.csv](results/paired_mode.csv) is an exploratory comparison
+of each edit with exactly the same compiled binaries in both output
+modes. It replaces the original W object measurement with the one from
+the repeat build. We checked each binary digest against the link record.
+For a change from a left version to a right version, let L be the ratio
+of right to left counts for link and O the ratio for object. The table
+reports 10,000 times (L/O − 1) along with the least and greatest such
+excess across the observed ranges. In contrast, the object-only decision
+experiment uses the first W build throughout, as originally planned.
+Each comparison fixes the compiler pair, optimization level and input.
+Counts cover compiler work preparing the output. The external linker
+runs in another process.
+
 ## Fresh source experiment
 
 Use an isolated x86-64 Linux environment following the
