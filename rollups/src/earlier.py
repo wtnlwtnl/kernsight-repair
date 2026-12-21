@@ -39,6 +39,8 @@ def selected(probes, reports, reader):
             verdict = "duplicate"
         elif not row["first"] and row["reason"] == "absent":
             verdict = "absent"
+        elif not probe["version"]:
+            verdict = "missing_probe_commit"
         elif not row["head"] or not probe["head"]:
             verdict = "not_two_parents"
         elif row["first"] != row["prior_base"]:
@@ -104,7 +106,7 @@ def archive(reader):
                 < datetime.fromisoformat(reader.events[k[0]]["merged"]),
                 "invalid prior comparison",
             )
-        meta[k] = r
+        meta[k] = {**r, "overall": src["overall"]}
     check(set(meta) == set(chosen), "prior comparison lost")
     for row in rows(HERE / "measurements.csv"):
         k = key(row)
@@ -308,7 +310,7 @@ def analyze():
         pairs.extend(matches)
         panels.append(row)
         records.extend(replay(e, keys, hits, before, available))
-    check(set(probes) == seen, "prior coverage universe")
+    check(seen <= set(probes), "prior coverage universe")
     return dict(
         prior_panels=panels,
         prior_pairs=pairs,

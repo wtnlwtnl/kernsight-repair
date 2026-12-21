@@ -349,6 +349,31 @@ def run(result, output):
                 )
             )
     save("sensitivity", other)
+    prior = []
+    for (left, right, budget), group in table("prior_bounds").groupby(["left", "right", "budget"]):
+        group = group.set_index("event")
+        check(set(group.index) == set(positive.index), "partial ordering denominator")
+        for scope, values in [("all", group), ("complete", group[group.complete == 1])]:
+            if scope == "complete":
+                check((values.low == values.high).all(), "inexact recorded gain")
+            for end in ("low", "high") if scope == "all" else ("observed",):
+                denom = values.d
+                series = values["high" if end == "high" else "low"] / denom
+                item = resample.paired(series, left + " to " + right)
+                drop_one = (series.sum() - series) / (len(series) - 1)
+                prior.append(
+                    dict(
+                        scope=scope,
+                        left=left,
+                        right=right,
+                        budget=budget,
+                        endpoint=end,
+                        **item,
+                        leave_one_min=drop_one.min(),
+                        leave_one_max=drop_one.max(),
+                    )
+                )
+    save("prior_uncertainty", prior)
     print("Primary", panels[0])
     print("Bounds", bounds[0])
 

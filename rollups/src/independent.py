@@ -112,6 +112,82 @@ def check_projection(n, ids, dx, observed, cells, expected):
     return checked
 
 
+def review_tables(root):
+    beta = root / "tries"
+    for line in (beta / "SHA256SUMS").read_text().splitlines():
+        h, n = line.split("  ")
+        ensure(hashlib.sha256((beta / n).read_bytes()).hexdigest() == h, "review digest")
+    labels = {
+        (x["event"], x["member"]): x["overall"] in ("regression", "mixed")
+        for x in csvrows(beta / "reports.csv")
+        if x["selected"] == "1"
+    }
+    old = defaultdict(dict)
+    for r in csvrows(beta / "measurements.csv"):
+        p, q = int(r["base"]), int(r["value"])
+        bar = first_increase(p, float(r["barrier"]))
+        ensure((abs(q - p) >= bar) == (r["relevant"] == "1"), "prior relevance flag")
+        old[r["event"], r["member"]][r["cell"]] = p, q - p, bar
+    tables = defaultdict(list)
+    for row in csvrows(root / "results/prior_bounds.csv"):
+        tables[row["event"]].append(row)
+    return labels, old, tables
+
+
+def enumerate_prior(n, metadata, dx, panel, earlier):
+    """Rebuild all 1--5 probe orders and enumerate every unknown bit per configuration."""
+    labels, old, tables = earlier
+
+    def priority(m):
+        r = metadata[m]
+        tier = 0 if int(r["compiler_rs"]) > 0 else 1 if int(r["library_rs"]) > 0 else 2
+        return tier, -int(r["added"]) - int(r["deleted"]), int(r["position"])
+
+    path = sorted(metadata, key=priority)
+    weights = defaultdict(dict)
+    for m in path:
+        v = old[n, m]
+        ensure(set(v) <= set(dx), "different configuration")
+        weights["path"][m] = 0
+        weights["aggregate"][m] = int(labels.get((n, m), False))
+        weights["availability"][m] = int(bool(v))
+        weights["overlap"][m] = sum(x >= limit for _, x, limit in v.values())
+        weights["any"][m] = int(weights["overlap"][m] > 0)
+        for bp in (10, 20, 50):
+            weights["raw" + str(bp)][m] = sum(x * 10000 >= p * bp for p, x, _ in v.values())
+    order = {k: sorted(path, key=lambda m, w=w: -w[m]) for k, w in weights.items()}
+    ensure(len(tables[n]) == 40, "prior order budget count")
+    for row in tables[n]:
+        q = int(row["budget"])
+        left = order[row["left"]][:q]
+        right = order[row["right"]][:q]
+        ensure(
+            (left, right) == (row["left_set"].split(), row["right_set"].split()),
+            "prior ordering changed",
+        )
+        a, b = set(left), set(right)
+        lo = hi = 0
+        if a != b:
+            for k in dx:
+                missing = []
+                hit = set()
+                for m in a | b:
+                    if k not in panel[m] or panel[m][k][0] != panel[n][k][0]:
+                        missing.append(m)
+                    else:
+                        p, z, y, _ = panel[m][k]
+                        if y and z > p:
+                            hit.add(m)
+                possible = set()
+                for i in range(1 << len(missing)):
+                    actual = hit | {m for j, m in enumerate(missing) if i >> j & 1}
+                    possible.add(int(bool(a & actual)) - int(bool(b & actual)))
+                lo += min(possible)
+                hi += max(possible)
+        ensure((lo, hi) == (int(row["low"]), int(row["high"])), "prior contrast bounds")
+    return len(tables[n])
+
+
 def audit(root, use_solver):
     data = root / "archive"
     out = root / "results"
@@ -129,6 +205,7 @@ def audit(root, use_solver):
     proposed = (
         {(r["event"], r["scope"]): r for r in csvrows(out / "projection.csv")} if use_solver else {}
     )
+    earlier = review_tables(root)
     totals = Counter()
     gains = []
     seen = set()
@@ -170,6 +247,7 @@ def audit(root, use_solver):
             if not dx:
                 continue
             totals["with_flags"] += 1
+            totals["review_bounds"] += enumerate_prior(n, members[n], dx, panel, earlier)
             if not all(k in panel[m] and panel[m][k][0] == panel[n][k][0] for k in dx for m in ids):
                 ensure(n not in published, "incomplete event included")
                 continue

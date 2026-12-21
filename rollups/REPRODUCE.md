@@ -17,7 +17,8 @@ python -I -S src/independent.py
 
 The independent reader imports only the standard library. It verifies the
 archive hashes, reconstructs the threshold by inversion, joins the records,
-recomputes the key outcomes and checks 511 stopping decisions. Expect
+recomputes the key outcomes, checks 511 stopping decisions and enumerates
+missing outcomes per key for 7,080 paired prefix bounds. Expect
 351 rollups, 3,225 members, 177 events with increases, 73 complete panels,
 31 positive events, 1,270 flagged keys, 899 best and 1,059 union matches.
 The mean gain is 0.08456278 as a fraction. A second code path in the same
@@ -134,6 +135,9 @@ and build instructions are in [manuscript/](manuscript/).
   The full key consists of benchmark, profile, scenario, target, backend
   and number of front-end threads. Each comparison is a summary and does
   not expose its underlying run distribution.
+* [tries/](tries/) matches pre-merge review builds by Git parent and
+  cross-checks performance on the same keys. It includes the rules for
+  review-time promotion and the partial comparisons.
 * [history/](history/) holds mainline instruction series and interpolation
   indicators. [cycles/](cycles/) holds matched counter comparisons.
   [context/](context/) indexes discussion and later changes. Full comment
@@ -172,6 +176,8 @@ python src/perf.py "$cache" --members
 python src/followups.py "$cache"
 python src/release.py "$cache"
 python src/score.py
+python src/try_fetch.py "$cache"
+(cd tries && sha256sum *.csv >SHA256SUMS)
 python src/trace_fetch.py "$cache"
 python src/trace_release.py "$cache"
 python src/cycles_fetch.py "$cache"

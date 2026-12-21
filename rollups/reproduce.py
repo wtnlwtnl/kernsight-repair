@@ -22,6 +22,7 @@ ARCHIVE_SCRIPTS = (
     "evidence",
     "balanced",
     "earlier",
+    "promotion",
     "history",
     "actions",
     "action_support",

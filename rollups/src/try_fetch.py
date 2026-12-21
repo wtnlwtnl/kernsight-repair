@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 from net import Cache, put, stamp
-from panel import HEX, LINK
+from panel import HEX, LINK, parse_status
 from perf import collect, comparison, path_key
 from records import DIMS, ROOT, Reader, check, rows, service_flag
 from release import status
@@ -25,18 +25,21 @@ BASE = ROOT / "tries"
 
 
 def scan(root, reader):
-    valid = {int(row["event"]) for row in rows(ROOT / "results/cohort.csv") if int(row["complete"])}
+    valid = {int(row["event"]) for row in rows(ROOT / "results/cohort.csv") if int(row["d"])}
     probes, reports = [], []
     for n in sorted(valid):
         event = reader.events[n]
         for member, item in reader.members[n].items():
             sha = item["version"]
-            info = json.loads((root / "objects" / (sha + ".json")).read_bytes())
-            check(
-                sha == info["oid"] and info["parents"]["nodes"][0]["oid"] == event["base"], "member"
-            )
-            parents = info["parents"]
-            head = parents["nodes"][1]["oid"] if parents["totalCount"] == 2 else ""
+            head = ""
+            if sha:
+                info = json.loads((root / "objects" / (sha + ".json")).read_bytes())
+                check(
+                    sha == info["oid"] and info["parents"]["nodes"][0]["oid"] == event["base"],
+                    "member",
+                )
+                parents = info["parents"]
+                head = parents["nodes"][1]["oid"] if parents["totalCount"] == 2 else ""
             key = dict(event=n, member=member)
             rec = json.loads((root / "members" / f"{member}.json").read_bytes())
             matches = 0
@@ -58,6 +61,7 @@ def scan(root, reader):
                         created=note["createdAt"],
                         prior_base=old,
                         prior_version=trial,
+                        overall=parse_status(body),
                     )
                 )
             probes.append(
@@ -125,6 +129,8 @@ def joined(probes, reports, history):
             reason = "duplicate"
         elif not commit:
             reason = "absent"
+        elif not match["version"]:
+            reason = "missing_probe_commit"
         elif not match["head"] or not head:
             reason = "not_two_parents"
         elif oids[0] != old:
@@ -161,8 +167,8 @@ def joined(probes, reports, history):
 def export(root, reader, selected):
     client = Cache(root, offline=True)
     desired = defaultdict(set)
-    for r in rows(ROOT / "results/cells.csv"):
-        desired[int(r["event"])].add(int(r["cell"]))
+    for e in reader.cohort():
+        desired[e.pr].update(e.flags())
 
     def dims(row):
         return tuple(row[k] for k in DIMS)
