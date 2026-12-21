@@ -156,13 +156,18 @@ and build instructions are in [manuscript/](manuscript/).
   cell identifiers are local to that archive. The main replay includes
   this check but keeps the two sets of results separate.
 * [history/](history/) holds mainline instruction series and interpolation
-  indicators. [cycles/](cycles/) holds matched counter comparisons.
+  indicators. [The two offline segmenters](SEGMENTATION.md) also have a
+  frozen list of cuts here. Python verifies their input hashes and
+  recomputes directions and downstream decisions. Only refitting the
+  positions needs R. [cycles/](cycles/) holds matched counter comparisons.
   [context/](context/) indexes discussion and later changes. Full comment
   bodies and identities are excluded. [results/](results/) holds derived
   event, key and policy tables. [estimates/](estimates/) holds estimates
   and sensitivity intervals.
 * [case/](case/), [abi/](abi/) and [mechanism/](mechanism/) hold observations
-  from official compilers for specific hypotheses. [replication/](replication/)
+  from official compilers for specific hypotheses. The
+  [production profile audit](abi/SERVICE.md) includes public response bodies
+  and checks their extracted counts in the offline tests. [replication/](replication/)
   follows one selected contrast per positive event. [factorial/](factorial/)
   varies four members on a larger rollup and tries a replacement.
   [powerset/](powerset/) and [controls/](controls/) use complete four-member

@@ -28,6 +28,7 @@ ARCHIVE_SCRIPTS = (
     "chronology",
     "confirmation_inputs",
     "history",
+    "segmentation",
     "actions",
     "action_support",
     "discussion",

@@ -77,3 +77,95 @@ These are chosen look-back and follow-up lengths on known alerts.
 Neither retrospective exact alignment nor an apparent early cut is
 an estimate of online precision, recall or delay. Do not pool repeated
 horizons as independent assessments.
+
+## Results, conditional on the settings above
+
+The [full fits](results/segmentation_fits.csv) used 878 contiguous
+runs totaling 544,987 positions. No fit failed. BinSeg reported its
+five-cut limit for 32 runs. It found 485 upward cuts and PELT 518,
+including those at positions other than the rollups. On 248,738
+eligible rollup–configuration boundaries across all 351 rollups,
+the methods both located an upward change at 32. Every one was
+a service flag. Nine rollups had at least one such cut, including seven
+with complete data on all these keys. See
+[triggers](results/segmentation_triggers.csv).
+
+On the 73 complete original panels the two methods jointly retained
+28/1,270 flags and 0/4,677 supported controls. None of those seven
+retained panels has a gain. The more restrictive rule changes the
+question. We cannot infer that the remaining alerts were false, or
+that a team interested only in persistent steps would want to
+investigate all the other alerts. Both the long history used to
+estimate scale and the opportunity to split earlier or later can
+matter. Neither full-history segmentation nor the centered fits
+provide a reference standard here.
+
+| Observations from W | Joint exact cuts on flags | On controls | Eligible rollups | With gain | Different best PRs, no ties in common |
+|---|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 | 0 | — |
+| 3 | 605 | 165 | 49 | 12 | 5 |
+| 5 | 623 | 179 | 50 | 12 | 4 |
+| 10 | 610 | 154 | 49 | 12 | 3 |
+| 20 | 495 | 107 | 46 | 13 | 4 |
+
+These shorter fits include 24 positions before W. Their common support
+is 1,226 flags and 4,583 unflagged controls. BinSeg 2.3 only considers
+locations strictly before `n-2`
+([source](https://github.com/cran/changepoint/blob/f9d423705b2d8510c419e6f6c92093adaf05b021/src/BinSeg_one_func_minseglen.c#L94-L110)).
+It cannot place a cut at this boundary after just the W observation.
+PELT alone supports 565 flags at that horizon. Of 720 flags receiving
+joint support at least once, 231 lost it at some later horizon. From
+5 to 20, 178 flags lost joint support and 50 gained it. The count of
+supported flags can decline while the number of rollups with a gain
+increases. Both change because the actual set of configurations changes.
+
+For example, the seven members of
+[#165244](https://github.com/rust-lang/rust/pull/165244) include
+[#164484](https://github.com/rust-lang/rust/pull/164484), with the
+largest service coverage (77 of 108), and
+[#163359](https://github.com/rust-lang/rust/pull/163359), with 16 of 108.
+The full fits agree on two of the flags, both matched by the latter PR
+alone. They concern optimized full builds of `serde_derive` and `cargo`.
+Taking the best member on this restricted target back to the larger
+original target loses 61 matches. This is the largest such loss,
+selected after scoring. On the shorter series at 3, 5, 10 and 20
+follow-up positions the winner is the former PR. The
+[weekly report](https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/triage/2026/2026-11-02.md#L43-L69)
+discusses both PRs and describes an accepted metadata size trade-off
+on #164484. Neither the number of matches nor the persistence of a
+change decides which PR to undo.
+
+## Replay
+
+From `rollups/`, `python -S src/segmentation.py` checks the frozen cuts
+against the input series. Each row in [the compressed file](history/cuts.txt.gz)
+has three pipe-separated fields. The first is the event (0 for full
+runs), cell, first timeline index, number of post observations (0 for
+full runs) and a SHA-256 over the exact counts passed to R. The two
+following fields list a status and cut indices for BinSeg and PELT
+respectively. An index equal to the length of the series is excluded.
+The returned directions use integer arithmetic. The [per-key table](results/segmentation_keys.csv)
+uses `+`, `-` and `0` for an upward, downward or absent/level cut at W,
+with BinSeg first. `na` means the history is unsupported. The
+[panel](results/segmentation_panel.csv) and [summary](results/segmentation_summary.csv)
+tables distinguish 0 (full history) from a shorter fit. `conditional`
+averages over rollups with a retained flag. `unconditioned` averages
+retained gain as a fraction of each original target over the original
+73, including zeros.
+
+To rerun the detectors rather than checking previously fitted positions,
+install R (tested on 4.5.0 for Debian 13), zoo (1.8-14) and
+[changepoint 2.3](https://cran.r-project.org/package=changepoint).
+We used the CRAN source archive with SHA-256
+`19a8b009d807c6be3f124b336a10e9d1e81077682abe63cfab72a3c51dbb682d`.
+This optional run uses [locate.R](src/locate.R) and no network. Use a
+new filename for each run. With the same software the decompressed
+files should agree exactly.
+
+```sh
+temp=$(mktemp -d)
+python -S src/segmentation.py --fit "$temp/new.txt.gz"
+python -S src/segmentation.py --cuts "$temp/new.txt.gz" --output "$temp/tables"
+gzip -dc history/cuts.txt.gz > "$temp/original"
+gzip -dc "$temp/new.txt.gz" | cmp "$temp/original" -
+```
