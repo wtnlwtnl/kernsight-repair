@@ -2,7 +2,17 @@ import random
 import unittest
 from itertools import combinations
 
-from partition_results import B, P, contrast, eligible, encoded, mono, pair_counts, schedule
+from partition_results import (
+    B,
+    P,
+    contrast,
+    eligible,
+    encoded,
+    intersection_table,
+    mono,
+    pair_counts,
+    schedule,
+)
 
 
 class Groups(unittest.TestCase):
@@ -52,6 +62,18 @@ MONO_ITEM static drop @@
                 ("always_together", (True, True)),
             ]:
                 self.assertEqual(v[tag], flags.count(pair))
+
+    def test_grid_uses_a_fixed_support_and_no_unit_labels(self):
+        x = dict(a=3, b=3, c=3, d=2, unrelated=99)
+        y = dict(a=8, b=5, c=5, d=8)
+        keys = set("abcd")
+        left = intersection_table(x, y, keys)
+        self.assertEqual([t["items"] for t in left], [2, 1, 0, 1])
+        # Change every group ID. Row order here is unique by size.
+        self.assertEqual(intersection_table({k: -v for k, v in x.items()}, y, keys), left)
+        self.assertEqual(sum(r["items"] for r in intersection_table(x, y, {"a", "b"})), 2)
+        with self.assertRaises(ValueError):
+            intersection_table(x, y, keys | {"unrelated"})
 
     def test_four_arms(self):
         def record(d, s):

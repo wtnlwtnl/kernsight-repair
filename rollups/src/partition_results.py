@@ -123,6 +123,25 @@ def pair_counts(x, y, allowed=None):
     )
 
 
+def intersection_table(x, y, common):
+    """One count per crossing of units on the stated common set of item names."""
+    stats = pair_counts(x, y, common)
+    grid = Counter((x[k], y[k]) for k in common)
+
+    def counts(assignment):
+        size = Counter(assignment[k] for k in common)
+        return sorted(size, key=lambda t: (-size[t], t))
+
+    left, right = counts(x), counts(y)
+    check(sum(grid.values()) == stats["items"], "item count")
+    check(sum(comb(n, 2) for n in grid.values()) == stats["always_together"], "joint rows")
+    return [
+        dict(parent_unit=i, merged_unit=j, items=grid[u, v])
+        for i, u in enumerate(left, 1)
+        for j, v in enumerate(right, 1)
+    ]
+
+
 def verify(d, label, done=True):
     ref = original(label)
     check(
@@ -222,6 +241,8 @@ def score(directory):
     for mode in MODES:
         group = {label for label in records if (label, mode) in maps}
         within = set.intersection(*(set(maps[label, mode]) for label in group))
+        if mode == "default":
+            grid = intersection_table(maps[P, mode], maps[W, mode], within)
         targets = [(P, b) for b in sorted(group - {P})] + ([(B, W)] if mode == "default" else [])
         for before, after in targets:
             for domain, items in (("pair", None), ("mode", within), ("all", common)):
@@ -229,7 +250,9 @@ def score(directory):
                 check(pair["pairs"] > 0, "empty partition comparison")
                 pairs.append(dict(mode=mode, before=before, after=after, domain=domain, **pair))
     costs, contrast_row = contrast(records)
-    return dict(items=dimensions, pairs=pairs, runs=runs, cost=costs, contrast=[contrast_row])
+    return dict(
+        items=dimensions, pairs=pairs, runs=runs, cost=costs, contrast=[contrast_row], grid=grid
+    )
 
 
 if __name__ == "__main__":
