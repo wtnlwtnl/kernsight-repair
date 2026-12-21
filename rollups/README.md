@@ -32,6 +32,10 @@ python -I -S triage.py triage-example.json --trust one-row
 
 在这个例子中，第一条指令返回 `stop: true`，已经确定单项无法覆盖全部匹配。第二条要求精确个数，会建议查看 #165569。第三条允许一条摘要任意少报，遗漏范围扩大到 0 至 77，需要继续读。工具不联网、不执行被测代码，也不作自动回退。
 
+## 资料不全还能做什么
+
+按同一流程检查[全部有告警的合并](context/DEPLOYMENT.md)，仅靠合并讨论串和按需查询，能判断 117/177 次是否存在新增匹配。其中 73 次有完整数据。其余能判断的 44 次中，有 40 次只有一个告警，因此不可能再匹配另一个配置。**有多个告警、但成员结果不全时，只有 4/64 次能下结论**。缺结果的成员仍算未知。即使用上档案里每条可查的记录，最多也只能再判断 4 次。
+
 ## 改动代码之后
 
 [下载修复对照页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/interventions.html)，另存为 `interventions.html` 后离线使用。数据来自 Rust #165760 的 [30 次源码构建](factorial/README.md)。其中 24 个可选组合、真正的父版本、四次单独加回与一次整批重建，对应 29 个不同源码状态。

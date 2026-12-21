@@ -334,6 +334,44 @@ def report():
             goal=goal,
             trust="verified",
         )
+    m.group(
+        "results/all_alerts",
+        "deployed.",
+        {
+            k.replace("_", "."): k
+            for k in (
+                "verified",
+                "multi_resolved",
+                "multi_flag",
+                "no_table",
+                "blocked",
+                "one_flag",
+                "with_all_cells",
+            )
+        },
+        window="main",
+        scope="incomplete",
+        goal="gain",
+        mode="public",
+    )
+    m.group(
+        "results/all_alerts",
+        "deployed.",
+        {"union": "verified"},
+        window="main",
+        scope="incomplete",
+        goal="union",
+        mode="public",
+    )
+    m.group(
+        "results/all_alerts",
+        "deployed.",
+        {"all": "verified"},
+        window="main",
+        scope="all",
+        goal="gain",
+        mode="public",
+    )
     events = table("results/cohort")
     flagged = [d for d in events if int(d["d"])]
     full = [d for d in events if int(d["complete"])]

@@ -55,3 +55,60 @@ individual comparisons from that thread, reporting gaps. Do not
 discard unsuccessful starts, add these cases to the earlier cohorts,
 or treat a handful of merges as evidence of an improvement in accuracy.
 Make no changes or comments upstream.
+## Replay results
+
+The plan above is in [93b8218](https://github.com/wtnlwtnl/kernsight-repair/commit/93b8218).
+We used the same archived rollup threads, projected them into a
+[menu for incomplete events](incomplete_menu.csv) and checked the
+[decisions](../results/all_alerts_panels.csv) against all completions
+compatible with measured entries. Zero matches in an opened row and
+an unreadable comparison have different meanings. A certificate here
+means the *answer* is known. It can be negative.
+
+| Question in the 104 incomplete main panels | Thread reader | Counts masked on unsupported rows | All fully supported rows and a valid table | Every observed cell, table optional |
+|---|---:|---:|---:|---:|
+| Is the gain positive? | 44 | 44 | 47 | 48 |
+| What is the exact gain? | 43 | 42 | 47 | 48 |
+| Which keys have any match? | 3 | 2 | 9 | 10 |
+
+The thread reader had a usable table for 98 of 104 rollups. It ran
+into a blocked request in 54, 55 and 95 cases for the three questions
+respectively. Six summary entries across #162487 and #166884 had counts
+but lacked measured support for every target. A summary for the measured
+keys need not bound a gain on the missing keys. The second column of
+results discards all six counts. This changes the priority in #166884
+and costs one decision each on the last two questions. None of the
+decisions in the first column depended for their *validity* on filling
+an unknown observation a particular way. All three decisions about the
+union identify actual key sets, not just their size.
+
+All 44 answers for the binary question were negative. Forty followed
+from a single flag. For the other four (#161706, #161801, #166532 and
+#166884) opening one member sufficed. With the full support manifest
+and access to every supported member we can also decide #160339,
+#160627 and #161289, on which the reader stopped at its first request.
+The remaining identifiable rollup (#164575) lacked a complete table.
+Thus, for multiple flags, the public reader decided **four of 64** cases
+with gaps. Across the main release, it decided 117 of 177, with 119
+successful detail views and 54 blocked requests. There is no assurance
+that a blocked request would have failed against a live service.
+
+In the week that followed, three of six incomplete cases were decided
+for the first two questions and none for the third. In the complete
+panels all three questions were answered correctly, as in the original
+[study](READER.md). The [total file](../results/all_alerts.csv) keeps
+the windows separate.
+
+## How to verify this part
+
+Run `python -S src/all_alerts.py` from the study root. The two menu
+files contain the extracted records, including unsuccessful starts.
+The code checks versions against the archives. Field `first_block` is
+the attempted member PR, `order` includes that attempt and `opened`
+counts only completed detail views. `verified` compares a returned
+answer to all completions, `with_all_cells` indicates whether the
+archive alone identifies it. In a private checkout with both raw
+GitHub caches the extraction command is `python src/all_alerts.py
+--capture MAIN LATER --output NEW`. The [tests](../tests/test_all_alerts.py)
+also check a hypothetical unsupported zero that would lead to a
+decision with no unconditional guarantee.

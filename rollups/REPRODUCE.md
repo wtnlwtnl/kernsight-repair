@@ -9,6 +9,11 @@ first three sections needs a GitHub login, a Rust compiler or live data.
 The [measurement notes](MEASUREMENT.md) describe interrupted attempts
 and how the retained records were selected.
 
+The [incomplete-panel check](context/DEPLOYMENT.md) covers all flagged
+rollups and the following week. Run `python -S src/all_alerts.py` to see
+which decisions survive missing comparisons. Its replay is also part
+of the offline pipeline.
+
 ## One independent check
 
 On a machine with Python 3.11 or newer run
