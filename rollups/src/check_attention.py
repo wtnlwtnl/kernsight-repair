@@ -1,6 +1,7 @@
 """Compare all offline traces and single-fault replays with the independent Python tables."""
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -40,6 +41,9 @@ JS = """
         })};
         const part=simulate({...p,answers},"none",false,i,"exact",policy);
         if(access.size||done.steps[i]?.pr!==part.next?.pr)throw Error("gain order leak");
+        const snapshot=transcript(p.keys,part.rows,part.steps);
+        const revealed=snapshot.rows.filter(r=>"matches" in r);
+        if(revealed.length!==i||revealed.some(r=>!part.seen.has(+r.id)))throw Error("snapshot leak");
         const {best,low,high,unionHigh}=part.interval;
         intervals.push([p.pr,policy,i,part.steps[i-1]?.pr||0,part.owner.size,unionHigh,best,low,high]);
       }
@@ -161,6 +165,12 @@ def test(browser, screen, storage):
         page.locator("#log tbody tr").count() == 2 and "[31, 58]" in page.inner_text("#rangeBox"),
         "sign decision",
     )
+    with page.expect_download() as data:
+        page.click("#export")
+    file = data.value
+    check(file.suggested_filename == "triage-165760-2.json", "receipt")
+    expected = json.loads((ROOT / "triage-example.json").read_text(encoding="utf8"))
+    check(json.loads(file.path().read_text(encoding="utf8")) == expected, "transcript example")
     page.click("#reveal")
     check(
         [q.inner_text() for q in page.locator(".caps b").all()] == ["2", "5", "5"],

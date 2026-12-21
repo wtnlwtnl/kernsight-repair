@@ -20,6 +20,18 @@ Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比�
 
 选回第一个目标，再试试「#165458 · 两类清零」。这是假定一条摘要过时的实验。照原方式停止会漏 76 项。把停止条件改成「允许任一行计数偏低」，可以找回全部匹配，代价是必须看完 24 条。两个窗口的全部 79 次完整合并均可回放。
 
+## 用自己的数据试一下
+
+[单文件工具](triage.py) 可在空目录运行，只需 Python 3.11 或更新版本。把它和[两个成员已读的例子](triage-example.json)下载到同一目录。明细回放页的「导出已读数据」也能生成这种输入，未读行没有答案。把自己的分组、汇总数和已知匹配按[输入格式](TRIAGE.md)填进去就能换一个批次。
+
+```sh
+python -I -S triage.py triage-example.json
+python -I -S triage.py triage-example.json --goal amount
+python -I -S triage.py triage-example.json --trust one-row
+```
+
+在这个例子中，第一条指令返回 `stop: true`，已经确定单项无法覆盖全部匹配。第二条要求精确个数，会建议查看 #165569。第三条允许一条摘要任意少报，遗漏范围扩大到 0 至 77，需要继续读。工具不联网、不执行被测代码，也不作自动回退。
+
 ## 改动代码之后
 
 [下载修复对照页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/interventions.html)，另存为 `interventions.html` 后离线使用。数据来自 Rust #165760 的 [30 次源码构建](factorial/README.md)。其中 24 个可选组合、真正的父版本、四次单独加回与一次整批重建，对应 29 个不同源码状态。

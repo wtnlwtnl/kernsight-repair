@@ -1,0 +1,115 @@
+# Deciding what to inspect next
+
+The [standalone program](triage.py) works with no access to this repository,
+the complete study panels or any network. Copy it and the
+[example input](triage-example.json) to an empty directory. Use Python 3.11
+or newer. There are no dependencies to install.
+
+## Example from Rust
+
+A reviewer has read the 24 summary rows on
+[#165760](https://github.com/rust-lang/rust/pull/165760#issuecomment-6788189650)
+and inspected just the details for #165458 and #164217. The file contains the
+158 original alerts, the row counts and those two sets of matches. It contains
+no matches for any other member. Each command reads the same file.
+
+```sh
+python -I -S triage.py triage-example.json
+python -I -S triage.py triage-example.json --goal amount
+python -I -S triage.py triage-example.json --goal union
+python -I -S triage.py triage-example.json --trust one-count
+python -I -S triage.py triage-example.json --trust one-row
+```
+
+In this state the two rows together cover 112 configurations and the
+better one covers 81. Could another single row cover every match?
+The first command rules this out. It can stop even though the entire
+union is still unknown.
+
+| Goal | Unverified matches allowed above counts | Additional matches beyond best | Union size | Next decision |
+|---|---|---:|---:|---|
+| Any gain? | None | 31–58 | 112–139 | Stop, there is a gain |
+| Exact amount | None | 31–58 | 112–139 | Read #165569 |
+| Identify the union | None | 31–58 | 112–139 | Read #165569 |
+| Any gain? | One extra | 31–59 | 112–140 | Stop, there is a gain |
+| Any gain? | Any number in one row | 0–77 | 112–158 | Read #165569 |
+
+The [interactive replay](attention.html) also exports this format.
+Select a rollup, choose a question and open as many details as desired.
+Use **Save visible data (JSON)**. The file contains only rows opened so
+far, summary counts and target names. It never includes a hindsight
+answer. To export the same example use #165760, the second question,
+largest total first and **Run to stop**. A filename ending in
+`-modified.json` indicates simulated damage to a summary. Keep the file
+with the experiment that produced it.
+
+## Use your own observations
+
+List all member comparisons in the intended tie order. Specify the
+whole-merge target configurations in two disjoint groups. Keys and row
+identifiers are nonempty unique strings in their respective domains.
+A single category works with the other group empty.
+
+```json
+{
+  "targets": {"primary": ["parse", "check"], "secondary": ["doc"]},
+  "rows": [
+    {"id": "a", "counts": [1, 0], "matches": ["parse"]},
+    {"id": "b", "counts": [1, 0], "matches": ["check"]},
+    {"id": "c", "counts": [0, 1]}
+  ]
+}
+```
+
+* `counts` gives two nonnegative integer upper bounds, in primary then
+  secondary order. For an unavailable summary set `counts` to `null`.
+  Those bounds then allow the whole target. A measured zero is different.
+* An unread row **omits** `matches`. An opened row lists its exact set of
+  matches among the targets. `"matches": []` means inspected with no hits.
+  An incomplete or failed measurement cannot be marked as an inspected
+  empty row. If a comparison is unavailable, leave it unread. If the tool
+  needs that row and it cannot be obtained, the answer may remain open.
+* Use the same parent, versions, direction, measurement rule, platform
+  and category definitions throughout. Any keys included in a summary
+  beyond the target are allowed. Verify the provenance of these facts
+  before using `--trust verified`. The program checks the shape and
+  consistency of the supplied data but cannot inspect their provenance.
+* Submit the JSON on standard input or give a filename. Record the
+  `next` row's exact matches in a fresh input and run again. The tool
+  neither fetches nor modifies any measurements. `stop` refers to the
+  particular question. An early stop gives no assurance of causal
+  attribution or safe removal of code.
+
+`--goal gain` (default) asks whether a best single row would miss anything
+another row could supply. `amount` asks for that difference in counts.
+`union` asks for the full set of attainable matches. `--order total` (the
+first goal's default) prioritizes larger displayed totals and puts missing
+reports last. `capacity` (default for the other two) prioritizes the largest
+potential contribution on as yet uncovered keys under the displayed
+bounds. `given` uses list order. Only the choice of row uses these heuristics.
+
+The interval endpoints in `additional_bounds` and `union_bounds` are
+attainable in the [information model](context/GAIN.md). They are not
+confidence limits. `additional_exists` can be true, false or unresolved
+(`null`). A still unmatched key becomes evidence of no match only once
+the union has been determined. With `--trust one-count` or `one-row` we
+take the extrema across all possible placements of the allowed fault,
+consuming the allowance on an observed excess. If observed excesses exceed
+the allowance, `assumption_failed` is true and the tool requests every
+remaining comparison. Hidden violations beyond the allowance can produce
+wrong answers. See the [stress tests](context/ERRORS.md).
+
+## Verification
+
+The program independently evaluates the three cut constraints by binary
+search. It enumerates possible error locations instead of using the
+closed-form test for the binary question. The standalone [unit
+tests](tests/test_adviser.py) compare it with all completions in 855
+states for every goal and error allowance. [The replay driver](src/triage_check.py)
+reveals one chosen row at a time and checks all archived intervals,
+decisions, and fault outcomes against the other implementation.
+
+```sh
+python -I -S -m unittest discover -s tests -p test_adviser.py
+python -S src/triage_check.py
+```

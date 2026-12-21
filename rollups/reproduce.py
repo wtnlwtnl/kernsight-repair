@@ -104,6 +104,8 @@ def digest(path):
 
 def prepare(root):
     # No generated CSV folder is copied into the calculation directory.
+    for file in ("triage.py", "triage-example.json"):
+        shutil.copyfile(BASE / file, root / file)
     for name in (
         "src",
         "tests",
@@ -172,6 +174,7 @@ def regenerate(root, full, archive_only, figures):
     if digest(root / "attention.html") != digest(BASE / "attention.html"):
         raise ValueError("summary stopping demonstration differs from regenerated version")
     print("Summary stopping demonstration verified", flush=True)
+    call("src/triage_check.py")
     for table in ("cases", "comparators"):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"

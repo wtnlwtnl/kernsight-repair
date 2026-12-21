@@ -139,6 +139,7 @@
           <button id="finish" data-en="Run to stop">运行到停止</button>
           <button id="back" data-en="Undo">退一步</button>
           <button id="clear" class="flat" data-en="Reset">重置</button>
+          <button id="export" class="flat" data-en="Save visible data (JSON)">导出已读数据 (JSON)</button>
         </div>
       </div>
       <div id="audit" class="surface"></div>
@@ -348,6 +349,30 @@ function audit(s,fault){
      <p class="note" id="auditHint">${t("以下下限均根据未改动的完整记录事后计算。","Hindsight minima for the original, unmodified record.")}</p>
      <div class="caps"><div><b>${a.shown}</b>${t("只展示匹配","Show matches")}</div><div><b>${a.minimum}</b>${t("按上界证明完整","Certify with bounds")}</div><div><b>${a.one_untrusted}</b>${t("允许一行少报","Allow one stale row")}</div></div>`;
 }
+// Export only the visible counts, targets and the matches of inspected rows.
+function transcript(keys,rows,steps){
+  const targets={primary:[],secondary:[]};
+  const names=new Map(),shown=new Map(steps.map(r=>[r.pr,r.hits]));
+  for(const [id,second,...parts] of keys){
+    const key=id+" | "+parts.join(" / ");
+    names.set(id,key);
+    targets[second?"secondary":"primary"].push(key);
+  }
+  return {targets,rows:rows.map(r=>{
+    const item={id:String(r.pr),counts:r.counts};
+    if(shown.has(r.pr)) item.matches=shown.get(r.pr).map(k=>names.get(k));
+    return item;
+  })};
+}
+function exportState(panel,s,fault){
+  const contents=JSON.stringify(transcript(panel.keys,s.rows,s.steps),null,2)+"\n";
+  const url=URL.createObjectURL(new Blob([contents],{type:"application/json"}));
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="triage-"+panel.pr+"-"+s.steps.length+(fault==="none"?"":"-modified")+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
 function render(){
   const fault=el("fault").value, cautious=el("belief").value==="cautious";
   const goal=el("goal").value;
@@ -356,6 +381,7 @@ function render(){
   el("belief").disabled=!main;
   el("fault").disabled=!main||el("fault").options.length===1;
   const s=simulate(panel,fault,cautious,budget,goal,el("policy").value);
+  el("export").onclick=()=>exportState(panel,s,fault);
   el("rangeBox").hidden=!s.interval;
   if(s.interval){
     const {low,high,best}=s.interval;

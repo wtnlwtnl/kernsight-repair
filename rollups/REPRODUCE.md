@@ -136,6 +136,12 @@ that step the interval is [31,58]. Open five to determine the exact
 number of matches missed by the best member. The button below the
 decision shows the answers and hindsight minima for all three goals.
 
+Use **Save visible data (JSON)** to make an input for the
+[standalone decision tool](TRIAGE.md). This contains the full target
+list and row counts, but no detailed answers on unread members.
+The default offline reproduction compares that program to the study
+calculation on all panels, including allowance for a faulty summary.
+
 The separate [robustness analysis](context/ERRORS.md) asks whether a
 second match could be certified when one count or one row may be wrong.
 It uses the same panels and is included in the offline calculation.
