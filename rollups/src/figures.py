@@ -820,6 +820,107 @@ def displays():
     save(fig, 9)
 
 
+def partitioning():
+    """Two distinct follow-up questions in Rust rollup 165244."""
+    import csv
+    import gzip
+
+    from scipy.optimize import linear_sum_assignment
+
+    pairs = read("partition_pairs", "partition/results", dtype={"before": str, "after": str})
+    p = pairs.query("mode=='default' and before=='parent' and domain=='mode'").set_index("after")
+    g = read("partition_grid", "partition/results")
+    grid = g.pivot(index="parent_unit", columns="merged_unit", values="items").to_numpy()
+    check(grid.shape == (16, 16) and (grid >= 0).all(), "unexpected grouping")
+    check(p.index.is_unique and p["items"].eq(grid.sum()).all(), "partition support")
+    labels = sorted(set(p.index) - {"165244"}) + ["165244"]
+    check(len(labels) == 8, "event roster")
+    a = read("metadata_changes", dtype={"variant": str})
+    meta = a.query("profile=='check' and group=='cited'").set_index("variant")
+    target = read("cells", dtype={"matched": str}).query("event == 165244")
+    membership = [x.split() for x in target.matched.fillna("")]
+    with gzip.open(ROOT / "archive/instructions.csv.gz", "rt", encoding="utf-8") as file:
+        head = next(file)
+        cols = next(csv.reader([head]))
+        # Numerical keys with a fixed first column in the released table.
+        check(cols[0] == "event", "event column")
+        keys = csv.DictReader((line for line in file if line.startswith("165244,")), fieldnames=cols)
+        subset = [r for r in keys if r["cell"] == "477"]
+    inst = (
+        pd.DataFrame(subset)
+        .astype({"base": "int64", "value": "int64", "relevant": "int64"})
+        .set_index("variant")
+    )
+    check(
+        set(inst.index) == set(labels) and inst.index.is_unique and inst.base.nunique() == 1,
+        "instruction contrast",
+    )
+    check(len(membership) == 108 and meta.index.is_unique, "input")
+    fig, ax = canvas(75)
+    label(ax, 0.7, 71.4, "a", "Seven changes and the rollup")
+    label(ax, 74.8, 71.4, "b", "Unit membership")
+    line(ax, 71.7, 1.1, 71.7, 73.4)
+    for x, name in (
+        (1, "PR"),
+        (23.9, "Hits"),
+        (39.3, "Size (%)"),
+        (54.8, "Cost (%)"),
+        (69.9, "Pairs"),
+    ):
+        text(ax, x, 64.5, name, FADE, True, "left" if x < 2 else "right", 7.85)
+    for j, s in enumerate(labels):
+        w = s == "165244"
+        y = 57.8 - 5.72 * j - (1.6 if w else 0)
+        if w:
+            line(ax, 0.7, y + 4.0, 70, y + 4.0)
+        hits = sum(s in row for row in membership)
+        size = meta.loc[s, "median_pct"]
+        v = inst.loc[s]
+        effect = 100 * (v.value / v.base - 1)
+        changes = p.loc[s, "separated"] + p.loc[s, "joined"]
+        text(ax, 1, y, "Rollup" if w else "#" + s, INK, w, sz=7.95)
+        large = hits == max(sum(pr in m for m in membership) for pr in labels)
+        for x, span, val, tint in [
+            (23.9, 8.1, "—" if w else str(hits), TEAL if large else None),
+            (
+                39.3,
+                14.4,
+                ("0.00" if abs(size) < 0.005 else f"{size:+.2f}").replace("-", "−"),
+                TEAL if size < -10 else None,
+            ),
+            (54.8, 14.4, f"{effect:+.2f}".replace("-", "−"), RUST if v.relevant else None),
+            (69.9, 14.1, f"{int(changes):,}", RUST if changes else None),
+        ]:
+            if tint:
+                box(ax, x - span, y - 2.55, span + 0.42, 5.1, LT if tint == TEAL else "#FBE6DC")
+            text(ax, x - 0.3, y, val, tint or INK, bool(tint), "right", 7.9)
+    text(ax, 1, 9.3, "Size · metadata for four dependencies", TEAL, True, sz=7.95)
+    text(ax, 1, 3.8, "Cost · instructions for serde_derive", RUST, True, sz=7.95)
+
+    # Row order is by total size. A permutation of columns that puts
+    # as many items as possible on the diagonal aids inspection only.
+    _, cols = linear_sum_assignment(grid, maximize=True)
+    matrix = grid[:, cols]
+    text(ax, 96.7, 64.5, "Merged units →", FADE, True, "center", 8)
+    text(ax, 75, 41.2, "Parent units", FADE, True, "center", 8, rotation=90)
+    x0 = 77.6
+    pitch = 2.52
+    colors = [PALE, "#BDD6E5", "#6DA7C0", "#326587", "#102D45"]
+    for i, row in enumerate(matrix):
+        for j, n in enumerate(row):
+            group = np.searchsorted([1, 10, 100, 1000], n, side="right")
+            box(ax, x0 + j * pitch, 59.1 - i * pitch, pitch - 0.16, pitch - 0.16, colors[group])
+    text(ax, 74.7, 16.2, f"{int(matrix.sum()):,} shared items", INK, True, sz=8.0)
+    for i, (n, color) in enumerate(
+        zip(("0", "1–9", "10–99", "100–999", "1,000+"), colors, strict=True)
+    ):
+        x = 74.9 + [0, 9.2, 22.1, 0, 22.1][i]
+        y = 9.35 if i < 3 else 3.8
+        box(ax, x, y - 1.57, 3.2, 3.2, color, ec=GREY if i == 0 else "none")
+        text(ax, x + 4.5, y, n, FADE, sz=7.75)
+    save(fig, 10)
+
+
 def reversal():
     original = read("cells").query("event==165760").set_index("cell")
     undo = read("actions").query("label=='abi_revert'").set_index("cell")
@@ -885,7 +986,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 10)
+    save(fig, 11)
 
 
 def mechanisms():
@@ -958,7 +1059,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 11)
+    save(fig, 12)
 
 
 def requirements():
@@ -1017,7 +1118,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 12)
+    save(fig, 13)
 
 
 def parser_edits():
@@ -1111,7 +1212,7 @@ def parser_edits():
         text(ax, 0.6, y, show, c, True, "left", 8.3)
     text(ax, 1, 5, "Invocation", FADE)
     text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
-    save(fig, 13)
+    save(fig, 14)
 
 
 def main():
@@ -1125,6 +1226,7 @@ def main():
         budgets,
         review,
         displays,
+        partitioning,
         reversal,
         mechanisms,
         requirements,

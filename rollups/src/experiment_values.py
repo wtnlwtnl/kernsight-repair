@@ -169,6 +169,22 @@ def diagnostics(m):
         )
 
 
+def partitioning(m):
+    base = "partition/results/partition_"
+    m.group(
+        base + "pairs",
+        "partition.",
+        {k: (k, grouped_integer) for k in ("items", "pairs", "separated", "joined")},
+        mode="default",
+        before="parent",
+        after="163359",
+        domain="mode",
+    )
+    for mode in ("default", "one"):
+        m.group(base + "cost", "partition.", {mode: ("median_pct", rise)}, mode=mode)
+    m.group(base + "contrast", "partition.", {"min": ("low_pp", rise), "max": ("high_pp", rise)})
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -186,6 +202,7 @@ def report():
     parser_edits(m)
     liveness(m)
     diagnostics(m)
+    partitioning(m)
     return m
 
 
