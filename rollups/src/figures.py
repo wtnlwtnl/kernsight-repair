@@ -1011,6 +1011,100 @@ def requirements():
     save(fig, 12)
 
 
+def parser_edits():
+    """Locality of parse savings and a counterexample to status-only regression tests."""
+    import json
+
+    from syntax_inputs import inputs
+
+    source = read("contrasts", "repair/results")
+    fig, ax = canvas(97)
+    label(ax, 0.5, 93.35, "a", "Generated paths")
+    label(ax, 65.0, 93.35, "b", "18 source files")
+    text(ax, 0.5, 87.2, "Change in instructions relative to Whole (%)", FADE)
+
+    # Keep an identical order of changes and use a separate scale for the files.
+    def left(v):
+        return 21.8 + 9.9 * (v + 3.4)
+
+    def right(v):
+        return 67 + 46.8 * (v + 0.16) / 0.34
+
+    for fn, ticks in ((left, (-3, -2, -1, 0)), (right, (-0.15, -0.075, 0, 0.075, 0.15))):
+        for v in ticks:
+            x = fn(v)
+            line(ax, x, 49, x, 78, FADE if not v else GRID, 0.74 if not v else 0.5)
+            text(ax, x, 45.9, f"{v:g}".replace("-", "−"), FADE, align="center", sz=8.05)
+    for x, marker, n in ((23, "o", 1), (35, "s", 4), (47, "^", 8)):
+        ax.scatter(x, 81.2, s=22, c=INK, marker=marker)
+        text(ax, x + 2.7, 81.2, str(n), sz=8.2)
+    text(ax, 0.6, 81.2, "Segments", FADE)
+    ax.scatter(68.3, 81.2, s=15, facecolor=LT, edgecolor=TEAL, lw=0.55)
+    text(ax, 71.2, 81.2, "File", FADE)
+    line(ax, 87, 79.8, 87, 82.45, INK, 1.4)
+    text(ax, 89.6, 81.2, "Median", FADE)
+    for i, (v, title) in enumerate(
+        (("removed", "Remove D"), ("inline", "Inline"), ("ordered", "Ordered"), ("peek", "Peek"))
+    ):
+        y = 74.8 - 7.5 * i
+        text(ax, 0.6, y, title, INK, True, sz=8.3)
+        subset = source.loc[source.version == v]
+        files = sorted(subset.loc[subset.kind == "file", "delta_pct"])
+        check(len(files) == 18 and min(files) >= -0.16 and max(files) <= 0.18, "file limits")
+        for fn, lo, hi in ((left, -3.4, 0.57), (right, -0.16, 0.18)):
+            line(ax, fn(lo), y, fn(hi), y, GRID, 0.55)
+        for j, (marker, n) in enumerate((("o", 1), ("s", 4), ("^", 8))):
+            value = subset.loc[subset.input == f"path{n}", "delta_pct"].item()
+            check(-3.4 <= value <= 0.57, "path limit")
+            ax.scatter(
+                left(value),
+                y + (1 - j) * 1.9,
+                marker=marker,
+                s=21,
+                color=RUST if value > 0 else TEAL,
+                lw=0,
+                zorder=3,
+            )
+        qmin, q1, mid, q3, qmax = np.quantile(files, [0, 0.25, 0.5, 0.75, 1.0])
+        line(ax, right(qmin), y + 1, right(qmax), y + 1, FADE, 0.8)
+        box(ax, right(q1), y - 0.25, right(q3) - right(q1), 2.50, LT, TEAL)
+        line(ax, right(mid), y - 0.4, right(mid), y + 2.4, INK, 1.26, zorder=4)
+        for value in files:
+            ax.scatter(
+                right(value),
+                y - 1.8,
+                marker="o",
+                s=11.5,
+                facecolor=LT if value <= 0 else "#FFE2CF",
+                edgecolor=TEAL if value <= 0 else RUST,
+                lw=0.45,
+                zorder=3,
+            )
+
+    line(ax, 0.5, 41.4, 118, 41.4)
+    label(ax, 0.5, 36.8, "c", "Same rejection, different diagnostic range")
+    diffs = read("generated_differences", "repair/results")
+    row = diffs.loc[diffs.case == "macro-00011-0-1"].iloc[0]
+    src = next(s for _, n, s in inputs() if n == row.case)
+    code = src.splitlines()[2]
+    text(ax, 0.6, 30.65, "Macro definition at line 3", FADE)
+    x0 = 20.70
+    step = 8.0 * 0.60009765625 * 25.4 / 72
+    for y, detail, show, c, fill in (
+        (24.4, row.old_spans, "Whole", TEAL, LT),
+        (15.2, row.new_spans, "Remove D", RUST, "#F9DCCB"),
+    ):
+        a, b, f, d = json.loads(detail)[0]
+        check(a == f == 3 and len(code) == 57, "missing macro line")
+        box(ax, x0 + step * (b - 1), y - 2.0, step * (d - b), 4.0, fill)
+        text(ax, x0, y, code, sz=8.0, family="DejaVu Sans Mono", parse_math=False)
+        line(ax, x0 + step * (b - 1), y - 2.15, x0 + step * (d - 1), y - 2.15, c, 1.02)
+        text(ax, 0.6, y, show, c, True, "left", 8.3)
+    text(ax, 1, 5, "Invocation", FADE)
+    text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
+    save(fig, 13)
+
+
 def main():
     functions = [
         design,
@@ -1025,6 +1119,7 @@ def main():
         reversal,
         mechanisms,
         requirements,
+        parser_edits,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

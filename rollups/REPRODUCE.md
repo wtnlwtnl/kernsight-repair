@@ -168,7 +168,7 @@ and rejects a difference. This check does not cover every number in
 the discussion or validate the interpretation of an observation.
 
 
-Install the Liberation Sans font for the vector figures. Run
+Install the Liberation Sans and DejaVu Sans Mono fonts for the vector figures. Run
 
 ```sh
 python reproduce.py --figures --keep ../illustrated-audit
