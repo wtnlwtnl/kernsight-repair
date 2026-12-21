@@ -131,6 +131,11 @@ def exceeds(x, y, bp):
     return int(10000 * x > (10000 + bp) * y)
 
 
+def at_least_saved(x, y, bp):
+    """The decrease is inclusive, just as in the deletion comparison."""
+    return int(10000 * x <= (10000 - bp) * y)
+
+
 def evaluate(row, d, label, mode, cap):
     check(mode in MODES and label in STEPS, "decision context")
     p, w, a, step = (d[k] for k in ("parent", "whole", label, STEPS[label]))
@@ -162,6 +167,9 @@ def evaluate(row, d, label, mode, cap):
         whole_bp=increase(x, whole),
         previous=STEPS[label],
         previous_bp=increase(x, prev),
+        step_min_bp=increase(a.low, step.high),
+        step_drop=at_least_saved(x, prev, cap),
+        step_possible=at_least_saved(a.low, step.high, cap),
         miss_w=fail_w,
         passes=1 - fail,
         recovered=fail_w * (1 - fail),
@@ -185,6 +193,8 @@ def summarize(records, size, group="all"):
             "new_miss",
             "adverse",
             "over_previous",
+            "step_drop",
+            "step_possible",
             "definite_miss_w",
             "definite_recovery",
         )
@@ -207,6 +217,9 @@ def summarize(records, size, group="all"):
         worst_parent_bp=max(t["parent_bp"] for t in records),
         worst_whole_bp=max(t["whole_bp"] for t in records),
         step_median_bp=median(t["previous_bp"] for t in records),
+        step_best_bp=min(t["previous_bp"] for t in records),
+        step_worst_bp=max(t["previous_bp"] for t in records),
+        step_favorable_bp=min(t["step_min_bp"] for t in records),
         step_fewer=sum(t["previous_bp"] < 0 for t in records),
         step_more=sum(t["previous_bp"] > 0 for t in records),
     )

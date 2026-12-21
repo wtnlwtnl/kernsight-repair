@@ -63,6 +63,16 @@ class AssessmentTests(unittest.TestCase):
             self.assertFalse(exceeds(1002 * p // 1000, p, 20))
             self.assertTrue(exceeds(1002 * p // 1000 + 1, p, 20))
 
+    def test_distinguish_step_saving_from_a_cap(self):
+        d = dict(parent=value(9750), whole=value(10000), replacement=Cost(9978, 9980, 9981))
+        m = evaluate(data(), d, "replacement", "median", 20)
+        r = evaluate(data(), d, "replacement", "range", 20)
+        self.assertEqual((m["step_drop"], m["passes"], m["step_possible"]), (1, 0, 1))
+        self.assertEqual((r["step_drop"], r["passes"], r["step_possible"]), (0, 0, 1))
+        self.assertEqual(summarize([r], 1)["step_favorable_bp"], -22)
+        d["replacement"] = value(9981)
+        self.assertFalse(evaluate(data(), d, "replacement", "range", 20)["step_possible"])
+
     def test_losing_and_recovering(self):
         examples = []
         for w, b, j in ((1100, 1080, 1001), (1001, 1013, 1060)):

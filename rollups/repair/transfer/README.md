@@ -86,3 +86,22 @@ when run through `reproduce.py`. The edit order follows the labels below.
   largest. `definite_recovery` additionally requires the candidate's
   largest count to pass against P's smallest. Ranges are a stress test
   of three observed runs. They have no confidence level.
+## Checking savings separately from recovery
+
+The [plan](PLAN.md) calls for comparing each edit with its predecessor.
+After collecting Whole, Both and the replacement and before completing
+Joint and the parent, we added columns for the **size of the drop**
+using the same margins as the [single removals](../removals/PLAN.md).
+These are descriptive, secondary comparisons. For example, a change from
+10,000 to 9,980 instructions qualifies as a drop of at least 0.2%.
+That new cost can still fail the separate 0.2% cap relative to the
+original parent.
+
+In `effects.csv`, `step_drop` counts a reduction of at least the stated
+margin versus `previous` using the indicated mode. `step_possible` uses
+the most favorable pair from the three runs on each version. This pair
+is fixed across modes. `step_min_bp` gives its percentage change in
+basis points. The summary records the best and worst changes over
+workloads for that mode and the best using favorable pairs. The groups
+A through D can overlap. The four categories `leader`, `overlap`,
+`additional` and `unmatched` form a partition.
