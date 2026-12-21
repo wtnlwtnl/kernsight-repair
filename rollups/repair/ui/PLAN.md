@@ -1,0 +1,39 @@
+# Checking proposed changes with Rust's own test driver
+
+Exploratory strengthening of the [repair checks](../PEEK.md) on
+21 December 2026 UTC. We know the first five repair builds, including
+the considerable changes in the eight-segment case. Both is running.
+We have inspected the test layout, bootstrap and driver sources.
+We have not yet built this driver or run these tests with it.
+The earlier code and cost limits remain fixed.
+
+Our file-level checks do not interpret Rust's test directives, build
+auxiliary crates, compare expected diagnostics, or expand revisions.
+Use the **unmodified** `src/tools/compiletest` from the pinned source of
+#165760 on Linux with two of the [five snapshots](../transfer/PLAN.md).
+Compare Whole to Joint, the full proposed edit. Use the same tests
+from the merged source for each, even where another source revision
+changes tests. No blessing, manual expected-file adjustments or skipping
+after inspection of failures.
+
+* Include `tests/ui/parser`, `resolve`, `imports`, `macros` and
+  `lint/dead-code` recursively. These cover the cached-lookahead and
+  field-read changes, including the new diagnostic cases. Exclude
+  `parser/survive-peano-lesson-queue.rs`, the 8 MB stress input excluded
+  from the earlier screen. Also include `attributes/show_spans_macros.rs`,
+  `proc-macro/mixed-site-span.rs` and `feature-gates/feature-gate-move-trait.rs`.
+  The latter three target edits in D or C. Allow the driver to decide
+  which revisions to compile and which to ignore.
+* Use UI mode, no execution of compiled test executables (`--run never`),
+  matching host and target, one job per invocation and fresh build
+  directories. Compilation can still involve procedural macros and
+  auxiliary crates. No timing claims. Record every case and revision
+  status, including ignores. Require matching test rosters and report
+  any transitions to failure. This check can find diagnostic and
+  compilation errors. It does not test execution of generated programs.
+* If dependencies or the driver layout need adjustment, diagnose against
+  the original compiler first and freeze a common command before
+  comparing. Keep failures affecting both compilers separate from
+  newly introduced ones. The reference may itself fail in this build
+  environment. This is a selected portion of the UI suite with overlap
+  with the differential probes. Do not sum these counts.

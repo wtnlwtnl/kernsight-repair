@@ -235,7 +235,7 @@ def score(directory):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--observed", type=Path, default=BASE / "observations")
-    p.add_argument("--output", type=Path, default=ROOT / "results")
+    p.add_argument("--output", type=Path, default=BASE / "results")
     a = p.parse_args()
     for name, data in score(a.observed).items():
         write(a.output / ("partition_" + name + ".csv"), data)

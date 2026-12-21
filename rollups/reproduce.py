@@ -54,6 +54,7 @@ ARCHIVE_SCRIPTS = (
 )
 OTHER_RESULTS = (
     "confirmation",
+    "partition",
     "replication",
     "factorial",
     "repair",
@@ -121,6 +122,7 @@ def prepare(root):
         "abi",
         "mechanism",
         "metadata",
+        "partition",
         "replication",
         "confirmation",
         "factorial",
@@ -196,6 +198,7 @@ def regenerate(root, full, archive_only, figures):
     count += compare(root, "results", () if full else ("continuations.csv",))
     if not archive_only:
         call("src/confirmation_results.py")
+        call("src/partition_results.py")
         call("src/transport.py")
         call("src/comparator.py")
         call("src/placebo.py")
