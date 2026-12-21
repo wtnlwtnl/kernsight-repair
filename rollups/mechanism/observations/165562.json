@@ -1,0 +1,208 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 32889244,
+      "sha256": "3fba5d7759a11e994ab0b935023bff666b77a35369f49a266a8d3b47b5f2565e",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/04bd542d9c03b38f937d466c4c132a5803ba5f2d/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 99729092,
+      "sha256": "d4c51fdb7cfa3f3d875bea630ecb9f698876462c69dcf4b86281a14c5edce58f",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/04bd542d9c03b38f937d466c4c132a5803ba5f2d/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "binutils": "GNU objcopy (GNU Binutils for Debian) 2.44",
+  "compiler": "rustc 1.102.0-nightly (04bd542d9 2026-11-10)\nbinary: rustc\ncommit-hash: 04bd542d9c03b38f937d466c4c132a5803ba5f2d\ncommit-date: 2026-11-10\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "emitted": [
+    {
+      "bytes": 16384,
+      "depth": 1,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    },
+    {
+      "bytes": 16384,
+      "depth": 4,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    },
+    {
+      "bytes": 16384,
+      "depth": 8,
+      "sha256": "fc213a28769828f96aa0d2f7cee660350425b34377ccc6696e64c3fb8e56943b"
+    }
+  ],
+  "host": "x86_64",
+  "inputs": {
+    "derive": "6b397f87bf73f2b6c8b150cc3fa298d6a160911d480d4d0f183e3c0acc066889",
+    "path1": "3da05dcdb3156b863618ac898c7fe2695727c0110561c339de638b49aebb2bef",
+    "path4": "1df67a0c443beb94007ddcd72fca20459c80af822be226c20725f9c7193bde4b",
+    "path8": "9e76458c15d81d60b1be6c5f1cbe38bb41fc0c4c17ac8bdb6f41e7b8fb6b5082",
+    "plain": "438e73b56bb7b6394fffca5bc93cdf7d0c31c14b8141138c7d1a321d9f51a8df"
+  },
+  "label": "165562",
+  "observations": [
+    {
+      "ended": "2026-12-21T11:13:37+00:00",
+      "input": "path8",
+      "instructions": 54338340,
+      "position": 1,
+      "repeat": 3,
+      "started": "2026-12-21T11:13:32+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:13:42+00:00",
+      "input": "path4",
+      "instructions": 35494795,
+      "position": 2,
+      "repeat": 1,
+      "started": "2026-12-21T11:13:37+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:13:47+00:00",
+      "input": "path4",
+      "instructions": 35496859,
+      "position": 3,
+      "repeat": 2,
+      "started": "2026-12-21T11:13:42+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:13:52+00:00",
+      "input": "path1",
+      "instructions": 21854969,
+      "position": 4,
+      "repeat": 2,
+      "started": "2026-12-21T11:13:47+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:13:59+00:00",
+      "input": "plain",
+      "instructions": 20507654,
+      "position": 5,
+      "repeat": 2,
+      "started": "2026-12-21T11:13:52+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:11+00:00",
+      "input": "derive",
+      "instructions": 76423418,
+      "position": 6,
+      "repeat": 1,
+      "started": "2026-12-21T11:13:59+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:16+00:00",
+      "input": "path1",
+      "instructions": 21868624,
+      "position": 7,
+      "repeat": 1,
+      "started": "2026-12-21T11:14:11+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:24+00:00",
+      "input": "plain",
+      "instructions": 20529526,
+      "position": 8,
+      "repeat": 3,
+      "started": "2026-12-21T11:14:16+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:33+00:00",
+      "input": "plain",
+      "instructions": 20529515,
+      "position": 9,
+      "repeat": 1,
+      "started": "2026-12-21T11:14:24+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:49+00:00",
+      "input": "itoa",
+      "instructions": 124119553,
+      "position": 10,
+      "repeat": 3,
+      "started": "2026-12-21T11:14:33+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:14:55+00:00",
+      "input": "path8",
+      "instructions": 54338335,
+      "position": 11,
+      "repeat": 1,
+      "started": "2026-12-21T11:14:49+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:15:08+00:00",
+      "input": "derive",
+      "instructions": 76377903,
+      "position": 12,
+      "repeat": 3,
+      "started": "2026-12-21T11:14:55+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:15:21+00:00",
+      "input": "derive",
+      "instructions": 76423437,
+      "position": 13,
+      "repeat": 2,
+      "started": "2026-12-21T11:15:08+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:15:39+00:00",
+      "input": "itoa",
+      "instructions": 124115383,
+      "position": 14,
+      "repeat": 2,
+      "started": "2026-12-21T11:15:21+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:15:44+00:00",
+      "input": "path1",
+      "instructions": 21854981,
+      "position": 15,
+      "repeat": 3,
+      "started": "2026-12-21T11:15:39+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:15:50+00:00",
+      "input": "path8",
+      "instructions": 54338328,
+      "position": 16,
+      "repeat": 2,
+      "started": "2026-12-21T11:15:44+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:16:07+00:00",
+      "input": "itoa",
+      "instructions": 124114496,
+      "position": 17,
+      "repeat": 1,
+      "started": "2026-12-21T11:15:50+00:00",
+      "status": 0
+    },
+    {
+      "ended": "2026-12-21T11:16:13+00:00",
+      "input": "path4",
+      "instructions": 35494795,
+      "position": 18,
+      "repeat": 3,
+      "started": "2026-12-21T11:16:07+00:00",
+      "status": 0
+    }
+  ],
+  "sha": "04bd542d9c03b38f937d466c4c132a5803ba5f2d",
+  "valgrind": "valgrind-3.24.0"
+}

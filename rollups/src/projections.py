@@ -120,6 +120,27 @@ def projections(reader):
                 yield evaluate(e, subset, label)
 
 
+def summarize(result):
+    full = {r["event"]: r for r in result if r["scope"] == "all"}
+    for mode in ("all", "primary", "full", "incremental"):
+        group = [r for r in result if r["scope"] == mode]
+        row = dict(scope=mode, n=len(group), d=sum(r["d"] for r in group))
+        for field in ("empty_sum_missed", "full_subtract_left"):
+            row[field + "_keys"] = sum(r[field] for r in group)
+            row[field + "_events"] = sum(r[field] > 0 for r in group)
+        for label in ("subtract", "remain"):
+            field = label + "_count"
+            row[label + "_one"] = sum(r[field] == 1 for r in group)
+            row[label + "_leader"] = sum(r[label + "_best"] for r in group)
+            row[label + "_vs_all"] = sum(r[field] != full[r["event"]][field] for r in group)
+        row["changed_leader"] = sum(r["best"] != full[r["event"]]["best"] for r in group)
+        row["different"] = sum(r["subtract_count"] != r["remain_count"] for r in group)
+        row["one_disagrees"] = sum(
+            (r["subtract_count"] == 1) != (r["remain_count"] == 1) for r in group
+        )
+        yield row
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=ARCHIVE)
@@ -127,6 +148,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     result = list(projections(Reader(args.input)))
     write(args.output / "projection.csv", result)
+    write(args.output / "projection_summary.csv", list(summarize(result)))
     for label in ("all", "primary", "full", "incremental"):
         sub = [r for r in result if r["scope"] == label]
         print(
