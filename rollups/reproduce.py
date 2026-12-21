@@ -188,6 +188,7 @@ def regenerate(root, full, archive_only, figures):
         raise ValueError("summary stopping demonstration differs from regenerated version")
     print("Summary stopping demonstration verified", flush=True)
     call("src/triage_check.py")
+    call("src/profile_control.py", "--service-only")
     for table in ("cases", "comparators"):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"
@@ -218,6 +219,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/liveness_results.py")
         call("src/transfer_results.py")
         call("src/removal_results.py")
+        call("src/profile_control.py")
         call("src/ui_results.py")
         call("src/runtime_pass.py")
         call("src/native_results.py")

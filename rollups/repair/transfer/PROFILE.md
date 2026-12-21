@@ -58,3 +58,34 @@ matched by at least one member. A group with no overlap between the
 two types of keys cannot inform this contrast. The pair counts reuse
 configurations. No significance test, independent-pair interpretation
 or adjustment for unobserved differences is appropriate.
+## Service comparison
+
+[Key table](../../results/profile_keys.csv) ·
+[Two selectors](../../results/profile_rule.csv) ·
+[Stratified comparisons](../../results/profile_strata.csv) ·
+[Scorer](../../src/profile_control.py)
+
+On the 158 original flags, selecting the two code-generating profiles
+would include all 77 flagged decreases at reversal, with 31 more
+configurations. A match to A would select 76 of the 77 plus five more.
+The missed change was cell 152, the optimized incremental patch on
+diesel-2.2.10. The two selections are not nested. The 81 A matches
+include one outside the two profiles, on the full check of tt-muncher.
+
+| Among the 108 debug or optimized keys, hold fixed | Groups with both / all | Decreases on A matches | Decreases on other keys |
+|---|---:|---:|---:|
+| Profile | 2 / 2 | 76 / 80 | 1 / 28 |
+| Profile and scenario | 8 / 17 | 57 / 60 | 1 / 24 |
+| Profile and benchmark | 5 / 57 | 7 / 7 | 1 / 9 |
+
+Only mixed groups contribute to the last two columns. Restricting
+further to keys matched by some PR leaves just two mixed groups in the
+last row, with two of two versus zero of six. The difference is visible
+among some similar tasks but the strongest restriction has little
+overlap. It cannot distinguish all explanations. A match has to come
+from an actual individual measurement, whereas profile is free to read.
+
+Use `python -S src/profile_control.py --service-only` for these records.
+Without the switch, the program reads the separate local measurement
+sets and writes to `repair/removals/results`. The field `matched` means
+a match to A throughout, and `in_union` denotes any member match.

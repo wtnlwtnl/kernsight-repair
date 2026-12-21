@@ -841,7 +841,10 @@ def reversal():
         )
 
     keys = sorted(matches, key=rank)
-    fig, ax = canvas(68)
+    profiles = read("profile_keys").set_index("cell")
+    check(profiles.index.is_unique and set(profiles.index) == set(keys), "symbol cases")
+    phase = "#776189"
+    fig, ax = canvas(75)
     x0 = 17.0
     unit = 92.4 / 158
     for a, b, title, c in [
@@ -851,28 +854,34 @@ def reversal():
     ]:
         x = x0 + a * unit
         end = x0 + b * unit
-        text(ax, (x + end) / 2, 64.5, title, c, True, "center", 8)
-        line(ax, x, 61.7, end - 0.4, 61.7, c, 1.2)
-    text(ax, 118.2, 64.5, "Keys", FADE, True, "right", 8)
-    for j, n in enumerate(winners + ["Other 19", "Revert"]):
-        y = 57 - 6.55 * j - (2.15 if j == 6 else 0)
-        text(ax, 15.8, y, f"#{n}" if type(n) is int else n, INK, j in (0, 6), "right", 8.15)
+        text(ax, (x + end) / 2, 71.5, title, c, True, "center", 8)
+        line(ax, x, 68.7, end - 0.4, 68.7, c, 1.2)
+    text(ax, 118.2, 71.5, "Keys", FADE, True, "right", 8)
+    for j, n in enumerate(winners + ["Other 19", "Profile", "Revert"]):
+        y = 64 - 6.55 * j - (2.15 if j >= 6 else 0)
+        text(ax, 15.8, y, f"#{n}" if type(n) is int else n, INK, j in (0, 7), "right", 8.15)
         if j == 6:
             line(ax, 0.5, y + 4.5, 118.5, y + 4.5, GREY)
         count = 0
         for i, k in enumerate(keys):
-            full = n in matches[k] if j < 6 else undo.loc[k, "action_sign"] == -1
+            if j < 6:
+                full = n in matches[k]
+            elif j == 6:
+                full = profiles.loc[k, "codegen"] == 1
+            else:
+                full = undo.loc[k, "action_sign"] == -1
             count += int(full)
-            c = TEAL if j == 6 else BLUE if j == 0 else RUST
+            c = TEAL if j == 7 else phase if j == 6 else BLUE if j == 0 else RUST
             x = x0 + i * unit
             box(ax, x, y - 2.34, unit + 0.008, 4.68, c if full else "#E8EDF0")
-        text(ax, 118, y, count, align="right", b=j in (0, 6))
+        text(ax, 118, y, count, align="right", b=j in (0, 7))
     for i in (81, 135):
-        line(ax, x0 + i * unit, 12.3, x0 + i * unit, 60.2, INK, 0.6, ls=":")
+        line(ax, x0 + i * unit, 12.3, x0 + i * unit, 67.2, INK, 0.6, ls=":")
     for x, c, msg in [
         (0.6, BLUE, "Best match"),
         (26.2, RUST, "Other match"),
-        (54.8, TEAL, "Flagged decrease at revert"),
+        (52, phase, "Debug or opt"),
+        (79, TEAL, "Decrease at revert"),
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)

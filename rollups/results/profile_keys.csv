@@ -1,0 +1,159 @@
+label,mode,cell,benchmark,profile,scenario,matched,in_union,codegen,improved
+revert,service,10,await-call-tree,opt,incr-unchanged,1,1,1,1
+revert,service,24,bitmaps-3.2.1,opt,incr-unchanged,1,1,1,1
+revert,service,25,bitmaps-3.2.1-new-solver,check,full,0,0,0,0
+revert,service,26,bitmaps-3.2.1-new-solver,debug,full,0,0,1,0
+revert,service,41,cargo-0.87.1,opt,incr-unchanged,1,1,1,1
+revert,service,1477,cargo-0.87.1,opt,incr-unchanged,1,1,1,1
+revert,service,49,clap_derive-4.5.32,debug,incr-unchanged,1,1,1,1
+revert,service,51,clap_derive-4.5.32,doc-json,full,0,0,0,0
+revert,service,54,clap_derive-4.5.32,opt,incr-patched: println,1,1,1,1
+revert,service,55,clap_derive-4.5.32,opt,incr-unchanged,1,1,1,1
+revert,service,650,clap_derive-4.5.32-nll,debug,incr-unchanged,1,1,1,1
+revert,service,652,clap_derive-4.5.32-nll,doc-json,full,0,0,0,0
+revert,service,655,clap_derive-4.5.32-nll,opt,incr-patched: println,1,1,1,1
+revert,service,656,clap_derive-4.5.32-nll,opt,incr-unchanged,1,1,1,1
+revert,service,65,coercions,debug,incr-unchanged,1,1,1,1
+revert,service,72,coercions,opt,incr-unchanged,1,1,1,1
+revert,service,75,cranelift-codegen-0.119.0,check,incr-patched: println,0,1,0,0
+revert,service,81,cranelift-codegen-0.119.0,doc,full,0,1,0,0
+revert,service,82,cranelift-codegen-0.119.0,doc-json,full,0,0,0,0
+revert,service,85,cranelift-codegen-0.119.0,opt,incr-patched: println,1,1,1,1
+revert,service,86,cranelift-codegen-0.119.0,opt,incr-unchanged,1,1,1,1
+revert,service,105,deep-vector,debug,incr-patched: add vec item,1,1,1,1
+revert,service,106,deep-vector,debug,incr-patched: println,1,1,1,1
+revert,service,125,deeply-nested-multi,opt,incr-unchanged,1,1,1,1
+revert,service,1427,deref-sidebar-stress,doc,full,0,1,0,0
+revert,service,136,derive,doc-json,full,0,1,0,0
+revert,service,142,diesel-2.2.10,check,incr-patched: println,0,1,0,0
+revert,service,152,diesel-2.2.10,opt,incr-patched: println,0,0,1,1
+revert,service,153,diesel-2.2.10,opt,incr-unchanged,1,1,1,1
+revert,service,1429,enum-stress,check,full,0,1,0,0
+revert,service,1431,enum-stress,check,incr-full,0,1,0,0
+revert,service,1435,enum-stress,debug,full,0,1,1,0
+revert,service,1437,enum-stress,debug,incr-full,0,1,1,0
+revert,service,1441,enum-stress,doc,full,0,1,0,0
+revert,service,1443,enum-stress,doc-json,full,0,1,0,0
+revert,service,1445,enum-stress,opt,full,0,1,1,0
+revert,service,1447,enum-stress,opt,incr-full,0,1,1,0
+revert,service,175,eza-0.21.2,debug,incr-unchanged,1,1,1,1
+revert,service,186,helloworld,debug,full,1,1,1,1
+revert,service,187,helloworld,debug,incr-full,1,1,1,1
+revert,service,188,helloworld,debug,incr-patched: println,1,1,1,1
+revert,service,189,helloworld,debug,incr-unchanged,1,1,1,1
+revert,service,192,helloworld,opt,full,1,1,1,1
+revert,service,193,helloworld,opt,incr-full,1,1,1,1
+revert,service,194,helloworld,opt,incr-patched: println,1,1,1,1
+revert,service,195,helloworld,opt,incr-unchanged,1,1,1,1
+revert,service,200,html5ever-0.31.0,check,incr-patched: println,0,1,0,0
+revert,service,201,html5ever-0.31.0,check,incr-unchanged,0,1,0,0
+revert,service,206,html5ever-0.31.0,doc,full,0,1,0,0
+revert,service,207,html5ever-0.31.0,doc-json,full,0,0,0,0
+revert,service,210,html5ever-0.31.0,opt,incr-patched: println,1,1,1,1
+revert,service,211,html5ever-0.31.0,opt,incr-unchanged,1,1,1,1
+revert,service,241,image-0.25.6,opt,incr-patched: println,1,1,1,1
+revert,service,242,image-0.25.6,opt,incr-unchanged,1,1,1,1
+revert,service,282,issue-46449,opt,incr-unchanged,1,1,1,1
+revert,service,283,issue-58319,check,full,0,1,0,0
+revert,service,284,issue-58319,check,incr-full,0,1,0,0
+revert,service,286,issue-58319,debug,full,1,1,1,0
+revert,service,287,issue-58319,debug,incr-full,1,1,1,1
+revert,service,288,issue-58319,debug,incr-unchanged,1,1,1,1
+revert,service,291,issue-58319,opt,full,1,1,1,0
+revert,service,292,issue-58319,opt,incr-full,1,1,1,1
+revert,service,293,issue-58319,opt,incr-unchanged,1,1,1,1
+revert,service,297,issue-88862,debug,full,1,1,1,1
+revert,service,298,issue-88862,debug,incr-full,1,1,1,0
+revert,service,299,issue-88862,debug,incr-unchanged,1,1,1,1
+revert,service,300,issue-88862,doc,full,0,1,0,0
+revert,service,301,issue-88862,doc-json,full,0,0,0,0
+revert,service,302,issue-88862,opt,full,0,0,1,0
+revert,service,304,issue-88862,opt,incr-unchanged,1,1,1,1
+revert,service,311,large-workspace,debug,incr-patched: println,1,1,1,1
+revert,service,312,large-workspace,debug,incr-unchanged,1,1,1,1
+revert,service,318,large-workspace,opt,incr-unchanged,1,1,1,1
+revert,service,319,libc-0.2.172,check,full,0,1,0,0
+revert,service,320,libc-0.2.172,check,incr-full,0,1,0,0
+revert,service,324,libc-0.2.172,debug,incr-full,0,1,1,0
+revert,service,327,libc-0.2.172,doc,full,0,1,0,0
+revert,service,328,libc-0.2.172,doc-json,full,0,1,0,0
+revert,service,330,libc-0.2.172,opt,incr-full,0,0,1,0
+revert,service,377,projection-caching,debug,incr-unchanged,1,1,1,1
+revert,service,382,projection-caching,opt,incr-unchanged,1,1,1,1
+revert,service,386,regex-automata-0.4.8,check,incr-patched: println,0,1,0,0
+revert,service,397,regex-automata-0.4.8,doc,full,0,0,0,0
+revert,service,398,regex-automata-0.4.8,doc-json,full,0,1,0,0
+revert,service,401,regex-automata-0.4.8,opt,incr-patched: add empty block,1,1,1,1
+revert,service,405,regex-automata-0.4.8,opt,incr-unchanged,1,1,1,1
+revert,service,414,regression-31157,doc,full,0,0,0,0
+revert,service,419,regression-31157,opt,incr-unchanged,1,1,1,1
+revert,service,428,ripgrep-14.1.1,doc,full,0,1,0,0
+revert,service,429,ripgrep-14.1.1,doc-json,full,0,1,0,0
+revert,service,433,ripgrep-14.1.1,opt,incr-unchanged,1,1,1,1
+revert,service,665,ripgrep-14.1.1-nll,doc,full,0,1,0,0
+revert,service,666,ripgrep-14.1.1-nll,doc-json,full,0,1,0,0
+revert,service,670,ripgrep-14.1.1-nll,opt,incr-unchanged,1,1,1,1
+revert,service,434,ripgrep-14.1.1-tiny,doc-json,full,0,1,0,0
+revert,service,448,serde-1.0.219,opt,incr-patched: println,1,1,1,1
+revert,service,1423,serde-1.0.219,opt,incr-patched: println,0,0,1,0
+revert,service,449,serde-1.0.219,opt,incr-unchanged,1,1,1,1
+revert,service,1425,serde-1.0.219,opt,incr-unchanged,1,1,1,1
+revert,service,683,serde-1.0.219-nll,opt,incr-patched: println,1,1,1,1
+revert,service,684,serde-1.0.219-nll,opt,incr-unchanged,1,1,1,1
+revert,service,474,serde_derive-1.0.219,debug,incr-unchanged,1,1,1,1
+revert,service,476,serde_derive-1.0.219,doc-json,full,0,0,0,0
+revert,service,480,serde_derive-1.0.219,opt,incr-unchanged,1,1,1,1
+revert,service,483,stm32f4-0.15.1,check,incr-patched: negate,0,1,0,0
+revert,service,487,stm32f4-0.15.1,debug,incr-patched: negate,0,1,1,0
+revert,service,489,stm32f4-0.15.1,doc,full,0,1,0,0
+revert,service,490,stm32f4-0.15.1,doc-json,full,0,1,0,0
+revert,service,493,stm32f4-0.15.1,opt,incr-patched: negate,0,1,1,0
+revert,service,503,syn-2.0.101,doc,full,0,1,0,0
+revert,service,504,syn-2.0.101,doc-json,full,0,1,0,0
+revert,service,508,syn-2.0.101,opt,incr-unchanged,1,1,1,1
+revert,service,515,token-stream-stress,debug,full,1,1,1,1
+revert,service,516,token-stream-stress,debug,incr-full,1,1,1,1
+revert,service,517,token-stream-stress,debug,incr-unchanged,1,1,1,1
+revert,service,520,token-stream-stress,opt,full,1,1,1,1
+revert,service,521,token-stream-stress,opt,incr-full,1,1,1,1
+revert,service,522,token-stream-stress,opt,incr-unchanged,1,1,1,1
+revert,service,1387,tokio-1.53.1,doc,full,0,1,0,0
+revert,service,1389,tokio-1.53.1,doc-json,full,0,1,0,0
+revert,service,1395,tokio-1.53.1,opt,incr-patched: add println,1,1,1,1
+revert,service,1397,tokio-1.53.1,opt,incr-unchanged,1,1,1,1
+revert,service,523,tt-muncher,check,full,1,1,0,0
+revert,service,528,tt-muncher,debug,incr-unchanged,1,1,1,0
+revert,service,530,tt-muncher,doc-json,full,0,0,0,0
+revert,service,533,tt-muncher,opt,incr-unchanged,0,0,1,0
+revert,service,548,typenum-1.18.0,check,full,0,1,0,0
+revert,service,552,typenum-1.18.0,debug,full,0,1,1,0
+revert,service,554,typenum-1.18.0,debug,incr-patched: add fn,0,1,1,0
+revert,service,558,typenum-1.18.0,opt,full,0,0,1,0
+revert,service,559,typenum-1.18.0,opt,incr-full,0,1,1,0
+revert,service,560,typenum-1.18.0,opt,incr-patched: add fn,0,1,1,0
+revert,service,562,typenum-1.18.0-new-solver,check,full,0,0,0,0
+revert,service,1507,typenum-1.18.0-new-solver,check,full,0,0,0,0
+revert,service,563,typenum-1.18.0-new-solver,debug,full,0,0,1,0
+revert,service,1509,typenum-1.18.0-new-solver,debug,full,0,0,1,0
+revert,service,564,typenum-1.18.0-new-solver,opt,full,0,0,1,0
+revert,service,1511,typenum-1.18.0-new-solver,opt,full,0,0,1,0
+revert,service,594,unify-linearly,debug,full,1,1,1,1
+revert,service,595,unify-linearly,debug,incr-full,1,1,1,1
+revert,service,596,unify-linearly,debug,incr-patched: dummy fn,1,1,1,1
+revert,service,597,unify-linearly,debug,incr-unchanged,1,1,1,1
+revert,service,600,unify-linearly,opt,full,1,1,1,1
+revert,service,601,unify-linearly,opt,incr-full,1,1,1,1
+revert,service,602,unify-linearly,opt,incr-patched: dummy fn,1,1,1,1
+revert,service,603,unify-linearly,opt,incr-unchanged,1,1,1,1
+revert,service,604,unused-warnings,check,full,0,1,0,0
+revert,service,605,unused-warnings,check,incr-full,0,1,0,0
+revert,service,606,unused-warnings,check,incr-patched: dummy fn,0,1,0,0
+revert,service,608,unused-warnings,debug,full,0,1,1,0
+revert,service,609,unused-warnings,debug,incr-full,0,1,1,0
+revert,service,610,unused-warnings,debug,incr-patched: dummy fn,0,1,1,0
+revert,service,611,unused-warnings,debug,incr-unchanged,1,1,1,1
+revert,service,614,unused-warnings,opt,full,0,1,1,0
+revert,service,615,unused-warnings,opt,incr-full,0,1,1,0
+revert,service,616,unused-warnings,opt,incr-patched: dummy fn,0,1,1,0
+revert,service,617,unused-warnings,opt,incr-unchanged,1,1,1,1
+revert,service,639,wg-grammar,opt,incr-unchanged,1,1,1,1

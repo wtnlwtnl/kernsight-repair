@@ -225,6 +225,26 @@ def prior_first(m):
 
 
 def main_example(m):
+    m.group(
+        "results/profile_rule",
+        "profile.",
+        {"selected": "selected", "down": "both", "others": "selected_only"},
+        rule="codegen",
+        scope="all",
+        label="revert",
+    )
+    for kind in ("scenario", "benchmark"):
+        m.group(
+            "results/profile_strata",
+            "profile." + kind + ".",
+            {
+                k.replace("_", "-"): k
+                for k in ("mixed", "target", "other", "target_improved", "other_improved")
+            },
+            stratum="profile_" + kind,
+            scope="all",
+            label="revert",
+        )
     m.group("results/cohort", "case.", {"members": "n"}, event=165760)
     m.group(
         "results/signals",

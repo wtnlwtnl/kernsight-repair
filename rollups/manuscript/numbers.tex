@@ -2,6 +2,19 @@
 \newcommand{\recordvalue}[2]{\expandafter\def\csname studyvalue#1\endcsname{#2}}
 \DeclareRobustCommand{\rv}[1]{\ifcsname studyvalue#1\endcsname\csname studyvalue#1\endcsname\else\errmessage{Missing measured value #1}\fi}
 
+\recordvalue{profile.selected}{108}% results/profile_rule.csv rule=codegen scope=all label=revert selected
+\recordvalue{profile.down}{77}% results/profile_rule.csv rule=codegen scope=all label=revert both
+\recordvalue{profile.others}{31}% results/profile_rule.csv rule=codegen scope=all label=revert selected_only
+\recordvalue{profile.scenario.mixed}{8}% results/profile_strata.csv stratum=profile_scenario scope=all label=revert mixed
+\recordvalue{profile.scenario.target}{60}% results/profile_strata.csv stratum=profile_scenario scope=all label=revert target
+\recordvalue{profile.scenario.other}{24}% results/profile_strata.csv stratum=profile_scenario scope=all label=revert other
+\recordvalue{profile.scenario.target-improved}{57}% results/profile_strata.csv stratum=profile_scenario scope=all label=revert target_improved
+\recordvalue{profile.scenario.other-improved}{1}% results/profile_strata.csv stratum=profile_scenario scope=all label=revert other_improved
+\recordvalue{profile.benchmark.mixed}{5}% results/profile_strata.csv stratum=profile_benchmark scope=all label=revert mixed
+\recordvalue{profile.benchmark.target}{7}% results/profile_strata.csv stratum=profile_benchmark scope=all label=revert target
+\recordvalue{profile.benchmark.other}{9}% results/profile_strata.csv stratum=profile_benchmark scope=all label=revert other
+\recordvalue{profile.benchmark.target-improved}{7}% results/profile_strata.csv stratum=profile_benchmark scope=all label=revert target_improved
+\recordvalue{profile.benchmark.other-improved}{1}% results/profile_strata.csv stratum=profile_benchmark scope=all label=revert other_improved
 \recordvalue{case.members}{24}% results/cohort.csv event=165760 n
 \recordvalue{case.total}{158}% results/signals.csv event=165760 domain=exact d
 \recordvalue{case.covered}{135}% results/signals.csv event=165760 domain=exact union
