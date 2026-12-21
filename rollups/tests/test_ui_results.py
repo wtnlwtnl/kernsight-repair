@@ -9,6 +9,7 @@ from ui_results import (
     PREFIX,
     batches,
     command,
+    cross_check,
     evaluate,
     failure_comparison,
     panic_files,
@@ -79,6 +80,41 @@ class DriverTests(unittest.TestCase):
         events[4].pop("output_sha256")
         with self.assertRaises(ValueError):
             evaluate(["a.rs", "b.rs"], events, 1)
+
+    def test_link_and_execution_have_distinct_denominators(self):
+        first = dict(file="r.rs", revision="a", whole="failed", joint="failed")
+        second = dict(file="r.rs", revision="b", whole="failed", joint="ok")
+        started = [first, second]
+        linked = [dict(first, whole="ok", joint="ok"), second]
+        controls = [
+            dict(test="r.rs#b", whole="failed", joint="ok", run_whole="ok", run_joint="failed")
+        ]
+        rows = cross_check(started, linked, controls, controls)
+        self.assertEqual(sum(r["cases"] for r in rows), 4)
+        self.assertEqual(sum(r["cases"] for r in rows if r["linked_auto"] == "not_run"), 2)
+        self.assertIn(
+            dict(
+                label="joint",
+                no_link="ok",
+                linked="ok",
+                no_link_auto="failed",
+                linked_auto="failed",
+                cases=1,
+            ),
+            rows,
+        )
+        for broken in (
+            [],
+            controls + controls,
+            [dict(controls[0], test="r.rs#absent")],
+            [dict(controls[0], whole="ok")],
+        ):
+            with self.assertRaises(ValueError):
+                cross_check(started, linked, controls, broken)
+        with self.assertRaises(ValueError):
+            cross_check(started, linked[::-1], controls, controls)
+        with self.assertRaises(ValueError):
+            cross_check(started[:1], linked[:1], controls, controls)
 
     def test_fixed_menu(self):
         spec = read(HERE)

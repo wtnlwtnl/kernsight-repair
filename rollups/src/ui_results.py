@@ -179,11 +179,7 @@ def runtime(folder, builds, records, batch="panic"):
     check(batch in ("edition", "panic"), "unknown execution control")
     names = list(EDITION if batch == "edition" else panic_files())
     spec = read(HERE)
-    trials = {
-        f"{r['file']}" + ("#" + r["revision"] if r["revision"] else ""): r
-        for r in records
-        if r["file"] in names
-    }
+    trials = {case_name(r): r for r in records if r["file"] in names}
     values = {}
     for label in LABELS:
         run = read(folder / f"{label}-{batch}.json.gz")
@@ -271,6 +267,41 @@ def pair(folder, builds, linked=False):
         )
 
 
+def case_name(r):
+    return r["file"] + ("#" + r["revision"] if r["revision"] else "")
+
+
+def cross_check(plain, linked, extra, enabled):
+    """Pair all four conditions without choosing a favorable outcome for a revision."""
+    tests = {r["test"]: r for r in extra}
+    matched = {r["test"]: r for r in enabled}
+    check(
+        len(extra) == len(tests) == len(enabled) and matched.keys() == tests.keys(),
+        "different execution controls",
+    )
+    counts = Counter()
+    seen = set()
+    for a, b in zip(plain, linked, strict=True):
+        key = case_name(a)
+        check(case_name(b) == key and key not in seen, "revision pairing")
+        seen.add(key)
+        for label in LABELS:
+            before = after = "not_run"
+            if key in tests:
+                check(
+                    a[label] == tests[key][label] and b[label] == matched[key][label],
+                    "execution control not paired with the initial pass",
+                )
+                before = tests[key]["run_" + label]
+                after = matched[key]["run_" + label]
+            counts[label, a[label], b[label], before, after] += 1
+    check(tests.keys() <= seen, "unknown execution control")
+    return [
+        dict(label=name, no_link=x, linked=y, no_link_auto=p, linked_auto=q, cases=n)
+        for (name, x, y, p, q), n in sorted(counts.items())
+    ]
+
+
 def summarize(records):
     for group in ("all", "focused", *DIRECTORIES):
         subset = [r for r in records if group == "all" or r["group"] == group]
@@ -333,6 +364,10 @@ if __name__ == "__main__":
                     )
                 )
     edition_linked = runtime(args.linked, args.builds, linked, "edition")
+    write(
+        args.output / "conditions.csv",
+        cross_check(records, linked, extra + edition, linked_extra + edition_linked),
+    )
     write(args.output / "editions_linked.csv", edition_linked)
     for x in [edition, edition_linked]:
         check(
