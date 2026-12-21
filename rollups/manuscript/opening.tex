@@ -12,11 +12,11 @@ We ask four questions.
 \begin{description}
 \item[RQ1] How often are complete comparisons available, and how much additional coverage is possible beyond the best single member?
 \item[RQ2] How sensitive is this additional coverage to the definition of a signal, the shared reference and the measurement platform?
-\item[RQ3] Under a budget of member comparisons, how much evidence does stopping at the first match leave unexamined?
+\item[RQ3] How much evidence does stopping at the first match leave unexamined, and can earlier tests guide the choice of members?
 \item[RQ4] How well do the matches guide intervention when we can inspect subsequent changes, withhold measured versions and check behavior?
 \end{description}
 
-Our contributions are an auditable sample of Rust rollups including missing comparisons, a decomposition of lost coverage with attainable bounds under missingness, and a link from the measurement record to executable tests of selected interventions. The data support a qualified conclusion. Complete panels frequently contain additional matches under the service's instruction-count rule. The median gain is zero. Stronger magnitude requirements substantially reduce the benefit, and requiring cycle flags as well eliminates it in the eligible sample. We use these disagreements to specify when a second investigation is worth considering and when the evidence is too weak to motivate a change.
+Our contributions are an auditable sample of Rust rollups including missing comparisons, a decomposition of lost coverage with attainable bounds under missingness, a replay linking pre-merge observations on the same code revision to subsequent triage, and a link from the measurement record to executable tests of selected interventions. The data support a qualified conclusion. Complete panels frequently contain additional matches under the service's instruction-count rule. The median gain is zero. Stronger magnitude requirements substantially reduce the benefit, and requiring cycle flags as well eliminates it in the eligible sample. Using overlapping flags observed during code review helps choose a first comparison. Even with this information the first match leaves attainable evidence unexamined in nearly half of the complete cases.
 
 \section{Background and related work}\label{sec:related}
 

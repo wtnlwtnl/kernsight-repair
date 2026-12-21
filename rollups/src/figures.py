@@ -445,6 +445,99 @@ def budgets():
     save(fig, 6)
 
 
+def review():
+    """Changing the first probe, with incomplete panels shown on their actual scale."""
+    detail = read("prior_bounds")
+    limits = read("prior_limits")
+    base = float(
+        read("prior_summary").query("scope=='all' and order=='path' and rule=='1'").coverage.iloc[0]
+    )
+    full = limits[
+        (limits.scope == "complete") & (limits.right == "path") & (limits.budget == 1)
+    ].set_index("left")
+    fig, ax = canvas(112)
+    label(ax, 0.1, 108, "a", "One comparison on each of 73 complete rollups")
+    text(ax, 0.5, 101.5, "Priority", FADE, True, sz=8.0)
+    text(ax, 37, 101.5, "Mean coverage", FADE, True, sz=8.0)
+    for x, title in [(87, "Win"), (100, "Tie"), (113, "Loss")]:
+        text(ax, x, 101.5, title, FADE, True, "center", 8.0)
+    for i, (order, desc, color) in enumerate(
+        [
+            ("path", "Path", FADE),
+            ("availability", "Test available", BLUE),
+            ("aggregate", "Report heading", BLUE),
+            ("any", "Any shared flag", TEAL),
+            ("overlap", "Shared flag count", TEAL),
+        ]
+    ):
+        y = 96 - i * 5.3
+        row = full.loc[order] if i else None
+        val = base + (row.mean_low if i else 0)
+        text(ax, 0.5, y, desc, b=i == 4)
+        box(ax, 32, y - 1.05, 32, 2.1, PALE)
+        box(ax, 32, y - 1.05, 80 * val, 2.1, color)
+        text(ax, 77, y, f"{val:.1%}", color, True, "right")
+        wins, losses = (int(row.positive_min), int(row.negative_min)) if i else (0, 0)
+        for x, count in zip((87, 100, 113), (wins, 73 - wins - losses, losses), strict=True):
+            text(ax, x, y, str(count) if i else "–", align="center")
+    line(ax, 0.2, 70.2, 118, 70.2)
+    label(ax, 0.1, 65.7, "b", "Shared flag count versus path across all 177 rollups")
+    s = detail[(detail.left == "overlap") & (detail.right == "path") & (detail.budget == 1)]
+    shifts = s[s.same_set == 0].copy()
+    shifts["amount"] = 100 * shifts.low / shifts.d
+    known = shifts[shifts.high == shifts.low].sort_values("amount")
+    open_ = shifts[shifts.high != shifts.low].sort_values("event")
+    check(len(known) == 17 and len(open_) == 3, "earlier rank changes")
+    text(
+        ax,
+        0.5,
+        59.6,
+        "First choices differed in 20 rollups. Each column is one difference in points.",
+        FADE,
+        sz=8.05,
+    )
+    chart = fig.add_axes([0.097, 0.048, 0.888, 0.446])
+    chart.set(
+        xlim=(-0.75, 20.73),
+        ylim=(-110, 110),
+        yticks=[-100, -50, 0, 50, 100],
+        yticklabels=["−100", "−50", "0", "+50", "+100"],
+        xticks=[],
+    )
+    chart.spines["bottom"].set_visible(False)
+    chart.grid(axis="y", zorder=0)
+    chart.axhline(0, lw=0.85, color=FADE, zorder=2)
+    for i, r in enumerate(known.itertuples()):
+        col = RUST if r.amount < 0 else TEAL
+        if r.amount == 0:
+            chart.scatter(i, 0, s=20, marker="o", color=FADE, edgecolor=WHITE, lw=0.6, zorder=3)
+        else:
+            chart.bar(i, r.amount, width=0.68, color=col, zorder=3)
+    chart.axvline(17, ymin=0.04, ymax=0.96, color=GREY, lw=0.6, ls=":")
+    for i, r in enumerate(open_.itertuples(), 18):
+        a = 100 * r.low / r.d
+        b = 100 * r.high / r.d
+        chart.plot([i, i], [a, b], color=PURPLE, lw=1.6, zorder=4)
+        chart.plot([i, i], [a, b], "|", color=PURPLE, ms=1, zorder=4)
+        for h in [a, b]:
+            chart.plot([i - 0.26, i + 0.26], [h, h], color=PURPLE, lw=1.2, zorder=5)
+    focus = known.iloc[0]
+    check(focus.event == 165760 and focus.amount < 0, "first-probe exception")
+    chart.annotate(
+        "#165760",
+        xy=(0, focus.amount - 4),
+        xytext=(1.55, -41),
+        ha="left",
+        color=RUST,
+        fontsize=8.15,
+        arrowprops={"arrowstyle": "-", "lw": 0.7, "color": RUST},
+    )
+    chart.text(8.0, -41, "17 exact differences", ha="center", color=INK, fontsize=8.15)
+    chart.text(13.89, -86, "3 ranges", ha="center", color=PURPLE, fontsize=8.15)
+    chart.plot([15.5, 17.6], [-86, -86], lw=0.7, color=PURPLE)
+    save(fig, 7)
+
+
 def reversal():
     original = read("cells").query("event==165760").set_index("cell")
     undo = read("actions").query("label=='abi_revert'").set_index("cell")
@@ -501,7 +594,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 7)
+    save(fig, 8)
 
 
 def mechanisms():
@@ -574,11 +667,21 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 8)
+    save(fig, 9)
 
 
 def main():
-    functions = [design, selection, coverage, sensitivity, histories, budgets, reversal, mechanisms]
+    functions = [
+        design,
+        selection,
+        coverage,
+        sensitivity,
+        histories,
+        budgets,
+        review,
+        reversal,
+        mechanisms,
+    ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))
     p.add_argument("--output", type=Path)
