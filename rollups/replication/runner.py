@@ -225,7 +225,9 @@ def measure(lab, root, r, leaf, rep):
         if patch:
             call(["patch", "-R", "-p1", "--batch", "-i", "0-println.patch"], project, env)
         counts = [
-            int(line.split()[1]) for line in count.read_text().splitlines() if line.startswith("summary: ")
+            int(line.split()[1])
+            for line in count.read_text().splitlines()
+            if line.startswith("summary: ")
         ]
         match = re.search(r"I refs:\s+([\d,]+)", log.read_text())
         check(match and counts == [int(match[1].replace(",", ""))], "counter disagreement")
@@ -244,63 +246,113 @@ def measure(lab, root, r, leaf, rep):
         )
 
 
-def run_one(lab, output, r, role, position, inputs, record):
-    tag = r["event"] + "-" + role
+VERSION_CONTROLS = dict(
+    RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER="rustc-perf",
+    RUSTC_FORCE_RUSTC_VERSION="rustc-perf",
+)
+
+
+def pending(output, tag, sha, r, inputs, stabilize, expected):
     dest = output / (tag + ".json")
-    sha = r["sha_" + role]
     if dest.is_file():
         data = json.loads(dest.read_bytes())
         check(
             data["sha"] == sha
             and len(data["runs"]) == 3
-            and data["source"] == inputs[r["benchmark"]],
+            and data["source"] == inputs[r["benchmark"]]
+            and data["cell"] == int(r["cell"])
+            and data.get("controls", {}) == (VERSION_CONTROLS if stabilize else {})
+            and (expected is None or data["archives"] == expected),
             "cannot resume with a different configuration",
         )
-        return
+        return data["archives"]
+    return None
+
+
+def run_one(lab, output, r, role, position, inputs, record, controlled=None):
+    tag = r["event"] + "-" + role
+    sha = r["sha_" + role]
     expected = (
-        None if record else json.loads((HERE / "observations" / dest.name).read_bytes())["archives"]
+        None
+        if record
+        else json.loads((HERE / "observations" / (tag + ".json")).read_bytes())["archives"]
     )
+    tasks = []
+    for directory, stabilize in [(output, False), (controlled, True)]:
+        if directory is None:
+            continue
+        existing = pending(directory, tag, sha, r, inputs, stabilize, expected)
+        if existing is not None:
+            expected = existing
+        else:
+            tasks.append((directory / (tag + ".json"), stabilize))
+    if not tasks:
+        return
     print(stamp(), tag, "staging", sha, flush=True)
     with fresh(lab / "task") as root:
         archives = toolchain(root, sha, expected)
         env = env_for(lab, root)
-        if not record:
+        if expected is not None:
             check(archives == expected, "CI metadata changed")
         compiler = call([root / "sysroot/bin/rustc", "-vV"], root, env).stdout
         check("commit-hash: " + sha in compiler and TARGET in compiler, "CI identity")
         cargo = call([lab / "cargo-bin/bin/cargo", "--version"], root, env).stdout.strip()
         cg = call([lab / "vg/usr/bin/valgrind", "--version"], root, env).stdout.strip()
-        args, leaf = capture(lab, root, r, env)
-        check(digest(lab / "benchmarks" / r["benchmark"]) == inputs[r["benchmark"]], "source changed")
-        # Keep compiler arguments for review. Do not release process environments.
-        rec = dict(
-            event=int(r["event"]),
-            role=role,
-            position=position,
-            sha=sha,
-            archives=archives,
-            compiler=compiler,
-            input=r["benchmark"],
-            source=inputs[r["benchmark"]],
-            cell=int(r["cell"]),
-            cargo=cargo,
-            valgrind=cg,
-            cargo_args=args,
-            tool=leaf["tool"],
-            argv=[v.replace(str(lab), "$LAB") for v in leaf["args"]],
-            cpu=sorted(os.sched_getaffinity(0)),
-            runs=[],
-        )
-        for i in [1, 2, 3]:
-            x = measure(lab, root, r, leaf, i)
-            rec["runs"].append(x)
-            print(stamp(), tag, i, x["instructions"], flush=True)
-        tmp = dest.with_suffix(".part")
-        tmp.write_text(json.dumps(rec, sort_keys=True, indent=2) + "\n")
-        tmp.replace(dest)
+        for dest, stabilize in tasks:
+            # Keep sysroot bytes and paths fixed. No target directory, Cargo
+            # output, incrementals or dependency builds cross the boundary.
+            env = env_for(lab, root)
+            if stabilize:
+                env.update(VERSION_CONTROLS)
+            args, leaf = capture(lab, root, r, env)
+            check(
+                digest(lab / "benchmarks" / r["benchmark"]) == inputs[r["benchmark"]],
+                "source changed",
+            )
+            # Keep compiler arguments for review. Do not release process environments.
+            rec = dict(
+                event=int(r["event"]),
+                role=role,
+                position=position,
+                sha=sha,
+                archives=archives,
+                compiler=compiler,
+                input=r["benchmark"],
+                source=inputs[r["benchmark"]],
+                cell=int(r["cell"]),
+                cargo=cargo,
+                valgrind=cg,
+                cargo_args=args,
+                tool=leaf["tool"],
+                argv=[v.replace(str(lab), "$LAB") for v in leaf["args"]],
+                cpu=sorted(os.sched_getaffinity(0)),
+                runs=[],
+            )
+            if stabilize:
+                rec["controls"] = VERSION_CONTROLS
+            for i in [1, 2, 3]:
+                x = measure(lab, root, r, leaf, i)
+                rec["runs"].append(x)
+                print(
+                    stamp(),
+                    tag,
+                    "controlled" if stabilize else "original",
+                    i,
+                    x["instructions"],
+                    flush=True,
+                )
+            tmp = dest.with_suffix(".part")
+            tmp.write_text(json.dumps(rec, sort_keys=True, indent=2) + "\n")
+            tmp.replace(dest)
+            with TemporaryDirectory(dir=root) as expired:
+                for entry in ("project", "leaf.json"):
+                    (root / entry).rename(Path(expired) / entry)
 
 
-def main(lab, output, events, record, strict):
+def main(lab, output, events, record, strict, controlled=None):
+    if controlled:
+        check(controlled != output, "use distinct output directories")
+        controlled.mkdir(parents=True, exist_ok=True)
     hashes = setup(lab)
     lock = HERE / "inputs.json"
     if record and not lock.exists():
@@ -316,7 +368,7 @@ def main(lab, output, events, record, strict):
         random.Random(f"{SEED}-{r['event']}").shuffle(order)
         for pos, role in enumerate(order, 1):
             try:
-                run_one(lab, output, r, role, pos, hashes, record)
+                run_one(lab, output, r, role, pos, hashes, record, controlled)
             except Exception as exc:
                 failed.append((r["event"], role))
                 print("failure", r["event"], role, type(exc).__name__, str(exc)[:2500], flush=True)
@@ -331,7 +383,19 @@ if __name__ == "__main__":
     p.add_argument("lab", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--only", nargs="+")
+    p.add_argument(
+        "--controlled",
+        type=Path,
+        help="additional output directory for repetitions with both version controls",
+    )
     p.add_argument("--record", action="store_true")
     p.add_argument("--strict", action="store_true")
     args = p.parse_args()
-    main(args.lab.resolve(), args.output.resolve(), args.only, args.record, args.strict)
+    main(
+        args.lab.resolve(),
+        args.output.resolve(),
+        args.only,
+        args.record,
+        args.strict,
+        args.controlled and args.controlled.resolve(),
+    )
