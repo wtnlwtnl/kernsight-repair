@@ -61,3 +61,17 @@ place. Otherwise test that proposed withdrawal even if the predicted
 minimum is empty. Report whether it passes, including a check over the
 observed ranges. No functional acceptance follows. These comparisons
 require no new compilation and the three cases are the only units.
+
+## Availability after scoring
+
+The initial calculation found common measurements on just 14,100 of
+52,478 whole-build configurations. Before interpreting that comparison,
+check which member benchmarks were requested. We read the triage code
+and examples for #165760, #162046 and #165244. The bot publishes a list
+of benchmark names. Collect the list only for a member linked to a
+specific rollup summary in [the existing audit](../context/DISPLAY.md).
+Count keys by whether every member had a known list and whether all,
+some or none of those lists contain the benchmark. A result from an
+individual PR instead of the rollup thread may have no corresponding
+list. Treat its scope as unknown. Check the later period separately.
+No claim that a request identifies exactly which jobs ran.

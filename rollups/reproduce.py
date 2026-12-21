@@ -40,6 +40,7 @@ ARCHIVE_SCRIPTS = (
     "thinning",
     "concordance",
     "opposition",
+    "binary_batch",
     "projections",
     "remainders",
     "notice_sample",

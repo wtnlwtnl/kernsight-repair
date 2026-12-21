@@ -8,6 +8,7 @@ import random
 from fractions import Fraction
 from pathlib import Path
 
+from binary_batch import subsets as binary_audit
 from decisions import DROPS, LETTERS, Menu, cost, decisions, error_summary
 from envelope import analyze as envelope_audit
 from prefix_search import analyze as prefix_audit
@@ -240,6 +241,7 @@ def analyze(menu, repeat, builds, readings):
             sensitivity(menu, ALERTS, conditions, names, transferred=CAPS, rebuild=repeat)
         ),
         variability=list(placebos(readings)),
+        **binary_audit(menu, ALERTS, CAPS),
         **envelope_audit(menu, ALERTS, CAPS),
         **prefix_audit(menu, ALERTS, CAPS, readings),
     )
