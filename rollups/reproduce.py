@@ -162,6 +162,10 @@ def regenerate(root, full, archive_only, figures):
     if digest(root / "explorer.html") != digest(BASE / "explorer.html"):
         raise ValueError("portable explorer differs from regenerated version")
     print("Portable explorer verified", flush=True)
+    call("src/attention.py")
+    if digest(root / "attention.html") != digest(BASE / "attention.html"):
+        raise ValueError("summary stopping demonstration differs from regenerated version")
+    print("Summary stopping demonstration verified", flush=True)
     for table in ("cases", "comparators"):
         call(f"replication/select_{table}.py")
         path = f"replication/{table}.csv"

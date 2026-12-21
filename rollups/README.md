@@ -12,6 +12,12 @@ Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比�
 
 [下载离线交互页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/explorer.html)，另存为 `explorer.html` 后用浏览器打开。无需安装依赖。以默认显示的 #165760 为例，先按源码路径排查，首次匹配得到 35 项。点击「查完当前组」，检查 13 个成员后能匹配 135 项。上方的 81 是检查完所有成员后才知道的最佳单项。选「指令与周期同时告警」，还可以看到分母和结论如何变化。每项都可以回查到成员和配置，也可导出计数。使用「平台指令告警」时，选「按合并前重叠告警数」，可对照只查一次时两种顺序的结果。「下一个首选改变的案例」会依次展示两种顺序的第一项不同的 14 次完整合并。
 
+## 什么时候可以停止
+
+[下载明细回放页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/attention.html)，另存为 `attention.html`。这里假定机器人已经回复。选择 #165760，按「打开下一条」逐步查看，或按「运行到停止」。读 5 条可以找全 135 项匹配，同时排除其他行有新匹配的可能。选择「揭示未读明细」才能看到事后答案。
+
+试试选择「#165458 · 两类清零」。这是假定一条摘要过时的实验。照原方式停止会漏 76 项。把停止条件改成「允许任一行计数偏低」，可以找回全部匹配，代价是必须看完 24 条。两个窗口的全部 79 次完整合并均可回放。
+
 ## 改动代码之后
 
 [下载修复对照页](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/interventions.html)，另存为 `interventions.html` 后离线使用。数据来自 Rust #165760 的 [30 次源码构建](factorial/README.md)。其中 24 个可选组合、真正的父版本、四次单独加回与一次整批重建，对应 29 个不同源码状态。

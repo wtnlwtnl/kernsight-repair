@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>何时能停止排查？ · Rust</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--ink:#10273a;--paper:#f5f7f7;--paper2:#e7eded;--mid:#455b69;--edge:#c9d5d7;--sea:#006960;--warn:#a33911;--pale:#e7f5f0;--blue:#205982;--gray:#8096a1}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+  button,select,input{font:inherit;color:inherit}
+  button,select{border:1px solid var(--edge);background:white;padding:.48rem .8rem;border-radius:6px;cursor:pointer;min-height:42px;max-width:100%}
+  button{font-weight:620}
+  button.primary{background:var(--sea);color:white;border-color:var(--sea)}
+  button:enabled:hover,select:hover{box-shadow:0 0 0 2px var(--gray)}
+  button:disabled{opacity:.48;cursor:default}
+  :focus-visible{outline:3px solid #ce7228;outline-offset:3px}
+  button.flat{border:none;background:none;padding:.24rem;color:var(--blue)}
+  a{color:var(--blue);text-underline-offset:3px}
+  header,main,footer{max-width:1150px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;border-bottom:1px solid var(--edge);padding-bottom:.55rem}
+  .brand{font-weight:750;font-size:.82rem;letter-spacing:.09em;color:var(--sea)}
+  h1{font-size:clamp(1.85rem,4vw,2.5rem);margin:1.35rem 0 .25rem;line-height:1.25;letter-spacing:-.03em}
+  h2{font-size:1.25rem;margin:0 0 .45rem}
+  p{margin:.28em 0 .8em}
+  .note,small,footer{font-size:.89rem;color:var(--mid)}
+  .lead{max-width:78ch;color:var(--mid)}
+  .filters,.wrap,.stats,.columns,.actions,.line{display:flex;flex-wrap:wrap;gap:.6rem}
+  .filters{gap:1rem;margin-top:1.1rem;margin-bottom:1.3rem;align-items:end}
+  .filters label{display:grid;gap:.33rem;min-width:0}
+  .filters label>span{font-size:.84rem;font-weight:bold;color:var(--mid)}
+  .wrap{align-items:center;gap:1em}
+  .columns{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start}
+  .surface{border:1px solid var(--edge);background:white;border-radius:11px;padding:1.3rem;margin-bottom:1rem;min-width:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:.9rem}
+  .stat{display:grid;align-content:start;font-size:.9rem;color:var(--mid)}
+  .stat strong{font-size:clamp(1.6rem,3vw,2.05rem);line-height:1.35;color:var(--ink)}
+  strong b{font-weight:500;font-size:65%;color:var(--mid)}
+  .stat:first-child strong{color:var(--sea)}
+  .track{height:15px;display:flex;border-radius:4px;overflow:hidden;background:var(--paper2)}
+  .track div{background:var(--sea)}
+  .track div+div{background:var(--blue)}
+  .line{gap:.4rem 1rem;align-items:center;margin:.45em 0 1.05em}
+  .line span::before{content:"";display:inline-block;background:var(--sea);width:.72rem;height:.72rem;border-radius:2px;margin-right:.33rem}
+  .line span+span::before{background:var(--blue)}
+  .message{background:var(--pale);border-left:4px solid var(--sea);padding:.83rem 1rem;margin:.8rem 0}
+  .message strong{color:var(--sea);display:block;font-size:1.08rem}
+  .message p{font-size:.93rem;margin:.25rem 0 0}
+  .alert{background:#fff2e8;border-color:var(--warn)}
+  .alert strong,.bad{color:var(--warn)}
+  .good{color:var(--sea)}
+  .actions{margin:.9rem 0 0;align-items:center}
+  .actions button{font-size:.91rem}
+  table{width:100%;font-size:.92rem;border-collapse:collapse;text-align:right}
+  th,td{padding:.56em .38em;border-bottom:1px solid var(--paper2)}
+  th{font-weight:600;font-size:.85rem;color:var(--mid)}
+  th:first-child,td:first-child{text-align:left}
+  th:last-child,td:last-child{padding-right:.5em}
+  .pick{background:var(--pale);font-weight:670}
+  .pick a{color:var(--sea)}
+  tr.dim td:not(:first-child){color:#5b6d78}
+  tbody tr:last-child td{border-bottom:0}
+  .list{max-height:535px;overflow:auto}
+  .list th{position:sticky;top:0;background:white}
+  details summary{cursor:pointer;color:var(--blue);font-weight:630;line-height:1.65}
+  details[open] summary{margin-bottom:.75rem}
+  .left,.right{min-width:0}
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);text-align:left;gap:.65em;margin:.8rem 0}
+  .caps div{border-top:1px solid var(--edge);padding-top:.4rem}
+  .caps b{display:block;font-size:1.55rem}
+  pre{font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.55;margin:.6rem 0 0}
+  #headerHint,#auditHint{margin-top:.88em}
+  #sequence{color:var(--mid);padding-top:.6rem;font-size:.91rem;overflow-wrap:anywhere}
+  #audit button{width:100%;margin-block:.6em;background:var(--ink);color:white}
+  #audit:empty{display:none}
+  footer{padding-bottom:2.5rem}
+  [hidden]{display:none!important}
+  @media(max-width:880px){.columns{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:1fr 1fr}.list{max-height:370px}}
+  @media(max-width:570px){body{font-size:15px}header,main,footer{padding-inline:13px}.brand{font-size:.7rem}.filters{grid-template-columns:1fr;gap:.64rem}.surface{padding:1rem .86rem}.stat{font-size:.8rem}html[lang="en"] .stat span{min-height:2.85em}.actions{gap:.48rem}.actions button{padding-inline:.64rem}th,td{font-size:.82rem;padding-inline:.22em}.line{font-size:.82rem}.caps{font-size:.83rem}.pill{display:none}.columns{gap:0}#lang{font-size:.85rem}}
+</style>
+<header>
+ <div class="brand">KERNSIGHT <span class="pill">/</span> RUST &nbsp;·&nbsp; <span data-en="INSPECTION REPLAY">明细回放</span></div>
+ <button class="flat" id="lang">English</button>
+</header>
+<main>
+  <h1 data-en="When can we stop reading?">何时能停止排查？</h1>
+  <p class="lead" data-en="The Rust bot has published its summaries. Each count includes increases outside the rollup’s alerts. Open details to find which alerts match. Stop when no unread row could add another match.">Rust 机器人已经给出汇总数字，其中还包括本次合并没有告警的配置。打开明细才知道哪些配置匹配。直到未读行都不可能增加匹配时，才能停止。</p>
+  <div class="filters">
+    <label><span data-en="Rollup · 73 original + 6 later">合并批次 · 主样本 73 次 + 后一周 6 次</span><select id="which"></select></label>
+    <label><span data-en="Assumption for stopping">停止时采用的假设</span>
+      <select id="belief">
+        <option value="trusted" data-en="Counts are upper bounds">计数可作上界</option>
+        <option value="cautious" data-en="One row could underreport">允许任一行计数偏低</option>
+      </select>
+    </label>
+    <label><span data-en="Simulate one reporting fault">模拟一处少报</span><select id="fault"></select></label>
+    <a id="source" rel="noreferrer" target="_blank" data-en="Rust discussion ↗">Rust 讨论 ↗</a>
+  </div>
+  <div class="columns">
+    <div class="left">
+      <div class="surface">
+        <div class="stats">
+          <div class="stat"><span data-en="Matched alerts">已匹配告警</span><strong id="covered"></strong></div>
+          <div class="stat"><span data-en="Unmatched so far">暂未匹配</span><strong id="remaining"></strong></div>
+          <div class="stat"><span data-en="Opened details">已读明细</span><strong id="opened"></strong></div>
+        </div>
+        <div class="track" aria-hidden="true"><div id="bar0"></div><div id="bar1"></div></div>
+        <div id="legend" class="line note"></div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button id="step" class="primary" data-en="Open next">打开下一条</button>
+          <button id="finish" data-en="Run to stop">运行到停止</button>
+          <button id="back" data-en="Undo">退一步</button>
+          <button id="clear" class="flat" data-en="Reset">重置</button>
+        </div>
+      </div>
+      <div id="audit" class="surface"></div>
+      <div class="surface">
+        <h2 data-en="What each inspection adds">每一步查到了什么</h2>
+        <div id="log"></div>
+        <div id="sequence"></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="surface">
+        <h2 data-en="Published counts">机器人给出的计数</h2>
+        <p class="note" data-en="Rows with the greatest possible contribution come first. Follow a PR link to check its original summary. A missing count (?) leaves the entire category possible.">优先选择可能增加最多匹配的行。点击 PR 可查看原汇总。计数缺失（?）时，整组都可能匹配。</p>
+        <div class="list" id="summaries"></div>
+        <p id="headerHint" class="note"></p>
+      </div>
+      <details class="surface">
+        <summary data-en="What the calculations assume">计算依据与局限</summary>
+        <p data-en="The target is a set of x86-64 compilation configurations flagged for higher instruction counts. A PR matches if adding only that PR to the same parent also raises the flag on the same configuration. Several PRs may match one alert.">目标是本批合并引起 x86-64 编译指令数上升且通过平台筛选的配置。只将一个 PR 加到同一个父版本，如果相同配置也有这种告警，就记作匹配。多个 PR 可以匹配同一项。</p>
+        <p data-en="For each category, take the smaller of its displayed count and its unmatched alerts. Add the two values. Ties use source path, change size and roster position. Unopened rows with zero potential cannot change the answer if counts are sound.">每类取“该行分类计数”和“该类剩余告警数”中较小者，再把两类相加。并列时依次按源码路径、改动量和原顺序决定。若计数可靠，潜在新增为零的未读行不会改变结论。</p>
+        <p data-en="If a count might be stale, we still use the scores to choose an order but continue until every alert has a match or we open all rows. A detected inconsistency triggers a full scan. Entries simulate historical data. No live requests are made unless you follow a link.">如果可能有少报，仍用分值排序，但要读到覆盖全部告警或读完全部明细。一旦在已读行发现矛盾就改为全部检查。这里只回放历史数据，除非点开链接，不会访问网络。</p>
+        <p id="pair" class="note"></p>
+      </details>
+    </div>
+  </div>
+</main>
+<footer data-en="One unit means inspecting one detailed comparison after scanning the summaries. The counters measure coverage and reading volume. They do not measure developer time, CI savings or causal effects.">一次阅读指扫完全部摘要后查看一项详细比较。这里能衡量的是覆盖和阅读量，不能据此推断实际用时、节省的编译资源或根因个数。</footer>
+<script>
+"use strict";
+const panels=__DATA__;
+const el=id=>document.getElementById(id);
+let english=new URLSearchParams(location.search).get("lang")==="en";
+const t=(zh,en)=>english?en:zh;
+const ch=[...document.querySelectorAll("[data-en]")].map(node=>[node,node.textContent]);
+const github=(pr,com)=>"https://github.com/rust-lang/rust/pull/"+pr+(com?"#issuecomment-"+com:"");
+const link=(label,href)=>`<a target="_blank" rel="noreferrer" href="${href}">${label}</a>`;
+const table=(head,data)=>`<table><thead><tr>${head.map(x=>"<th scope='col'>"+x+"</th>").join("")}</tr></thead><tbody>${data.join("")}</tbody></table>`;
+const row=(values,cl="")=>`<tr class="${cl}">${values.map(x=>"<td>"+x+"</td>").join("")}</tr>`;
+const category=i=>i===0?t("主类","Primary"):t("次类","Secondary");
+const split=(keys,set)=>[0,1].map(g=>keys.filter(([k,i])=>i===g&&(!set||set.has(k))).length);
+const sum=pair=>pair[0]+pair[1];
+const pairText=(a,b)=>`${a} <b>/ ${b}</b>`;
+const opt=(key,label)=>new Option(label,key);
+function summaries(panel,fault){
+  const [num,which]=fault.split("/");
+  return panel.rows.map((r,index)=>{
+    if(+num!==r.pr)return {...r,index};
+    const counts=r.counts.map((v,j)=>which==="zero"?0:v-Number(j===+which));
+    return {...r,counts,index,tampered:true};
+  });
+}
+// This choice only sees two summary counts, path ranks and the residual demand.
+function rank(rows,need,opened){
+  return rows.filter(r=>!opened.has(r.pr)).map(r=>{
+    const parts=need.map((k,index)=>Math.min(k,r.counts?r.counts[index]:k));
+    return {...r,parts,score:sum(parts)};
+  }).sort((a,b)=>b.score-a.score||a.index-b.index);
+}
+function simulate(panel,fault,cautious,budget){
+  const rows=summaries(panel,fault);
+  const left=new Set(panel.keys.map(k=>k[0])),seen=new Set(),steps=[],owner=new Map();
+  let alarm=false;
+  for(;;){
+    const need=split(panel.keys,left),ordered=rank(rows,need,seen),top=ordered[0];
+    const next=top&&(alarm||left.size>0&&(cautious||top.score>0))?top:null;
+    if(!next||steps.length>=budget)return {rows,need,ordered,next,steps,alarm,left,seen,owner};
+    // First access to this member's detail, only after selection.
+    const hits=panel.answers.hits[next.pr];
+    const actual=split(panel.keys,new Set(hits));
+    const inconsistent=!!next.counts&&actual.some((k,j)=>k>next.counts[j]);
+    if(inconsistent)alarm=true;
+    const added=hits.filter(k=>left.delete(k));
+    for(const k of added)owner.set(k,next.pr);
+    seen.add(next.pr);
+    steps.push({...next,added,hits,inconsistent,residual:left.size,need});
+  }
+}
+let panel=panels.find(p=>p.pr===Number(location.hash.slice(1)))||panels.find(p=>p.pr===165760);
+let budget=0,audited=false;
+function populate(selected){
+  for(const [n,zh] of ch)n.textContent=t(zh,n.dataset.en);
+  document.documentElement.lang=t("zh-Hans","en");
+  document.title=document.querySelector("h1").textContent+" · Rust";
+  el("lang").textContent=t("English","中文");
+  el("which").replaceChildren();
+  for(const w of ["main","later"]){
+    const group=document.createElement("optgroup");
+    group.label=w==="main"?t("主样本","Original"):t("后一周","Later week");
+    for(const p of panels.filter(e=>e.window===w))
+      group.append(opt(p.pr,`#${p.pr}  ·  ${p.date}  ·  ${p.keys.length} ${t("项","flags")}`));
+    el("which").append(group);
+  }
+  el("which").value=panel.pr;
+  el("fault").replaceChildren(opt("none",t("保留原始计数","Original counts")));
+  for(const r of panel.rows){
+    if(!r.counts||!sum(r.counts))continue;
+    el("fault").append(opt(r.pr+"/zero",`#${r.pr}  ·  ${t("两类清零","Both zero")}`));
+    r.counts.forEach((n,j)=>{
+      if(n)el("fault").append(opt(r.pr+"/"+j,`#${r.pr}  ·  ${category(j)} − 1`));
+    });
+  }
+  el("fault").value=selected;
+  el("fault").disabled=el("fault").options.length===1;
+  el("source").href=github(panel.pr);
+  el("pair").innerHTML=t("共同父版本","Shared parent")+" "+link(panel.base.slice(0,10),"https://github.com/rust-lang/rust/commit/"+panel.base)+" · "+t("合并后","Merged")+" "+link(panel.version.slice(0,10),"https://github.com/rust-lang/rust/commit/"+panel.version);
+}
+function info(heading,description,warn=false){
+  el("message").classList.toggle("alert",warn);
+  el("message").innerHTML=`<strong>${heading}</strong><p>${description}</p>`;
+}
+function explain(s,fault,cautious){
+  const r=s.next,bad=fault!=="none";
+  if(s.alarm)return info(t("读到与汇总冲突的结果","A detail contradicts its summary"),r?t("至少一类匹配数大于计数。为避免遗漏，继续读完所有明细。","More matches than reported in at least one category. Inspect every remaining row."):t("全部读完。这样可以直接检查所有可见匹配。","Every row is open. The observed matches are complete."),true);
+  if(!r){
+    if(!s.left.size)return info(t("可以停止，全部告警都已匹配","Stop · every alert has a match"),t("没有剩余配置可供其他成员补充。","No configuration remains for another member to add."));
+    if(!s.ordered.length)return info(t("全部明细已经读完","All details are open"),t("剩余的告警在每个成员上都没有匹配。","Every remaining alert has no match on any member."));
+    return info(t("按当前汇总可以停止","The displayed bounds allow stopping"),t("未读行的潜在新增均为零。只有计数确实不小于匹配数，这个保证才成立。","No unread row could add a match under the stated bounds. This relies on sound counts.")+(bad?t(" 已模拟少报，请核对实际结果。"," A count was altered. Check the result below."):""),bad);
+  }
+  if(!r.score&&cautious)
+    return info(t("继续核对零分行","Check even zero-score rows"),t("允许一处少报时，任何未读行都可能补充剩余告警。","If one summary could be stale, any unread row might add a match."),true);
+  const b=r.counts?r.counts.map((n,j)=>`min(${n}, ${s.need[j]})`).join(" + "):t("未知计数，保留全部剩余项","Missing counts, allow all remaining alerts");
+  info(t(`下一条 #${r.pr}，按汇总最多新增 ${r.score} 项`,`Next · #${r.pr}, up to ${r.score} more by the counts`),
+    b+` = ${r.score}. `+t("实际新增多少，打开才知道。","Open the detail to find out.")+(bad?t(" 目前在模拟少报。"," A count has been altered."):""),bad);
+}
+function details(keys,label){
+  if(!keys.length)return "";
+  return `<details><summary>${label} (${keys.length})</summary><pre>${panel.keys.filter(k=>keys.includes(k[0])).map(([k,j,...dims])=>[k,category(j),...dims].join(" · ").replaceAll("&","&amp;").replaceAll("<","&lt;")).join("\n")}</pre></details>`;
+}
+function audit(s,fault){
+  if(s.next){el("audit").innerHTML="";return;}
+  if(!audited){
+    el("audit").innerHTML=`<h2>${t("与完整记录对照","Compare with the full record")}</h2><button id="reveal">${t("揭示未读明细，核对遗漏","Reveal all rows and check for misses")}</button>`;
+    el("reveal").onclick=()=>{audited=true;render()};
+    return;
+  }
+  const a=panel.answers,found=new Set(Object.values(a.hits).flat());
+  const lost=[...s.left].filter(k=>found.has(k)),none=[...s.left].filter(k=>!found.has(k));
+  el("audit").innerHTML=`<h2 class="${lost.length?"bad":"good"}">${lost.length?t(`实际漏掉 ${lost.length} 项匹配`,`Missed ${lost.length} attainable alerts`):t("查全了所有可匹配的告警","All attainable matches found")}</h2>
+     <p>${t(`全部明细可以匹配 ${found.size} 项，任何单项都匹配不到的还有 ${none.length} 项。`,`All details together match ${found.size} alerts. Another ${none.length} have no individual match.`)}</p>
+     ${details(lost,t("本次漏掉的配置","Missed configurations"))}
+     ${details(none,t("没有单项匹配的配置","Configurations with no match"))}
+     <p class="note" id="auditHint">${t("以下下限均根据未改动的完整记录事后计算。","Hindsight minima for the original, unmodified record.")}</p>
+     <div class="caps"><div><b>${a.shown}</b>${t("只展示匹配","Show matches")}</div><div><b>${a.minimum}</b>${t("按上界证明完整","Certify with bounds")}</div><div><b>${a.one_untrusted}</b>${t("允许一行少报","Allow one stale row")}</div></div>`;
+}
+function render(){
+  const fault=el("fault").value, cautious=el("belief").value==="cautious";
+  const s=simulate(panel,fault,cautious,budget);
+  budget=s.steps.length;
+  const total=split(panel.keys),d=panel.keys.length;
+  el("covered").innerHTML=pairText(d-s.left.size,d);
+  el("remaining").textContent=s.left.size;
+  el("opened").innerHTML=pairText(budget,panel.rows.length);
+  for(const j of [0,1])el("bar"+j).style.width=(total[j]-s.need[j])*100/d+"%";
+  el("legend").innerHTML=total.map((n,j)=>`<span>${category(j)}  ${n-s.need[j]}/${n}</span>`).join("");
+  el("back").disabled=el("clear").disabled=budget===0&&!audited;
+  el("step").disabled=el("finish").disabled=!s.next;
+  explain(s,fault,cautious);
+  audit(s,fault);
+  el("log").innerHTML=!budget?`<p class="note">${t("尚未阅读任何明细。每次只看一行，同一配置再次出现时不重复计入。","No details open yet. Repeated matches count only once.")}</p>`:
+    table([t("成员","PR"),t("可能新增","Bound"),t("匹配","Hits"),t("实际新增","New"),t("剩余","Left")],
+      s.steps.map(r=>row(["#"+r.pr+(r.inconsistent?" !":""),r.score,r.hits.length,"<b>"+r.added.length+"</b>",r.residual],r.inconsistent?"bad":"")));
+  el("sequence").innerHTML=s.steps.map(r=>details(r.added,"#"+r.pr+" · "+t("新增配置","New keys"))).join("");
+  const pending=s.ordered.map(r=>({...r,current:s.next&&s.next.pr===r.pr})),opened=s.steps.slice().reverse();
+  el("summaries").innerHTML=table([t("成员","PR"),category(0),category(1),t("潜在新增","Possible")],
+    [...pending,...opened].map(r=>row([
+      link("#"+r.pr,github(r.source,r.comment))+(r.tampered?" *":""),
+      ...(r.counts||["?","?"]),
+      s.seen.has(r.pr)?t("已读","Read"):r.score
+    ],r.current?"pick":s.seen.has(r.pr)?"dim":r.tampered?"bad":"")));
+  el("summaries").scrollTop=0;
+  const z=pending.filter(r=>r.score===0).length;
+  el("headerHint").textContent=t(`${pending.length} 行未读，其中 ${z} 行按汇总已不可能增加匹配。`,`${pending.length} unread rows. ${z} have zero potential by the summaries.`)+(fault==="none"?"":t(" * 标出被改动的计数。"," * marks the altered row."));
+}
+el("which").onchange=()=>{
+  panel=panels.find(p=>p.pr===+el("which").value);
+  budget=0;audited=false;populate("none");render();
+};
+el("lang").onclick=()=>{english=!english;populate(el("fault").value);render()};
+el("belief").onchange=el("fault").onchange=()=>{budget=0;audited=false;render()};
+el("step").onclick=()=>{budget++;audited=false;render()};
+el("finish").onclick=()=>{budget=panel.rows.length;audited=false;render()};
+el("back").onclick=()=>{budget=Math.max(0,budget-1);audited=false;render()};
+el("clear").onclick=()=>{budget=0;audited=false;render()};
+populate("none");
+render();
+</script>
+</html>

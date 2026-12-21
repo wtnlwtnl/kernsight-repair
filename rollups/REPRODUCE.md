@@ -111,6 +111,28 @@ the output tables, then exercises the
 language switch, filters and CSV export on desktop and mobile layouts.
 This separate UI check was run with Playwright 1.62.0 and Chromium 156.
 
+## Which details to open after seeing the summaries
+
+Save [the standalone replay](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/attention.html)
+as `attention.html`. The page uses the 73 original and six later
+complete panels. Select English and run to the stopping decision.
+The button to check for missed evidence appears only after stopping.
+The data are embedded locally. The score reads only counts, previously
+observed matches and path priorities. The simulation can decrement a
+single positive count or replace both counts with zero, exactly as in
+the [stress tests](context/STOP.md). A separate cautious rule stops
+only with all alerts matched or all rows opened. An observed contradiction
+triggers a full scan. Use `?lang=en#167793` after the filename to start
+with another PR in English.
+
+The standard replay checks the digest after running `python -S src/attention.py`.
+The optional `python src/check_attention.py` compares every trace and all
+539 constructed faults with the Python results. For each prefix it makes
+unopened answers inaccessible and checks that the next choice is unchanged.
+It also tests the mobile and desktop controls in a disconnected Chromium
+instance. This is a demonstration on a local copy of all results.
+It does not issue requests to the upstream bot.
+
 ## Figures and manuscript
 
 Install the Liberation Sans font for the vector figures. Run
