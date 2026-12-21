@@ -33,3 +33,18 @@ describes the fields. Its [handler](https://github.com/rust-lang/rustc-perf/blob
 selects a profile for the requested key. These endpoints can change.
 Retrieval should be serial and infrequent. Use the frozen records for
 replication.
+## Amendment after just the parent debug pilot
+
+At 16:18 UTC the parent debug profile (retrieved at 16:18:17 UTC)
+listed no raw query. Inspection of names in that profile showed 19
+misses and 26 hits for `fn_abi_of_instance_no_deduced_attrs`. Both
+queries were already counted in [the local study](../results/abi_queries.csv).
+The [compiler source](https://github.com/rust-lang/rust/blob/6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b/compiler/rustc_middle/src/ty/mod.rs#L2374-L2385)
+selects raw for optimized non-incremental compilations and otherwise
+uses the second query directly. The
+[raw implementation](https://github.com/rust-lang/rust/blob/6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b/compiler/rustc_ty_utils/src/abi.rs#L298-L309)
+also calls the second query. Before fetching any other build, add
+the second count for all combinations. Focus on raw for opt and the
+second count for debug. Show each separately, never add them. If both
+queries are unlisted throughout check, this is consistent with a lack of
+ABI work there but provides no numerical zero comparison.
