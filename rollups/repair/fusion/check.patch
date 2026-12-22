@@ -1,0 +1,193 @@
+--- a/compiler/rustc_codegen_ssa/src/back/linker.rs
++++ b/compiler/rustc_codegen_ssa/src/back/linker.rs
+@@ -1671,6 +1671,8 @@
+     tcx: TyCtxt<'_>,
+     crate_type: CrateType,
+ ) -> (Vec<SymbolExport>, Vec<(String, SymbolExportKind)>) {
++    let mut visits = 0;
++    let mut shared = 0;
+     let overrides = tcx.sess.target.override_export_symbols.as_ref();
+     let regular_exports = overrides.is_none() && crate_type != CrateType::ProcMacro;
+     let collect_links = needs_linked_symbols(tcx, crate_type);
+@@ -1698,12 +1700,14 @@
+     let export_threshold = symbol_export::crates_export_threshold(&[crate_type]);
+     if regular_exports || collect_links {
+         for_each_exported_symbols_include_dep(tcx, crate_type, |symbol, info, cnum| {
++            visits += 1;
+             // Do not export mangled symbols from cdylibs or export compiler-builtins from dylibs.
+             let visible = info.level.is_below_threshold(export_threshold)
+                 && !tcx.is_compiler_builtins(cnum);
+             if regular_exports && visible {
+                 let entry = symbol_export_from_exported_symbol(tcx, symbol, info.kind, cnum);
+                 if collect_links {
++                    shared += 1;
+                     let name = entry.link_name.as_ref().unwrap_or(&entry.name);
+                     links.push((name.clone(), info.kind));
+                 }
+@@ -1746,6 +1750,29 @@
+         ));
+     }
+
++    if let Some(log) = env::var_os("KS_COMPARE_SYMBOLS") {
++        let mut old_exports = 0;
++        let mut old_links = 0;
++        let exports = reference_exports(tcx, crate_type, &mut old_exports);
++        let keep = reference_links(tcx, crate_type, &mut old_links);
++        assert_eq!(symbols.len(), exports.len());
++        for (new, old) in symbols.iter().zip(&exports) {
++            assert_eq!(new.name, old.name);
++            assert_eq!(new.kind, old.kind);
++            assert_eq!(new.link_name, old.link_name);
++        }
++        assert_eq!(links, keep);
++        let mut f = fs::OpenOptions::new().create(true).append(true).open(log).unwrap();
++        writeln!(
++            f,
++            "{crate_type:?} {:?} {old_exports} {old_links} {visits} {shared} {} {} {}",
++            tcx.sess.lto(),
++            exports.len(),
++            keep.len(),
++            exports.iter().filter(|s| s.link_name.is_some()).count(),
++        )
++        .unwrap();
++    }
+     (symbols, links)
+ }
+
+@@ -1791,6 +1818,136 @@
+     true
+ }
+
++fn reference_exports(
++    tcx: TyCtxt<'_>,
++    crate_type: CrateType,
++    visits: &mut usize,
++) -> Vec<SymbolExport> {
++    if let Some(ref exports) = tcx.sess.target.override_export_symbols {
++        return exports
++            .iter()
++            .map(|name| {
++                symbol_export_from_raw_name(
++                    tcx,
++                    name.to_string(),
++                    // FIXME use the correct export kind for this symbol. override_export_symbols
++                    // can't directly specify the SymbolExportKind as it is defined in rustc_middle
++                    // which rustc_target can't depend on.
++                    SymbolExportKind::Text,
++                )
++            })
++            .collect();
++    }
++
++    let mut symbols = if let CrateType::ProcMacro = crate_type {
++        exported_symbols_for_proc_macro_crate(tcx)
++    } else {
++        exported_symbols_for_non_proc_macro(tcx, crate_type, visits)
++    };
++
++    // Preserve the metadata symbol to ensure the metadata section doesn't get removed by the
++    // linker. On wasm however the metadata is put in a custom section, to which symbols can't
++    // refer, so there is no metadata symbol there. Luckily custom sections are always preserved by
++    // the linker.
++    if (crate_type == CrateType::Dylib || crate_type == CrateType::ProcMacro)
++        && !tcx.sess.target.is_like_wasm
++    {
++        let metadata_symbol_name = exported_symbols::metadata_symbol_name(tcx);
++        symbols.push(symbol_export_from_raw_name(
++            tcx,
++            metadata_symbol_name,
++            SymbolExportKind::Data,
++        ));
++    }
++
++    symbols
++}
++
++fn exported_symbols_for_non_proc_macro(
++    tcx: TyCtxt<'_>,
++    crate_type: CrateType,
++    visits: &mut usize,
++) -> Vec<SymbolExport> {
++    let mut symbols = Vec::new();
++    let export_threshold = symbol_export::crates_export_threshold(&[crate_type]);
++    for_each_exported_symbols_include_dep(tcx, crate_type, |symbol, info, cnum| {
++        *visits += 1;
++        // Do not export mangled symbols from cdylibs and don't attempt to export compiler-builtins
++        // from any dylib. The latter doesn't work anyway as we use hidden visibility for
++        // compiler-builtins. Most linkers silently ignore it, but ld64 gives a warning.
++        if info.level.is_below_threshold(export_threshold) && !tcx.is_compiler_builtins(cnum) {
++            symbols.push(symbol_export_from_exported_symbol(tcx, symbol, info.kind, cnum));
++            symbol_export::extend_exported_symbols(&mut symbols, tcx, symbol, cnum);
++        }
++    });
++
++    // Mark allocator shim symbols as exported only if they were generated.
++    if export_threshold == SymbolExportLevel::Rust
++        && needs_allocator_shim_for_linking(tcx.dependency_formats(()), crate_type)
++        && let Some(kind) = tcx.allocator_kind(())
++    {
++        symbols.extend(
++            allocator_shim_symbols(tcx, kind)
++                .map(|(name, kind)| symbol_export_from_raw_name(tcx, name, kind)),
++        );
++    }
++
++    symbols
++}
++
++fn reference_links(
++    tcx: TyCtxt<'_>,
++    crate_type: CrateType,
++    visits: &mut usize,
++) -> Vec<(String, SymbolExportKind)> {
++    match crate_type {
++        CrateType::Executable
++        | CrateType::ProcMacro
++        | CrateType::Cdylib
++        | CrateType::Dylib
++        | CrateType::Sdylib => (),
++        CrateType::StaticLib | CrateType::Rlib => {
++            // These are not linked, so no need to generate symbols.o for them.
++            return Vec::new();
++        }
++    }
++
++    match tcx.sess.lto() {
++        Lto::No | Lto::ThinLocal => {}
++        Lto::Thin | Lto::Fat => {
++            // We really only need symbols from upstream rlibs to end up in the linked symbols list.
++            // The rest are in separate object files which the linker will always link in and
++            // doesn't have rules around the order in which they need to appear.
++            // When doing LTO, some of the symbols in the linked symbols list happen to be
++            // internalized by LTO, which then prevents referencing them from symbols.o. When doing
++            // LTO, all object files that get linked in will be local object files rather than
++            // pulled in from rlibs, so an empty linked symbols list works fine to avoid referencing
++            // all those internalized symbols from symbols.o.
++            return Vec::new();
++        }
++    }
++
++    let mut symbols = Vec::new();
++
++    let export_threshold = symbol_export::crates_export_threshold(&[crate_type]);
++    for_each_exported_symbols_include_dep(tcx, crate_type, |symbol, info, cnum| {
++        *visits += 1;
++        if info.level.is_below_threshold(export_threshold) && !tcx.is_compiler_builtins(cnum)
++            || info.used
++            || info.rustc_std_internal_symbol
++        {
++            symbols.push((
++                symbol_export::linking_symbol_name_for_instance_in_crate(
++                    tcx, symbol, info.kind, cnum,
++                ),
++                info.kind,
++            ));
++        }
++    });
++
++    symbols
++}
++
+ /// The `self-contained` LLVM bitcode linker
+ struct LlbcLinker<'a> {
+     cmd: Command,

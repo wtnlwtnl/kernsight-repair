@@ -1,0 +1,288 @@
+{
+  "bootstrap": "8a28c3a04fbeb001d68a466e92e890c26fe6a462428bfb1918804175276eeb76",
+  "builds": {
+    "checked": {
+      "base": "7d2a75f59b089aa4a1a5908e57c776db91e2c0bdba3b931ae4dbe4067fdc67e3",
+      "before": "joint",
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+          "check": "39806633530b637667a4014b03d7385dcb20e973cd5716e99f36e2759a9db329",
+          "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+          "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+        },
+        "compiler/rustc_codegen_ssa/src/base.rs": {
+          "check": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+          "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+          "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+        }
+      },
+      "previous_tree": "77ce96932be65d1d92ff603f63359d0700dd38fb2ed412c86955e243a389dfdd",
+      "tree": "7e655309a7e9a7bb150e87d3132802788b6615c8060f4bb13e92a54b22325525"
+    },
+    "fuse": {
+      "base": "7d2a75f59b089aa4a1a5908e57c776db91e2c0bdba3b931ae4dbe4067fdc67e3",
+      "before": "joint",
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+          "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+          "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+        },
+        "compiler/rustc_codegen_ssa/src/base.rs": {
+          "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+          "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+        }
+      },
+      "previous_tree": "77ce96932be65d1d92ff603f63359d0700dd38fb2ed412c86955e243a389dfdd",
+      "tree": "26026a4b393d3a166029b50fc161e50900c4499ffaa82f49549ac5162c944eb8"
+    },
+    "walk-w": {
+      "base": "8abfdbc206f01eb3e07596c87801e7340e52cb44dc6975c53bc5426750747374",
+      "before": "A-111",
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+          "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+          "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+        },
+        "compiler/rustc_codegen_ssa/src/base.rs": {
+          "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+          "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+        }
+      },
+      "previous_tree": "8abfdbc206f01eb3e07596c87801e7340e52cb44dc6975c53bc5426750747374",
+      "tree": "dbe34c9ab24e2a2d18732c67baaee013ea5375eda039aad75925145131a68318"
+    },
+    "walk-z": {
+      "base": "092593ae65219afe72174d9550edaf4e37c184264556b34c4ce40df7822cf1c8",
+      "before": "Z-111",
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+          "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+          "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+        },
+        "compiler/rustc_codegen_ssa/src/base.rs": {
+          "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+          "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+        }
+      },
+      "previous_tree": "092593ae65219afe72174d9550edaf4e37c184264556b34c4ce40df7822cf1c8",
+      "tree": "76fcb98f5e1d2224e6e8edb39e16537270d160ba1b5c08f9cfb17c27cda76cf6"
+    }
+  },
+  "patches": {
+    "check": "d7dce136eb37002ec39a91c66595e87f6767f18c045fee55139f2a86eceefa94",
+    "fuse": "93fa44e5eba43a3869fa8ebdad7d7cd034324b4404da031f9ea72b0d57d72a03"
+  },
+  "probes": [
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=link",
+        "-Ccodegen-units=1",
+        "-Cdebuginfo=2",
+        "helloworld.rs"
+      ],
+      "name": "debug_link",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=obj",
+        "-Ccodegen-units=1",
+        "-Cdebuginfo=2",
+        "helloworld.rs"
+      ],
+      "name": "debug_obj",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=link",
+        "-Ccodegen-units=1",
+        "-Copt-level=3",
+        "helloworld.rs"
+      ],
+      "name": "opt_link",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=obj",
+        "-Ccodegen-units=1",
+        "-Copt-level=3",
+        "helloworld.rs"
+      ],
+      "name": "opt_obj",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=off",
+        "main.rs"
+      ],
+      "name": "bin_off",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Copt-level=2",
+        "-Ccodegen-units=8",
+        "main.rs"
+      ],
+      "name": "bin_local",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=thin",
+        "main.rs"
+      ],
+      "name": "bin_thin",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=fat",
+        "main.rs"
+      ],
+      "name": "bin_fat",
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=rlib",
+        "library.rs"
+      ],
+      "name": "rlib",
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=staticlib",
+        "library.rs"
+      ],
+      "name": "staticlib",
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=dylib",
+        "library.rs"
+      ],
+      "name": "dylib",
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "library.rs"
+      ],
+      "name": "cdylib",
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=proc-macro",
+        "library.rs"
+      ],
+      "name": "proc-macro",
+      "sha256": "68e74fb9537a767ecfcb406d4ce0a4cd5136dfad45849ea99868ee32014e35d5"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=rlib,cdylib,staticlib",
+        "library.rs"
+      ],
+      "name": "rlib_cdylib_staticlib",
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "--target",
+        "i686-pc-windows-msvc",
+        "-Cpanic=abort",
+        "windows.rs"
+      ],
+      "name": "msvc",
+      "sha256": "3b3afc99d4bb9242e1be07fb6ff43f5348a6b84138ec32eaf464b601c22c325a"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "--target",
+        "i686-pc-windows-gnu",
+        "-Cpanic=abort",
+        "windows.rs"
+      ],
+      "name": "gnu",
+      "sha256": "3b3afc99d4bb9242e1be07fb6ff43f5348a6b84138ec32eaf464b601c22c325a"
+    }
+  ]
+}
