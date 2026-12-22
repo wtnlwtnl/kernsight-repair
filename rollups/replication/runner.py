@@ -201,7 +201,7 @@ def capture(lab, root, r, env, *, versioned=False, use_cargo_options=False):
     return args, leaf
 
 
-def measure(lab, root, r, leaf, rep, *, accumulated=False, timeout=1800):
+def measure(lab, root, r, leaf, rep, *, accumulated=False, timeout=1800, inspect_final=None):
     start = stamp()
     env = leaf["env"]
     tool = root / "sysroot/bin" / leaf["tool"]
@@ -232,6 +232,15 @@ def measure(lab, root, r, leaf, rep, *, accumulated=False, timeout=1800):
                 call(["patch", "-p1", "--batch", "--fuzz=0", "-i", name], project, env)
                 if pos + 1 < len(selected):
                     call(argv, project, env)
+        if inspect_final is not None:
+            # An untimed compiler assertion must see the same warm-up and
+            # patches as the profile. Never count this compiler's instructions.
+            try:
+                return inspect_final(argv, project, env, work)
+            finally:
+                if patch:
+                    for name in reversed(selected):
+                        call(["patch", "-R", "-p1", "--batch", "--fuzz=0", "-i", name], project, env)
         log = work / "log"
         count = work / "record"
         vg = [

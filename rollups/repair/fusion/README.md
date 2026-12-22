@@ -89,6 +89,7 @@ alone. They write CSV tables in `repair/fusion/results/`.
 ```sh
 python -S src/fusion_results.py
 python -S src/fusion_transfer.py
+python -S src/fusion_workloads.py
 PYTHONPATH=src python -S -m unittest discover -s tests -p test_fusion.py
 ```
 
@@ -105,16 +106,22 @@ d="$out/fusion"
 mkdir -p "$d"
 python repair/fusion/replay.py "$out/lab" "$d/profiles" "$d/builds" "$d/packs" \
   --archive "$out/test/bench.tgz" --build-cores 0 1 --profile-core 2
+python repair/fusion/workloads.py freeze "$out/lab" "$d/profiles" "$d/checker"
 taskset -c 2 python repair/transfer/measure_keys.py \
   "$out/test" "$out/builds" "$out/packs" "$d/observations" \
   --extend --labels parent whole joint
 taskset -c 2 python repair/transfer/measure_keys.py \
   "$out/test" "$d/builds" "$d/packs" "$d/observations" \
   --extend --labels fuse
+taskset -c 2 python repair/fusion/workloads.py check \
+  "$out/test" "$d/profiles" "$d/checker" --output "$d/untimed"
 python -S src/fusion_results.py --profiles "$d/profiles" --output "$d/tables"
 python -S src/fusion_transfer.py --profiles "$d/profiles" --builds "$d/builds" \
   --observations "$d/observations" --initial-observations "$out/raw" \
   --initial-builds "$out/builds" --output "$d/tables"
+python -S src/fusion_workloads.py --profiles "$d/profiles" --builds "$d/builds" \
+  --observations "$d/observations" --initial-observations "$out/raw" \
+  --initial-builds "$out/builds" --output "$d/tables" --untimed "$d/untimed"
 ```
 
 The diagnostic analysis compares the new profiles with the distributed
@@ -122,5 +129,20 @@ measurements of the earlier backgrounds. For a new experiment on
 a different host, rerun those backgrounds locally as well. Transfer
 analysis accepts explicit paths to the prior snapshots and counts.
 
-Mixing a new compiler
-with old counts from a different build invalidates the comparison.
+Mixing a new compiler with old counts from a different build invalidates
+the comparison.
+
+The [untimed audit](WORKLOADS.md) distinguishes a requested link from a
+recorded visit. Freeze the stage-1 files before using that scratch
+area for anything else. The [driver](workloads.py) checks the installation
+against the record of the 16 earlier probes and activates the assertions
+only for the last command, after any incremental warm-up. The offline
+[audit](../../src/fusion_workloads.py) requires matching Cargo and
+compiler arguments on the measured and checked compilations. In
+`walk_cells.csv` each activation checks two ordered lists, including
+empty lists. A `not_called` invocation reports zero comparisons,
+a `no_reuse` invocation did compare lists and reused no name, and
+`reuse` indicates at least one shared name. Failed requests retain their
+status or failure category and cannot receive credit for any comparison.
+The `all` group in `walk_strata.csv` includes the performance
+outcomes of all configurations independently of assertion coverage.

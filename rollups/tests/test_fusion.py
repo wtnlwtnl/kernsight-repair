@@ -9,6 +9,7 @@ from decisions import Cost
 from fusion_cases import parse
 from fusion_results import counter_check, verify_inputs
 from fusion_transfer import OUTCOMES, ROLES, linking, score
+from fusion_workloads import classify
 from transfer_inputs import extension, schedule, selected
 
 
@@ -36,6 +37,21 @@ class Fusion(unittest.TestCase):
         self.assertEqual([len(a), len(b), len(a | b)], [31, 27, 58])
         self.assertEqual(sum(r["scenario"].startswith("incr-patched") for r in b.values()), 5)
         self.assertEqual(sorted(schedule("fuse", a | b)), sorted(a | b))
+
+    def test_untimed_checks(self):
+        off = parse("Rlib No 12 0 12 0 5 0 1")
+        both = parse("Executable No 56 56 56 5 6 11 3")
+        row = dict(phase="final", stderr="0" * 64, status=0, records=[off, both])
+        result = classify(row)
+        self.assertEqual((result["kind"], result["lists"], result["shared"]), ("reuse", 4, 5))
+        self.assertEqual(classify(dict(row, records=[off]))["kind"], "no_reuse")
+        self.assertEqual(classify(dict(row, records=[]))["kind"], "not_called")
+        self.assertEqual(classify(dict(row, status=1))["lists"], "")
+        self.assertEqual(
+            classify(dict(phase="incomplete", failure="TimeoutExpired"))["kind"], "incomplete"
+        )
+        with self.assertRaises(ValueError):
+            classify(dict(row, records=[dict(both, after=112)]))
 
     def test_range(self):
         options = [

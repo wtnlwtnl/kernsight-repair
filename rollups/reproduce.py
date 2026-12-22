@@ -254,6 +254,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/native_results.py", "--followup")
         call("src/fusion_results.py")
         call("src/fusion_transfer.py")
+        call("src/fusion_workloads.py")
         call("src/indexed_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
