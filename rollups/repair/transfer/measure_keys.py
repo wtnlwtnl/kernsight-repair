@@ -28,7 +28,7 @@ from snapshots import expected, save
 from trees import verify_lab
 
 from records import ROOT, check
-from transfer_inputs import BASE, CARGO, LABELS, LLVM, REMOVALS, schedule, selected
+from transfer_inputs import BASE, CARGO, LABELS, LLVM, REMOVALS, extension, schedule, selected
 from transport import command
 
 
@@ -129,16 +129,20 @@ def key(lab, output, label, build, cell, task, source, root, position, smoke):
             )
             patched = task["scenario"].startswith("incr-patched")
             if patched:
-                check(
-                    task["scenario"] == "incr-patched: println"
-                    and task["benchmark"] == "html5ever-0.31.0",
-                    "patch type",
-                )
-                before = sha256(root / "project/src/lib.rs")
+                targets = {
+                    ("html5ever-0.31.0", "incr-patched: println"): "lib.rs",
+                    ("helloworld", "incr-patched: println"): "main.rs",
+                    ("large-workspace", "incr-patched: println"): "main.rs",
+                    ("unify-linearly", "incr-patched: dummy fn"): "main.rs",
+                }
+                job = task["benchmark"], task["scenario"]
+                check(job in targets, "patch type")
+                modified = root / "project/src" / targets[job]
+                before = sha256(modified)
             for rep in range(1, 4):
                 result = measure(lab, root, task, leaf, rep, accumulated=True, timeout=3600)
                 if patched:
-                    check(sha256(root / "project/src/lib.rs") == before, "patch reversal")
+                    check(sha256(modified) == before, "patch reversal")
                 record["runs"].append(result)
                 print(stamp(), label, position, cell, rep, result["instructions"], flush=True)
             record["ended"] = stamp()
@@ -151,7 +155,7 @@ def key(lab, output, label, build, cell, task, source, root, position, smoke):
                     src.rename(temporary / name)
 
 
-def run(lab, builds, packs, output, labels, smoke, keep):
+def run(lab, builds, packs, output, labels, smoke, keep, *, extend=False):
     check((lab / ".probe").read_text() == SUITE_DIGEST, "scratch directory")
     sources = json.loads((BASE / "inputs.json").read_bytes())
     items = selected()
@@ -164,10 +168,18 @@ def run(lab, builds, packs, output, labels, smoke, keep):
         sha256(lab / "rustc") == sha256(ROOT / "replication/capture.py") == sha256(lab / "rustdoc"),
         "capture shim",
     )
+    if extend:
+        check(set(labels) <= {"parent", "whole", "joint", "fuse"}, "unsupported extension")
+    else:
+        check("fuse" not in labels, "use the extended menu with Fuse")
     check(len(os.sched_getaffinity(0)) == 1, "select a single CPU")
     output.mkdir(exist_ok=True, parents=True)
     failed = []
     for label in labels:
+        if extend:
+            items = extension()
+            if label == "fuse":
+                items.update(selected())
         build = json.loads((builds / (label + ".json")).read_bytes())
         package = packs / (label + ".tar.zst")
         check(
@@ -213,7 +225,8 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path)
     p.add_argument("--record", action="store_true")
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--labels", nargs="+", choices=(*LABELS, *REMOVALS))
+    p.add_argument("--labels", nargs="+", choices=(*LABELS, *REMOVALS, "fuse"))
+    p.add_argument("--extend", action="store_true", help="27 new keys or all 58 for Fuse")
     p.add_argument("--cells", nargs="+", type=int)
     args = p.parse_args()
     paths = [d.resolve() for d in (args.lab, args.builds, args.packs, args.output)]
@@ -223,4 +236,4 @@ if __name__ == "__main__":
     if args.prepare:
         prepare(paths[0], args.prepare.resolve(), args.archive, args.record)
     else:
-        run(*paths, args.labels or LABELS, args.smoke, args.cells)
+        run(*paths, args.labels or LABELS, args.smoke, args.cells, extend=args.extend)

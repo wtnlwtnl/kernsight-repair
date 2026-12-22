@@ -222,6 +222,7 @@ def measure(lab, root, r, leaf, rep, *, accumulated=False, timeout=1800):
                 # Reproduce the preceding unchanged step and earlier patches.
                 call(argv, project, env)
                 choices["incr-patched: add fn"] = ["0-add-fn.patch"]
+                choices["incr-patched: dummy fn"] = ["0-dummy-fn.patch"]
                 choices["incr-patched: add static arr item"] = [
                     "0-println.patch",
                     "1-add-static-arr-item.patch",

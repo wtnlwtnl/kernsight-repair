@@ -23,6 +23,9 @@ PATCHES = {"both": SPEC, "joint": EXTRA}
 
 
 def expected(label):
+    if label == "fuse":
+        spec = json.loads((ROOT / "repair/fusion/inputs.json").read_bytes())
+        return spec["builds"][label]["tree"]
     return TREES[LABELS[label]] if label in LABELS else PATCHES[label]["builds"][label]["tree"]
 
 

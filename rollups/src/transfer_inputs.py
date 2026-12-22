@@ -37,10 +37,31 @@ def classify(members, leader=LEADER):
 
 
 def schedule(label, items):
-    check(label in LABELS or label in REMOVALS, "source state")
+    check(label in LABELS or label in REMOVALS or label == "fuse", "source state")
     keys = sorted(items)
     random.Random(f"{EVENT}:transfer:{label}").shuffle(keys)
     return keys
+
+
+def extension():
+    """Remaining cells at the same budget. Preserve the existing selection and positions."""
+    original = selected()
+    names = {r["benchmark"] for r in original.values()}
+    items = {int(r["cell"]): r for r in rows(BASE / "menu.csv") if r["reason"] == "other_leader"}
+    check(not (items.keys() & original.keys()) and len(items) == 27, "new cells")
+    check(
+        all(
+            int(r["parent"]) <= LIMIT
+            and r["matches"] == str(LEADER)
+            and r["target"] == X86
+            and r["backend"] == "llvm"
+            and r["frontend_threads"] == "1"
+            and r["benchmark"] in names
+            for r in items.values()
+        ),
+        "changed extension",
+    )
+    return items
 
 
 def sample(candidates, limit=LIMIT):
