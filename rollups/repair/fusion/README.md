@@ -81,6 +81,18 @@ from invocations. Neither number measures independent projects.
   Crossing the limit and delivering a reduction of this size are
   different events. No limit is a universal engineering standard.
 
+## Which files are constant?
+
+The recorded `sysroot` hash covers an entire installation, including
+the compiler driver itself. Comparing it for equality between two
+implementations would reject the intended change. The verifier takes
+the [file inventory of W](whole-files.json), replaces only the driver's
+digest with the one for each build, and checks that the reconstructed
+full digest is exactly the recorded one. This holds fixed the two
+executables and all 53 target library files for the three within-version
+comparisons. The separately rebuilt parent has different target library
+files. Comparisons to P represent whole installations.
+
 ## Reproduction
 
 Run from `rollups/`. The checks of recorded observations need Python

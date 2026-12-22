@@ -7,7 +7,7 @@ import unittest
 
 from decisions import Cost
 from fusion_cases import parse
-from fusion_results import counter_check, verify_inputs
+from fusion_results import ROOT, counter_check, fixed_library, read, verify_inputs
 from fusion_transfer import OUTCOMES, ROLES, linking, score
 from fusion_workloads import classify
 from transfer_inputs import extension, schedule, selected
@@ -52,6 +52,17 @@ class Fusion(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             classify(dict(row, records=[dict(both, after=112)]))
+
+    def test_compiler_changes_but_common_library(self):
+        whole = read(ROOT / "repair/observations/whole.json")["binaries"]
+        joint = read(ROOT / "repair/liveness/candidates/joint.json")["binaries"]
+        self.assertNotEqual(whole["sysroot"], joint["sysroot"])
+        fixed_library(whole)
+        fixed_library(joint)
+        with self.assertRaises(ValueError):
+            fixed_library(dict(joint, sysroot=whole["sysroot"]))
+        with self.assertRaises(ValueError):
+            fixed_library(read(ROOT / "factorial/observations/parent-0.json")["binaries"])
 
     def test_range(self):
         options = [

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 
@@ -58,12 +59,35 @@ def verify_inputs():
     )
 
 
+def fixed_library(binaries):
+    """Reconstruct the whole installation fingerprint with only the driver replaced."""
+    files = read(HERE / "whole-files.json")
+    basis = read(BASE / "observations/whole.json")["binaries"]
+    [driver] = [
+        key for key in files if key.startswith("lib/librustc_driver-") and key.endswith(".so")
+    ]
+    check(
+        sum(x.startswith("lib/rustlib/") for x in files) == 53 and len(files) == 56,
+        "library inventory",
+    )
+    for b in (basis, binaries):
+        check(
+            files["bin/rustc"] == b["rustc"] and files["bin/rustdoc"] == b["rustdoc"],
+            "front-end tools",
+        )
+        changed = files | {driver: b["driver"]}
+        sig = digest(json.dumps(changed, sort_keys=True, separators=(",", ":")).encode())
+        check(sig == b["sysroot"], "files other than driver changed")
+    check(files[driver] == basis["driver"], "wrong reference inventory")
+
+
 def version(label, obj):
     check(
         obj["label"] == label and all(obj["build"][k] == v for k, v in LOCK["builds"][label].items()),
         "actual source",
     )
     info = obj["build"]
+    fixed_library(obj["binaries"])
     check(info["started"] <= info["ended"] <= obj["started"] <= obj["ended"], "build order")
     check(info["jobs"] == len(set(info["cores"])) and obj["core"] not in info["cores"], "affinity")
     check(
@@ -118,7 +142,7 @@ def versions(folder):
         if label != "joint":
             version(label, r)
         check(all(r[k] == basis[k] for k in ("compiler", "valgrind", "emitted")), "tool or output")
-        check(r["binaries"]["sysroot"] == basis["binaries"]["sysroot"], "different standard library")
+        fixed_library(r["binaries"])
         check(
             all(r["ui"][k]["sha256"] == basis["ui"][k]["sha256"] for k in "BCD"), "diagnostic sources"
         )
@@ -160,6 +184,7 @@ def versions(folder):
     values["A-111"] = dict(object=base_costs, link=base_costs | linked)
     for label in ("parent-0", "Z-111"):
         values[label] = inputs(ROOT / "factorial", label)[0]
+    fixed_library(read(ROOT / "factorial/observations/Z-111.json")["binaries"])
     return values, reports
 
 
