@@ -101,6 +101,40 @@ computing. We did not screen these results as a second systematic review.
   suggests alternative interpretations of a missing individual signal.
   We have no individual fault labels for the Rust alerts.
 
+## Follow-up on build variability
+
+The [second 22 December export](builds.csv) contains 13 Crossref lists with
+194 rank positions and 177 distinct DOIs. We used the same return fields as
+in the reuse search. There are 4, 4 and 6 requested results for the three
+title searches and 18 per bibliographic query. Three returned records
+lack a title. The retrieval includes irrelevant results, including a literal
+bolt, and the title query missed STABILIZER. We located its ASPLOS record
+by including the author's name in a separate lookup. Neither ranked export
+counts extra identifier and author lookups. The offline checker verifies
+the sizes, rank sequence, DOI counts and response identifiers of both
+exports. Only the earlier 61 requests have the refresh option.
+
+* [Mytkowicz et al.](https://sape.inf.usi.ch/publications/asplos09.html)
+  describe measurement bias and randomization. We checked the author
+  summary. In [STABILIZER](https://people.cs.umass.edu/~emery/pubs/stabilizer-asplos13.pdf)
+  we read how Curtsinger and Berger sample layouts at run time and compare
+  optimization levels. Repeating an unmodified binary cannot sample the
+  effects of compiling that binary differently.
+* [BOLT](https://arxiv.org/pdf/1807.06735) describes post-link
+  optimization, including reordering of basic blocks and separating
+  hot and cold code. We inspected the ELF and optimization sections.
+  Our component comparison records executable section lengths and
+  digests. These observations do not determine which optimization
+  produced an instruction count difference.
+* [Malka et al.](https://upsilon.cc/~zack/research/publications/emse-2026-nix-repro.pdf)
+  distinguish successful reconstruction of a historical build from
+  equality of its outputs. We checked the authors' version, especially
+  Sections 4.1 and 4.5, the comparisons in Sections 6 and 7, and
+  the limits of the sampling interval in Section 9.1. A tests-only
+  PR and its parent in our data are distinct source revisions. Our
+  actual repeat of the same version in each source experiment provides
+  a different control.
+
 ## Rechecking the record
 
 From `rollups/`, the first command is offline and uses the standard
@@ -118,12 +152,14 @@ python -I -S literature/discovery.py --refresh ../new-crossref
 
 [metadata.csv](metadata.csv) contains the bibliographic fields used to
 check the journal manuscript. These are separate from discovery ranks.
-The 71 DOI records are from Crossref, which can be queried at
+The 75 DOI records are from Crossref, which can be queried at
 `https://api.crossref.org/works/DOI`. For the remaining entry we used
 the [ICML proceedings](https://proceedings.mlr.press/v306/he26y.html).
 The year column retains distinct online, print and issued years. The
 article uses the 2026 online year and date for
 [Shahedi et al.](https://doi.org/10.1007/s10664-026-10936-x), assigned
+to volume 32 (2027). We also use the 2026 online date for
+[Malka et al.](https://doi.org/10.1007/s10664-026-10924-1), assigned
 to volume 32 (2027). Three manuscripts cited as preprints have direct
 links in the text.
 

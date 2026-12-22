@@ -157,6 +157,28 @@ def verify(folder=BASE):
     return queries
 
 
+def followup(filename, request_count, positions, distinct):
+    """Check the two ranked December 22 exports separately from the earlier snapshot."""
+    with (BASE / filename).open(encoding="utf8", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    require(
+        len(records) == positions and len({r["doi"].lower() for r in records}) == distinct, filename
+    )
+    rank = Counter()
+    keys = {}
+    for r in records:
+        name = r["query"]
+        facts = tuple(r[k] for k in ("terms", "field", "from", "through", "response_sha256"))
+        rank[name] += 1
+        require(r["field"] in ("query.title", "query.bibliographic"), "invalid query field")
+        require(r["through"] == "2026-12-22" and r["from"] <= r["through"], "date bounds")
+        require(re.fullmatch(r"[0-9a-f]{64}", r["response_sha256"]), "digest format")
+        require(r["doi"].startswith("10.") and str(rank[name]) == r["rank"], "identifier or order")
+        require(keys.setdefault(name, facts) == facts, "query records inconsistent")
+    require(len(keys) == len({r[-1] for r in keys.values()}) == request_count, "response count")
+    print(filename, request_count, "lists", positions, "positions", distinct, "distinct DOIs")
+
+
 def refresh(queries, out):
     out.mkdir(parents=True, exist_ok=False)
     updated, records = [], []
@@ -201,5 +223,7 @@ if __name__ == "__main__":
     p.add_argument("--refresh", type=Path, help="query Crossref and save into a new directory")
     opts = p.parse_args()
     qs = verify()
+    followup("dec22.csv", 9, 181, 173)
+    followup("builds.csv", 13, 194, 177)
     if opts.refresh:
         refresh(qs, opts.refresh)
