@@ -1,0 +1,146 @@
+{
+  "fixed": {
+    "bootstrap": "8a28c3a04fbeb001d68a466e92e890c26fe6a462428bfb1918804175276eeb76",
+    "cells": [
+      {
+        "amount": 0,
+        "family": "empty",
+        "id": "empty-0",
+        "sha256": "f4c9dd7d1bc11472448b078058217c8f4e6ff030da941475f31594e681e8ddac",
+        "slot": 0
+      },
+      {
+        "amount": 16,
+        "family": "ordinary",
+        "id": "ordinary-16",
+        "sha256": "64680be470a0f2f2135494a72563774c079427b3fd4d927721f2041eae817c86",
+        "slot": 1
+      },
+      {
+        "amount": 16,
+        "family": "named",
+        "id": "named-16",
+        "sha256": "3654078b3b881f4482ae969db3b7a3e0d576f40e7c34e71d23d3d41ffeeef478",
+        "slot": 1
+      },
+      {
+        "amount": 128,
+        "family": "ordinary",
+        "id": "ordinary-128",
+        "sha256": "4209e02c46678a3ba67d517f44dfd2b794ed19056b38849c1011bacbb9c10bbb",
+        "slot": 2
+      },
+      {
+        "amount": 128,
+        "family": "named",
+        "id": "named-128",
+        "sha256": "6ece49e6db17fe1a01dd5b4f97d7824292d9a9aca13d92c44ad11cf51af2ca8f",
+        "slot": 2
+      },
+      {
+        "amount": 1024,
+        "family": "ordinary",
+        "id": "ordinary-1024",
+        "sha256": "1438fe74cf5e0c0df439a2aa0e9658b5450b9209e2e679a79297fda996aa843b",
+        "slot": 1
+      },
+      {
+        "amount": 1024,
+        "family": "named",
+        "id": "named-1024",
+        "sha256": "7603be7cd4d920e871e4f1fb310ae29295f562b5c602c4b5a79dbf6684dbd9f4",
+        "slot": 1
+      },
+      {
+        "amount": 4096,
+        "family": "ordinary",
+        "id": "ordinary-4096",
+        "sha256": "bcd7b64754b35f03ade60231ae5876623d901a5d000399f5399a31e92d3f89bc",
+        "slot": 0
+      },
+      {
+        "amount": 4096,
+        "family": "named",
+        "id": "named-4096",
+        "sha256": "ed61292c2e1401ff729e0d7d2b6fd8622c686738023f9a7c58631b70e93d8f87",
+        "slot": 0
+      }
+    ],
+    "collector": [
+      "--tool=cachegrind",
+      "--cache-sim=no",
+      "--branch-sim=no",
+      "--cachegrind-out-file=counter"
+    ],
+    "commands": {
+      "link": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "-Ccodegen-units=1",
+        "-Clto=off",
+        "-Cdebuginfo=2",
+        "-Copt-level=0",
+        "--crate-type=bin",
+        "--emit=link",
+        "--extern",
+        "payload=libpayload.rlib",
+        "main.rs"
+      ],
+      "obj": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "-Ccodegen-units=1",
+        "-Clto=off",
+        "-Cdebuginfo=2",
+        "-Copt-level=0",
+        "--crate-type=bin",
+        "--emit=obj",
+        "--extern",
+        "payload=libpayload.rlib",
+        "main.rs"
+      ]
+    },
+    "main": "c21959b274ed42eb2b567586967fbcbcb8665e3eed4751677c684d16e7be726b",
+    "patches": {
+      "check": "9379ef6e4d0e7f57afae43fbdb287aeda8ed16719a24003a195491f380ccf8c8",
+      "fuse": "93fa44e5eba43a3869fa8ebdad7d7cd034324b4404da031f9ea72b0d57d72a03"
+    },
+    "resources": "33312d9ba3425c27c99060c72c72e6a9a62aab65897f5150cf84ff0ded3a10df",
+    "revision": "bd0fb336e8ff18611c2743d68fd5ae792664e3d8",
+    "rlib": [
+      "-Zthreads=1",
+      "--edition=2021",
+      "-Ccodegen-units=1",
+      "-Clto=off",
+      "-Cdebuginfo=2",
+      "-Copt-level=0",
+      "--crate-type=rlib",
+      "--crate-name=payload",
+      "payload.rs"
+    ],
+    "stdout": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+  },
+  "variants": {
+    "base": {
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": "18e130ec1e49c0a704a5b578003b4ac27b067435da6fe180ec5dc4f8584e64e3",
+        "compiler/rustc_codegen_ssa/src/base.rs": "cecc743b3d5f1911a25b1b9bc75670d7a98f87004292be9e1ee32942ef1932ee"
+      },
+      "tree": "9ec69dd772301c17174f2e07072c9d8a62c4a2fdb2d87cccc46a6a51fc62f903"
+    },
+    "checked": {
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": "2e8f1b6d8ad7dca52e5c197fdcfb483ab24303e7f9acfbad026061dfb0c1f4e9",
+        "compiler/rustc_codegen_ssa/src/base.rs": "6a863bf67054dd333b44ea70517b9544f93240edfb900da1675e12abcd16f962"
+      },
+      "tree": "f71bd59cc0cda03ce3acfcccf08fb42e17c3b4df3c3dd97153491a004805b424"
+    },
+    "shared": {
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": "51dfc358a721bcfd5be4cbc1e387bbdfef80678caa1fca302e76e196bd67391b",
+        "compiler/rustc_codegen_ssa/src/base.rs": "6a863bf67054dd333b44ea70517b9544f93240edfb900da1675e12abcd16f962"
+      },
+      "tree": "bfb889ecf62ab4d87194168b051745749a8716a17dfaa47bec85670f3de95ba8"
+    }
+  }
+}
