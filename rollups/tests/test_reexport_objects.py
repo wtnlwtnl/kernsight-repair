@@ -4,6 +4,7 @@ import itertools
 import unittest
 from collections import Counter
 
+from allocator_sensitivity import abs_range, sensitivity
 from reexport_objects import difference, image, parse, per_object
 
 
@@ -36,6 +37,16 @@ totals: 37"""
         self.assertEqual(image("/build/bin/rustc"), "rustc")
         self.assertEqual(image("???"), "unmapped")
         self.assertEqual(image("/usr/lib/libc.so.6"), "libc")
+
+    def test_magnitude_crossing_and_equality(self):
+        self.assertEqual(abs_range((0, -20, 4)), (0, 20))
+        self.assertEqual(abs_range((-17, -20, -15)), (15, 20))
+        x = sensitivity((-10, -12, -8), (20, 19, 22))
+        self.assertEqual((x["half"], x["half_every"]), (1, 0))
+        x = sensitivity((5, -9, 6), (-20, -22, -18))
+        self.assertEqual((x["half"], x["half_every"]), (1, 1))
+        self.assertEqual((x["change"], x["low"], x["high"]), (25, 9, 28))
+        self.assertEqual(sensitivity((0, 0, 0), (0, 0, 0))["half"], 0)
 
     def test_median_run_and_crossed_extrema(self):
         rows = [

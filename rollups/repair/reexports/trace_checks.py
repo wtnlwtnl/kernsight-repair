@@ -9,6 +9,7 @@ import os
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from assets import sha256
@@ -64,8 +65,36 @@ def profile(lab, argv, project, env, work, by_object):
     ), counts
 
 
-def trace(lab, work, out, key, version, sources, original, edits, by_object):
-    validate = objects.validate if by_object else read_row
+def allocator_check(lab, root, env, n):
+    check("GLIBC_TUNABLES" not in env and n in (0, 7), "preexisting override")
+    value = f"glibc.malloc.tcache_count={n}"
+    env["GLIBC_TUNABLES"] = value
+    loader = Path("/lib64/ld-linux-x86-64.so.2")
+    libc = Path("/lib/x86_64-linux-gnu/libc.so.6")
+    cmd = [
+        lab / "vg/usr/bin/valgrind",
+        "--tool=callgrind",
+        "--collect-atstart=no",
+        "--log-file=" + str(root / "loader.log"),
+        "--callgrind-out-file=" + str(root / "loader.probe"),
+        loader,
+        "--list-tunables",
+    ]
+    lines = call(cmd, root, env).stdout.splitlines()
+    [row] = [line for line in lines if line.startswith("glibc.malloc.tcache_count: ")]
+    observed = int(row.split()[1], 0)
+    check(observed == n, "loader readback")
+    return dict(
+        tunable=value,
+        observed=observed,
+        version=os.confstr("CS_GNU_LIBC_VERSION"),
+        libc=sha256(libc),
+        loader=sha256(loader),
+    )
+
+
+def trace(lab, work, out, key, version, sources, original, edits, by_object, setting):
+    validate = partial(objects.validate, setting=setting) if by_object else read_row
     target = out / f"{version}-{key}.json.gz"
     if target.exists():
         validate(out, version, key, original, edits)
@@ -101,6 +130,8 @@ def trace(lab, work, out, key, version, sources, original, edits, by_object):
             runs=[],
         )
         identity(record, ref)
+        if setting is not None:
+            record["allocator"] = allocator_check(lab, root, leaf["env"], setting)
         signatures = []
 
         def capture_profile(*a):
@@ -141,14 +172,21 @@ def run(a):
     )
     a.out.mkdir(parents=True, exist_ok=True)
     sources = prepare(a.lab)
+    if a.allocator:
+        a.by_object = True
+        for n in (0, 7):
+            (a.out / str(n)).mkdir(exist_ok=True)
 
     def run_group(j):
         os.sched_setaffinity(0, {a.cpus[j]})
         for k in CELLS[j :: len(a.cpus)]:
-            versions = list(objects.VERSIONS if a.by_object else VERSIONS)
-            random.Random("reexport-trace:" + str(k)).shuffle(versions)
-            for v in versions:
-                trace(a.lab, a.work, a.out, k, v, sources, a.original, a.edits, a.by_object)
+            menu = [(v, None) for v in (objects.VERSIONS if a.by_object else VERSIONS)]
+            if a.allocator:
+                menu = [(v, n) for v in objects.VERSIONS[:2] for n in (0, 7)]
+            random.Random("reexport-trace:" + str(k)).shuffle(menu)
+            for v, n in menu:
+                target = a.out if n is None else a.out / str(n)
+                trace(a.lab, a.work, target, k, v, sources, a.original, a.edits, a.by_object, n)
 
     with ThreadPoolExecutor(max_workers=len(a.cpus)) as pool:
         list(pool.map(run_group, range(len(a.cpus))))
@@ -163,5 +201,8 @@ if __name__ == "__main__":
     p.add_argument("--cpus", type=int, nargs="+", required=True)
     p.add_argument(
         "--by-object", action="store_true", help="use Callgrind and retain totals per loaded object"
+    )
+    p.add_argument(
+        "--allocator", action="store_true", help="separate Callgrind series with thread cache 0 and 7"
     )
     run(p.parse_args())

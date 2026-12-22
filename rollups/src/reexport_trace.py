@@ -49,13 +49,14 @@ def classify(name):
     return "unknown" if name.startswith("???") else "other"
 
 
-def read_row(folder, version, k, original, edits):
+def read_row(folder, version, k, original, edits, *, by_object=False):
     path = folder / f"{version}-{k}.json.gz"
     doc = json.loads(gzip.decompress(path.read_bytes()))
     ref = anchor(version, k, original, edits)
     identity(doc, ref)
     runs = doc["runs"]
     counts = doc["counts"]
+    check(all(("flags" in r) == by_object for r in runs), "unexpected profiler")
     check(
         len(runs) == len(ref["runs"]) == 3
         and [p["repeat"] for p in runs] == [p["repeat"] for p in ref["runs"]],

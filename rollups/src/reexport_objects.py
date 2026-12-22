@@ -13,6 +13,7 @@ from records import check
 from reexport_cases import BASE, HERE, PRIMARY
 from reexport_trace import CELLS, W, by_total, read_row
 from score import write
+from transfer_results import hex64
 
 FILES = ("driver", "rustc", "llvm", "loader", "libc", "other", "unmapped")
 VERSIONS = (W, PRIMARY, "1011")
@@ -82,14 +83,30 @@ def parse(source):
     return counts
 
 
-def validate(folder, version, k, original, edits):
+def validate(folder, version, k, original, edits, setting=None):
     data = json.loads(gzip.decompress((folder / f"{version}-{k}.json.gz").read_bytes()))
     check(all(r["flags"] == list(FLAGS) for r in data["runs"]), "profile flags")
     check(
         data["counts"].keys() <= ALLOWED and any(n.startswith("driver.") for n in data["counts"]),
         "loaded objects",
     )
-    return read_row(folder, version, k, original, edits)[0]
+    if setting is not None:
+        record = data["allocator"]
+        check(
+            setting in (0, 7)
+            and record["tunable"] == f"glibc.malloc.tcache_count={setting}"
+            and record["observed"] == setting,
+            "allocator setting",
+        )
+        check(
+            record["version"].startswith("glibc ")
+            and hex64(record["libc"])
+            and hex64(record["loader"]),
+            "runtime identity",
+        )
+    else:
+        check("allocator" not in data, "unexpected allocator override")
+    return read_row(folder, version, k, original, edits, by_object=True)[0]
 
 
 def per_object(vectors, img, subset):
@@ -109,16 +126,17 @@ def difference(a, b):
     return a[0] - b[0], a[1] - b[2], a[2] - b[1]
 
 
-def tables(folder, original, edits):
+def tables(folder, original, edits, setting=None):
+    versions = VERSIONS if setting is None else VERSIONS[:2]
     check(
         {p.name for p in folder.glob("*.json.gz")}
-        == {f"{v}-{k}.json.gz" for v in VERSIONS for k in CELLS},
+        == {f"{v}-{k}.json.gz" for v in versions for k in CELLS},
         "profile coverage",
     )
-    rows = {(v, k): validate(folder, v, k, original, edits) for v in VERSIONS for k in CELLS}
+    rows = {(v, k): validate(folder, v, k, original, edits, setting) for v in versions for k in CELLS}
     individual = []
     crossed = []
-    for version in VERSIONS[1:]:
+    for version in versions[1:]:
         for img in ("all", *FILES):
             for subset in ("all", "unresolved"):
                 changes = {}
