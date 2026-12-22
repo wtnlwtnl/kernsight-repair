@@ -111,8 +111,8 @@ lack a title. The retrieval includes irrelevant results, including a literal
 bolt, and the title query missed STABILIZER. We located its ASPLOS record
 by including the author's name in a separate lookup. Neither ranked export
 counts extra identifier and author lookups. The offline checker verifies
-the sizes, rank sequence, DOI counts and response identifiers of both
-exports. Only the earlier 61 requests have the refresh option.
+the sizes, rank sequence, DOI counts and response identifiers of the two
+exports above. Only the earlier 61 requests have the refresh option.
 
 * [Mytkowicz et al.](https://sape.inf.usi.ch/publications/asplos09.html)
   describe measurement bias and randomization. We checked the author
@@ -135,6 +135,24 @@ exports. Only the earlier 61 requests have the refresh option.
   actual repeat of the same version in each source experiment provides
   a different control.
 
+## Stability of subsumption sets
+
+On 22 December we also recorded [11 ranked queries](containment.csv)
+on subsumption, regressions and compilers. We requested the top 22
+results per query from Crossref, using the dates in the table and
+selecting DOI, title, published, container-title, abstract, author,
+link and type. There are 242 ranks and 234 distinct DOIs within this
+export. The offline check verifies its structure too.
+
+We checked the abstract of [Kurtz et al.](https://doi.org/10.1109/ICSTW.2014.20)
+and the [indexed abstract](https://openalex.org/W7252335872) of
+[Zhang and Pastore](https://doi.org/10.1109/TSE.2026.3764386).
+The Crossref record for the latter, created on 15 December 2026, gives
+pages 1–19 without volume or issue. Our comparison is limited to the
+observable criterion in the abstract. We did not assess the full
+paper or reproduce its testing protocol. We used a different orientation
+of inclusion and a different decision in a [separate replay](../context/PLATEAU.md).
+
 ## Rechecking the record
 
 From `rollups/`, the first command is offline and uses the standard
@@ -152,7 +170,7 @@ python -I -S literature/discovery.py --refresh ../new-crossref
 
 [metadata.csv](metadata.csv) contains the bibliographic fields used to
 check the journal manuscript. These are separate from discovery ranks.
-The 77 DOI records are from Crossref, which can be queried at
+The 79 DOI records are from Crossref, which can be queried at
 `https://api.crossref.org/works/DOI`. For the remaining entry we used
 the [ICML proceedings](https://proceedings.mlr.press/v306/he26y.html).
 The year column retains distinct online, print and issued years. The

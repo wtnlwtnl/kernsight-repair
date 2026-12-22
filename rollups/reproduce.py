@@ -39,6 +39,7 @@ ARCHIVE_SCRIPTS = (
     "all_alerts",
     "certificates",
     "gain_bounds",
+    "plateau",
     "reuse_eval",
     "reuse_audit",
     "detail_order",

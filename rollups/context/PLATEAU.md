@@ -10,3 +10,25 @@ We had already analysed the answers and costs in both windows. This new comparis
 4. For **each** target (binary decision, union identities, exact extra count), compute the earliest certified prefix on that fixed order, even the empty prefix. Only score the certified rule for its own target. Cross-check against the existing replays which additionally skip rows rendered irrelevant while reading. No comparison with test-generation budgets or elapsed time.
 
 All bounds in this check are assumed valid. Procedures consuming the full table use the same completed events and exclude no adverse examples.
+
+## Results
+
+[Event records](../results/plateau_panels.csv) · [aggregate counts](../results/plateau_summary.csv) · [implementation](../src/plateau.py) · [tests](../tests/test_plateau.py)
+
+Each cell below reports a total across all 73 complete main events. A wrong union can involve several configurations. A binary answer can still be right in that case. Dashes mean the rule targeted a different question.
+
+| Rule | Reads | Binary errors | Binary answers still open | Unions missing any key | Missed rollup–key pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First match | 74 | 31 | 33 | 32 | 173 |
+| Maximal count stable once | 143 | 3 | 5 | 9 | 20 |
+| Twice | 170 | 1 | 3 | 5 | 11 |
+| Three times | 187 | 0 | 2 | 2 | 6 |
+| Five times | 208 | 0 | 0 | 1 | 3 |
+| Certified binary, fixed order | 88 | 0 | 0 | — | — |
+| Certified union, fixed order | 187 | — | — | 0 | 0 |
+
+In [#166924](https://github.com/rust-lang/rust/pull/166924), PRs 164840, 166735 and 166666 left the count unchanged twice. The observed extra was zero, with both zero and one still possible. Opening the last candidate, PR 164898, established one. All binary errors here were false negatives. A false positive is also possible, for instance if two disjoint results are followed by a duplicate and finally a result containing both. Our tests include that pattern.
+
+Checking whether the entire family stayed fixed rather than only its size cost 144, 171, 191 and 209 reads. It did not fix the three, one, zero and zero binary errors. Tracking union size cost 141, 171, 191 and 209 reads and had the same binary errors. In the six later events all stability rules answered both questions correctly. The four maximal-count rules used 8, 9, 10 and 12 reads, versus 3 or 7 with a certificate for the binary answer or the union. Most candidate lists were very short. For the one-step count rule the condition occurred at or before exhaustion in only one of six events.
+
+`triggered` includes meeting the stopping criterion on the last opening. `early` excludes that opening. The aggregate table leaves fields outside a certificate's target blank. Its event table also shows the current unions and answers as counts at that stopping time for auditing. To reproduce the binary cost of 85 elsewhere in the article, additionally skip comparisons as they become irrelevant to the decision. Here all procedures read an uninterrupted prefix of the same initial candidate list.

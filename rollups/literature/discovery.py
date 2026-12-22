@@ -158,7 +158,7 @@ def verify(folder=BASE):
 
 
 def followup(filename, request_count, positions, distinct):
-    """Check the two ranked December 22 exports separately from the earlier snapshot."""
+    """Check the ranked December 22 exports separately from the earlier snapshot."""
     with (BASE / filename).open(encoding="utf8", newline="") as stream:
         records = list(csv.DictReader(stream))
     require(
@@ -225,5 +225,6 @@ if __name__ == "__main__":
     qs = verify()
     followup("dec22.csv", 9, 181, 173)
     followup("builds.csv", 13, 194, 177)
+    followup("containment.csv", 11, 242, 234)
     if opts.refresh:
         refresh(qs, opts.refresh)

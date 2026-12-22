@@ -665,6 +665,26 @@ def shared_scan(m):
     )
 
 
+def plateau(m):
+    for k in (1, 2, 3, 5):
+        columns = {"reads": "reads", "errors": "false_negative"}
+        if k == 3:
+            columns["open"] = "uncertain_sign"
+        if k == 5:
+            columns = {"reads": "reads", "miss": "missed"}
+        m.group(
+            "results/plateau_summary", f"stable.{k}.", columns, window="main", rule="cardinality", k=k
+        )
+    m.group(
+        "results/plateau_summary",
+        "stable.",
+        {"certify": "reads"},
+        window="main",
+        rule="bound_sign",
+        k=0,
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -694,6 +714,7 @@ def report():
     later_observations(m)
     transfer_deletions(m)
     shared_scan(m)
+    plateau(m)
     return m
 
 
