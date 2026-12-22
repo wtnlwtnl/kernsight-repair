@@ -222,6 +222,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/liveness_results.py")
         call("src/transfer_results.py")
         call("src/removal_results.py")
+        call("src/workload_audit.py")
         call("src/profile_control.py")
         call("src/ui_results.py")
         call("src/runtime_pass.py")

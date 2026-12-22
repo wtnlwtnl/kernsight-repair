@@ -73,3 +73,15 @@ python -S src/removal_results.py --observed "$drop/raw" --builds "$drop/builds" 
   use **every** alternative even in range mode, where the strongest
   competitor could change. `comparison.csv` gives the corresponding
   counts for the eight additional keys and the 15 A-only keys.
+
+## Check the thresholds without the analysis code
+
+From the study root, run `python -I -S src/workload_audit.py --cell 10`.
+A second implementation reads the instruction archive, reconstructs
+the 31 keys and the identities of the matches, and prints the three
+process counts for each version on that key in ascending order.
+It then uses fractions and enumerates observed pairs and triples to
+check the decisions for every selected key, both reading rules and
+all four tolerances. The rank comparison uses the same whole-build
+denominator for both removals. The check reuses the original measurements.
+It neither reruns the compiler nor tests new configurations.
