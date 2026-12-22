@@ -1,0 +1,111 @@
+{
+  "argv": [
+    "--crate-name",
+    "clap_derive",
+    "--edition=2021",
+    "src/lib.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+    "--crate-type",
+    "proc-macro",
+    "--emit=dep-info,metadata",
+    "-C",
+    "prefer-dynamic",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--cfg",
+    "feature=\"default\"",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values(\"debug\", \"default\", \"deprecated\", \"raw-deprecated\", \"unstable-markdown\", \"unstable-v5\"))",
+    "-C",
+    "metadata=edaba80c93b9665a",
+    "-C",
+    "extra-filename=-c3d676aa7ae79529",
+    "--out-dir",
+    "$LAB/job-646/measurement/out",
+    "-L",
+    "dependency=$LAB/job-646/project/target/debug/deps",
+    "--extern",
+    "heck=$LAB/job-646/project/target/debug/deps/libheck-fbfc3d878a2447c8.rmeta",
+    "--extern",
+    "proc_macro2=$LAB/job-646/project/target/debug/deps/libproc_macro2-00567b51871e3e5d.rmeta",
+    "--extern",
+    "quote=$LAB/job-646/project/target/debug/deps/libquote-bbf8c755580cf578.rmeta",
+    "--extern",
+    "syn=$LAB/job-646/project/target/debug/deps/libsyn-7c5e62048cef3236.rmeta",
+    "--extern",
+    "proc_macro",
+    "-Zpolonius=off",
+    "-Znext-solver=coherence",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/job-646/measurement/incremental-state"
+  ],
+  "binaries": {
+    "driver": "7183a3f6fe277d9e20f9c5fb8ef39bf251893e3fd91f6038e2bb51e7f0a6d7f0",
+    "rustc": "d90ebc1dc8f168362d5c3b66e376bec458f2bb3bc106884bb6c00585d9d72d37",
+    "rustdoc": "9833a99361c06ebfaeaf6a227da3105a2af539a841e6116a5ecab24beed8b9f2",
+    "sysroot": "da7f9de91102ff86abf7948d0e5b18c51ca7fb9dc422206f245114fd8fdcf862"
+  },
+  "cargo": "cargo 1.99.0-beta.3 (5f94df478 2026-08-27)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "clap_derive",
+    "--profile",
+    "check",
+    "--",
+    "--record-ks-invocation",
+    "-Zpolonius=off",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 646,
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    1
+  ],
+  "input": "8507df2402c1e08a3cc72b6cf36743bfe7cdf087a942bee3120c8ad0613f774a",
+  "label": "1101",
+  "runs": [
+    {
+      "finished": "2026-12-22T03:33:01+00:00",
+      "instructions": 1528573847,
+      "patched": 0,
+      "prepared": "2026-12-22T03:32:32+00:00",
+      "repeat": 2,
+      "started": "2026-12-22T03:32:30+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T03:33:32+00:00",
+      "instructions": 1528576195,
+      "patched": 0,
+      "prepared": "2026-12-22T03:33:04+00:00",
+      "repeat": 3,
+      "started": "2026-12-22T03:33:01+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T03:34:08+00:00",
+      "instructions": 1528574124,
+      "patched": 0,
+      "prepared": "2026-12-22T03:33:35+00:00",
+      "repeat": 1,
+      "started": "2026-12-22T03:33:32+00:00",
+      "warm": 1
+    }
+  ],
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}
