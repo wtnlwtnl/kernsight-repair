@@ -133,7 +133,7 @@ def run_key(lab, root, info, row, output, inputs):
             (root / entry).rename(Path(old) / entry)
 
 
-def run_role(lab, output, group, inputs, role, pos, record):
+def run_role(lab, output, group, inputs, role, pos, record, *, archive_dir=HERE / "observations"):
     n = int(group[0]["event"])
     sha = group[0]["sha_" + role]
     expected = None
@@ -142,7 +142,7 @@ def run_role(lab, output, group, inputs, role, pos, record):
         name = f"{n}-{role}-{row['cell']}.json"
         check(row["sha_" + role] == sha, "different source")
         if not record:
-            expected = json.loads((HERE / "observations" / name).read_bytes())["archives"]
+            expected = json.loads((archive_dir / name).read_bytes())["archives"]
         if (output / name).is_file():
             old = json.loads((output / name).read_bytes())
             verified(old, row, role, pos, inputs, True)
