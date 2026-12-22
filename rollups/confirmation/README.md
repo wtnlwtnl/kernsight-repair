@@ -65,3 +65,33 @@ with the same paths, its own fresh build of dependencies for each key,
 a fixed set of version controls and no network use by Cargo during
 the experiment. Only compiler options and run metadata are released.
 The retained measurements use the leaf process of each build.
+
+## What recurred on the new machine?
+
+All 17 flagged keys on the five rollups were measured on all four
+revisions. This gives [68 triplicates](results/audit.csv) and 204
+fresh processes. We used [one row per key](results/keys.csv) and
+[one row per rollup](results/events.csv) at each margin and summary
+statistic. A local match needs **both** the whole and the chosen
+member to exceed the same parent by at least the specified margin.
+R orders by review overlap and S by changed paths. The table uses
+medians. The paired entries give R and S, in that order.
+
+| Rollup | Service keys | Whole at 0.2% | Matches at 0.1% | Matches at 0.2% |
+|---|---:|---:|---:|---:|
+| #161208 | 4 | 1 | 3 / 0 | 0 / 0 |
+| #164609 | 1 | 1 | 1 / 0 | 1 / 0 |
+| #167414 | 8 | 3 | 0 / 0 | 0 / 0 |
+| #167563 | 1 | 0 | 1 / 1 | 0 / 0 |
+| #167769 | 3 | 2 | 0 / 0 | 0 / 0 |
+
+On #164609, the original comparisons for both choices were missing.
+For `image-0.25.6` the merge cost 0.424% more instructions than its
+parent. The first choice by review (#164568) cost 0.416% more, and
+the first by path (#164581) cost 0.055% less. Even the smallest R
+versus largest parent count differed by 0.399%. This rollup supplies
+the only difference at 0.2%. The same difference holds across all
+repetitions. On #161208 only the median retained one whole-merge
+increase. None survived that range requirement. Neither changed
+choice in the following week supports an advantage at 0.2%. This
+targeted sample does not estimate the policy's average benefit.
