@@ -37,7 +37,7 @@ def classify(members, leader=LEADER):
 
 
 def schedule(label, items):
-    check(label in LABELS or label in REMOVALS or label == "fuse", "source state")
+    check(label in LABELS or label in REMOVALS or label in {"fuse", "inline"}, "source state")
     keys = sorted(items)
     random.Random(f"{EVENT}:transfer:{label}").shuffle(keys)
     return keys

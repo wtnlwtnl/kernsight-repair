@@ -1,0 +1,48 @@
+{
+  "base": "8abfdbc206f01eb3e07596c87801e7340e52cb44dc6975c53bc5426750747374",
+  "before": "fuse",
+  "edited": {
+    "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+    "compiler/rustc_passes/src/dead.rs": "596880feebecad2570ec5136a5f12e50620bec0d9ea4b4f44c02317688634842"
+  },
+  "files": 5611,
+  "fuse": {
+    "compiler/rustc_codegen_ssa/src/back/linker.rs": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+    "compiler/rustc_codegen_ssa/src/back/symbol_export.rs": "022b25091e85c82a506a226dc3bc32b03b2e0a03f83f66a0016651e24b18d60e",
+    "compiler/rustc_codegen_ssa/src/base.rs": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+    "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+    "compiler/rustc_parse/src/parser/mod.rs": "cb19d47b8d210e9f81b13a8690de92e1a97c4e297100cb41b275dd194013ed13",
+    "compiler/rustc_parse/src/parser/path.rs": "7974530f4267f0e50a00666064f0d20f67ce80b198a60b67c2005b6883d1dcfd",
+    "compiler/rustc_passes/src/dead.rs": "b326b9c851bfdeca1a4fc83d0a55472be0a8d6c95a7b6c451dae76983c990def"
+  },
+  "inputs": {
+    "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+    "compiler/rustc_passes/src/dead.rs": "b326b9c851bfdeca1a4fc83d0a55472be0a8d6c95a7b6c451dae76983c990def"
+  },
+  "label": "inline",
+  "original": {
+    "compiler/rustc_codegen_ssa/src/back/linker.rs": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e",
+    "compiler/rustc_codegen_ssa/src/back/symbol_export.rs": "e74c102aba1792372615e9d4b540d33fc71e76e9a83b1840d5627a501c874308",
+    "compiler/rustc_codegen_ssa/src/base.rs": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c",
+    "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+    "compiler/rustc_parse/src/parser/mod.rs": "5ce903ff9c7be0c97ed121a2856f512ffaaf6d4abe6c6cf93146efab560dae44",
+    "compiler/rustc_parse/src/parser/path.rs": "8ee243fc3952063cd234bb7c2e0b076f6e30e6bfe4bd37a5475eb8cb43f6fa0f",
+    "compiler/rustc_passes/src/dead.rs": "fa8665ef2ea7eb3e1ab347c9fe9c7311af1189c06aeb38f4ac040855905a9712"
+  },
+  "patches": {
+    "from-165760.patch": "d86f469a8eb0dd7842d70790febaf8b195bda9582fd517c3931064af85f8d4f5",
+    "from-fuse.patch": "1ff5462614d8ae2323649c2da195bf3f119205d06a950f71d2505a4b5a189abe"
+  },
+  "predecessor": "c8f80fd53d08f595ff5ab98361007d1cd8b61d9950a43fc82f0f785c9049052b",
+  "previous_tree": "26026a4b393d3a166029b50fc161e50900c4499ffaa82f49549ac5162c944eb8",
+  "result": {
+    "compiler/rustc_codegen_ssa/src/back/linker.rs": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+    "compiler/rustc_codegen_ssa/src/back/symbol_export.rs": "022b25091e85c82a506a226dc3bc32b03b2e0a03f83f66a0016651e24b18d60e",
+    "compiler/rustc_codegen_ssa/src/base.rs": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+    "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+    "compiler/rustc_parse/src/parser/mod.rs": "cb19d47b8d210e9f81b13a8690de92e1a97c4e297100cb41b275dd194013ed13",
+    "compiler/rustc_parse/src/parser/path.rs": "7974530f4267f0e50a00666064f0d20f67ce80b198a60b67c2005b6883d1dcfd",
+    "compiler/rustc_passes/src/dead.rs": "596880feebecad2570ec5136a5f12e50620bec0d9ea4b4f44c02317688634842"
+  },
+  "tree": "3dd7a8aba645b6c6630628494801fbef6c2a005dc5a32e6f68e90388fc18ef99"
+}

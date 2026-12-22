@@ -11,8 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from assets import TARGET, sha256
-from compare import probe
 from exercise import run
+from fusion.compare import probe
 from liveness import spot
 from measure import details, install, system, workspace
 from rerun import stamp

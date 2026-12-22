@@ -186,7 +186,9 @@ def run(
     for folder in (scratch, out):
         folder.mkdir(exist_ok=True, parents=True)
     for label in labels:
-        check(label != "fuse" or rust_src, "Fuse uses the linked comparison")
+        check(
+            label not in {"fuse", "inline"} or rust_src, "Fuse and Inline use the linked comparison"
+        )
         package = packs / (label + ".tar.zst")
         data = read(builds / (label + ".json"))
         check(
@@ -253,7 +255,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("lab", "builds", "packs", "driver", "scratch", "out"):
         p.add_argument(name, type=Path)
-    p.add_argument("--labels", choices=(*LABELS, "fuse"), nargs="+", default=LABELS)
+    p.add_argument("--labels", choices=(*LABELS, "fuse", "inline"), nargs="+", default=LABELS)
     p.add_argument("--only", nargs="+")
     controls = p.add_mutually_exclusive_group()
     controls.add_argument(

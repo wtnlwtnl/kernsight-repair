@@ -23,6 +23,8 @@ PATCHES = {"both": SPEC, "joint": EXTRA}
 
 
 def expected(label):
+    if label == "inline":
+        return json.loads((ROOT / "repair/sites/early/inputs.json").read_bytes())["tree"]
     if label == "fuse":
         spec = json.loads((ROOT / "repair/fusion/inputs.json").read_bytes())
         return spec["builds"][label]["tree"]

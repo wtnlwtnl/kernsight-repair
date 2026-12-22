@@ -169,16 +169,18 @@ def run(lab, builds, packs, output, labels, smoke, keep, *, extend=False):
         "capture shim",
     )
     if extend:
-        check(set(labels) <= {"parent", "whole", "joint", "fuse"}, "unsupported extension")
+        check(set(labels) <= {"parent", "whole", "joint", "fuse", "inline"}, "unsupported extension")
     else:
-        check("fuse" not in labels, "use the extended menu with Fuse")
+        check(
+            not {"fuse", "inline"}.intersection(labels), "use the extended menu with Fuse and Inline"
+        )
     check(len(os.sched_getaffinity(0)) == 1, "select a single CPU")
     output.mkdir(exist_ok=True, parents=True)
     failed = []
     for label in labels:
         if extend:
             items = extension()
-            if label == "fuse":
+            if label in {"fuse", "inline"}:
                 items.update(selected())
         build = json.loads((builds / (label + ".json")).read_bytes())
         package = packs / (label + ".tar.zst")
@@ -225,8 +227,8 @@ if __name__ == "__main__":
     p.add_argument("--archive", type=Path)
     p.add_argument("--record", action="store_true")
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--labels", nargs="+", choices=(*LABELS, *REMOVALS, "fuse"))
-    p.add_argument("--extend", action="store_true", help="27 new keys or all 58 for Fuse")
+    p.add_argument("--labels", nargs="+", choices=(*LABELS, *REMOVALS, "fuse", "inline"))
+    p.add_argument("--extend", action="store_true", help="27 new keys or all 58 for Fuse and Inline")
     p.add_argument("--cells", nargs="+", type=int)
     args = p.parse_args()
     paths = [d.resolve() for d in (args.lab, args.builds, args.packs, args.output)]

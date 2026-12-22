@@ -47,15 +47,14 @@ def outcomes(record, batch, names, binary, options, driver):
     return results, failures
 
 
-def pair(old, new):
+def pair(old, new, labels=("joint", "fuse")):
     a, f = old
     b, g = new
     check(a.keys() == b.keys(), "unpaired test revisions")
     for case in sorted(a):
         yield dict(
             test=case,
-            joint=a[case],
-            fuse=b[case],
+            **{labels[0]: a[case], labels[1]: b[case]},
             changed=int(a[case] != b[case]),
             added_failure=int(a[case] != "failed" and b[case] == "failed"),
             failure_digest=("same" if f[case] == g[case] else "different")
@@ -65,12 +64,19 @@ def pair(old, new):
 
 
 def compare(folder, builds):
-    spec = read(HERE)
     before = read(ROOT / "repair/transfer/builds/joint.json")
     after = read(builds / "fuse.json")
     check((before["label"], after["label"]) == ("joint", "fuse"), "paired builds")
     check(after["tree"] == read(FOLDER / "inputs.json")["builds"]["fuse"]["tree"], "wrong edit")
     check(after["binaries"] != before["binaries"], "identical binaries")
+    return compare_pair(before, after, folder)
+
+
+def compare_pair(before, after, folder, previous_folder=None):
+    spec = read(HERE)
+    labels = (before["label"], after["label"])
+    check(labels in (("joint", "fuse"), ("fuse", "inline")), "unsupported pair")
+    check((labels[0] == "joint") == (previous_folder is None), "harness source")
     common = read(BASE / "linked/joint-focused-0.json.gz")
     matched = []
     expected = set()
@@ -78,12 +84,13 @@ def compare(folder, builds):
     for mode, batch, names in menu(spec):
         options = command(spec) if mode == "compile" else panic_options(spec)
         stem = "run_pass" if mode == "positive" else "linked"
-        previous = read(BASE / stem / f"joint-{batch}.json.gz")
-        path = folder / f"fuse-{batch}.json.gz"
+        source = previous_folder or BASE / stem
+        previous = read(source / f"{labels[0]}-{batch}.json.gz")
+        path = folder / f"{labels[1]}-{batch}.json.gz"
         expected.add(path.name)
         a = outcomes(previous, batch, names, before, options, common)
         b = outcomes(read(path), batch, names, after, options, common)
-        for r in pair(a, b):
+        for r in pair(a, b, labels):
             matched.append(dict(mode=mode, batch=batch, **r))
             counts[mode, r["test"]] += 1
     check(expected == {f.name for f in folder.glob("*.json.gz")}, "unexpected cases")
@@ -93,7 +100,7 @@ def compare(folder, builds):
     return matched
 
 
-def summarize(rows):
+def summarize(rows, labels=("joint", "fuse")):
     for mode in ("compile", "positive", "panic", "edition"):
         subset = [r for r in rows if r["mode"] == mode]
         check(subset, "empty comparison")
@@ -101,7 +108,7 @@ def summarize(rows):
             mode=mode,
             revisions=len(subset),
             files=len({r["test"].split("#")[0] for r in subset}),
-            **{f"{v}_{s}": sum(r[v] == s for r in subset) for v in ("joint", "fuse") for s in STATES},
+            **{f"{v}_{s}": sum(r[v] == s for r in subset) for v in labels for s in STATES},
             changed=sum(r["changed"] for r in subset),
             added_failures=sum(r["added_failure"] for r in subset),
             same_output=sum(r["failure_digest"] == "same" for r in subset),

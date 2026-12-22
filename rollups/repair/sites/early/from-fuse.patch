@@ -1,0 +1,105 @@
+--- a/compiler/rustc_middle/src/middle/dead_code.rs
++++ b/compiler/rustc_middle/src/middle/dead_code.rs
+@@ -1,6 +1,10 @@
+ use rustc_hir::def_id::{LocalDefId, LocalDefIdMap, LocalDefIdSet};
+ use rustc_macros::StableHash;
+ use rustc_span::Span;
++use smallvec::SmallVec;
++
++/// Most fields recorded from a derive have just one observed read site.
++pub type OrderedReadSites = SmallVec<[LocalDefId; 1]>;
+ 
+ /// A single snapshot of dead-code liveness analysis state.
+ #[derive(Clone, Debug, StableHash)]
+@@ -8,7 +12,7 @@
+     pub live: LocalDefIdSet,
+     /// This maps defs that were only used from items annotated with
+     /// `#[rustc_trivial_field_reads]` to those items
+-    pub sites_by_defid: LocalDefIdMap<Vec<LocalDefId>>,
++    pub sites_by_defid: LocalDefIdMap<OrderedReadSites>,
+     /// For each of the items annotated with `#[rustc_trivial_field_reads]`,
+     /// we store the attr span here, so we can use it for diagnostics if needed
+     pub sites: LocalDefIdMap<Span>,
+--- a/compiler/rustc_passes/src/dead.rs
++++ b/compiler/rustc_passes/src/dead.rs
+@@ -20,7 +20,9 @@
+ use rustc_lint_defs::builtin::{DEAD_CODE, DEAD_CODE_PUB_IN_BINARY};
+ use rustc_lint_defs::{self as lint, Lint, StableLintExpectationId};
+ use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
+-use rustc_middle::middle::dead_code::{DeadCodeLivenessSnapshot, DeadCodeLivenessSummary};
++use rustc_middle::middle::dead_code::{
++    DeadCodeLivenessSnapshot, DeadCodeLivenessSummary, OrderedReadSites,
++};
+ use rustc_middle::middle::privacy::Level;
+ use rustc_middle::query::Providers;
+ use rustc_middle::ty::{self, AssocTag, TyCtxt};
+@@ -127,10 +129,35 @@
+     trivial_usage_site: Option<LocalDefId>,
+ }
+ 
++// A generated method can be the only reader of many different fields.
++// Allocate a set only once there are two distinct readers of this field.
++#[derive(Clone)]
++enum ReadSites {
++    One(LocalDefId),
++    Many(FxHashSet<LocalDefId>),
++}
++
++impl ReadSites {
++    fn record(&mut self, site: LocalDefId) {
++        match self {
++            Self::One(first) if *first == site => {}
++            Self::One(first) => {
++                let mut sites = FxHashSet::default();
++                sites.insert(*first);
++                sites.insert(site);
++                *self = Self::Many(sites);
++            }
++            Self::Many(sites) => {
++                sites.insert(site);
++            }
++        }
++    }
++}
++
+ #[derive(Default, Clone)]
+ struct LiveSymbols {
+     live: LocalDefIdSet,
+-    sites_by_defid: LocalDefIdMap<FxHashSet<LocalDefId>>,
++    sites_by_defid: LocalDefIdMap<ReadSites>,
+     sites: LocalDefIdMap<Span>,
+ }
+ 
+@@ -141,7 +168,10 @@
+                 // Only remember the trivial usage of the field
+                 // if it it is dead or has only used trivially before
+                 if !self.live.contains(&def_id) {
+-                    self.sites_by_defid.entry(def_id).or_default().insert(site);
++                    self.sites_by_defid
++                        .entry(def_id)
++                        .and_modify(|sites| sites.record(site))
++                        .or_insert(ReadSites::One(site));
+                 }
+             }
+             None => {
+@@ -160,10 +190,16 @@
+             .sites_by_defid
+             .items()
+             .map(|(def_id, site_ids)| {
+-                #[expect(rustc::potential_query_instability)]
+-                let mut site_ids = site_ids.iter().copied().collect::<Vec<_>>();
+-                site_ids.sort_unstable_by_key(|id| tcx.def_path_hash(id.to_def_id()));
+-                (*def_id, site_ids)
++                let ordered = match site_ids {
++                    ReadSites::One(site) => OrderedReadSites::from_buf([*site]),
++                    ReadSites::Many(many) => {
++                        #[expect(rustc::potential_query_instability)]
++                        let mut ordered = many.iter().copied().collect::<OrderedReadSites>();
++                        ordered.sort_unstable_by_key(|id| tcx.def_path_hash(id.to_def_id()));
++                        ordered
++                    }
++                };
++                (*def_id, ordered)
+             })
+             .collect();
+         DeadCodeLivenessSnapshot { live: self.live, sites_by_defid, sites: self.sites }
