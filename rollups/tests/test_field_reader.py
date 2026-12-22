@@ -6,11 +6,26 @@ from pathlib import Path
 
 import msgpack
 
-from field_check import audit
+from field_check import audit, title_changes
 from field_reader import details
 from records import DIMS, X86
 
 P, W, A, B = ("".join([c] * 40) for c in "abcd")
+
+
+class IndexingCheck(unittest.TestCase):
+    def test_preserve_the_original_and_report_both_directions(self):
+        search = dict(term="rollup", ids=[1, 2], fetched="2026-12-22T00:00:12Z")
+        later = dict(
+            search, ids=[2, 3, 4], rollups=[2, 3], fetched="2026-12-22T06:00:03Z", sha256="e" * 64
+        )
+        base = dict(day="2026-12-21", searches=[search])
+        repeat = dict(day=base["day"], searches=[later])
+        self.assertEqual(title_changes(base, repeat), [dict(term="rollup", new=[3], lost=[1])])
+        self.assertEqual(search["ids"], [1, 2])
+        for kw in (dict(fetched="2026-12-22T05:59:59Z"), dict(rollups=[1, 2, 3]), dict(term="other")):
+            with self.assertRaises(ValueError):
+                title_changes(base, dict(repeat, searches=[later | kw]))
 
 
 class Example:

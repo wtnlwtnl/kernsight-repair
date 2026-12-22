@@ -171,6 +171,18 @@ at a **new** snapshot use
 `python src/field_reader.py NEW_CACHE NEW_FILE.json` with the collection
 dependencies, followed by `python src/field_reader.py NEW_CACHE REPLAY.json --offline`.
 Keep new observations separate. The search index and measurements can
-change. Since the first two lookups were near midnight, we will repeat
-just those title searches after 06:00 UTC as an indexing check. We will
-report any difference without revising the original operational result.
+change.
+
+## Indexing lag
+
+The initial lookups were close to midnight. At 06:00:03 and 06:00:05 UTC
+on 22 December we repeated [only the two title searches](reader_live/index.json)
+for the previous UTC day, as planned. Both returned exactly the same three
+IDs as the first pass. The response digests differed between snapshots.
+This checks the event frame, not the stability of individual comments or
+measurements. It cannot rule out missed PRs outside the search pattern.
+The operational results use the first snapshot only.
+
+To repeat the two queries with a new empty cache, add `--titles` to the
+collection command above. The offline check compares the original and
+later lists and reports both additions and removals.

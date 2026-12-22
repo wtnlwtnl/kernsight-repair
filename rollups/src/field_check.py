@@ -81,6 +81,31 @@ def score(doc):
     return verify_events(doc, "2026-12-22T00:00:00Z")
 
 
+def title_changes(doc, later):
+    """Report additions and losses, leaving the initial decision frame intact."""
+    check(doc["day"] == later["day"] == "2026-12-21", "search day")
+    out = []
+    for base, repeat in zip(doc["searches"], later["searches"], strict=True):
+        check(base["term"] == repeat["term"] and SHA.fullmatch(repeat["sha256"]), "search identity")
+        check(
+            repeat["fetched"] >= "2026-12-22T06:00:00Z" > base["fetched"],
+            "index lag timing",
+        )
+        ids, rollups = repeat["ids"], repeat["rollups"]
+        check(
+            ids == sorted(set(ids)) and rollups == sorted(set(rollups)) and set(rollups) <= set(ids),
+            "repeat title filter",
+        )
+        out.append(
+            dict(
+                term=base["term"],
+                new=sorted(set(rollups) - set(base["ids"])),
+                lost=sorted(set(base["ids"]) - set(rollups)),
+            )
+        )
+    return out
+
+
 def verify_events(doc, cutoff):
     out = []
     for r in doc["events"]:
@@ -131,7 +156,12 @@ def verify_events(doc, cutoff):
 
 
 if __name__ == "__main__":
-    result = score(json.loads(PROJECTION.read_bytes()))
+    doc = json.loads(PROJECTION.read_bytes())
+    result = score(doc)
+    print(
+        "Second title search",
+        title_changes(doc, json.loads(PROJECTION.with_name("index.json").read_bytes())),
+    )
     write(ROOT / "results/field_day.csv", result)
     for row in result:
         print(row["event"], row["status"], row["check"])

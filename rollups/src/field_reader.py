@@ -111,7 +111,7 @@ def details(client, pr, size):
     return dict(**record, status="decided", audit=audit)
 
 
-def run(client):
+def run(client, *, titles=False):
     frame = {}
     searches = []
     for term in ("rollup", '"pull requests"'):
@@ -121,12 +121,18 @@ def run(client):
         searches.append(
             dict(term=term, ids=sorted(result), fetched=meta["fetched"], sha256=meta["sha256"])
         )
+        if titles:
+            searches[-1]["rollups"] = sorted(
+                n for n, p in result.items() if TITLE.search(p["title"].strip())
+            )
         for n, pr in result.items():
             m = TITLE.search(pr["title"].strip())
             if not m:
                 continue
             info = (int(m[1]), pr["pull_request"]["merged_at"])
             check(frame.setdefault(n, info) == info, "inconsistent search responses")
+    if titles:
+        return dict(day=str(DAY), searches=searches)
     events = []
     for pr, (size, merged) in sorted(frame.items(), key=lambda item: item[1][1]):
         result = details(client, pr, size)
@@ -140,7 +146,10 @@ if __name__ == "__main__":
     p.add_argument("cache", type=Path)
     p.add_argument("output", type=Path, help="new file for inspection before release")
     p.add_argument("--offline", action="store_true")
+    p.add_argument("--titles", action="store_true", help="repeat only the two title searches")
     a = p.parse_args()
     if a.output.exists() or (not a.offline and stamp()[:10] <= str(DAY)):
         p.error("use an unused output path after the end of the specified UTC day")
-    put(a.output, run(Cache(a.cache, offline=a.offline, pause=2.0)))
+    if a.titles and not a.offline and stamp() < "2026-12-22T06:00:00Z":
+        p.error("the second title search belongs after 06:00 UTC")
+    put(a.output, run(Cache(a.cache, offline=a.offline, pause=2.0), titles=a.titles))
