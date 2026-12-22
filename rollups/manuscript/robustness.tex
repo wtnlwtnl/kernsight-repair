@@ -93,6 +93,44 @@ Even counting the same event twice could conceal different member identities. We
 
 Applying Eq.~\eqref{eq:lower} gives a direct test of the one-member explanation. Let every potential winner claim all of its own disputed matches. If none can cover all confirmed configurations, a positive gain is unavoidable under any resolution of the disagreements. This holds in 10 of 41 events, with a possible maximum of 12. In \pr{165760}, 96 configurations trigger on both architectures. Of these, 75 have a common member match and at least 29 of the 75 lie beyond any one member, even with this allowance. The same exercise after requiring both five-position fits on x86-64 leaves 10--12 positive events out of 36. Applying a 0.5\% floor on each architecture to both the whole and member comparisons gives five to six of 28. These are counts on selected shared workloads. Platform disagreements can be real. Treating them as undetermined expresses sensitivity to how one resolves those differences.
 
+\subsection{Are the competing PRs nearly tied?}\label{sec:margin}
+
+A member that just missed an alert might have cost almost as much as a member that matched it. We therefore \data{context/MARGINS.md}{held the original alerts fixed} and compared members directly. For each possible first choice $j$ we counted the keys that $j$ missed and on which a matching member $i$ used at least $\delta$ more instructions in relative terms. If $X_{ik}$ is the count for $P+i$ on key $k$, the smallest such loss is
+\begin{equation}
+ G_{\delta} = \min_j\left|\left\{k\in U\setminus H_j:\
+ \exists i,\ k\in H_i,\quad X_{ik}\geq(1+\delta)X_{jk}
+ \right\}\right|,\quad \delta>0.
+ \label{eq:margin}
+\end{equation}
+The count on $P$ affects the choice of alerts but cancels from the direct comparison. Dropping the inequality recovers $G$.
+
+At 0.2\%, \rv{margin.original.20} of \rv{complete} panels retained a gain (mean \rv{margin.original.rate} points). The magnitude floor in Fig.~\ref{fig:sensitivity} also gave \rv{margin.floor.positive} positives, among \rv{margin.floor.n} eligible panels, but only \rv{margin.floor.same} were the same rollups. Requiring the same pair of PRs to differ by at least 0.2\% on cycles as well left \rv{margin.cycles.20} of \rv{complete} (mean \rv{margin.cycles.rate} points). This does not require a cycle alert. Requiring the same match, miss and instruction margin on both architectures retained all \rv{margin.architecture.20} positive cases found by the lower bound among the \rv{margin.architecture.n} aligned panels.
+
+\begin{table}[tbp]
+\caption{Number of rollups with extra evidence beyond every individual PR. The denominator in each column stays fixed. The first row omits the direct comparison of member counts. The first, third and fourth columns require service matches on x86-64. The second requires the same member to match and the same alternative to miss on both platforms. Cycles adds a second margin on the same two members. Week uses the later x86-64 sample}\label{tab:margins}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Required gap & x86-64 & Both targets & Cycles & Week\\
+\midrule
+Rollups & \rv{margin.original.n} & \rv{margin.architecture.n} & \rv{margin.cycles.n} & \rv{margin.later.n}\\
+\midrule
+Service classifications only & \rv{margin.original.flags} & \rv{margin.architecture.flags} & \rv{margin.cycles.flags} & \rv{margin.later.flags}\\
+Strictly higher & \rv{margin.original.strict} & \rv{margin.architecture.strict} & \rv{margin.cycles.strict} & \rv{margin.later.strict}\\
+At least 0.1\% & \rv{margin.original.10} & \rv{margin.architecture.10} & \rv{margin.cycles.10} & \rv{margin.later.10}\\
+At least 0.2\% & \rv{margin.original.20} & \rv{margin.architecture.20} & \rv{margin.cycles.20} & \rv{margin.later.20}\\
+At least 0.5\% & \rv{margin.original.50} & \rv{margin.architecture.50} & \rv{margin.cycles.50} & \rv{margin.later.50}\\
+At least 1\% & \rv{margin.original.100} & \rv{margin.architecture.100} & \rv{margin.cycles.100} & \rv{margin.later.100}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{How much evidence does the reader need to see?}
+In \emph{all} \rv{margin.original.different} positive x86-64 panels at 0.2\%, two keys from different benchmarks sufficed to exhibit a loss for every PR (Table~\ref{tab:margins}). For example, in \pr{165760}, \pr{165458} matched on \code{await-call-tree} and exceeded each other member by at least 2.92\% on both architectures. This ruled out all 23 alternatives. On JSON documentation for \code{derive}, \pr{165569} matched and exceeded \pr{165458}, which missed, by at least 0.37\% on both. These two keys demonstrate the omission once the member counts are known. They tell us neither how many member results we must open to find them nor how many PRs we need to cover $U$.
+
+A single key cannot rule out its own matching member. Two need not suffice either. If three PRs each miss a different one of three keys, each pair of keys has a common match. We searched all key pairs and \data{src/margin_audit.py}{verified} the resulting examples directly against the recorded counts. The \data{results/margin_examples.csv}{examples} identify a challenger for each PR. When the minimum is zero, the checker tests the reported first choice against every eligible key.
+
 \subsection{Do selected additional matches recur on a new machine?}\label{sec:repeat}
 
 We attempted one repetition for each of the \rv{gain} rollups with $G>0$. We chose a best member $A$, breaking ties by roster. Among keys that another member matched and $A$ missed, we chose the one cheapest on $P$ (then lowest key ID) and the first member $B$ that matched it. Here $A$ and $B$ denote the builds of the two individual PRs on $P$. Their identities vary by rollup. This \data{replication/PLAN.md}{selection} favors inexpensive compiles and successes in the original archive. The question is whether the selected contrast persists. These runs cannot estimate the prevalence of multiple causes.

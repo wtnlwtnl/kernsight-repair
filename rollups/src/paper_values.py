@@ -301,6 +301,25 @@ def main_example(m):
     )
 
 
+def member_margins(m):
+    for group in ("original", "architecture", "cycles", "later"):
+        for rule in ("flags", "strict", "10", "20", "50", "100"):
+            fields = {rule: "positive"}
+            if rule == "20":
+                fields["n"] = "n"
+                if group in ("original", "cycles"):
+                    fields["rate"] = ("mean", percent)
+                if group == "original":
+                    fields["different"] = "distinct"
+            m.group("results/margin_summary", "margin." + group + ".", fields, view=group, rule=rule)
+    m.group(
+        "results/margin_overlap",
+        "margin.floor.",
+        {"same": "shared", "n": "floor_denominator", "positive": "floor"},
+        bp=20,
+    )
+
+
 def report():
     m = Numbers()
     main_example(m)
@@ -600,6 +619,7 @@ def report():
             mode="trusted",
         )
     article_tables(m)
+    member_margins(m)
     return m
 
 
