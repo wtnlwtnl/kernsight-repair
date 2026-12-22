@@ -186,6 +186,12 @@ def main(folder, write):
     check(
         doc == recalculated and index.read_bytes() == links, "figure, data, notes or template changed"
     )
+    preview = folder / "overview.svg"
+    check(data[0]["fn"] == "design" and data[0]["n"] == 1, "repository figure")
+    first = base64.b64decode(data[0]["img"], validate=True)
+    if write:
+        preview.write_bytes(first)
+    check(preview.read_bytes() == first, "repository overview differs from the first figure")
     print(
         "Verified",
         len(data),

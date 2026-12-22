@@ -1861,6 +1861,919 @@ def shared_walk():
     save(fig, 20)
 
 
+def input_cost():
+    """Check the equality of full-size increases by moving the two sizes independently."""
+    fig, ax = canvas(110)
+    ax.set_ylim(-8, 102)
+    folder = "replication/results"
+    data = read("blob_deltas", folder)
+    newer = read("merge_blob_deltas", folder)
+    ledger = read("loop_full", folder)
+    body = read("position_candidates", folder)
+    text(ax, 0.6, 98.3, "a", TEAL, True, sz=9)
+    text(
+        ax, 5.3, 98.3, "Change in excess instructions after adding data (millions)", INK, True, sz=8.8
+    )
+    labels = [
+        (163111, "m163108", "PR #163108"),
+        (163111, "w", "Rollup #163111"),
+        (166613, "w", "Rollup #166613"),
+    ]
+    text(ax, 0.5, 88.8, "Text", FADE, True, sz=8.15)
+    text(ax, 0.5, 84.7, "MiB", FADE, False, sz=7.9)
+    for pos, t in enumerate([30, 15, 0]):
+        text(ax, 8.3, 79.8 - pos * 6.5, str(t), FADE, True, "right", 8.1)
+    for n, (event, role, caption) in enumerate(labels):
+        centre = 27.1 + n * 36.8
+        text(ax, centre, 91.6, caption, BLUE, True, "center", 8.25)
+        table = data if event == 163111 else newer[newer.method == "ci"]
+        table = table[(table.role == role) & (table.setting != "utf8")]
+        check(len(table) == (9 if event == 163111 else 4), "size grid")
+        line(ax, centre - 16.8, 89, centre + 16.8, 89, BLUE)
+        for j, b in enumerate([0, 15, 30]):
+            x = centre + (j - 1) * 11.35
+            text(ax, x, 86.0, str(b), FADE, True, "center", 8.1)
+            for p, t in enumerate([30, 15, 0]):
+                y = 79.8 - p * 6.5
+                item = table[(table.binary_mib == b) & (table.text_mib == t)]
+                if item.empty:
+                    check(event == 166613 and (b == 15 or t == 15), "missing corner")
+                    text(ax, x, y, "–", GREY, False, "center", 8)
+                    continue
+                v = item.adjusted.item() / 1e6
+                fill, color = (
+                    (PALE, INK)
+                    if abs(v) < 0.5
+                    else (LT, INK)
+                    if abs(v) < 1.5
+                    else ("#88BFB8", INK)
+                    if abs(v) < 2.5
+                    else ("#307D76", WHITE)
+                    if abs(v) < 3.5
+                    else ("#155350", WHITE)
+                )
+                box(ax, x - 5.52, y - 3, 11.07, 6, fill)
+                text(
+                    ax,
+                    x,
+                    y,
+                    ("0" if abs(v) < 0.005 else f"{v:.2f}").replace("-", "−"),
+                    color,
+                    abs(v) > 3.5,
+                    "center",
+                    8,
+                )
+    text(ax, 63.8, 60.8, "Binary input (MiB)", FADE, True, "center", 8.1)
+    text(ax, 0.6, 54.1, "b", TEAL, True, sz=9)
+    text(ax, 5.3, 54.1, "Where did the extra work occur?  Both inputs at 30 MiB", INK, True, sz=8.6)
+    # The residual excludes only labels that were actually available.
+    columns = [49.3, 66.8, 83.4, 100.4, 118.0]
+    for x, lab in zip(columns, ("Binary", "Resize", "Text", "Other", "Total"), strict=True):
+        text(ax, x, 48.8, lab, FADE, True, "right", 8.1)
+    line(ax, 0.7, 46.4, 118.3, 46.4, INK)
+    for j, (event, role, name) in enumerate(labels):
+        part = ledger[(ledger.event == event) & (ledger.role == role) & (ledger.method == "ci")]
+        check(len(part) == 1, "one ledger")
+        y = 43.2 - j * 5.6
+        text(ax, 0.7, y, name, INK, False, sz=8.1)
+        for x, k in zip(
+            columns,
+            ("byte_excess", "resize_excess", "text_excess", "remainder", "total_excess"),
+            strict=True,
+        ):
+            value = part.iloc[0][k]
+            if not np.isfinite(value):
+                check(event == 166613 and k == "resize_excess", "label coverage")
+                text(ax, x, y, "–", FADE, False, "right", 8.1)
+                continue
+            highlight = abs(value) > 1e6 and k != "total_excess"
+            if highlight:
+                box(ax, x - 14.8, y - 2.5, 15.6, 5, LT)
+            text(
+                ax,
+                x,
+                y,
+                ("0" if abs(value) < 500 else f"{value / 1e6:.3f}").replace("-", "−"),
+                TEAL if highlight else INK,
+                abs(value) > 1e6,
+                "right",
+                8.15,
+            )
+    line(ax, 0.7, 28.8, 118.3, 28.8)
+    text(ax, 0.6, 24.35, "c", TEAL, True, sz=9)
+    text(
+        ax,
+        5.3,
+        24.35,
+        "Instructions in the loop that made one more pass per 16 bytes",
+        INK,
+        True,
+        sz=8.6,
+    )
+
+    def sequence(event, role, label):
+        scoped = body[
+            (body.event == event)
+            & (body.role == role)
+            & (body.label == label)
+            & (body.step == 983040)
+        ]
+        check(
+            set(scoped.axis)
+            == (
+                {"binary", "text"}
+                if label == "resize"
+                else {"binary"}
+                if label == "byte"
+                else {"text"}
+            ),
+            "wrong contrasts",
+        )
+        hits = scoped[scoped.exact == 1]
+        check(
+            len(hits) == len(set(scoped.axis))
+            and len(set(hits.candidate)) == 1
+            and len(set(hits.body)) == 1,
+            "execution count",
+        )
+        return hits.body.iloc[0].split()
+
+    variants = [(163111, "m163108", "byte"), (163111, "w", "resize"), (166613, "w", "text")]
+    baseline = [sequence(n, "p", label) for n, _, label in variants]
+    seqs = [sequence(n, k, label) for n, k, label in variants]
+    ref = baseline[0]
+    check(all(s == ref for s in baseline) and len(ref) == 10, "corresponding parents")
+    check(
+        seqs[0] == seqs[2] == ref[:5] + ["mov", "mov"] + ref[5:]
+        and seqs[1] == ref[:4] + ["movabs"] + ref[4:],
+        "interleaving",
+    )
+    for j, name in enumerate(["Parents", "#163108", "#163111", "#166613"]):
+        y = 18 - 6.5 * j
+        text(ax, 0.7, y, name, INK, False, sz=8.1)
+        extra1 = "movabs" if j == 2 else ""
+        extra2 = "mov" if j in (1, 3) else ""
+        row = ref[:4] + [extra1] + [ref[4]] + [extra2, extra2] + ref[5:]
+        check([s for s in row if s] == (ref if j == 0 else seqs[j - 1]), "alignment")
+        x = 18.4
+        for t, op in enumerate(row):
+            width = 11.9 if t == 4 else 7.36
+            marked = t in (4, 6, 7)
+            if op:
+                box(ax, x, y - 2.7, width - 0.34, 5.4, TEAL if marked else PALE)
+                text(
+                    ax,
+                    x + (width - 0.34) / 2,
+                    y,
+                    op,
+                    WHITE if marked else INK,
+                    marked,
+                    "center",
+                    7.85,
+                )
+            else:
+                line(ax, x + 0.4, y, x + width - 0.8, y, GRID)
+            x += width
+    save(fig, 21)
+
+
+def scaling():
+    """Compare the two outputs with the same functions and external consumer."""
+    df = read("scaling_cells", "repair/scaling/results")
+    check(len(df) == 18 and df.failures.eq(0).all(), "check missing settings")
+    tab = df.set_index(["family", "amount", "mode"])
+    check(tab.index.is_unique, "repeated setting")
+    rows = [("empty", 0)] + [
+        (kind, n) for n in (16, 128, 1024, 4096) for kind in ("ordinary", "named")
+    ]
+    styles = {
+        "named": (TEAL, "s", "Explicit"),
+        "ordinary": (BLUE, "o", "Ordinary"),
+        "empty": (FADE, "D", "Base"),
+    }
+    fig, ax = canvas(85)
+    text(ax, 0.4, 81.8, "Dependency", INK, True, sz=8.6)
+    text(ax, 38.6, 81.8, "Symbols at link", INK, True, "center", 8.55)
+    text(ax, 86.3, 81.8, "Compiler instructions saved", INK, True, "center", 8.1)
+    for a, b in ((0.4, 22.7), (24.7, 52.55), (54.8, 118.4)):
+        line(ax, a, 79.13, b, 79.13, c=FADE)
+    for x, k in [
+        (0.5, "Names"),
+        (20, "Extra"),
+        (31.2, "Visited"),
+        (45.3, "Reused"),
+        (70.35, "Exe. (millions)"),
+        (104, "Obj. (thousands)"),
+    ]:
+        text(ax, x, 75.75, k, FADE, True, "left" if x == 0.5 else "center", 7.86)
+
+    def centre(i):
+        return 69.8 - 5.65 * i
+
+    for i, (kind, n) in enumerate(rows):
+        colour, _, name = styles[kind]
+        a = tab.loc[kind, n, "link"]
+        check(a.compared and a.after == max(a.before_export, a.before_link), "trace")
+        y = centre(i)
+        if i in [1, 2, 5, 6]:
+            box(ax, 0.2, y - 2.825, 118.55, 5.65, PALE)
+        text(ax, 0.43, y, name, colour, kind == "named", sz=7.93)
+        if i % 2 == 1 or not i:
+            text(ax, 23.8, y - (2.83 if i else 0), f"{n:,}", INK, False, "right", 7.93)
+        for x, v in [(36.7, a.after), (50.2, a.shared)]:
+            text(ax, x, y, f"{int(v):,}", INK, False, "right", 7.93)
+    for mode, left, right in [("link", 55.2, 85.8), ("obj", 90.6, 117)]:
+        part = df[df["mode"] == mode]
+        qmin = min(0, part.low.min() / 1e3)
+        qmax = max(0, part.high.max() / 1e3)
+        desired = max(0.01, (qmax - qmin) / 3.45)
+        unit = 10 ** np.floor(np.log10(desired))
+        step = next(m * unit for m in (1, 2, 2.5, 5, 10) if m * unit >= desired)
+        lo = np.floor(qmin / step)
+        hi = np.ceil(qmax / step)
+        if lo == hi:
+            lo, hi = -1, 1
+
+        def where(value, x0=left, x1=right, base=lo, top=hi, unit=step):
+            return x0 + (value / unit - base) * (x1 - x0) / (top - base)
+
+        for tick in np.arange(lo, hi + 1):
+            x = where(tick * step)
+            line(ax, x, 22.0, x, 72.4, c=GRID if tick else GREY, lw=0.7)
+            text(
+                ax,
+                x,
+                18.4,
+                f"{tick * step / (1000 if mode == 'link' else 1):g}".replace("-", "−"),
+                FADE,
+                False,
+                "center",
+                7.7,
+            )
+        for i, (kind, n) in enumerate(rows):
+            c, m, _ = styles[kind]
+            row = tab.loc[kind, n, mode]
+            y = centre(i)
+            a, b, x = [where(t / 1000) for t in (row.low, row.high, row.saved)]
+            line(ax, a, y, b, y, c, 1.14, zorder=3)
+            for z in (a, b):
+                line(ax, z, y - 0.65, z, y + 0.65, c, 0.65, zorder=3)
+            ax.plot(
+                x,
+                y,
+                marker=m,
+                mew=0.82,
+                ms=4.8 if m == "o" else 4.2,
+                mec=c,
+                mfc=WHITE if m == "o" else c,
+                lw=0,
+                zorder=4,
+            )
+    line(ax, 0.3, 14.7, 118.4, 14.7)
+    text(
+        ax,
+        0.5,
+        10.6,
+        "Same consumer. Each added function uses the C calling convention.",
+        FADE,
+        False,
+        sz=8,
+    )
+    text(
+        ax,
+        0.5,
+        5.4,
+        "Positive values favor the shared scan. Horizontal scales differ by output.",
+        INK,
+        True,
+        sz=7.95,
+    )
+    save(fig, 22)
+
+
+def native():
+    """Changes in instructions and two native clocks on the same probes."""
+    items = [
+        ("hello_debug", "Debug"),
+        ("hello_opt", "Optimized"),
+        ("unused", "Unused"),
+        ("derive_doc", "Docs"),
+        ("path8", "Path 8"),
+        ("path4", "Path 4"),
+        ("path1", "Path 1"),
+    ]
+    originals = "repair/results"
+    costs = read("five_inputs", "repair/liveness/results").query(
+        "version=='joint' and mode=='link' and baseline=='whole'"
+    )
+    joint = dict(zip(costs.input, costs.delta_pct, strict=True))
+    runs = read("runs", originals).query("version=='whole' and input in ['path4','path1']")
+    for r in (
+        read("paired", "repair/liveness/results")
+        .query("version=='joint' and input in ['path4','path1']")
+        .itertuples()
+    ):
+        old = runs[runs.input == r.input]
+        check(len(old) == 3 and old.status.eq(0).all(), "missing path profile")
+        joint[r.input] = 100 * (r.mid / old.instructions.median() - 1)
+    later = read("fusion_probes", "repair/fusion/results").query(
+        "label=='fuse' and mode=='link' and previous=='joint'"
+    )
+    scan = dict(zip(later.input, later.step_bp / 100, strict=True))
+    check(
+        set(joint) == {k for k, _ in items} == set(scan) | {"path4"} and "path4" not in scan,
+        "probe series",
+    )
+    fig, bg = canvas(138)
+
+    def panel(top, part, title, path, action, base, cost, colour):
+        df = read("paired", path)
+        primary = df[df.contrast.isin([action, "xw"])]
+        groups = read("groups", path)
+        detail = groups[groups.contrast.isin([action, "xw"])]
+        check(
+            primary.pairs.eq(96).all() and detail.pairs.eq(24).all(), "failed process, review chart"
+        )
+        tab = read("roles", path)
+        times = tab[(tab.role == base) & (tab.metric == "elapsed")].set_index("task")
+        check(set(times.index) == set(joint), "different probes")
+        big = max(detail.median_pct.abs().max(), primary.median_pct.abs().max())
+        bound = next(
+            x
+            for x in (0.2, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100)
+            if x >= big * 1.04
+        )
+        paired = primary.set_index(["metric", "task", "contrast"])
+        check(len(primary) == 28 and paired.index.is_unique and len(detail) == 112, "timing records")
+        label(bg, 0.5, top, part, title)
+        for x, s in (
+            (0.5, "Input"),
+            (23.4, "Work"),
+            (38.7, "Base (ms)"),
+            (64.3, "Elapsed (%)"),
+            (101, "CPU (%)"),
+        ):
+            text(bg, x, top - 5.5, s, INK, True, "left" if x == 0.5 else "center", 7.9)
+        line(bg, 0.4, top - 8, 118.5, top - 8)
+        for i, (task, word) in enumerate(items):
+            y = top - 12.15 - 6.55 * i
+            text(bg, 0.55, y, word, sz=7.93)
+            if task not in cost:
+                val = "–"
+            elif abs(cost[task]) < 0.005:
+                val = "0.00%"
+            else:
+                val = f"{cost[task]:+.2f}%".replace("-", "−")
+            text(bg, 29.6, y, val, INK, False, "right", 7.85)
+            text(bg, 44.4, y, f"{times.loc[task, 'median_ms']:.2f}", FADE, False, "right", 7.9)
+        for metric, center in (("elapsed", 64.3), ("cpu", 101)):
+            scale = 15.1 / bound
+            for k in (-1, 0, 1):
+                x = center + 15.1 * k
+                line(bg, x, top - 54.45, x, top - 8.5, FADE if k == 0 else GRID, lw=0.67)
+                text(
+                    bg,
+                    x,
+                    top - 57.3,
+                    "0" if k == 0 else f"{bound * k:+g}".replace("-", "−"),
+                    FADE,
+                    False,
+                    "center",
+                    7.85,
+                )
+            for j, (task, _) in enumerate(items):
+                for code, offset, color in ((action, 1.22, colour), ("xw", -1.22, FADE)):
+                    row = paired.loc[metric, task, code]
+                    y = top - 12.15 - 6.55 * j + offset
+                    a, b = (center + scale * c for c in (row.minimum_group, row.maximum_group))
+                    line(bg, a, y, b, y, color, 0.98)
+                    for v in (a, b):
+                        line(bg, v, y - 0.62, v, y + 0.62, color, 0.65)
+                    bg.plot(
+                        center + scale * row.median_pct,
+                        y,
+                        marker="o" if code == action else "D",
+                        ms=4.15 if code == action else 3.33,
+                        mfc=color if code == action else WHITE,
+                        mec=color,
+                        mew=0.8,
+                        zorder=4,
+                    )
+        line(bg, 0.5, top - 54.9, 45.8, top - 54.9)
+
+    panel(
+        134.6,
+        "a",
+        "Joint relative to the whole merge (W)",
+        "repair/native/results",
+        "jw",
+        "w",
+        joint,
+        BLUE,
+    )
+    panel(
+        71.4, "b", "Fuse relative to Joint", "repair/native/followup/results", "fj", "j", scan, TEAL
+    )
+    line(bg, 0.5, 9.9, 118.5, 9.9)
+    for x, s, c, m in (
+        (2.4, "Joint", BLUE, "o"),
+        (20, "Fuse", TEAL, "o"),
+        (37, "Two copies of W", FADE, "D"),
+    ):
+        bg.plot(
+            x,
+            5.1,
+            marker=m,
+            ms=4.5 if m == "o" else 3.5,
+            mfc=c if m == "o" else WHITE,
+            mec=c,
+            mew=0.85,
+        )
+        text(bg, x + 3.4, 5.1, s, FADE, sz=7.95)
+    line(bg, 72, 5.1, 78, 5.1, INK, 0.92)
+    for x in (72, 78):
+        line(bg, x, 4.4, x, 5.8, INK, 0.65)
+    text(bg, 80, 5.1, "Range of group medians", FADE, sz=7.95)
+    save(fig, 23)
+
+
+def substitutions():
+    """The same recommendation compared against each rival across four backgrounds."""
+    fig, ax = canvas(101)
+    text(ax, 0.6, 97.5, "Original alert", INK, True, sz=8.6)
+    text(ax, 70, 97.5, "Alternative removal", INK, True, "center", 8.4)
+    text(ax, 111.2, 97.5, "Saving", INK, True, "center", 8.4)
+    line(ax, 0.5, 95, 38.5, 95, c=INK)
+    line(ax, 40, 95, 100.1, 95, c=INK)
+    line(ax, 103.2, 95, 118.5, 95, c=INK)
+    text(ax, 0.55, 92, "Key", FADE, True, sz=7.9)
+    text(ax, 8.5, 92, "Benchmark", FADE, True, sz=7.9)
+    text(ax, 35.1, 92, "PR", FADE, True, "center", 7.9)
+    text(ax, 111.2, 92, "% of W", FADE, True, "center", 7.9)
+    columns = dict(zip("ABCD", (47.1, 62.4, 77.7, 93), strict=True))
+    for c, x in columns.items():
+        text(ax, x, 92, c, FADE, True, "center", 8)
+
+    def mark(x, y, status, separate):
+        colour, symbol = {"win": (BLUE, "o"), "loss": (RUST, "s"), "tie": (FADE, "_")}[status]
+        ax.plot(
+            x,
+            y,
+            marker=symbol,
+            ms=6,
+            mfc=colour if separate else WHITE,
+            mec=colour,
+            mew=0.88,
+            color=colour,
+            lw=0,
+            clip_on=False,
+        )
+
+    y = 86.8
+    for event, folder, count in [(162859, "powerset", 11), (164224, "controls/164224", 2)]:
+        ranks = read("removal_ranks", folder + "/results", keep_default_na=False)
+        costs = read("removal_checks", folder + "/results", keep_default_na=False)
+        primary = costs.query("base == 'original' and method == 'observed' and bp == 20").set_index(
+            "cell"
+        )
+        opp = read("substitutions", folder + "/results", keep_default_na=False)
+        matched = ranks[ranks.match != ""].sort_values(["match", "cell"])
+        check(len(matched) == count and primary.index.is_unique, "unexpected match count")
+        box(ax, 0.5, y - 2.15, 118, 4.3, "#E7EDF1")
+        text(
+            ax, 1.25, y, f"#{event}    {count} of {len(ranks)} alerts have a match", BLUE, True, sz=8
+        )
+        y -= 4.88
+        for row in matched.to_dict("records"):
+            c = row["match"]
+            cost = row["saving_" + c]
+            text(ax, 6.7, y, str(row["cell"]), FADE, False, "right", 7.95)
+            text(ax, 8.55, y, row["benchmark"].split("-3.2.1")[0], INK, sz=7.95)
+            text(ax, 35.05, y, c, INK, True, "center", 8.2)
+            wins = 0
+            for j, x in columns.items():
+                if j == c:
+                    box(ax, x - 6.82, y - 1.92, 13.64, 3.84, PALE)
+                    continue
+                i1, i2 = sorted((j, c))
+                obs = opp[(opp.cell == row["cell"]) & (opp.i == i1) & (opp.j == i2)].sort_values(
+                    "position"
+                )
+                check(obs.position.tolist() == [0, 1, 2, 3], "missing alternatives")
+                for t in obs.itertuples():
+                    val = "win" if t.winner == c else "tie" if t.winner == "=" else "loss"
+                    mark(x + 3.34 * (t.position - 1.5), y, val, t.separated != "?")
+                    wins += val == "win"
+            check(wins == int(row["match_wins"]), "inconsistent display")
+            hit = c in primary.loc[row["cell"], "qualifies"]
+            colour = TEAL if hit else RUST if cost <= -20 else INK
+            if hit:
+                box(ax, 103.2, y - 1.91, 15.3, 3.82, LT)
+            val = f"{cost / 100:+.3f}".replace("-", "−") if abs(cost) >= 0.05 else "0.000"
+            text(ax, 117.7, y, val, colour, hit, "right", 7.9)
+            y -= 4.71
+        y -= 0.48
+    check(13.3 < y < 16, "compare layout")
+    line(ax, 0.6, 15.4, 118.4, 15.4)
+    for x, kind, name, sep in [
+        (2.3, "win", "Match wins", True),
+        (31.6, "loss", "Other wins", True),
+        (60, "tie", "Tie", False),
+        (74, "win", "Overlapping ranges", False),
+    ]:
+        mark(x, 11.4, kind, sep)
+        if not sep and kind != "tie":
+            mark(x + 3.25, 11.4, "loss", False)
+            x += 3.25
+        text(ax, x + 2.65, 11.4, name, INK, False, sz=7.9)
+    text(ax, 0.55, 5.7, "Other changes present, from left to right", FADE, True, sz=7.85)
+    for x, s in zip([64.1, 78.5, 94.8, 111.6], ["None", "Earlier", "Later", "Both"], strict=True):
+        box(ax, x - 6.6, 3.6, 13.2, 4.1, PALE)
+        text(ax, x, 5.7, s, INK, False, "center", 7.75)
+    save(fig, 24)
+
+
+def provenance():
+    """Same alerts, two ways to obtain a local compiler."""
+    fig, ax = canvas(139.5)
+    data_path = "replication/bridge/results"
+    panels = [(162859, "powerset"), (164224, "controls/164224"), (166613, "controls/166613")]
+    effects = {n: read(f"{n}-effects", data_path) for n, _ in panels}
+    modes = ["service", "ci", "build"]
+    shifts = {"service": 0.0, "ci": 0.69, "build": -0.69}
+    colours = {"service": FADE, "ci": BLUE, "build": RUST}
+
+    def point(x, y, mode):
+        style = {"service": "|", "ci": "o", "build": "s"}[mode]
+        size = {"service": 8.4, "ci": 4.1, "build": 3.85}[mode]
+        ax.plot(
+            x,
+            y,
+            marker=style,
+            ms=size,
+            mew=1 if mode == "service" else 0.6,
+            mfc=colours[mode] if mode != "build" else WHITE,
+            mec=colours[mode],
+            lw=0,
+            zorder=4,
+        )
+
+    def where(bp):
+        check(-245 <= bp <= 245, "adjust display")
+        return 60.8 + np.arcsinh(bp / 25) * 7.49
+
+    text(ax, 1, 135.9, "Rollup vs. parent  (%)", INK, True, sz=8.55)
+    for x, mode, name in [
+        (39.1, "service", "Service"),
+        (59.6, "ci", "CI package"),
+        (88, "build", "Local build"),
+    ]:
+        point(x, 135.9, mode)
+        text(ax, x + 2.7, 135.9, name, colours[mode], True, sz=8.1)
+    text(ax, 101.8, 130, "Matched additions", INK, True, "center", 8)
+    text(ax, 0.5, 125.3, "Key", FADE, True, sz=7.9)
+    text(ax, 9.5, 125.3, "Benchmark", FADE, True, sz=7.9)
+    for x, mode, abbr in zip([91.3, 102.5, 113.2], modes, ["Svc", "CI", "Build"], strict=True):
+        text(ax, x, 125.3, abbr, colours[mode], True, "center", 7.75)
+    for tick in [-200, -50, 0, 50, 200]:
+        text(
+            ax,
+            where(tick),
+            125.3,
+            ("0" if not tick else f"{tick / 100:+g}").replace("-", "−"),
+            FADE,
+            False,
+            "center",
+            7.9,
+        )
+    for x, y in [(0.4, 36.5), (38.3, 83.5), (85.5, 118.6)]:
+        line(ax, x, 127.6, y, 127.6, c=FADE)
+    text(ax, 0.5, 130, "Original alert", INK, True, sz=8)
+    text(ax, 61.1, 130, "Change in instructions  (%)", INK, True, "center", 8)
+    y = 120.35
+    for n, folder in panels:
+        menu = read("menu", folder)
+        keys = menu[menu.group != "protect"].sort_values("cell")
+        d = effects[n]
+        check(len(d) == 5 * len(keys) and d.aligned.all(), "mismatched command")
+        box(ax, 0.35, y - 2.08, 118.3, 4.16, "#E6EDF1")
+        text(ax, 1.25, y, f"#{n}    {len(keys)} alerts", BLUE, True, sz=8)
+        y -= 4.65
+        for ix, item in enumerate(keys.itertuples()):
+            k = item.cell
+            if ix % 2 == 1:
+                box(ax, 0.35, y - 2.25, 118.3, 4.5, PALE)
+            text(ax, 6.78, y, str(k), FADE, False, "right", 7.85)
+            name = (
+                item.benchmark.split("-3.2.1")[0]
+                .split("-0.2.172")[0]
+                .replace("unicode-normalization-0.1.24", "unicode-norm.")
+            )
+            text(ax, 9.5, y, name, INK, sz=7.85)
+            for tick in [-200, -50, 0, 50, 200]:
+                line(
+                    ax,
+                    where(tick),
+                    y - 2.25,
+                    where(tick),
+                    y + 2.25,
+                    c=GREY if not tick else GRID,
+                    lw=0.77 if not tick else 0.52,
+                )
+            rows = d[d.cell == k].set_index("role").to_dict("index")
+            for x, mode in zip([91.3, 102.5, 113.2], modes, strict=True):
+                r = rows["w"]
+                yc = y + shifts[mode]
+                ctr = where(r[mode + "_mid_bp"])
+                if mode != "service":
+                    line(
+                        ax,
+                        where(r[mode + "_low_bp"]),
+                        yc,
+                        where(r[mode + "_high_bp"]),
+                        yc,
+                        c=colours[mode],
+                        lw=0.98,
+                        zorder=3,
+                    )
+                point(ctr, yc, mode)
+                letters = "".join(i.upper() for i in "abcd" if rows[i][mode + "_cutoff"])
+                text(
+                    ax,
+                    x,
+                    y,
+                    letters or "–",
+                    colours[mode] if letters else GREY,
+                    bool(letters),
+                    "center",
+                    7.6,
+                )
+            y -= 4.51
+        y -= 0.5
+    check(4.3 < y < 6.5, "row height")
+    line(ax, 0.35, 5.7, 118.65, 5.7)
+    text(
+        ax,
+        0.55,
+        2.58,
+        "Bars span the local repeats. A dash indicates no match at the service cutoff.",
+        FADE,
+        sz=7.85,
+    )
+    save(fig, 25)
+
+
+def chains():
+    """The same reexport optimization on either side of an incremental edit."""
+    loc = "repair/reexports/results"
+    named = read("trace_areas", loc).query("version=='together'").set_index(["cell", "area"])
+    parts = (
+        read("trace_files", loc)
+        .query("version=='together' and subset=='all'")
+        .set_index(["cell", "image"])
+    )
+    changes = (
+        read("trace_states", loc).query("version=='together' and subset=='all'").set_index("image")
+    )
+    active = (
+        read("cache_states", loc)
+        .query("version=='together' and subset=='all'")
+        .set_index(["setting", "image"])
+    )
+
+    def form(value):
+        return (f"{value:+,.0f}" if value else "0").replace("-", "−")
+
+    fig, bg = canvas(119)
+    label(bg, 0.5, 115.5, "a", "The same edit on two incremental checks of Hello")
+    for p, head in ((0.5, "Change from W"), (55, "Unchanged"), (83, "Print edit"), (112, "Gap")):
+        text(bg, p, 109.2, head, INK, True, "left" if p < 1 else "right", 8.3)
+    line(bg, 0.5, 106, 115, 106)
+    rows = [
+        ("Resolver labels", named, "resolver"),
+        ("Other named labels", named, "other"),
+        ("No function name", named, "unknown"),
+        ("Total", named, "total"),
+        ("Compiler driver", parts, "driver"),
+        ("C library", parts, "libc"),
+        ("Other objects", None, None),
+        ("Total", parts, "all"),
+    ]
+
+    def pair(df, field):
+        return [int(df.loc[cell, field].change) for cell in (185, 184)]
+
+    for i, (name, df, field) in enumerate(rows):
+        y = 101.5 - i * 6.75 - (4.1 if i >= 4 else 0)
+        if i == 4:
+            line(bg, 0.5, y + 5.24, 115, y + 5.24)
+        if df is None:
+            a, b = [
+                int(
+                    parts.loc[cell, "all"].change
+                    - parts.loc[cell, "libc"].change
+                    - parts.loc[cell, "driver"].change
+                )
+                for cell in (185, 184)
+            ]
+        else:
+            a, b = pair(df, field)
+        total = i % 4 == 3
+        if i in (2, 5):
+            box(bg, 0.15, y - 3.07, 114.8, 6.14, LT)
+        text(bg, 0.8, y, name, INK, total, sz=7.93)
+        for x, v in ((55, a), (83, b), (112, b - a)):
+            text(bg, x, y, form(v), INK if not v else (TEAL if v < 0 else RUST), total, "right", 8.05)
+    label(bg, 0.45, 41.2, "b", "Effect of the thread cache on the gap")
+    for x, t in ((0.65, "Cache"), (92.5, "Process"), (115.5, "C library")):
+        text(bg, x, 34.9, t, INK, True, "left" if x < 2 else "right", 7.95)
+    states = [
+        (
+            i,
+            changes.loc["all"] if i is None else active.loc[i, "all"],
+            changes.loc["libc"] if i is None else active.loc[i, "libc"],
+        )
+        for i in (None, 7, 0)
+    ]
+    lim = max(abs(x) for _, t, c in states for x in (t.high, c.high, t.low, c.low))
+    step = next(
+        x
+        for x in (
+            20000,
+            40000,
+            50000,
+            60000,
+            80000,
+            100000,
+            150000,
+            200000,
+            300000,
+            400000,
+            600000,
+            1000000,
+            2000000,
+        )
+        if x * 2 > lim * 1.05
+    )
+    lo = min(x for _, t, c in states for x in (t.low, c.low))
+    start = -2 if lo <= -step else (-1 if lo <= 0 else 0)
+
+    def locx(x):
+        return 21 + 49 * (x / step - start) / (2 - start)
+
+    for i in range(start, 3):
+        x = locx(step * i)
+        line(bg, x, 8, x, 32, FADE if i == 0 else GRID)
+        text(bg, x, 4.4, form(step * i / 1000), FADE, False, "center", 7.9)
+    text(bg, 45, 35, "Gap in thousands of instructions", FADE, False, "center", 7.7)
+    for i, (k, net, cpart) in enumerate(states):
+        y = 27.8 - 8 * i
+        text(bg, 0.7, y, "Unset" if k is None else str(k), sz=8.1)
+        for r, dy, c, marker, x in ((net, 1.45, INK, "o", 92.5), (cpart, -1.45, TEAL, "s", 115.5)):
+            xx = locx(r.change)
+            line(bg, locx(r.low), y + dy, locx(r.high), y + dy, c, lw=1)
+            bg.plot(xx, y + dy, marker=marker, ms=4.4, mfc=c, mec=c)
+            text(bg, x, y, form(r.change), c, False, "right", 8.13)
+    bg.plot(75, 34.9, marker="o", ms=4.5, mfc=INK, mec=INK)
+    bg.plot(98, 34.9, marker="s", ms=4.5, mfc=TEAL, mec=TEAL)
+    save(fig, 26)
+
+
+def site_costs():
+    """Separate time-ordered mechanism checks and earlier repair costs on the same keys."""
+    fig, ax = canvas(122)
+    late = "repair/sites/results"
+    early = "repair/sites/early/results"
+    diag = read("checks", late).set_index("cell")
+    later = read("effects", late).pivot(index="cell", columns="effect", values="bp")
+    early_table = read("early_effects", early)
+    earlier = early_table.query("cap_bp == 20 and mode == 'median'").set_index("cell")
+    check(
+        len(diag) == len(later) == 13 and len(earlier) == 58 and earlier.index.is_unique, "key sets"
+    )
+    check(
+        set(later.index) & set(earlier.index) == set(diag.index[diag.benchmark != "include-blob"]),
+        "correspondence",
+    )
+    text(ax, 0.6, 118.6, "a", TEAL, True, sz=9.2)
+    text(
+        ax,
+        5.2,
+        118.6,
+        "How the compiler records a field read and stores its ordered list",
+        INK,
+        True,
+        sz=8.45,
+    )
+    # The frames and arrow show how a single reader and several readers are stored.
+    for j, (case, record, snapshot) in enumerate(
+        [
+            ("One reader", "Definition ID", "One inline ID"),
+            ("Several readers", "Set of IDs", "IDs in stable order"),
+        ]
+    ):
+        y = 111.6 - 6.5 * j
+        text(ax, 0.7, y, case, FADE, True, sz=8.05)
+        box(ax, 27, y - 2.75, 43.6, 5.5, PALE)
+        text(ax, 48.8, y, record, INK, False, "center", 8.1)
+        ax.annotate(
+            "",
+            xy=(77.6, y),
+            xytext=(70.8, y),
+            arrowprops=dict(arrowstyle="->", color=FADE, mutation_scale=9, lw=0.84),
+        )
+        box(ax, 77.7, y - 2.75, 40.6, 5.5, LT)
+        text(ax, 98, y, snapshot, INK, False, "center", 8.1)
+    text(ax, 0.6, 96.5, "b", TEAL, True, sz=9)
+    text(ax, 5.2, 96.5, "#166613", INK, True, sz=8.5)
+    text(ax, 20.5, 96.5, "Entries", FADE, True, "left", 8.35)
+    text(ax, 61.7, 96.5, "Saving (%)", INK, True, "center", 8.5)
+    text(ax, 89, 96.5, "c", TEAL, True, sz=9)
+    text(ax, 93, 96.5, "#165760", INK, True, sz=8.5)
+    line(ax, 0.5, 93.9, 37.1, 93.9, INK)
+    line(ax, 38.6, 93.9, 85.2, 93.9, INK)
+    line(ax, 88.6, 93.9, 118.5, 93.9, INK)
+    for x, h in [
+        (0.6, "Key"),
+        (10.1, "Run"),
+        (25.7, "One"),
+        (36.7, "More"),
+        (53.2, "Collect"),
+        (69.1, "Store"),
+        (84.6, "Both"),
+        (102.2, "Fuse"),
+        (117.9, "+ Both"),
+    ]:
+        text(ax, x, 90.5, h, FADE, True, "left" if x < 16 else "right", 7.9)
+    y = 85.4
+    for name, caption in [
+        ("issue-58319", "issue-58319"),
+        ("unused-warnings", "unused-warnings"),
+        ("include-blob", "include-blob   ·   later controls"),
+    ]:
+        table = diag[diag.benchmark == name].sort_index()
+        box(ax, 0.5, y - 2.25, 118, 4.45, "#E6EDF1")
+        text(ax, 1.1, y, caption, BLUE, True, sz=8.15)
+        if name == "issue-58319":
+            text(ax, 117.9, y, "Over parent (%)", BLUE, True, "right", 7.85)
+        y -= 5.1
+        for k, row in table.iterrows():
+            mode = row.profile[0].upper() + "/" + row.scenario[0].upper()
+            text(ax, 0.6, y, str(k), FADE, False, sz=7.9)
+            text(ax, 10.2, y, mode, FADE, False, sz=7.85)
+            for x, v in zip((25.7, 36.7), (row.single, row.multiple), strict=True):
+                text(ax, x, y, str(v) if row.snapshots else "–", INK, False, "right", 7.95)
+            for j, kind in enumerate(("collect", "store", "inline")):
+                x = 38.6 + 15.8 * j
+                val = later.loc[k, kind]
+                key = val >= 20
+                neg = val <= -20
+                color = TEAL if key else RUST if neg else INK
+                box(ax, x, y - 2.24, 14.98, 4.48, LT if key else "#FBE8DE" if neg else PALE)
+                text(
+                    ax,
+                    x + 14.38,
+                    y,
+                    f"{val / 100:+.3f}".replace("-", "−"),
+                    color,
+                    key or neg,
+                    "right",
+                    7.85,
+                )
+            if k in earlier.index:
+                base = earlier.loc[k]
+                check(
+                    (base.benchmark, base.profile, base.scenario)
+                    == (row.benchmark, row.profile, row.scenario),
+                    "changed key",
+                )
+                for j, step in enumerate(("fuse", "inline")):
+                    x = 88.6 + 15.5 * j
+                    loss = base[step + "_fail"]
+                    box(ax, x, y - 2.24, 14.55, 4.48, "#FBE8DE" if loss else PALE)
+                    text(
+                        ax,
+                        x + 13.8,
+                        y,
+                        f"{base[step + '_bp'] / 100:+.3f}".replace("-", "−"),
+                        RUST if loss else INK,
+                        bool(loss),
+                        "right",
+                        7.85,
+                    )
+            else:
+                text(ax, 103.3, y, "–", FADE, False, "center", 8.15)
+            y -= 4.98
+        y -= 0.43
+    line(ax, 0.5, 4.95, 118.5, 4.95)
+    text(ax, 0.6, 2.43, "C   Check", FADE, True, sz=7.8)
+    text(ax, 20, 2.43, "D   Debug", FADE, True, sz=7.8)
+    text(ax, 39, 2.43, "O   Optimized", FADE, True, sz=7.8)
+    text(ax, 63, 2.43, "F   Full", FADE, True, sz=7.8)
+    text(ax, 78, 2.43, "I   Incremental, first build", FADE, True, sz=7.8)
+    save(fig, 27)
+
+
 def main():
     functions = [
         design,
@@ -1883,6 +2796,13 @@ def main():
         repair_grid,
         removals,
         shared_walk,
+        input_cost,
+        scaling,
+        native,
+        substitutions,
+        provenance,
+        chains,
+        site_costs,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

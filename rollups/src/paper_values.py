@@ -58,7 +58,7 @@ class Numbers:
         check(re.fullmatch(r"[+-]?[0-9,]+(?:\.[0-9]+)?", value), "numeric text required")
         self.rows[name] = (value, source)
 
-    def group(self, source, key, fields, **args):
+    def group(self, source, key, fields, /, **args):
         data = one(source, **args)
         origin = source + ".csv " + " ".join(f"{k}={v}" for k, v in args.items())
         for suffix, spec in fields.items():
@@ -652,6 +652,14 @@ def report():
         )
     article_tables(m)
     member_margins(m)
+    m.group(
+        "literature/mozilla",
+        "moz.",
+        {k: (k, sep) for k in ("rows", "targets", "shared")},
+        repository="all",
+        alerts="regression",
+    )
+    m.group("literature/mozilla", "moz.all.", {"n": ("rows", sep)}, repository="all", alerts="both")
     return m
 
 

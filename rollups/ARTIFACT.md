@@ -88,6 +88,8 @@ derived reference and series identifiers are released with
 
 ## Scope
 
+The [repository overview](overview.svg) reproduces Fig. 1. Its bytes are checked against the first plot embedded in the figure guide.
+
 The article studies one compiler workflow. Its denominators are merges,
 configurations, PR–configuration pairs or source versions, depending on
 the question. Changing the denominator changes the interpretation. A

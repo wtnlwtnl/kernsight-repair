@@ -239,7 +239,7 @@ def journal_table(raw, fmt):
         result.append("<tr>")
         for value in re.split(r"(?<!\\)&", line):
             value = value.strip()
-            match = re.fullmatch(r"\\multicolumn\{(\d+)\}\{[clr]\}\{(.*)\}", value)
+            match = re.fullmatch(r"\\multicolumn\{(\d+)\}\{(?:@\{\})?[clr]\}\{(.*)\}", value)
             tag = "th" if (heading or n == 0) else "td"
             span = int(match[1]) if match else 1
             attr = f' colspan="{span}"' if match else ""

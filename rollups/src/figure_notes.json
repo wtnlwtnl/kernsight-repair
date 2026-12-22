@@ -178,5 +178,68 @@
     "上半图对照旧的两次遍历和新的一次遍历，输出仍是相同的两个有序列表。下半图按起始版本分别比较生成可执行文件和目标文件。点取中位数之差对应的相对变化，线给出所有重复配对的范围。",
     "Even without A the change helps. This can offset work elsewhere. The probes informed the design, and saving instructions does not establish a reduction in elapsed time.",
     "移除 A 后也有节省，说明这项编辑能抵消别处的开销。设计时已看过这些探针。少用指令不代表实际用时一定缩短。"
+  ],
+  "input_cost": [
+    2,
+    "Three nearly identical alerts, three different loops",
+    "几乎相同的增量，三处不同的循环",
+    "Start at the upper right of each grid. Take away one file at a time. Cell colors show additional work. Traces of individual instructions identify a different loop in each row below.",
+    "先比较三张小表右上角的数值，再分别去掉一个文件。颜色表示增加的工作量。逐条指令的实测记录在下半图定位到了三处不同的循环。",
+    "The static test was ambiguous. The trace from empty text was one iteration short. The display uses 15 to 30 MiB. These measurements locate work in these binaries. They do not establish which source edit should be changed.",
+    "静态检查没法唯一确定循环。从空文本开始测时，循环次数比预计少一次。图中显示从 15 增到 30 MiB 的对照。证据能说明可执行文件里的额外工作发生在哪儿，仍不足以直接决定该改哪处源码。"
+  ],
+  "substitutions": [
+    5,
+    "Remove the matching PR or one of the others?",
+    "撤回匹配的改动，还是撤回其他改动？",
+    "Start with the PR matching one alert. Compare removing it with removing each alternative while holding the rest fixed. The last column uses the entire rollup as the reference.",
+    "先看这一行匹配了哪个改动。把撤回它与撤回其他改动逐个比较，其余条件保持一致。最后一列以整批合并为参照。",
+    "This comparison includes only alerts with a single match. The cheaper version can lose required behavior, including a documentation fragment in one example.",
+    "这里只比较恰有一个匹配项的告警。成本更低的版本也可能破坏功能，例如少显示一段文档。"
+  ],
+  "provenance": [
+    5,
+    "Does a different build move the alert?",
+    "换一套编译器构建，告警还在吗？",
+    "Compare the same input and the same source contrast under the two build procedures. Cost changes are relative to the parent from the corresponding procedure.",
+    "输入和所比较的源码改动保持一致，再分别查看两种构建方式的结果。每次都和同一种构建方式下的父版本比较。",
+    "The procedures change several parts of the toolchain together. This check cannot attribute a difference to any one build flag.",
+    "两种构建同时改变了工具链里的多个因素，无法据此归因给某一个构建选项。"
+  ],
+  "native": [
+    5,
+    "What changes on the clock?",
+    "实际运行耗时有没有变？",
+    "The identical copies of the merged compiler differed systematically even though the order of commands was balanced. Each horizontal line spans four group medians. Negative means faster.",
+    "即使平衡了执行顺序，同一个编译器的两份副本也显出持续差异。横线给出四组中位数的范围，负数代表更快。",
+    "Timing includes work outside the profiled process. A separate installation-order check follows in the supplement.",
+    "计时包括编译器进程之外的工作。附录还给出了轮换安装顺序后的复查。"
+  ],
+  "chains": [
+    5,
+    "Why did the same edit have opposite effects?",
+    "同一补丁在两个输入上为何方向相反？",
+    "A change to how the compiler stores import chains saves the same number of resolver instructions on both checks. Nearly the entire difference between the two effects is in the C library. Changing a memory allocator setting reverses the difference.",
+    "优化导入路径的存储后，两项测试在名称解析上都少执行了 9,098 条指令。效果的差距几乎都在 C 运行库里。换一个内存分配设置，差距的方向也变了。",
+    "Disabling the thread cache increases both absolute costs. This check identifies sensitivity to one setting on this system. It does not isolate a specific function.",
+    "关闭线程缓存后，两个版本的指令总数都增加了。这次实验能说明此处的结果受系统设置影响，还没定位到具体函数。"
+  ],
+  "scaling": [
+    5,
+    "How much can a shared scan save?",
+    "共用一次遍历能节省多少？",
+    "For the same number of functions, compare how often the two lists can share a name. At 4,096 extra functions the executable build saves 6.06 million instructions with explicit names and 0.22 million with ordinary names.",
+    "在函数数量相同的行之间比较。额外 4,096 个函数采用显式导出名时，两张列表可复用更多名称。生成可执行文件时省下的指令约为 606 万条，普通命名时约为 22 万条。",
+    "The public functions are generated. The contrast measures compiler instructions and excludes time in the external linker.",
+    "新增函数是专门生成的。这里测的是编译器指令数，不含外部链接器的耗时。"
+  ],
+  "site_costs": [
+    5,
+    "One reader per field",
+    "每个字段只有一个读取位置时",
+    "Start with the later merge, where we can vary the collection and storage changes separately. Then check the same workloads on the earlier merge. The reference for a saving differs from the reference for a cost limit.",
+    "先在后一次合并上分开测记录和保存两个环节，再回到早先的合并核对相同的任务。节省了多少和是否达标使用不同参照版本。",
+    "Several configurations exercise one program. Counts in the checker come from a separate build and are not a measure of allocation cost.",
+    "多项配置来自同一个程序。核对记录数的编译器是单独构建的，不能由记录数直接推出分配成本。"
   ]
 }

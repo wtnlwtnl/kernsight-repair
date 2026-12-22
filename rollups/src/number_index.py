@@ -27,11 +27,13 @@ DESCRIPTION = {
     "bp4_unsigned": "bp ÷ 100, 4 decimals",
     "megabytes": "bytes ÷ 1,000,000, 2 decimals",
     "from_bp": "bp ÷ 100, 3 decimals",
+    "bp_saved": "invert a negative bp change and divide by 100, 3 decimals",
     "grouped_integer": "grouped integer",
     "increase_count": "negate a negative saving, grouped integer",
     "saving": "report magnitude of a decrease, 3 decimals",
     "rise": "report magnitude of an increase, 3 decimals",
     "magnitude": "report magnitude, 3 decimals",
+    "three_places": "round to 3 decimals",
 }
 SECTIONS = {
     "main": "Abstract",

@@ -76,9 +76,13 @@ OTHER_RESULTS = (
     "repair/ui",
     "repair/native",
     "repair/native/followup",
+    "repair/native/installs",
     "repair/fusion",
     "repair/scaling",
     "repair/indexed/extension",
+    "repair/sites",
+    "repair/sites/early",
+    "repair/sites/width",
     "repair/reexports",
     "repair/components",
     *SOURCE_GROUPS,
@@ -191,10 +195,13 @@ def regenerate(root, full, archive_only, figures):
             cmd, cwd=root, env=env if event is None else env | {"KSR_ROLLUP": str(event)}, check=True
         )
 
+    (root / "literature").mkdir()
+    call(str(BASE / "literature" / "portability.py"), "--copy", "literature/mozilla.csv")
     call(str(BASE / "literature" / "discovery.py"))
     call(str(BASE / "literature" / "check_citations.py"))
     call(str(BASE / "repair" / "fusion" / "compose.py"), "--check")
     call(str(BASE / "src" / "check_study_record.py"))
+    call("src/forward_reader.py", "--check")
     for name in ARCHIVE_SCRIPTS:
         call("src/" + name + ".py")
     call("src/explore.py")
@@ -247,6 +254,11 @@ def regenerate(root, full, archive_only, figures):
         call("src/control_repeats.py")
         call("src/exchange_results.py")
         call("src/small_panels.py")
+        call("src/blob_results.py")
+        call("src/merge_blob.py")
+        call("src/loop_cost.py")
+        call("src/fragment_cost.py")
+        call("src/position_cost.py")
         call("src/factorial_results.py")
         call("src/repair_results.py")
         call("src/peek_results.py")
@@ -260,6 +272,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/runtime_pass.py")
         call("src/native_results.py")
         call("src/native_results.py", "--followup")
+        call("src/install_results.py")
         call("src/fusion_results.py")
         call("src/fusion_ui.py")
         call("src/scaling_results.py")
@@ -267,10 +280,19 @@ def regenerate(root, full, archive_only, figures):
         call("src/fusion_workloads.py")
         call("src/component_results.py")
         call("src/indexed_results.py")
+        call("src/site_results.py")
+        call("src/early_sites.py")
+        call("src/boundary_replay.py")
+        call("src/workload_audit.py", "--four-versions")
+        call("src/reader_effects.py")
         call("src/reexport_results.py", event=162859)
+        call("src/reexport_trace.py")
+        call("src/reexport_objects.py")
+        call("src/allocator_sensitivity.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
             call("src/bridge_results.py", event=n)
+        call("src/bridge_pool.py")
         call("src/workload_cost.py")
         call("src/decision_audit.py")
         call("src/protection.py")
@@ -281,6 +303,10 @@ def regenerate(root, full, archive_only, figures):
         if digest(root / "interventions.html") != digest(BASE / "interventions.html"):
             raise ValueError("intervention decisions page differs")
         print("Intervention explorer verified", flush=True)
+        call("src/alert_path.py")
+        if digest(root / "trace.html") != digest(BASE / "trace.html"):
+            raise ValueError("individual alert trace differs")
+        print("Alert traces verified", flush=True)
         for folder in OTHER_RESULTS:
             count += compare(root, folder + "/results")
         call("src/experiment_values.py")
