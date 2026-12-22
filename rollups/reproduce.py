@@ -39,6 +39,8 @@ ARCHIVE_SCRIPTS = (
     "all_alerts",
     "certificates",
     "gain_bounds",
+    "reuse_eval",
+    "reuse_audit",
     "detail_order",
     "reader_inputs",
     "sign_errors",

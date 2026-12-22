@@ -106,3 +106,158 @@ All three are sufficient. Compare costs, surplus over the sharp minimum
 and where the exact test helps. Report a tie if there is one. This
 comparison cannot establish how well any order would work on a
 different workload distribution.
+
+## Worked example and software
+
+The [first note](https://github.com/wtnlwtnl/kernsight-repair/commit/60db8a5)
+preceded this replay, the [simpler baselines](https://github.com/wtnlwtnl/kernsight-repair/commit/10d8191)
+followed it. From the study root run
+
+```sh
+python -I -S triage.py context/reuse-example.json --goal amount
+python -I -S src/reuse.py context/reuse-example.json
+python -I -S src/reuse.py triage-example.json
+```
+
+The [small example](reuse-example.json) has targets a, b and c. Two
+details have revealed {a,b} and {b,c}. The third permits at most two.
+The first command knows that the gain is one on all three targets and
+can stop. The second constructs a counterexample. If the investigator
+later keeps just {a,c}, the answer is one with an empty last row and zero
+if the last row matches {a,c}. It asks to read the third row. The third
+command starts from two actual detail views for #165760.
+
+The [adviser](../src/reuse.py) uses exactly [the ordinary input](../TRIAGE.md).
+Give every read row **all** of its matches on the original target list,
+even when you are currently interested in fewer. Follow `next` until
+`stop`. The default `staged` order starts with the binary verdict.
+Use `--policy total` to continue by total once a positive gain has
+been established. Pass `--query FILE` to evaluate a JSON list of key
+identifiers from the original target list. For the small example that
+file might contain `["a","c"]`. The adviser only reports `query_gain`
+once the evidence is reusable. A null `maximal_rows` on a final decision
+means G is zero on every list, even though the matched keys may still
+be unknown. The statement concerns potential **additional coverage**.
+It need not identify which member to inspect or what code to modify.
+
+The implementation assumes no silent undercount. A known breach causes
+it to request every remaining row. To check a new metric, a fresh
+comparison, or a rule that changes which members match, start again
+with valid summaries. A change of workload alone must leave the
+original comparisons and keys fixed.
+
+## Why it works
+
+For fixed complete data, put U equal to the attainable union on D.
+For each S, G(S) is the minimum of |S ∩ (U − H_i)| over i. It is
+nondecreasing as we add targets. Removing exactly those missed keys
+for one minimizing i gives a zero-gain list. Conversely, if removing
+R from S gives zero, some i covers every attainable key remaining, so
+R contains all its missed keys in S. This proves the deletion identity
+and explains why knowing the binary decision on every possible list is
+as strong as knowing all amounts. This is removal of **targets** from
+a question, separate from removing **code** from a build.
+
+Start with all unread rows empty and let V be the observed union.
+If G(D) is uncertain, obviously the evidence is insufficient. If
+G(D) is known to be zero, monotonicity resolves every subset. In all
+remaining states the all-empty completion has positive gain, hence
+V is nonempty. Check every hit set X allowed in any unread row.
+
+* If each X is contained in some observed row, adding any number of
+  these sets changes neither the union nor the largest intersection
+  with any S. A containing row may depend on X.
+* If X is a subset of V but no opened row contains it, use S = X.
+  Every key of S is already matched. No single observed row covers
+  S. Adding X to the permitted row takes the gain from positive to
+  zero.
+* If X has a key k outside V, take any v in V and use S = {v,k}.
+  The row may take {k} alone, since limits are upper bounds. This
+  changes the gain from zero to one.
+
+This reduces the test to a hitting-set question. Keep one copy of each
+inclusion-maximal observed row. An escaping X must hit the complement
+in D of **each** retained row. Pick one remaining row. Try each key
+outside it and discard all rows missing that key. Recurse until every
+row has been discarded. Cache by remaining rows, retaining a witness
+for each undominated pair of primary and secondary sizes. Each chosen
+key cannot help again on the same path. Testing a cap pair requires only
+one witness weakly below both caps. Rows with identical contents need
+only be tested once. The search can visit exponentially many subsets
+of maximal rows, at most five distinct maximal nonempty rows in any
+of the **complete** data tables. The number for a partially read table
+may be larger. The procedure assumes no fixed bound on that size.
+
+### Minimum number of details, given hindsight
+
+If at least one observed row has matches, any reusable certificate
+must exhibit U. Otherwise the preceding two-key counterexample
+applies, even with zero observed gain. Every true inclusion-maximal
+nonempty set must occur among the opened rows, since the row that
+has it is either opened or contained in an opened one. And every
+row whose bound permits a set escaping **all true rows** is mandatory.
+Open those mandatory rows, then one member for each still unrepresented
+distinct maximal set. This achieves the lower bound.
+
+There is one other possibility. With no observed matches, all unread
+rows could be empty. To exclude positive gain it must be impossible
+for two different pending rows to take two different singleton keys.
+After ignoring rows that can only be empty, either at most one remains
+or every remaining row has the same single eligible key. Try leaving
+each such group unopened. Only truly empty rows may be opened in this
+case. Take the smaller valid cost. A simple order need not attain the
+minimum. If the last of n rows can match {a,b} and all earlier ones
+actually match only {a}, with all summaries permitting both, viewing
+the last alone suffices. Following the given order can cost n reads.
+
+## Results and checks
+
+The [observed horizon change](../results/horizon_reuse.csv) retained
+623 and 495 targets respectively. The sign changed in **one** of the
+73 panels. In #164285, three keys grew to six, adding the documentation
+build of `regex-automata-0.4.8`. #164059 covered all three early
+targets and five of the later six. #162727 covered the additional
+target. Reusing the two details exposed the new answer. Recomputing
+with earlier details sufficed in all panels. The total was 47 reads
+instead of 47 + 43. In the 42 panels with nonempty targets on both
+fits, the counts were 44 and 44 + 43. No time of availability is
+implied by this [replay](../results/horizon_reuse_summary.csv).
+
+| Question or rule | Details opened, main | Main panels reusable | Details opened, later | Later panels reusable |
+|---|---:|---:|---:|---:|
+| Binary on D by displayed total | 85 | 57 | 3 | 6 |
+| Exact G on D by capacity | 150 | 71 | 3 | 6 |
+| Entire union on D by capacity | 180 | 71 | 7 | 6 |
+| Read every nonzero or missing summary | 234 | 73 | 12 | 6 |
+| Same, but first stop at a verified zero | 162 | 73 | 3 | 6 |
+| Settle sign, then union if positive, read remaining capacity ≥2 | 158 | 73 | 3 | 6 |
+| Also skip a row if one opened row contains every possible key | 154 | 73 | 3 | 6 |
+| Open for the union first, then complete the reusable test | 185 | 73 | 7 | 6 |
+| Continue by total after settling sign | 154 | 73 | 3 | 6 |
+| Staged | 154 | 73 | 3 | 6 |
+| Hindsight minimum | 154 | 73 | 3 | 6 |
+
+[Individual paths](../results/reuse_panels.csv) · [Summary](../results/reuse_summary.csv).
+The staged policy spent 85 reads on the binary verdict, another 65
+finishing the union when positive, and four resolving remaining
+counterexamples. The exact test did not beat the simpler containment
+shortcut in this sample. The shortcut can be conservative. If the
+opened rows are {a,b}, {a,c} and {b,c}, a fourth row limited to two
+primary keys among the three adds no ambiguity despite the absence
+of a single row containing all three.
+
+The [scorer](../src/reuse_eval.py) computes certificates and replays the
+policies. The [audit](../src/reuse_audit.py) enumerates all 53,504
+subsets of potentially necessary detail rows across the original
+panels and 76 in the later panels, excluding known empty rows.
+For each set of opened rows it independently counts allowable subsets
+outside their union of power sets by inclusion–exclusion. In each
+intersection of rows, multiply the two sums of binomial coefficients
+through the category limits. When no row has shown any match, check
+all pairs of potential singleton matches. All policy certificates and
+minimum costs agreed. [Audit results](../results/reuse_audit.csv)
+include the number of ties at the minimum. The [tests](../tests/test_reuse.py)
+compare against all possible completions, all target subsets and
+all inspection subsets for 3,925 two-key, three-row tables with a
+canonical representation of counts or a missing summary. They also
+test explicit witnesses and larger generated families.

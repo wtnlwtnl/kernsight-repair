@@ -118,6 +118,18 @@ python -I -S -m unittest discover -s tests -p test_adviser.py
 python -S src/triage_check.py
 ```
 
+## When the set of workloads may change
+
+Keep all opened matches on the original list. For a second, stronger
+decision use `python -I -S src/reuse.py triage-example.json`. Its
+question is whether the additional coverage is already determined
+for **every subset** of those targets. It cannot reuse results after
+a change in the individual match definition or target versions. Compare
+`python -I -S triage.py context/reuse-example.json --goal amount` to
+`python -I -S src/reuse.py context/reuse-example.json`. The first stops
+with the exact amount. The second shows a pair of keys where another
+query matters. See the [rule, examples and checks](context/REUSE.md).
+
 ## Showing why the interval cannot yet be narrowed
 
 Add `--witnesses` to any decision. For the example file, this command
