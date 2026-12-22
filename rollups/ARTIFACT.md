@@ -66,6 +66,8 @@ in this artifact, without an external replication claim.
 
 Use [the numerical index](number-index.html) to find the generating CSV row
 for a linked manuscript value. Figure rendering is in [figures.py](src/figures.py).
+The [design history](STUDY_RECORD.md) links to the original versions of
+67 notes and distinguishes initial choices from later analyses.
 The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
 [extensions](EXTENSIONS.md) and [measurement log](MEASUREMENT.md) record
 the sequence of decisions, pilots and interruptions. The

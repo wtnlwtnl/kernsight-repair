@@ -8,7 +8,7 @@
 
 Rust 编译器会将多个拉取请求（PR）批量合并。性能平台先比较合并前后，又能拿同一旧版本分别加上其中一项，观察哪些告警再次出现。这里追问，排查到第一个匹配后，其他成员还能提供多少新信息，以及维护者实际修改代码后，性能和功能分别怎样变化。
 
-[采样计划](PROTOCOL.md) · [事先确定的分析](DESIGN.md) · [追加分析](EXTENSIONS.md) · [变点复核](HISTORY.md) · [诊断用例](case/PLAN.md) · [24 个成员的实机试验](mechanism/PLAN.md) · [Windows 符号与性能](abi/PLAN.md)
+[各项分析最初记录的时间与内容](STUDY_RECORD.md) · [采样计划](PROTOCOL.md) · [事先确定的分析](DESIGN.md) · [追加分析](EXTENSIONS.md) · [变点复核](HISTORY.md) · [诊断用例](case/PLAN.md) · [24 个成员的实机试验](mechanism/PLAN.md) · [Windows 符号与性能](abi/PLAN.md)
 
 ## 先看一次排查
 
