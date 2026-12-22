@@ -1,4 +1,6 @@
-# 英文研究稿
+# 历史英文研究稿
+
+> 本目录保留早期的回退研究。当前准备投稿的是 [Rust 研究分支的英文论文](../rollups/manuscript/main.pdf)。[查看中文说明](../rollups/README.md)。
 
 **[主文](main.pdf)** · **[补充材料](supplement.pdf)** · [可编辑 LaTeX 包](editable.zip) · [主文图册和 CSV](figures.zip) · [主文源码](main.tex) · [补充材料源码](supplement.tex) · [参考文献](refs.bib) · [离线复核包](recount.zip)
 

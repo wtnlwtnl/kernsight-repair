@@ -1,31 +1,27 @@
 # KernSight-Repair · Rust
 
-## Beyond the first match in performance regression triage
+**[打开当前英文论文（PDF）](rollups/manuscript/main.pdf)**
 
-**Evidence from common-parent builds of the Rust compiler**
+*Beyond the first match in performance regression triage*<br>
+Evidence from common-parent builds of the Rust compiler
 
-[Article PDF](rollups/manuscript/main.pdf) · [Editable LaTeX](rollups/manuscript/editable.zip) · [English artifact guide](rollups/ARTIFACT.md) · [Reproduction](rollups/REPRODUCE.md) · [中文阅读指南](rollups/README.md)
+这是 `research/rust-rollups` 分支唯一在准备投稿的论文，目标期刊为 *Empirical Software Engineering*。目前已有完整初稿，正在补充复测与整理附录。根目录下的 `paper/` 和 `REVIEW.md` 保留上一项研究，供追溯。
 
-Rust sometimes merges a batch of changes at once and also tests individual
-changes against the same parent. Which performance alerts remain after the
-best first match? How much more evidence should a maintainer inspect? Which
-edits keep the behavior that the code introduced?
+一批改动一起合入，编译器变慢了。即使已经查到能重现最多告警的改动，是否还需要继续查？Rust 有 73 次批量合并留下了完整的对照记录。其中 31 次继续查还能找到其他改动单独重现的告警。接下来要看，改这些代码能不能真的降低成本，能不能同时保住原来的功能。
 
-This branch contains a research manuscript in progress. The
-[study directory](rollups) includes the data, analysis programs, examples,
-tests and manuscript sources. Run the following commands from this repository’s root with Python 3.11 or later.
-No Rust installation is necessary for these two offline checks.
+[中文说明](rollups/README.md) · [与已有论文的区别](rollups/LITERATURE.md) · [代码、数据和实验](rollups/) · [可编辑稿](rollups/manuscript/editable.zip)
+
+### For reviewers
+
+This branch studies Rust performance alerts, decisions to stop investigating and the effects of candidate repairs. Start with the [current manuscript](rollups/manuscript/main.pdf). The [artifact guide](rollups/ARTIFACT.md) and [reproduction instructions](rollups/REPRODUCE.md) refer to the study under `rollups/`. The separate `paper/` directory is historical.
+
+Two quick checks use only Python 3.11 or later.
 
 ```sh
 cd rollups
 python -I -S src/independent.py
 python -I -S triage.py triage-example.json --witnesses
 ```
-
-> **Rust 研究分支**　[英文研究稿](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
-> 主样本中 73 次有完整记录的 Rust 批量合并里，有 31 次即使先查到匹配最多的改动，继续查还能找到新匹配。[跨批次复测](rollups/replication/README.md)检查这些信号能否重现。另在 #165760 上[更换实现并加入两处实验性补丁](rollups/repair/transfer/README.md)，保留四项指定行为。按 0.2% 的指令数上限，31 个原始配置中通过的从 5 个增至 22 个，仍有 9 个超限。两处的 31 分别指合并次数和单次合并的配置数。
->
-> 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)讨论旧实验。请先读[研究方向调整与旧稿引文校正](rollups/STUDY_CHANGES.md)。
 
 <details>
 <summary>历史工作 · Earlier project and experiments</summary>
@@ -134,7 +130,7 @@ python scripts/fetch_data.py both
 python scripts/fetch_data.py both --verify-only
 ```
 
-AMTrace 使用指标规则生成的弱标签。RCAEval 的注入记录可以评估定位，但两者都没有真实修复结果。修复结论需要独立运行实验。原工程的公开分发权限仍需核实，详见[来源说明](UPSTREAM.md)。
+AMTrace 使用指标规则生成的弱标签。RCAEval 的注入记录可以评估定位，但两者都没有真实修复结果。修复结论需要独立运行实验。仓库所有者已确认取得原作者和团队的公开授权，适用范围见[来源说明](UPSTREAM.md)。
 
 ### 基线和扩展实验
 
