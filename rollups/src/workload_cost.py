@@ -22,6 +22,7 @@ PANELS = {
     "first": ("replication/observations", None, 154),
     "controlled": ("replication/controlled", None, 154),
     "tests_only": ("replication/tests_only/observations", None, 34),
+    "components": ("replication/tests_only/exchange", None, 16),
     "review": ("confirmation/observations", None, 68),
     "edits": ("repair/transfer/observations", 165760, 155),
     "removals": ("repair/removals/observations", 165760, 155),
@@ -51,11 +52,22 @@ def epoch(stamp):
 
 def trials(folder, fixed, required):
     files = sorted(folder.glob("*.json"))
-    check(len(files) == required, f"expected {required} complete profiles in {folder}")
+    check(len(files) == required, f"expected {required} profile records in {folder}")
     ids = set()
     for path in files:
         obj = json.loads(path.read_bytes())
-        if fixed is None:
+        if fixed is None and "packages" in obj:
+            event, label = int(obj["event"]), obj["label"]
+            if obj["status"] == "incompatible":
+                check(label in ("tp", "pt") and not obj["runs"], "profiles for incompatible pair")
+                continue
+            check(obj["status"] == "accepted", "unknown preflight")
+            archives = tuple(
+                (x["sha256"], x["bytes"])
+                for package in obj["packages"].values()
+                for x in package.values()
+            )
+        elif fixed is None:
             event, label = int(obj["event"]), obj["role"]
             archives = tuple((x["sha256"], x["bytes"]) for x in obj["archives"].values())
         else:

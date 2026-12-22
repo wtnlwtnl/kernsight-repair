@@ -3,7 +3,7 @@
 Use the timestamp and the **first snapshot** column to read what the
 study proposed at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 68 design and analysis notes in the Rust study. It omits
+table covers 69 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -38,7 +38,11 @@ independent registration.
   After seeing eight successes on the first ten completed original
   settings we planned the [unflagged member](replication/COMPARATOR.md)
   pass. The [fixed-key comparison](replication/ALIGNMENT.md) joins
-  existing observations. It adds no independent trial.
+  existing observations. It adds no independent trial. The
+  [component exchange](replication/tests_only/CROSS.md) follows the
+  complete tests-only results. We added the executable section sizes
+  after discovering the first compiler incompatibility and inspecting
+  both drivers in #163661.
 * **Time checks.** [The following week](later/PLAN.md) is a historical
   comparison. The [21 December run](context/DEPLOYMENT.md) uses a fresh
   retrieval on a day already in progress when we recorded the rule.
@@ -139,3 +143,4 @@ results are included in the downloadable study.
 | 22 01:15:42 | [`1927e7eb`](https://github.com/wtnlwtnl/kernsight-repair/blob/1927e7ebed32708d18d0b27ab538aef01711968f/rollups/replication/tests_only/PLAN.md) | Do selected matches recur even when only the tests changed? | [replication/tests_only/PLAN.md](replication/tests_only/PLAN.md) |
 | 22 02:05:08 | [`997af684`](https://github.com/wtnlwtnl/kernsight-repair/blob/997af684ddc7e560b220e51e79913eafc68e62c7/rollups/replication/ALIGNMENT.md) | Does the very same contrast survive? | [replication/ALIGNMENT.md](replication/ALIGNMENT.md) |
 | 22 02:22:19 | [`60db8a53`](https://github.com/wtnlwtnl/kernsight-repair/blob/60db8a536041425af23c98a58f4145b18a48ba80/rollups/context/REUSE.md) | Can the decision survive a change of target workloads? | [context/REUSE.md](context/REUSE.md) |
+| 22 03:06:07 | [`0a1e1a02`](https://github.com/wtnlwtnl/kernsight-repair/blob/0a1e1a02715ba119adb96771c4add563950280e0/rollups/replication/tests_only/CROSS.md) | Which part of a CI installation carries the contrast? | [replication/tests_only/CROSS.md](replication/tests_only/CROSS.md) |
