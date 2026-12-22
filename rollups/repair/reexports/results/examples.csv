@@ -1,0 +1,71 @@
+label,example,commands,status,expected,agrees,fragments
+1111,plain0,2,0,1,1,step1 origin
+1111,plain1,3,0,1,1,step2 step1 origin
+1111,plain2,4,0,1,1,step3 step2 step1 origin
+1111,plain3,5,0,1,1,step4 step3 step2 step1 origin
+1111,plain6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+1111,alias0,2,0,1,1,step1 origin
+1111,alias1,3,0,1,1,step2 step1 origin
+1111,alias2,4,0,1,1,step3 step2 step1 origin
+1111,alias3,5,0,1,1,step4 step3 step2 step1 origin
+1111,alias6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+1111,glob-lr,2,1,1,1,
+1111,glob-rl,2,1,1,1,
+1111,explicit-lr,2,0,1,1,
+1111,explicit-rl,2,0,1,1,
+1011,plain0,2,0,1,1,step1 origin
+1011,plain1,3,0,0,0,step2 origin
+1011,plain2,4,0,0,0,step3 origin
+1011,plain3,5,0,0,0,step4 origin
+1011,plain6,8,0,0,0,step7 origin
+1011,alias0,2,0,1,1,step1 origin
+1011,alias1,3,0,0,0,step2 origin
+1011,alias2,4,0,0,0,step3 origin
+1011,alias3,5,0,0,0,step4 origin
+1011,alias6,8,0,0,0,step7 origin
+1011,glob-lr,2,1,1,1,
+1011,glob-rl,2,1,1,1,
+1011,explicit-lr,2,0,1,1,
+1011,explicit-rl,2,0,1,1,
+together,plain0,2,0,1,1,step1 origin
+together,plain1,3,0,1,1,step2 step1 origin
+together,plain2,4,0,1,1,step3 step2 step1 origin
+together,plain3,5,0,1,1,step4 step3 step2 step1 origin
+together,plain6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+together,alias0,2,0,1,1,step1 origin
+together,alias1,3,0,1,1,step2 step1 origin
+together,alias2,4,0,1,1,step3 step2 step1 origin
+together,alias3,5,0,1,1,step4 step3 step2 step1 origin
+together,alias6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+together,glob-lr,2,1,1,1,
+together,glob-rl,2,1,1,1,
+together,explicit-lr,2,0,1,1,
+together,explicit-rl,2,0,1,1,
+borrow,plain0,2,0,1,1,step1 origin
+borrow,plain1,3,0,1,1,step2 step1 origin
+borrow,plain2,4,0,1,1,step3 step2 step1 origin
+borrow,plain3,5,0,1,1,step4 step3 step2 step1 origin
+borrow,plain6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+borrow,alias0,2,0,1,1,step1 origin
+borrow,alias1,3,0,1,1,step2 step1 origin
+borrow,alias2,4,0,1,1,step3 step2 step1 origin
+borrow,alias3,5,0,1,1,step4 step3 step2 step1 origin
+borrow,alias6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+borrow,glob-lr,2,1,1,1,
+borrow,glob-rl,2,1,1,1,
+borrow,explicit-lr,2,0,1,1,
+borrow,explicit-rl,2,0,1,1,
+tail,plain0,2,0,1,1,step1 origin
+tail,plain1,3,0,1,1,step2 step1 origin
+tail,plain2,4,0,1,1,step3 step2 step1 origin
+tail,plain3,5,0,1,1,step4 step3 step2 step1 origin
+tail,plain6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+tail,alias0,2,0,1,1,step1 origin
+tail,alias1,3,0,1,1,step2 step1 origin
+tail,alias2,4,0,1,1,step3 step2 step1 origin
+tail,alias3,5,0,1,1,step4 step3 step2 step1 origin
+tail,alias6,8,0,1,1,step7 step6 step5 step4 step3 step2 step1 origin
+tail,glob-lr,2,1,1,1,
+tail,glob-rl,2,1,1,1,
+tail,explicit-lr,2,0,1,1,
+tail,explicit-rl,2,0,1,1,

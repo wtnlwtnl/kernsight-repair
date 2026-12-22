@@ -71,6 +71,35 @@ versions had built. No instruction profiles of any edit or documentation
 probe results from this trial were available. The workload menu, Tail
 patch, tests and acceptance criteria did not change.
 
+## Results at the prespecified limit
+
+Every edit preserved the behavior in the upstream example as well as
+all ten new documentation cases and the four import checks. Removing
+B still generated all ten pages, with the correct text in only two,
+the ones with no intermediate crate. In the deepest direct and renamed
+examples the deletion shows `step7 origin` instead of all eight
+fragments. See the [output checks](results/examples.csv) and [validation
+summary](results/validation.csv).
+
+| Version | Scope | Within 0.2% | Smallest uniform cap, % | Cap using worst observed pairs, % | Correct text |
+|---|---|---:|---:|---:|---|
+| W | all 18 | 15 | 0.944 | 0.944 | yes |
+| W without B | all 18 | 18 | 0.026 | 0.028 | no |
+| Together | all 18 | 15 | 0.813 | 0.813 | yes |
+| Borrow | selected 6 | 3 | 0.814 | 0.814 | yes |
+| Tail | selected 6 | 3 | 0.943 | 0.943 | yes |
+
+The caps are rounded. Comparisons in [decisions](results/decisions.csv)
+use exact ratios. On both medians and the least favorable pairings,
+all three new versions still exceed 0.2% on inputs 184, 185 and 295.
+The [individual counts](results/cells.csv) show why the best single
+number can be misleading. With the two changes together, the excess
+over the parent on an unchanged incremental Hello check dropped from
+0.944% to 0.813%. With a print statement changed, the excess rose from
+0.319% to 0.551%. At a 0.5% cap the number of violations doubled from
+one to two as the maximum shrank. A smaller worst case can be a poor
+reason to recommend a change.
+
 ## Reproduction
 
 From `rollups/` the following command checks retained observations.
@@ -111,3 +140,57 @@ and `protected` includes four other changes that decreased on the
 service. The latter use W as the budget reference. An exact tie with
 the upper limit passes. A positive `both` requires all costs in scope
 and all prescribed examples to pass.
+
+## Where did the opposite shifts come from?
+
+Follow-up design, 22 December UTC, after the measurements above and
+before collecting function totals for these compilers. Only the total
+counts for the three failed checks were retained. There are two
+questions.
+
+1. Is the deterioration on the patched Hello check carried by the
+   resolver routines changed by Borrow? A direct copying explanation
+   suggests that more work appears in the resolver on 184, less on
+   185. We will total the labels containing `rustc_resolve` separately
+   from the remaining named and unknown labels. Require the correct
+   direction and at least half the net amount on each input for this
+   explanation to account for the main contrast. Count the full group
+   even if some of its functions move in opposite directions.
+2. Do the largest increases and decreases point to the same operation?
+   With the same input state and the same versions, rank individual
+   labels by change in cost and record both extremes. These labels can
+   include inlined operations and different generated bodies. They
+   indicate where work was charged. They cannot prove a semantic cause.
+
+Repeat all five versions on checks 184, 185 and 295. Use three new
+Cachegrind runs per cell. Require the same binaries, input hashes,
+working directory, arguments and warm-up procedure as for each earlier
+measurement. Compare every version against W with no exclusions. Check
+the total changes against the earlier measurements and report any sign
+reversals. Use all labels from the run with median total cost so that
+the sum of contributions agrees exactly with the net. Also report the
+range over cross-run pairs. The primary contrast here is Together
+versus W on the two Hello inputs. The other edits, deletion and the
+third failed workload help interpret it. Leave the original performance
+decisions above unchanged.
+
+After the commands in the reproduction section, retain `lab` and
+`out`. The following uses the preceding builds and package hashes.
+If the initial study or reexport observations were collected elsewhere,
+pass `--original` and `--edits` with their respective observation parent
+directories to both programs.
+
+```sh
+traces=$(mktemp -d)
+python repair/reexports/trace_checks.py "$lab" "$out" "$traces" --cpus 0 1 2
+python -S src/reexport_trace.py --folder "$traces" --output "$out/results"
+```
+
+For offline use, `python -S src/reexport_trace.py` reads the compressed
+records under `traces/`. The sum over every recorded label must equal both
+the profile total and the independent log count. For each compiler and
+key, ties in the median use the second position after stable sorting by
+total. `trace_areas.csv` compares broad groups. `trace_ranks.csv` gives
+the ten largest increases and ten largest decreases when available. A
+zero in a difference can represent the absence of a label in both runs.
+Each reported range holds the group membership or individual label fixed.

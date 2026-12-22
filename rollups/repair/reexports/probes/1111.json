@@ -1,0 +1,1117 @@
+{
+  "binaries": {
+    "driver": "a23ba310c3a800b2b5c1324a990977cc8a892960c182e10cb6f3d82ad050e4da",
+    "rustc": "d90ebc1dc8f168362d5c3b66e376bec458f2bb3bc106884bb6c00585d9d72d37",
+    "rustdoc": "9833a99361c06ebfaeaf6a227da3105a2af539a841e6116a5ecab24beed8b9f2",
+    "sysroot": "e9d0067c9e95a332e0ea97688d5393e4966e042d684ef33568b3b880f7d6e5cc"
+  },
+  "ended": "2026-12-22T12:30:56+00:00",
+  "examples": [
+    {
+      "document": {
+        "entries": [
+          "Type"
+        ],
+        "index": "3d5c61b00e8479a2840670379505114a1817fe5ba8cf6cb1d692020925643208",
+        "links": [
+          "struct.Type.html"
+        ],
+        "summaries": [
+          "step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer1.rs"
+          ],
+          "sha256": "2fcce0ba557bd439099f945cd132943a9672e9337d8b55a5515faf74c21663ec",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "plain0",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Type"
+        ],
+        "index": "0b9b41993f88d226a081d079dff039a218912d524a6f3f6114dab6ad05f583c7",
+        "links": [
+          "struct.Type.html"
+        ],
+        "summaries": [
+          "step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "2fcce0ba557bd439099f945cd132943a9672e9337d8b55a5515faf74c21663ec",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer2.rs"
+          ],
+          "sha256": "d46570a8cefbceebb2227fa767a5dd6a0c73299cbd565a5ab5bd2efbcf9547b0",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "plain1",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Type"
+        ],
+        "index": "8b294221377a58a2314f9bee8d95d97edc76e652daae00163ed17a5d7c0c9800",
+        "links": [
+          "struct.Type.html"
+        ],
+        "summaries": [
+          "step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "2fcce0ba557bd439099f945cd132943a9672e9337d8b55a5515faf74c21663ec",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "d46570a8cefbceebb2227fa767a5dd6a0c73299cbd565a5ab5bd2efbcf9547b0",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer3.rs"
+          ],
+          "sha256": "6d39da74f83fbb03f96783438b7b7b2b95c41d6f892d2f7dc732d0ac0aa03e35",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "plain2",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Type"
+        ],
+        "index": "16eace6ea5ee13275598ff9c9d01787edc9c7cfc2723a437c118ecaf5a720301",
+        "links": [
+          "struct.Type.html"
+        ],
+        "summaries": [
+          "step4 step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "2fcce0ba557bd439099f945cd132943a9672e9337d8b55a5515faf74c21663ec",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "d46570a8cefbceebb2227fa767a5dd6a0c73299cbd565a5ab5bd2efbcf9547b0",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer3.rs"
+          ],
+          "sha256": "6d39da74f83fbb03f96783438b7b7b2b95c41d6f892d2f7dc732d0ac0aa03e35",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer4.rs"
+          ],
+          "sha256": "c1d414fdc662c668755756f545a41118b570c5fdfeafcdbbc8cff60e4d9449a6",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "plain3",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Type"
+        ],
+        "index": "2150c3f58fbb497b417ca25a768dab85145a47e3a84580b7f636f5861791855d",
+        "links": [
+          "struct.Type.html"
+        ],
+        "summaries": [
+          "step7 step6 step5 step4 step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "2fcce0ba557bd439099f945cd132943a9672e9337d8b55a5515faf74c21663ec",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "d46570a8cefbceebb2227fa767a5dd6a0c73299cbd565a5ab5bd2efbcf9547b0",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer3.rs"
+          ],
+          "sha256": "6d39da74f83fbb03f96783438b7b7b2b95c41d6f892d2f7dc732d0ac0aa03e35",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer4.rs"
+          ],
+          "sha256": "c1d414fdc662c668755756f545a41118b570c5fdfeafcdbbc8cff60e4d9449a6",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer5.rs"
+          ],
+          "sha256": "13d90bad137614ff52d99e8e9e351383191e4ac27e2055b051008f18194ec4c0",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer6.rs"
+          ],
+          "sha256": "5781935ae32cdae0650c260a2efff623033ae1d78b81c03b8ccd3e173326b754",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer7.rs"
+          ],
+          "sha256": "3be290624f8315f5cdaf1df50bc637a3542a3bdffbfdc9290a104389a1126666",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "plain6",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Renamed1"
+        ],
+        "index": "ce1dabea7fc78506d16b6e824c185c804c122f8b3341ec565af3cb5e720e9e37",
+        "links": [
+          "struct.Renamed1.html"
+        ],
+        "summaries": [
+          "step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer1.rs"
+          ],
+          "sha256": "947a6beeb0d5aecca103b597e7f980f4247e3052d804ea0eb155cebeaba6e956",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "alias0",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Renamed2"
+        ],
+        "index": "ae7323576d3dd5df1dbdc69719b08928a6a1e59527ab6a9eca3fd6c9d02de9bc",
+        "links": [
+          "struct.Renamed2.html"
+        ],
+        "summaries": [
+          "step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "947a6beeb0d5aecca103b597e7f980f4247e3052d804ea0eb155cebeaba6e956",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer2.rs"
+          ],
+          "sha256": "2279412a2361073f500b13adc93dfe2bcdce595a007756a7a0ee986f38fc0108",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "alias1",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Renamed3"
+        ],
+        "index": "35f5296b3e24ef06de0fc0e863bf7372b15cf0a9414b8b86d041fa72ffecebf7",
+        "links": [
+          "struct.Renamed3.html"
+        ],
+        "summaries": [
+          "step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "947a6beeb0d5aecca103b597e7f980f4247e3052d804ea0eb155cebeaba6e956",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "2279412a2361073f500b13adc93dfe2bcdce595a007756a7a0ee986f38fc0108",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer3.rs"
+          ],
+          "sha256": "4e209e5a664f892a371bac8b01a3c89b1911fb363e4db6843ff4ccef7c9b970f",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "alias2",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Renamed4"
+        ],
+        "index": "3a4019615eb92702c2beacc6f6732268f92c87b70a147d5c395c06dccf9cd332",
+        "links": [
+          "struct.Renamed4.html"
+        ],
+        "summaries": [
+          "step4 step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "947a6beeb0d5aecca103b597e7f980f4247e3052d804ea0eb155cebeaba6e956",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "2279412a2361073f500b13adc93dfe2bcdce595a007756a7a0ee986f38fc0108",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer3.rs"
+          ],
+          "sha256": "4e209e5a664f892a371bac8b01a3c89b1911fb363e4db6843ff4ccef7c9b970f",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer4.rs"
+          ],
+          "sha256": "0e64f4559e3577553e79386a745447fdab3f4a3989a72687ec5f8949e1661bff",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "alias3",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": {
+        "entries": [
+          "Renamed7"
+        ],
+        "index": "f55a228edde1d938763dba8176b50f3d511b62d6eb58f1d023374bb0610b2ca1",
+        "links": [
+          "struct.Renamed7.html"
+        ],
+        "summaries": [
+          "step7 step6 step5 step4 step3 step2 step1 origin"
+        ]
+      },
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "fa11f772397b9c4a260555532e29d268bb39d9a48eb40e560f79bdd10c042b00",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer1.rs"
+          ],
+          "sha256": "947a6beeb0d5aecca103b597e7f980f4247e3052d804ea0eb155cebeaba6e956",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer2.rs"
+          ],
+          "sha256": "2279412a2361073f500b13adc93dfe2bcdce595a007756a7a0ee986f38fc0108",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer3.rs"
+          ],
+          "sha256": "4e209e5a664f892a371bac8b01a3c89b1911fb363e4db6843ff4ccef7c9b970f",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer4.rs"
+          ],
+          "sha256": "0e64f4559e3577553e79386a745447fdab3f4a3989a72687ec5f8949e1661bff",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer5.rs"
+          ],
+          "sha256": "38007bd8b14de3caa88dc37bf58da23aa6b802b9ee74980a5f7e5eac5360cdc7",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer6.rs"
+          ],
+          "sha256": "ed75acf1121fe97a4cf3c40874621b6fa2d0e8762aef1d150aa9641607f4601e",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "layer7.rs"
+          ],
+          "sha256": "31928de3ff8d3b7bf130f125f75eec962869ed8847852202e51d84700fec5bb3",
+          "tool": "rustdoc"
+        }
+      ],
+      "name": "alias6",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": null,
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "10dc06317378c50f3b0e5b53c270ccf8791b3af6677f1647bc5956b1b5f6f566",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "--emit=metadata",
+            "--error-format=short",
+            "layer1.rs"
+          ],
+          "sha256": "5aabee06c1edfbfb67d66854dda6c6353b0ead806f7d336920f295708fe27365",
+          "tool": "rustc"
+        }
+      ],
+      "name": "glob-lr",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 1,
+          "stderr": "c78cf3a00944500da29227a228caa4e7c23534ac28a8debadced3f6d9e76202f",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": null,
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "f96b737eb439b00f64b39d0da5720d5e1bd7347bbcbf843b67b1052e8d16ec60",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "--emit=metadata",
+            "--error-format=short",
+            "layer1.rs"
+          ],
+          "sha256": "5aabee06c1edfbfb67d66854dda6c6353b0ead806f7d336920f295708fe27365",
+          "tool": "rustc"
+        }
+      ],
+      "name": "glob-rl",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 1,
+          "stderr": "c78cf3a00944500da29227a228caa4e7c23534ac28a8debadced3f6d9e76202f",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": null,
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "f4cb80c943133fe13ae9cc350808a7df1db6e40b7265beffe39175b907e79972",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "--emit=metadata",
+            "--error-format=short",
+            "layer1.rs"
+          ],
+          "sha256": "5aabee06c1edfbfb67d66854dda6c6353b0ead806f7d336920f295708fe27365",
+          "tool": "rustc"
+        }
+      ],
+      "name": "explicit-lr",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "document": null,
+      "inputs": [
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "layer0.rs"
+          ],
+          "sha256": "0997c3f2dbadaed0fc53a582f801b9e5d4014388e7b8284000c837047c08d6d9",
+          "tool": "rustc"
+        },
+        {
+          "argv": [
+            "--edition=2021",
+            "-Zthreads=1",
+            "-L",
+            ".",
+            "--crate-type=rlib",
+            "--emit=metadata",
+            "--error-format=short",
+            "layer1.rs"
+          ],
+          "sha256": "5aabee06c1edfbfb67d66854dda6c6353b0ead806f7d336920f295708fe27365",
+          "tool": "rustc"
+        }
+      ],
+      "name": "explicit-rl",
+      "outcomes": [
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": 0,
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "label": "1111",
+  "started": "2026-12-22T12:30:51+00:00"
+}
