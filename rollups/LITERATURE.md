@@ -1,6 +1,6 @@
 # 这篇论文和已有工作的差别
 
-[英文主文](manuscript/main.pdf) · [可检索的 BibTeX](manuscript/rollups.bib) · [数据字典](REPRODUCE.md) · [采样方案](PROTOCOL.md)
+[英文主文](manuscript/article.pdf) · [可检索的 BibTeX](manuscript/rollups.bib) · [数据字典](REPRODUCE.md) · [采样方案](PROTOCOL.md)
 
 ## 值得问的科学问题
 

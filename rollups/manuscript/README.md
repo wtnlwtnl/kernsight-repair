@@ -2,7 +2,7 @@
 
 **Evidence from common-parent builds of the Rust compiler**
 
-[Article PDF](main.pdf) · [Editable sources](editable.zip) ·
+[Article PDF](article.pdf) · [Supplement](supplement.pdf) · [All sections](main.pdf) · [Editable sources](editable.zip) ·
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
 The paper follows a Rust performance alert from a bundled merge to
@@ -18,6 +18,21 @@ rollups each supply one input. In the repair evaluation, 31 different
 inputs all come from a single rollup. The methods and calculations
 needed to distinguish them are included here.
 
+## Which file to read
+
+This directory contains one research paper. [Article](article.pdf) is
+the reading copy. [Online Resource 1](supplement.pdf) contains the
+appendices. The two files preserve the figure, table and equation
+numbering of the [combined PDF](main.pdf). Linked references in the
+separate PDFs that point to the other volume use the public GitHub copy.
+Use the combined PDF for offline cross-references. The interactive
+edition follows that same combined version.
+
+[Editable sources](editable.zip) contain the single master and its
+section files. Edit the master project, including authors and statements,
+before making either separate file. No compiler experiments are required
+to typeset the paper.
+
 ## Reading and editing
 
 The master file is `main.tex`. The electronic copy centers the journal's
@@ -25,7 +40,7 @@ unchanged type area on a 155 by 235 mm page. For the default A4 PDF set
 `\readingcopyfalse` in place of `\readingcopytrue` near the top of the master.
 The two modes use the same font sizes, figure dimensions and text area. The numerical inputs in `numbers.tex`
 and `experiments.tex` come from the study tables. The comments identify their sources.
-All numeric results in the article tables and a growing set of estimates
+All numeric results in the article tables and many of the estimates
 in the text use these inputs. The command `\rv{gain}` reads one of these
 values. The full reproduction
 checks that the file matches fresh computations. No data analysis is
@@ -64,3 +79,22 @@ the original package beside `main.tex`. Compile with `pdflatex main`,
 Use `main.tex` as the root document on an online LaTeX editor. The
 build script and this guide are for replication and need not be uploaded
 to a journal submission system.
+
+### Generate separate article and supplement files
+
+Use `python build.py --parts --output ../paper-build` for the pair of
+PDFs. This uses `xr-hyper` from TeX Live and checks that labels and
+citations match the combined manuscript. The section letters in the
+supplement and its own bibliography are deliberate. It starts on page 1.
+
+For a submission system that compiles the two files separately, use
+`python build.py --part-sources --output ../paper-build`. This produces
+`article-source.zip` and `supplement-source.zip` as well. The build
+checks both exports in isolated directories against the original
+bibliographies and label numbers. Each uses `main.tex` as its entry
+point. Like the master project, each requires the original Springer
+style files. Each includes `external.tex` with the other document's
+target numbers fixed at export time. Change the master and export
+again if you change any labels or numbering. Check the byline,
+declarations, public links and journal requirements before uploading
+any files.

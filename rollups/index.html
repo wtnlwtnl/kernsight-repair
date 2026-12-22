@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>KernSight-Repair · Rust rollups</title>
+<style>
+:root{--ink:#163143;--sub:#425767;--teal:#006d61;--navy:#1d526f;--orange:#9c3e1c;--rule:#bed1d1;--light:#eaf3f0;color:var(--ink);background:#fafbf9;font:1rem/1.6 system-ui,'Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}
+body{max-width:72rem;padding:1.3rem 5.2% 3rem;margin:auto}
+a{color:#075474;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,a:hover{color:#092233;text-decoration-thickness:2px}
+header,footer,.links,.switch{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{border-top:5px solid var(--teal);border-bottom:1px solid var(--rule);padding:.85rem 0}
+header b,.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em}
+header b{color:var(--teal)}
+.language{width:1px;height:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}
+.switch{margin-left:auto;gap:.25rem}
+.switch label{cursor:pointer;font-size:.91rem;line-height:2.1;padding:0 .65rem;border-radius:.3rem;color:var(--sub);border:1px solid transparent}
+#en:checked~header label[for=en],#zh:checked~header label[for=zh]{background:var(--light);border-color:var(--teal);color:var(--teal);font-weight:600}
+#en:focus-visible~header label[for=en],#zh:focus-visible~header label[for=zh]{outline:3px solid #d78037;outline-offset:2px}
+#en:checked~main [lang=zh-CN],#zh:checked~main [lang=en]{display:none}
+h1,h2,h3,p{margin:0}
+h1,h2{font:600 2.65rem/1.12 Georgia,'Times New Roman','Songti SC',serif;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.6vw,3.5rem)}
+h1[lang=zh-CN]{font-size:clamp(1.82rem,4.2vw,3.25rem);line-height:1.4}
+h2{font-size:1.67rem;margin-bottom:.8rem}
+.hero{padding:2.3rem 0 2rem;display:grid;grid-template-columns:minmax(0,2fr) minmax(14rem,1fr);gap:2rem;align-items:center}
+.hero p{color:var(--sub);max-width:41em;margin-top:1.15rem;font-size:1.07rem}
+nav{display:grid;gap:.56rem}
+nav a{border:1px solid var(--rule);padding:.55rem .9rem;text-decoration:none;background:white;border-radius:.36rem;font-weight:620}
+nav a:first-child{background:var(--teal);color:white;border-color:var(--teal)}
+nav a:hover{outline:2px solid var(--orange);outline-offset:1px}
+nav small{float:right;font-weight:500;margin-left:.3em;opacity:.89;line-height:1.92}
+figure{background:white;border:1px solid var(--rule);padding:1.05rem 1.4rem 1.25rem;border-radius:.48rem;margin:0}
+.kicker{color:var(--sub);padding-bottom:.55rem}
+.strip{color:white;display:grid;grid-template-columns:81fr 54fr 23fr;min-height:2.7rem}
+.strip span{display:grid;align-items:center;text-align:center;font-size:1.32rem;font-variant-numeric:tabular-nums;font-weight:630;background:var(--navy)}
+.strip span+span{background:var(--teal);border-left:2px solid white}
+.strip span+span+span{background:var(--orange)}
+.key,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.key{font-size:.94rem;margin-top:.8rem;line-height:1.51}
+.key b{color:var(--navy)}
+.key div:nth-child(2) b{color:var(--teal)}
+.key div:nth-child(3) b{color:var(--orange)}
+section{padding:1.75rem 0 .5rem}
+h3{font-size:1.03rem;font-weight:650;padding:.65rem 0 .36rem}
+.tools{grid-template-columns:repeat(2,1fr)}
+.tools article{border-top:1px solid var(--rule)}
+.tools p,section>p,footer{color:var(--sub);font-size:.95rem}
+pre{font: .93rem/1.7 'SFMono-Regular',Consolas,'Liberation Mono',monospace;color:#f6fffa;background:var(--ink);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.35rem}
+.links{justify-content:flex-start;gap:.52rem 1.25rem;margin-top:.9rem;font-size:.95rem}
+footer{border-top:1px solid var(--rule);margin-top:1.55rem;padding-top:1rem;font-size:.85rem}
+@media(max-width:720px){body{padding:1rem 5.8% 2rem}.hero,.tools,.key{grid-template-columns:1fr;gap:.86rem}.hero{padding:1.2rem 0}.key{gap:.42rem}figure{padding:.85rem}.hero p{font-size:1rem;margin-top:.65rem}.tools{gap:.7rem}.tools article{padding-bottom:.1rem}header{gap:.3rem}header b{font-size:.73rem}.switch label{font-size:.81rem;padding:0 .4rem}}
+@media print{body{padding:0}.switch{display:none}.strip span,pre{color:#162c39;border:1px solid #162c39}section,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<input type="radio" name="view" id="en" class="language" checked>
+<input type="radio" name="view" id="zh" class="language">
+<header><b>KERNSIGHT-REPAIR &nbsp; / &nbsp; RUST</b>
+<div class="switch"><label for="en">English</label><label for="zh" lang="zh-CN">中文</label></div>
+</header>
+<main>
+<div class="hero">
+<div>
+<h1 lang="en">Beyond the first match in performance regression triage</h1>
+<h1 lang="zh-CN">编译性能排查中，查到一个改动后还会漏掉什么？</h1>
+<p lang="en">Of 351 Rust rollups, 73 had instruction alerts and complete measurements of every member on those inputs. In 31 of the 73, even the best single change missed alerts another change reproduced.</p>
+<p lang="zh-CN">351 次 Rust 批量合并里，73 次出现指令数上升告警且逐项测量完整。其中 31 次即使先查到匹配最多的改动，继续检查还能找到新匹配。</p>
+</div>
+<nav aria-label="Reading and editing">
+<a href="manuscript/article.pdf"><small>PDF</small><span lang="en">Research article</span><span lang="zh-CN">英文论文正文</span></a>
+<a href="read.html"><small>HTML</small><span lang="en">Read and inspect the data</span><span lang="zh-CN">阅读全文并核对数字</span></a>
+<a href="manuscript/supplement.pdf"><small>PDF</small><span lang="en">Technical supplement</span><span lang="zh-CN">技术附录</span></a>
+<a href="manuscript/main.pdf"><small>PDF</small><span lang="en">Article and supplement</span><span lang="zh-CN">正文和附录合订本</span></a>
+<a href="guide/reviewer.pdf"><small>PDF</small><span lang="zh-Hans">中文复核手册</span></a>
+<a href="manuscript/editable.zip"><small>ZIP</small><span lang="en">LaTeX sources</span><span lang="zh-CN">可编辑 LaTeX 稿</span></a>
+<a href="figures.html#en-1" lang="en"><small>SVG</small>Read the figures</a>
+<a href="figures.html#zh-1" lang="zh-CN"><small>SVG</small>按图查看证据</a>
+<a href="number-index.html"><small>HTML</small><span lang="en">Trace a number</span><span lang="zh-CN">按论文数字查原表</span></a>
+</nav>
+</div>
+<figure>
+<figcaption class="kicker"><span lang="en">RUST #165760 &nbsp; / &nbsp; 158 flagged configurations</span><span lang="zh-CN">RUST #165760 &nbsp; / &nbsp; 同一批合并的 158 个告警配置</span></figcaption>
+<div class="strip" aria-hidden="true"><span>81</span><span>54</span><span>23</span></div>
+<div class="key">
+<div><b>81</b> &nbsp;<span lang="en">matched the leading PR when applied on its own.</span><span lang="zh-CN">个能被匹配最多的 PR 单独重现。</span></div>
+<div><b>54</b> &nbsp;<span lang="en">more matched other PRs. Reverting the leading change improved none by the service rule.</span><span lang="zh-CN">个只有其他 PR 能匹配。回退第一项后，这些配置没有一个达到平台改善标准。</span></div>
+<div><b>23</b> &nbsp;<span lang="en">had no match, even after checking all 24 PRs.</span><span lang="zh-CN">个查完全部 24 个 PR 仍无匹配。</span></div>
+</div>
+<p lang="en" class="links"><a href="trace.html#en-195">Follow one of the 158 alerts</a> Move from a change point to a matching PR, a real revert and replacement code.</p>
+<p lang="zh-CN" class="links"><a href="trace.html#zh-195">选一条告警看完整过程</a> 对照历史变点、可疑改动、真实撤回和补丁复测。可下载单项报告。</p>
+</figure>
+<section>
+<h2 lang="en">Revisit the decisions offline</h2>
+<h2 lang="zh-CN">离线重做四个决定</h2>
+<div class="tools">
+<article>
+<h3><a href="explorer.html"><span lang="en">1 &nbsp; What counts as a match?</span><span lang="zh-CN">1　怎样判断匹配？</span></a></h3>
+<p lang="en">Switch from instruction alerts to concurrent cycle alerts. Watch which rollups still qualify.</p>
+<p lang="zh-CN">把指令数告警改成指令数和 CPU 周期同时告警，观察哪些批次还有新增匹配。</p>
+</article>
+<article>
+<h3><a href="attention.html"><span lang="en">2 &nbsp; When can I stop reading?</span><span lang="zh-CN">2　读多少条就能停？</span></a></h3>
+<p lang="en">Compare deciding if one PR misses a match to finding every matched configuration in #165760.</p>
+<p lang="zh-CN">在 #165760 中，判断最佳单项有无遗漏、查清所有匹配，各要读几条明细？</p>
+</article>
+<article>
+<h3><a href="targets.html"><span lang="en">3 &nbsp; Can I reuse the evidence?</span><span lang="zh-CN">3　换一批告警还要重查吗？</span></a></h3>
+<p lang="en">In #164285, switch from five positions to 20. Check whether the same two details still suffice.</p>
+<p lang="zh-CN">在 #164285，把合并后的观察范围从 5 个位置切到 20 个，之前读的两条明细还够用吗？</p>
+</article>
+<article>
+<h3><a href="interventions.html"><span lang="en">4 &nbsp; Which edit would I keep?</span><span lang="zh-CN">4　怎样选修复方案？</span></a></h3>
+<p lang="en">Require the Windows fix. Compare removing code to replacing it, then vary the protected inputs.</p>
+<p lang="zh-CN">要求保留 Windows 符号修正，比较删除和更换实现，再调整需要保护的输入。</p>
+</article>
+</div>
+</section>
+<section>
+<h2 lang="en">Check the evidence</h2>
+<h2 lang="zh-CN">核查证据</h2>
+<p lang="en">In the extracted review package, run these with Python 3.11 or later. The first checks the inventory. The second recomputes the principal findings. In a Git checkout start at the second command inside the rollups folder.</p>
+<p lang="zh-CN">解压研究包后，在此页所在目录用 Python 3.11 或更新版本执行。第一条查文件，第二条从原始表独立重算主结果。在 Git 仓库中复核时进入 rollups 目录，从第二条开始。</p>
+<pre>python -I -S review_package.py
+python -I -S src/independent.py</pre>
+<div class="links">
+<a href="ARTIFACT.md">Artifact guide</a>
+<a href="REPRODUCE.md">Reproduction</a>
+<a href="guide/reviewer.html" lang="zh-Hans">中文手册 HTML</a>
+<a href="LITERATURE.md" lang="zh-Hans">文献对照</a>
+<a href="STUDY_CHANGES.md" lang="zh-Hans">研究调整</a>
+<a href="STUDY_RECORD.md">Design history</a>
+<a href="MEASUREMENT.md">Measurement log</a>
+</div>
+</section>
+</main>
+<footer>
+<span>Rust rollups &nbsp; / &nbsp; 2026</span>
+<span>Research manuscript &nbsp; · &nbsp; Offline review copy</span>
+</footer>
+</body>
+</html>

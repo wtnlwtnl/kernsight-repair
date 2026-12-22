@@ -1,9 +1,7 @@
 # Reproducing the Rust rollup study
 
-> While the source and CI studies are running, use **--archive-only**. The complete-table and figure commands require the final observations and article figures.
-
-Work in `rollups/` from a checkout of branch `research/rust-rollups`. Use
-this branch alone. The historical experiments at the repository root
+Work in `rollups/` from a checkout of branch `research/rust-rollups`. Alternatively, use the directory containing `index.html` in the extracted
+[review ZIP](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/review.zip). The historical experiments at the repository root
 use different populations and different outcomes. No command in the
 first three sections needs a GitHub login, a Rust compiler or live data.
 The [measurement notes](MEASUREMENT.md) describe interrupted attempts
@@ -365,6 +363,68 @@ and build instructions are in [manuscript/](manuscript/).
   A basis point (suffix `_bp`) is 0.01 percentage points. A miss in a
   replay concerns attainable evidence. A failed cost check concerns a
   specified measurement target. Neither is a confirmed software defect.
+
+### Follow an individual observation into the paper
+
+For a visual trace open [trace.html](trace.html#en-195). Switch from
+195 (Hello) to 283 (a field-read diagnostic), 286 (two matches), 301
+(no match) and 25 (outside the local budget). Each graph uses 24
+positions before the merge. Changing the right boundary selects
+previously fitted breakpoints. The controls for local cost use
+unrounded triplicates and do not change the service flags.
+Select any cost label or behavior score for the underlying record.
+Open the page from the unzipped package for relative links. To
+regenerate it from the archive and computed tables, run
+`python -S src/alert_path.py`. An optional browser test
+`python src/check_alert_path.py` uses Chromium and Playwright.
+The text and JSON downloads cover the active task and the selected cost
+rule. They do not modify the source or launch new compiler runs.
+
+To check the article’s four-version table directly from process counts,
+use `python -I -S src/workload_audit.py --four-versions --cell 283`.
+This separate implementation reconstructs all 158 flags, keeps every
+one of the 58 eligible tasks and uses exact fractions on all pairs of
+recorded runs. It prints the raw counts for 283. Change it to 25 for
+an example with no local verdict. It checks the 464 decisions at four
+margins and the ten group rows even when you specify just one example.
+Use the same program without `--four-versions` to review the narrower
+31-input experiment with additional edits and deletions.
+
+Each row starts from a separate question. Follow the links before
+rerunning a compiler. All the reductions listed here also run during
+the standard offline check.
+
+| Question | Inputs and measurement recipe | Offline program in `src/` |
+|---|---|---|
+| Does the reader get the right answer on later rollups? | [Full later day](context/DEPLOYMENT.md) and [fixed later interval](context/FORWARD.md) | [field_check](src/field_check.py) and [forward_reader](src/forward_reader.py) |
+| Would another PR have reproduced the same alert? | [All members of nine small rollups](replication/small/README.md) | [small_panels](src/small_panels.py) |
+| Which instructions account for a similar change in cost? | [File sizes, disassembly and traces](replication/blob/README.md) | [blob_results](src/blob_results.py), [merge_blob](src/merge_blob.py), [loop_cost](src/loop_cost.py), [fragment_cost](src/fragment_cost.py) and [position_cost](src/position_cost.py) |
+| Can we transport a diagnosis between builds? | [CI and local builds for three rollups](replication/bridge/README.md) | [bridge_results](src/bridge_results.py) for each rollup, then [bridge_pool](src/bridge_pool.py) |
+| Does choosing the protected inputs affect the answer? | [All subsets](powerset/README.md) and [controls](controls/README.md) | [protection](src/protection.py), [decision_audit](src/decision_audit.py) and [interior_check](src/interior_check.py) |
+| Can we keep the missing documentation? | [Reexport chains](repair/reexports/README.md) | [reexport_results](src/reexport_results.py) with `KSR_ROLLUP=162859` |
+| Could the same source edit move two similar workloads in opposite directions? | [Name resolver, loaded objects and runtime controls](repair/reexports/README.md#where-did-the-opposite-shifts-come-from) | [reexport_trace](src/reexport_trace.py), [reexport_objects](src/reexport_objects.py) and [allocator_sensitivity](src/allocator_sensitivity.py) |
+| Does a shared symbol scan reduce cost? | [Replacement](repair/fusion/README.md), [direct patch check](repair/fusion/COMBINED.md) and [varying the input](repair/scaling/README.md) | [fusion_workloads](src/fusion_workloads.py) and [scaling_results](src/scaling_results.py) |
+| Does it change elapsed time? | [Uninstrumented blocks](repair/native/README.md) | [native_results](src/native_results.py) once without flags and again with `--followup`, then [install_results](src/install_results.py) |
+| Where else could the work be saved? | [Exchanging tools and libraries](repair/components/README.md), [indexed visits](repair/indexed/README.md), [field reads](repair/sites/README.md), [varying the number of readers](repair/sites/width/README.md) and [returning to the first rollup](repair/sites/early/README.md) | [component_results](src/component_results.py), [indexed_results](src/indexed_results.py), [site_results](src/site_results.py), [reader_effects](src/reader_effects.py) and [early_sites](src/early_sites.py) |
+
+The [Firefox portability screen](literature/README.md#can-another-alert-archive-answer-the-same-question)
+uses [recoded rows](literature/moz-edges.csv.gz) from the Mozilla dataset
+and has a separate [standard-library check](literature/portability.py).
+Run `python -I -S literature/portability.py` for the four summaries.
+The same check runs during offline reproduction.
+
+For measurements with cells defined by an original service key, use
+the rollup number and that key together. For an edit, add its version
+label and output mode. For a generated input use its full specification.
+For the loop study the operation and the ordered pair of input sizes
+also matter. Do not join data on a benchmark name or a bare letter.
+
+The manuscript cites table values through short labels.
+[Look up a number](number-index.html) to find its CSV file, filters,
+column, unit conversion and display precision. To compare with a new
+run, retain the original result files and use the output options in
+the individual instructions. A new binary may give different
+measurements even if all analysis tables regenerate from the archive.
 
 ## Recollecting mutable public records
 

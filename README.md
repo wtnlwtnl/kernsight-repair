@@ -1,19 +1,33 @@
 # KernSight-Repair · Rust
 
-**[打开当前英文论文（PDF）](rollups/manuscript/main.pdf)**
+**[打开当前英文论文（PDF）](rollups/manuscript/article.pdf)**
 
 *Beyond the first match in performance regression triage*<br>
 Evidence from common-parent builds of the Rust compiler
 
-这是 `research/rust-rollups` 分支唯一在准备投稿的论文，目标期刊为 *Empirical Software Engineering*。目前已有完整初稿，正在补充复测与整理附录。根目录下的 `paper/` 和 `REVIEW.md` 保留上一项研究，供追溯。
+这是 `research/rust-rollups` 分支唯一在准备投稿的论文，目标期刊为 *Empirical Software Engineering*。正文和技术附录已分开排版，供作者审阅，尚未投稿。根目录下的 `paper/` 和 `REVIEW.md` 保留上一项研究，供追溯。
 
-一批改动一起合入，编译器变慢了。即使已经查到能重现最多告警的改动，是否还需要继续查？Rust 有 73 次批量合并留下了完整的对照记录。其中 31 次继续查还能找到其他改动单独重现的告警。接下来要看，改这些代码能不能真的降低成本，能不能同时保住原来的功能。
+**一批改动同时合入，查到影响范围最大的那个就够了吗？** Rust #165760 里，24 个改动一次合入，158 项编译任务出现指令数上升告警。能重现最多告警的改动覆盖了 81 项。其他改动还能单独重现 54 项。后来团队撤回第一项，前一组中 76 项出现改善告警，后一组没有一项出现改善告警。
 
-[中文说明](rollups/README.md) · [与已有论文的区别](rollups/LITERATURE.md) · [代码、数据和实验](rollups/) · [可编辑稿](rollups/manuscript/editable.zip)
+| 要做的决定 | 能从研究中得到的答案 |
+|---|---|
+| 是否值得继续查 | 351 次合并中有 177 次出现上升告警。73 次有完整记录，其中 31 次能找到额外匹配。换成指令数和 CPU 周期同时告警，符合筛选条件的 16 次中没有一次能找到额外匹配。 |
+| 什么时候可以停 | 汇总数可信时，重放 73 次合并只需打开 831 份对照报告中的 85 份，就能判断每批是否有额外匹配。这里节省的是查阅次数。 |
+| 找到匹配后改什么 | 在上述案例中，[替代实现](rollups/repair/fusion/README.md)保留了检查的四项行为，并在指定输出形式下满足五项指令预算。改变编译输出后，两项再次超标。指令数的下降也不保证实际耗时缩短。 |
+
+[中文复核手册](rollups/guide/reviewer.pdf) · [技术附录](rollups/manuscript/supplement.pdf) · [可编辑稿](rollups/manuscript/editable.zip) · [下载离线复核包](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/review.zip)
+
+**从原项目到现在**　最初的五个模块仍然保留。Rust 研究沿用了发现变化、查找原因、验证修复三个目标，重新实现了实验流程。[逐步对照](rollups/STUDY_CHANGES.md)说明各阶段怎样调整。[研究说明](rollups/README.md)和[文献对照](rollups/LITERATURE.md)解释为什么这样做。
+
+离线阅读时解压复核包，打开 `index.html`。选择「选一条告警看完整过程」，可以从合入前后的曲线一路查到真实撤回和各版补丁，导出这一项的报告。可以从中文手册进入案例，也可以在英文全文中点开带下划线的数字，检查对应数据。
+
+<a href="rollups/manuscript/article.pdf"><img src="rollups/overview.svg" width="760" alt="论文图 1。Rust 批量合并的 158 个告警中，81 项由单个改动重现，54 项由其他改动额外重现，23 项没有单项匹配。"></a>
+
+图中每格代表一个编译配置。橙色是第一轮排查会漏掉的 54 项，空格是所有单项都未重现的 23 项。匹配只提供进一步调查的线索。
 
 ### For reviewers
 
-This branch studies Rust performance alerts, decisions to stop investigating and the effects of candidate repairs. Start with the [current manuscript](rollups/manuscript/main.pdf). The [artifact guide](rollups/ARTIFACT.md) and [reproduction instructions](rollups/REPRODUCE.md) refer to the study under `rollups/`. The separate `paper/` directory is historical.
+This branch studies Rust performance alerts, decisions to stop investigating and the effects of candidate repairs. Start with the [current manuscript](rollups/manuscript/article.pdf). The [artifact guide](rollups/ARTIFACT.md) and [reproduction instructions](rollups/REPRODUCE.md) refer to the study under `rollups/`. The [appendices](rollups/manuscript/supplement.pdf) accompany this article. The separate `paper/` directory is historical.
 
 Two quick checks use only Python 3.11 or later.
 

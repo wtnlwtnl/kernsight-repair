@@ -1,0 +1,174 @@
+\section{Alternative evidence for an increase}\label{app:signals}
+\subsection{Controls and the choice of reference}
+
+\paragraph{Controls.}
+Reversing the direction for members alone leaves a gain in three rollups. Keeping the original direction but moving to fully observed configurations of the same benchmarks on which $W$ was unflagged in either direction gives eight of 71 rollups and 0.28 points on average. The 4,691 controls can include real effects that cancel in the batch.
+
+To equalize opportunities within each rollup and benchmark, we \data{BALANCE.md}{sampled without replacement} as many keys from each side as available on the smaller side. We pooled strata before finding the best member. A dynamic program counts subsets by sample size, union size and each member's coverage, averaging exactly over all draws.
+
+Among 1,064 configurations per side in 71 rollups, the expected proportion with a gain is 42.8\% for flags and 5.3\% for controls (mean gains 9.50 and 0.36 points). Matching the scenario as well and requiring controls to increase without flagging leaves 606 per side in 63 rollups, with gains in 39.9\% and 6.2\%. Profiles can still differ and selection on the whole-merge statistic remains.
+
+\paragraph{The shared parent.}
+
+An unusually low count on $P$ can make both $W$ and many individual PRs appear expensive. Selecting large increases in $W$ can itself favor low values of $P$.
+
+\paragraph{A direct warning.}
+We found 74 measured members changing only files under \code{tests/} with matching PR and unrolled diff statistics. At all 74 unrolled commits and their 47 parents we verified identical Git trees outside the tests subtree within pairs. Builds may still differ in metadata, layout or environment. Of 8,527 available x86-64 comparisons, 70 flagged increases. In \pr{166507} three tests-only members flagged increases of 0.62--0.63\% on the same six \code{next-solver-stress} configurations. Eleven of twelve individual builds flagged all six. The whole merge flagged none of them. The \rs{triage/2026/2026-11-30.md\#L311-L324}{weekly report} questioned this signal for another member, \pr{165794}.
+
+\paragraph{Changing the reference.}
+Our 38 complete panels with these controls contain 598 target keys and 61 tests-only members, 12 of which match. Excluding all 61 still leaves 16 panels with additional matches. For each key we then allowed $P$ or any tests-only member as the reference for \emph{all} remaining members. Thresholds and denominators stay fixed. In the split comparison $W$ retains its original reference. In the shared comparison $W$ must also flag against the chosen reference for any match to count.
+
+We kept the reference common to all comparisons on a key. For instance, two members might each match at the smallest reference and both fail at the largest. Counting their matches as independently uncertain could make it appear possible to select just one. We computed the attainable extremes with a common choice for each key (Sect.~\ref{app:reference}).
+
+\graphic{Fig14}{References shared within a configuration. (a) In \pr{166265} each column is one of the three retained PRs, each row one configuration of \code{include-blob}. A filled square is a match. Mixing different references on one row can suggest two additional matches that cannot occur together. (b) Split comparison for the 20 panels with a positive upper limit under either rule. Bars span attainable extrema. Arrows extend to the upper limit when each disputed entry can vary separately. The remaining 18 panels have zero gain throughout. Shading marks examples discussed in the text}{references}
+
+Split references yield 14--17 panels with a gain and 6.77--9.61 points on average. Shared references give 12--17 panels and 5.94--9.49 points. Using the first control by roster for every key in the split comparison gives 16, one lost and one gained. In \pr{165151}, where the \rs{triage/2026/2026-11-02.md\#L243-L245}{triage report} questioned the baseline, all seven additional matches can disappear. In \pr{165760}, 52--61 remain. These are sensitivity ranges, without probabilities.
+
+Varying each disputed entry separately as in Sect.~\ref{sec:bounds} would raise the upper limit to 20 panels and 15.48 points under either rule (Fig.~\ref{fig:references}). For instance, in \pr{166265} the three retained PRs match all three configurations against $P$ and none against \pr{166260}. No one reference per key separates them. Different references for different PRs on the same key would permit an apparent gain of two.
+
+Across all \rv{complete} complete panels, restricting matches to PRs changing Rust files under \code{compiler/} or \code{library/} leaves 28 positive rollups. Counting only keys matched by exactly one member in the numerator leaves 26. Thus agreement among multiple members on a single key cannot explain all gains.
+
+\subsection{Finding breaks in unannotated series}
+
+\paragraph{Breaks found without specifying merge dates.}
+We applied binary segmentation \citep{binseg} and PELT \citep{pelt} to all contiguous observed runs of length at least 24. Following the \href{https://github.com/mtucci/changepoint-performance-regression-study/blob/77b2f2bdacac5f93275bd21415636162111b262c/rq3/default_methods.txt}{settings} of Costa et al. (2026), we standardized each run using its mean and sample standard deviation, then used the normal mean statistic with modified BIC in R's \code{changepoint} 2.3 \citep{cpkit}. Binary segmentation reached its five-cut limit in 32 of 878 runs. For the full histories we required at least five observed positions per side of the merge, a cut immediately before $W$ and an increase in segment means. Member comparisons remained unchanged.
+
+Of 248,738 eligible boundaries across \rv{rollups} rollups, both methods identified 32 increases, all service flags. In the complete panels they retained 28 of \rv{flags} flags and none of 4,677 controls. None of the seven remaining rollups had a gain. Separately the methods retained 31 and 35 flags in eight and nine rollups, also with no gain. They supply no truth labels for excluded rises.
+
+We also refit each method on shorter windows aligned to known merges. With 24 observations before $W$ and five starting at $W$, the methods agreed on 623 of 1,226 flags and 179 of 4,583 controls with common support across windows. Twelve of 50 rollups gained. Extending the latter window to 20 positions removed 178 flags and added 50. With only $W$ after $P$, binary segmentation cannot cut at this boundary. PELT alone retained 565 flags.
+
+Simply retaining fewer configurations can remove a gain. Matching the number retained in each rollup after fitting the 24 and five observation windows, uniform subsets would yield 19.87 positive panels on average. Also matching the benchmark counts gives 13.04, close to the observed 12. With the benchmark counts from the full histories no subset could give a gain (Appendix~\ref{app:signals}).
+
+\subsection{Bounds for a common reference}\label{app:reference}
+
+\paragraph{Tests-only references.} We use the split and shared comparisons in RQ2.
+Let $S_k(q)$ be the matching members on configuration $k$ at reference count $q$. These sets are nested. Raising $q$ can only remove members because each required increase is relative to $q$ and its cutoff is fixed. In the shared comparison, once the whole merge ceases to flag, the set stays empty. Rewrite the additional count as
+\[
+G=\min_i\sum_{k\in D}\mathbf{1}\{S_k(q_k)\ne\varnothing,\ i\notin S_k(q_k)\}.
+\]
+For the smallest possible $G$, fix $i$. A configuration must contribute one exactly when it has a match at the highest reference and $i$ fails to match even at the lowest. Otherwise we can choose a reference that includes $i$ or leaves the key empty. Minimize the sum over $i$. For the largest possible $G$, choose the smallest nonempty set on each configuration, if one exists. This choice simultaneously maximizes every member's loss there. Both choices are attainable when references may vary between configurations. A second implementation enumerated the possible vectors of losses and confirmed all 76 ranges.
+
+\subsection{Change points and the surviving benchmarks}
+
+\paragraph{Would any smaller set give this result?}
+We compared uniform subsets of the same size per panel. A subset has zero gain precisely when contained in $H_i\cup(D\setminus U)$ for some $i$. We counted the union of these events by inclusion and exclusion and convolved independent draws across panels. We repeated this calculation fixing the number retained per benchmark. These are descriptive comparisons. Related configurations need not be exchangeable.
+
+With five positions from $W$ the uniform expectation was 19.87 positive panels (central 95\% range 17--23), against 12 observed. Fixing the benchmark counts reduced it to 13.04 (11--15). Only six panels could then change status. For full histories, taking 28 flags with the observed panel sizes gave an expectation of 1.21 (0--3). Fixing benchmark counts made any gain impossible. Which benchmarks survive matters alongside their number.
+
+\subsection{Instruction comparisons on two platforms}
+
+On AArch64 Linux, 25 rollups have complete panels for their own flags, and four have a gain. To distinguish platform from workload selection, we also aligned the original x86-64 flags with available AArch64 comparisons, ignoring only the target field. On 1,199 paired keys in 68 rollups, x86-64 member flags give 30 positive rollups and AArch64 member flags give 12. Restricting instead to the 544 keys flagged by both whole merges leaves 41 events and 11 gains on each platform. Ten of these events are common to the two lists.
+
+\paragraph{Does the same evidence survive?}
+Even counting the same event twice could conceal different member identities. We therefore tightened the criterion in an exploratory analysis after seeing the platform counts. On each of the 544 keys, we treated a member match as confirmed if present on both architectures, absent if present on neither, and unknown otherwise. The two platforms had 522 and 505 member--configuration matches respectively, with 474 pairs in common. This leaves 79 disputed entries. The confirmed matches cover 468 configurations.
+
+Applying Eq.~\eqref{eq:lower} gives a direct test of the one-member explanation. Let every potential winner claim all of its own disputed matches. If none can cover all confirmed configurations, a positive gain is unavoidable under any resolution of the disagreements. This holds in 10 of 41 events, with a possible maximum of 12. In \pr{165760}, 96 configurations trigger on both architectures. Of these, 75 have a common member match and at least 29 of the 75 lie beyond any one member, even with this allowance. The same exercise after requiring both five-position fits on x86-64 leaves 10--12 positive events out of 36. Applying a 0.5\% floor on each architecture to both the whole and member comparisons gives five to six of 28. These are counts on selected shared workloads. Platform disagreements can be real. Treating them as undetermined expresses sensitivity to how one resolves those differences.
+
+\subsection{Direct comparisons between member builds}
+
+\begin{table}[tbp]
+\caption{Number of rollups with extra evidence beyond every individual PR. The denominator in each column stays fixed. The first row omits the direct comparison of member counts. The first, third and fourth columns require service matches on x86-64. The second requires the same member to match and the same alternative to miss on both platforms. Cycles adds a second margin on the same two members. Week uses the later x86-64 sample}\label{tab:margins}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Required gap & x86-64 & Both targets & Cycles & Week\\
+\midrule
+Rollups & \rv{margin.original.n} & \rv{margin.architecture.n} & \rv{margin.cycles.n} & \rv{margin.later.n}\\
+\midrule
+Service classifications only & \rv{margin.original.flags} & \rv{margin.architecture.flags} & \rv{margin.cycles.flags} & \rv{margin.later.flags}\\
+Strictly higher & \rv{margin.original.strict} & \rv{margin.architecture.strict} & \rv{margin.cycles.strict} & \rv{margin.later.strict}\\
+At least 0.1\% & \rv{margin.original.10} & \rv{margin.architecture.10} & \rv{margin.cycles.10} & \rv{margin.later.10}\\
+At least 0.2\% & \rv{margin.original.20} & \rv{margin.architecture.20} & \rv{margin.cycles.20} & \rv{margin.later.20}\\
+At least 0.5\% & \rv{margin.original.50} & \rv{margin.architecture.50} & \rv{margin.cycles.50} & \rv{margin.later.50}\\
+At least 1\% & \rv{margin.original.100} & \rv{margin.architecture.100} & \rv{margin.cycles.100} & \rv{margin.later.100}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{How much evidence does the reader need to see?}
+In \emph{all} \rv{margin.original.different} positive x86-64 panels at 0.2\%, two keys from different benchmarks sufficed to exhibit a loss for every PR. Table~\ref{tab:margins} gives the counts of positive panels as the margin changes. For example, in \pr{165760}, \pr{165458} matched on \code{await-call-tree} and exceeded each other member by at least 2.92\% on both architectures. This ruled out all 23 alternatives. On JSON documentation for \code{derive}, \pr{165569} matched and exceeded \pr{165458}, which missed, by at least 0.37\% on both. These two keys demonstrate the omission once the member counts are known. They tell us neither how many member results we must open to find them nor how many PRs we need to cover $U$.
+
+A single key cannot rule out its own matching member. Two need not suffice either. If three PRs each miss a different one of three keys, each pair of keys has a common match. We searched all key pairs and \data{src/margin_audit.py}{verified} the resulting examples directly against the recorded counts. The \data{results/margin_examples.csv}{examples} identify a challenger for each PR. When the minimum is zero, the checker tests the reported first choice against every eligible key.
+
+\subsection{Benchmark concentration and additional controls}
+
+The selected keys came from \rv{repeat.benchmark.count} benchmarks. One of them, \code{include-blob}, supplied \rv{repeat.benchmark.blob} of the \rv{gain} rollups. Just \rv{repeat.benchmark.hit} of these cleared 0.2\% on all three comparisons with version controls. Giving each benchmark equal weight increased the fraction from \rv{repeat.benchmark.simple}\% to \rv{repeat.benchmark.weighted}\%. Omitting one benchmark at a time gave \rv{repeat.benchmark.min}--\rv{repeat.benchmark.max}\% with equal weight per remaining rollup. This is a workload-sensitive contrast on selected inputs.
+
+\paragraph{Is the result specific to the selected member?}
+Even an unrelated change can cost more than an unusually cheap $A$. After inspecting preliminary runs we looked for a third member $C$ with no archived flag in either direction on that key. We prioritized the same path tier as $B$ and then similar churn. The \data{replication/COMPARATOR.md}{rule} found a member in 30 rollups, in the same tier in 29. In \pr{164285} no member qualified. We measured $C$ in a subsequent pass, which could favor one position systematically.
+
+On the controlled medians, \rv{repeat.match.0.both} of the 30 rollups passed all three comparisons for \emph{both} $B$ and $C$, \rv{repeat.match.0.b-only} for $B$ alone, \rv{repeat.match.0.c-only} for $C$ alone and \rv{repeat.match.0.neither} for neither. Requiring $B>C$ as well as the original three inequalities left \rv{repeat.match.0.b-strict}. At 0.2\%, $B$ cleared the original three comparisons in \rv{repeat.match.20.three} of the same 30 cases and $C$ did so in \rv{repeat.match.20.c-three}. Requiring a fourth gap of at least 0.2\% between $B$ and $C$ left \rv{repeat.match.20.b-strict} cases in favor of $B$.
+
+As a \data{replication/PLACEBO.md}{noise check}, take three runs of the \emph{same} binary on the same input. Two runs can both exceed the third whenever the minimum is unique. This was possible in \rv{repeat.same.0.any} of 124 controlled triplets for $P$, $W$, $A$ and $B$. Requiring a margin of 0.2\% left \rv{repeat.same.20.any}. We use this as a warning about directional evidence. It cannot estimate the service's false alarm rate.
+
+\paragraph{Can a difference recur when only test files changed?}
+In a separate \data{replication/tests_only/README.md}{diagnostic}, we took all \rv{testrep.members} tests-only members with a match in a complete panel (\rv{testrep.rollups} rollups). We reran each member's cheapest matching configuration with version controls. This selects on a positive result. On medians, both the tests-only build and $W$ again cost more than $P$ for \rv{testrep.positive} members. Of the \rv{testrep.service} that cleared 0.2\% in the archive, \rv{testrep.recur} still did so across the local ranges. Outside \code{include-blob}, \rv{testrep.outside} of \rv{testrep.other} selected members cleared the margin in both settings. Thus a reproducible difference can arise even when no compiler source changed. These selected cases cannot estimate a false positive rate.
+
+Could we isolate the part of a build that accounts for such differences? We tried exchanging unchanged target libraries between the parent and the tests-only build in all \rv{swap.tasks} nonincremental pairs. Every mixed installation failed Rust's version check (\code{E0514}). We kept this check. Even the executable code sections of the two compiler drivers differed in all four pairs. Using the original installations again, \rv{swap.held} pairs retained the 0.2\% margin for member over parent across repeats, including \code{ctfe-stress-5} with a median difference of $+\rv{swap.ctfe}\%$. These \data{replication/tests_only/CROSS.md}{failed substitutions} leave the component responsible unidentified.
+
+\subsection{Measuring every member when the service lacks comparisons}\label{sec:light}
+
+A contrast chosen for its low cost may miss a different member that replicates the alert. Moreover, a rollup that lacks service comparisons could still exhibit additional coverage. We therefore selected \data{replication/small/PLAN.md}{whole panels} without regard to the member results. From both the main study and the following week, we took all rollups with at least two increases for which $(n+2)\sum_k a_k$ was at most 25 billion instructions. Here $n$ is the number of members and the sum covers the original alerts. The budget estimates the cost of one pass, including $P$ and $W$. We chose it after inspecting the number of cases at two limits.
+
+For nine rollups, including six with no member comparisons on the flags, we measured all \rv{light.keys} configurations on every applicable version. We used the controlled procedure of Sect.~\ref{sec:repeat}, one worker, and three new processes for each of 242 version--configuration pairs. At a given margin relative to $P$, a configuration counts only if both $W$ and the individual addition clear it. For sensitivity we took each key's possible combinations of results over the repeats and computed the extrema of $G$. All members share the same $P$ and $W$ on a key. Allowing different parents for different members can exaggerate this range.
+
+\begin{table}[tbp]
+\caption{All local CI versions on the nine rollups selected by estimated cost. PRs gives the number of members and $d$ is the number of service increases. At 0.2\%, $w$ counts recurring increases. $M$ and $U$ give the best member and union on those increases. The next columns give the extra matches using medians and four margins in percent, with 0 indicating any strict increase. The last two columns give the lowest and highest possible number at 0.2\% across choices of recorded runs}\label{tab:small}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{At 0.2\%} & \multicolumn{4}{c}{$G$ by margin (\%)} & \multicolumn{2}{c}{Range}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-10}\cmidrule(l){11-12}
+Rollup & PRs & $d$ & $w$ & $M$ & $U$ & 0 & 0.1 & 0.2 & 0.5 & Low & High\\
+\midrule
+\multicolumn{12}{@{}l}{No individual measurements on the service for these alerts}\\
+\pr{162362} & \rv{light.162362.m} & \rv{light.162362.k} & \rv{light.162362.w} & \rv{light.162362.best} & \rv{light.162362.all} & \rv{light.162362.g0} & \rv{light.162362.g10} & \rv{light.162362.g20} & \rv{light.162362.g50} & \rv{light.162362.lo} & \rv{light.162362.hi}\\
+\pr{163017} & \rv{light.163017.m} & \rv{light.163017.k} & \rv{light.163017.w} & \rv{light.163017.best} & \rv{light.163017.all} & \rv{light.163017.g0} & \rv{light.163017.g10} & \rv{light.163017.g20} & \rv{light.163017.g50} & \rv{light.163017.lo} & \rv{light.163017.hi}\\
+\pr{166551} & \rv{light.166551.m} & \rv{light.166551.k} & \rv{light.166551.w} & \rv{light.166551.best} & \rv{light.166551.all} & \rv{light.166551.g0} & \rv{light.166551.g10} & \rv{light.166551.g20} & \rv{light.166551.g50} & \rv{light.166551.lo} & \rv{light.166551.hi}\\
+\pr{167320} & \rv{light.167320.m} & \rv{light.167320.k} & \rv{light.167320.w} & \rv{light.167320.best} & \rv{light.167320.all} & \rv{light.167320.g0} & \rv{light.167320.g10} & \rv{light.167320.g20} & \rv{light.167320.g50} & \rv{light.167320.lo} & \rv{light.167320.hi}\\
+\pr{167442} & \rv{light.167442.m} & \rv{light.167442.k} & \rv{light.167442.w} & \rv{light.167442.best} & \rv{light.167442.all} & \rv{light.167442.g0} & \rv{light.167442.g10} & \rv{light.167442.g20} & \rv{light.167442.g50} & \rv{light.167442.lo} & \rv{light.167442.hi}\\
+\pr{167679} & \rv{light.167679.m} & \rv{light.167679.k} & \rv{light.167679.w} & \rv{light.167679.best} & \rv{light.167679.all} & \rv{light.167679.g0} & \rv{light.167679.g10} & \rv{light.167679.g20} & \rv{light.167679.g50} & \rv{light.167679.lo} & \rv{light.167679.hi}\\
+\midrule
+\multicolumn{12}{@{}l}{All individual measurements available on the service}\\
+\pr{162742} & \rv{light.162742.m} & \rv{light.162742.k} & \rv{light.162742.w} & \rv{light.162742.best} & \rv{light.162742.all} & \rv{light.162742.g0} & \rv{light.162742.g10} & \rv{light.162742.g20} & \rv{light.162742.g50} & \rv{light.162742.lo} & \rv{light.162742.hi}\\
+\pr{162775} & \rv{light.162775.m} & \rv{light.162775.k} & \rv{light.162775.w} & \rv{light.162775.best} & \rv{light.162775.all} & \rv{light.162775.g0} & \rv{light.162775.g10} & \rv{light.162775.g20} & \rv{light.162775.g50} & \rv{light.162775.lo} & \rv{light.162775.hi}\\
+\pr{163111} & \rv{light.163111.m} & \rv{light.163111.k} & \rv{light.163111.w} & \rv{light.163111.best} & \rv{light.163111.all} & \rv{light.163111.g0} & \rv{light.163111.g10} & \rv{light.163111.g20} & \rv{light.163111.g50} & \rv{light.163111.lo} & \rv{light.163111.hi}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 0.2\%, \rv{light.w} of \rv{light.keys} service increases recurred. Only \rv{light.eligible} rollups retained at least two, a prerequisite for an extra match. We found a gain for \rv{light.g} rollup using medians. Depending on which repeats we used, the number could vary from \rv{light.low} to \rv{light.high} (Table~\ref{tab:small}). Of the six rollups for which the service had no member comparisons, \rv{light.absent.eligible} retained at least two increases and \rv{light.absent.g} had a gain, even allowing any combination of repeats at this margin. Counting the two solver labels of \pr{167679} once left this conclusion unchanged. Lowering the margin to 0.1\% produced one gain among the six. Thus, both the recurrence of the rollup alert and the margin constrain what fresh measurements can tell us about missing panels.
+
+\paragraph{How much does the selected member matter?}
+Only \pr{163111} also appeared in the one-contrast sample. Both the service and the new panel gave one additional match. The best PR matched two documentation tasks and missed the check of \code{include-blob}. Of the two members that matched the check in the archive, we had selected \pr{163083} for the earlier replay. On this key it cost \rv{light.m163083.service}\% more than $P$ in the archive, already below a 0.2\% margin, and \rv{light.m163083.local}\% more in the new panel. The other member, \pr{163108}, cost \rv{light.m163108.service}\% more in the archive and \rv{light.m163108.local}\% more locally. A failed replication of one selected contrast can coexist with stable additional coverage.
+
+\subsection{What does a repeatable match reproduce?}\label{sec:inputsize}
+
+The check of \code{include-blob} embeds 30\,MiB of binary data and 30\,MiB of text. In the preceding experiment the extra cost of \pr{163108} over its parent was just 523 instructions above 30\,MiB divided by eight. This observation led to the \data{replication/blob/PLAN.md}{following test}. It did not tell us which file was responsible.
+
+\paragraph{Changing one length at a time.}
+After the benchmark build script finished, we truncated each generated file independently to 0, 15 or 30\,MiB. The Rust source and compilation command remained fixed. We also substituted two-byte characters for the ASCII text, keeping both sizes at 30\,MiB. We used the parent, the rollup, the leading PR and the two members matching this alert on the service. We ran each version three times per input, varying the order within each block. At full size the generated files had to match the originals byte for byte.
+
+For each compiler let $D(b,t)$ denote the median instruction count minus the parent's median, at binary length $b$ and text length $t$ in bytes. We predicted $D(b,t)-D(0,0)$ by $b/8$, $t/8$, $(b+t)/16$ or zero. We scored each prediction by the largest absolute error across the nine ASCII settings. To account for the spread of the counts, we also computed the smallest and largest possible maximum error over choices of one observed count per compiler and setting. We kept the same empty-input reference throughout each assignment.
+
+With both files present the adjusted costs of \pr{163108} and the rollup looked almost identical (\rv{byte.one.full} and \rv{byte.all.full} extra instructions). Removing just the text file left \rv{byte.one.bin} and \rv{byte.all.bin}, respectively. Removing just the binary file left \rv{byte.one.text} and \rv{byte.all.text}. Even a size-preserving change distinguished them. Replacing the ASCII text with repetitions of U+00E9 raised the excess relative to the original input by \rv{byte.one.other} on the PR and \rv{byte.all.other} on the rollup.
+
+The binary model had the smallest maximum error for \pr{163108}. The combined model won for the rollup. For the PR, the worst result for the binary model across choices of repeats was \rv{byte.one.high}, compared with \rv{byte.one.fixed} for the best fixed prediction. For the rollup the corresponding errors were \rv{byte.all.high} and \rv{byte.all.fixed}. Neither formula accounts for all of the cost. The largest errors on medians were \rv{byte.one.max} and \rv{byte.all.max}, both at 15\,MiB of text without binary data. For the PR alone, Cachegrind attributed \rv{byte.one.missing} of this error to unresolved labels.
+
+\paragraph{A test at the instruction level.}
+After reading part of the profiles, we logged a \data{replication/blob/LOOP.md}{prediction} about the machine code in \code{ByteSymbol::intern}. The function assigns identifiers to byte sequences. We looked for a loop with a single back edge, an unconditional body and a 16-byte advance. We counted instructions including the branch. At each of the three text lengths we predicted the count for adding 15\,MiB of binary data to an existing 15\,MiB. We tested all five compilers. The multiplication of additional blocks by loop length predicted the entire change within this label exactly, even across every pair of observed repeats.
+
+The loop in \pr{163108} contained twelve instructions, including two additional \code{mov} instructions. Both the parent and the rollup had ten. Over the full input relative to empty, \rv{byte.loop} additional instructions were charged to the byte function in the PR. In the rollup, \rv{byte.growth} additional instructions were charged to resizing the interning table (Fig.~\ref{fig:bytecost}). We used the same process with median total cost for all labels within each compiler and input, so the contributions sum to the measured contrast. Labels can include inlined operations. The four \data{replication/blob/sources.csv}{function definitions} we checked in Rust's symbol module were byte-identical across these revisions. The surrounding module did change. The observation identifies where work increased in each executable. Explaining why these particular loops were emitted would require further evidence.
+
+\paragraph{A third pattern on a different merge.}
+We repeated the four extreme input pairs and the encoding change on \pr{166613}, which had an increase of a similar size and no matching member. This \data{replication/blob/MERGE.md}{check} used all six CI packages from the build comparison (Sect.~\ref{sec:bridge}) plus the two endpoint builds from source. We subtracted the parent cost within each build procedure. On the CI packages, adding both files raised the rollup difference by \rv{byte.next.together} instructions. Adding only the binary raised it by \rv{byte.next.binary}. Adding only the text raised it by \rv{byte.next.text}. The text term $t/8$ had a maximum error of \rv{byte.next.max} instructions on medians. Its worst maximum error across repeat choices was \rv{byte.next.hi}, below even the best value of \rv{byte.next.fixed} for a fixed increase. Changing the encoding at full size raised the difference by another \rv{byte.next.replace} instructions.
+
+Every single addition on CI stayed within 18,000 instructions of its empty-input difference over the four corners on medians. The rollup built from source stayed within \rv{byte.local.max}. For the rollup on CI, \rv{byte.next.label} of the increase with both original files was charged to \code{Interner::intern\_str}. No separate table-growth label was available in these profiles. The byte-loop prediction from empty input missed by 31--34 instructions in all twelve comparisons on the six CI packages. Neither endpoint built from source had a loop meeting our static rule in the named function.
+
+\paragraph{What if several loops fit the static rule?}
+The two additional \data{replication/blob/LOOP.md}{instruction tests} both began with a failure. There were five candidate loops in the earlier table-growth function, and the later string label corresponded to multiple symbol entries. Picking a loop based on length alone would reproduce our own prediction by construction. We therefore used Callgrind to record execution counts by instruction. We had already seen the candidate lengths. The execution test used only the number of extra executions at each position, with no length filter. We kept all ambiguous cases in the static results.
+
+Across the three earlier versions, increasing either file from 15 to 30\,MiB, with the other empty, added exactly \rv{byte.count.steps} executions of every instruction in one of the five table loops. This identified the same loop for both files on each compiler. It contained ten instructions on the parent and on \pr{163108}, and eleven on the rollup. The byte loop changed only with the binary file. Counting its instructions confirmed the two additional moves on the isolated change. Thus two extra instructions per block of one file and one extra instruction per block of both files can yield the same total.
+On \pr{166613}, the corresponding increase from 0 to 30\,MiB of text missed the prediction by \rv{byte.trace.p.error} iteration on the parent and by \rv{byte.trace.w.error} on the rollup. Both executed 1,966,079 extra iterations. A \data{replication/blob/LOOP.md}{supplementary comparison} using a nonempty starting file was fixed before collecting any instruction-position traces for this pair. Starting at 15\,MiB, each instruction in the selected loop executed exactly \rv{byte.count.steps} more times on both compilers. The parent had ten instructions and the rollup twelve. The difference of two times 1,966,079 accounts for exactly \rv{byte.next.label} instructions. These eighteen traces test a specific explanation of the observed differences. They reuse five CI binaries. They provide no prevalence estimate.

@@ -47,6 +47,13 @@ SECTIONS = {
     "repair": "RQ5",
     "discussion": "Discussion",
     "appendix": "Appendix",
+    "validity": "Appendix",
+    "ordering": "Appendix",
+    "certificates": "Appendix",
+    "mechanisms": "Appendix",
+    "projections": "Appendix",
+    "implementation": "Appendix",
+    "quartetchecks": "Appendix",
 }
 FEATURED = (
     "rollups",

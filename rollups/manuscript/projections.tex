@@ -1,0 +1,57 @@
+\section{Predicting removals from partial observations}\label{app:projections}
+
+\subsection{Projected removal counts and held-out singletons}
+
+We use both projections of Eq.~\eqref{eq:anchors} in Sect.~\ref{sec:projection}. For each rollup we averaged the absolute residuals over its flags as a percentage of the parent. The across-rollup mean was 0.323\%, compared with 0.595\% for predicting no change from the parent. Summing only the signed changes that passed the service rule gave a smaller mean absolute error of 0.220\%, yet predicted a nonpositive joint change more often (mean 18.8\% versus 10.1\%). This is an error analysis conditional on an observed whole-merge increase.
+
+Extrapolating to the endpoints reveals the stakes. Adding all changes to $P$ misses \rv{effect.omitted} observed flags. Subtracting all changes from $W$ leaves \rv{effect.excess} flagged increases even though undoing the entire source difference should give $P$. For decisions we give both models the actual two endpoints. We find the smallest number of removals predicted to clear every original increase under the same thresholds, retaining all signed effects at interior points. We use a finite search with a safe pruning bound.\footnote{For a given key, at most the sum of the $k$ largest positive effects among the remaining members can be removed with $k$ more edits. Prune a branch if this cannot meet the required reduction for any one key. The maximizing members can differ across keys, so satisfying every bound is only necessary.}
+
+\begin{table}[tbp]
+\caption{Decisions inferred from unmeasured combinations. The two middle columns count events where the indicated projection permits a single removal. The last two count disagreements about the minimum size and whether one edit suffices. Event sets overlap.}\label{tab:projections}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Inputs & Events & From $W$ & From $P$ & Size differs & One differs\\
+\midrule
+All flags & \rv{project.all.events} & \rv{project.all.w} & \rv{project.all.p} & \rv{project.all.different} & \rv{project.all.one}\\
+Primary & \rv{project.primary.events} & \rv{project.primary.w} & \rv{project.primary.p} & \rv{project.primary.different} & \rv{project.primary.one}\\
+Full & \rv{project.full.events} & \rv{project.full.w} & \rv{project.full.p} & \rv{project.full.different} & \rv{project.full.one}\\
+Incremental & \rv{project.incremental.events} & \rv{project.incremental.w} & \rv{project.incremental.p} & \rv{project.incremental.different} & \rv{project.incremental.one}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two projections look similar in aggregate, but they disagree on whether one removal suffices in 23 rollups (Table~\ref{tab:projections}). Changing only the protected workloads also matters. For the 49 rollups with primary flags, switching from all to primary flags changes the answer about minimum size in \rv{effect.by-whole} events under $\widehat C_W$ and \rv{effect.by-parent} under $\widehat C_P$. In \pr{165760}, the four members sufficient to cover the observed union contrast with projected minima of 24 and 20 removals for all 158 flags. Those large numbers are symptoms of extrapolation to unmeasured subsets. They supply no warrant for reverting an entire batch.
+\paragraph{Can a projection contradict a build we already have?}
+The last example exposes a way to check the predictions on \emph{every} complete rollup. Consider retaining just member $i$. This is a build we observed, $P+i$. Withhold its count and subtract all the other measured effects from $W$. Judge the predicted version clear if it no longer flags an increase on any key in $D$. Then consult the withheld row. We do not score $\widehat C_P$ here because it would simply return the withheld value. This comparison checks extrapolation across $n-1$ deletions. For a two-member rollup it also tests single deletions. Our only complete pair, \pr{167183}, has 31 flags and all 31 match the same member. In that case the projection correctly distinguishes the two choices.
+
+\begin{table}[tbp]
+\caption{Predicting the state retaining one member, evaluated against its measurement. False clear means at least one original increase still flags. False alarm means none do. Counts pool 831 rows. Mean error averages within rollup and then over 73 rollups.}\label{tab:remainder}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Prediction & False clear & False alarm & Mean error (\%)\\
+\midrule
+Parent (all clear) & \rv{remain.parent.clear} & \rv{remain.parent.alarm} & \rv{remain.parent.error}\\
+Whole (none clear) & \rv{remain.whole.clear} & \rv{remain.whole.alarm} & \rv{remain.whole.error}\\
+Subtract other effects & \rv{remain.subtract.clear} & \rv{remain.subtract.alarm} & \rv{remain.subtract.error}\\
+Subtract only flagged effects & \rv{remain.sparse.clear} & \rv{remain.sparse.alarm} & \rv{remain.sparse.error}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across all rollups, subtracting the other effects reduces false clearances relative to always predicting the parent, at the cost of many false alarms (Table~\ref{tab:remainder}). With equal weight for each kind of error, its event-weighted error is 14.0 points higher (paired bootstrap interval 3.3--25.1). In \rv{all.wrong-panel} of \rv{complete} rollups it makes at least one wrong decision, including nine of the 16 with at most five members. The 831 predictions are dependent. For each key the signed error of the unfiltered model is the same additive residual for every withheld member in a rollup. The threshold decision can still change with the member.
+
+In 12 rollups the model requires removing everything even though at least one measured singleton cleared the target. In one more, \pr{164285}, it predicts a passing singleton even though none passed. Giving the model the actual measurements at $n-1$ removals changes the projected minimum in all 13. The two projections still disagree on minimum size for 44 of 73 events and on whether one removal suffices for 23. Neither the success nor the failure of this extreme prediction establishes what happens in the middle of a large rollup.
+
+\subsection{Limits of additive models on measured combinations}\label{app:balances}
+
+We consider the 16 combinations of keeping or removing the four selected PRs of \pr{165760} (Sect.~\ref{sec:fit}). A failed prediction need not imply that every additive model fails. As a separate descriptive check we gave a model access to all 16 costs on one input. Let $x_v$ be an intercept and four presence bits, and $[l_v,h_v]$ the observed range for version $v$. We minimized $t\geq0$ subject to
+\[
+ l_v-t\ \leq\ x_v^\top\beta\ \leq\ h_v+t\qquad(v=1,\ldots,16).
+\]
+All coefficients are free. A useful lower bound comes from comparing two groups with identical sums of $x_v$. Their predicted totals must agree.
+
+For example, on Unused the medians of \code{A-010} and \code{A-100} sum to 2,751,150,962 instructions. The medians of \code{A-000} and \code{A-110} sum to 2,748,002,509. Both pairs contain \code{A} twice, \code{B} and \code{C} once, and no \code{D}. One of the four errors must be at least a quarter of the difference. Allowing movement over the observed ranges still leaves a difference of 3,148,449 instructions. The resulting lower bound of 5.73 basis points of the parent is sharp on these 16 builds. Our \data{controls/BALANCES.md}{exact calculation} enumerates 1,348 minimal linear dependencies of the design rows and checks the result against a separate linear program.
+
+We also tested whether an affine score could separate the versions passing a cost cap on one task from those failing it \citep{chow}. At 0.2\%, such a score exists for each task in each mode, even on the medians. At 0.1\% for the debug object, \code{Z-010} and \code{A-000} pass while \code{Z-000} and \code{A-010} fail. The same balance argument rules out separation. The contradiction disappears when we require each label to be stable across runs. Errors in approximating costs and errors in classifying versions are distinct. In particular, being able to fit the labels after seeing all the costs gives no procedure for predicting an unmeasured version.

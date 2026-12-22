@@ -2,7 +2,7 @@
 
 **Evidence from common-parent builds of the Rust compiler**
 
-[Interactive article](read.html) · [Full PDF](manuscript/main.pdf) · [LaTeX](manuscript/editable.zip) ·
+[Article](manuscript/article.pdf) · [Supplement](manuscript/supplement.pdf) · [Combined PDF](manuscript/main.pdf) · [Interactive edition](read.html) · [LaTeX](manuscript/editable.zip) ·
 [Reproduction and data dictionary](REPRODUCE.md) · [中文说明](README.md)
 
 When several code changes land together, even the change that reproduces
@@ -12,6 +12,16 @@ when one PR is added to the batch's parent. It need not be a defect. This
 repository separates three decisions. Does one member cover all the matches?
 Which configurations are still unaccounted for? What happens if someone
 actually changes the code?
+
+Download the [review ZIP](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/review.zip) and open
+`index.html` in the extracted directory. See the [quick
+check](REPRODUCE.md#checking-a-downloaded-review-copy) for file integrity.
+The ZIP contains the contents of the `rollups/` study directory and excludes the earlier projects.
+[Follow one alert](trace.html#en-195) to see the recorded history, the 24
+single-PR comparisons, the actual revert and the results of testing
+code changes. Of 158 tasks, 58 have local measurements. Change the
+tolerance and check how often lower cost and behavior agree for that
+task. The other 100 tasks have no local patch verdict.
 
 ## Two examples to try offline
 

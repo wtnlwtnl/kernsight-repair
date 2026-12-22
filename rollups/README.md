@@ -1,8 +1,14 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[可查数据的英文全文](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/read.html) · [English artifact guide](ARTIFACT.md) · [英文研究稿](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
+**[英文论文正文](manuscript/article.pdf)** · [中文复核手册](guide/reviewer.pdf) · [技术附录](manuscript/supplement.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [下载复核包](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/review.zip)
+
+[English artifact guide](ARTIFACT.md) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
+
+**整个分支只有这一篇在准备投稿的论文。** 先读正文，遇到需要追溯的细节时再查技术附录。离线阅读可下载复核包，解压后打开 `index.html`。附录与正文之间的链接在[合订本](manuscript/main.pdf)中也能离线跳转。
 
 **要核对一个数字，可以先下载 [read.html](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/read.html)，再在浏览器打开。** 点击英文论文里带点状下划线的数字，可以看到原始值、所在表、筛选条件和显示方法。单行来源可展开查看整行。这个单文件包含正文、附录、矢量图、公式和参考文献。使用它查数字或放大图不需要联网。打开外部链接需要联网。
+
+**看一条告警的完整过程**　解压复核包后打开 [trace.html](trace.html#zh-195)，或[单独下载演示](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/trace.html)后离线打开。编号 195 能看到合入与真实撤回时的两次变化。切到 283，撤掉能重现告警的改动后性能达标，却少了一项诊断。286 有重叠匹配，301 无匹配，25 未做本地源码复测。158 项都可选择，58 项可以切换成本限额，查看单独的行为检查结果。可以导出当项报告和数据。要打开对应的本地文件，请保留完整复核包。
 
 只想看图可以[另存为 figures.html](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/figures.html)，用浏览器打开后切换中文。按键盘的左右方向键逐图查看证据、局限和输入文件名，可直接下载矢量图。要打开链接指向的表格和 PDF，请在完整研究目录里使用。也可查看[图表来源索引](figure-index.csv)。
 

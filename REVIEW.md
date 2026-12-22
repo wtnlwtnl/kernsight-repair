@@ -1,6 +1,6 @@
 # KernSight-Repair 历史研究总结与评阅指南
 
-> 本文记录 Rust 研究之前的工作。当前稿见 [Rust 英文论文](rollups/manuscript/main.pdf)，后续调整见[对上一轮评审的回应](rollups/STUDY_CHANGES.md)。
+> 本文记录 Rust 研究之前的工作。当前稿见 [Rust 英文论文](rollups/manuscript/article.pdf)，后续调整见[对上一轮评审的回应](rollups/STUDY_CHANGES.md)。
 
 **评阅快照 · 2026 年 12 月 21 日（北京时间） · 研究稿，尚未投稿**
 

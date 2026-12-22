@@ -89,7 +89,10 @@ def build():
         )
         b = io.BytesIO()
         fig.savefig(b, format="svg", metadata={"Date": None, "Creator": "Matplotlib"})
-        svg[n] = base64.b64encode(b.getvalue()).decode("ascii")
+        # Keep the checked-in preview and embedded copies identical. The SVG
+        # path writer emits spaces before line breaks even in a clean export.
+        clean = b"\n".join(line.rstrip(b" \t") for line in b.getvalue().split(b"\n"))
+        svg[n] = base64.b64encode(clean).decode("ascii")
 
     read, save = figures.read, figures.save
     svg = {}

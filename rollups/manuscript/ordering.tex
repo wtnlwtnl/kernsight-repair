@@ -1,0 +1,85 @@
+\section{Choosing the first and subsequent comparisons}\label{app:ranking}
+
+\subsection{How much of the benefit comes from ordering?}
+
+For uniform random order with $m>0$ nonempty rows the expected position of the first match is $(n+1)/(m+1)$. Each such row is equally likely to be first. With $c_k$ members matching key $k$, expected coverage after $q\le n$ queries is
+\begin{equation}
+ \frac{1}{d}\sum_{k\in D}\left(1-\frac{\binom{n-c_k}{q}}{\binom{n}{q}}\right).
+\end{equation}
+
+At three queries, capped by batch size, path order covers 51.38\%, ahead of uniform order at 36.26\% (paired difference 15.11 points, 6.46--23.68). Roster order covers 53.56\% and churn 49.98\%. When stopping at the first match, even the difference between path and uniform order falls to $-0.71$ points ($-4.65$ to 3.47).
+
+\graphic{Fig15}{Fixed budgets and matched continuations. (a) Mean coverage of $D$ by prefix size. The horizontal reference is full coverage of $U$ relative to $D$. (b) Path coverage minus each alternative in percentage points after fixing the same first match and number of extra slots. Lines are paired 95\% bootstrap intervals}{budget}
+
+After seeing these results we held the path prefix through the first match fixed (Fig.~\ref{fig:budget}). We allocated one extra slot or as many slots as there were members left in that tier. Each alternative could choose from \emph{all} remaining PRs. For random continuations we counted subsets by size and union. Summing the probabilities that $D$ is still incomplete before each slot gives the expected number of extra queries.
+
+With the tier-sized allowance, 43 rollups have at least one slot and 38 offer a choice. Across all \rv{complete} rollups mean costs range from 6.22 to 6.32 with early stopping. Uniform continuation covers 72.53\%, path 74.70\%, churn 77.38\% and roster 78.31\%. The advantage of path over uniform order is 2.17 points ($-1.87$ to 6.11) or 1.39 points ($-1.96$ to 5.07) with one extra slot. The extra inspections help. There is little evidence in favor of a specific order.
+
+\paragraph{Missing results.}
+For an incomplete rollup, a missing result could change both where we stop and what remains to be found. We enumerate the possible positions of the first match, then bound what the unexamined members could add (Sect.~\ref{app:bounds}).
+
+Across \rv{flagged} rollups, the first match in path order can leave evidence unexamined in 42--94 rollups (mean loss 12.15--33.22 points). Finishing the tier gives 13--67 (3.11--21.95). Extremes can require different completions. With the same completion for both policies, the difference between path and churn after three queries ranges from $-31.45$ to 31.69 points.
+
+\subsection{Choosing a first comparison from code review}\label{sec:review}
+
+The discussion of \pr{165047} suggested a different strategy. Does a pre-merge test of the same PR flag any of the configurations now under investigation? We examined the complete panels first and \data{tries/BOUNDS.md}{specified further comparisons} after seeing the one-query result.
+
+\paragraph{Same code revision, different parent.}
+We required two-parent merges for both the review build and the later unrolled build, with different first parents matching their respective performance references, identical second parents (the PR head) and equal file, addition and deletion counts. This cannot rule out contextual differences in integration. We located 1,892 of 1,897 unrolled revisions independently of the measurements. The other five had no prior report.
+
+Of 367 reports before the rollups merged, 255 had a different PR revision, three used the same base and two were duplicates. Taking the latest qualifying report per member before retrieving its measurements left 106 comparisons, one empty. We kept exact keys and each trial's own reference and threshold. For 39 of \rv{complete} complete panels, 65 review builds yielded 1,516 comparable member--key pairs. Of 394 subsequent matches, 330 had flagged earlier. Seven flagged only in review. Among 43 matches outside the roster-first best member's coverage, 31 had flagged earlier, spanning six of eight eligible rollups. Most rollups with a gain lacked such prior evidence.
+
+\paragraph{Ordering.}
+Let $R_i$ contain the keys in $D$ also flagged for member $i$ in review. Rank by decreasing $|R_i|$, with path order breaking ties. Missing reports receive no promotion. We compare with promoting based on test availability, a regression heading or any overlap ($R_i\ne\varnothing$). We charge only for post-merge comparisons. The strategy assumes review results already exist.
+
+\graphic{Fig16}{Prioritization from review builds. (a) After one query, bars give mean coverage on 73 complete panels and numbers at right give the range of the mean difference from path order across all 177, in percentage points. Bold ranges exclude zero. The final two rules can use older PR revisions. (b) Across all flagged rollups, 157 first choices are identical. For the other 20, bars and dots show exact changes in coverage, in percentage points. Vertical ranges show the possible changes where at least one outcome is missing. The three ranges quantify uncertainty from missing cells}{review}
+
+Ranking by shared flags raises coverage after one query from \rv{earlier.path}\% to \rv{earlier.overlap}\% on complete panels (\rv{earlier.mean} points, 95\% bootstrap interval \rv{earlier.lower}--\rv{earlier.upper}). The largest panel supplies the one loss. In \pr{165760}, 18 earlier flags prioritize \pr{165569}, which matches 21 configurations against 35 for the first path choice. Recomputing the order on uncovered keys after each probe gives the same mean coverage at all four budgets. Stopping at the first match still misses evidence in \rv{pathMiss} rollups.
+
+\paragraph{Why the advantage can survive missing comparisons.}
+We compared the two orders on the same possible completions of each rollup. When the two orders query the same members, even a missing answer cannot affect their difference. For different prefixes we bounded the difference one configuration at a time (Sect.~\ref{app:bounds}).
+
+Just 20 of \rv{flagged} first choices change (Fig.~\ref{fig:review}). Only three differences remain unresolved. The mean advantage over path ranges from \rv{priorLower} to \rv{priorUpper} points. Week resampling gives a 95\% interval of \rv{earlier.week-lower}--\rv{earlier.week-upper} for the lower endpoint. The \rv{incomplete} incomplete panels alone permit $-1.27$ to 3.54 points. At two, three and five queries the full sample gives 2.01--3.71, 1.10--2.80 and 1.68--2.24. Using raw increases of at least 0.1\%, 0.2\% or 0.5\% in review still gives a positive one-query lower bound. However, the difference from a report heading is uncertain ($-1.25$ to 6.09 points). Counting the shared flags changes just one first choice relative to checking for any overlap.
+
+\subsection{The following week and simpler alternatives}\label{sec:later}
+
+We then \data{later/PLAN.md}{fixed a separate check} for 14--20~December. We had seen neighboring mainline changes. The same cutoff at the start of 21~December allows less follow-up. Both title searches found the same 19 rollups (160 PRs) with no identifiers repeated across windows. Twelve had an instruction flag and six had complete panels. Only \pr{167793} gained on a complete panel, from 28 to 31 of 36 flags. Mean gain was 1.39 points. Three incomplete panels allowed a gain.
+
+Four review reports qualified. Two first choices changed. In \pr{167769} neither PR matched any of three keys. In \pr{167563} neither had a service result for the single key. The resulting range of $-8.33$ to 8.33 points across the twelve rollups gives no independent support for an advantage.
+
+\paragraph{Retesting the choices most affected by missing data.}
+We \data{confirmation/PLAN.md}{selected} all three original rollups where a missing comparison could change the difference between the two first choices, and both later rollups where the choice changed. We measured every flagged configuration on four CI versions, $P$, $W$ and each choice applied to $P$. We used the version controls of Sect.~\ref{sec:repeat} and included the intervening unchanged step before incremental patches. For \pr{161208} we restored the \data{confirmation/SERDE.md}{historic benchmark} with its four threads and constrained the process to one CPU. These local observations leave the archive and its bounds unchanged.
+
+\begin{table}[tbp]
+\caption{Fresh comparisons of two first choices. $d$ counts original alerts. $W$ counts those on which the local whole-merge median was at least 0.2\% above $P$. A match requires both the whole and individual build to clear the specified margin over $P$. R selects by shared review alerts, S by paths. Range requires separation across all three repetitions. The last two rows come from the later week}\label{tab:recheck}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{0.1\% median} & \multicolumn{2}{c}{0.2\% median} & \multicolumn{2}{c}{0.2\% range}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Rollup & $d$ & $W$ & R & S & R & S & R & S\\
+\midrule
+\pr{161208} & \rv{recheck.161208.primary.keys} & \rv{recheck.161208.primary.whole} & \rv{recheck.161208.lower.r} & \rv{recheck.161208.lower.s} & \rv{recheck.161208.primary.r} & \rv{recheck.161208.primary.s} & \rv{recheck.161208.strict.r} & \rv{recheck.161208.strict.s}\\
+\pr{164609} & \rv{recheck.164609.primary.keys} & \rv{recheck.164609.primary.whole} & \rv{recheck.164609.lower.r} & \rv{recheck.164609.lower.s} & \rv{recheck.164609.primary.r} & \rv{recheck.164609.primary.s} & \rv{recheck.164609.strict.r} & \rv{recheck.164609.strict.s}\\
+\pr{167414} & \rv{recheck.167414.primary.keys} & \rv{recheck.167414.primary.whole} & \rv{recheck.167414.lower.r} & \rv{recheck.167414.lower.s} & \rv{recheck.167414.primary.r} & \rv{recheck.167414.primary.s} & \rv{recheck.167414.strict.r} & \rv{recheck.167414.strict.s}\\
+\midrule
+\pr{167563} & \rv{recheck.167563.primary.keys} & \rv{recheck.167563.primary.whole} & \rv{recheck.167563.lower.r} & \rv{recheck.167563.lower.s} & \rv{recheck.167563.primary.r} & \rv{recheck.167563.primary.s} & \rv{recheck.167563.strict.r} & \rv{recheck.167563.strict.s}\\
+\pr{167769} & \rv{recheck.167769.primary.keys} & \rv{recheck.167769.primary.whole} & \rv{recheck.167769.lower.r} & \rv{recheck.167769.lower.s} & \rv{recheck.167769.primary.r} & \rv{recheck.167769.primary.s} & \rv{recheck.167769.strict.r} & \rv{recheck.167769.strict.s}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In \pr{164609} both first choices lacked service comparisons. On the \code{image} benchmark, the whole rollup cost $\rv{recheck.image.wp}\%$ more instructions than $P$. The review choice \pr{164568} cost $\rv{recheck.image.rp}\%$ more. The path choice \pr{164581} changed the count by $\rv{recheck.image.sp}\%$. This was the only difference between the two choices at 0.2\% (Table~\ref{tab:recheck}). At 0.1\% the review choice also matched three keys in \pr{161208}. Neither of the two later rollups supplied a further advantage at either margin. A new measurement can resolve a choice for a reader on that machine without establishing which PR the original service would have flagged.
+
+\paragraph{Could a reader just inspect the discussion?}
+We subsequently \data{tries/CHRONOLOGY.md}{checked} all 382 reports in both windows. Their contents were identical on reinspection. GitHub reported no last edit and a last update before the merge. We cannot recover a historical service threshold from the messages.
+
+Of 106 qualifying reports in the original window, 29 advised \code{rollup=never} and 23 \code{rollup=iffy}. These \rs{site/src/github/comparison_summary.rs\#L447-L483}{warnings} may influence which PRs get batched. Prioritizing them in that order gave 30.13\% coverage on complete panels. The shared count beat it by 1.09--5.61 points on all \rv{flagged}. Allowing the latest heading even when the code had changed gave a stronger baseline. Prioritizing regression and mixed headings reached 38.93\% on complete panels. Shared counts won seven times and lost thirteen, with the difference across \rv{flagged} ranging from $-9.74$ to 9.46 points.
+
+\subsection{When some comparisons are missing}\label{app:bounds}
+
+\paragraph{Stopping with missing results.} We next fix a member order as in RQ3.
+To bound lost coverage, enumerate each feasible first hit $j$ with earlier rows empty. Let $C,V$ denote the certain and possible unions from $j$ through the permitted continuation, and $C',V'$ those of the remaining rows. Early coverage of $D$ cannot change the loss. Filling the window and minimizing the suffix gives the minimum $|C'\setminus V|$. The maximum is $|V'\setminus C|$, less one if $j$ has no certain hit and every possible witness for $j$ is in $V'\setminus C$. Take extrema across positions, also allowing no hit if feasible.
+
+\paragraph{Advantage of one prefix over another.}
+For each key, one prefix can gain a match over another if the latter has no known match and the former has a known match or an unknown cell outside the latter prefix. A certain loss costs one. All other outcomes can tie at the upper endpoint. Sum over keys and divide by $d$. Reverse and negate for the lower endpoint. Independent choices per key attain the bounds. We also checked by enumerating each key's unknown cells in the prefixes.

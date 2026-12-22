@@ -430,7 +430,7 @@ def references():
         FADE,
         align="center",
     )
-    save(fig, 5)
+    save(fig, 14)
 
 
 def history_counts(ax):
@@ -518,7 +518,7 @@ def histories():
         )
     line(ax, 59.6, 58.5, 59.6, 120, GRID)
     line(ax, 1, 57.5, 118, 57.5, GRID)
-    save(fig, 6)
+    save(fig, 5)
 
 
 def paired_strip(bg):
@@ -669,7 +669,7 @@ def replication():
         line(bg, x, y, x + 5, y, c, 1.4, linestyle=ls)
         text(bg, x + 6.6, y, s, FADE, sz=7.9)
     paired_strip(bg)
-    save(fig, 7)
+    save(fig, 6)
 
 
 def budgets():
@@ -731,7 +731,7 @@ def budgets():
             vals = m.loc[f"{spec}_coverage_path_minus_{k}"]
             ch.plot([100 * vals.lower, 100 * vals.upper], [y, y], color=TEAL, lw=1.2)
             ch.scatter(100 * vals["mean"], y, s=25, color=TEAL, edgecolors=WHITE, lw=0.5, zorder=4)
-    save(fig, 8)
+    save(fig, 15)
 
 
 def review():
@@ -866,7 +866,7 @@ def review():
     chart.text(8.0, -41, "17 exact differences", ha="center", color=INK, fontsize=8.15)
     chart.text(13.89, -86, "3 ranges", ha="center", color=PURPLE, fontsize=8.15)
     chart.plot([15.5, 17.6], [-86, -86], lw=0.7, color=PURPLE)
-    save(fig, 9)
+    save(fig, 16)
 
 
 def displays():
@@ -968,7 +968,7 @@ def displays():
         box(ax, 75.7, y - 1.3, 33.7, 2.6, PALE)
         box(ax, 75.7, y - 1.3, 33.7 * v / int(data.loc["rows", "details"]), 2.6, c)
         text(ax, 117.3, y, str(v), c, True, "right", 8.1)
-    save(fig, 10)
+    save(fig, 8)
 
 
 def reuse_figure():
@@ -1050,7 +1050,7 @@ def reuse_figure():
             val = len(set.union(*sets)) - max(map(len, sets))
             text(bg, x, yy, str(val), RUST if j else INK, b=True, align="center")
     line(bg, 65, 16.1, 118, 16.1)
-    save(fig, 11)
+    save(fig, 17)
 
 
 def partitioning():
@@ -1151,7 +1151,7 @@ def partitioning():
         y = 9.35 if i < 3 else 3.8
         box(ax, x, y - 1.57, 3.2, 3.2, color, ec=GREY if i == 0 else "none")
         text(ax, x + 4.5, y, n, FADE, sz=7.75)
-    save(fig, 12)
+    save(fig, 18)
 
 
 def reversal():
@@ -1219,7 +1219,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 13)
+    save(fig, 9)
 
 
 def mechanisms():
@@ -1292,7 +1292,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 14)
+    save(fig, 19)
 
 
 def later_scan():
@@ -1414,7 +1414,7 @@ def later_scan():
     text(ax, 0.55, 13.3, "Later version", FADE, True, sz=8.04)
     text(ax, 0.55, 7.9, "Match", BLUE, True, sz=8.04)
     text(ax, 0.55, 2.8, "Other", RUST, True, sz=8.04)
-    save(fig, 15)
+    save(fig, 10)
 
 
 def requirements():
@@ -1473,7 +1473,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 16)
+    save(fig, 11)
 
 
 def parser_edits():
@@ -1567,7 +1567,7 @@ def parser_edits():
         text(ax, 0.6, y, show, c, True, "left", 8.3)
     text(ax, 1, 5, "Invocation", FADE)
     text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
-    save(fig, 17)
+    save(fig, 20)
 
 
 def repair_grid():
@@ -1677,7 +1677,7 @@ def repair_grid():
     ):
         box(ax, x, 1.8, 3.7, 3.3, c)
         text(ax, x + 5.4, 3.4, s, FADE, sz=7.85)
-    save(fig, 18)
+    save(fig, 21)
 
 
 def removals():
@@ -1740,7 +1740,7 @@ def removals():
     ):
         box(ax, x, 1.3, 5.2, 3.42, fc, ec, lw=0.82)
         text(ax, x + 6.8, 3, name, INK, False, sz=8.0)
-    save(fig, 19)
+    save(fig, 12)
 
 
 def shared_walk():
@@ -1858,7 +1858,7 @@ def shared_walk():
                 )
     for yy in (49, 35, 21.5, 7.7):
         line(ax, 0.65, yy, 118.3, yy)
-    save(fig, 20)
+    save(fig, 13)
 
 
 def input_cost():
@@ -2034,7 +2034,7 @@ def input_cost():
             else:
                 line(ax, x + 0.4, y, x + width - 0.8, y, GRID)
             x += width
-    save(fig, 21)
+    save(fig, 7)
 
 
 def scaling():
@@ -2390,7 +2390,7 @@ def substitutions():
     for x, s in zip([64.1, 78.5, 94.8, 111.6], ["None", "Earlier", "Later", "Both"], strict=True):
         box(ax, x - 6.6, 3.6, 13.2, 4.1, PALE)
         text(ax, x, 5.7, s, INK, False, "center", 7.75)
-    save(fig, 24)
+    save(fig, 25)
 
 
 def provenance():
@@ -2520,7 +2520,7 @@ def provenance():
         FADE,
         sz=7.85,
     )
-    save(fig, 25)
+    save(fig, 26)
 
 
 def chains():
@@ -2636,7 +2636,7 @@ def chains():
             text(bg, x, y, form(r.change), c, False, "right", 8.13)
     bg.plot(75, 34.9, marker="o", ms=4.5, mfc=INK, mec=INK)
     bg.plot(98, 34.9, marker="s", ms=4.5, mfc=TEAL, mec=TEAL)
-    save(fig, 26)
+    save(fig, 27)
 
 
 def site_costs():
@@ -2771,7 +2771,7 @@ def site_costs():
     text(ax, 39, 2.43, "O   Optimized", FADE, True, sz=7.8)
     text(ax, 63, 2.43, "F   Full", FADE, True, sz=7.8)
     text(ax, 78, 2.43, "I   Incremental, first build", FADE, True, sz=7.8)
-    save(fig, 27)
+    save(fig, 24)
 
 
 def main():
@@ -2780,29 +2780,29 @@ def main():
         selection,
         coverage,
         sensitivity,
-        references,
         histories,
         replication,
-        budgets,
-        review,
+        input_cost,
         displays,
-        reuse_figure,
-        partitioning,
         reversal,
-        mechanisms,
         later_scan,
         requirements,
-        parser_edits,
-        repair_grid,
         removals,
         shared_walk,
-        input_cost,
+        references,
+        budgets,
+        review,
+        reuse_figure,
+        partitioning,
+        mechanisms,
+        parser_edits,
+        repair_grid,
         scaling,
         native,
+        site_costs,
         substitutions,
         provenance,
         chains,
-        site_costs,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

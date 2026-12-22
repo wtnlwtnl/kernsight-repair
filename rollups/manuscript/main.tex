@@ -18,7 +18,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,tabularx,array,graphicx,xcolor}
 \usepackage[round,authoryear,sort]{natbib}
-\usepackage{microtype,xurl}
+\usepackage{microtype,xurl,placeins}
 \definecolor{linkblue}{RGB}{16,71,113}
 \definecolor{linkteal}{RGB}{0,92,88}
 \usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=linkblue,
@@ -33,7 +33,7 @@
 \newcommand{\artifact}{https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups}
 \newcommand{\data}[2]{\href{https://github.com/wtnlwtnl/kernsight-repair/blob/research/rust-rollups/rollups/#1}{#2}}
 \newcommand{\graphic}[3]{%
-  \begin{figure}[tbp]
+  \begin{figure}[htbp]
   \centering\includegraphics[width=\linewidth]{#1.pdf}
   \caption{#2}\label{fig:#3}
   \end{figure}}
@@ -61,11 +61,12 @@
 \date{Research manuscript \,\textperiodcentered\, 22 December 2026}
 \maketitle
 \begin{abstract}\mbox{}\par\smallskip\noindent
-\textit{Context}\enspace When several changes merge together, one change can reproduce many performance alerts and still leave others unexplained.
-\par\noindent\textit{Objective}\enspace How much evidence can even the best single choice miss? When can an investigator stop searching, and how should the evidence inform a repair?
-\par\noindent\textit{Method}\enspace We studied \rv{rollups} batched Rust compiler merges (rollups). A change matched an alert if adding it alone to the same parent also triggered an instruction count alert on that configuration. We bounded coverage with missing comparisons, derived stopping rules and tested source edits.
-\par\noindent\textit{Results}\enspace Other changes matched alerts missed by the best single change in \rv{gain} of \rv{complete} complete rollups. Mean coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, with zero median gain. Across all \rv{flagged} flagged rollups, \rv{bound.allFrom} to \rv{bound.allTo} could have a gain. Requiring simultaneous CPU cycle alerts left \rv{cyclesGain} of \rv{cyclesEligible} eligible rollups with a gain. Given valid summary bounds, opening \rv{sign.reads} of \rv{read.rows} comparisons identified all \rv{gain} cases in replay. In one rollup, reverting the leading change improved \rv{target.reduced} of its \rv{target.keys} matches and none of \rv{other.keys} additional matches. Across eight such configurations tested locally, removing the matching change saved at least 0.2\% on \rv{deletion.match}. Removing the leader did so on none. An alternative implementation met five cost limits while preserving four tested behaviors.
-\par\noindent\textit{Conclusions}\enspace A reader can often decide whether additional matches exist without finding them all. Choosing a repair requires separate tests of costs and behavior.
+
+\textit{Context}\enspace One change in a batch can reproduce many of its performance alerts. Should maintainers keep looking?
+\par\noindent\textit{Objective}\enspace We ask what the best single choice misses, when to stop searching and whether additional matches inform repairs.
+\par\noindent\textit{Method}\enspace We studied \rv{rollups} batched merges of the Rust compiler. A change matched an instruction count alert if applying it alone to the batch's parent triggered the alert on the same configuration. We bounded the impact of missing comparisons, checked change points, derived stopping rules and tested source edits.
+\par\noindent\textit{Results}\enspace In \rv{gain} of \rv{complete} fully measured batches, other changes matched alerts missed by the best single choice. Mean alert coverage rose from \rv{bestShort}\% to \rv{unionShort}\%, with zero median gain. Among \rv{flagged} flagged batches, we bounded the number with gains between \rv{bound.allFrom} and \rv{bound.allTo}. With simultaneous CPU cycle alerts, \rv{cyclesGain} of \rv{cyclesEligible} eligible batches gained coverage. With valid summary bounds, opening \rv{sign.reads} of \rv{read.rows} comparisons identified all \rv{gain} cases in replay. Traces linked three nearly equal increases to different loops. On eight additional matches in one batch, removing the matching change saved at least 0.2\% in \rv{deletion.match} cases. Removing the leader did so in none. A replacement preserved four tested behaviors. Of \rv{early.all.tested} selected configurations, \rv{early.all.fuse} met a cap of 0.2\% above the parent's instruction count, up from \rv{early.all.whole} before repair.
+\par\noindent\textit{Conclusions}\enspace We can often detect extra matches before locating them all. Choosing a repair requires separate tests of cost and behavior.
 
 \keywords{Performance regression \and Continuous integration \and Regression localization \and Compiler testing \and Software maintenance}
 \end{abstract}
@@ -77,8 +78,16 @@
 \input{intervention}
 \input{rebuilding}
 \input{repair}
+\FloatBarrier
 \input{discussion}
 \input{appendix}
+\input{validity}
+\input{ordering}
+\input{certificates}
+\input{mechanisms}
+\input{projections}
+\input{implementation}
+\input{quartetchecks}
 \bibliographystyle{spbasic}
 \bibliography{rollups}
 \end{document}

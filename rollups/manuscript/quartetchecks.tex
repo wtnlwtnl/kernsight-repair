@@ -1,0 +1,124 @@
+\section{Every subset of three four-member rollups}\label{app:quartets}
+
+\subsection{What if every subset could be built?}\label{sec:quartets}
+
+In \pr{165760}, \code{Z-000} still has 20 changes and differs from the parent. A small rollup permits a stronger test. We can hold a workload fixed, observe both endpoints and vary every other member when comparing two candidate removals.
+
+\paragraph{Selection.}
+Of the \rv{complete} panels, four have exactly four members. All four members changed Rust source files under \code{compiler/} in three of these panels. We first chose \pr{162859} for its large gain and mix of increases and decreases. We then specified the two other qualifying cases, \pr{164224} and \pr{166613}, both with zero gain. In \pr{166265}, discussed in Fig.~\ref{fig:references}, at least one member changed no such source file. We knew the archival outcomes before making these choices. The contrasts can test a proposed interpretation of a match in these cases. They cannot estimate how often that interpretation generalizes.
+
+The four letters in each experiment follow its own PR roster. In \pr{162859}, \code{A} caches a search during borrow checking (\pr{162450}), \code{B} retains intermediate reexports (\pr{162543}), \code{C} changes a syntax context lookup (\pr{162712}) and \code{D} changes the lowering of syntax trees (\pr{162747}). Both \code{B} and \code{C} matched four flagged increases in the archive, on entirely different inputs. \code{D} added three more. That gives the same seven additional matches with either first choice. In \pr{164224} there were two matches on four alerts and in \pr{166613} none on four.
+
+\paragraph{Versions and tasks.}
+We constructed all 16 subsets in each case. Applying the four unrolled patches, including tests, to the original parent reproduced the files of the whole merge. We held the bootstrap compiler, LLVM and build options fixed within each case. We used the same build strategy as for \pr{165760}, including a repeat of the whole at the end. The \data{powerset/PLAN.md}{first experiment} requires the documentation tool. The two \data{controls/PLAN.md}{comparisons} require only the compiler and standard library. We took all 22 original instruction alerts, three new measurements per version and key, with the two version controls of Sect.~\ref{sec:repeat}. We kept the keys even if the local whole no longer cost more than its parent.
+
+\paragraph{Which member would we remove?}
+Thirteen alert configurations had precisely one upward match and nine had none. Consider matched member $i$ and any other member $j$. Write $y(S)$ for the local count with subset $S$ applied to $P$. In the version containing both changes and background $H$, removing $i$ saves more than removing $j$ exactly when
+\begin{equation}
+   y(H\cup\{i\}) > y(H\cup\{j\}).
+   \label{eq:paired-removal}
+\end{equation}
+The cost before removal cancels. With $H$ empty we are comparing single additions. With both other changes in $H$ we are comparing deletions from $W$. The other two backgrounds show whether those endpoints conceal a reversal. To win throughout, $i$ must win all 12 comparisons, four against each alternative. Even that would permit both removals to increase cost. We \data{powerset/CONTEXT.md}{separately check} savings of at least 0.2\% of $W$.
+
+\paragraph{Did the rankings agree?}
+In \pr{162859}, the single service match was the cheapest removal from $W$ on \rv{quads.rank.agree} of eleven keys. It beat every alternative in every background on \rv{quads.rank.stable}. Removing it saved at least 0.2\% of $W$ on \rv{quads.rank.saved}, both matched by \code{B}. Neither match in \pr{164224} won any of its twelve comparisons (Fig.~\ref{fig:swaps}).
+
+The two endpoint comparisons can agree even when the answer depends on the other changes. On key 63 of \pr{162859}, an incremental Debug build of \code{coercions}, removing \code{B} was cheaper than removing \code{A} at both endpoints. With only \code{C} in the background, removing \code{A} won. Those three comparisons held across repeats. The intermediate difference was only \rv{quads.swap.margin} instructions out of \rv{quads.swap.size}. A strict ranking can turn on a difference too small to justify an edit.
+
+\graphic{Fig25}{Which removal uses fewer instructions? For each original alert, removing the matched PR at left competes with removing the alternative above. The symbols show which removal costs less on median counts in four backgrounds. Open symbols indicate overlapping measurement ranges. Earlier and later refer to the two remaining PRs in roster order. A blank band is a self-comparison. The final column gives the percentage saved by removing the match from $W$. Shading marks a saving of at least 0.2\%. All alerts with one match are shown. None of the four alerts in \pr{166613} had a match}{swaps}
+
+\paragraph{Did the additional matches change the required edit?}
+We varied the requirements on the same measured versions. We first protected the configurations matching a best member, taking both leaders in \pr{162859}. We then required every configuration with any match, and finally every original alert. If an earlier minimizer survives, the minimum cannot rise, though a tie can disappear. If none survives, the minimum increases or the problem becomes infeasible. This gives a direct test of what the additional evidence would change \emph{if} it determined which inputs to protect.
+
+How small a checklist gives exactly the same optima as all alerts? Consider every version that meets the fixed requirements, costs no more edits than the optimum, and fails at least one alert. It suffices to include a failed alert for each such version. It is also necessary, since otherwise a cheaper choice or an additional tie survives. If the full problem is infeasible, each eligible version must fail some alert on the checklist. We counted all \data{controls/PROTECTION.md}{subsets of requirements}, grouping together subsets with the same size and feasible versions. We use these counts to describe the measured choices. We assume no distribution of maintainer preferences.
+
+\begin{table}[tbp]
+\caption{Protecting successively more original alerts at the 0.2\% cap using median counts. First, Union and All count feasible versions when protecting a leading member's matches, all matches and all studied alerts. In \pr{162859} we show the two leaders separately. No matches means no initial cost constraints. The other columns concern minimum-edit solutions. Sets counts distinct sets of optimal versions over all subsets of alerts, including infeasibility if attained. Keys and Names give the shortest checklists reproducing the exact full solution, allowing individual configurations or requiring entire benchmarks}\label{tab:protect}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Feasible versions} & & \multicolumn{2}{c}{Checklist}\\
+\cmidrule(lr){4-6}\cmidrule(l){8-9}
+Rollup & Tests & Lead & First & Union & All & Sets & Keys & Names\\
+\midrule
+\pr{162859} & Cost & B / C & \rv{protect.162859.cost.B} / \rv{protect.162859.cost.C} & \rv{protect.162859.cost.union} & \rv{protect.162859.cost.all} & \rv{protect.162859.cost.answers} & \rv{protect.162859.cost.keys} & \rv{protect.162859.cost.families}\\
+\pr{162859} & + Docs & B / C & \rv{protect.162859.docs.B} / \rv{protect.162859.docs.C} & \rv{protect.162859.docs.union} & \rv{protect.162859.docs.all} & \rv{protect.162859.docs.answers} & \rv{protect.162859.docs.keys} & \rv{protect.162859.docs.families}\\
+\pr{162859} & + Docs, gains & B / C & \rv{protect.162859.docsgains.B} / \rv{protect.162859.docsgains.C} & \rv{protect.162859.docsgains.union} & \rv{protect.162859.docsgains.all} & \rv{protect.162859.docsgains.answers} & \rv{protect.162859.docsgains.keys} & \rv{protect.162859.docsgains.families}\\
+\pr{164224} & Cost & D & \rv{protect.164224.cost.D} & \rv{protect.164224.cost.union} & \rv{protect.164224.cost.all} & \rv{protect.164224.cost.answers} & \rv{protect.164224.cost.keys} & \rv{protect.164224.cost.families}\\
+\pr{166613} & Cost & none & \rv{protect.166613.cost.none} & \rv{protect.166613.cost.union} & \rv{protect.166613.cost.all} & \rv{protect.166613.cost.answers} & \rv{protect.166613.cost.keys} & \rv{protect.166613.cost.families}\\
+\pr{165760} & Cost & A & \rv{protect.165760.cost.A} & \rv{protect.165760.cost.union} & \rv{protect.165760.cost.all} & \rv{protect.165760.cost.answers} & \rv{protect.165760.cost.keys} & \rv{protect.165760.cost.families}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:protect} gives a case where the choice of a first member changes the outcome. In \pr{162859}, protecting only the four matches to \code{C} allows the whole merge to stand. Protecting the four matches to \code{B} or all eleven matches requires removing \code{B}. All three versions of this question use the same measurements and the same 0.2\% cap.
+
+Only three workloads exceeded the cap on $W$. Each one separated all eight versions retaining \code{B} from all eight without it. Two were unmatched Hello builds. On the unchanged incremental check, $W$ cost \rv{quads.unchanged}\% more than $P$. Removing \code{B} saved \rv{quads.saving}\% of $W$. The third was the initial incremental check of \code{issue-88862}, a match to \code{B}. Thus there were \rv{quads.certs} different one-key checklists. Of the \rv{quads.all} subsets of fourteen requirements, \rv{quads.remove} required removing \code{B}.
+
+\paragraph{Could a simpler search recover the same decision?}
+Yes. With all fourteen cost constraints, \data{controls/BISECT.md}{bisection} found the optimal removal in all \rv{quads.split.optimal} orders, using \rv{quads.split.min} to \rv{quads.split.max} queries. We bisected prefixes between passing and failing endpoints, then tested the removal at the boundary on $W$. Each query measures a different subset on the required workloads. We also started at $P$ and restored changes one at a time whenever the version still passed. In roster order, this greedy search and \code{ddmin} on sets of removals \citep{dd} took \rv{quads.greedy.q} and \rv{quads.ddmin.q} queries. These searches require new combination builds. Our question is what to check, even if finding an edit is easy once those checks are chosen.
+
+\paragraph{What did the optimal removal break?}
+In Rust issue \href{https://github.com/rust-lang/rust/issues/81893}{\#81893}, the documentation for a reexport lost text from an intermediate module. The \data{powerset/results/builds.csv}{rendered page} linked to the correct type in all sixteen builds. Only the eight retaining \code{B} displayed \code{foo bar baz}. The others displayed \code{foo baz}. Requiring the middle word made the 0.2\% problem infeasible. The least expensive retained-\code{B} version needed about \rv{quads.docs}\% on all fourteen keys. At 1\%, $W$ itself passed.
+
+\paragraph{Can simple rules anticipate the costs?}
+We withheld each two- or three-member combination from the inputs to the two projections in Eq.~\eqref{eq:anchors}. If all contributions from interactions have the same sign, the resulting predictions bracket the actual cost. Indeed, expand the cost as a sum of contributions for every subset present, by recursively subtracting all proper-subset contributions from each measurement. One prediction includes no interactions. The other includes all the interactions of $W$. The actual subset includes some of these terms.
+
+The condition is restrictive. Among the \rv{inter.n} combinations of versions and original alerts, \rv{inter.escape} measurements fell outside this interval. We also enumerated every selection of one measured run each on $P$, $W$ and all single additions. Even taking the widest interval over those predictions and allowing any measured run on the withheld version, \rv{inter.wide} remained outside. Yet the largest excursion of a median was only \rv{inter.peak}\% of $P$. For a separate check on \pr{162859}, we fitted one additive model per input to all 16 versions. The largest of the minimum errors was \rv{inter.worst}\% of $P$ when allowing for run ranges. This last calculation includes the four original improvements. The models in this check have access to every outcome.
+
+We next predicted a violation on a configuration whenever at least one retained member violated the cap alone in our local experiment. At 0.2\% this rule gave \rv{inter.spurious} extra violations, all on key 14 (\code{bitmaps}), and missed none. At 0.1\% it gave \rv{inter.small.spurious} extra violations and missed \rv{inter.small.unseen} on key 70 (\code{coercions}). These errors did not change the overall pass or fail decision. At 0.2\% just \rv{inter.fails} of the \rv{inter.states} withheld versions failed on any configuration, with \rv{inter.wrong} incorrect decisions. All the failures were in \pr{162859}. In both other rollups the unchanged whole merge and every subset already passed. The \data{src/interior_check.py}{independent check} reads the original triplicates. These cases give little evidence for a need to model interactions to make this particular decision.
+
+\subsection{Do the directions depend on which compiler we use?}\label{sec:bridge}
+
+All four archive increases in \pr{164224} became decreases on the source builds, even comparing the highest count on $W$ with the lowest on $P$. This prompted a \data{replication/bridge/PLAN.md}{paired comparison}. We retained all 22 alerts from the three rollups. For each we measured Rust's own CI packages for $P$, $W$ and every single addition, three fresh processes per version, using the suite and tool settings of the corresponding source experiment. We compared commands after normalizing the local job path. For a common cutoff on each key, we divided the largest unflagged integer increase on the service by the service's parent cost, then required an increase strictly exceeding this fraction of the relevant local parent. The service's own flag remains a separate outcome.
+
+\paragraph{Which identities recurred?}
+The arguments agreed on all \rv{br.aligned} inputs. The end-to-end toolchains still differed. With the transferred cutoffs, \rv{br.ci} rollup alerts recurred on the CI packages and \rv{br.local} on the source builds, with just \rv{br.both} shared (Fig.~\ref{fig:provenance}). On key 243 of \pr{166613}, the local median increases were \rv{br.243.ci}\% and \rv{br.243.build}\%, respectively. With a common 0.2\% cutoff, the counts were \rv{br.20bp.ci}, \rv{br.20bp.local} and \rv{br.20bp.both} shared. Counting every increase regardless of size gave \rv{br.positive.ci}, \rv{br.positive.local} and \rv{br.positive.both} shared.
+
+The service recorded \rv{br.joint.original} PR--configuration matches. On the fixed inputs, \rv{br.addition.ci} additions crossed the cutoff on CI binaries and \rv{br.addition.local} on source builds. Of the service pairs, \rv{br.addition.both} were present in both local sets. Requiring the rollup also to cross the cutoff in the same environment left \rv{br.joint.ci} and \rv{br.joint.local} pairs, respectively. These included \rv{br.joint.retain} and \rv{br.joint.again} of the original pairs, with \rv{br.joint.both} present in all three sets and \rv{br.joint.neither} absent from both local ones. Equal counts can be misleading. In \pr{164224}, both the service and the local CI run identified two pairs. They identified different pairs.
+
+For \pr{162859}, \rv{br.ci.n} alerts passed on CI packages. The best member matched \rv{br.ci.best}, the union \rv{br.ci.covered}, leaving \rv{br.ci.extra} more than the leader. On the source builds \rv{br.build.n} passed, the leader matched \rv{br.build.best} and the union \rv{br.build.covered}, giving \rv{br.build.extra} extra. Comparing the least favorable pair of repeats for each increase gave gains of \rv{br.ci.range} and \rv{br.build.range}, respectively. These are different answers to the same decision on the same machine. Compiler generation, linked libraries and target artifacts can change together. The comparison cannot isolate any one of these factors.
+
+\graphic{Fig26}{The original \rv{br.keys} alerts measured with two local toolchains. The horizontal scale is linear near zero and compressed at the extremes (inverse hyperbolic sine, scale 0.25 percentage points). Vertical marks give the service results. Circles and squares are local medians. Each environment uses its own parent. Letters identify single additions clearing the original relative threshold, whether or not the rollup still clears it. The letters follow the roster of each rollup. Svc denotes the service}{provenance}
+
+\subsection{Can we keep the missing word?}\label{sec:reexports}
+
+The compiler needs the chain of imports to recover all the text. That does not require a new copy of each chain in the name resolver. For ordinary external children, our first edit (Borrow) tried \data{repair/reexports/borrow.patch}{borrowing the existing chain} from a long-lived query result. For potentially short-lived ambiguous children we kept the copy. A second edit (Tail) \data{repair/reexports/tail.patch}{skips empty tails} and appends the remaining entries in order. Both changes retain the metadata. A separate Rust proposal, \pr{167463}, would prune non-public entries in metadata.
+
+We tested the two edits together against all fourteen original increases and the four separately protected improvements. The latter must stay within 0.2\% of their costs on $W$. We also tested each edit separately on the three violations and the other three matches to \code{B}. We selected these six inputs after inspecting the subset results. We added checks with longer reexport chains, renamed exports and ambiguous imports. The \data{repair/reexports/PLAN.md}{criteria} preceded the new measurements.
+
+The first build with both edits failed Rust's lifetime checks. We added the same lifetime bound to \data{repair/reexports/README.md}{four helper functions} before any of these measurements. Both reference builds reproduced the hashes of the earlier executables, driver and libraries. Each new compiler preserved \code{foo bar baz}. Removing \code{B} still produced HTML for all ten new documentation examples, but only \rv{rex.drop.docs} retained all the text. Those were the two with no intermediate reexport. With six intermediate crates, just the first and last of eight fragments survived, even if the type changed name at every step. Each edit, alone or combined, preserved all ten summaries. All five compilers agreed on rejecting two ambiguous imports and accepting two explicit resolutions in the \data{repair/reexports/results/examples.csv}{additional checks}.
+
+\begin{table}[tbp]
+\caption{Ways to handle reexports in \pr{162859}. Costs are relative to $P$ on the original increases and to $W$ on the four protected improvements. Pass counts inputs within 0.2\% on medians. Min.\ cap is the smallest common tolerance that would admit the version, rounded to three decimal places. Upper uses the highest candidate count and the lowest reference count. The last two rows use only the six selected increases. Text requires every tested fragment, including those in the original example.}\label{tab:chains}
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Edit to $W$ & Pass & Min.\ cap & Upper & Text\\
+\midrule
+None & \rv{rex.base.ok}/18 & \rv{rex.base.cap}\% & \rv{rex.base.upper}\% & Yes\\
+Remove \code{B} & \rv{rex.drop.ok}/18 & \rv{rex.drop.cap}\% & \rv{rex.drop.upper}\% & No\\
+Both edits & \rv{rex.pair.ok}/18 & \rv{rex.pair.cap}\% & \rv{rex.pair.upper}\% & Yes\\
+\midrule
+Borrow & \rv{rex.borrow.ok}/6 & \rv{rex.borrow.cap}\% & \rv{rex.borrow.upper}\% & Yes\\
+Tail & \rv{rex.tail.ok}/6 & \rv{rex.tail.cap}\% & \rv{rex.tail.upper}\% & Yes\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The decision at 0.2\% did not change (Table~\ref{tab:chains}). All three edits failed on the same three incremental checks. On \code{issue-88862}, the two edits together cut the excess from \rv{rex.1111.k295.p}\% to \rv{rex.together.k295.p}\%. On Hello, the outcome depended on the incremental state. With an unchanged input we reduced the largest overrun in the panel. After a small change to the print statement, the excess \emph{grew} from \rv{rex.1111.k184.p}\% to \rv{rex.together.k184.p}\%. Borrow alone showed much the same tradeoff. At 0.5\%, only the unchanged input still failed on $W$, whereas \emph{both} Hello inputs failed on the combined edit. Improving the worst overrun need not reduce the number of violations.
+
+\paragraph{Why did the two Hello results move in opposite directions?}
+We suspected that different amounts of copying in name resolution might explain the difference. We repeated all five builds on the three violations, this time keeping \data{repair/reexports/results/trace_areas.csv}{function totals}. We took all labels from the run with the median process total. For each other compiler compared with $W$, all pairs of observed runs confirmed the earlier direction on all three inputs.
+
+For the joint edit, the changes in instructions were \rv{rex.t184.total} after the print edit and \rv{rex.t185.total} on the unchanged input. The labels containing \code{rustc\_resolve} contributed \rv{rex.t184.resolver} and \rv{rex.t185.resolver}, respectively. The observed contributions were identical even for the most unfavorable pairs of repetitions. The difference was concentrated in work that Cachegrind had left without a function name. Those contributions were \rv{rex.t184.unknown} and \rv{rex.t185.unknown}.
+
+We repeated the three inputs with Callgrind, counting instructions by loaded object for $W$, the removal and the combined edit. For each object, we subtracted the change due to the edit on the unchanged input from its effect after the print edit. Across the entire process this difference was \rv{rex.net.all} instructions. The compiler driver accounted for \rv{rex.net.driver}. The C library accounted for the other \rv{rex.net.libc} (Fig.~\ref{fig:chains}). Thus a difference not accounted for by the labels in the first profiles was almost entirely local to one library. The tools disagree slightly on instruction totals. We never subtract counts from different tools.
+
+\paragraph{A change outside the compiler.}
+We used a \data{repair/reexports/README.md}{further test} to distinguish a cost sensitive to memory allocation from one that persists when the allocator changes its reuse policy. For two sets of Callgrind runs we set the number of entries retained in each size class of the glibc~2.41 thread cache to seven or zero. The loader confirmed both settings. We kept the compiler and library files fixed and passed the setting to both the initial and incremental compilations. We predicted that disabling this cache would at least halve the magnitude of the difference in C library contributions between the two inputs.
+
+The difference went from \rv{rex.malloc.seven} to \rv{rex.malloc.off} instructions. Every combination of runs met the prediction. Even the sign of the \emph{process} cost of the edit on the print example changed. It went from \rv{rex.print.with} to \rv{rex.print.without} instructions. Disabling the cache increased absolute costs on all three inputs for both compilers. We would keep the cache on. The test identifies a sensitivity to an allocator setting. It cannot identify which allocations account for the effect.
+
+\graphic{Fig27}{Keeping intermediate documentation in \pr{162859}. \textbf{a} Each entry compares the compiler with both edits to $W$. The top four rows partition Cachegrind counts by function label. The next four partition Callgrind counts by loaded object. Gap subtracts the unchanged column from the print edit column. Each tool used a separate set of runs. \textbf{b} The same contrast in Callgrind with no explicit setting, a limit of seven and a disabled thread cache. Ranges over the observed runs can be narrower than the symbols}{chains}

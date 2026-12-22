@@ -23,41 +23,13 @@ We applied or reversed the actual differences in the compiler and library direct
 \paragraph{What to protect.}
 We picked four tasks related to known service matches from a pinned performance suite. They compile Hello World in debug and optimized modes, check the metadata of \code{unused-warnings}, and produce JSON documentation for \code{derive}. We added the eight-segment parsing task and kept the one-segment task as a separate check. Our first design requested object output for Hello. When an early comparison looked unexpectedly small we added a second experiment requesting an executable. Both count the compiler process. We used a repeat build of the rollup in the second experiment. Its installed files had identical hashes to the first. The largest absolute shift in a median across the six original tasks upon rebuilding was 0.0240\%. The 29 source states and one repeat gave 540 measurements, with 174 more for executable output.
 
-\begin{table}[tbp]
-\caption{Effect of including each change in \pr{165760}, in percent. The service and local parent columns compare $P+i$ with $P$. Last compares $W$ with the version removing just $i$. The range covers all eight backgrounds of the other three changes with each cost relative to the version lacking $i$. Both Hello tasks request an executable locally. Dashes denote generated inputs}\label{tab:context}
-\centering\small
-\setlength{\tabcolsep}{2.75pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-\toprule
-PR & Task & Service & Local parent & Last & Range\\
-\midrule
-A & Hello debug & \rv{context.hello-debug.service} & \rv{context.hello-debug.parent} & \rv{context.hello-debug.last} & \rv{context.hello-debug.min} to \rv{context.hello-debug.max}\\
-A & Hello optimized & \rv{context.hello-opt.service} & \rv{context.hello-opt.parent} & \rv{context.hello-opt.last} & \rv{context.hello-opt.min} to \rv{context.hello-opt.max}\\
-B & Unused & \rv{context.unused.service} & \rv{context.unused.parent} & \rv{context.unused.last} & \rv{context.unused.min} to \rv{context.unused.max}\\
-C & Derive docs & \rv{context.derive-doc.service} & $\rv{context.derive-doc.parent}$ & $\rv{context.derive-doc.last}$ & $\rv{context.derive-doc.min}$ to \rv{context.derive-doc.max}\\
-D & Eight segments & -- & \rv{context.path8.parent} & \rv{context.path8.last} & \rv{context.path8.min} to \rv{context.path8.max}\\
-D & One segment & -- & $\rv{context.path1.parent}$ & $\rv{context.path1.last}$ & $\rv{context.path1.min}$ to $\rv{context.path1.max}$\\
-\bottomrule
-\end{tabular*}
-\end{table}
+Including \code{A} raised the cost of producing executables on both Hello tasks across all eight combinations of the other three PRs. With object output the absolute change was below 0.08\%. Across the eight backgrounds, \code{B} consistently increased the cost of Unused and \code{D} that of the eight-segment path. The effect of \code{C} on documentation varied in direction (Appendix~\ref{app:implementations}).
 
-\paragraph{Does an effect persist on another background?}
-For \code{A} on both executable tasks, \code{B} on Unused and \code{D} on eight segments, the increase persists in all eight backgrounds, even comparing the smallest count with the change to the largest without (Table~\ref{tab:context}). The effect of \code{D} goes the other way on the shorter path. The result for \code{C} is a sharper warning about transferring a diagnosis. The service showed a 0.358\% increase on its isolated build. On our local build the corresponding input cost slightly less. With other changes present the direction varied. A strong service match can fail to transfer even when the source edit is the same.
-
-Output mode mattered for \code{A}. With object output its absolute change was below 0.08\% across both tasks and all backgrounds. For the same pairs of compiler binaries, switching to executable output raised the ratio of costs with versus without \code{A} by at least 2.63\%, even allowing variation across the three runs. With executable output the corresponding increases from adding the replacement to a version lacking \code{A} were only 0.043--0.148\%.
-
-\graphic{Fig16}{Minimum common cost tolerance for each source version of \pr{165760}. One basis point (bp) is 0.01\%. Each column records presence (1) or absence (0) of \code{B}, \code{C} and \code{D}. Rows indicate how the symbol change is handled. Each cell is the largest excess across five tasks, floored at zero. Only the outlined cells retain all four behavioral witnesses. Neither qualifies at 20~bp in either mode}{requirements}
+\graphic{Fig11}{Minimum common cost tolerance for each source version of \pr{165760}. One basis point (bp) is 0.01\%. Each column records presence (1) or absence (0) of \code{B}, \code{C} and \code{D}. Rows indicate how the symbol change is handled. Each cell is the largest excess across five tasks, floored at zero. Only the outlined cells retain all four behavioral witnesses. Neither qualifies at 20~bp in either mode}{requirements}
 
 \paragraph{Which versions qualify?}
 With executable output, removing \code{A}, \code{B} and \code{D} is the unique minimum at 0.2\% (Fig.~\ref{fig:requirements}b). It loses the Windows correction. Requiring the six target-specific names leaves no solution using removals. Allowing replacement of \code{A} makes \code{R-010} the unique minimum. These answers hold throughout the observed ranges. In contrast, the object-output experiment permits keeping the original symbol change at the cost of removing all three other changes. At the most favorable corner it even permits keeping \code{C} too.
 
-We then also required the grouped dead-code error with notes for three implementations, successful compilation of the enabled \code{Move} test, and the path note pointing to columns 17 through 22 of line 20 in the macro fixture. Only the unchanged rollup and \code{R-111} passed all four requirements. Both need a tolerance of about 3.16\% because of the eight-segment input. Even an exhaustive search over these 24 choices would leave a team with a 1\% limit looking for another implementation.
-\subsection{Predicting the cost of an unbuilt version}\label{sec:fit}
+We then required the grouped dead-code error with notes for three implementations, successful compilation of the enabled \code{Move} test, and the path note pointing to columns 17 through 22 of line 20 in the macro fixture. Only the unchanged rollup and \code{R-111} passed all four requirements. Both need a tolerance of about 3.16\% because of the eight-segment input. Even an exhaustive search over these 24 choices would leave a team with a 1\% limit looking for another implementation.
 
-How much of this decision could we have anticipated? For each task we compare predicting the unchanged cost $W$, subtracting the isolated effects from $W$ as in Eq.~\eqref{eq:anchors}, and using four additional builds. In the latter case we measure $Y_i$, the cost of the merged version with just member $i$ removed. For a removal set $S$ we predict $W-\sum_{i\in S}(W-Y_i)$. This model estimates the cost of an edit in the context of the merge. It requires observations the public panel does not ordinarily supply.
-
-In \pr{165760} we withheld all 11 versions removing two or more of the four PRs. Each version still contains the other 20 members of the rollup. For executable output, mean absolute errors over the $11\times5$ predictions were 123.40, 8.50 and 3.19 basis points of the corresponding parent cost. For object output they were 48.60, 6.22 and 3.51. Neither additive model uses a measurement of the replacement. We evaluate them on removals alone.
-
-At all four tolerances both additive models recovered the cheapest removal set for executable output. For object output at 0.2\%, subtracting isolated effects suggested that removing only \code{B} and \code{D} would suffice. The optimized Hello task took 41,943,536 instructions, exceeding the integer limit by 1,774. Using the largest observed parent count would change the answer. The model using single removals chose the correct minima here, but at 0.1\% predicted that removing all four would work when no combination met that requirement. Thus prediction errors can be small and still change the decision.
-
-Even fitting additive weights to all 16 versions cannot eliminate the numerical errors. On Unused, at least one prediction must miss its observed range by 5.73 basis points or more, to the precision shown. Nevertheless, on each task separately an additive score can distinguish the measured passing versions from the failing ones at 0.2\% (Appendix~\ref{app:balances}). Knowing that such a score exists after measurement gives no recipe for finding it in advance.
+Could we have predicted the decision? We withheld the 11 versions that remove at least two PRs. Both additive models recovered the minimum deletion sets at all four tolerances when Hello produced executables. For object output at 0.2\%, one recommendation failed by 1,774 instructions. Accurate decisions can coexist with systematic errors in the predicted costs (Appendices~\ref{app:balances} and~\ref{app:implementations}).

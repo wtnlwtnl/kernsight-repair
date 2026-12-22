@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查到一个改动，什么时候可以停？｜KernSight-Repair 研究复核手册</title>
+<style>
+@page{size:A4;margin:0}
+:root{--teal:#006b60;--night:#112f44;--text:#172f40;--mid:#466173;--warm:#a23e18;--rule:#cddcde;--pale:#edf5f3}
+*{box-sizing:border-box}html{background:#dce6e8}body{margin:0;color:var(--text);font:12pt/1.76 "Liberation Sans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{width:210mm;height:297mm;position:relative;padding:15mm 18mm 22mm;margin:9mm auto;background:white;break-after:page}
+article:last-child{break-after:auto}
+a{color:#005d7f;text-decoration:none;border-bottom:.25mm solid #96bbc5}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;letter-spacing:.03em;font-size:9pt;color:var(--mid)}
+header{border-top:1.1mm solid var(--teal);padding:3.1mm 0 0}header b{letter-spacing:.08em}
+footer{border-top:.28mm solid var(--rule);position:absolute;bottom:11mm;left:18mm;right:18mm;padding-top:2.5mm}
+h1,h2,h3{margin:0;color:var(--night);text-wrap:balance}h1,h2{font-family:"Noto Serif CJK SC","Songti SC",serif;line-height:1.38;letter-spacing:-.035em}
+h1{font-size:27.75pt;margin:8mm 0 4mm}h2{font-size:21pt;margin:6mm 0 3.5mm}h3{font-size:13.25pt;margin:5mm 0 1.5mm}
+section{display:flow-root}p{margin:0 0 3mm}b,strong{color:var(--teal)}.note,small{font-size:10.5pt;color:var(--mid);line-height:1.6}
+.lead{font-size:13.25pt;line-height:1.72;color:var(--mid);margin-bottom:4.25mm}.warn{color:var(--warm)}i{font-style:normal;color:var(--warm);font-weight:700}
+table{font-size:11pt;border-collapse:collapse;width:100%;line-height:1.57;margin:3mm 0 3.2mm}
+td,th{padding:2.4mm 2mm 2.4mm 0;border-bottom:.28mm solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--teal);border-top:.5mm solid var(--teal);font-weight:700}
+td:nth-child(1){font-weight:bold;color:var(--night)}
+tr td:last-child,tr th:last-child{padding-right:0}
+code,pre{font-family:"Liberation Mono",Consolas,monospace;overflow-wrap:anywhere}
+code{font-size:.93em;color:var(--night)}pre{background:var(--night);color:white;white-space:pre-wrap;line-height:1.62;padding:3.2mm 4mm;font-size:10.25pt}
+aside{border-left:1mm solid var(--teal);background:var(--pale);padding:3mm 4.5mm;margin:3.5mm 0;font-size:11.6pt}
+figure{margin:5.5mm 0 3.5mm}figcaption{font-size:9.8pt;margin-top:1.8mm;color:var(--mid)}
+.block{display:flex;height:17mm;margin:2.8mm 0;color:white;text-align:center;line-height:17mm;font-weight:bold;font-size:15pt}
+.c1{background:#1c526e}.c2{background:#00796f}.c3{background:#a94721}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;font-size:11pt;line-height:1.55}
+.stack em{font-style:normal;font-size:11pt;color:var(--night);display:block;margin-bottom:1.35mm;font-weight:700}
+.mini th,.mini td{padding-block:1.7mm}
+.pairing{margin:6mm 0 4mm;display:grid;gap:1.1mm;font-size:10pt}
+.pairing div{display:flex;align-items:center;gap:.65mm}
+.pairing label{width:25mm}.pairing b{width:16mm;font-size:9.4pt;text-align:right;font-variant-numeric:tabular-nums}
+.pairing span{flex:1 1 0;height:4.2mm;font-size:10pt;text-align:center;line-height:4mm;min-width:0}
+.pairing span.next{margin-left:1.25mm}
+@media screen and (max-width:530px){.pairing div{gap:1px}.pairing label{width:59px;font-size:10px}.pairing b{width:42px;font-size:9px}.pairing span{font-size:8px}.pairing span.next{margin-left:2px}}
+@media print{html{background:white}article{margin:0}}
+@media screen and (max-width:840px){body{background:white;font-size:11.3pt}article{width:100%;max-width:210mm;height:auto;margin:0 auto;padding:8vw 6vw}h1{font-size:22pt}h2{font-size:18pt}footer{position:static;margin-top:6mm}table{font-size:9.9pt}td,th{overflow-wrap:anywhere}pre{font-size:8.8pt}.stack{grid-template-columns:1fr}}
+.front .edition{font-size:10.5pt;font-weight:650;color:var(--teal);letter-spacing:.05em;margin-top:6.5mm}
+.front .edition span{color:var(--warm);padding:0 .2em}
+.front h1{margin:2mm 0 3mm;font-size:25.75pt}
+.front .lead{font-size:12.4pt;margin-bottom:1.5mm}
+.contents{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.contents h3{color:var(--night);font-size:12.3pt;padding:0 0 1.3mm;border-bottom:.4mm solid var(--teal);margin-top:3mm}
+.contents a{display:flex;align-items:baseline;line-height:1.43;font-size:10.8pt;color:var(--text);border-bottom:.21mm solid var(--rule);padding:.57mm 0}
+.contents a b{font-size:10pt;display:block;min-width:8.5mm;font-variant-numeric:tabular-nums}
+header a{color:var(--teal);font-weight:600;letter-spacing:.05em}
+.contents a:hover,.contents a:focus{background-color:var(--pale)}
+.front aside{margin-top:4.4mm;font-size:11.3pt}
+@media screen and (max-width:780px){
+ .contents{grid-template-columns:1fr;gap:0}
+ .front h1{font-size:22pt}
+ .contents a{font-size:11.75pt}
+ header,footer{font-size:8.5pt;flex-wrap:wrap}
+ pre{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<article id="study-toc"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>中文研究复核手册</span></header>
+<section><div class="front"><div class="edition">KernSight-Repair <span>／</span> Rust 编译器批量合并研究</div>
+<h1>该查到哪一步，才能决定怎么修？</h1>
+<p class="lead">Rust 一次合并 24 个改动后出现 158 个告警，单个改动最多匹配其中 81 个。沿着这个案例，检查剩下的告警能否重现，以及修复会影响哪些功能。</p>
+<div class="contents"><div><section class="shelf"><h3>一　从一批告警到全部样本</h3><a href="#study-01"><b>02</b><span>从一件事看清论文</span></a><a href="#study-02"><b>03</b><span>证据与分母</span></a><a href="#study-04"><b>04</b><span>变点检测与归因</span></a><a href="#study-10"><b>05</b><span>两个 PR 的直接比较</span></a><a href="#study-08"><b>06</b><span>跨批次复测</span></a><a href="#study-09"><b>07</b><span>把两次测量一一对上</span></a><a href="#study-22"><b>08</b><span>只复测一个嫌疑项，会漏掉什么？</span></a><a href="#study-30"><b>09</b><span>把输入分开，看差距来自哪一边</span></a></section><section class="shelf"><h3>二　从第一条线索到停止条件</h3><a href="#study-13"><b>10</b><span>选谁先测</span></a><a href="#study-03"><b>11</b><span>停止条件与工具</span></a><a href="#study-20"><b>12</b><span>连续几次没有变化，能停吗？</span></a><a href="#study-14"><b>13</b><span>事前决策和事后解释</span></a><a href="#study-12"><b>14</b><span>改了告警清单，还要重新排查吗？</span></a><a href="#study-15"><b>15</b><span>公开页面上的使用边界</span></a></section><section class="shelf"><h3>五　审稿与复现</h3><a href="#study-last1"><b>34</b><span>创新性与审稿风险</span></a><a href="#study-last2"><b>35</b><span>离线复核</span></a></section></div><div><section class="shelf"><h3>三　从匹配到实际修改</h3><a href="#study-16"><b>16</b><span>实际删改的结果</span></a><a href="#study-28"><b>17</b><span>换了编译器，还是换了它读取的库？</span></a><a href="#study-17"><b>18</b><span>追踪已有维护工作</span></a><a href="#study-24"><b>19</b><span>同一版代码，和上游修复直接比</span></a><a href="#study-18"><b>20</b><span>第二次源码干预</span></a><a href="#study-29"><b>21</b><span>同一条告警，换个编译器重测</span></a><a href="#study-23"><b>22</b><span>换一组背景代码，排序会变吗？</span></a><a href="#study-25"><b>23</b><span>第二个案例能否保留文档</span></a><a href="#study-32"><b>24</b><span>补丁的代价去了哪里</span></a></section><section class="shelf"><h3>四　把补丁放回真实工作负载</h3><a href="#study-05"><b>25</b><span>源码干预与修复</span></a><a href="#study-06"><b>26</b><span>第一次写补丁</span></a><a href="#study-07"><b>27</b><span>改写扫描逻辑与回归测试</span></a><a href="#study-19"><b>28</b><span>链接准备与功能检查</span></a><a href="#study-11"><b>29</b><span>从诊断程序回到原始负载</span></a><a href="#study-21"><b>30</b><span>省下指令后，还有多少任务超标？</span></a><a href="#study-31"><b>31</b><span>追查六条仍超标的告警</span></a><a href="#study-26"><b>32</b><span>可复用的名称越多，省得越多吗？</span></a><a href="#study-27"><b>33</b><span>指令减少，等待时间也变短了吗？</span></a></section></div></div>
+<aside><strong>第一次看这项研究</strong>　从<a href="#study-01">真实撤回</a>读起，再看<a href="#study-03">何时能停</a>和<a href="#study-19">修复后的检查</a>。评审可从<a href="#study-last1">三个质疑</a>开始。点击目录可跳页，每页右上角返回目录。</aside>
+<p class="note">PDF 页脚链接指向公开仓库。下载研究包并解压后，可以用 HTML 版离线查表。</p></div></section>
+<footer><span><a href="../manuscript/article.pdf">英文论文正文</a> ｜ <a href="../README.md">研究入口</a> ｜ <a href="../LITERATURE.md">文献对照</a></span><span>01　/　35</span></footer></article>
+<article id="study-01"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>从一件事看清论文　<a href="#study-toc">目录</a></span></header>
+<section><h1>查到一个改动，什么时候可以停？</h1>
+<p class="lead">一次批量合并后，Rust 性能平台发现 158 种编译配置需要更多指令。工程师已经找到了能重现最多告警的改动。继续查，会影响修复决定吗？</p>
+<p>这件事发生在 <a href="https://github.com/rust-lang/rust/pull/165760#issuecomment-6818235086">Rust #165760</a>。维护者把 24 个拉取请求（PR）合在同一个版本里。平台也能从同一个旧版本出发，逐次只加入一个 PR，再测相同的工作负载。我们把两次比较中同一配置都出现指令数上升告警，称为一次“匹配”。</p>
+<figure>
+<b>158 个告警配置，分成三个互不重叠的部分</b>
+<div class="block"><span class="c1" style="flex:81">81</span><span class="c2" style="flex:54">54</span><span class="c3" style="flex:23">23</span></div>
+<div class="stack"><div><em>最佳单项匹配</em>改动涉及 Windows 符号命名。即使提前知道哪项最好，也只能找出这 81 个。</div><div><em>继续检查才找到</em>其余 PR 还能匹配 54 个配置，涉及字段读取、路径位置等其他工作。</div><div><em>检查完仍未匹配</em>23 个配置没有任何单项匹配。噪声、阈值或改动交互都可能造成这种现象。</div></div>
+</figure>
+<h3>一次真实撤回提供了什么证据</h3>
+<p>后来团队撤回了排名第一的改动。在这次操作自己的对照版本上，前 81 个配置中有 <b>76 个</b>出现改善告警，另外 54 个中<b>没有一个</b>出现改善告警。两组结果差别很大。但撤回也让 Windows 上的符号拼写重新出错。</p>
+<p class="note">还有一个更宽的筛法。只看调试和优化编译，要看 108 项，能找到回退时的全部 77 项改善。成员匹配把范围缩至 81 项，但会漏掉 1 项。参见<a href="../repair/transfer/PROFILE.md">分组对照</a>。</p>
+<aside><strong>这篇论文分开回答三个问题。</strong> 哪些配置出现了变化？哪些单独改动能重现这些告警？采取某种修改以后，成本和功能能否同时过关？只有最后一步能检验具体的修复方案。</aside>
+<p><b>为什么这件事值得研究？</b> 如果最佳单项都没能覆盖全部证据，仅提高第一名的命中率，就解决不了何时停止排查的问题。下一页检验这种情况有多普遍。</p>
+<p class="note">阅读顺序建议先看英文稿的摘要和案例，再看第 3 个研究问题中的停止条件，最后看第 5 个研究问题的源码干预。全稿以实证软件工程为主，研究对象是编译器执行的工作量，不能据此推算用户程序快了多少秒。</p></section>
+<footer><span><a href="../manuscript/article.pdf">英文主文</a> ｜ <a href="../trace.html#zh-195">任选一项看全过程</a> ｜ <a href="../results/action_groups.csv">撤回分组</a> ｜ <a href="../results/actions.csv">逐配置对照</a></span><span>02　/　35</span></footer></article>
+<article id="study-02"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>证据与分母　<a href="#study-toc">目录</a></span></header>
+<section><h2>能再找到匹配的情况有多常见？</h2>
+<p class="lead">先把每次合并当作一个样本。若一个 PR 已能匹配所有可匹配的配置，即便另有十个 PR 匹配同一批配置，继续检查也没有新增覆盖。</p>
+<p>主样本覆盖 2026 年 8 月 1 日至 12 月 13 日，含 <strong>351 次批量合并、3,225 个成员 PR</strong>。我们在 x86-64 Linux 上找到 177 次出现编译指令数上升告警的合并。其中 78 次没有可用的成员比较，26 次只有部分结果，73 次对每个告警配置都有全部成员的比较。</p>
+<h3>为什么 39 次多项匹配，只有 31 次能再找到证据</h3>
+<p>73 次中，39 次有多个成员匹配。8 次的匹配被某一个成员完全覆盖。剩下 <b>31 次</b>的所有匹配取并集后，超过了最佳单项。在 73 次合并中等权计算，平均覆盖率从 73.3% 上升到 81.8%，但增益中位数为零。</p>
+<table><thead><tr><th style="width:43%">如何选择告警</th><th style="width:18%">有增益</th><th>怎样理解</th></tr></thead><tbody>
+<tr><td>平台的指令数上升规则</td><td>31 / 73</td><td>依赖每个配置的历史噪声阈值。</td></tr>
+<tr><td>只考虑主要基准</td><td>12 / 49</td><td>调整工作负载，结果会变。</td></tr>
+<tr><td>整批和单项都至少上升 0.5%</td><td>7 / 42</td><td>影响较大的告警更少。</td></tr>
+<tr><td>指令数与 CPU 周期数都告警</td><td>0 / 16</td><td>无法据此断言节省运行时间。</td></tr>
+<tr><td>后续一周，同样的指令数规则</td><td>1 / 6</td><td>另有 19 次合并，跟踪期更短。</td></tr>
+</tbody></table>
+<aside>如果把缺失数据也考虑进来呢？104 次不完整的合并里，有 48 次即使补齐也不可能有新增匹配。其余 56 次两种答案都有可能。所以在全部 177 次中，有增益的比例只能限定在 <b>17.5% 到 49.2%</b>。这两个数刻画缺测带来的不确定性。</aside>
+<h3>用三个配置区分“匹配多”和“漏掉信息”</h3>
+<p>甲命中配置 1 和 2，乙只命中 1。两项改动都命中，但只看甲不会漏掉信息。若乙命中的是配置 3，即使第一步就知道该查甲，也得继续查，才能看到第三个匹配。</p>
+<p class="note">原始告警按基准名称、编译模式、编译场景、目标平台、后端和报告的前端线程数对齐。表中各行使用不同的合格集合，分母随之变化。完整样本更偏向告警多、改善和退化共存的合并。</p></section>
+<footer><span><a href="../PROTOCOL.md">抽样设计</a> ｜ <a href="../estimates/panels.csv">核心估计</a> ｜ <a href="../later/README.md">后续一周</a></span><span>03　/　35</span></footer></article>
+<article id="study-04"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>变点检测与归因　<a href="#study-toc">目录</a></span></header>
+<section><h2>为什么把能推翻结论的结果也放进正文</h2>
+<p class="lead">相邻版本间的上升，放到更长的时间线上可能早已开始，也可能很快消失。排查持续变化还是一次告警，可能改变该检查哪个 PR。</p>
+<h3>同一条时间线，两种判断</h3>
+<p>我们使用二分分割法和 PELT，在不知道合并日期的条件下找均值变化，再与实际合并边界对齐。两种方法在完整面板的 1,270 个上升告警中只同时保留 28 个，对应 7 次合并。其中没有一次出现新增匹配。在合并前取 24 个观测、从合并起取 5 个观测，重新分割后则有 12 / 50 次出现新增匹配。</p>
+<aside>以 <b>#165244</b> 为例，按平台告警排首位的 #164484 匹配 108 个配置中的 77 个。长历史下两个算法都保留的只有两个配置，它们只匹配 #163359。后者在原始 108 个中只匹配 16 个。</aside>
+<h3>共同对照也能制造匹配</h3>
+<p>如果旧版的某次测量偏低，许多新版本都会显得更贵。38 次完整合并里有 74 个只改测试的已测成员。允许每个配置改用同批对照值、保留原始告警后，仍有新增匹配的合并为 <strong>14 至 17 次</strong>。</p>
+<h3>开发者愿意接受怎样的代价</h3>
+<p>#164484 被接受的理由与元数据体积有关。用固定依赖图重建时，单项版本在两种编译模式下的 20 个文件都更小。对开发者提到的四个包，中位缩减分别为 29.0% 和 20.6%。即使速度诊断成立，保留某个改动也可能有充分理由。</p>
+<h3>小范围线索真的指向另一处代码吗？</h3>
+<p>编译 <code>serde_derive</code> 时，九个版本有 2,996 个可对齐的代码项。与父版本相比，#163359 改变了 60,334 对代码项是否在同一个单元里优化。整批合并与它完全一致，其他六个 PR 都与父版本一致。成对计数共享代码项，不能当成独立样本。</p>
+<p>各测三次，默认 16 个单元时，#163359 的指令数中位数比父版本高 <strong>4.163%</strong>。限定为一个单元，差距缩到 <strong>0.041%</strong>。这支持开发者的解释，但改变单元数也会影响其他优化。</p>
+<p class="note">长历史用了未来数据。改变窗口也改变了保留的基准，两个比例的差距不能全部归因于算法。</p></section>
+<footer><span><a href="../SEGMENTATION.md">变点复核</a> ｜ <a href="../context/REFERENCES.md">共同对照</a> ｜ <a href="../metadata/README.md">元数据体积</a> ｜ <a href="../partition/README.md">分组验证</a></span><span>04　/　35</span></footer></article>
+<article id="study-10"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>两个 PR 的直接比较　<a href="#study-toc">目录</a></span></header>
+<section><h2>告警刚好卡在阈值两边，会不会夸大遗漏？</h2>
+<p class="lead">比如初查的 PR 恰好低于告警线，另一个只比它高一点点，就跨过了线。为检验这一点，我们固定平台原来的 1,270 个告警，改问另一项改动的实际计数比初查的改动高多少。</p>
+<p>在首选没匹配的配置上，需要有另一个 PR 匹配，而且它的读数至少比首选高出给定比例。让每个 PR 都当一次首选。下表统计<b>即使选出遗漏最少的一个，也还有遗漏</b>的合并数。每一行的分母固定。</p>
+<table class="mini"><thead><tr><th>需要达到差距的计数</th><th>只看告警</th><th>0.1%</th><th>0.2%</th><th>0.5%</th><th>1%</th></tr></thead>
+<tbody><tr><td>x86 指令</td><td>31 / 73</td><td>28</td><td><b>26</b></td><td>7</td><td>4</td></tr>
+<tr><td>x86 指令和周期</td><td>31 / 73</td><td>18</td><td><b>13</b></td><td>5</td><td>4</td></tr>
+<tr><td>x86 和 Arm 指令</td><td>10 / 41</td><td>10</td><td><b>10</b></td><td>4</td><td>0</td></tr></tbody></table>
+<p class="note">第二行仍按指令告警判匹配，周期数只用来量差距。若要求周期本身也触发告警，结果是 0 / 16。第三行只比较能在两个平台上对齐的告警，要求同一个 PR 都匹配，且首选在两个平台都没匹配。分母缩小到了 41 次合并。</p>
+<p class="note">换成相对父版本上升至少 0.2%，是 69 次中有 26 次出现遗漏。两个 26 只有 23 次重合。</p>
+<h3>用两个配置就可以排除 24 个首选</h3>
+<p>打开交互页第 03 栏，选 #165760、两个平台、0.2%。96 个配置里，不管先查谁，至少漏 20 项。要证明至少漏一项，只需看下面两条。</p>
+<table class="mini"><thead><tr><th style="width:23%">基准</th><th>证据</th><th style="width:14%">排除了谁</th></tr></thead>
+<tbody><tr><td><code>await-call-tree</code></td><td>#165458 在两种架构上都匹配，比其余每个 PR 至少高 2.92%。</td><td>其余 23 个</td></tr>
+<tr><td><code>derive</code></td><td>#165569 匹配，#165458 未匹配。在 x86 上差 0.422%，Arm 上差 0.371%。</td><td>#165458</td></tr></tbody></table>
+<aside>这两个基准都属于平台次要层级。#165569 对文档生成的影响在本地构建时还出现过反向变化。数据足以支持继续排查，单凭它决定回退仍有风险。</aside></section>
+<footer><span><a href="../context/MARGINS.md">比较定义</a> ｜ <a href="../results/margin_examples.csv">逐条原始计数</a> ｜ <a href="../src/margin_audit.py">独立复算程序</a></span><span>05　/　35</span></footer></article>
+<article id="study-08"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>跨批次复测　<a href="#study-toc">目录</a></span></header>
+<section><h2>同一条线索，换机器再编译还成立吗？</h2>
+<p class="lead">31 次有新增匹配的合并，每次都选合并前指令数最少的那条新增匹配来复测。这样做节省算力，样本也会偏向便宜的编译任务。</p>
+
+<p>旧版本 P，整批合并 W，单独加入匹配最多的改动 A，单独加入能解释这条新线索的改动 B。这里的 A、B 每批都不同。要求 <b>B 高于 A，B 高于 P，W 高于 P</b>。第一项绕过了共同参考值。另两项要求这条线索和整批合并各自都出现上升。</p>
+<table class="mini"><thead><tr><th>三个比较都要成立</th><th>严格上升</th><th>至少上升 0.2%</th></tr></thead><tbody>
+<tr><td>平台原记录</td><td>31</td><td>17</td></tr>
+<tr><td>换机复测，中位数</td><td>23</td><td>13</td></tr>
+<tr><td>换机复测，全部配对</td><td>20</td><td>11</td></tr>
+<tr><td>再控制版本差异，中位数</td><td>22</td><td>14</td></tr>
+<tr><td>再控制版本差异，全部配对</td><td>21</td><td><i>10</i></td></tr>
+</tbody></table>
+<p class="note">每个版本在两种设置下各运行三次，共 744 次。全部配对要求左侧最小值对右侧最大值也通过。版本控制沿用平台设置，减少版本字符串对编译器内部标识的影响。</p>
+<h3>一个基准就占了八次</h3>
+<p>在控制版本差异的中位数比较中，<code>include-blob</code> 只有 1 / 8 次同时达到 0.2%。给每个基准相同权重，比例由 45.2% 上升到 56.4%。逐个删去一个基准，按剩下的合并计数，结果在 41.4% 和 56.5% 之间。</p>
+<h3>换成同批未触发告警的成员会怎样？</h3>
+<p>30 次能配到这样的成员 C。按控制版本差异的中位数，要求三项都超过 0 时，B 和 C 分别通过 21 和 6 次。把门槛提高到 0.2%，分别为 13 和 0 次。再要求 B 同时高出 C 至少 0.2%，剩下 <b>12 / 30</b>。</p>
+<aside>同一程序的 124 组三次复测，只要挑最低的一次作参考，全部能凑出两次上升。要求都达到 0.2% 后只剩一组。这个试验无法估计平台的误报率。</aside></section>
+<footer><span><a href="../replication/PLAN.md">选择规则</a> ｜ <a href="../replication/results/summary.csv">全部口径</a> ｜ <a href="../replication/results/workload_sensitivity.csv">逐个省去基准</a> ｜ <a href="../replication/results/paired_summary.csv">成员对照</a> ｜ <a href="../replication/results/placebo_summary.csv">同版波动</a></span><span>06　/　35</span></footer></article>
+<article id="study-09"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>把两次测量一一对上　<a href="#study-toc">目录</a></span></header>
+<section><h2>平台 17 次通过，本地 14 次，重合几次？</h2>
+<p class="lead">按 0.2% 的要求，有 <strong>11 次</strong>两边都通过。6 次只在平台通过，3 次只在本地通过，11 次都没通过。下图每列是同一次合并、同一组 PR 和同一个编译任务。</p>
+<div class="pairing"><div><label>平台</label><span title="#162631 / projection-caching / 通过" style="background:#1d526f"></span><span title="#165760 / issue-58319 / 通过" style="background:#1d526f"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 通过" style="background:#1d526f"></span><span title="#164052 / issue-46449 / 通过" style="background:#1d526f"></span><span title="#164187 / regex-automata-0.4.8 / 通过" style="background:#1d526f"></span><span title="#164757 / issue-58319 / 通过" style="background:#1d526f"></span><span title="#165244 / large-workspace / 通过" style="background:#1d526f"></span><span title="#165436 / tuple-stress / 通过" style="background:#1d526f"></span><span title="#165698 / libc-0.2.172 / 通过" style="background:#1d526f"></span><span title="#166426 / include-blob / 通过" style="background:#1d526f"></span><span title="#164285 / regex-automata-0.4.8 / 通过" style="background:#1d526f"></span><span class="next" title="#162907 / issue-58319 / 通过" style="background:#1d526f"></span><span title="#166868 / unicode-normalization-0.1.24 / 通过" style="background:#1d526f"></span><span title="#164788 / deep-vector / 通过" style="background:#1d526f"></span><span title="#166350 / libc-0.2.172 / 通过" style="background:#1d526f"></span><span title="#166924 / unicode-normalization-0.1.24 / 通过" style="background:#1d526f"></span><span title="#162117 / ctfe-stress-5 / 通过" style="background:#1d526f"></span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#166230 / externs / 未通过" style="background:#dce5e7"></span><span title="#164931 / tt-muncher / 未通过" style="background:#dce5e7"></span><span class="next" title="#163661 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#166368 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>17 / 31</b></div>
+<div><label>本地中位数</label><span title="#162631 / projection-caching / 通过" style="background:#00796f"></span><span title="#165760 / issue-58319 / 通过" style="background:#00796f"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 通过" style="background:#00796f"></span><span title="#164052 / issue-46449 / 通过" style="background:#00796f"></span><span title="#164187 / regex-automata-0.4.8 / 通过" style="background:#00796f"></span><span title="#164757 / issue-58319 / 通过" style="background:#00796f"></span><span title="#165244 / large-workspace / 通过" style="background:#00796f"></span><span title="#165436 / tuple-stress / 通过" style="background:#00796f"></span><span title="#165698 / libc-0.2.172 / 通过" style="background:#00796f"></span><span title="#166426 / include-blob / 通过" style="background:#00796f"></span><span title="#164285 / regex-automata-0.4.8 / 通过" style="background:#00796f"></span><span class="next" title="#162907 / issue-58319 / 未通过" style="background:#dce5e7"></span><span title="#166868 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#164788 / deep-vector / 未通过" style="background:#dce5e7"></span><span title="#166350 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166924 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#162117 / ctfe-stress-5 / 未通过" style="background:#dce5e7"></span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 通过" style="background:#00796f"></span><span title="#166230 / externs / 通过" style="background:#00796f"></span><span title="#164931 / tt-muncher / 通过" style="background:#00796f"></span><span class="next" title="#163661 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#166368 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>14 / 31</b></div>
+<div><label>本地全配对</label><span title="#162631 / projection-caching / 通过" style="background:#00796f"></span><span title="#165760 / issue-58319 / 通过" style="background:#00796f"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 通过" style="background:#00796f"></span><span title="#164052 / issue-46449 / 通过" style="background:#00796f"></span><span title="#164187 / regex-automata-0.4.8 / 通过" style="background:#00796f"></span><span title="#164757 / issue-58319 / 通过" style="background:#00796f"></span><span title="#165244 / large-workspace / 通过" style="background:#00796f"></span><span title="#165436 / tuple-stress / 通过" style="background:#00796f"></span><span title="#165698 / libc-0.2.172 / 通过" style="background:#00796f"></span><span title="#166426 / include-blob / 通过" style="background:#00796f"></span><span title="#164285 / regex-automata-0.4.8 / 未通过" style="background:#dce5e7"></span><span class="next" title="#162907 / issue-58319 / 未通过" style="background:#dce5e7"></span><span title="#166868 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#164788 / deep-vector / 未通过" style="background:#dce5e7"></span><span title="#166350 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166924 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#162117 / ctfe-stress-5 / 未通过" style="background:#dce5e7"></span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#166230 / externs / 未通过" style="background:#dce5e7"></span><span title="#164931 / tt-muncher / 未通过" style="background:#dce5e7"></span><span class="next" title="#163661 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#166368 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>10 / 31</b></div>
+<div><label>B 高于 C</label><span title="#162631 / projection-caching / 通过" style="background:#705788"></span><span title="#165760 / issue-58319 / 通过" style="background:#705788"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 通过" style="background:#705788"></span><span title="#164052 / issue-46449 / 通过" style="background:#705788"></span><span title="#164187 / regex-automata-0.4.8 / 通过" style="background:#705788"></span><span title="#164757 / issue-58319 / 通过" style="background:#705788"></span><span title="#165244 / large-workspace / 通过" style="background:#705788"></span><span title="#165436 / tuple-stress / 通过" style="background:#705788"></span><span title="#165698 / libc-0.2.172 / 通过" style="background:#705788"></span><span title="#166426 / include-blob / 通过" style="background:#705788"></span><span title="#164285 / regex-automata-0.4.8 / 缺数据" style="background:white">×</span><span class="next" title="#162907 / issue-58319 / 未通过" style="background:#dce5e7"></span><span title="#166868 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#164788 / deep-vector / 未通过" style="background:#dce5e7"></span><span title="#166350 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166924 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#162117 / ctfe-stress-5 / 未通过" style="background:#dce5e7"></span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 通过" style="background:#705788"></span><span title="#166230 / externs / 未通过" style="background:#dce5e7"></span><span title="#164931 / tt-muncher / 未通过" style="background:#dce5e7"></span><span class="next" title="#163661 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#166368 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>11 / 30</b></div>
+<div><label>Arm 指令</label><span title="#162631 / projection-caching / 通过" style="background:#c87b21"></span><span title="#165760 / issue-58319 / 通过" style="background:#c87b21"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 通过" style="background:#c87b21"></span><span title="#164052 / issue-46449 / 通过" style="background:#c87b21"></span><span title="#164187 / regex-automata-0.4.8 / 通过" style="background:#c87b21"></span><span title="#164757 / issue-58319 / 通过" style="background:#c87b21"></span><span title="#165244 / large-workspace / 通过" style="background:#c87b21"></span><span title="#165436 / tuple-stress / 未通过" style="background:#dce5e7"></span><span title="#165698 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166426 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164285 / regex-automata-0.4.8 / 未通过" style="background:#dce5e7"></span><span class="next" title="#162907 / issue-58319 / 通过" style="background:#c87b21"></span><span title="#166868 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#164788 / deep-vector / 未通过" style="background:#dce5e7"></span><span title="#166350 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166924 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#162117 / ctfe-stress-5 / 缺数据" style="background:white">×</span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 通过" style="background:#c87b21"></span><span title="#166230 / externs / 未通过" style="background:#dce5e7"></span><span title="#164931 / tt-muncher / 未通过" style="background:#dce5e7"></span><span class="next" title="#163661 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#166368 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>9 / 30</b></div>
+<div><label>x86 周期</label><span title="#162631 / projection-caching / 通过" style="background:#9a3e23"></span><span title="#165760 / issue-58319 / 通过" style="background:#9a3e23"></span><span title="#163244 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164052 / issue-46449 / 未通过" style="background:#dce5e7"></span><span title="#164187 / regex-automata-0.4.8 / 未通过" style="background:#dce5e7"></span><span title="#164757 / issue-58319 / 未通过" style="background:#dce5e7"></span><span title="#165244 / large-workspace / 未通过" style="background:#dce5e7"></span><span title="#165436 / tuple-stress / 未通过" style="background:#dce5e7"></span><span title="#165698 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166426 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164285 / regex-automata-0.4.8 / 未通过" style="background:#dce5e7"></span><span class="next" title="#162907 / issue-58319 / 未通过" style="background:#dce5e7"></span><span title="#166868 / unicode-normalization-0.1.24 / 通过" style="background:#9a3e23"></span><span title="#164788 / deep-vector / 未通过" style="background:#dce5e7"></span><span title="#166350 / libc-0.2.172 / 未通过" style="background:#dce5e7"></span><span title="#166924 / unicode-normalization-0.1.24 / 未通过" style="background:#dce5e7"></span><span title="#162117 / ctfe-stress-5 / 未通过" style="background:#dce5e7"></span><span class="next" title="#164894 / unicode-normalization-0.1.24 / 通过" style="background:#9a3e23"></span><span title="#166230 / externs / 通过" style="background:#9a3e23"></span><span title="#164931 / tt-muncher / 未通过" style="background:#dce5e7"></span><span class="next" title="#163661 / include-blob / 通过" style="background:#9a3e23"></span><span title="#166368 / libc-0.2.172 / 通过" style="background:#9a3e23"></span><span title="#162183 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#162859 / tt-muncher / 未通过" style="background:#dce5e7"></span><span title="#163111 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#164355 / bitmaps-3.2.1-new-solver / 未通过" style="background:#dce5e7"></span><span title="#164479 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165107 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#165151 / html5ever-0.31.0 / 未通过" style="background:#dce5e7"></span><span title="#165464 / include-blob / 未通过" style="background:#dce5e7"></span><span title="#167019 / include-blob / 未通过" style="background:#dce5e7"></span><b>7 / 31</b></div></div>
+<p class="note">彩色代表通过，灰色代表未通过，× 代表缺数据。前两行的共同通过项排在最左侧。B 高于 C 这一行只检查 B 对未告警成员 C 的差距，要求所有配对达标。其余各行都检查 B 对 A、B 对 P 和 W 对 P。新测量均控制版本差异。</p>
+<h3>十次最稳定的结果，换一个指标还成立吗？</h3>
+<p>把本地的中位数改为每一次配对都必须通过，原来共同通过的 11 次里剩 <b>10 次</b>，来自九个基准。这 10 次都找到了同批的 C，B 每次都比它高至少 0.2%。</p>
+<table class="mini"><thead><tr><th>保持这十次的选择</th><th>通过数</th><th>计数口径</th></tr></thead><tbody>
+<tr><td>Arm 平台指令数</td><td>7 / 10</td><td>仍按三个差距各自至少 0.2% 判定。</td></tr>
+<tr><td>x86-64 的 CPU 周期</td><td>2 / 10</td><td>同样的三个差距，仅 #162631 和 #165760 达标。</td></tr>
+<tr><td>周期数也按服务规则告警</td><td><i>0 / 10</i></td><td>要求 W、B 有上升告警，A 没有。平台含噪声阈值。</td></tr>
+</tbody></table>
+<p class="note">各行分母均为同一组 10 次。指令数、处理器周期和实际等候时间各有不同含义。</p>
+<p><strong>只改测试文件也能复现。</strong> 在<a href="../replication/tests_only/README.md">另一组对照</a>中，12 个已有匹配的改动仅涉及测试。各选成本最低的匹配，仍有 <b>3 个</b>的合并版和单项版每次都比父版高至少 0.2%。四组<a href="../replication/tests_only/CROSS.md">交换配套库</a>的试验全被版本检查拒绝，没能分清哪个组件造成了差异。</p>
+<aside><strong>回到 #165760。</strong> 这次选中的是 <code>issue-58319</code>。B 为 #164217，平台和本地的对比都很稳定。后面会看到，针对 B 写了补丁，仍没能让这个基准恢复到要求的范围。</aside></section>
+<footer><span><a href="../replication/ALIGNMENT.md">对齐方式</a> ｜ <a href="../replication/results/aligned.csv">各项差距</a> ｜ <a href="../replication/results/intersections.csv">逐组交集</a> ｜ <a href="../cycles/README.md">周期数</a></span><span>07　/　35</span></footer></article>
+<article id="study-22"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>只复测一个嫌疑项，会漏掉什么？　<a href="#study-toc">目录</a></span></header>
+<section><h2>第一次复测失败后，继续测同批的其他改动</h2>
+<p class="lead">在 #163111 里，一项改动同时重现了两次编译文档的告警。第三条告警来自检查 <code>include-blob</code>。单看这条告警，原始档案里有两项改动能让编译开销上升。</p>
+<h3>两条线索，最初只选了一条</h3>
+<p>各次测量都与同一个起点比较。表中百分比表示执行指令数增加了多少。第一次复测为控制成本只选了其中一项。第二次把全部成员都测了。</p>
+<table class="mini">
+<thead><tr><th>版本</th><th>原始档案</th><th>第一次复测</th><th>全员复测</th></tr></thead>
+<tbody><tr><td>整批合入</td><td>0.583%</td><td>0.446%</td><td>0.446%</td></tr>
+<tr><td>单独加 #163083</td><td>0.143%</td><td>0.003%</td><td>0.005%</td></tr>
+<tr><td>单独加 #163108</td><td>0.441%</td><td>没测</td><td><b>0.442%</b></td></tr></tbody></table>
+<aside>如果要求至少上升 0.2%，第一次选的改动连原始数据都达不到。另一项却在两次可比较的测量里都达到了要求。只复测第一个，容易把“这个没重现”误解为“其余线索都没用”。</aside>
+<h3>另外八批的结果同样值得看</h3>
+<p>按成本选出的 9 批共有 27 条告警，15 条在本地复测时达到 0.2%。按中位数算，只有 #163111 多解释了一条。原本没有成员记录的 6 批中，只有 2 批保留了至少两条告警，两批都没有额外命中。把门槛降到 0.1% 才出现一批。这批小样本不足以推断所有缺失数据。</p>
+<h3>为什么 0.143% 也会是平台告警？</h3>
+<p>平台给每个配置估计波动大小，超过相应的噪声门槛并满足规则就可能报告。复测时我们另设固定的 0.2% 要求。第一项在平台上曾经告警，按固定门槛看却从一开始就没过线。</p>
+<p class="note">再看整批和 #163108。复测结果分别是 0.446% 和 0.442%。两个数字这么近，是否意味着几乎所有开销都来自同一段代码？下一页把程序读入的两个文件分开再试。</p></section>
+<footer><span><a href="../replication/results/small_overlap.csv">两次复测逐项对照</a> ｜ <a href="../replication/results/small_panels.csv">全部九批</a> ｜ <a href="../replication/small/PLAN.md">成本与入选条件</a></span><span>08　/　35</span></footer></article>
+<article id="study-30"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>把输入分开，看差距来自哪一边　<a href="#study-toc">目录</a></span></header>
+<section><h2>几乎一样的 393 万条指令，来自三个循环</h2>
+<p class="lead">上页的 #163108 让编译器多执行了 3,932,683 条指令。30 MiB 除以 8，只比这个数少 523。恰好测试程序嵌入了两个各 30 MiB 的文件，一个是二进制，一个是文本。</p>
+<h3>把两个文件分开改变</h3>
+<p>先在 #163111 的五个编译器版本上，把每个文件的大小设成 0、15 或 30 MiB，交叉组合。再拿另一批合并 #166613 的官方构建来比。每种设置都测三次。</p>
+<table class="mini"><thead><tr><th>新增指令，单位百万</th><th>只放二进制</th><th>只放文本</th><th>两个都放</th></tr></thead>
+<tbody><tr><td>单项 #163108</td><td><b>3.94</b></td><td>0.01</td><td>3.93</td></tr>
+<tr><td>整批 #163111</td><td>1.96</td><td>1.96</td><td>3.93</td></tr>
+<tr><td>整批 #166613</td><td>0.00</td><td><b>3.93</b></td><td>3.93</td></tr></tbody></table>
+<p class="note">表中每个保留的文件为 30 MiB。用中位数与各自的父版本比较，再扣掉两个文件都为空时的差值。0.00 是四舍五入的结果。</p>
+<h3>为什么最后一列一样？</h3>
+<p>按机器指令逐条数执行次数。第一行，处理二进制数据的循环每轮多两条指令。第二行，给内部表格扩容的循环每轮多一条，两个文件都会触发。第三行，处理文本的循环每轮多两条。</p>
+<p><b>手算一遍。</b> 30 MiB 可以分成 1,966,080 块，每块 16 字节。只处理一份文件，每块多两条，与处理两份文件、每块多一条，都预测多出 3,932,160 条指令。</p>
+<p>把相关文件从 15 加到 30 MiB，循环都恰好多跑 983,040 轮。第三行若从空文本开始算，实测比预测少一轮。换成自己从源码构建的版本，第三行最后一格仅余 319 条指令。</p>
+<p class="note">这个算法只解释了部分差异。只有 15 MiB 文本时，第一行按二进制长度预测的数值偏了约 38 万条指令，其中大部分无法定位到具体函数。</p>
+<aside><strong>找到能重现告警的改动，仍要查明开销来自哪里。</strong> 三次测量几乎一样，靠总数很难判断该改哪一段代码。</aside></section>
+<footer><span><a href="../replication/results/blob_deltas.csv">第一次变更输入</a> ｜ <a href="../replication/results/merge_blob_deltas.csv">换一批复查</a> ｜ <a href="../replication/results/position_summary.csv">逐条计数</a> ｜ <a href="../replication/blob/LOOP.md">失败的预测</a></span><span>09　/　35</span></footer></article>
+<article id="study-13"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>选谁先测　<a href="#study-toc">目录</a></span></header>
+<section><h2>把评审时的告警放在第一位，有用吗？</h2>
+<p class="lead">着手排查前，常有两条线索。一条来自修改的文件，另一条来自合并前做过的基准测试。只允许先看一个改动时，该选哪一个？</p>
+<h3>在已有的报告上回放</h3>
+<p>按文件路径排序，先看修改编译器源码的 PR，同类里先看改动大的。按评审记录排序，则优先看同一版 PR 在评审期间已经触发过较多相同告警的。有并列再按路径排。</p>
+<p>在 73 个有完整比较的批次中，两种选择平均能覆盖本批告警的 <b>25.51%</b> 和 <b>37.22%</b>。纳入全部 177 批并考虑缺测，后者平均多覆盖 4.09 至 6.91 个百分点。两者只在 20 批选了不同的成员，其中 3 批的差值还无法确定。</p>
+<h3>把最有疑问的三个批次和下一周的两个批次重新测一遍</h3>
+<p>每个配置都实测父版本、合并版和两个首选成员。要求合并和成员各自相对父版本的指令数中位数都至少上升 0.2%。每个版本测三遍，共 204 次。</p>
+<table class="mini"><thead><tr><th>批次</th><th>原告警数</th><th>合并仍上升</th><th>路径匹配</th><th>评审匹配</th></tr></thead><tbody>
+<tr><td>#161208</td><td>4</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>#164609</td><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>#167414</td><td>8</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>#167563　下一周</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>#167769　下一周</td><td>3</td><td>2</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<aside><strong>唯一的区别在 #164609。</strong> 编译 <code>image</code> 时，整批上升 0.424%，评审首选 #164568 上升 0.416%，路径首选 #164581 下降 0.055%。这个例子支持沿用已有的评审信息。下一周仍缺乏独立支持。</aside>
+<p class="note">新测量和平台记录分别保留。完整样本上，更简单的做法只看讨论中最近的退化或混合结果标题，平均覆盖也能达到 38.93%。现有结果难以证明值得为这种排序追加测试。</p></section>
+<footer><span><a href="../confirmation/README.md">复测依据</a> ｜ <a href="../confirmation/results/events.csv">五个批次</a> ｜ <a href="../tries/CHRONOLOGY.md">评审时间顺序</a></span><span>10　/　35</span></footer></article>
+<article id="study-03"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>停止条件与工具　<a href="#study-toc">目录</a></span></header>
+<section><h2>判断有没有遗漏，比查清遗漏更省事</h2>
+<p class="lead">机器人常会先给出每个 PR 在两类基准上各有多少告警。只要这些数字没有少报，同一份摘要就能对还没打开的明细施加约束。</p>
+<p>以 #165760 为例，读完两个成员后，已知覆盖了 112 个配置，最佳单项覆盖 81 个。结合剩余摘要，即使按最不利的方式补齐，所有单项的并集也比最佳单项至少多出 <b>31</b> 个，至多多出 58 个。此时已经能回答“有没有”，还不能回答“是哪几个”。全部打开后，真实差值为 54。</p>
+<table><thead><tr><th style="width:49%">73 次完整合并中的查询目标</th><th style="width:24%">实际打开</th><th>事后最少</th></tr></thead><tbody>
+<tr><td>是否有新增匹配</td><td>85</td><td>84</td></tr>
+<tr><td>新增的准确数量</td><td>150</td><td>148</td></tr>
+<tr><td>所有匹配的具体配置</td><td>180</td><td>175</td></tr>
+</tbody></table>
+<p>先检查 831 个摘要位置，其中 830 处有可读计数。在相同条件下，判断有无新增时随机选取平均要读 134.43 条。只有 27 批会因顺序改变工作量。事后最少指知道全部结果后，足以让另一位读者验证答案的最少明细数。表中的成本只计算打开的明细，不能换算成节省的编译次数或人时。</p>
+<h3>假如摘要可能过期</h3>
+<p>允许一处少报一个匹配时，判断有无新增的阅读量就上升到 <i>230 条</i>。如果只看合并讨论串，缺少 24 份摘要，也没有改动路径辅助排序，按原有可信假设需读 98 条。换成有多个告警、但缺少成员结果的 64 次合并，工具只能判定其中 <b>4 次</b>。看不到结果，不能据此宣布没有遗漏。</p>
+<h3>自己试一次</h3>
+<pre>python -I -S triage.py triage-example.json --witnesses
+python -I -S triage.py triage-example.json --trust one-count</pre>
+<p class="note">在压缩包根目录或仓库的 <code>rollups/</code> 中执行。第一条命令展示达到上下界的假想补全，第二条放宽摘要假设。也可以下载交互网页，断网后用浏览器打开，逐个翻看成员明细。</p></section>
+<footer><span><a href="../TRIAGE.md">工具说明</a> ｜ <a href="../attention.html">交互回放文件</a> ｜ <a href="../context/DEPLOYMENT.md">缺测检验</a></span><span>11　/　35</span></footer></article>
+<article id="study-20"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>连续几次没有变化，能停吗？　<a href="#study-toc">目录</a></span></header>
+<section><h2>看了两条都没变化，第三条还值得看吗？</h2>
+<p class="lead">如果一直没找到新的匹配，可以按经验停下来。我们把这种办法和依据摘要上界判断的办法放在相同的查看顺序下比较。</p>
+<h3>只剩最后一条时，答案变了</h3>
+<p>在 <a href="https://github.com/rust-lang/rust/pull/166924">#166924</a> 中，有 7 个告警。第一项 <b>#164840</b> 已经匹配了 6 个。接着看 #166735、#166666，匹配范围没有增加。要是认为这时已经查完，就会漏掉只有 #164898 匹配的第七个配置。</p>
+<p>我们去掉内容相同的匹配集合，再去掉被别的集合完全包含的，只数剩下几个。从首次命中开始，分别试验连续 1、2、3、5 条这个数都没变就停。假如始终没等到，就把有可能匹配的成员全部看完。</p>
+<table class="mini">
+<tr><th>主样本 73 批</th><th>读了几条</th><th>漏判了几批</th><th>仍可能判错的批数</th></tr>
+<tr><td>连续 1 条不变</td><td>143</td><td>3</td><td>5</td></tr>
+<tr><td>连续 2 条不变</td><td>170</td><td>1</td><td>3</td></tr>
+<tr><td>连续 3 条不变</td><td>187</td><td>0</td><td>2</td></tr>
+<tr><td>连续 5 条不变</td><td>208</td><td>0</td><td>0</td></tr>
+<tr><td><b>上下界足以判断时停</b></td><td><b>88</b></td><td>0</td><td>0</td></tr>
+</table>
+<p class="note">各组先按摘要总数从高到低排序，只跳过一开始就确定无法匹配的成员。允许在排查中继续跳过无关成员，最后一行降为主文的 85 条。最后一列把所有和已知信息相容的情况都考虑在内。</p>
+<aside><strong>答对“有没有”仍可能漏掉细节。</strong> 等足五次，所有批次的判断都正确。在 #165151，仍有 3 个具体配置没有找到。后一周的 6 批在四种等待长度下都答对了，候选也少。</aside>
+<h3>这个对照的起点</h3>
+<p class="note">Zhang 和 Pastore 的 <a href="https://doi.org/10.1109/TSE.2026.3764386">TSE 论文摘要</a>讨论变异测试中何时停止增加测试。我们借用了集合数连续稳定这一思路。Rust 这里多读的是改动，衡量的是漏掉的匹配。本实验只比较自己的检查规则，无法评价原文方法在变异测试中的表现。</p></section>
+<footer><span><a href="../context/PLATEAU.md">实验方案</a> ｜ <a href="../results/plateau_summary.csv">汇总结果</a> ｜ <a href="../results/plateau_panels.csv">逐次停止的位置</a></span><span>12　/　35</span></footer></article>
+<article id="study-14"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>事前决策和事后解释　<a href="#study-toc">目录</a></span></header>
+<section><h2>预留多少次查看机会，才有把握查完？</h2>
+<p class="lead">同一次调查，事后选出能证明答案的最少明细、按既定顺序实际读到的明细、事先为最坏情况准备的明细，往往是三个不同的数字。</p>
+<table class="mini"><thead><tr><th>73 个批次合计</th><th>事后最少</th><th>实际读取</th><th>事前保证</th><th>读首条后重估</th></tr></thead><tbody>
+<tr><td>有没有遗漏</td><td>84</td><td>85</td><td><b>201</b></td><td>156</td></tr>
+<tr><td>遗漏多少项</td><td>148</td><td>150</td><td><b>201</b></td><td>157</td></tr>
+<tr><td>哪些配置有匹配</td><td>175</td><td>180</td><td><b>234</b></td><td>187</td></tr>
+</tbody></table>
+<p class="note">表中单位均为一条成员比较明细。计数有效，查询都能得到完整回复。最后一列包含已经读过的首条。三项各自计算，不能相加。</p>
+<h3>为什么读首条后预算会变小？</h3>
+<p>第一个问题只看摘要就能判断 29 批。剩下 44 批各读一条，选摘要上报总数最大的成员。这时即使往后读到最不利的内容，也只需要再留 112 条。已经读了 44 条，总共是 156 条。实际数据还允许更早停在 85 条。</p>
+<aside><strong>以 #165760 为例。</strong> 只看摘要，有 5 个成员可能增加匹配。打开排在前面的两条后，“有没有遗漏”已有答案。但要知道遗漏了几项，另外 3 条仍有可能缺一不可。</aside>
+<h3>用自己的输入复核</h3>
+<p>打开 <code>attention.html</code>，选择想回答的问题，点开「最坏情况下还需预留」查看此时必须考虑的成员。也可把已读信息导出成 JSON，交给下面的命令。示例文件已经含两条答复。</p>
+<pre>python -I -S reserve.py triage-example.json</pre>
+<p>程序分别输出三组成员，数量依次为 <b>0、3、3</b>。若整批最多少报一项，这三项预算变为 <b>0、22、22</b>。若任意一行都可能彻底失效，就变为 <b>22、22、22</b>。全样本 73 个原结论中，前一种条件下 50 个仍然确定，后一种仅剩 20 个。</p>
+<p class="note">我们让独立程序枚举最多三个成员、三个配置下所有合法的回复，从最后一步倒推最优预算。三种条件共 279,711 个状态，结果均与公式相同。</p></section>
+<footer><span><a href="../context/BUDGET.md">公式和证明</a> ｜ <a href="../results/reserve_steps.csv">665 个排查状态</a> ｜ <a href="../reserve.py">预算工具</a> ｜ <a href="../TRIAGE.md">输入说明</a></span><span>13　/　35</span></footer></article>
+<article id="study-12"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>改了告警清单，还要重新排查吗？　<a href="#study-toc">目录</a></span></header>
+<section><h2>可以沿用证据，结论必须重算</h2>
+<p class="lead">如果等一段时间再判断变点，有的告警会消失，有的会得到新的支持。之前查过的明细，能否让调查者省下一轮核查？</p>
+<p>在 73 个批次里，让 BinSeg 和 PELT 分别判断合并处有没有向上的变点，保留两者都支持的原告警。每次拟合取合并前的 24 个位置，再从合并处起取 5 个或 20 个位置。前一种得到 623 项，后一种得到 495 项。总数变少了，具体到一次合并，数量也可能增加。</p>
+<h3>一个翻转的答案　#164285</h3>
+<table class="mini"><thead><tr><th>已读明细或筛选</th><th>225</th><th>397</th><th>431</th><th>432</th><th>668</th><th>669</th></tr></thead><tbody>
+<tr><td>PR #162727 匹配</td><td>·</td><td><i>是</i></td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
+<tr><td>PR #164059 匹配</td><td><b>是</b></td><td>·</td><td><b>是</b></td><td><b>是</b></td><td><b>是</b></td><td><b>是</b></td></tr>
+<tr><td>5 个位置后保留</td><td>保留</td><td>·</td><td>·</td><td>保留</td><td>·</td><td>保留</td></tr>
+<tr><td>20 个位置后保留</td><td>保留</td><td><i>保留</i></td><td>保留</td><td>保留</td><td>保留</td><td>保留</td></tr>
+</tbody></table>
+<p>第一轮 #164059 就能覆盖全部 3 项。第二轮有了编号 397，测试的是 <code>regex-automata</code> 的文档生成，#164059 无法覆盖。#162727 正好匹配它。没打开的第三个成员最多匹配 1 项，无法单独覆盖 6 项。只看原来的两份明细就能算出新增匹配从 0 变成了 <i>1</i>。</p>
+<aside><b>全部 73 批。</b>　两次独立排查分别要看 47 条、43 条。第一轮保留完整的已读记录，第二轮全部答案都能重新算出，总共只看了 47 条。只有上面这一个批次的“有或无”发生变化。</aside>
+<h3>如果下次任意选一组告警</h3>
+<p>开始只需 85 条就能判断每个原始清单有没有遗漏。再读 65 条查清有遗漏的批次能匹配哪些告警，最后读 4 条排除潜在反例，共 <b>154 条</b>，就能对任意子集给出准确数量。简单的包含关系检查也用了 154 条，已达到这些数据的事后最少值。</p>
+<p class="note">切换清单只改选择范围，不能更换构建、阈值或成员测量。演示的通用读取顺序和只求解两个窗口的顺序可以不同。</p></section>
+<footer><span><a href="../targets.html">离线演示</a> ｜ <a href="../context/REUSE.md">原理与核查</a> ｜ <a href="../results/horizon_reuse.csv">两个观察窗口</a> ｜ <a href="../results/reuse_summary.csv">通用解</a></span><span>14　/　35</span></footer></article>
+<article id="study-15"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>公开页面上的使用边界　<a href="#study-toc">目录</a></span></header>
+<section><h2>打开一个真实合并页面，能查到哪一步？</h2>
+<p class="lead">只给工具一个合并编号。让它读整个合并的对照结果、成员名单和讨论页中的摘要，按需打开成员明细。缺少必需的结果时，保留“无法判断”。</p>
+<h3>01　缺摘要和缺测量是两件事</h3>
+<p>73 个完整批次中，若还能去每个 PR 的讨论页补摘要，按路径打破并列，判断有没有遗漏共读 85 条。只看合并讨论页时，831 行中有 24 行缺计数。未知计数放宽到允许匹配该类全部配置，同时按名单打破并列，结果是 <b>98 条</b>。相应的成员回复正文从完整读取的 79.96 MB 降至 11.69 MB，未算公共请求和网络压缩。</p>
+<table class="mini"><thead><tr><th>另 104 个不完整批次</th><th>批数</th><th>能否判断</th></tr></thead><tbody>
+<tr><td>没有可用的成员构建表</td><td>6</td><td>工具无法开始</td></tr>
+<tr><td>需要打开的明细不可用</td><td>54</td><td>停在未知</td></tr>
+<tr><td>已知不会有额外匹配</td><td>44</td><td>其中 40 批本就只有一项告警</td></tr>
+</tbody></table>
+<p>若只看有至少两项告警的不完整批次，能给结论的只有 <b>4 / 64</b>。两类样本合计，能判断 117 / 177 批。即便利用存档中每一格已知测量，也只能再判定 4 批。</p>
+<h3>02　新增合并，先做决定再查其余明细</h3>
+<p>12 月 21 日（UTC）共找到 3 批，其中 2 批没有上升告警。#167975 有 14 个成员。第一条 #163985 已匹配两项告警，后来另查 13 条，有 7 条不可用。无论怎样补全，都没有第三项可匹配。按名单顺序也会先查到这条。</p>
+<h3>03　先定时间范围，再等新合并出现</h3>
+<p>22 日 UTC 00:30 至 11:00，两种标题查法都找到 2 批。只有 <a href="https://github.com/rust-lang/rust/pull/168024">#168024</a> 有上升告警。它的三项改动，汇总数分别为 <b>0、3、0</b>。假设汇总没有少报，最多只有一个成员能匹配，继续查不会带来额外覆盖。</p>
+<p>这个判断只读了四份公共记录，没有打开成员明细。此时具体匹配几条还可能是 0 到 3。判断完成后再查三份明细，发现 #167914 匹配全部三条，其余没有匹配。<a href="../context/reader_live/forward.json">查看决定和复核顺序</a>。</p></section>
+<footer><span><a href="../context/DEPLOYMENT.md">不完整样本</a> ｜ <a href="../context/reader_live/day.json">21 日记录</a> ｜ <a href="../context/FORWARD.md">前瞻观察</a> ｜ <a href="../src/rust_reader.py">读取程序</a></span><span>15　/　35</span></footer></article>
+<article id="study-16"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>实际删改的结果　<a href="#study-toc">目录</a></span></header>
+<section><h2>删掉匹配的改动，开销真的会降吗？</h2>
+<p class="lead">把 #165760 里的其他 23 个 PR 都留着，每次只删一个。这样才能直接观察某个改动在合并版本中的作用。</p>
+<h3>先把第一嫌疑项漏掉的 8 个配置拿出来</h3>
+<p>这 8 个配置各有一个其他 PR 单独匹配。以完整合并 W 为分母，分别删匹配项和第一嫌疑项 A，数一数能省下至少 0.2% 指令的配置。</p>
+<table class="mini">
+<thead><tr><th>基准程序</th><th>匹配项</th><th>删匹配项</th><th>删 A</th></tr></thead>
+<tbody><tr><td><code>issue-58319</code></td><td>B · 字段读取</td><td>2 / 2</td><td>0 / 2</td></tr>
+<tr><td><code>unused-warnings</code></td><td>B · 字段读取</td><td>3 / 3</td><td>0 / 3</td></tr>
+<tr><td><code>issue-88862</code></td><td>C · 移动限制</td><td>0 / 1</td><td>0 / 1</td></tr>
+<tr><td><code>html5ever</code></td><td>D · 路径位置</td><td>2 / 2</td><td>0 / 2</td></tr>
+<tr><td><b>合计</b></td><td>4 个程序</td><td><b>7 / 8</b></td><td><b>0 / 8</b></td></tr></tbody>
+</table>
+<p>6 个配置上，删匹配项比其他任一单删方案都多省了至少 0.2% 的 W。换成所有重复配对也成立。若要求至少省 0.5%，8 个中只剩 2 个达到要求。</p>
+<h3>再看 31 个配置的所有单删结果</h3>
+<p>4 个候选各删一遍，得到 124 组比较。33 组有平台匹配，32 组过了降幅线。另 91 组没有匹配，仍然有 3 组过线。一个例子能说明两种偏差。</p>
+<aside>在 <code>issue-88862</code> 的文档任务上，删匹配项 C 只省了 0.151%。同一程序换成优化编译，平台上找不到匹配项，删 A 却省了 0.576%。</aside>
+<p class="note">这 31 个配置来自 1 个合并。选择时已经知道哪些 PR 有匹配。多个配置共享同一编译器、父版本和程序，不能把 32 / 33 当成跨项目的准确率。删掉 B 或 D 还会损失相应行为。</p></section>
+<footer><span><a href="../repair/removals/PLAN.md">事先确定的比较</a> ｜ <a href="../repair/removals/results/singletons.csv">按配置看单删</a> ｜ <a href="../repair/removals/results/effects.csv">全部配对</a></span><span>16　/　35</span></footer></article>
+<article id="study-28"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>换了编译器，还是换了它读取的库？　<a href="#study-toc">目录</a></span></header>
+<section><h2>把一次重建拆成两个可以测的动作</h2>
+<p class="lead">撤掉 B 以后，编译器变了，它编出来的 53 个目标库文件也都变了。要判断省在哪里，先只换编译工具，保留原来的库。再只换库。</p>
+<h3>先确认混用能否正常工作</h3>
+<p>我们对 B 和 C 各尝试两个方向的互换。只有一套通过了编译和生成文档两项检查，也就是撤掉 B 的工具搭配原来的库。其余三套至少有一项检查失败。</p>
+<table class="mini"><thead><tr><th>工具来自</th><th>库来自</th><th>编译</th><th>生成文档</th></tr></thead>
+<tbody><tr><td>原合并</td><td>撤掉 B</td><td>通过</td><td>异常退出</td></tr>
+<tr><td>撤掉 B</td><td>原合并</td><td><b>通过</b></td><td><b>通过</b></td></tr>
+<tr><td>撤掉 C</td><td>原合并</td><td>异常退出</td><td>异常退出</td></tr>
+<tr><td>原合并</td><td>撤掉 C</td><td>报错</td><td>报错</td></tr></tbody></table>
+<p class="note">第一行很容易误判。只试编译，似乎可以直接交换库。再试生成文档就会失败。这里说的是混装才出现的问题。</p>
+<h3>在唯一可用的方向上分开算</h3>
+<table class="mini"><thead><tr><th>第 284 项，首次增量检查</th><th>指令数</th><th>相对上一步节省*</th></tr></thead>
+<tbody><tr><td>原工具，原库</td><td>321,593,746</td><td>—</td></tr>
+<tr><td>换工具，留原库</td><td>317,008,976</td><td><b>1.426%</b></td></tr>
+<tr><td>再换成新库</td><td>318,497,716</td><td>−0.463%</td></tr></tbody></table>
+<p class="note">* 每行先求指令数差，再统一除以第一行。负数代表变贵了。两步相加得到完整撤回的净节省。</p>
+<aside>在全部 9 个 B 匹配上，只换工具都至少省了 0.2%。在 <code>issue-58319</code> 的 6 个配置上，第二步都吃掉了一部分节省。只测换工具，会高估最终用户能得到的指令数改善。</aside>
+<p>另一个方向的换法没能运行，无法分离工具和库的相互影响。混装只用来诊断，不能作为建议的安装方式。</p></section>
+<footer><span><a href="../repair/components/results/compatibility.csv">四套混装</a> ｜ <a href="../repair/components/results/counts.csv">原始计数</a> ｜ <a href="../repair/components/results/effects.csv">分步计算</a></span><span>17　/　35</span></footer></article>
+<article id="study-17"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>追踪已有维护工作　<a href="#study-toc">目录</a></span></header>
+<section><h2>后来，Rust 团队也优化了同一段代码</h2>
+<p class="lead">11 月 26 日，Rust 合入 <a href="https://github.com/rust-lang/rust/pull/166264">#166264</a>，改变了死代码分析中记录访问状态的方式。这件事先于本研究。我们的 Split 和它有共同思路，不能宣称首创。</p>
+<h3>能不能回头检验之前的线索？</h3>
+<p>#165760 中，B（#164217）匹配了 35 项上升。后续 #166264 正好改到同一段扫描逻辑。我们按程序、版本、编译模式等条件对齐，问后来是否出现下降。两次各与当时的父版本比较。</p>
+<table class="mini"><thead><tr><th>原来的 158 项告警</th><th>B 匹配</th><th>其余</th></tr></thead>
+<tbody><tr><td>原始数量</td><td>35</td><td>123</td></tr>
+<tr><td>后来单独试用 #166264 时可比</td><td>28</td><td>70</td></tr>
+<tr><td>其中出现下降告警</td><td><b>17 / 28</b></td><td><b>1 / 70</b></td></tr>
+<tr><td>下降且幅度至少 0.2%</td><td>15 / 28</td><td>0 / 70</td></tr>
+<tr><td>后来整批合并时出现下降告警</td><td>27 / 29</td><td>11 / 120</td></tr></tbody></table>
+<p>35 项中有 4 项同时匹配 A，后来这 4 项都缺少对照。因此这里的 17 项下降，最初都在 A 没有覆盖的告警中。</p>
+<h3>这个例子最怕哪两种误读？</h3>
+<p><b>只看能对齐的数据。</b> 若把所有缺失情况都往最不利方向算，两组下降比例仍差 4.67 个百分点。再要求降幅至少 0.2%，差距下界变成 −0.23 个百分点，不能保证前者更高。</p>
+<p><b>把重复配置当成独立证据。</b> 17 项中有 9 项来自同一基准。只取两边都有观测的 7 个基准，每个基准等权，得 44.8% 和 14.3%。去掉这个基准后为 35.6% 和 16.7%。</p>
+<p class="note">这是一条事后发现的维护轨迹。它不能证明开发者当时是为了解决这些告警才改代码，也不能证明后来已恢复到早期的绝对开销。</p></section>
+<footer><span><a href="../repair/indexed/README.md">对照设计</a> ｜ <a href="../repair/indexed/results/later_bounds.csv">缺失上下界</a> ｜ <a href="../repair/indexed/results/later_names.csv">逐基准数据</a></span><span>18　/　35</span></footer></article>
+<article id="study-24"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>同一版代码，和上游修复直接比　<a href="#study-toc">目录</a></span></header>
+<section><h2>既然已经有人做过优化，我们的改动还值多少？</h2>
+<p class="lead">Rust 的 #166264 和实验中的 Split 都在改同一段死代码扫描。为了公平比较，把两种实现放到同一个日期的 Rust 源码上，输入和其他改动也保持一致。</p>
+<h3>用六个编译器区分三个问题</h3>
+<p>每组三个版本。第一个保留原写法，第二个应用上游补丁，第三个应用 Split。测完一遍以后，把同批另外三个改动都放回来，再测一遍。这样可以分别看两种补丁节省多少，以及换一组背景代码后结论会不会变。</p>
+<table class="mini"><thead><tr><th>输入</th><th>上游方案节省</th><th>Split 节省</th></tr></thead>
+<tbody><tr><td>大量未使用警告</td><td><b>0.624% 至 0.642%</b></td><td>0.579% 至 0.595%</td></tr>
+<tr><td>614 个字段</td><td>0.035% 至 0.065%</td><td>0.019% 至 0.061%</td></tr>
+<tr><td>嵌入大文件</td><td>变化不足 0.01%</td><td>变化不足 0.01%</td></tr></tbody></table>
+<p class="note">按各自未优化的版本计算。每项取三次测量的中位数，范围覆盖同一程序的配置和两种代码背景。13 个配置只有三个程序。</p>
+<h3>小优势能否经得起复测？</h3>
+<p>在第一行，即便把上游方案最差的一次和 Split 最好的一次相比，上游方案仍然省指令。两者差距约 0.04% 至 0.05%。另外两行里，都没有达到节省 0.2% 的目标。</p>
+<aside><strong>我会保留上游方案。</strong> 两种做法都保住了这条警告，244 个输入的输出和退出状态也一致。优化扫描这一招别人早已做过。下一步要问的是，为什么字段很多的程序还是没有明显改善。</aside>
+<p><a href="../repair/indexed/extension/results/scan_span.csv">分组核对全部比较</a>　<a href="../repair/indexed/extension/results/scan_tests.csv">诊断对照</a></p></section>
+<footer><span><a href="../repair/indexed/PLAN.md">实验约定</a> ｜ <a href="../repair/indexed/README.md">六个版本</a> ｜ <a href="../src/indexed_results.py">分析脚本</a></span><span>19　/　35</span></footer></article>
+<article id="study-18"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>第二次源码干预　<a href="#study-toc">目录</a></span></header>
+<section><h2>两个并列第一，为什么只查一个会改变修复决定？</h2>
+<p class="lead">换到 Rust #162859。它只有 4 个成员。我们把从全不选到全保留的 16 种组合都编译了一遍。这次 B 和 C 是新批次里的编号。</p>
+<p>B（<a href="https://github.com/rust-lang/rust/pull/162543">#162543</a>）涉及跨库导出文档，C（<a href="https://github.com/rust-lang/rust/pull/162712">#162712</a>）涉及语法上下文查找。两者各自匹配 4 项告警，没有重叠。其余两个成员再匹配 3 项。不论从 B 还是 C 开始，继续查都能多匹配 7 项。</p>
+<h3>只改需要保护的配置清单，其他测量全部固定</h3>
+<p>清单中每项配置使用的指令数，最多只能比父版本高 0.2%。在符合条件的版本中，优先少删改动。最后一列还要求保留上游文档测试中的完整内容。</p>
+<table class="mini">
+<thead><tr><th>受保护的配置</th><th>通过上限</th><th>最少改动</th><th>再要求文档正确</th></tr></thead>
+<tbody><tr><td>只看 B 的 4 项</td><td>8 / 16</td><td>删 B</td><td>无解</td></tr>
+<tr><td>只看 C 的 4 项</td><td>16 / 16</td><td>不用改</td><td>不用改</td></tr>
+<tr><td>有匹配的全部 11 项</td><td>8 / 16</td><td>删 B</td><td>无解</td></tr>
+<tr><td>全部 14 项告警</td><td>8 / 16</td><td>删 B</td><td>无解</td></tr></tbody></table>
+<h3>什么造成了差异？</h3>
+<p>在本地构建下，C 匹配的 4 项其实都比父版本便宜。只有 3 项超标，其中一项匹配 B，另外两项完全没有匹配。这三项里任选一项，都足以排除保留 B 的全部 8 个版本。</p>
+<aside>删掉 B 后，生成的文档仍然能打开正确链接，但三段内容从 <code>foo bar baz</code> 变成了 <code>foo baz</code>。每个删掉 B 的版本都漏掉了中间那段。把成本上限放宽到 1%，原合并就能同时满足两个要求。</aside>
+<p class="note"><b>反过来检验。</b> 如果维护者本来就要求保护全部 14 项，并且可以任意重编版本，普通二分排查在 24 种顺序中都能用 4 至 5 次查询找到成本最优的删法。我们的结果不能证明在这种条件下排查得更快。</p></section>
+<footer><span><a href="../powerset/RESULTS.md">完整案例</a> ｜ <a href="../powerset/results/protection.csv">切换清单</a> ｜ <a href="../powerset/results/builds.csv">文档实测</a> ｜ <a href="../powerset/results/bisect_summary.csv">二分对照</a></span><span>20　/　35</span></footer></article>
+<article id="study-29"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>同一条告警，换个编译器重测　<a href="#study-toc">目录</a></span></header>
+<section><h2>为什么服务上报了变慢，本地却测到变快？</h2>
+<p class="lead">在 #164224 上，平台记录了四项指令数上升。我们自己从源代码构建，四项却都减少了。这个反差促使我们把三批合并的 22 条告警放在一起核对。</p>
+<h3>保留本地命令，换掉编译器的来源</h3>
+<p>每次比较都从对应的父版本出发。分别使用 Rust 团队构建好的软件包和自己按源码编译的版本。除了整批合并，还看每个改动单独放到父版本上的结果。</p>
+<table class="mini"><thead><tr><th>去重后数什么</th><th>平台</th><th>本地用官方包</th><th>本地构建</th><th>三处都有</th></tr></thead>
+<tbody><tr><td>整批告警</td><td>22</td><td>14</td><td>2</td><td><b>1</b></td></tr>
+<tr><td>单项过线</td><td>13</td><td>12</td><td>6</td><td>2</td></tr>
+<tr><td>单项和整批都过线</td><td>13</td><td>11</td><td>2</td><td><b>1</b></td></tr></tbody></table>
+<p class="note">第一行数“合并和配置”，后两行再加上具体的改动。把平台每项的相对门槛移到对应的本地父版本。两种本地实验最后交给编译器的参数都能一一对应。</p>
+<h3>同样是两条，指向的却是不同改动和配置</h3>
+<p>在 #164224，平台和本地官方包都找出两个匹配，逐项对应却没有一个相同。汇总数量相等，不能算定位结果重现。</p>
+<p>在 #162859，额外覆盖从平台的 7 项，变成本地官方包的 2 项，再到本地构建的 0 项。这个比较只保留在相应环境里整批也超过门槛的配置。</p>
+<aside><strong>修复验收需要用到准备交付的构建。</strong> 编译选项、依赖库以及构建编译器用到的工具都可能影响结果。这里几项因素一起变化，不能断定哪一项造成差异。</aside>
+<p><a href="../replication/bridge/results/identities.csv">三组交集</a>　<a href="../replication/bridge/results/166613-effects.csv">对照 #166613 的 243 号配置</a></p></section>
+<footer><span><a href="../replication/bridge/PLAN.md">复测方案</a> ｜ <a href="../replication/bridge/README.md">对照条件</a> ｜ <a href="../src/bridge_results.py">分析脚本</a></span><span>21　/　35</span></footer></article>
+<article id="study-23"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>换一组背景代码，排序会变吗？　<a href="#study-toc">目录</a></span></header>
+<section><h2>比较两种撤回时，先固定其余改动</h2>
+<p class="lead">在 #162859 里，B 匹配了一个叫 <code>coercions</code> 的告警。已经合入 A 和 B 时，撤掉哪个能让编译花的指令更少？答案会随 C 和 D 是否存在而变。</p>
+<h3>同一工作负载，比较四次</h3>
+<p>四次比较都用第 63 项配置，给源文件加一个静态数组元素，再增量编译调试版本。表中的差值把较贵的版本减去较便宜的版本。每个数字都用三次运行的中位数算出。</p>
+<table class="mini">
+<thead><tr><th>其余保留的改动</th><th>删 A 后</th><th>删 B 后</th><th>哪种便宜</th><th>少用指令</th></tr></thead>
+<tbody><tr><td>没有</td><td>B</td><td>A</td><td>删 B</td><td>3,728,020</td></tr>
+<tr><td>只有 C</td><td>BC</td><td>AC</td><td><b>删 A</b></td><td>62,399</td></tr>
+<tr><td>只有 D</td><td>BD</td><td>AD</td><td>删 B *</td><td>66,113</td></tr>
+<tr><td>同时保留 C、D</td><td>BCD</td><td>ACD</td><td>删 B</td><td>308,679</td></tr></tbody></table>
+<p class="note">* 只有 D 时，两边三次测量的范围重叠。其他三行任取一对运行，胜负方向都保持不变。</p>
+<aside><strong>名次变化的实际分量很小。</strong> 比较最早和最终版本都会选删 B，中间却能出现删 A 胜出的情况。此时 62,399 条指令只占约 29 亿条的 0.0021%。这一项的完整合并已经低于父版本，单凭它没有必要撤回。</aside>
+<h3>能找到更好的候选，和能省出足够的成本，是两个判断</h3>
+<p>对 11 个有匹配的配置，各把匹配成员与其他三个成员逐个比较。只有 3 个配置在完整合并上删除匹配成员最便宜。换遍其他改动的组合后，只有 2 个配置始终胜出。另一个四成员案例 #164224 有两个匹配，两者在重建的编译器上均未赢过任何一次比较。</p></section>
+<footer><span><a href="../powerset/results/substitutions.csv">逐对差值</a> ｜ <a href="../powerset/results/rank_summary.csv">统计口径</a> ｜ <a href="../controls/164224/results/removal_ranks.csv">另一个案例</a></span><span>22　/　35</span></footer></article>
+<article id="study-25"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>第二个案例能否保留文档　<a href="#study-toc">目录</a></span></header>
+<section><h2>少了一个词，性能达标也不能算修好</h2>
+<p class="lead">库里写着 <code>foo</code>，中间几次转发再加上 <code>bar</code> 和 <code>baz</code>。最终文档里应该看到三个词。撤掉 B 后，成本能达标，但中间的 <code>bar</code> 丢了。</p>
+<h3>能否只省掉多余的复制？</h3>
+<p>程序要知道一个名字经过哪些模块，才能找齐文档。我们尝试两处改动。第一处在编译器能保证数据仍然有效时，借用已经存好的路径。第二处在拼接路径时跳过空的尾段。保留原顺序，再测单独修改和一起修改的结果。</p>
+<h3>编译通过，还会丢内容吗？</h3>
+<p>会。把同一个类型经过多层模块转发，有的保留原名，有的每层换名。直接撤回 B 的版本在十个例子里都成功生成了文档，但八个缺了中间的词。最深的一例一共八个词，只剩开头和结尾。三个改写版都保留了全部文字。</p>
+<table class="mini"><thead><tr><th>在整批上怎么改</th><th>文档正确*</th><th>满足限额</th><th>最差一项超出基准</th></tr></thead>
+<tbody><tr><td>原样保留</td><td>10 / 10</td><td>15 / 18</td><td>0.944%</td></tr>
+<tr><td>直接撤回 B</td><td>2 / 10</td><td><b>18 / 18</b></td><td>0.026%</td></tr>
+<tr><td>同时改两处</td><td><b>10 / 10</b></td><td>15 / 18</td><td><b>0.813%</b></td></tr></tbody></table>
+<p class="note">* 十个新增的文档样例。限额为 0.2%。14 项曾告警的输入对比父版本。另 4 项原来有改善，对比整批版本。将三次读数换成对候选最不利的组合，达标数量不变。</p>
+<h3>最差一项变好了，为什么不直接推荐？</h3>
+<p>工程师原样重编译 Hello 时，超出量从 0.944% 降到 0.813%。只改一处打印语句再编译，却从 0.319% 上升到 0.551%。如果容差为 0.5%，原先只有一项超标，改完反而有两项。</p>
+<aside><strong>这次修复仍然失败。</strong> 在事先约定的 0.2% 下，三项原本超标的输入都没有达标。只公布最差值的改善，会漏掉另一个输入付出的代价。</aside>
+<p><a href="../repair/reexports/results/examples.csv">每层转发保留下来的词</a>　<a href="../repair/reexports/results/decisions.csv">换四种性能限额再判定</a></p></section>
+<footer><span><a href="../repair/reexports/PLAN.md">测试约定</a> ｜ <a href="../repair/reexports/borrow.patch">借用路径</a> ｜ <a href="../repair/reexports/tail.patch">拼接尾段</a> ｜ <a href="../src/reexport_results.py">分析脚本</a></span><span>23　/　35</span></footer></article>
+<article id="study-32"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>补丁的代价去了哪里　<a href="#study-toc">目录</a></span></header>
+<section><h2>编译器少做了事，进程怎么反而更忙？</h2>
+<p class="lead">还是同一份 Hello。一次原样重编译，一次改了打印语句再编译。用同一个补丁，两次都省了名称解析的工作，为什么第二次花的总指令更多？</p>
+<h3>先看这部分代码，再看整个进程</h3>
+<p>每格都是打补丁后比整批版本多执行的指令数，负数表示节省。两次对照从同一批程序出发。第一种工具按函数名记录，有些指令无法归入具名函数。再用第二种工具重测，按加载的文件拆开。</p>
+<table class="mini"><thead><tr><th>看哪一部分</th><th>原样编译</th><th>改打印语句</th><th>两种效果相差</th></tr></thead>
+<tbody><tr><td>名称解析</td><td>−9,098</td><td>−9,098</td><td><b>0</b></td></tr>
+<tr><td>无函数名</td><td>−19,887</td><td>+80,486</td><td>+100,373</td></tr>
+<tr><td>第一次测的总数</td><td>−32,769</td><td>+68,016</td><td>+100,785</td></tr>
+<tr><td>C 运行库</td><td>−19,975</td><td>+80,706</td><td><b>+100,681</b></td></tr>
+<tr><td>第二次测的总数</td><td>−32,843</td><td>+68,014</td><td>+100,857</td></tr></tbody></table>
+<p class="note">表中只摘出关键项目，完整拆分见下方链接。每个差值都来自同一个工具。第一次测量用 Cachegrind，第二次用 Callgrind。</p>
+<h3>单独改变分配内存的方式，结果会怎样？</h3>
+<p>系统会给各个线程留一点内存以便复用。保持编译器和输入不变，把每种大小的缓存上限从 7 改到 0。对改了打印语句的输入，补丁从多执行 67,984 条变成少执行 39,967 条。任取原始读数配对，方向都一样。</p>
+<aside><strong>不建议为此关闭缓存。</strong> 关掉后两个版本都更费指令。这里查清了一个会改变结论的外部条件。具体哪些内存操作起作用，仍需另做实验。</aside></section>
+<footer><span><a href="../repair/reexports/results/trace_areas.csv">按函数名</a> ｜ <a href="../repair/reexports/results/trace_files.csv">按文件</a> ｜ <a href="../repair/reexports/results/cache_files.csv">改变缓存大小</a> ｜ <a href="../repair/reexports/README.md">实验说明</a></span><span>24　/　35</span></footer></article>
+<article id="study-05"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>源码干预与修复　<a href="#study-toc">目录</a></span></header>
+<section><h2>删掉让编译变慢的改动，会丢掉什么？</h2>
+<p class="lead">旧版编译器有时更省指令，因为它少做了一件新版必须做的事。修复时，我们让旧版提供成本基准，让合并后的版本提供必须保留的行为。</p>
+<p>在 #165760 的 24 个 PR 中，只有下面四项各自有别的 PR 没有匹配到的告警。固定其余 20 个，逐一开关这四项，共有 16 种组合。再允许用后来出现的实现 R 替换 A，增加 8 种组合。每种都重新构建编译器，实际运行。</p>
+<table class="mini"><thead><tr><th style="width:25%">可变的 PR</th><th>要求保留的行为</th></tr></thead><tbody>
+<tr><td>A　#165458</td><td>为两种 Windows 目标各生成三个拼写正确的汇编符号。</td></tr>
+<tr><td>B　#164217</td><td>说明三个派生实现为何没有消除字段未读告警。</td></tr>
+<tr><td>C　#165569</td><td>启用实验性 Move 特性时，相应的上游测试能够编译。</td></tr>
+<tr><td>D　#165047</td><td>宏展开后的诊断能指向第 20 行第 17 至 22 列的路径范围。</td></tr>
+</tbody></table>
+<h3>同一组测量，三种不同的需求</h3>
+<p>五项工作包括两种模式的 Hello World、未使用项检查、文档生成和八段路径解析。要求编译器为 Hello World 生成可执行文件，且每项指令数相对合并前最多上升 0.2%。这个限值用于对比决策，Rust 没有承诺采用它。</p>
+<p><b>只看成本。</b> 最少要删 A、B、D。此时 Windows 符号问题复现。只看汇编名称不能判断在 Windows 上运行是否正常。</p>
+<p><b>还要 Windows 拼写正确。</b> 单纯删除已无解。允许替换后，最省改动的办法是把 A 换成 R，再删 B 和 D。这样会丢失两处诊断要求。</p>
+<aside><b>四项行为都要。</b> 24 个版本中只有两个通过全部行为检查。它们的八段路径都需要约 3.16% 的余量。即使将预算提高到 1%，仍然没有合格版本。下一步需要写新的实现。</aside>
+<p class="note">这里的“最少”只对测试过的版本和给定需求成立。生成目标文件和生成可执行文件本身就会改变答案。四个功能检查也无法证明编译器在所有程序上行为不变。</p></section>
+<footer><span><a href="../factorial/README.md">组合实验</a> ｜ <a href="../factorial/results/checks.csv">功能检查</a> ｜ <a href="../interventions.html">交互对照</a></span><span>25　/　35</span></footer></article>
+<article id="study-06"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>第一次写补丁　<a href="#study-toc">目录</a></span></header>
+<section><h2>长路径省下的指令，短路径也能省吗？</h2>
+<p class="lead">一次解析 <code>a::b::c</code> 这样的路径，需要记录它在源文件里从哪到哪。删除 D 会损害报错位置。我们保留定位功能，分别尝试让位置计算更便宜，以及减少查看后续符号的次数。</p>
+<table class="mini"><thead><tr><th>相对原合并版本</th><th>一段路径</th><th>四段</th><th>八段</th><th>18 个文件的中位数</th></tr></thead><tbody>
+<tr><td>删除 D</td><td>+0.169%</td><td>−1.977%</td><td>−3.032%</td><td>−0.036%</td></tr>
+<tr><td>Inline　内联</td><td>+0.128%</td><td>−0.018%</td><td>−0.091%</td><td>−0.022%</td></tr>
+<tr><td>Ordered　按序合并</td><td>−0.0002%</td><td>−0.233%</td><td>−0.348%</td><td>−0.007%</td></tr>
+<tr><td>Peek　复用查看结果</td><td><i>+0.384%</i></td><td>−2.013%</td><td><b>−3.194%</b></td><td>+0.038%</td></tr>
+</tbody></table>
+<p class="note">正数表示消耗更多指令。前三列改变路径长度。末列单独解析基准项目中的源文件，有 17 个文件在 Peek 上开销增加。每个版本与输入组合都启动三个新进程，表中比较中位数。</p>
+<h3>两个容易误判的结果</h3>
+<p><b>只盯住一个函数。</b> 八段路径下，内联把记在位置合并函数名下的 249.6 万条指令降到零，整个编译器却只省了 7.5 万条。指令可被记到调用方名下。Peek 让该函数的计数保持原样，却在别处省下 263 万条。</p>
+<p><b>只看编译成功与否。</b> 六个版本对 992 个生成输入的退出状态完全相同。去重后有 58 个被拒绝的宏输入，其中 22 个在删除 D 后标注的位置改变。新写的几项改动没有在这些样例上引入这种差别。</p>
+<p class="note">以 <code>macro-00011-0-1</code> 的第 3 行为例，两个宏参数来自调用处。第一排尖号表示合并版本的标注，第二排表示删除 D 后的标注。两者都报告类型不匹配。</p>
+<pre>macro_rules! p { ($t0:tt, $t1:tt) =&gt; { $t0 $t1 b :: c } }
+                                               ^^^^^^
+                                       ^^^^^^^^^^^^^^</pre>
+<aside><b>把 Peek 和替换 A 的 R 合起来。</b> 四项行为都保住了，但按合并前的基准，调试编译仍高 0.235%，未使用项检查高 0.421%。0.5% 的预算通过，原定的 0.2% 目标失败。</aside></section>
+<footer><span><a href="../repair/README.md">补丁与测量</a> ｜ <a href="../repair/PEEK.md">比较方案</a> ｜ <a href="../repair/results/generated_syntax.csv">诊断结果</a></span><span>26　/　35</span></footer></article>
+<article id="study-07"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>改写扫描逻辑与回归测试　<a href="#study-toc">目录</a></span></header>
+<section><h2>最后一个超标项差了多少？</h2>
+<p class="lead">B 让编译器能指出，是哪些自动生成的实现读取了字段，从而改进对未使用字段的提示。分析过程会反复访问同一定义，编译器得记住哪些访问已经处理过。</p>
+<p>新补丁 <b>Split</b> 区分两种情况。需要区分具体实现时仍查原来的集合。对其余访问，每个定义只用两个二进制位，分别记住有没有按普通规则扫描过、有没有在放宽检查时扫描过。普通扫描后可以跳过后续扫描，放宽检查时的扫描却不能替代下一次普通扫描。</p>
+<p class="note">我们把这条判断写成可以检查的条件。限定一个定义和两个实现，原代码与新代码在所有可到达的 36 对状态、216 次转换中决定一致。把两种扫描错误地合并后，只要连续访问两次就能发现分歧。</p>
+<table class="mini"><thead><tr><th>相对合并前</th><th>完整合并 W</th><th>R 加 Peek</th><th>再加 Split</th></tr></thead>
+<tbody><tr><td>调试编译</td><td>+2.901%</td><td>+0.235%</td><td><i>+0.229%</i></td></tr>
+<tr><td>优化编译</td><td>+2.969%</td><td>+0.087%</td><td>+0.092%</td></tr>
+<tr><td>未使用项</td><td>+0.373%</td><td>+0.421%</td><td><b>−0.047%</b></td></tr>
+<tr><td>派生文档</td><td>+0.006%</td><td>+0.014%</td><td>+0.029%</td></tr>
+<tr><td>八段路径</td><td>+3.160%</td><td>−0.136%</td><td>−0.136%</td></tr></tbody></table>
+<p class="note">每格都比较三个新进程的指令数中位数。前两项要求输出可执行文件。最后一列称为 Joint。对调试编译，取最有利的一对计数仍高出 0.223%。优化编译最不利的一对则高出 0.235%。</p>
+<h3>只改一行设置，再测一次</h3>
+<p>我们用了含两万个导入别名的程序。允许所有未使用项时，给 R 和 Peek 加上 Split 节省了 <b>6,439,181</b> 条指令。改成只允许未使用的导入，节省量降到 <b>5,774</b> 条。两种设置都允许这些导入，但会触发不同的检查。这支持补丁在特定条件下起作用的解释。</p>
+<aside><strong>四项行为都保住了，0.2% 的筛选仍未通过。</strong> Rust 自带测试框架对 W 和 Joint 的 2,148 个测试项给出了完全相同的结果。补上标准库源码路径后，2,115 项通过，22 项失败，11 项跳过。另行启用自动执行时，这 22 项所在的 25 项测试都通过。另有 205 个带有 <code>run-pass</code> 指令的测试项，两版也都通过。这些复测没有增加样本量。</aside></section>
+<footer><span><a href="../repair/liveness/README.md">跳过条件与验证</a> ｜ <a href="../repair/liveness/split.patch">源码补丁</a> ｜ <a href="../repair/ui/README.md">测试设计与失败记录</a></span><span>27　/　35</span></footer></article>
+<article id="study-19"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>链接准备与功能检查　<a href="#study-toc">目录</a></span></header>
+<section><h2>少走一遍符号表，最后一项过线了吗？</h2>
+<p class="lead">回到 #165760。组合方案 Joint 只剩一项超标。编译调试版 Hello 时，它比父版本多用 0.229% 的指令。我们想知道，编译器准备链接的过程中，有没有可以省掉的工作。</p>
+<h3>同一批符号，为什么读两遍？</h3>
+<p>编译器要准备两份清单，一份列出要对外导出的符号，另一份告诉链接器哪些符号必须保留。这个例子中，每份清单都要查看 <b>2,346</b> 个符号。实际写入第一份的只有 1 项，第二份有 18 项。</p>
+<p>我们让编译器在一次遍历里同时生成两份清单。两边都需要的名字可以复用，同时按原来的顺序保留各自的附加项。把这个补丁加到 Joint 上，得到 Fuse。</p>
+<table class="mini"><thead><tr><th>对父版本的增幅</th><th>Joint</th><th>Fuse</th><th>Fuse 最不利配对</th></tr></thead>
+<tbody><tr><td>调试版 Hello</td><td><i>+0.229%</i></td><td><b>+0.033%</b></td><td>+0.040%</td></tr>
+<tr><td>优化版 Hello</td><td>+0.092%</td><td><b>−0.084%</b></td><td>+0.046%</td></tr></tbody></table>
+<p>现在五项探针都满足 0.2% 的限制，四项行为也保留了。只要将 Hello 改为输出目标文件，两项又都超标。把八段路径改成一段，开销也比父版本高 0.301%。</p>
+<aside><strong>新优化能抵消成本，但不能据此断定根因。</strong> 在整批版本 W 上单用这个补丁，调试编译省 77,342 条指令。事先删掉被怀疑的 A，补丁反而能省 81,657 条。比较所有重复配对，后者仍至少多省 1,615 条。</aside>
+<p class="note">另用不计时的编译器比对 18 种输出配置，两个列表的内容和顺序均一致。其中 9 种确实有两次非空遍历。上游测试的 2,148 项中，新旧两版同样通过 2,115 项、失败 22 项、跳过 11 项。相同的失败依然计入失败。</p></section>
+<footer><span><a href="../repair/fusion/fuse.patch">补丁</a> ｜ <a href="../repair/fusion/results/fusion_matrix.csv">符号清单核对</a> ｜ <a href="../repair/fusion/results/fusion_probes.csv">所有探针</a> ｜ <a href="../repair/fusion/UI.md">上游测试</a></span><span>28　/　35</span></footer></article>
+<article id="study-11"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>从诊断程序回到原始负载　<a href="#study-toc">目录</a></span></header>
+<section><h2>换掉上游实现后，我们的补丁还改善了什么？</h2>
+<p class="lead">现在回到 #165760 的 158 个告警。为控制成本，保留父版本指令数不超过十亿的 58 项。只匹配 A 的一组按基准名各取最便宜的一项，另三组全部保留。最后有 16 个基准的 31 种配置。</p>
+<p><b>同一批合并的 31 个配置</b>各用 5 个版本编译三次，共 465 次。</p>
+<table class="mini"><thead><tr><th>编译器版本</th><th>通过</th><th>所有配对<br>均通过</th><th>比上一步至少<br>节省 0.2%</th></tr></thead><tbody>
+<tr><td>整批 W</td><td>5 / 31</td><td>5</td><td>—</td></tr>
+<tr><td>R-111　用上游替代实现替换 A</td><td>19 / 31</td><td>19</td><td>21</td></tr>
+<tr><td>Both　再加 Peek</td><td>20 / 31</td><td>18</td><td>0</td></tr>
+<tr><td>Joint　再加 Split</td><td><b>22 / 31</b></td><td>21</td><td>3</td></tr>
+</tbody></table>
+<p class="note">通过的条件是指令数最多比 P 多 0.2%。通过和节省两列按中位数判定。所有配对通过要求即使拿候选版本的最大值跟 P 的最小值比也要过关。</p>
+<h3>降了很多，还可能不够</h3>
+<p>R-111 在 20 个匹配 A 的配置上都比 W 节省至少 0.2%，只有 13 个回到上限内。另 8 个只匹配其他改动的配置都没省下 0.2%，3 个没有匹配的配置中有 1 个做到了。</p>
+<h3>19 项到 22 项，看增加的三项是谁</h3>
+<p>Peek 让一项刚好过线。加上 Split 又失去这一项，但 <code>unused-warnings</code> 的三种编译模式都通过了。开发 Split 时用过这个基准。相同改动 B 在 <code>issue-58319</code> 上还匹配了六项，这六项最终都没达标。</p>
+<p class="note">也有两项编辑合起来更费指令的情况。<code>issue-46449</code> 比 R-111 多用了 0.281%，比 P 多 0.163%，仍算通过。只数通过的项目会漏掉这次损失。</p>
+<aside>在五个开发用例上，Joint 能守住 0.5%。换成这 31 项，只剩 24 项通过。放到 1% 才全部通过。要报告能在哪些负载上复现，也要报告哪几处没有改善。</aside></section>
+<footer><span><a href="../repair/transfer/PLAN.md">选样</a> ｜ <a href="../repair/transfer/results/effects.csv">逐配置结果</a> ｜ <a href="../repair/transfer/results/combined.csv">直接与上游替代实现比较</a> ｜ <a href="../src/workload_audit.py">独立核算</a></span><span>29　/　35</span></footer></article>
+<article id="study-21"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>省下指令后，还有多少任务超标？　<a href="#study-toc">目录</a></span></header>
+<section><h2>把共享扫描的改动放回 58 个真实配置</h2>
+<p class="lead">前面的 5 个小测试帮我们开发了一个改法，叫 Fuse。现在要问，这个改法在原始告警里还能帮到多少？</p>
+<table class="mini"><thead><tr><th>指令数至多比父版本高 0.2%</th><th>原先 31 项</th><th>追加 27 项</th></tr></thead>
+<tbody><tr><td>原始整批合并 W</td><td>5</td><td>0</td></tr>
+<tr><td>之前的组合改法 Joint</td><td>22</td><td>24</td></tr>
+<tr><td>再共享一次扫描 Fuse</td><td><b>24</b></td><td><b>26</b></td></tr>
+<tr><td>从 Joint 到 Fuse 新达标</td><td>2</td><td>2</td></tr></tbody></table>
+<p>按每项三次测量的中位数，达标配置总数从 <b>5 项</b>增加到 <b>46 项</b>，再到 <b>50 项</b>。最后新增的四项中，三项是 Hello 的不同编译配置。还没通过的八项来自两个程序。即使指令数降了，也可能没有降到限额内。</p>
+<h3>动过的代码真的执行了吗？</h3>
+<p>单独编译一个带检查的版本。在 58 项中，42 项在两个列表间复用了名称，13 项比对了列表但没复用名称，3 项根本没调用这段代码。比对过的 110 份列表与原实现逐项相同。</p>
+<aside><strong>还有一个反例。</strong> 第 282 项没有遍历任何符号，Fuse 的指令数却比 Joint 少了 0.434%。即使测到了节省，也不能据此认定是复用名称产生的。</aside>
+<h3>能不能用 50 除以 58 预测全部任务？</h3>
+<p>不合适。筛选保留了父版本指令数不超过十亿的任务。原始 158 项告警中，其余 100 项在本地没有补丁结果。打开<a href="../trace.html#zh-25">第 25 项</a>，能看到平台曲线和每个改动的测量，但没有本地补丁判定。</p>
+<p class="note">追加 27 项都只匹配改动 A，有些程序也在原先的 31 项里。这两组不代表 58 个独立项目。</p></section>
+<footer><span><a href="../repair/fusion/results/walk_cells.csv">逐项核对</a> ｜ <a href="../repair/fusion/results/fusion_strata.csv">门槛与重复</a> ｜ <a href="../repair/fusion/COMBINED.md">完整补丁</a></span><span>30　/　35</span></footer></article>
+<article id="study-31"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>追查六条仍超标的告警　<a href="#study-toc">目录</a></span></header>
+<section><h2>保留字段警告，能否少建几百个集合？</h2>
+<p class="lead">六项超标配置来自 <code>issue-58319</code>。自动生成的复制方法会读取一个结构的 614 个字段。为了正确发出警告，编译器要记住谁读过这些字段。</p>
+<h3>常见情形只存一个位置</h3>
+<p>把第一个读取位置直接存在表中，遇到第二个不同的位置再建集合。分别修改记录和保存排序结果的代码，另用带检查的版本核对输出。</p>
+<p>在较晚的合并 #166613，检查器每次都记录到 616 个单独位置。六项都减少了指令，只有三个不开启增量编译的任务省到 0.2%。</p>
+<h3>总共读两次，谁来读有什么区别？</h3>
+<p>在 #167996 上测两个等长程序。每个字段都读两次。表中负数表示多用的指令。</p>
+<table class="mini"><thead><tr><th>读取同一字段</th><th>保留警告</th><th>关闭警告</th></tr></thead><tbody>
+<tr><td>同一函数读两次</td><td><b>1,473,497</b></td><td><b>1,479,278</b></td></tr>
+<tr><td>两个函数各读一次</td><td>−92,732</td><td>−105,211</td></tr>
+</tbody></table>
+<p class="note">两边打印的警告长短不同，所以另做了右列的复测。关闭警告后，快照中的条目和读取位置数量没变，差距仍然在。这些程序是为检验机制生成的。<a href="../repair/sites/width/README.md">查看四种宽度和普通读取对照</a>。</p>
+<h3>回到最初的 #165760</h3>
+<p>在 Fuse 上加这项改动，目标六项开销都降了。但和父版本比，仍然高出 0.403% 到 0.622%，六项都没达到 0.2% 的要求。</p>
+<p>按中位数，改前改后都是 58 项里 50 项达标。<a href="../trace.html#zh-201">201</a> 从达标变成超标，<a href="../trace.html#zh-596">596</a> 刚好相反。对照重复测量的所有组合，只有前一项的损失能确定。</p>
+<aside><strong>再测一次。</strong> 三项接近限额的任务，重装四个版本各跑三次，含两份相同的 Fuse。<a href="../repair/sites/early/results/boundary_comparisons.csv">201 仍然从达标变超标，596 两边都超标</a>。按此标准选 Fuse。</aside></section>
+<footer><span><a href="../repair/sites/PLAN.md">计划</a> ｜ <a href="../repair/sites/README.md">两处修改</a> ｜ <a href="../repair/sites/early/from-165760.patch">完整补丁</a> ｜ <a href="../src/early_sites.py">逐项核对</a></span><span>31　/　35</span></footer></article>
+<article id="study-26"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>可复用的名称越多，省得越多吗？　<a href="#study-toc">目录</a></span></header>
+<section><h2>主动改变工作量，检验我们给出的解释</h2>
+<p class="lead">共享符号扫描能让两个列表复用一部分名称。假如省下的开销确实来自这里，那么在其他条件相近时，让两个列表有更多重复工作，应该能看到更大的节省。</p>
+<h3>换一个日期的编译器</h3>
+<p>采用 12 月 21 日合入的源码，只应用共享扫描这一处修改。单独做一个带检查的版本，确认前后列表内容和顺序是否一致。正式计数时不带这些检查。</p>
+<h3>主程序只调用同一个函数</h3>
+<p>多加的函数全在依赖库里。第一版让 Rust 按常规命名。第二版显式指定导出名。函数数量相同，两次要检查的条目一样多。变化的是两个列表能共用多少名称。</p>
+<table class="mini"><thead><tr><th>增加函数数</th><th>可复用名称数<br>普通／显式</th><th>省下的指令<br>普通命名</th><th>省下的指令<br>显式导出</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1（共用基准）</td><td>94,157</td><td>94,157</td></tr>
+<tr><td>16</td><td>1 ／ 17</td><td>93,955</td><td>118,843</td></tr>
+<tr><td>128</td><td>1 ／ 129</td><td>101,281</td><td>269,978</td></tr>
+<tr><td>1,024</td><td>1 ／ 1,025</td><td>129,528</td><td>1,465,849</td></tr>
+<tr><td>4,096</td><td>1 ／ 4,097</td><td>224,547</td><td><b>6,061,279</b></td></tr>
+</tbody></table>
+<p class="note">生成可执行文件。每一列都在同一个输入下比较修改前后两个编译器的中位数。最后一格约占未改版本的 3.93%。同一项下七次产出的文件摘要相同。</p>
+<aside><strong>如果只生成目标文件呢？</strong> 两次扫描都没有访问符号。最后一行两组节省量之差，从约 584 万变为 −1,728 条。把三次读数任意配对，后一个差值可正可负。</aside>
+<p>这支持了复用越多、越省指令的解释。人工构造的大量导出名在常见项目中多不多，这里没有测。参见<a href="../repair/scaling/results/scaling_contrasts.csv">全部对照和取值范围</a>。</p></section>
+<footer><span><a href="../repair/scaling/PLAN.md">测量方案</a> ｜ <a href="../repair/scaling/README.md">构建与输入</a> ｜ <a href="../src/scaling_results.py">计算方法</a></span><span>32　/　35</span></footer></article>
+<article id="study-27"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>指令减少，等待时间也变短了吗？　<a href="#study-toc">目录</a></span></header>
+<section><h2>把计数器关掉，真的再等一次</h2>
+<p class="lead">一次编译花多久，除了执行多少条指令，还取决于内存访问、调度、链接器等因素。为此，直接执行七组命令，测从启动到完成的时间。</p>
+<h3>把同一个编译器当成两个版本再比一次</h3>
+<p>两轮实验都把未修复的整批版本 W 放进去两次。两次装的是同一套文件。如果两个相同的 W 也能跑出明显差别，就要谨慎解读补丁的微小变化。</p>
+<p>每轮对每个输入先预热两组，再跑 96 组。每组都跑四个版本，每连续 24 组正好用完全部 24 种顺序。按组配对，每轮单独比较。</p>
+<h3>为什么要再装 24 次？</h3>
+<p>第一轮里，同一个编译器的副本 X 在七项上都显得比 W 快。最短路径甚至快了 8.45%。第二轮重复了这种现象。原来虽然每次运行的顺序都在换，W 一直第二个解包，X 一直第四个。</p>
+<p>第三轮每次重新安装，四个角色的 24 种解包顺序各用一次。每套先预热两组，再跑四组正式命令，保证同一输入的每个角色在每个位置上各出现一次。</p>
+<table class="mini"><thead><tr><th>同样的文件，X 对 W 的耗时变化</th><th>调试编译</th><th>优化编译</th></tr></thead>
+<tbody><tr><td>X 在 W 之前解包</td><td><b>+9.17%</b></td><td>+6.58%</td></tr>
+<tr><td>X 在 W 之后解包</td><td><b>−5.27%</b></td><td>−5.43%</td></tr></tbody></table>
+<p class="note">先求同一套安装中四组配对变化的中位数，再按先后顺序分别对 12 套安装取中位数。观察到这种关联，还不能说明底层原因。</p>
+<aside><strong>能证明节省了指令，没能证明缩短了等待。</strong> 第三轮把共享扫描和上一个补丁比较，调试编译耗时的中位变化为 +0.75%，优化编译为 +0.95%，两组的中间一半都跨过零。</aside>
+<p>三轮正式计时共 8,064 条命令。<a href="../repair/native/installs/results/summary.csv">分开查看实际耗时和 CPU 耗时</a>。</p></section>
+<footer><span><a href="../repair/native/PLAN.md">第一轮</a> ｜ <a href="../repair/native/FOLLOWUP.md">第二轮</a> ｜ <a href="../src/native_results.py">配对分析</a></span><span>33　/　35</span></footer></article>
+<article id="study-last1"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>创新性与审稿风险　<a href="#study-toc">目录</a></span></header>
+<section><h2>最值得同行质疑的三个判断</h2>
+<p class="lead">这篇论文最值得检验的主张是，即使知道哪个改动能匹配最多告警，调查者仍需要判断能否就此停止。这个判断会直接影响接下来要检查的代码。</p>
+<h3>一　已有研究不是早就能找多个出错提交了吗？</h3>
+<p>能。<a href="https://doi.org/10.1145/3338906.3338944">Najafi 等</a>研究拆批，<a href="https://doi.org/10.1109/ICSE48619.2023.00059">FONTE</a>研究候选排序，<a href="https://arxiv.org/abs/2604.00222">2026 年一项预印本</a>还模拟了失败后并行回测所有成员。这里假定事先就知道覆盖最多的那一项，再问仍有多少<b>不同配置</b>会被漏掉。Rust 的共同父版本让这个反事实比较有现成的测量依据。</p>
+<h3>二　计算并集很简单，为什么还值得写论文？</h3>
+<p>如果已经拿到所有对比的完整结果，直接取并集就行。真正受限的是只拿到汇总数字、个别明细尚未打开或缺失的时候。本研究分别给出能够停止和仍无法判定的条件，还能构造两份与眼前证据一致、答案却不同的补全结果。论文量化这些条件在真实工作流里有多常用，也列出平台少报时的失败边界。</p>
+<aside><strong>最危险的夸大</strong>　节省明细查看次数不等于省下构建开销，也不等于工程师节省了同样比例的时间。若审稿人要求实际采用效果，仍需项目维护者参与前瞻性试用。</aside>
+<h3>三　再找到一个匹配，就找到了另一个根因吗？</h3>
+<p>同一个偏低的基线可能同时制造两个匹配。诊断证据要继续经受换参考、复测、实际删除和行为检查。与<a href="https://doi.org/10.1109/32.988498">差分调试</a>一样，我们能检验一组给定条件。这里还要让维护者看见改变谓词会怎样改变答案。</p>
+<h3>复核时可以主动寻找这两个反例</h3>
+<p>在 <code>explorer.html</code> 选择 <b>#166265</b>。四个成员都匹配同样的三个配置，即使四次都命中，额外覆盖为零。在 <code>interventions.html</code> 选择 <b>#165760</b>，只允许删除、保留 Windows 符号拼写、保护全部五项、容差设为 0.2%。输出目标文件时只有 A-000 达标，改成生成可执行文件就无解。</p>
+<p class="note">创新性主要落在实证问题、能复核的决策条件和源码验证的连接上。当前结论限于 Rust。我们检查了 <a href="../literature/mozilla.csv">Firefox 的 17,989 条告警</a>。即使只要求前一版本和测试序列相同，公开表里也无法为一项告警集合找到两组有重叠的对照版本。</p></section>
+<footer><span><a href="../LITERATURE.md">逐篇比较</a> ｜ <a href="../literature/README.md">检索记录</a> ｜ <a href="../STUDY_CHANGES.md">对上一轮评审的回应</a></span><span>34　/　35</span></footer></article>
+<article id="study-last2"><header><b>KERNSIGHT-REPAIR　 /　RUST</b><span>离线复核　<a href="#study-toc">目录</a></span></header>
+<section><h2>先核对一个数字，再试着反驳它</h2>
+<p class="lead">下载研究包并解压。在有 <code>RELEASE.sha256</code> 的文件夹中执行下面的命令。前三条只需要 Python 3.11 或更新版本，无需登录、联网、Rust 工具链或显卡。</p>
+<pre>python -I -S review_package.py
+python -I -S src/independent.py
+python -I -S triage.py triage-example.json --witnesses</pre>
+<h3>01　先查分母</h3>
+<p>第一条命令按清单校验文件内容。第二条用另一份程序重算主结果。在 73 次完整合并里应该看到 <b>1,270</b> 个告警配置，最佳单项总计匹配 899 个，所有成员合计去重后匹配 1,059 个。两者差了 160 个，不能据此用 160 除以 1,270 来复算论文中的平均增益。</p>
+<aside><strong>差别在权重。</strong> 每次合并先各算一次增益率，再取 73 次合并的平均值，得到约 8.46 个百分点。直接合并所有配置会得到约 12.60 个百分点，给一次产生大量告警的合并更大权重。</aside>
+<h3>02　再查能不能停止</h3>
+<p>第三条命令只读 #165760 的两个明细和其余摘要。在摘要没有少报时，增益范围是 31 到 58。再允许一行少报，执行下列命令。范围变为 0 到 77，此时程序建议继续打开 #165569 的明细。</p>
+<pre>python -I -S triage.py triage-example.json --trust one-row</pre>
+<p class="note">新增不确定性来自未读行可能覆盖此前已知的全部 112 个配置。</p>
+<h3>03　最后查修复代价</h3>
+<p>打开 <code>trace.html</code> 看一条告警，再用 <code>interventions.html</code> 比较多项要求。到 <code>number-index.html</code> 找正文数值的原始表和所在行。要从原始记录重算分析表，执行 <code>python -I -S reproduce.py</code>。作图和重新构建编译器需要不同的准备工作，见复现说明。</p>
+<p class="note">内部清单可以查传输或解压损坏。要确认来源，请另核对收到的压缩文件摘要与发布时给出的摘要。仓库分支与复核包目录层级不同，直接在 Git 仓库中复算时进入 rollups 目录，从第二条命令开始。</p></section>
+<footer><span><a href="../REPRODUCE.md">复现说明</a> ｜ <a href="../read.html">互动全文</a> ｜ <a href="../MEASUREMENT.md">环境和中断</a> ｜ <a href="../TRIAGE.md">输入格式</a> ｜ <a href="../manuscript/article.pdf">英文主文</a></span><span>35　/　35</span></footer></article>
+</body></html>
