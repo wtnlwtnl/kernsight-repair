@@ -176,6 +176,14 @@ re-executing their commands.
   distinct CI archives by digest. This describes unique input content.
   Fetches can repeat or use a cache. It excludes the source-build
   packages and other prerequisites.
+* The `field_sites` row covers three edits on the same 13 inputs of
+  #166613. Its untreated observations are already in earlier rows.
+  The `field_revisit` row covers one edit on the earlier #165760
+  across 58 inputs. It reuses the Fuse observations for comparison.
+  The generated [dependency](repair/scaling/README.md) and
+  [field-reader](repair/sites/width/README.md) series are outside
+  this ledger, as are the untimed reference checkers. Those series
+  have no original service key.
 * These rows exclude the factorial probes, diagnostic and mechanism
   checks, native timing blocks, UI suites, failed attempts and discarded
   runs. Each has its own accounting unit. The total should not be used
