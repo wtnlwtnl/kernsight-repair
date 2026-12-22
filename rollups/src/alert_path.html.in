@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>KernSight-Repair · Rust #165760</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#192e41;--text:#30465a;--muted:#526678;--teal:#00695e;--blue:#235e94;--red:#ab3b14;--mint:#e5f4ef;--pale:#eff3f6;--rule:#d3dfe1;--sand:#fbede3;--accent:#ffc87a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,header>div,footer{width:min(1080px,94%);margin:auto}
+header{background:var(--ink);color:white}
+header>div,.flex,.ctrl,.examples{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+header>div{padding:14px 0;font-size:.9rem}
+header b{font-size:.83rem;letter-spacing:.09em;color:#cdf5e6}
+header a{color:#fff;text-underline-offset:4px}
+header button{background:none;color:#fff;border-color:#7e949d}
+main{padding:1.65rem 0 0}
+footer{padding:1rem 0 3rem}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,strong{color:var(--ink)}
+h1{font-size:clamp(1.7rem,3.5vw,2.25rem);line-height:1.3;letter-spacing:-.025em}
+h2{display:flex;align-items:baseline;gap:.55em;font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.34;margin-bottom:.68em}
+h2 span{white-space:nowrap;font-size:.82em;color:var(--teal);font-weight:650}
+h3{font-size:1rem}
+section,.pan,.plot{background:white;border:1px solid var(--rule);border-radius:.85rem;padding:clamp(1rem,2.4vw,1.5rem);margin:1rem 0;min-width:0}
+.plot{margin:.9em 0;padding:.6em .85em}
+p+p,p+div,.foot{margin-top:.65em}
+a{color:var(--blue);text-underline-offset:3px}
+small,.note,figcaption,.foot{font-size:.87rem;color:var(--muted);line-height:1.59}
+a:hover,summary:hover{color:#007b70}
+header a:hover{color:var(--accent)}
+button,select,input{font:inherit;color:var(--ink);max-width:100%;accent-color:var(--teal)}
+button,select{font-size:.9rem;border:1px solid #9cb2bc;border-radius:.43rem;background:white;padding:.47rem .77rem;min-height:2.65rem;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d18a19;outline-offset:3px}
+label{font-size:.83rem;font-weight:640;color:var(--muted)}
+select{font-weight:500}
+select#alert{width:100%;font-size:1rem;color:var(--ink)}
+.picker{flex:1;min-width:0}
+.examples{justify-content:flex-start;margin-top:12px;gap:.5rem}
+.examples button{padding:.34rem .65rem;min-height:2.3rem}
+.intro{max-width:84ch;margin-top:.65rem}
+.pan{border-top:4px solid var(--teal)}
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;border:1px solid var(--rule);background:var(--rule);border-radius:.57rem;overflow:hidden;margin-top:1rem}
+.band>div{background:#f7f9fa;padding:.68rem .85rem;min-width:0}
+.band strong{font-size:1.16rem;display:block;line-height:1.4;margin-top:.1rem}
+.up,.warn{color:var(--red)}
+.down,.ok{color:var(--teal)}
+.badge{font-size:.82rem;background:var(--pale);font-weight:600;display:inline-block;border-radius:.26rem;padding:.08rem .42rem;white-space:nowrap}
+.badge.up{background:var(--sand)}
+.badge.down{background:var(--mint)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem}
+.row>section{margin:0}
+#scope{margin-top:.7rem;color:var(--teal);font-size:.94rem}
+#graph{width:100%;display:block;height:216px}
+#view{text-align:right;min-height:1.45rem}
+#cursor{width:100%;margin:0;display:block}
+#cursorText{font-size:.89rem;padding:.5em 0 .15em}
+fieldset{padding:0;border:0;min-width:0;margin:0}
+table{border-collapse:collapse;width:100%;white-space:normal;font-size:.93rem;line-height:1.45}
+td,th{padding:.62rem .34rem;text-align:right;border-bottom:1px solid #dae4e5}
+th{font-size:.8rem;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border:none}
+.tidy th,.tidy td{padding:.43rem .16rem}
+.tidy th:first-child,.tidy td:first-child{text-align:left}
+.tidy tr.hit,.lit{background:var(--mint)}
+.tidy a{white-space:nowrap}
+.summary{padding:.85rem 1rem;border-left:3px solid var(--teal);background:#edf6f3;margin:.75em 0}
+.extra{padding-left:.7em}
+.foot{display:flex;flex-wrap:wrap;gap:.48rem 1.15rem}
+.note+table,.chart{margin-top:.6rem}
+summary{cursor:pointer;font-size:.93rem;color:var(--blue);font-weight:600;padding:.4em 0}
+details{margin-top:.45em}
+#fit{margin:.65rem 0 .25rem;max-width:49rem}
+#fit td,#fit th{text-align:center}
+#fit td:first-child,#fit th:first-child{text-align:left}
+#fit td span{display:inline-block;font-weight:650}
+.line{height:.54em;position:relative;background:#eff3f4;border-radius:3px;width:100%;margin:auto}
+.line i,.line b{height:100%;position:absolute;display:block;border-radius:2px}
+.line i{width:1.3px;z-index:1;background:#445968;top:0}
+.line i.limit{background:var(--teal);height:180%;top:-40%}
+.line b{background:#d5763f;min-width:1px}
+.line b.neg{background:#168578}
+#cost .viz{width:22%;padding-inline:.8em}
+#cost a{text-decoration-style:dotted}
+#cost td:nth-child(2),#cost td:nth-child(3){white-space:nowrap}
+#cost .raw{width:16%}
+#cost td:last-child{white-space:nowrap}
+#cost td:last-child a{display:inline-block;padding:.1em .3em}
+#cost .range{font-size:.83rem;color:var(--muted);white-space:nowrap}
+.compare{margin:.82rem 0 .42rem}
+.compare label{display:flex;align-items:center;gap:.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.key{font-size:.87rem;color:var(--muted);line-height:1.55}
+.list{font-size:.93rem;line-height:1.65;padding-left:1.15rem;margin:.38rem 0}
+.list li+li{margin-top:.29rem}
+#answer{white-space:pre-line}
+#answer b{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.row,.two{grid-template-columns:minmax(0,1fr)}
+#cost .viz,.barsOnly{display:none}
+.ctrl.compare,.ctrl.compare label{align-items:flex-start}
+.band{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:590px){
+main,header>div,footer{width:94%}
+main{padding-top:1.2rem}
+body{font-size:15px}
+header>div{gap:.45rem}
+header button{padding:.22rem .6rem;min-height:2.2rem}
+section,.pan{padding:.92rem}
+.plot{margin:.72rem -.5rem;padding:.38rem .55rem}
+.band>div{padding:.5rem .62rem}
+.band strong{font-size:1.02rem}
+.ctrl.compare label{flex-direction:column;gap:.28rem}
+.ctrl.compare label,.ctrl.compare select{max-width:100%}
+#cost .raw,#cost .range{display:none}
+table,summary{font-size:.85rem}
+td,th{padding:.52rem .22rem}
+.tidy td,.tidy th{font-size:.8rem;padding:.44rem .12rem}
+.tidy th{font-size:.75rem}
+.badge{font-size:.76rem;padding:.05rem .25rem}
+#fit th,#fit td{font-size:.76rem;padding:.45em .18em}
+#fit td:first-child,#fit th:first-child{width:24%}
+#fit td span{font-size:.8rem}
+.examples button{font-size:.83rem}
+#cost td:first-child{max-width:86px}#cost td,#cost th{font-size:.79rem}#cost th:nth-child(3){width:24%}#cost th:last-child{max-width:55px}
+}
+@media print{
+ body{background:white;font-size:10pt}main,footer{width:100%}section,.pan{border:0;padding:.2cm 0;margin:.1cm 0}h2,h3{break-after:avoid}.plot,table,.summary,.band{break-inside:avoid}header,.examples,#cursor,button,details:not([open]){display:none}.row{display:block}.foot{display:none}
+}
+</style>
+</head>
+<body>
+<header><div><b>KERNSIGHT-REPAIR　/　RUST</b><div class="flex"><a id="home" href="index.html"></a><button id="language"></button></div></div></header>
+<main>
+<h1 id="title"></h1>
+<p id="intro" class="intro"></p>
+<noscript>本页的交互演示需要 JavaScript。离线版的中文手册可直接阅读。 / This interactive view needs JavaScript. <a href="guide/reviewer.pdf">复核手册</a> · <a href="manuscript/article.pdf">Article</a></noscript>
+<div class="pan">
+<label for="alert" id="choose"></label>
+<select id="alert"></select>
+<div id="examples" class="examples"></div>
+<div id="head" aria-live="polite"></div>
+</div>
+<section>
+<h2 id="h1"></h2>
+<div class="flex"><div id="signal"></div><div class="flex"><label id="postLabel" for="post"></label><select id="post"></select></div></div>
+<figure class="plot">
+<svg id="graph" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<label class="note" for="cursor" id="drag"></label>
+<input type="range" id="cursor" min="0" step="1" value="24">
+<figcaption id="cursorText"></figcaption>
+</figure>
+<table id="fit"></table>
+<div id="historyNote" class="note"></div>
+<div id="historyLinks" class="foot"></div>
+</section>
+<div class="row">
+<section><h2 id="h2"></h2><div id="members"></div></section>
+<section><h2 id="h3"></h2><div id="undo"></div></section>
+</div>
+<section>
+<h2 id="h4"></h2>
+<p id="localIntro"></p>
+<div id="controls" class="ctrl compare">
+<label><span id="capLabel"></span><select id="cap"><option value="10">0.1%</option><option value="20" selected>0.2%</option><option value="50">0.5%</option><option value="100">1%</option></select></label>
+<label><span id="modeLabel"></span><select id="mode"></select></label>
+</div>
+<div id="local"></div>
+</section>
+<section><h2 id="h5"></h2><div id="answer" class="summary" aria-live="polite"></div>
+<div class="flex"><p class="key" id="facts"></p><div class="examples"><button id="report"></button><button id="export"></button></div></div>
+<div id="links" class="foot"></div>
+</section>
+</main>
+<footer id="source" class="key"></footer>
+<script>
+"use strict";
+const study=__STUDY__;
+const $=id=>document.getElementById(id), put=(id,text)=>$(id).textContent=text, html=(id,markup)=>$(id).innerHTML=markup;
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keyRE=/^#(zh|en)-([0-9]+)$/;
+const initial=location.hash.match(keyRE);
+const valid=k=>study.data.find(d=>d.cell===Number(k));
+let en=initial ? initial[1]==="en" : navigator.language.split("-")[0]!=="zh";
+let current=(initial&&valid(initial[2]))||valid(195);
+let horizon=20, geom=null;
+const t=(zh,eng)=>en?eng:zh;
+const fmt=x=>x.toLocaleString("en-US"),pct=(x,y)=>100*(x-y)/y;
+const sign=(x,n=3)=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(n)+"%";
+const diff=(x,y)=>sign(pct(x,y));
+const tag=(s,style="")=>'<span class="badge '+style+'">'+s+'</span>';
+const url=(path,text)=>'<a href="'+path+'">'+text+'</a>';
+const pr=id=>url("https://github.com/rust-lang/rust/pull/"+id,"#"+id);
+const ul=arr=>'<ul class="list">'+arr.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const refs=arr=>'<div class="foot">'+arr.map(([link,label])=>url(link,label)).join("")+"</div>";
+const pair=(label,val)=>'<div><small>'+label+'</small><strong>'+val+'</strong></div>';
+const label=d=>d.name+" · "+d.profile+" · "+d.scenario;
+const list=arr=>arr.length?arr.map(n=>"#"+n).join(", "):t("无","None");
+const present=d=>!!d.measurements.parent;
+const selectors=[195,283,286,301,25];
+const groups=()=>({
+  leader:t("仅首项匹配","Leader only"), additional:t("仅其他项匹配","Other PRs only"),
+  overlap:t("首项与其他项重叠","Leader and others"), unmatched:t("无匹配","No match")
+});
+const outcome=(a,b,flag)=>flag?(b<a?tag(t("改善","Decrease"),"down"):tag(t("上升","Increase"),"up")):tag(t("无标记","No flag"));
+function setup(){
+ document.documentElement.lang=t("zh-CN","en");
+ put("home",t("研究入口","Study home"));
+ put("language",t("English","中文"));
+ put("title",t("跟着一条告警，看到修改后的结果","Follow one alert from merge to repair"));
+ put("intro",t("Rust 在 #165760 中合入 24 个改动，158 项编译任务触发指令数上升告警。单独加入 #165458 能重现其中 81 项，数量最多。我们称它为首项。选一条告警，看看查到首项能否解决问题。",
+ "Rust merged 24 changes in #165760. Instruction counts rose enough to trigger alerts on 158 compilation tasks. The leader, #165458, matched 81 of these alerts when applied on its own. Pick one alert to check the evidence."));
+ put("choose",t("告警配置　/　编号、基准、编译模式、场景","Alert  /  ID, benchmark, compilation profile and scenario"));
+ const names=groups();
+ $("alert").replaceChildren(...Object.keys(names).map(g=>{
+   const group=document.createElement("optgroup"); group.label=names[g];
+   for(const d of study.data.filter(d=>d.group===g)){
+     group.append(new Option(d.cell+"   "+label(d)+(present(d)?"":"  ·  "+t("未复测","no rebuild")),d.cell));
+   }
+   return group;
+ }));
+ const chips=[t("首项单独匹配","Leader match"),t("首项漏掉了什么？","Missed by leader"),t("两项都匹配","Two matches"),t("无匹配项","No match"),t("未做源码复测","Unmeasured")];
+ $("examples").replaceChildren(...chips.map((title,i)=>{
+   const b=document.createElement("button");b.textContent=title;b.dataset.key=selectors[i];
+   b.onclick=()=>navigate(selectors[i]);return b;
+ }));
+ [t("什么时候出现变化？","When did the count change?"),
+ t("哪项改动也触发了告警？","Which changes also triggered it?"),
+ t("后来真的撤回了，结果呢？","What happened at the actual revert?"),
+ t("重新编译，哪些修改能达标？","Which edits meet a local cost limit?"),
+ t("这一项能说明什么？","What can we conclude for this input?")].forEach((title,i)=>html("h"+(i+1),"<span>0"+(i+1)+"</span>"+title));
+ put("postLabel",t("从合入起的位置数","Positions from merge"));
+ $("post").replaceChildren(...study.windows.map(n=>new Option(String(n),n)));
+ $("post").value=horizon;
+ put("drag",t("拖动滑块或用方向键查看一次主线测量","Use the slider or arrow keys to inspect a main-branch measurement."));
+ put("capLabel",t("允许高于父版本","Allowed over parent"));
+ put("modeLabel",t("判定依据","Decision rule"));
+ const mode=$("mode").value||"median";
+ $("mode").replaceChildren(new Option(t("三次的中位数","Median of three"),"median"),new Option(t("全部九种配对","All nine pairs"),"range"));
+ $("mode").value=mode;
+ put("report",t("保存本项报告","Save report"));
+ put("export",t("下载记录 JSON","Save data as JSON"));
+ html("source",t("复核案例取自 ","This case uses ")+pr(165760)+t("。所有图表在本页离线计算。打开 GitHub 链接需要联网，查表和打开补丁文件请保留解压后的目录结构。",". Plots and summaries work offline. GitHub links require a connection. For the tables and patches, retain the extracted folder structure."));
+ refresh();
+}
+function navigate(id){
+ const hash="#"+t("zh","en")+"-"+id;
+ if(location.hash===hash){setHash();return;}
+ location.hash=hash;
+}
+function setHash(){
+ const m=location.hash.match(keyRE);
+ current=(m&&valid(m[2]))||valid(195);
+ if(m&&en!==(m[1]==="en")){en=!en;setup();}else refresh();
+}
+function refresh(){
+ const d=current;
+ document.title=label(d)+" · #165760 · KernSight-Repair";
+ $("alert").value=d.cell;
+ document.querySelectorAll("#examples button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.key)===d.cell));
+ const [a,b]=d.revert;
+ html("head",'<div id="scope">'+escapeHTML(label(d))+"　/　"+d.tier+" · x86-64 Linux · LLVM · "+d.threads+t(" 线程"," thread"+(d.threads===1?"":"s"))+'</div>'+
+ '<div class="band">'+pair(t("合入后","At merge"),'<span class="up">'+diff(d.whole,d.parent)+'</span>')+
+ pair(t("匹配的改动","Matching changes"),d.hits.length+" / 24")+
+ pair(t("撤回相对其前一版","At actual revert"),diff(b,a))+
+ pair(t("源码复测","Source rebuilds"),present(d)?(Object.keys(d.measurements).length+t(" 个版本"," versions")):t("未测","Not measured"))+'</div>');
+ $("cursor").value=study.at;
+ historyView();memberView();revertView();localView();
+}
+function lineMark(x){
+ return x==="+"?'<span class="up" aria-label="'+t("上升","Increase")+'">↑</span>':x==="-"?'<span class="down" aria-label="'+t("下降","Decrease")+'">↓</span>':"·";
+}
+function historyView(){
+ const d=current;
+ html("signal",fmt(d.parent)+" → "+fmt(d.whole)+" "+t("条指令","instructions")+"　"+tag(diff(d.whole,d.parent),"up"));
+ const headers=study.windows.concat(t("全程","Full"));
+ const col=(c,i,elem)=>'<'+elem+(headers[i]===horizon?' class="lit"':'')+'>'+c+'</'+elem+'>';
+ html("fit","<thead><tr><th>"+t("变点法","Method")+"</th>"+headers.map((s,i)=>col(s,i,"th")).join("")+"</tr></thead><tbody>"+
+ ["BinSeg","PELT"].map((s,j)=>"<tr><td>"+s+"</td>"+d.fits.map((chars,i)=>col(lineMark(chars[j]),i,"td")).join("")+"</tr>").join("")+"</tbody>");
+ put("historyNote",t("横轴按主线记录排序，0 是合入。纵轴相对合入前一项。曲线采用平台历史图的单精度读数，上方则是原始计数。每列用合入前 24 项和从合入起的相应项数重新分段。最后一列用整段连续历史。↑ 表示在合入处找到上升变点，· 表示没有分界。加入后来的数据可能改变判断。",
+ "Position 0 is the merge. The graph uses the history service’s single-precision values relative to the prior position. Exact comparison counts appear above. Each fit uses 24 earlier positions and the indicated number starting at the merge. Full uses the complete contiguous history. ↑ marks an upward break at the merge, · no break. Later observations can change the result."));
+ html("historyLinks",url("history/trace.csv.gz",t("历史读数","Time series"))+url("results/segmentation_keys.csv",t("逐配置结果","Fitted directions"))+url("SEGMENTATION.md",t("变点方法","Segmentation methods")));
+ $("cursor").max=study.at+horizon-1;
+ draw();
+}
+function draw(){
+ const d=current,svg=$("graph"),n=study.at+horizon;
+ const w=Math.max(svg.clientWidth,210),h=216,left=53,right=w-10,top=35,bottom=h-31;
+ const ys=d.history.slice(0,n).map(v=>pct(v,d.history[study.at-1]));
+ const low=Math.min(...ys),high=Math.max(...ys),span=Math.max(.01,high-low);
+ const bound=span/3,base=10**Math.floor(Math.log10(bound)),step=[1,2,2.5,5,10].find(f=>f*base>=bound)*base;
+ const min=Math.floor(low/step)*step,max=Math.ceil(high/step)*step;
+ const x=i=>left+(right-left)*i/(n-1), y=v=>bottom-(bottom-top)*(v-min)/(max-min||1);
+ geom={n,w,x,y,ys,left,right,top,bottom};
+ const text=(a,b,content,side="middle",color="#516575",bold=400)=>'<text x="'+a+'" y="'+b+'" fill="'+color+'" font-weight="'+bold+'" text-anchor="'+side+'" font-size="11.5">'+content+'</text>';
+ const rule=(a,b,c,e,color="#dbe5e7",dotted=false)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'" stroke="'+color+'" '+(dotted?'stroke-dasharray="4 3"':'')+'/>';
+ let s='<rect x="'+x(study.at)+'" y="'+top+'" width="'+(right-x(study.at))+'" height="'+(bottom-top)+'" fill="#f0f8f6"/>';
+ for(let i=0;i<=Math.round((max-min)/step);i++){
+   const tick=min+i*step,nearZero=Math.abs(tick)<step/100;
+   const mark=nearZero?"0%":Number(tick.toPrecision(4)).toString().replace("-","−")+"%";
+   s+=rule(left,y(tick),right,y(tick),nearZero?"#95aab5":"#d7e3e5")+text(left-7,y(tick)+4,mark,"end");
+ }
+ const ticks=Array.from({length:n},(_,i)=>i-study.at).filter(v=>v%(w<460?10:5)===0);
+ for(const u of ticks)s+=text(x(u+study.at),bottom+20,u>0?"+"+u:u);
+ const event=(j,txt,col)=>{
+   let a=x(j);
+   let side=j===study.at?"end":"start";
+   if(a+52>w)side="end";
+   const small=w<415;
+   const second=j!==study.at;
+   const py=second&&(small||a+52>w)?30:15;
+   return rule(a,py+3,a,bottom,col,true)+text(a+(side==="end"?-3:3),py,txt,side,col,650);
+ };
+ s+=event(study.at,t("合入","Merge"),"#9b380e");
+ if(study.revert<n)s+=event(study.revert,t("撤回","Revert"),"#00695e");
+ s+='<polyline stroke="#2d567a" fill="none" stroke-width="1.8" points="'+ys.map((p,i)=>x(i)+","+y(p)).join(" ")+'"/>';
+ for(let i=0;i<n;i++){
+   let special=i===study.at||i===study.revert;
+   s+='<circle cx="'+x(i)+'" cy="'+y(ys[i])+'" r="'+(special?4.2:(w<470?1.7:2.4))+'" fill="'+(i===study.at?"#b1461b":i===study.revert?"#00695e":"#2d567a")+'"/>';
+ }
+ svg.setAttribute("aria-label",t("合入前后主线指令数相对变化","Relative instruction counts across the merge"));
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ svg.innerHTML=s+'<g id="point"></g>';
+ hover();
+}
+function hover(){
+ const i=+$("cursor").value,x=geom.x(i),y=geom.y(geom.ys[i]),offset=i-study.at;
+ const s=study.commits[i],loc=(offset>0?"+":"")+offset;
+ html("point",'<path d="M '+x+' '+geom.top+' V '+geom.bottom+'" stroke="#142f42" opacity=".65"/><circle r="6" fill="none" stroke="#142f42" stroke-width="2" cx="'+x+'" cy="'+y+'"/>');
+ html("cursorText",t("位置 ","Position ")+loc+"　"+url("https://github.com/rust-lang/rust/commit/"+s,s.slice(0,8))+"　"+fmt(current.history[i])+"　"+sign(geom.ys[i]));
+ $("cursor").setAttribute("aria-valuetext",$("cursorText").textContent);
+}
+function memberView(){
+ const d=current,arr=d.members.slice().sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+ const row=([id,count,flag])=>{
+  const yes=d.hits.includes(id);
+  return '<tr class="'+(yes?"hit":"")+'"><td>'+pr(id)+'</td><td>'+fmt(count)+'</td><td>'+diff(count,d.parent)+'</td><td>'+outcome(d.parent,count,flag)+'</td></tr>';
+ };
+ const table=a=>'<table class="tidy"><thead><tr><th>PR</th><th>'+t("指令数","Count")+'</th><th>'+t("变化","Change")+'</th><th>'+t("平台","Service")+'</th></tr></thead><tbody>'+a.map(row).join("")+"</tbody></table>";
+ const lead=d.members.find(r=>r[0]===165458);
+ const rows=arr.filter(r=>d.hits.includes(r[0])||r===lead);
+ const group=groups()[d.group];
+ const msg=d.hits.length?d.hits.map(pr).join(", "):t("24 个改动单独测试都没有触发同向告警。","No individual change triggered the same alert.");
+ html("members",'<p>'+tag(group)+'　'+msg+'</p><p class="note">'+t("把每个 PR 分别加到同一个父版本上。首项 #165458 在整批任务中匹配最多，先列出它和本项的匹配。","Each PR was applied to the same parent. The table includes #165458, the leading PR across all tasks, and all matches here.")+'</p>'+table(rows)+
+ '<details><summary>'+t("展开全部 24 项","Show all 24 comparisons")+'</summary>'+table(arr)+'</details>'+
+ '<p class="note">'+t("平台按每项任务的历史波动给出标记。两次都出现告警，仍有可能不是同一段代码导致的。","Service flags depend on historical variation. The same alert can arise from different operations.")+'</p>'+
+ refs([["archive/instructions.csv.gz",t("原始比较","Archived comparisons")],["explorer.html#165760",t("模拟排查顺序","Simulate inspection")]]));
+}
+function revertView(){
+ const [a,b,flag]=current.revert;
+ const yes=b<a&&flag;
+ const m=current.measurements;
+ const localA=m["drop-a"];
+ const detail=localA?'<p>'+t("另做一次本地对照。在原合并代码上只撤掉首项，指令数较未撤回的合并版本变化了 ","In a separate local comparison, removing only the leader from the original merged code changed the count by ")+
+ '<strong>'+diff(localA[1],m.whole[1])+'</strong>'+t("。这里比较两个源码版本的中位数。"," relative to the merge, using medians.")+'</p>':"";
+ html("undo",'<p>'+t("约 42 小时后，Rust 团队在 ","Around 42 hours later, Rust ")+pr(165856)+t(" 撤回了 "," reverted ")+pr(165458)+t("。只和撤回前一版比较。",". Compare with the revision immediately before this revert.")+'</p>'+
+ '<div class="summary"><strong>'+fmt(a)+" → "+fmt(b)+'</strong><br>'+diff(b,a)+'　'+outcome(a,b,flag)+'</div>'+
+ '<p>'+t(yes?"这次撤回时，当前任务出现了改善标记。":"这次撤回时，当前任务没有改善标记。",yes?"The service flagged an improvement on this task at the revert.":"The service did not flag an improvement on this task at the revert.")+'</p>'+detail+
+ '<p class="note">'+t("撤回让一组 32 位 Windows 符号的后缀又错了。恢复性能仍需检查原本要实现的功能。","The revert brought back incorrect suffixes on 32-bit Windows symbols. A lower count alone cannot validate the fix.")+'</p>'+
+ refs([["results/actions.csv",t("撤回记录","Revert comparisons")],["abi/README.md",t("Windows 检查","Windows checks")]]));
+}
+const VERSIONS=["whole","drop-a","drop-b","drop-c","drop-d","replacement","both","joint","fuse","inline"];
+function versionName(s){
+ const names={whole:t("整批","Merge"),replacement:t("替代实现","Replace A"),both:t("再加 Peek","+ Peek"),joint:"Joint",fuse:"Fuse",inline:"Fuse + Inline"};
+ return names[s]||t("撤 ","Drop ")+s.slice(-1).toUpperCase();
+}
+function costState(d,v,cap,rule){
+ const a=d.measurements[v],b=d.measurements.parent;
+ if(!a)return null;
+ const passed=(x,y)=>x*10000<=y*(10000+cap);
+ const verdict=rule==="median"?(passed(a[1],b[1])?1:-1):passed(a[2],b[0])?1:passed(a[0],b[2])?0:-1;
+ return {verdict,low:pct(a[0],b[2]),high:pct(a[2],b[0]),mid:pct(a[1],b[1])};
+}
+function status(i){
+ return i>0?t("达标","Within"):i<0?t("超标","Over"):t("不确定","Uncertain");
+}
+function rawPath(d,v){
+ const dir=v==="inline"?"sites/early":v.startsWith("drop-")?"removals":(v==="fuse"||!d.original)?"fusion":"transfer";
+ return "repair/"+dir+"/observations/"+v+"-"+d.cell+".json";
+}
+const fullBehavior=v=>study.probes[v].passed.length===4;
+function behaviorNames(){
+ return {symbol:t("32 位 Windows 符号","32-bit Windows symbols"),diagnostic:t("字段诊断","field-read diagnostic"),move:t("Move 测试","Move test"),span:t("宏的源位置","macro source position")};
+}
+function behaviors(tag){
+ const test=study.probes[tag],n=test.passed.length;
+ return url(test.path,'<span class="'+(fullBehavior(tag)?'down':'up')+'">'+n+' / 4</span>');
+}
+function verdicts(d){
+ return VERSIONS.filter(v=>d.measurements[v]&&fullBehavior(v)&&
+  costState(d,v,Number($("cap").value),$("mode").value).verdict===1);
+}
+function localView(){
+ const d=current, cap=Number($("cap").value), rule=$("mode").value;
+ $("controls").hidden=!present(d);
+ if(!present(d)){
+  put("localIntro",t("没有测量这项任务的源码版本。合入前的公开计数为 ","No local source builds for this task. The archived parent count was ")+fmt(d.parent)+t("，高于十亿条指令的入选上限。",", above the one-billion-instruction selection limit."));
+  html("local",refs([["repair/transfer/menu.csv",t("158 项入选清单","Selection for 158 alerts")],["repair/transfer/PLAN.md",t("选择规则","Selection rule")]]));
+  reportView();return;
+ }
+ const ms=d.measurements,order=VERSIONS.filter(v=>ms[v]);
+ const result=Object.fromEntries(order.map(v=>[v,costState(d,v,cap,rule)]));
+ put("localIntro",t("从同一份源码起点构建各版本，用 Cachegrind 分别测三次。这里的基准是本地父版本，中位数为 ","Each version was built from a common source history and measured three times under Cachegrind. The reference is the local parent, with a median of ")+fmt(ms.parent[1])+t(" 条指令。平台和本地的读数不能混用。"," instructions. Service counts use different conditions."));
+ const values=Object.values(result).map(x=>x.mid);
+ const low=Math.min(...values,0),high=Math.max(...values,cap/100);
+ const offset=x=>100*(x-low)/(high-low);
+ const row=v=>{
+   const x=result[v],at=offset(x.mid),zero=offset(0);
+   const bar='<div class="line"><i style="left:'+zero+'%"></i><i class="limit" style="left:'+offset(cap/100)+'%"></i><b class="'+(x.mid<0?'neg':'')+'" style="left:'+Math.min(zero,at)+'%;width:'+Math.abs(at-zero)+'%"></b></div>';
+   return '<tr data-version="'+v+'"><td>'+url(rawPath(d,v),versionName(v))+'</td><td class="raw">'+fmt(ms[v][1])+'</td><td>'+sign(x.mid)+'</td><td class="viz">'+bar+'</td><td class="range">'+sign(x.low)+" … "+sign(x.high)+'</td><td data-verdict="'+x.verdict+'">'+tag(status(x.verdict),x.verdict===1?"down":x.verdict===-1?"up":"")+'</td><td>'+behaviors(v)+'</td></tr>';
+ };
+ const labels=[t("版本","Version"),t("指令中位数","Median"),t("相对基准","Change"),t("中位数与限额","Median and limit"),t("配对变化范围","Range across pairs"),t("成本","Cost"),t("行为","Checks")];
+ const head='<thead><tr>'+labels.map((s,i)=>'<th class="'+(["","raw","","viz","range","",""][i])+'">'+s+'</th>').join("")+'</tr></thead>';
+ const lost=order.filter(v=>!fullBehavior(v)).map(v=>versionName(v)+"　"+
+   Object.entries(behaviorNames()).filter(([tag])=>!study.probes[v].passed.includes(tag)).map(e=>e[1]).join(", "));
+ const defs=[
+ t("每种撤回都从原合并版本单独删除一项。A 是 ","Each removal starts from the merged version. A is ")+pr(165458)+", B "+pr(164217)+", C "+pr(165569)+", D "+pr(165047)+t("。","."),
+ t("替代实现用 ","Replace A applies ")+pr(165881)+t(" 换掉 A，再加 Peek 复用解析器的前瞻结果。Joint 在此基础上区分两种死代码检查。"," in place of A. Peek then reuses a parser lookup. Joint also separates two kinds of visits in dead-code analysis."),
+ t("Fuse 在 Joint 上共用一次符号扫描。另一次带检查的运行观察到 ","Fuse shares a symbol scan on top of Joint. A separate checking build recorded ")+fmt(d.scan[0])+t(" 次访问，复用 ", " visits and ")+fmt(d.scan[1])+t(" 个名称。Inline 再把单个读取位置直接存在表内。"," names reused. Inline also stores a single reader directly in the table.")
+ ];
+ html("local",'<table id="cost">'+head+'<tbody>'+order.map(row).join("")+'</tbody></table>'+
+ '<p class="note"><span class="barsOnly">'+t("图中深色线为零，绿线为限额。","The dark line marks zero and the green line marks the limit.")+'</span> '+t("按未舍入的指令数判定。选择全部配对时，只有九对都达标或都超标才下结论。","Decisions use exact counts. All pairs must agree for a definite range verdict.")+'</p>'+
+ '<p class="note">'+t("行为列核对四个单独样例，使用和本项成本测试相同的编译器文件。分别检查 Windows 符号、字段诊断、Move 测试和宏的源位置。点击分数可查看记录。","Checks use separate examples on the same compiler files. They cover Windows symbols, a field-read diagnostic, a Move test and a source position. Select a score for its record.")+'</p>'+
+ (lost.length?'<details><summary>'+t("哪些行为没有保留？","Which checks failed?")+'</summary>'+ul(lost)+'</details>':'')+
+ '<details><summary>'+t("各版本怎么改的？","What changed in each version?")+'</summary>'+ul(d.original?defs:defs.slice(1))+'</details>'+
+ '<details id="raw"><summary>'+t("查看三次读数和九种配对的范围","All three readings and the range across nine pairs")+'</summary><ul class="list">'+
+ ["parent",...order].map(v=>'<li>'+url(rawPath(d,v),v==="parent"?t("父版本","Parent"):versionName(v))+"　"+ms[v].map(fmt).join(" / ")+(v==="parent"?"":"　"+sign(result[v].low)+" … "+sign(result[v].high))+'</li>').join("")+'</ul><p class="note">'+t("三次读数按从小到大排列。配对范围不是置信区间。","Triplicates appear in sorted order. The range across pairs is descriptive.")+'</p></details>'+
+ '<p class="note">'+(d.original?t("本项在最初 31 项复测中。","One of the initial 31 tasks."):t("本项在后加的 27 项复测中，只比较部分版本。","One of 27 additional tasks. Fewer variants were measured."))+" "+
+ t("四个样例无法证明任意程序的行为都不变。","Four examples cannot establish equivalence on all programs.")+'</p>'+
+ refs([["interventions.html",t("检查功能约束","Inspect behavior")],["repair/fusion/from-165760.patch",t("Fuse 补丁","Fuse patch")],["repair/sites/early/from-165760.patch",t("加入 Inline","With Inline")],["repair/fusion/results/walk_cells.csv",t("符号复用次数","Symbol reuse")]]));
+ reportView();
+}
+function snapshot(){
+ const d=current,mode=$("mode").value,cap=Number($("cap").value);
+ const decisions={};
+ if(present(d))for(const v of VERSIONS)if(d.measurements[v]){
+   const r=costState(d,v,cap,mode);
+   decisions[v]={verdict:r.verdict===1?"within":r.verdict===-1?"over":"uncertain",median_pct:r.mid,low_pct:r.low,high_pct:r.high};
+ }
+ return {rollup:165760,leader:165458,actual_revert:165856,at_index:study.at,revert_index:study.revert,commits:study.commits,
+   horizons:[...study.windows,"full"],fit_order:["BinSeg","PELT"],members_schema:["pr","value","flag"],revert_schema:["base","value","flag"],
+   measurement_order:["minimum","median","maximum"],configuration:d,behavior:Object.fromEntries(Object.entries(study.probes).filter(([v])=>d.measurements[v])),both_on_this_input:verdicts(d),view:{horizon,cost_limit_bp:cap,rule:mode},decisions};
+}
+function summary(){
+ const d=current,s=snapshot(),f=d.fits[study.windows.indexOf(horizon)];
+ const m=f==="++"?t("两种方法都在合入处找到上升变点。","Both methods find an upward change point at the merge."):
+   f.includes("+")?t("仅一种方法在合入处找到上升变点。","One method finds an upward change point at the merge."):
+   t("两种方法都未在合入处找到上升变点。","Neither method finds an upward change point at the merge.");
+ const one=t("从合入起保留 ","With ")+horizon+t(" 个位置，"," positions from the merge, ")+(en?m[0].toLowerCase()+m.slice(1):m);
+ const two=groups()[d.group]+(d.hits.length?"　"+list(d.hits):"")+t("。实际撤回首项时，",". At the actual revert of the leader, ")+
+ ((d.revert[2]&&d.revert[1]<d.revert[0])?t("这一项有改善标记。","this task had an improvement flag."):t("这一项没有改善标记。","this task had no improvement flag."));
+ const three=present(d)?t("本地限额 ","Local cap ")+(s.view.cost_limit_bp/100)+"% · "+$("mode").selectedOptions[0].text+"　"+
+ ["whole","joint","fuse","inline"].filter(v=>s.decisions[v]).map(v=>versionName(v)+" "+status(costState(d,v,s.view.cost_limit_bp,s.view.rule).verdict)).join("  /  "):
+ t("没有本地复测，不能判断这些补丁对本项的效果。","Local measurements are missing. This task cannot establish a patch effect.");
+ return [one,two,three,...(present(d)?[t("同时通过本项成本限制和四个行为样例的版本有 ","Versions within this limit and passing all four checks — ")+(verdicts(d).map(versionName).join(", ")||t("零个","none"))]:[])].join("\n");
+}
+function reportView(){
+ put("answer",summary());
+ put("facts",t("结论只适用于这里的任务和测量条件。","This verdict concerns one task and the measured conditions."));
+ html("links",url("guide/reviewer.pdf",t("中文复核手册","Chinese review guide"))+url("manuscript/article.pdf",t("英文论文正文","Article"))+
+   url("repair/sites/early/results/early_service.csv",t("全部 158 项对照","All 158 inputs"))+
+   url("repair/transfer/menu.csv",t("筛选清单","Selection table"))+url("repair/fusion/COMBINED.md",t("代码核验","Verify source changes")));
+}
+function report(){
+ const d=current,s=snapshot();
+ return [
+ "KernSight-Repair   /   Rust #165760   /   "+d.cell+"   "+label(d),d.tier+" · x86-64 Linux · "+d.backend+" · "+d.threads+t(" 线程"," thread(s)"),
+ "",t("平台合入前后","Service, merge")+"   "+fmt(d.parent)+" → "+fmt(d.whole)+"   "+diff(d.whole,d.parent),
+ t("实际撤回 #165856","Actual revert #165856")+"   "+fmt(d.revert[0])+" → "+fmt(d.revert[1])+"   "+diff(d.revert[1],d.revert[0]),
+ "",summary(),"",t("各 PR 单独加到同一父版本后","Each PR on the same parent"),
+ ...d.members.map(([n,count,flag])=>"#"+n+"   "+fmt(count)+"   "+diff(count,d.parent)+"   "+(flag?(count>d.parent?"↑":"↓"):"·")),
+ "",...(present(d)?[t("本地计数从小到大排序，百分比相对本地父版本，达标只指成本。","Local triplicates sorted, percentages relative to local parent. Verdicts describe cost only."),
+   ...Object.entries(d.measurements).map(([v,counts])=>v+"   "+counts.map(fmt).join(" / ")+(s.decisions[v]?"   "+sign(s.decisions[v].median_pct)+"   "+status(costState(d,v,s.view.cost_limit_bp,s.view.rule).verdict)+"   "+s.behavior[v].passed.map(what=>behaviorNames()[what]).join(", "):""))
+ ]:[]),"",t("资料见复核包内的 trace.html 和 repair/transfer/menu.csv。","See trace.html and repair/transfer/menu.csv in the review package."),
+ "https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups",""
+ ].join("\n");
+}
+function save(data,ext,mime){
+ const a=document.createElement("a"),path=URL.createObjectURL(new Blob([data],{type:mime+";charset=utf-8"}));
+ a.href=path;a.download="rust-165760-"+current.cell+"."+ext;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),30000);
+}
+$("alert").onchange=e=>navigate(+e.target.value);
+$("language").onclick=()=>{en=!en;setup();navigate(current.cell);};
+$("post").onchange=e=>{horizon=Number(e.target.value);historyView();reportView();};
+$("cursor").oninput=hover;
+$("graph").onclick=e=>{
+ const rect=$("graph").getBoundingClientRect();
+ const i=Math.round(((e.clientX-rect.left)*geom.w/rect.width-geom.left)/(geom.right-geom.left)*(geom.n-1));
+ $("cursor").value=Math.max(0,Math.min(geom.n-1,i));hover();
+};
+$("cap").onchange=localView;
+$("mode").onchange=localView;
+$("report").onclick=()=>save(report(),"txt","text/plain");
+$("export").onclick=()=>save(JSON.stringify(snapshot(),null,2)+"\n","json","application/json");
+window.addEventListener("hashchange",setHash);
+window.addEventListener("resize",draw);
+setup();
+</script>
+</body>
+</html>

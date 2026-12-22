@@ -176,6 +176,7 @@ td,th{padding-inline:4px}.row .tag{font-size:11px;padding:1px 4px}.sub,#graph,.e
   <div id="fieldGroup">
     <label class="field"><span id="workLabel"></span><select id="workKey"></select></label>
     <p id="fieldHits"></p>
+    <a id="evidence" href="trace.html"></a>
   </div>
   <div class="scroll"><table id="workTable"></table></div>
   <p class="note" id="workNote"></p>
@@ -515,6 +516,8 @@ function showWork(){
   const hits=item.hits.map(a=>`${a} (#${names[a]})`).join(' + ')||none();
   const desc=`${item.key} · ${item.title} · ${item.profile} · ${item.scenario} · ${item.category}`;
   html('fieldHits',esc(desc)+'<br>'+t('服务中曾匹配','Service matches')+'　<b>'+esc(hits)+'</b>');
+  el('evidence').href='trace.html#'+(en?'en':'zh')+'-'+item.key;
+  put('evidence',t('查看本项历史曲线、实际撤回和后续补丁','See the history, actual revert and later patches for this task'));
   const labels=[t('本地编译器','Local compiler'),t('相对 W','vs W'),t('相对 P','vs P'),t('本项对 P','Cap vs P'),t('31 项通过数','Passes of 31')];
   const cols=arr=>arr.map((v,i)=>`<td data-label="${esc(labels[i])}">${v}</td>`).join('');
   const result=Object.entries(edits).filter(([key])=>item.counts[key]).map(([key,title])=>{
