@@ -23,7 +23,7 @@ def table(name):
         return list(csv.DictReader(stream))
 
 
-def one(name, **filters):
+def one(name, /, **filters):
     selected = [r for r in table(name) if all(r[k] == str(v) for k, v in filters.items())]
     check(len(selected) == 1, f"expected one row for {name} {filters}, found {len(selected)}")
     return selected[0]

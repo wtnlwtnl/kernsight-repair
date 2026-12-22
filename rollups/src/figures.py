@@ -1743,6 +1743,124 @@ def removals():
     save(fig, 19)
 
 
+def shared_walk():
+    """Mechanism in the checker, contrasts from independent uninstrumented binaries."""
+    folder = "repair/fusion/results"
+    data = read("fusion_probes", folder, keep_default_na=False)
+    matrix = read("fusion_matrix", folder)
+    d = matrix.query("name == 'debug_link' and position == 1").squeeze()
+    fig, ax = canvas(100)
+    label(ax, 0.65, 97, "a", "Preparing the Debug Hello executable")
+
+    def arrow(x, y, x2, y2, color=FADE):
+        ax.annotate(
+            "",
+            xy=(x2, y2),
+            xytext=(x, y),
+            arrowprops=dict(
+                arrowstyle="-|>", lw=0.95, mutation_scale=8, shrinkA=0, shrinkB=0, color=color
+            ),
+        )
+
+    def node(x, y, width, height, title, sub, accent):
+        box(ax, x, y, width, height, PALE if accent != TEAL else LT, radius=1.15)
+        text(ax, x + width / 2, y + height / 2 + 1.88, title, accent, True, "center", 8.3)
+        text(ax, x + width / 2, y + height / 2 - 2.15, sub, INK, False, "center", 8.1)
+
+    def count(n):
+        return f"{int(n):,}"
+
+    node(0.65, 81, 33, 11, "Export scan", count(d.before_export) + " visits", BLUE)
+    node(0.65, 68.1, 33, 11, "Link scan", count(d.before_link) + " visits", BLUE)
+    node(42.7, 72.7, 33.2, 14.8, "Shared scan", count(d.after) + " visits", TEAL)
+    node(
+        84.7,
+        81,
+        33.6,
+        11,
+        "Exports",
+        count(d.exports) + (" entry" if d.exports == 1 else " entries"),
+        INK,
+    )
+    node(84.7, 68.1, 33.6, 11, "Link list", count(d.links) + " entries", INK)
+    for a in (-1, 1):
+        arrow(34.3, 80.1 + a * 6.6, 42.1, 80.1 + a * 2.6, BLUE)
+        arrow(76.5, 80.1 + a * 2.6, 84.1, 80.1 + a * 6.6, TEAL)
+    text(
+        ax,
+        59.3,
+        69.2,
+        count(d.shared) + (" name reused" if d.shared == 1 else " names reused"),
+        TEAL,
+        True,
+        "center",
+        8.15,
+    )
+    text(ax, 17.1, 64.8, "Before", FADE, True, "center", 7.9)
+    text(ax, 59.3, 64.8, "After", FADE, True, "center", 7.9)
+    text(ax, 101.5, 64.8, "Same order", FADE, True, "center", 7.9)
+    line(ax, 0.65, 61.8, 118.3, 61.8)
+    label(ax, 0.65, 58, "b", "Change after sharing the scan, relative to each starting version (%)")
+    text(ax, 0.8, 52, "Start", FADE, True, sz=8)
+    text(ax, 16.1, 52, "Output", FADE, True, sz=8)
+    bases = {"A-111": "W", "Z-111": "W − A", "joint": "Joint"}
+    b = data[data.input.isin(["hello_debug", "hello_opt"])]
+    check(b.step_min_bp.min() >= -25 and b.step_max_bp.max() <= 15, "contrast outside axis")
+    for x, k, title in [(35, "hello_debug", "Debug"), (77, "hello_opt", "Optimized")]:
+        text(ax, x + 14.1, 52, title, INK, True, "center", 8.4)
+
+        def xpos(delta, start=x):
+            return start + 17.15 + 0.665 * delta
+
+        for tick in [-20, -10, 0, 10]:
+            line(
+                ax,
+                xpos(tick),
+                7.7,
+                xpos(tick),
+                48.6,
+                c=GRID if tick else GREY,
+                lw=0.85 if tick else 0.65,
+            )
+            text(ax, xpos(tick), 4.4, f"{tick / 100:g}".replace("-", "−"), FADE, False, "center", 7.9)
+        for i, (variant, name) in enumerate(bases.items()):
+            for j, mode in enumerate(["link", "object"]):
+                y = 44.8 - 13.5 * i - 5.7 * j
+                if k == "hello_debug":
+                    if j == 0:
+                        text(ax, 0.75, y, name, INK, True, sz=8.1)
+                    text(ax, 16.1, y, "Executable" if j == 0 else "Object", FADE, False, sz=8.0)
+                r = b[(b.input == k) & (b.previous == variant) & (b["mode"] == mode)].squeeze()
+                color = TEAL if j == 0 else BLUE
+                lo, hi, mid = map(xpos, (r.step_min_bp, r.step_max_bp, r.step_bp))
+                line(ax, lo, y, hi, y, c=color, lw=1.2)
+                for edge in [lo, hi]:
+                    line(ax, edge, y - 1, edge, y + 1, c=color, lw=0.9)
+                ax.plot(
+                    mid,
+                    y,
+                    marker="o" if j == 0 else "s",
+                    ms=5.4,
+                    mfc=color,
+                    mec=WHITE,
+                    mew=0.66,
+                    lw=0,
+                )
+                text(
+                    ax,
+                    x + 40.7,
+                    y,
+                    ("{:+.3f}".format(r.step_bp / 100)).replace("-", "−"),
+                    color,
+                    j == 0,
+                    "right",
+                    7.9,
+                )
+    for yy in (49, 35, 21.5, 7.7):
+        line(ax, 0.65, yy, 118.3, yy)
+    save(fig, 20)
+
+
 def main():
     functions = [
         design,
@@ -1764,6 +1882,7 @@ def main():
         parser_edits,
         repair_grid,
         removals,
+        shared_walk,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

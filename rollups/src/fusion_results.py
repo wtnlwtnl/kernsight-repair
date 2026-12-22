@@ -274,10 +274,24 @@ def results(folder):
     verify_inputs()
     measured, reports = versions(folder)
     matrix_data = read(folder / "checked.json")
+    ordered = matrix(matrix_data)
+    active = [r for r in ordered if r["position"]]
     drivers = [r["driver"] for r in reports] + [matrix_data["binaries"]["driver"]]
     check(len(set(drivers)) == len(drivers), "duplicate driver")
     return dict(
-        fusion_matrix=matrix(matrix_data),
+        fusion_matrix=ordered,
+        fusion_coverage=[
+            dict(
+                condition="checked",
+                invocations=len(matrix_data["cases"]),
+                reached=len({r["name"] for r in active}),
+                configurations=len(active),
+                nonempty=sum(r["after"] > 0 for r in active),
+                dual=sum(min(r["before_export"], r["before_link"]) > 0 for r in active),
+                unequal_names=sum(r["different_names"] > 0 for r in active),
+                reused=sum(r["shared"] > 0 for r in active),
+            )
+        ],
         fusion_versions=reports,
         fusion_probes=list(panels(measured)),
         fusion_score=list(summary(measured, reports)),

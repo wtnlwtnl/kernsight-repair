@@ -581,6 +581,90 @@ def transfer_deletions(m):
     )
 
 
+def shared_scan(m):
+    base = "repair/fusion/results/fusion_"
+    m.group(
+        base + "coverage",
+        "walk.",
+        {
+            "commands": "invocations",
+            "configurations": "configurations",
+            "nonempty": "nonempty",
+            "dual": "dual",
+        },
+        condition="checked",
+    )
+    for k, fields in (
+        (
+            "debug_link",
+            {
+                "visits": ("before_export", grouped_integer),
+                "shared": "shared",
+                "exports": "exports",
+                "keep": "links",
+            },
+        ),
+        ("dylib", {"reused": ("shared", grouped_integer)}),
+    ):
+        m.group(base + "matrix", "walk.", fields, name=k, position=1)
+    m.group(
+        base + "versions", "walk.", {"parser": "syntax", "messages": "diagnostic_tests"}, label="fuse"
+    )
+    m.group(
+        base + "ui_summary",
+        "walk.",
+        {"ok": ("fuse_ok", grouped_integer), "failed": "fuse_failed", "ignored": "fuse_ignored"},
+        mode="compile",
+    )
+    for k in ("positive", "edition", "panic"):
+        m.group(base + "ui_summary", "walk.", {k: "fuse_ok"}, mode=k)
+    m.group(
+        base + "probes",
+        "walk.",
+        {"debug": ("parent_bp", from_bp), "debug.high": ("parent_max_bp", from_bp)},
+        label="fuse",
+        mode="link",
+        input="hello_debug",
+    )
+    m.group(
+        base + "probes",
+        "walk.",
+        {"short": ("parent_bp", from_bp)},
+        label="fuse",
+        mode="link",
+        input="path1",
+    )
+    m.group(
+        base + "interaction",
+        "walk.",
+        {
+            "with": ("with_a", grouped_integer),
+            "without": ("without_a", grouped_integer),
+            "gap": ("high", increase_count),
+        },
+        mode="link",
+        input="hello_debug",
+    )
+    m.group(
+        base + "score",
+        "walk.",
+        {"objects": "after_fail"},
+        label="fuse",
+        mode="object",
+        measure="median",
+        cap_bp=20,
+    )
+    m.group(
+        base + "score",
+        "walk.",
+        {"missed": "after_fail"},
+        label="walk-w",
+        mode="link",
+        measure="median",
+        cap_bp=20,
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -609,6 +693,7 @@ def report():
     component_checks(m)
     later_observations(m)
     transfer_deletions(m)
+    shared_scan(m)
     return m
 
 

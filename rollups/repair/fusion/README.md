@@ -10,6 +10,33 @@ would miss if we tested object files alone. It applies to Rust
 The [Rust MIT license](../RUST-LICENSE-MIT.txt) covers the Rust material.
 Both the edits and their tests are research artifacts.
 
+## What changed on the five probes?
+
+[Costs](results/fusion_probes.csv) · [Decisions](results/fusion_score.csv) ·
+[Interaction](results/fusion_interaction.csv) · [Collected lists](results/fusion_matrix.csv) ·
+[Tests against Joint](UI.md)
+
+Fuse kept the four behaviors and passed all five caps relative to P at
+0.2% for the executable design, even with the largest measured candidate
+count and smallest parent count on each task. Switching the two Hello
+tasks to object output led to two violations. The one-segment path,
+outside the five, cost 0.301% more than on P. These are development
+inputs. A user considering this patch should test a wider workload.
+
+On Debug Hello the new code visited 2,346 symbols once in place of
+two visits each. It reused only **one name**. In the separately built
+checking compiler, the two ordered lists matched for all 18 crate
+configurations. Four did no traversal and only nine ran both walks.
+The dynamic library example reused 1,868 names. See the
+[follow-up design](../scaling/PLAN.md) for a way to vary this quantity.
+
+Sharing the scan saved 77,342 median instructions on W and 81,657 on
+W without A. Across all observed pairings it saved at least 1,615
+more instructions in the latter setting. It works in the absence of the
+implicated change. This is evidence of compensation and does not
+isolate the cost of A. On the optimized build the difference in
+savings can have either sign.
+
 ## What is shared?
 
 Rust constructs two lists per crate type. One specifies exports. The
