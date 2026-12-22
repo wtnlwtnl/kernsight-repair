@@ -64,6 +64,7 @@ means a lower cost for a. We use p for parent, w and x for copies of
 Whole, and j for Joint. An unsuccessful command keeps its row and
 diagnostic digest. A pair depending on that command is missing. We never
 classify a sign as stable on an incomplete series.
+
 ## Second campaign
 
 The [additional experiment](FOLLOWUP.md) replaces p with f for Fuse.
