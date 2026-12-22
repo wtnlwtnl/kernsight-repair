@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from paper_values import Numbers
+from paper_values import Numbers, tenth
 from records import ROOT, check
 
 
@@ -185,6 +185,46 @@ def partitioning(m):
     m.group(base + "contrast", "partition.", {"min": ("low_pp", rise), "max": ("high_pp", rise)})
 
 
+def repeat_checks(m):
+    base = "replication/results/"
+    for case, mode, margin, fields in (
+        ("original", "median", 0, ("three",)),
+        ("controlled", "median", 0, ("ba", "two", "three")),
+        ("controlled", "range", 0, ("three",)),
+        ("archive", "median", 20, ("three",)),
+        ("controlled", "median", 20, ("three",)),
+        ("controlled", "range", 20, ("three",)),
+    ):
+        m.group(
+            base + "summary",
+            f"repeat.{case}.{mode}.{margin}.",
+            {k: k for k in fields},
+            scope="all",
+            condition=case,
+            statistic=mode,
+            margin_bp=margin,
+        )
+
+    m.group(
+        base + "workload_sensitivity",
+        "repeat.benchmark.",
+        {
+            "min": ("min_without", tenth),
+            "max": ("max_without", tenth),
+            "weighted": ("by_name", tenth),
+            "count": "names",
+            "blob": "events",
+            "hit": "numerator",
+            "simple": ("by_event", tenth),
+        },
+        condition="controlled",
+        statistic="median",
+        margin_bp=20,
+        outcome="three",
+        benchmark="include-blob",
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -203,6 +243,7 @@ def report():
     liveness(m)
     diagnostics(m)
     partitioning(m)
+    repeat_checks(m)
     return m
 
 

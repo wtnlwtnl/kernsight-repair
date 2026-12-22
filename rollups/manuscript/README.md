@@ -13,8 +13,9 @@ errors on held-out combinations. The appendices derive the bounds and
 report the additional prediction tests. The new code for dead-code
 analysis, its activation check and the paired upstream compiler tests
 are in the article. The compiler grouping check for #165244 uses nine CI versions
-and twelve separate traces. Further CI repetitions and the three four-PR
-experiments are outside this version.
+and twelve separate traces. Four-way comparisons on all 31 selected keys are included.
+The additional comparator and the three four-PR experiments are outside
+this version.
 
 ## Reading and editing
 

@@ -521,6 +521,89 @@ def histories():
     save(fig, 6)
 
 
+def replication():
+    """Compare the minimum of three prespecified contrasts across measurement settings."""
+    table = read("comparisons", "replication/results")
+    selected = table.query("margin_bp == 0").copy()
+    cols = ["ba_bp", "bp_bp", "wp_bp"]
+    check(
+        (selected[cols].min(axis=1).gt(0) == selected.three.astype(bool)).all(), "minimum criterion"
+    )
+    selected["weak"] = selected[cols].min(axis=1) / 100
+    data = selected.pivot(index="event", columns=["condition", "statistic"], values="weak")
+    check(len(data) == 31 and not data.isna().any().any(), "unpaired experiments")
+    archive, unfixed, fixed, strict = [
+        data[k, s]
+        for k, s in (
+            ("archive", "median"),
+            ("original", "median"),
+            ("controlled", "median"),
+            ("controlled", "range"),
+        )
+    ]
+    check(archive.between(0, 1.5).all() and fixed.between(-1.30, 1.07).all(), "adjust axes")
+    fig, bg = canvas(79)
+    label(bg, 0.8, 75.6, "a", "Does the increase recur?")
+    label(bg, 62.2, 75.6, "b", "How many clear a margin?")
+    text(bg, 0.9, 69.3, "Local minimum contrast (%)", FADE)
+    text(bg, 62.3, 69.3, "Rollups passing all three", FADE)
+    line(bg, 60.2, 11.4, 60.2, 77)
+
+    def panel(x, w):
+        return fig.add_axes((x / WIDTH, 21.3 / 79, w / WIDTH, 42.5 / 79))
+
+    a = panel(10.0, 46.8)
+    b = panel(69.2, 47.8)
+    a.set(
+        xlim=(-0.04, 1.54), ylim=(-1.38, 1.14), xticks=[0, 0.5, 1, 1.5], yticks=[-1, -0.5, 0, 0.5, 1]
+    )
+    a.tick_params(axis="y", pad=1)
+    a.yaxis.grid(True)
+    a.axhline(0, color=FADE, lw=0.75)
+    a.plot([0, 1.2], [0, 1.2], color=GREY, lw=0.85, ls="--", zorder=0)
+    for cond, color, shape in ((fixed > 0, TEAL, "o"), (fixed <= 0, RUST, "v")):
+        a.scatter(
+            archive[cond], fixed[cond], s=21, c=color, edgecolor=WHITE, lw=0.4, marker=shape, zorder=4
+        )
+
+    def callout(ids, x, y, label, color):
+        for event in ids:
+            a.plot([x - 0.03, archive[event]], [y, fixed[event]], color=color, lw=0.60, zorder=1)
+        text(a, x, y, label, color, sz=7.8)
+
+    callout([162859], 0.35, -1.10, "tt-muncher", RUST)
+    text(a, 0.175, -0.66, "unicode-normalization", FADE, sz=7.8)
+    a.plot([1.145, 1.315, 1.35], [-0.66, -0.66, -0.19], color=FADE, lw=0.60, zorder=1)
+    a.plot([1.35, 1.35, 1.385], [-0.11, 0.115, 0.115], color=FADE, lw=0.60, zorder=1)
+    a.plot([1.385, 1.35, 1.35], [-0.11, -0.11, -0.19], color=FADE, lw=0.60, zorder=1)
+    b.set(xlim=(0, 0.52), ylim=(0, 33), xticks=np.arange(0, 0.51, 0.1), yticks=[0, 10, 20, 30])
+    b.yaxis.grid(True)
+    b.axvline(0.2, color=GREY, lw=0.75, ls=":")
+
+    def step(vals, color, ls, width):
+        x = np.sort(np.unique(np.r_[0, vals[(vals > 0) & (vals <= 0.52)].values, 0.52]))
+        y = [sum(vals > 0) if v == 0 else sum(vals >= v) for v in x]
+        b.step(x, y, where="pre", color=color, linestyle=ls, lw=width)
+        heights = [sum(vals > 0), sum(vals >= 0.20), sum(vals >= 0.50)]
+        b.plot([0, 0.2, 0.5], heights, "o", color=color, ms=3, clip_on=False)
+
+    step(archive, BLUE, "-", 1.5)
+    step(fixed, TEAL, "-", 1.45)
+    step(unfixed, GOLD, (0, (3, 2)), 1.10)
+    step(strict, FADE, (0, (1, 1)), 1.1)
+    text(bg, 32.0, 12.7, "Archived minimum (%)", align="center")
+    text(bg, 92.7, 12.7, "Required margin (%)", align="center")
+    for x, y, s, c, ls in [
+        (1, 6.8, "Archive", BLUE, "-"),
+        (27, 6.8, "Local", GOLD, "--"),
+        (50, 6.8, "Version controls", TEAL, "-"),
+        (85, 6.8, "Controls, range", FADE, ":"),
+    ]:
+        line(bg, x, y, x + 5, y, c, 1.4, linestyle=ls)
+        text(bg, x + 6.6, y, s, FADE, sz=7.9)
+    save(fig, 7)
+
+
 def budgets():
     b = read("budgets", "estimates")
     s = read("stop", "estimates").set_index("rule")
@@ -580,7 +663,7 @@ def budgets():
             vals = m.loc[f"{spec}_coverage_path_minus_{k}"]
             ch.plot([100 * vals.lower, 100 * vals.upper], [y, y], color=TEAL, lw=1.2)
             ch.scatter(100 * vals["mean"], y, s=25, color=TEAL, edgecolors=WHITE, lw=0.5, zorder=4)
-    save(fig, 7)
+    save(fig, 8)
 
 
 def review():
@@ -715,7 +798,7 @@ def review():
     chart.text(8.0, -41, "17 exact differences", ha="center", color=INK, fontsize=8.15)
     chart.text(13.89, -86, "3 ranges", ha="center", color=PURPLE, fontsize=8.15)
     chart.plot([15.5, 17.6], [-86, -86], lw=0.7, color=PURPLE)
-    save(fig, 8)
+    save(fig, 9)
 
 
 def displays():
@@ -817,7 +900,7 @@ def displays():
         box(ax, 75.7, y - 1.3, 33.7, 2.6, PALE)
         box(ax, 75.7, y - 1.3, 33.7 * v / int(data.loc["rows", "details"]), 2.6, c)
         text(ax, 117.3, y, str(v), c, True, "right", 8.1)
-    save(fig, 9)
+    save(fig, 10)
 
 
 def partitioning():
@@ -918,7 +1001,7 @@ def partitioning():
         y = 9.35 if i < 3 else 3.8
         box(ax, x, y - 1.57, 3.2, 3.2, color, ec=GREY if i == 0 else "none")
         text(ax, x + 4.5, y, n, FADE, sz=7.75)
-    save(fig, 10)
+    save(fig, 11)
 
 
 def reversal():
@@ -986,7 +1069,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 11)
+    save(fig, 12)
 
 
 def mechanisms():
@@ -1059,7 +1142,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 12)
+    save(fig, 13)
 
 
 def requirements():
@@ -1118,7 +1201,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 13)
+    save(fig, 14)
 
 
 def parser_edits():
@@ -1212,7 +1295,7 @@ def parser_edits():
         text(ax, 0.6, y, show, c, True, "left", 8.3)
     text(ax, 1, 5, "Invocation", FADE)
     text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
-    save(fig, 14)
+    save(fig, 15)
 
 
 def main():
@@ -1223,6 +1306,7 @@ def main():
         sensitivity,
         references,
         histories,
+        replication,
         budgets,
         review,
         displays,

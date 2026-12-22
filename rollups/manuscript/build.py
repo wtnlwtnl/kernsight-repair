@@ -21,8 +21,8 @@ URL = (
 )
 DIGEST = "2e5bbfde3deae204cf6f2926ba2d9088d02bec969a442f01db1fc5b373074453"
 KIT = ("svjour3.cls", "svglov3.clo", "spbasic.bst")
-DAY = (2026, 12, 21)
-EPOCH = "1797811200"
+DAY = (2026, 12, 22)
+EPOCH = "1797897600"
 
 
 def template(path, dest):
