@@ -70,9 +70,9 @@ object, unrelated to function inlining.
 From `rollups/` run `python -S src/site_results.py` for the retained
 measurements. A fresh trial requires the [four-member study](../../powerset/README.md)
 on #166613 and the [paired trials](../indexed/README.md). Use the
-same paths and settings, with the exact earlier compiler build records
-in the artifact when comparing to its baseline. Keep the original
-study data separate. Choose available cores.
+same paths and settings as the paired trials. Use the fresh subset
+run as the baseline, keeping its `builds` and `observations` under
+`$series`. Keep the released data separate. Choose available cores.
 
 ```sh
 export KSR_ROLLUP=166613
@@ -80,7 +80,7 @@ export PYTHONPATH=src:case:abi:mechanism:factorial:replication:repair:powerset:r
 python repair/sites/lock_sites.py "$archives"
 python repair/sites/compare.py "$lab" "$builds" "$packs" "$indexed" "$out" \
   --earlier-suite "$earlier" --cores 1 2 4
-python -S src/site_results.py --measured "$out" --indexed "$indexed" \
+python -S src/site_results.py --measured "$out" --indexed "$indexed" --series "$series" \
   --output "$out/results"
 ```
 

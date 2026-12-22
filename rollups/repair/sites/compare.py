@@ -79,7 +79,7 @@ def build_group(lab, out, cores, labels=NAMES):
 def version(rec, label):
     if label == "1111":
         check_build(rec, label)
-        check(rec == read(ROOT / "controls/166613/builds/1111.json"), "baseline build")
+        check(rec["source"]["tree"] == LOCK["base_tree"], "whole source")
     else:
         check(all(rec["source"][k] == v for k, v in LOCK["builds"][label].items()), "source lock")
 

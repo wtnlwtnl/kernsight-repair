@@ -24,7 +24,7 @@ ROLES = ("1111", *LABELS)
 ALL = (*ROLES, "verify")
 
 
-def registry(path):
+def registry(path, series):
     check(
         RECORD["base_tree"] == ORIGINAL["1111"]["compiled"]
         and RECORD["other_inputs"] == sha((ROOT / "repair/indexed/inputs.json").read_bytes()),
@@ -33,7 +33,7 @@ def registry(path):
     check(RECORD["fixture"] == {k: sha(v) for k, v in fixtures().items()}, "fixture generation")
     builds = {}
     for key in ALL:
-        b = read((LATER if key == "1111" else path) / "builds" / (key + ".json"))
+        b = read((series if key == "1111" else path) / "builds" / (key + ".json"))
         if key != "1111":
             ref = RECORD["builds"][key]
             check(
@@ -160,7 +160,7 @@ def effects(values):
         )
 
 
-def profiles(path, indexed, builds):
+def profiles(path, indexed, builds, series):
     counts = []
     cases = []
     audit = []
@@ -174,7 +174,7 @@ def profiles(path, indexed, builds):
         values = {}
         for label in ALL:
             if label == "1111":
-                base = LATER if task["benchmark"] == "include-blob" else indexed
+                base = series if task["benchmark"] == "include-blob" else indexed
                 target = base / "observations" / f"1111-{k}.json"
             elif label == "verify":
                 target = path / "checks" / f"{k}.json"
@@ -257,10 +257,10 @@ def summary(effects, audit):
         )
 
 
-def report(folder, indexed):
-    builds = registry(folder)
+def report(folder, indexed, series=LATER):
+    builds = registry(folder, series)
     ui, shapes = diagnostics(folder, indexed, builds)
-    counts, cases, audit = profiles(folder, indexed, builds)
+    counts, cases, audit = profiles(folder, indexed, builds, series)
     return dict(
         diagnostics=ui,
         fixtures=shapes,
@@ -276,8 +276,9 @@ if __name__ == "__main__":
     p.add_argument("--measured", type=Path, default=HERE)
     p.add_argument("--indexed", type=Path, default=FOLDER)
     p.add_argument("--output", type=Path, default=HERE / "results")
+    p.add_argument("--series", type=Path, default=LATER)
     args = p.parse_args()
-    tables = report(args.measured, args.indexed)
+    tables = report(args.measured, args.indexed, args.series)
     for name, records in tables.items():
         write(args.output / (name + ".csv"), records)
     for r in tables["summary"]:
