@@ -17,6 +17,7 @@ from score import write
 FUNCTIONS = dict(
     intern=b"    pub fn intern(byte_str: &[u8])",
     bytes=b"    fn intern_byte_str(",
+    text=b"    fn intern_str(",
     inner=b"    fn intern_inner(",
 )
 

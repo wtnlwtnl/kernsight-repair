@@ -49,6 +49,21 @@ def decode(lines, addr):
         yield dict(pc=pc, op=op, to=to, step=step, reads=reads)
 
 
+def body(driver, addr, size):
+    asm = output(
+        "objdump",
+        "--no-show-raw-insn",
+        "-d",
+        "-M",
+        "intel",
+        f"--start-address={addr}",
+        f"--stop-address={addr + size}",
+        driver,
+    )
+    code = list(decode(asm.splitlines(), addr))
+    return code
+
+
 def find(driver):
     for dynamic in (True, False):
         flags = ["-D"] if dynamic else []
@@ -61,17 +76,7 @@ def find(driver):
             if not match:
                 continue
             addr, size, name = int(match[1], 16), int(match[2], 16), match[3]
-            asm = output(
-                "objdump",
-                "--no-show-raw-insn",
-                "-d",
-                "-M",
-                "intel",
-                f"--start-address={addr}",
-                f"--stop-address={addr + size}",
-                driver,
-            )
-            code = list(decode(asm.splitlines(), addr))
+            code = body(driver, addr, size)
             functions.append(dict(dynamic=dynamic, name=name, bytes=size, code=code))
         if functions:
             return functions

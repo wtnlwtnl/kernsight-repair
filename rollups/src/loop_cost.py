@@ -17,6 +17,7 @@ from records import ROOT, check, rows
 from score import write
 
 PROCEDURE = "<rustc_span::symbol::ByteSymbol>::intern"
+STRING = "<rustc_span::symbol::Interner>::intern_str"
 RESIZE = "<hashbrown::raw::RawTable<(&[u8], u32)>>::reserve_rehash::<<rustc_span::symbol::Interner>::intern_inner::{closure#0}::{closure#1}>"
 BITS = {"p": "0000", "w": "1111"}
 
@@ -148,9 +149,9 @@ def source_differences(path, bridge):
     for (n, r), d in by.items():
         rev = locate(n, "ci", r, bridge)["url"].split("/")[-2]
         check(d["revision"] == rev, "source revision")
-        for name in ("source", "lock", "intern", "bytes", "inner"):
+        for name in ("source", "lock", "intern", "bytes", "text", "inner"):
             check(re.fullmatch("[0-9a-f]{64}", d[name]), "source hash")
-        for name in ("intern", "bytes", "inner"):
+        for name in ("intern", "bytes", "text", "inner"):
             check(1 <= int(d[name + "_first"]) < int(d[name + "_last"]), "lines")
     for n, k in sorted(wanted):
         d = by[n, k]
@@ -161,7 +162,7 @@ def source_differences(path, bridge):
             revision=d["revision"],
             **{
                 field + "_same": int(d[field] == prev[field])
-                for field in ("source", "lock", "packages", "intern", "bytes", "inner")
+                for field in ("source", "lock", "packages", "intern", "bytes", "text", "inner")
             },
         )
 
@@ -175,6 +176,7 @@ def functions(trace):
         grouped = dict(
             total=r["instructions"],
             byte=names[PROCEDURE] if PROCEDURE in names else None,
+            text=names[STRING] if STRING in names else None,
             resize=names[RESIZE] if RESIZE in names else None,
         )
         data.setdefault(r["name"], []).append(grouped)
@@ -194,7 +196,7 @@ def contributions(event, method, batch):
             before, after = parent[name], d[name]
             out = dict(event=event, method=method, role=k, setting=name)
             # An absent profiler label is different from an observed zero count.
-            for tag in ("total", "byte", "resize"):
+            for tag in ("total", "byte", "resize", "text"):
                 exists = all(r[tag] is not None for r in before + after)
                 delta = [x[tag] - y[tag] for x in after for y in before] if exists else []
                 out[tag] = after[1][tag] - before[1][tag] if exists else ""
@@ -243,11 +245,16 @@ def decomposed(batch):
             if (x["event"], x["method"], x["role"]) == key and x["setting"] == "b0-t0"
         ]
         out = dict(event=row["event"], method=row["method"], role=row["role"])
-        for label in ("total", "byte", "resize", "rest"):
+        for label in ("total", "byte", "resize", "rest", "text"):
             value = row[label]
             previous = ref[label]
             out[label] = value
             out[label + "_excess"] = value - previous if value != "" and previous != "" else ""
+        # Do not substitute a zero for an unresolved function. Only subtract
+        # label contrasts that are present on both sides at both lengths.
+        fields = [k + "_excess" for k in ("byte", "resize", "text") if out[k + "_excess"] != ""]
+        out["attributed"] = len(fields)
+        out["remainder"] = out["total_excess"] - sum(out[k] for k in fields)
         if all(out[k + "_excess"] != "" for k in ("byte", "resize", "rest")):
             check(
                 out["total_excess"] == out["byte_excess"] + out["resize_excess"] + out["rest_excess"],

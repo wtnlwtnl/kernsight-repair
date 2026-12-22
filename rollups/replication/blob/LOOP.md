@@ -70,3 +70,44 @@ after removing only a terminal `.cold`. Retain the flags and body
 inventory by fragment. Require one routine, one unsuffixed entry
 and one qualifying loop across **all** these fragments combined.
 If the test fails, report the counts with no unique prediction.
+## Resolve the ambiguity with a separate observation
+
+22 December 2026 UTC. The static rule alone failed in **all five**
+additional checks. The earlier table-growth function contained five
+eligible loops and the later string label identified more than one
+routine. Choosing the loops whose lengths agree with the observed
+cost would beg the question. Keep the failures in the static table.
+
+Use Callgrind's instruction positions on the same five Linux CI
+compilers. So far only a small unrelated C program has been used to
+check the trace format. Do not use the observed execution counts to
+change which candidate loops are included. Record every static
+candidate in each of the two labels and the original byte routine
+on #163111, including candidates whose instructions did not run.
+
+On #163111 change 15 to 30 MiB separately on each axis with the
+other input empty, using the parent, #163108 and the rollup. On
+#166613 use zero and 30 MiB of text with the binary empty, using
+the parent and the rollup. One trace per compiler and setting, 16
+traces total. These are targeted checks of execution counts,
+not additional replicates of the original cost study.
+
+For each compiler, label and size contrast, ask which candidates
+have **every** instruction execute exactly once more per added
+16 bytes. Also retain the smallest and largest changes per candidate.
+If exactly one loop qualifies, report its length against the prior
+forecast. Otherwise leave the length undetermined. An input with
+a different short path at size zero might violate exact equality.
+As a secondary description, report the distance from equality,
+without allowing a different tolerance to rescue an exact check.
+Report a separate result for the original byte routine when changing
+only the text file. That control should add no iterations to its loop.
+
+The object, digest, compiler command, data sizes and shared inputs
+must agree with the earlier run. Count only instruction execution,
+excluding callee costs, summing multiple records per instruction.
+Keep identifiers relative to each named function. The raw dumps
+contain paths and processes and are temporary. These traces can
+identify which assembly was executed. They cannot demonstrate why a
+compiler selected one sequence, prove that two builds will always
+differ or identify a change a developer should roll back.
