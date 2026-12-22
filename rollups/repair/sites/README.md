@@ -65,6 +65,48 @@ object, unrelated to function inlining.
   [upstream license](../RUST-LICENSE-MIT.txt). This work does not
   count the optimization of visited definitions as our contribution.
 
+## Results on the later merge
+
+The edit saved instructions on all six configurations of
+`issue-58319`. It **missed the primary target**. The three ordinary
+full compilations met 0.2% and the three full compilations with
+incremental compilation enabled did not. The classification holds for
+every pairing of observed counts, even for the close result on key
+284. On that key the range is 0.19384% to 0.19386% after rounding
+outwards. See [counts](results/counts.csv), [effects](results/effects.csv)
+and the [summary](results/summary.csv).
+
+| Change | Saving on the six configurations | Reached 0.2% |
+|---|---:|---:|
+| Collect | 0.098% to 0.207% | 1 |
+| Store | −0.041% to 0.032% | 0 |
+| Inline | 0.121% to 0.301% | 3 |
+| Inline minus the sum | 0.045 to 0.072 percentage points | |
+
+The last row was positive on every assignment of one repeat to each
+compiler. It concerns this combination of builds. It cannot identify
+a particular allocator or machine code change. No other workload had
+a saving or a cost increase reaching 0.2%. On `unused-warnings` the
+combined change increased the median cost by 0.081% to 0.083%, even
+though the checker saw no entries. That makes a claim that the edits
+affect only the cost of allocating singletons untenable.
+
+On each of the six target inputs the [checker](results/checks.csv)
+observed two snapshots, one empty and one with 616 singleton entries.
+The key is a local definition. We did not log the individual identities
+of the 616 entries. The input contains a 614-field tuple and a unit
+struct, both deriving `Clone`. On the other seven inputs all snapshots
+were empty. All observed ordered lists equalled the originals.
+
+The [generated controls](results/fixtures.csv) also exercised larger
+sets. For example, on the 614-field tuple with both `Clone` and `Debug`,
+the two snapshots together had 1,228 entries with multiple readers.
+The three measured variants matched the original compiler on the
+generated examples and the field-read witness. Each had 108 successes,
+136 error exits and no crash on the [244-file comparison](results/diagnostics.csv).
+All status and stream hashes agreed. These checks cover selected
+inputs, including inputs intended to cause errors.
+
 ## Reproduction
 
 From `rollups/` run `python -S src/site_results.py` for the retained
