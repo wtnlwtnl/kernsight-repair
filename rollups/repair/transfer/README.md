@@ -11,6 +11,50 @@ groups are disjoint. The views by A, B, C and D reuse overlapping keys.
 For example, cell 211 has matches to both D and A. None of the groups
 is a random sample of service events.
 
+## What carried over to the 31 service inputs?
+
+We completed all 465 scheduled process measurements. The driver,
+compiler, rustdoc and installed library digests for P, W and R-111
+matched the earlier builds. Both and Joint reused sealed packages
+from the repair runs. The [measurements](observations/) use the
+same final compiler arguments within each key.
+
+At the primary 0.2% cap these were the [outcomes](results/summary.csv).
+A median pass uses the median of three counts on each side. A range
+pass holds across all pairings. The last three columns use medians.
+A step saving is at least 0.2% of the preceding version in the table.
+
+| Version | Pass / 31 | Range pass | Recovered out of 26 misses on W | Over 0.2% above W | Step saving |
+|---|---:|---:|---:|---:|---:|
+| W | 5 | 5 | 0 | 0 | — |
+| R-111 | 19 | 19 | 14 | 0 | 21 |
+| Both | 20 | 18 | 15 | 0 | 0 |
+| Joint | 22 | 21 | 17 | 0 | 3 |
+
+* Replacing A saved at least 0.2% of W on all 20 configurations
+  matching A, none of the eight with only other matches and one of
+  the three with no match (302). These classifications held across
+  runs. Among the 20 matching A, 13 regained the cap over P.
+* Adding Peek to the replacement did not reach a saving of 0.2% on
+  any key on medians. All three D matches involved `html5ever`.
+  Their costs fell by 0.015–0.017% relative to the replacement. The
+  single new pass on medians, `token-stream-stress` (522), did not
+  survive all pairings. Joint lost it again.
+* Adding Split to Both saved at least 0.2% on the three
+  `unused-warnings` tasks (604, 608, 614). All three regained the
+  cap, even across the observed ranges. The benchmark was used to
+  develop Split. The other six B matches, all on `issue-58319`, still
+  missed the cap. Joint exceeded the parent by 0.989% on key 283.
+* No version met the 0.2% cap throughout. Joint passed 24/31 at
+  0.5% on medians and 31/31 at 1%, also 31/31 at 1% across the
+  ranges. These counts concern the workloads selected for this
+  experiment. They are not success rates for Rust or for distinct bugs.
+
+From `rollups/`, `python -I -S src/workload_audit.py --transfer-only --cell 10`
+prints example readings. It also [checks](../../src/workload_audit.py)
+all 992 workload decisions by testing the actual pairs of observations
+using fractions.
+
 ## Reproduction
 
 Work inside `rollups/`. Use the [factorial requirements](../../factorial/README.md)
@@ -86,6 +130,7 @@ when run through `reproduce.py`. The edit order follows the labels below.
   largest. `definite_recovery` additionally requires the candidate's
   largest count to pass against P's smallest. Ranges are a stress test
   of three observed runs. They have no confidence level.
+
 ## Checking savings separately from recovery
 
 The [plan](PLAN.md) calls for comparing each edit with its predecessor.

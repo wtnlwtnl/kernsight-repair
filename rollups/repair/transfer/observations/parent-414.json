@@ -1,0 +1,110 @@
+{
+  "argv": [
+    "--edition=2015",
+    "--crate-type",
+    "lib",
+    "--crate-name",
+    "parser",
+    "src/lib.rs",
+    "-o",
+    "$LAB/active/measurement/out",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "-C",
+    "metadata=bc46cc4b0b9d9279",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/aho-corasick/c2a285e3abbee010/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/kernel32-sys/461a2be6d90eca71/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/libc/e98be7a16363267a/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/memchr/7d806f3593e73f4c/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/regex-syntax/e4ad3c820a8c0e09/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/regex/12e5ecde1abc3ed3/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/thread-id/8217852bdc7fbbc3/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/thread_local/eb95bd157555dc81/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/utf8-ranges/350af3efb7554fab/out",
+    "-L",
+    "dependency=$LAB/active/project/target/debug/build/winapi/ce82fa6debbce357/out",
+    "--extern",
+    "peruse=$LAB/active/project/target/debug/build/peruse/e779c274325ab1cf/out/libperuse-e779c274325ab1cf.rmeta",
+    "-Znext-solver=coherence",
+    "--crate-version",
+    "0.1.0",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich"
+  ],
+  "binaries": {
+    "driver": "1d1307df7cda5fe01ce9341e21235785f35a87af8874b57c21cfebb7fa781068",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "95de383bf57bfd10859667c8b31cd6bc23e69063ca6c289d3be84811ded7b205",
+    "sysroot": "bb45319911e7c1d6f8d9b98dcdd1eabb3226af2d46c8f19668a294d7e18a574e"
+  },
+  "cargo": "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a",
+  "cargo_args": [
+    "rustdoc",
+    "--locked",
+    "-p",
+    "parser@0.1.0",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 414,
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    3
+  ],
+  "ended": "2026-12-22T00:03:39+00:00",
+  "label": "parent",
+  "llvm": "0d1a2a64b965479253df2c104e97e4fc4e730bb774bd77fdf57dc32d3c0cf842",
+  "position": 8,
+  "runs": [
+    {
+      "finished": "2026-12-22T00:02:47+00:00",
+      "instructions": 613261640,
+      "patched": 0,
+      "prepared": "2026-12-22T00:02:19+00:00",
+      "repeat": 1,
+      "started": "2026-12-22T00:02:19+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-22T00:03:13+00:00",
+      "instructions": 613256345,
+      "patched": 0,
+      "prepared": "2026-12-22T00:02:47+00:00",
+      "repeat": 2,
+      "started": "2026-12-22T00:02:47+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-22T00:03:39+00:00",
+      "instructions": 613258370,
+      "patched": 0,
+      "prepared": "2026-12-22T00:03:13+00:00",
+      "repeat": 3,
+      "started": "2026-12-22T00:03:13+00:00",
+      "warm": 0
+    }
+  ],
+  "source": "72ebf04a08ff5bb4f5dde9523d53d0f0c8b5f8a1c3eac0458c9a43beb17f0dd5",
+  "started": "2026-12-22T00:02:11+00:00",
+  "tool": "rustdoc",
+  "valgrind": "valgrind-3.24.0"
+}
