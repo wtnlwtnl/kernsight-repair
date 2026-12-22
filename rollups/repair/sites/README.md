@@ -107,7 +107,17 @@ generated examples and the field-read witness. Each had 108 successes,
 All status and stream hashes agreed. These checks cover selected
 inputs, including inputs intended to cause errors.
 
-The [two-read experiment](width/README.md) keeps the number of field reads fixed while changing which function reads each one.
+The [two-read experiment](width/README.md) keeps the number of field
+reads fixed while changing which function reads each one. For example,
+with 614 fields and warnings suppressed, Inline saved 1,479,278
+instructions with one distinct reader per field and added 105,211 when
+two functions shared each field. The 12 generated examples and the
+repeat without warnings use a third compiler revision, #167996.
+
+The [original workload comparison](early/README.md) instead applies
+the same two edits on top of Fuse at #165760. The threshold there is
+a limit over the local parent compiler. It differs from the saving
+relative to the later whole rollup tested above.
 
 ## Reproduction
 

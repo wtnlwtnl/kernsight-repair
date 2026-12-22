@@ -90,3 +90,19 @@ Each passed 2,115, failed 22 and skipped 11. The output digests of the
 two versions passed all 205 positive execution checks, 21 panic revisions
 and four edition controls from the [earlier comparison](../../fusion/UI.md).
 The test sets overlap. This is evidence about these particular behaviors.
+## Development cases
+
+The [profile](profiles/inline.json) retains all four behavior checks,
+including the field-read diagnostic. None of the 101 diagnostic inputs
+or 856 syntax cases changed its outcome or output relative to Fuse.
+The comparisons on the five development probes all meet the 0.2%
+limit, even under the least favorable pairing of observed counts. This
+includes the two Hello tasks when requesting executables. Both exceed
+the limit when requesting object output instead. The median increases
+are 0.301% (debug) and 0.289% (optimized).
+
+We refer to [the installation hashes](builds/) and the instruction
+counts separately. For an additional file check after rebuilding,
+unpack each package in a private directory on the isolated machine
+and compare the section sizes reported by `objdump -h bin/rustdoc`.
+The identity tests on the released data require just the digests.
