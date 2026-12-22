@@ -299,3 +299,33 @@ one change, or even that any pair of revisions belongs to a batch.
 An omitted alert is not evidence that a run was clean. These counts
 cannot estimate the Mozilla rate of multiple causes or of additional
 coverage. They describe what is visible in an alerts-only export.
+### Result and replication
+
+Among [1,857 endpoints](mozilla.csv) with regression alerts, 189
+had two or more alternatives for the same repository and previous
+revision. Only 38 of the 1,857 shared any series with another endpoint
+in their group. **No endpoint shared series with two alternatives.**
+This also held for Autoland on its own and after pooling directions.
+A separate join of the original table on repository, previous revision
+and series, counting distinct alternative end revisions, gave a maximum
+of one under each filter. This is a screen for observability only. It
+does not bound actual changes in Firefox. The data's backfill counts
+cannot substitute for a mapping from isolated changes to their results.
+
+Run `python -I -S literature/portability.py` from the study root. The
+[program](portability.py) includes a positive test with incomparable
+sets even though a fourth endpoint matches the whole target. A second
+test checks nested results, repeated rows, direction and reference.
+To audit the extraction, pass `--source path/to/alerts_data.csv`
+using [the original file](https://zenodo.org/records/15465568/files/alerts_data.csv).
+The program verifies its digest and checks [the derived rows](moz-edges.csv.gz)
+before returning any counts.
+
+**Attribution.** Derived from Mohamed Bilel Besbes, Diego Elias Costa,
+Suhaib Mujahid, Marco Castelluccio and Gregory Mierzwinski,
+[Mozilla performance time series dataset](https://doi.org/10.5281/zenodo.15465568),
+`alerts_data.csv`, 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+We retained the repository and direction, assigned consecutive integers
+to revisions and signatures in order of appearance, removed the other
+columns including all free text and contact information, then sorted the
+rows. The derived rows and summary are available under the same license.
