@@ -264,3 +264,38 @@ See the [comparison of visited-state representations](../repair/indexed/PLAN.md)
 and [reexport experiment](../repair/reexports/PLAN.md). All of these
 links describe engineering work. They are separate from the formal
 publication search and are excluded from its citation counts.
+## Can another alert archive answer the same question?
+
+**Scope fixed on 22 December 2026 after inspecting both papers, the
+available schemas and marginal counts.** We know the number of Mozilla
+revisions, the counts by repository and direction, and that the
+backfill columns are often empty. This is a secondary portability check.
+We have not yet grouped the alerts by reference or examined intersections.
+
+Consider the [Firefox time series study](https://doi.org/10.1145/3680256.3721973).
+Can its released **alert table alone** exhibit the pattern for which we
+looked in Rust? Use the [versioned data](https://doi.org/10.5281/zenodo.15465568)
+and group by repository and reported previous push revision. Call each
+different reported end revision in such a group an endpoint. Collect its
+set of series identifiers (`signature_id`). Start with regression alerts
+only and repeat with both directions pooled to probe the sensitivity of
+the screen. Show Autoland separately as well as all repositories with
+the grouping kept separate. Report counts of endpoints with two or more
+other endpoints, at least one shared series, two or more other endpoints
+sharing a series, and incomparable intersections.
+
+For this last test, let the target be any endpoint T. For each other
+endpoint i in its group take the intersection of i's series with T's
+series. Look for two such sets each containing a series absent from the
+other. This is necessary and sufficient for **some** choice of comparison
+rows to give positive extra coverage within the observed sets. The pair
+alone suffices. Conversely, in a family totally ordered by inclusion
+the largest set covers its union. We make no choice of an actual roster.
+
+These are intentionally weak prerequisites. The previous push need
+not be a code parent. The original paper describes aggregates over
+surrounding revisions. Nothing here establishes builds differing by
+one change, or even that any pair of revisions belongs to a batch.
+An omitted alert is not evidence that a run was clean. These counts
+cannot estimate the Mozilla rate of multiple causes or of additional
+coverage. They describe what is visible in an alerts-only export.
