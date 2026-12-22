@@ -58,6 +58,19 @@ ambiguous examples count as successes only when they occur on the
 last step. A passing set of examples does not establish correctness
 of other diagnostics or arbitrary code.
 
+## Build correction before measurement
+
+The first [implementation of Borrow](https://github.com/wtnlwtnl/kernsight-repair/blob/1efd9a7/rollups/repair/reexports/borrow.patch)
+did not compile in the combined build. Rust rejected the lifetime in
+four helpers taking generic `AsRef` or `AsMut` arguments (E0478 and the
+corresponding method calls). We added the same `'tcx: 'ra` bound to
+those four functions and regenerated the source digests. The compiler
+still checks that every referenced slice lives long enough. No unsafe
+conversion is involved. At this point only the two unmodified reference
+versions had built. No instruction profiles of any edit or documentation
+probe results from this trial were available. The workload menu, Tail
+patch, tests and acceptance criteria did not change.
+
 ## Reproduction
 
 From `rollups/` the following command checks retained observations.

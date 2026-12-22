@@ -1,10 +1,30 @@
 --- a/compiler/rustc_resolve/src/lib.rs
 +++ b/compiler/rustc_resolve/src/lib.rs
+@@ -801,3 +801,3 @@
+ impl<'ra> Module<'ra> {
+-    fn for_each_child<'tcx, R: AsRef<Resolver<'ra, 'tcx>>>(
++    fn for_each_child<'tcx: 'ra, R: AsRef<Resolver<'ra, 'tcx>>>(
+         self,
+@@ -814,3 +814,3 @@
+ 
+-    fn for_each_child_mut<'tcx, R: AsMut<Resolver<'ra, 'tcx>>>(
++    fn for_each_child_mut<'tcx: 'ra, R: AsMut<Resolver<'ra, 'tcx>>>(
+         self,
 @@ -1350,3 +1350,3 @@
  /// This is the visitor that walks the whole crate.
 -pub struct Resolver<'ra, 'tcx> {
 +pub struct Resolver<'ra, 'tcx: 'ra> {
      tcx: TyCtxt<'tcx>,
+@@ -2676,3 +2676,3 @@
+ 
+-fn with_owner<'ra, 'tcx, R: AsMut<Resolver<'ra, 'tcx>>, T>(
++fn with_owner<'ra, 'tcx: 'ra, R: AsMut<Resolver<'ra, 'tcx>>, T>(
+     this: &mut R,
+@@ -2686,3 +2686,3 @@
+ #[instrument(level = "debug", skip(this, work))]
+-fn with_owner_tables<'ra, 'tcx, R: AsMut<Resolver<'ra, 'tcx>>, T>(
++fn with_owner_tables<'ra, 'tcx: 'ra, R: AsMut<Resolver<'ra, 'tcx>>, T>(
+     this: &mut R,
 --- a/compiler/rustc_resolve/src/build_reduced_graph.rs
 +++ b/compiler/rustc_resolve/src/build_reduced_graph.rs
 @@ -344,6 +344,7 @@

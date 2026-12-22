@@ -25,6 +25,12 @@ def change(original, mode):
     graph = original[GRAPH].decode()
     if mode in ("together", "borrow"):
         lib = one(lib, "pub struct Resolver<'ra, 'tcx> {", "pub struct Resolver<'ra, 'tcx: 'ra> {")
+        # Generic functions whose only handle is an AsRef/AsMut bound
+        # cannot obtain Resolver's outlives requirement by implication.
+        for name in ("for_each_child", "for_each_child_mut", "with_owner", "with_owner_tables"):
+            prefix = "'ra, " if name.startswith("with_owner") else ""
+            head = f"fn {name}<{prefix}'tcx"
+            lib = one(lib, head + ", R:", head + ": 'ra, R:")
         graph = one(
             graph,
             """                child,
