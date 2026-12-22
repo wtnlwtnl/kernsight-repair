@@ -1,5 +1,7 @@
 # Full composition measurements on small rollups
 
+[Worked example and verified decisions for Rust #162859](RESULTS.md)
+
 The [main case](PLAN.md) and [two controls](../controls/PLAN.md)
 exhaust the complete four-member panels with compiler Rust source
 changes in every PR. Each has a separate source manifest, benchmark
