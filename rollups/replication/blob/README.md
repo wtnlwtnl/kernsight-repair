@@ -98,3 +98,51 @@ single compiler command, that the identity of every build matches its
 earlier full-input run and that the sums by function agree with the
 recorded totals. It also checks the corner grid separately from the
 alternate encoding.
+
+## Inspecting the byte-dependent costs
+
+The [follow-up](LOOP.md) was motivated by two member traces and part
+of the W trace. We logged the observation and prediction before looking
+at the remaining machine code. This distinction matters since this
+analysis follows the test of input size. We stored the relevant branch
+targets relative to the symbol, mnemonics and small constant increments
+in [the decoded records](loops/). To regenerate them on a system with
+GNU binutils, tar with zstd support and the study Python environment,
+start in `rollups/` with the packages of the [later rollup](../../controls/166613/).
+
+```sh
+export PYTHONPATH=src:case
+out=$(mktemp -d)
+python replication/blob/source.py "$out/sources" --output "$out/sources.csv"
+cmp "$out/sources.csv" replication/blob/sources.csv
+python replication/blob/decoder.py "$source_packs" "$out/decoded"
+python -S src/loop_cost.py --records "$out/decoded" --output "$out/results"
+```
+
+`decoder.py` downloads pinned CI archives, checks their digests, extracts
+the compiler driver to a temporary directory and runs `nm` and `objdump`
+on that file. It does not run the compiler. The local binaries are checked
+against the build records and need to be supplied separately. The study
+used GNU binutils 2.44 on Linux x86-64. The recognizer reports every
+direct backward branch in the named symbol and requires exactly one
+candidate body. It counts a conditional back edge, requires no other
+control transfer in the body and looks for a single positive advance
+of 16 bytes. This is a check specific to this disassembly. A compiler can
+emit a different loop or move the code into another function.
+
+The [source records](sources.csv) give the public revisions, file
+digests and line ranges for `ByteSymbol::intern`, `intern_byte_str` and
+`intern_inner` in `compiler/rustc_span/src/symbol.rs`. We also record
+the lockfile and its entries for `rustc-hash`. We compare the bytes of
+each definition from its signature through the closing brace. We do not
+infer that the rest of the build, its configuration, or a different
+instantiation of inlined code must also be identical.
+
+After seeing the traces we also examined a second label, table growth
+in `Interner::intern_inner`. For each contrast we use the process with
+the median total on each side and keep the same two processes across
+all labels. Separate medians of per-function instructions could fail
+to add up. `loop_costs` reports the contribution to the difference from
+each label and all other work, alongside the range of contrasts
+between repetitions. `loop_full` subtracts the empty-input contrast for
+the original two files. A missing label is left blank.
