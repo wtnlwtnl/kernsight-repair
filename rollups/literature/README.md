@@ -234,3 +234,33 @@ We looked up the titles separately on Crossref.
 Both references concern the information model, with different
 objectives from performance triage. They are not software engineering
 benchmarks or empirical replications.
+
+## Adjacent Rust implementations
+
+On 22 December we also checked whether the practical repairs repeated
+an earlier change to the compiler. We searched `rust-lang/rust` PR
+titles and bodies (`in:title,body created:<2026-12-21`, first ten hits)
+for `"linked_symbols"`, `"exported_symbols"`, `"CrateInfo"`, `"symbol export" perf`,
+`"exported symbols" speed` and `"reduce" "exported symbols"`. We read the
+linked PR descriptions and relevant diff hunks. The search is selective.
+Issue references, alternative spellings, changes with different titles
+and appearances only in source can be missed. We make no first-use
+claim for any compiler optimization.
+
+| Earlier change | What it addresses | Consequence for our comparison |
+|---|---|---|
+| [#48219](https://github.com/rust-lang/rust/pull/48219), February 2018 | Conditions the collection of exported symbols on the kind of link-time optimization (LTO). | A comparison must distinguish avoiding a query from reusing the result of two consumers. |
+| [#96444](https://github.com/rust-lang/rust/pull/96444), April 2022 | Uses the name decorated for the Windows calling convention when collecting symbols needed by the linker. | A shared scan cannot simply copy each public name into the linker list. |
+| [#143013](https://github.com/rust-lang/rust/pull/143013), June 2025 | Splits upstream generic and non-generic symbol queries to reduce decoding during collection of monomorphizations. | Different consumers can require different subsets of a dependency's exports. |
+| [#145055](https://github.com/rust-lang/rust/pull/145055), August 2025 | Moves metadata symbol handling and exports the data symbol when required. | An entry can be needed even when the dependency walk supplies no such symbol. |
+| [#156243](https://github.com/rust-lang/rust/pull/156243), May 2026 | Moves crate information computation with respect to code generation. | We check actual visits on object and executable outputs and with different LTO settings. |
+| [#165881](https://github.com/rust-lang/rust/pull/165881), November 2026 | Corrects the byte count used for MSVC symbol names. | The [combined patch](../repair/fusion/COMBINED.md) incorporates this upstream solution. It remains fixed in the Joint versus Fuse comparison. |
+| [#167916](https://github.com/rust-lang/rust/pull/167916) and [#167948](https://github.com/rust-lang/rust/pull/167948), December 2026 | Experiments with incremental rebuilds, including updating the list of exported generics and encoding crate metadata. | The [shared scan](../repair/fusion/fuse.patch) instead asks whether the two ordered lists in the same invocation can be produced together. We have no measurements of the two experimental PRs. |
+
+The same caution applies to revisiting the dead-code lint in
+[#166264](https://github.com/rust-lang/rust/pull/166264) and to
+the metadata proposal in [#167463](https://github.com/rust-lang/rust/pull/167463).
+See the [comparison of visited-state representations](../repair/indexed/PLAN.md)
+and [reexport experiment](../repair/reexports/PLAN.md). All of these
+links describe engineering work. They are separate from the formal
+publication search and are excluded from its citation counts.
