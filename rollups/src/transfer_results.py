@@ -225,6 +225,41 @@ def summarize(records, size, group="all"):
     )
 
 
+def combined(items, data):
+    """Post hoc. Compare the pair of local edits against the replacement alone."""
+    for k, row in items.items():
+        if not {"parent", "replacement", "joint"} <= data[k].keys():
+            continue
+        p, r, j = (data[k][name] for name in ("parent", "replacement", "joint"))
+        for cap in GRID.values():
+            for mode in MODES:
+                ref, before, after = (
+                    (p, r, j)
+                    if mode == "range"
+                    else ((a._replace(low=a.mid, high=a.mid)) for a in (p, r, j))
+                )
+                r_over = exceeds(before.low, ref.high, cap)
+                r_pass = 1 - exceeds(before.high, ref.low, cap)
+                j_over = exceeds(after.low, ref.high, cap)
+                j_pass = 1 - exceeds(after.high, ref.low, cap)
+                yield dict(
+                    cell=k,
+                    benchmark=row["benchmark"],
+                    group=row["group"],
+                    mode=mode,
+                    cap_bp=cap,
+                    change_bp=increase(j.mid, r.mid),
+                    low_bp=increase(j.low, r.high),
+                    high_bp=increase(j.high, r.low),
+                    drop=at_least_saved(after.high, before.low, cap),
+                    rise=int(10000 * after.low >= (10000 + cap) * before.high),
+                    gained=r_over * j_pass,
+                    lost=j_over * r_pass,
+                    replacement_pass=r_pass,
+                    joint_pass=j_pass,
+                )
+
+
 def tables(builds, observed, original, extra, partial=False):
     items = selected()
     data, inventory, records = acquire(builds, observed, original, extra, items, partial)
@@ -248,7 +283,13 @@ def tables(builds, observed, original, extra, partial=False):
                             for row in items.values()
                         )
                         statistics.append(summarize(sample, size, g))
-    return dict(compilers=inventory, counts=records, effects=panels, summary=statistics)
+    return dict(
+        compilers=inventory,
+        counts=records,
+        effects=panels,
+        summary=statistics,
+        combined=list(combined(items, data)),
+    )
 
 
 if __name__ == "__main__":

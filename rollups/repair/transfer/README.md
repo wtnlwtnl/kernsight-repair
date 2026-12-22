@@ -150,3 +150,25 @@ basis points. The summary records the best and worst changes over
 workloads for that mode and the best using favorable pairs. The groups
 A through D can overlap. The four categories `leader`, `overlap`,
 `additional` and `unmatched` form a partition.
+
+### Separating the contribution of the two experimental edits
+
+After inspecting all 31 outcomes we added a direct diagnostic
+[Joint vs R-111](results/combined.csv). This compares the two
+experimental edits together to the upstream replacement alone.
+Use this file to check whether an improvement already occurred before
+either edit. `change_bp` uses both medians and `low_bp` and `high_bp`
+are the extremes. A drop or rise is inclusive at the specified margin.
+A gain requires R-111 to miss the cap over P and Joint to pass.
+A loss reverses those roles. In range mode both classifications must
+hold for every pairing.
+
+At 0.2%, the only three median gains are 604, 608 and 614. These
+are precisely the three instances of `unused-warnings`. They are the
+only drops of that magnitude. One cost rose by at least 0.2% on
+medians (key 282, `issue-46449`, +0.281%). It rose even across
+runs but the smallest rise was only 0.035%. Both versions passed
+the cap against the parent. Looking only at the counts of passes
+misses this change. We did not measure every subset of the three
+edits on these tasks. These comparisons do not separate all their
+interactions.

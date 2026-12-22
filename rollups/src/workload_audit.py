@@ -154,6 +154,21 @@ def check_chain(row, raw, bp):
     )
 
 
+def check_combined(row, c, bp):
+    before = states(c["replacement"], c["parent"], bp)
+    after = states(c["joint"], c["parent"], bp)
+    direct = states(c["joint"], c["replacement"], bp)
+    compare(
+        row,
+        rise=direct["rise"],
+        drop=direct["drop"],
+        gained=before["miss"] and after["passes"],
+        lost=after["miss"] and before["passes"],
+        replacement_pass=before["passes"],
+        joint_pass=after["passes"],
+    )
+
+
 def check_drop(row, c, bp, matches):
     edit = row["edit"]
     a, w, p = c[DROP[edit]], c["whole"], c["parent"]
@@ -220,7 +235,10 @@ def audit(root, transfer_only=False, cell=None):
         )
         for label, a in raw[cell].items():
             print(f"{label:<13}", *(f"{x:>13,}" for x in a))
-    checks = [(transfer, "effects", "label", CHAIN[1:], chosen)]
+    checks = [
+        (transfer, "effects", "label", CHAIN[1:], chosen),
+        (transfer, "combined", None, [""], chosen),
+    ]
     if not transfer_only:
         single = {k for k, (_, hits) in chosen.items() if len(hits) == 1}
         checks.extend(
@@ -234,7 +252,9 @@ def audit(root, transfer_only=False, cell=None):
             needed.remove((k, r[tag] if tag else "", mode, bp))
             c = values(raw[k], mode)
             _, matches = chosen[k]
-            if folder == transfer:
+            if name == "combined":
+                check_combined(r, c, bp)
+            elif folder == transfer:
                 check_chain(r, raw[k], bp)
             elif tag:
                 check_drop(r, c, bp, matches)
