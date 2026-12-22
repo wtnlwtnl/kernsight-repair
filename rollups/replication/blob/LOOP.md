@@ -33,3 +33,32 @@ any other compiler or inspected the size results on #166613.
    identify a source-level cause of an optimizer or register-allocation
    decision. It also does not imply that the change was intentional, that
    the compiler is incorrect or that changing this source is a safe fix.
+## Two other places with similar total costs
+
+22 December 2026 UTC, after obtaining the size results on #163111 and
+the parent and rollup profiles on #166613. The first single addition
+in the second case is still running. We have inspected byte-function
+disassemblies, **not** those of the two functions below. This is a
+post hoc test. The costs suggested the lengths to look for.
+
+* #163111. The upper half of a 30 MiB binary file adds 9,830,400
+  instructions to the recorded table-growth label on the parent and
+  on #163108 alone, compared with 10,813,440 on the rollup. The text
+  file shows the same pattern. Check for a loop of length 10, 10 and
+  11 in the three executable images, respectively.
+* #166613. Adding 30 MiB of ASCII costs about 19.66 million instructions
+  on the parent versus 23.59 million on the rollup in
+  `Interner::intern_str`. Check for a loop of length 10 and 12,
+  respectively. The earlier table-growth label is absent here.
+  An absent symbol is not evidence for absence of the operation.
+
+Use the same direct backward-branch test as above. Look for the named
+symbol without inspecting the lengths as a selection rule. Retain
+every candidate regardless of length and mark no prediction if the
+symbol or qualifying loop is ambiguous. For the table use the upper
+half of either file over all three sizes of the other. For the
+string function use the complete range of ASCII file sizes available
+in the four-corner test. Report errors even close to zero. The loop
+counts concern the measured binaries. We have no prediction here for
+which source edit affected register allocation, the effect of repeated
+non-ASCII characters, or transfer to other compiler builds.
