@@ -81,7 +81,10 @@ The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
 the sequence of decisions, pilots and interruptions. The
 [literature audit](literature/README.md) separates search hits from sources
 cited in the paper. The [following week](later/README.md) stays outside
-the original sample.
+the original sample. The [portability check](literature/README.md#can-another-alert-archive-answer-the-same-question)
+uses a versioned Firefox alerts table to test data requirements. The
+derived reference and series identifiers are released with
+[attribution and license](literature/README.md#result-and-replication).
 
 ## Scope
 
