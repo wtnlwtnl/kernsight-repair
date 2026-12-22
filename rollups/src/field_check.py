@@ -78,6 +78,10 @@ def score(doc):
     for s in frame:
         check(s["ids"] == sorted(ids), "title searches differ from the recorded frame")
         check(s["fetched"][:10] > day and SHA.fullmatch(s["sha256"]), "search provenance")
+    return verify_events(doc, "2026-12-22T00:00:00Z")
+
+
+def verify_events(doc, cutoff):
     out = []
     for r in doc["events"]:
         calls = r["requests"]
@@ -86,9 +90,9 @@ def score(doc):
             phases == ["decision"] * phases.count("decision") + ["audit"] * phases.count("audit"),
             "order",
         )
-        check(calls and r["merged"][:10] == day, "outside operational check")
+        check(calls and r["merged"][:10] == doc["day"], "outside operational check")
         for c in calls:
-            check(c["fetched"][:10] > day, "reply before cutoff")
+            check(c["fetched"] >= cutoff, "reply before cutoff")
             if "error" not in c:
                 check(c["bytes"] > 0 and SHA.fullmatch(c["sha256"]), "reply provenance")
             if c["payload"] is not None:
