@@ -208,6 +208,37 @@ also checks its digest. The [design and controls](context/REUSE.md)
 explain the two example panels and the additional browser test
 `python src/check_targets.py`.
 
+## Reading and auditing the paper offline
+
+The [standalone article](read.html) includes the appendices, bibliography,
+equations in MathML, charts as embedded SVG, and links from indexed measurements
+to the displayed inputs. Save the file first if the host shows source text.
+Open it in a current browser. A number with a dotted underline opens the
+source details, including the CSV row when the input refers to one row.
+Aggregates such as table lengths have no single source row. Expansion uses
+local data. Following a file link or DOI needs a connection. Without
+JavaScript the paper, figure captions, references and file links remain
+readable. Use the PDF for page numbers and the original typesetting.
+
+From the study directory, the lightweight check verifies source digests,
+indexed numbers, source rows, figure hashes and link targets against the
+release. It does not recompile the typesetting. The browser exercise also
+requires Playwright for Python and Chromium on PATH.
+
+~~~sh
+python -I -S src/paper_web.py --check
+python src/check_paper_web.py
+~~~
+
+To regenerate the page, first reproduce the numerical and figure indexes
+and the PDF with its bibliography. With the same TeX environment and
+Pandoc 3.1.11.1 on PATH, use
+`python -I -S src/paper_web.py --kit /path/to/original.zip --page ../reading-copy.html`.
+The reader script compiles the trusted manuscript in a temporary directory
+to resolve references. It requires byte agreement with the released PDF
+and bibliography. It interprets the study's particular TeX conventions.
+It is not a general LaTeX converter.
+
 ## Figures and manuscript
 
 Open [the figure guide](figures.html#en-1) in the extracted directory.

@@ -288,6 +288,7 @@ def regenerate(root, full, archive_only, figures):
         # The fresh calculations above can vary in the final decimal.
         call(str(BASE / "src" / "number_index.py"), "--verify")
         call(str(BASE / "src" / "figure_reader.py"))
+        call(str(BASE / "src" / "paper_web.py"), "--check")
         call("-m", "unittest", "discover", "-s", "tests")
     if figures:
         call("src/figures.py")

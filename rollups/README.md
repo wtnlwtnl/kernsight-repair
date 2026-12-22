@@ -1,8 +1,10 @@
 # Rust 批量合并中，查到一个改动后还会遗漏什么
 
-[English artifact guide](ARTIFACT.md) · [英文研究稿](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
+[可查数据的英文全文](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/read.html) · [English artifact guide](ARTIFACT.md) · [英文研究稿](manuscript/main.pdf) · [可编辑 LaTeX](manuscript/editable.zip) · [复现与数据字典](REPRODUCE.md) · [创新性与文献对照](LITERATURE.md) · [上一轮评审后的改动](STUDY_CHANGES.md)
 
-可以先[另存为 figures.html](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/figures.html)，用浏览器打开后切换中文。按键盘的左右方向键逐图查看证据、局限和输入文件名，可直接下载矢量图。要打开链接指向的表格和 PDF，请在完整研究目录里使用。也可查看[图表来源索引](figure-index.csv)。
+**要核对一个数字，可以先下载 [read.html](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/read.html)，再在浏览器打开。** 点击英文论文里带点状下划线的数字，可以看到原始值、所在表、筛选条件和显示方法。单行来源可展开查看整行。这个单文件包含正文、附录、矢量图、公式和参考文献。使用它查数字或放大图不需要联网。打开外部链接需要联网。
+
+只想看图可以[另存为 figures.html](https://raw.githubusercontent.com/wtnlwtnl/kernsight-repair/research/rust-rollups/rollups/figures.html)，用浏览器打开后切换中文。按键盘的左右方向键逐图查看证据、局限和输入文件名，可直接下载矢量图。要打开链接指向的表格和 PDF，请在完整研究目录里使用。也可查看[图表来源索引](figure-index.csv)。
 
 主文把工作分成三步。先用合并前后的测量与连续历史评估变点信号，再用同一个父版本上的单项改动查找可能原因，最后改代码，观察性能和行为分别怎样变化。[31 次合并的复测](replication/README.md)在两种设置下测量 744 次，另对 30 个未告警的成员测量 180 次。
 

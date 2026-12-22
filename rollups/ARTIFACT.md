@@ -2,7 +2,7 @@
 
 **Evidence from common-parent builds of the Rust compiler**
 
-[Article](manuscript/main.pdf) · [LaTeX](manuscript/editable.zip) ·
+[Interactive article](read.html) · [Full PDF](manuscript/main.pdf) · [LaTeX](manuscript/editable.zip) ·
 [Reproduction and data dictionary](REPRODUCE.md) · [中文说明](README.md)
 
 When several code changes land together, even the change that reproduces
