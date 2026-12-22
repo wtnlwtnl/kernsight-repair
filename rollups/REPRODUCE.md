@@ -192,6 +192,12 @@ It also tests the mobile and desktop controls in a disconnected Chromium
 instance. This is a demonstration on a local copy of all results.
 It does not issue requests to the upstream bot.
 
+To change the alert list without losing the evidence already collected,
+open [the subset replay](targets.html) offline. The default reproduction
+also checks its digest. The [design and controls](context/REUSE.md)
+explain the two example panels and the additional browser test
+`python src/check_targets.py`.
+
 ## Figures and manuscript
 
 The article reads [numerical inputs](manuscript/numbers.tex) for the

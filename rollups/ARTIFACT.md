@@ -34,7 +34,11 @@ No login, server, JavaScript package manager or upload is required.
 The [detail reader](attention.html) shows how many inspection steps
 different questions require. These are counts of opened comparisons
 assuming entry summaries can already be read. They do not measure
-builds saved or staff time. For a command-line example, use Python 3.11+
+builds saved or staff time. In [the subset replay](targets.html),
+keep two details open in #164285 and switch from five positions to 20.
+Key 397 changes the verdict without another read.
+
+For a command-line example, use Python 3.11+
 in the same directory as this document.
 
 ```sh

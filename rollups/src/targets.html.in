@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Change the alert list · Rust rollups</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5f0;--ink:#112f45;--teal:#006a60;--blue:#244f78;--muted:#475e6c;--rust:#95451f;--line:#d2dbd9;--mint:#dcf1e9}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif}
+button,select{font:inherit;font-weight:600;font-size:.91rem;border:1px solid #a7b9b8;background:white;color:var(--blue);border-radius:.45rem;padding:.53rem .8rem;min-height:41px;max-width:100%}
+button:not(:disabled),select,input,label{cursor:pointer}
+button:not(:disabled):hover,select:hover{border-color:var(--teal);color:var(--teal);background:var(--mint)}
+button:disabled{opacity:.54;cursor:default}
+button[aria-pressed=true],.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+:focus-visible{outline:3px solid #d78030;outline-offset:3px}
+a{color:var(--blue)}
+input{accent-color:var(--teal);width:18px;height:18px;margin:3px 0}
+header{background:#14374a;color:white;border-bottom:5px solid #2a9085}
+main, .wrap{width:min(1160px,94%);margin:auto}
+.wrap{padding:1.15rem 0 1.5rem}
+.ribbon,.pick,.tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.ribbon,.pick{justify-content:space-between}
+.label,header b{font-size:.76rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase}
+header b{color:#a9e1d4}
+#lang{background:transparent;color:white;border-color:#7194a3;min-width:6rem}
+h1{font:600 clamp(1.78rem,3.1vw,2.65rem)/1.12 Georgia,serif;margin:.55rem 0}
+h2{font:600 1.34rem/1.22 Georgia,serif;margin:0 0 .53rem}
+p{margin:.38rem 0 .95rem}
+header p{margin-bottom:0;color:#dfedee;max-width:54rem}
+.pick{margin:1.2rem 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:1.05rem;align-items:start}
+.sheet,.strip{background:white;border:1px solid var(--line);border-radius:12px;padding:1.2rem;min-width:0}
+.strip{display:grid;grid-template-columns:1fr 1fr 1.75fr;gap:1.1rem;align-items:center;margin:0 0 1rem;padding:1rem 1.25rem}
+.strip>div+div{border-left:1px solid var(--line);padding-left:1.2rem}
+.val{font-size:1.95rem;font-weight:680;line-height:1.3;font-variant-numeric:tabular-nums;display:block}
+.label,.fine,footer,summary{color:var(--muted)}
+.fine,footer{font-size:.88rem}
+footer{padding:1rem .2rem 2rem}
+.pass,.yes{color:var(--teal)}
+.wait{color:var(--rust)}
+#status{font-size:1.14rem;font-weight:700;margin:.2rem 0}
+#takeaway{border-left:3px solid var(--teal);padding:.7rem .8rem;margin-top:.8rem;background:#edf7f3}
+#alert{border:1px solid #e6bf9c;border-radius:8px;background:#fff6e8;margin:.7rem 0;padding:.8rem}
+#alert strong{color:var(--rust)}
+table{border-collapse:collapse;font-size:.89rem;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .5rem;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:#36586b;background:#f2f6f5;position:sticky;top:0;z-index:1}
+td:first-child{white-space:nowrap}
+td label{display:flex;gap:.55rem;align-items:center}
+td small,.sub{display:block;color:var(--muted);font-size:.79rem;font-weight:400}
+td .name{font-weight:650;overflow-wrap:anywhere}
+td.hit{color:var(--teal)}
+td:not(:first-child){overflow-wrap:anywhere}
+tr.mark{background:#f3faf7}
+tr.soon{background:#fff5e2}
+#items tbody tr:hover{background:#e3f1ee}
+.scroller{margin-top:.78rem;overflow:auto;max-height:32rem;scroll-padding-top:3rem}
+#members{max-height:22rem}
+#trace{margin:.8rem 0 .4rem}
+#count{display:flex;gap:.35rem;margin:.7rem 0 .15rem}
+#count i{background:#d9e0de;border-radius:2px;height:6px;flex:1}
+#count i.open{background:var(--teal)}
+summary{cursor:pointer;font-weight:650}
+details{margin:.75rem 0 .4rem}
+#items td:last-child{min-width:6.8rem}
+code{font-family:ui-monospace,monospace}
+[hidden]{display:none!important}
+@media(max-width:885px){.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip>div:last-child{grid-column:1/-1;border:0;padding:0}.wrap{padding-top:.75rem}.scroller{max-height:24rem}.pick{margin:.8rem 0}}
+@media(max-width:520px){body{font-size:15px}.sheet,.strip{padding:.84rem}.tools{gap:.4rem}button,select{font-size:.84rem;padding:.44rem .6rem}.strip{gap:.72rem}.strip>div+div{padding-left:.66rem}th,td{padding:.48rem .22rem}td label{gap:.25rem}.label,header b{font-size:.7rem}.val{font-size:1.55rem}#items td:last-child{min-width:0;width:27%}#items{table-layout:fixed}#items th:first-child{width:3.9rem}.ribbon{gap:.35rem}#lang{min-width:4.2rem}}
+@media print{body{background:#fff}.scroller,#members{overflow:visible;max-height:none}button{display:none}.grid{display:block}header{color:#111;background:none}header p,header b{color:inherit}.sheet{margin:.4rem 0}tr{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap">
+<div class="ribbon"><b>Rust · <span data-t="kicker"></span></b><button id="lang"></button></div>
+<h1 data-t="heading"></h1><p data-t="intro"></p>
+</div></header>
+<main>
+<div class="pick"><div class="tools"><label for="event" class="label" data-t="pick"></label><select id="event"></select></div>
+<div class="tools"><button id="first" data-t="first"></button><button id="second" data-t="second"></button></div></div>
+<section class="strip" aria-live="polite">
+<div><span class="label" data-t="selected"></span><span class="val" id="number"></span><span class="fine" id="which"></span></div>
+<div><span class="label" data-t="amount"></span><span class="val" id="amount"></span><span class="fine" id="sign"></span></div>
+<div><span class="label" data-t="future"></span><div id="status"></div><div class="fine" id="full"></div></div>
+</section>
+<div class="grid">
+<section class="sheet">
+<h2 data-t="target"></h2><p class="fine" data-t="meaning"></p>
+<div class="tools" id="menus"></div>
+<div id="takeaway"></div>
+<div class="scroller" tabindex="0"><table id="items"><thead><tr><th data-t="id"></th><th data-t="work"></th><th data-t="match"></th></tr></thead><tbody></tbody></table></div>
+<details><summary data-t="how"></summary><p class="fine" data-t="notes"></p><p class="fine" id="horizon"></p></details>
+</section>
+<section class="sheet">
+<h2 data-t="reveal"></h2><p class="fine" data-t="policy"></p>
+<div id="count"></div><div id="trace"></div>
+<div class="tools"><button id="back" data-t="back"></button><button id="next" class="solid"></button><button id="finish" data-t="finish"></button></div>
+<div id="alert" hidden><strong data-t="challenge"></strong><p id="case"></p><button id="use" data-t="test"></button></div>
+<div class="scroller" id="members" tabindex="0"><table><thead><tr><th data-t="member"></th><th data-t="limits"></th><th data-t="hits"></th></tr></thead><tbody></tbody></table></div>
+<p id="assume" class="fine" data-t="assume"></p>
+</section>
+</div>
+<footer><strong data-t="scope"></strong> <span data-t="caveat"></span> <a href="context/REUSE.md" data-t="paper"></a> · <a href="attention.html" data-t="more"></a></footer>
+</main>
+<script>
+"use strict";
+const panels=__DATA__;
+const el=id=>document.getElementById(id);
+const copy={
+ kicker:["Evidence reuse · 79 complete rollups","证据复用 · 79 个对照完整的批次"],
+ heading:["Can we change the alert list without reading more?","换一组告警，还需要再查吗？"],
+ intro:["One detail shows which alerts a single pull request reproduces. Choose a subset of alerts and see how many more the team could match by looking beyond the best single change.","每读一份详情，就能看到某个 PR 单独加入父版本时重现了哪些告警。勾选你关心的告警，看看把所有 PR 的匹配合起来，能比最佳单个 PR 多覆盖几项。"],
+ pick:["Rollup","合并批次"],first:["A changed verdict · #164285","结论翻转 · #164285"],second:["A hidden ambiguity · #163244","隐藏的歧义 · #163244"],
+ selected:["Selected alerts","选中告警"],amount:["Additional matches G","额外匹配数 G"],future:["Every possible subset","换成任意子集"],
+ target:["Choose workloads","选择工作负载"],meaning:["G counts distinct selected alerts matched by any PR, minus the largest number matched by one PR. A range includes every compatible table. A dash means no match has been seen yet.","G 等于所有 PR 匹配的已选告警去重数，减去单个 PR 最多匹配的项数。区间覆盖所有符合已读信息的表格。短横线表示已读详情中未见匹配。"],
+ all:["All","全部"],f:["5 positions","5 个位置"],l:["20 positions","20 个位置"],pri:["Primary","主要类"],none:["Clear","清空"],custom:["Custom selection","自选子集"],sample:["Example subset","反例子集"],
+ id:["Key","编号"],work:["Workload","工作负载"],match:["Seen in","已见匹配"],
+ how:["Reading the workload labels and menus","工作负载标签和筛选规则"],notes:["The key identifies a benchmark, profile, compilation scenario, target, backend and frontend thread count within this batch. Primary and secondary are the service categories. Checkmarks do not change the measurements.","编号在当前批次内标识基准、编译配置、编译场景、目标平台、后端和前端线程数。主要类和次要类沿用服务的分类。勾选只改变分析范围。"],
+ reveal:["Inspect the comparisons","逐份查看详情"],policy:["The recorded order aims to settle G for every future subset. A single selection can need fewer details. Changing the selection keeps the same evidence.","下方按预先记录的顺序读取详情，目标是对今后任意子集都能确定 G。只关心当前选择时，可能更早就够了。修改勾选会保留已读证据。"],
+ back:["Start over","从头读"],finish:["Run to stop","读到停止"],challenge:["Two possible answers","两种可能的答案"],test:["Select these keys","选中这组告警"],member:["PR","PR"],limits:["Upper counts","两类上界"],hits:["Matches selected","匹配已选项数"],
+ assume:["The counts bound primary and secondary matches separately. “?” leaves that row unrestricted. All decisions assume correct upper bounds, fixed builds and unchanged member results.","两列数字分别限制主要类和次要类的匹配数。问号表示该行无约束。结论依赖上界有效、构建版本固定、成员测量不变。"],
+ scope:["Evidence only.","证据范围"],caveat:["A match need not be a cause. This offline replay measures detail reads, not saved builds or elapsed time.","匹配不能直接证明因果。离线回放统计的是查阅次数，不能据此推算节省了多少构建或实际时间。"],paper:["Method","方法"],more:["Read a fixed list","固定清单演示"]
+};
+let zh=location.hash==="#zh", panel, n, selected, menu;
+const t=(a,b)=>zh?b:a;
+const word=k=>copy[k][+zh];
+const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function calculate(p,k,targets){
+ const open=new Map(p.trail.slice(0,k)), seen=new Map(), totals=[0,0], counts=[0,0];
+ let largest=0;
+ for(const [id,hits] of open){
+  let matches=0;
+  for(const h of hits){
+   if(!seen.has(h))seen.set(h,[]);
+   seen.get(h).push(id);
+   if(targets.has(h))matches++;
+  }
+  largest=Math.max(largest,matches);
+ }
+ for(const [key,g] of p.keys)if(targets.has(key)){totals[g]++;if(seen.has(key))counts[g]++}
+ const add=xs=>xs.reduce((a,b)=>a+b,0);
+ const capacities=p.rows.filter(([id])=>!open.has(id)).map(([,bounds])=>totals.map((v,i)=>bounds===null?v:Math.min(bounds[i],v)));
+ const lower=add(counts)-Math.max(largest,...capacities.map(c=>add(c.map((v,i)=>Math.min(v,counts[i])))));
+ const extra=totals.map((v,i)=>Math.min(v-counts[i],add(capacities.map(c=>c[i]))));
+ let peak=largest;
+ while(peak<targets.size&&[...extra,add(extra)].some((v,i)=>v>add(capacities.map(c=>Math.min(peak,i===2?add(c):c[i])))))peak++;
+ return {lower,upper:add(counts)+add(extra)-peak,open,seen,largest,known:add(counts)};
+}
+function menus(p){
+ return {all:p.keys.map(k=>k[0]),...(p.menus?{f:p.menus[0],l:p.menus[1]}:{}),pri:p.keys.filter(k=>!k[1]).map(k=>k[0]),none:[]};
+}
+function preset(name,custom){
+ menu=name;selected=new Set(custom||menus(panel)[menu]);render();
+}
+function choose(id,special=false){
+ panel=panels.find(p=>p.pr===id);el("event").value=id;
+ n=special?(id===164285?2:4):0;
+ preset(special&&id===164285?"f":"all");
+ el("items").parentElement.scrollTop=el("members").scrollTop=0;
+}
+function labels(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ document.title=word("heading")+" · Rust";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=word(e.dataset.t));
+ el("lang").textContent=t("中文","English");
+ el("event").innerHTML=panels.map(p=>'<option value="'+p.pr+'">#'+p.pr+" · "+p.date+" · "+(p.menus?t("main","主样本"):t("later","后续"))+"</option>").join("");
+ if(panel)el("event").value=panel.pr;
+}
+const range=(a,b)=>a===b?String(a):a+" – "+b;
+function render(){
+ const p=panel, s=p.states[n], done=n===p.trail.length;
+ const r=calculate(p,n,selected), lo=r.lower, hi=r.upper;
+ el("number").textContent=selected.size+" / "+p.keys.length;
+ el("which").textContent=word(menu);
+ el("amount").textContent=range(lo,hi);
+ el("sign").textContent=hi===0?t("No extra match","无额外匹配"):lo>0?t("More than one PR helps","多查有增益"):t("Gain still uncertain","是否有增益尚不确定");
+ el("status").className=done?"pass":"wait";
+ el("status").textContent=done?t("All answers determined","全部子集均可确定"):t("Another subset may be unresolved","还可能有子集无法判断");
+ el("full").textContent=t("Full list","完整清单")+"  G = "+range(...s.gain_on_full_list)+" · "+t("details read ","已读详情 ")+n+" / "+p.rows.length;
+ el("menus").innerHTML=Object.keys(menus(p)).map(k=>'<button data-action="'+k+'" aria-pressed="'+(k===menu)+'">'+word(k)+'</button>').join("");
+ const detail=t("Seen so far, "+r.known+" distinct matches and at most "+r.largest+" from one inspected PR.","目前已见 "+r.known+" 项不同的匹配，其中单个已读 PR 最多匹配 "+r.largest+" 项。");
+ const lesson=p.pr===164285&&n===2&&(menu==="f"||menu==="l")?(menu==="f"?t(" Try 20 positions. Keep both details open."," 切换到 20 个位置，保留这两份详情。"):t(" Key 397 adds a match for #162727 outside #164059. No extra read was needed."," 编号 397 由 #162727 匹配，超出 #164059 的覆盖范围。这次无需再读详情。")):!done&&lo===hi?t(" This selection is settled. Other selections can still be ambiguous."," 这个子集已有确定答案。其他子集仍可能有歧义。"):"";
+ el("takeaway").textContent=detail+lesson;
+ el("horizon").textContent=p.menus?t("The 5 and 20 position menus keep only original alerts supported by both BinSeg and PELT, with 24 positions before the rollup and 5 or 20 starting at it. The filters use later measurements.","两个菜单只保留 BinSeg 和 PELT 都支持的原始告警，合并前取 24 个位置，从合并起取 5 或 20 个位置。筛选用到了后续测量。"):t("Historical segmentation menus are available for the main window only.","只有主样本带有历史分段结果。");
+ el("items").tBodies[0].innerHTML=p.keys.map(([id,g,bench,profile,scenario,target,backend,threads])=>{
+  const on=selected.has(id), hits=r.seen.get(id);
+  return '<tr class="'+(on?'mark':'')+'"><td><label><input type="checkbox" aria-label="'+escapeText(id+" "+bench+" "+profile+" "+scenario)+'" value="'+id+'" '+(on?'checked':'')+'>'+id+'</label></td><td><span class="name">'+escapeText(bench)+'</span><small>'+escapeText(profile+" · "+scenario)+'</small><small>'+escapeText(target+" · "+backend+" · "+threads+" · ")+(g?t("secondary","次要类"):word("pri"))+'</small></td><td class="hit">'+(hits?hits.map(x=>"#"+x).join(" "):"—")+'</td></tr>';
+ }).join("");
+ const next=p.trail[n]?.[0];
+ el("count").innerHTML=p.rows.map((_,j)=>'<i class="'+(j<n?"open":"")+'"></i>').join("");
+ const phase={"zero on every subset":t("Zero for every subset","所有子集均为零"),sign:t("Check if any gain exists","判断有无增益"),union:t("Find every attainable match","确定全部可匹配项"),counterexample:t("Check a possible counterexample","排除可能的反例"),"all subsets determined":t("Every subset is settled","全部子集均已确定")};
+ el("trace").textContent=n+" / "+p.rows.length+" · "+phase[s.stage];
+ el("next").textContent=done?t("Stopped","已停止"):t("Read #","读 #")+next;
+ el("next").disabled=el("finish").disabled=done;el("back").disabled=!n;
+ el("alert").hidden=!s.example;
+ if(s.example){
+  const ex=s.example, list=ex.target.join(", "),a=ex.if_all_unread_empty,b=ex.if_only_this_row_changes,changes=ex.assumed_matches.join(", ");
+  el("case").textContent=t("For keys "+list+", G = "+a+" if all unread rows are empty. If only #"+ex.member+" matches "+changes+", G = "+b+". Both are hypothetical.","只看编号 "+list+"，若未读行都没有匹配，G = "+a+"。若其中只有 #"+ex.member+" 匹配 "+changes+"，G = "+b+"。这两种都是假设。");
+ }
+ const order=id=>r.open.has(id)?p.trail.findIndex(row=>row[0]===id):id===next?n:n+1;
+ el("members").querySelector("tbody").innerHTML=[...p.rows].sort(([a],[b])=>order(a)-order(b)).map(([id,u])=>{
+  const opened=r.open.has(id);
+  return '<tr class="'+(opened?"mark":id===next?"soon":"")+'"><td>#'+id+'</td><td>'+(u?u.join(" / "):"?")+'</td><td>'+(opened?r.open.get(id).filter(x=>selected.has(x)).length:id===next?t("Next","下一份"):t("Unread","未读"))+'</td></tr>';
+ }).join("");
+}
+el("event").onchange=e=>choose(+e.target.value);
+el("first").onclick=()=>choose(164285,true);
+el("second").onclick=()=>choose(163244,true);
+el("lang").onclick=()=>{zh=!zh;labels();render()};
+el("menus").onclick=e=>{if(e.target.dataset.action){preset(e.target.dataset.action);el("menus").querySelector("[aria-pressed=true]").focus({preventScroll:true})}};
+el("items").onchange=e=>{
+ const key=+e.target.value;if(e.target.checked)selected.add(key);else selected.delete(key);
+ menu="custom";render();el("items").querySelector('input[value="'+key+'"]').focus({preventScroll:true});
+};
+el("next").onclick=()=>{if(n<panel.trail.length)n++;render()};
+el("finish").onclick=()=>{n=panel.trail.length;render()};
+el("back").onclick=()=>{n=0;render()};
+el("use").onclick=()=>preset("sample",panel.states[n].example.target.map(Number));
+labels();choose(164285,true);
+</script></body></html>

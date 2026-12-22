@@ -261,3 +261,25 @@ compare against all possible completions, all target subsets and
 all inspection subsets for 3,925 two-key, three-row tables with a
 canonical representation of counts or a missing summary. They also
 test explicit witnesses and larger generated families.
+## Interactive check
+
+Save [the offline page](../targets.html) locally. Switch from five to
+20 positions in #164285 with two details still open. Then try
+#163244 with four details open. The full-list gain is fixed at four.
+Select the example subset (keys 25 and 339). The counts so far allow
+both answers. Two more details resolve the question. All 79 panels
+allow custom selections. The historical menus apply to the original 73.
+
+The staged order seeks to settle every subset. It can differ from
+the order used in the two fixed-horizon experiments. The page stores
+that path and its examples, along with only the outcomes ultimately
+needed on it. It derives the current bounds from the opened prefix,
+independently of the recorded full-list answer. It does not try to hide
+future steps from someone inspecting the HTML source.
+
+Run `python -S src/targets.py` to build it. With Playwright and Chromium,
+`python src/check_targets.py` compares 8,227 intervals across 236 prefixes
+with the restricted Python solver. It blocks access to future results
+during these queries and checks the two final menus against
+`horizon_reuse.csv`. Offline navigation tests include English and
+Chinese and five viewport widths from 320 to 1,280 pixels.

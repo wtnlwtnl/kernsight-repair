@@ -192,6 +192,10 @@ def regenerate(root, full, archive_only, figures):
     if digest(root / "attention.html") != digest(BASE / "attention.html"):
         raise ValueError("summary stopping demonstration differs from regenerated version")
     print("Summary stopping demonstration verified", flush=True)
+    call("src/targets.py")
+    if digest(root / "targets.html") != digest(BASE / "targets.html"):
+        raise ValueError("alert list replay differs from regenerated version")
+    print("Alert list replay verified", flush=True)
     call("src/triage_check.py")
     call("src/profile_control.py", "--service-only")
     for table in ("cases", "comparators"):
