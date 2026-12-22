@@ -83,3 +83,26 @@ yet represented. Report differences with the hindsight minima and
 check on small cases by exploring all possible subsets of details and
 all completions. The aim is to characterize the stronger decision,
 without a claim of online optimality.
+
+## Simplicity check added after the first replay
+
+After seeing the staged count of 154 and the exact amount for D already
+sufficing in 71 of the 73 complete panels, we fixed three cheaper-to-code
+alternatives for comparison. All start by settling the binary question in
+the same order, using the same counts and early stop at zero.
+
+1. If positive, open every remaining nonzero or unknown summary.
+2. If positive, finish the union in the same order as the staged policy.
+   Then read all remaining rows with total capacity of at least two
+   under the original category limits truncated to D. Empty rows and
+   individual keys cannot affect G on any subset once the union is
+   known.
+3. As in 2, but also skip a row if **one** opened row contains the
+   complete set of keys the row could individually match. Update this
+   condition after every step in descending displayed total. This bound
+   ignores how category caps constrain combinations within that set.
+
+All three are sufficient. Compare costs, surplus over the sharp minimum
+and where the exact test helps. Report a tie if there is one. This
+comparison cannot establish how well any order would work on a
+different workload distribution.
