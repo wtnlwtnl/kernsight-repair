@@ -72,6 +72,35 @@ preprint, the **FONTE** deployment and configuration diagnosis, use
 Comparing publications turns on the definitions of a candidate change,
 a trigger, the observable information and the outcome measured.
 
+## Follow-up for changes in the target set
+
+A separate search on 22 December 2026 concerned [reuse](../context/REUSE.md).
+The [ranked export](dec22.csv) records nine Crossref requests, 181 positions
+and 173 distinct DOIs within those lists. This is outside the 61-list
+snapshot. We used the field and dates in the export, the first five items
+on the title lookup and the first 22 otherwise, selecting DOI, title,
+publication date, container, abstract, authors, links and type. The
+checksum identifies the response, including metadata that is omitted
+from the export. A response cannot be reconstructed from those columns.
+Search ranking is noisy. Several matches to the word “triage” are outside
+computing. We did not screen these results as a second systematic review.
+
+* [Eiter and Gottlob](https://doi.org/10.1137/S0097539793250299)
+  provide background on hypergraph transversals. We used bibliographic
+  data and the indexed abstract. No complexity bound for our decisions
+  is inferred from their results.
+* [Kabir and Meel](https://doi.org/10.4204/eptcs.439.17) give a
+  [reduction and equivalence proof](https://arxiv.org/pdf/2507.09194v3#page=3)
+  for enumeration via answer set programming. We inspected the encoding,
+  Lemma 1, solver comparison and conclusions. The reader needs a single
+  feasible witness for a given pair of caps. It can discard witnesses
+  dominated in both counts even when each is inclusion-minimal.
+* [Al-Bataineh](https://doi.org/10.1109/ASE63991.2025.00320),
+  [indexed abstract](https://api.openalex.org/works/https://doi.org/10.1109/ase63991.2025.00320).
+  The account of masking and synergy in programs with multiple faults
+  suggests alternative interpretations of a missing individual signal.
+  We have no individual fault labels for the Rust alerts.
+
 ## Rechecking the record
 
 From `rollups/`, the first command is offline and uses the standard
@@ -89,7 +118,7 @@ python -I -S literature/discovery.py --refresh ../new-crossref
 
 [metadata.csv](metadata.csv) contains the bibliographic fields used to
 check the journal manuscript. These are separate from discovery ranks.
-The 68 DOI records are from Crossref, which can be queried at
+The 71 DOI records are from Crossref, which can be queried at
 `https://api.crossref.org/works/DOI`. For the remaining entry we used
 the [ICML proceedings](https://proceedings.mlr.press/v306/he26y.html).
 The year column retains distinct online, print and issued years. The

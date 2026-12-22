@@ -32,6 +32,26 @@ For two categories, $L$ is the smallest integer at least $m$ satisfying
 \end{equation}
 Indeed, supply $a_t$ units to each category, give its arcs to unread rows capacity $b_{it}$ and each row an arc of capacity $L$ to the sink. Fixing the source-side categories $S$, each row contributes the smaller indicated capacity to a minimum cut. The three inequalities therefore suffice by integral maximum flow. Sorting the capacities for each cut gives the least $L$ in $O(n\log n)$ time for $n$ rows. We compared both bounds with enumeration in 855 small states and 300 larger generated cases.
 
+\subsection{Reusing details for all subsets}\label{app:reuse}
+
+\paragraph{Why the binary answers determine the amounts.}
+For a fixed completion, $G(S)=\min_i |S\cap(U\setminus H_i)|$. Removing the missed targets for a minimizing PR leaves zero gain. Conversely, any removal giving zero must remove every target missed by some one PR. Thus
+\[
+ G(S)=\min\{|R|:R\subseteq S,\ G(S\setminus R)=0\}.
+\]
+Consequently, knowing whether the gain is positive for every subset determines every $G(S)$. Monotonicity also follows directly.
+
+\paragraph{Positive gain on the full list.}
+Assume every completion has positive gain on $D$. Let $V$ be the observed union. Start with all unread rows empty, so $V\ne\varnothing$. Suppose an unread row can have a set $X$ contained in no opened row. If $X\subseteq V$, the gain on $X$ is positive and becomes zero by adding that row. Otherwise choose $k\in X\setminus V$ and $v\in V$. The row can also take just $k$ since the limits are upper bounds. The gain on $\{k,v\}$ rises from zero to one. Conversely, if each allowed set is contained in some opened row, neither the union nor the largest intersection with any $S$ can change. This proves the criterion.
+
+Finding a counterexample amounts to hitting the complement of each maximal opened row within two category limits. This is an application of hypergraph transversals \citep{hitting}. Whereas MinHit-ASP enumerates minimal hitting sets \citep{aspminimal}, we retain one witness per undominated pair of category sizes. Choose one remaining row, try each key outside it and discard all rows missing that key. Cache by the rows left. This can require exponentially many states.
+
+\paragraph{Minimum with hindsight.}
+Open every row allowed a set contained in no true row. These inspections are mandatory. Each distinct inclusion-maximal true set must also appear among the opened rows, since the test requires an opened superset of any unread true set. Adding one representative of each still missing maximal set suffices. For zero gain on $D$ the original binary minimum applies. We \data{src/reuse_audit.py}{independently enumerated} 53,580 inspection sets over both windows, excluding known empty rows. For nonempty observed unions, we counted permitted sets outside all opened rows' power sets by inclusion--exclusion. For an empty observed union we tested all pairs of possible singleton matches.
+
+\paragraph{Simpler alternatives.}
+On the main sample, \rv{reuse.amount-enough} stops for the exact amount and \rv{reuse.union-enough} for the union sufficed for reuse. Starting with the union took \rv{reuse.union-first} reads in total. Continuing by displayed total took \rv{reuse.total}. The following \data{context/REUSE.md}{comparisons} were added after seeing these costs. Opening all nonzero or missing summaries cost \rv{reuse.nonzero}, or \rv{reuse.after-sign} if we first settled the binary question and stopped at zero. After establishing positive gain and recovering the union, any remaining set of size at most one must be covered. Opening the rest cost \rv{reuse.pairs} including earlier inspections. Also skipping a row when \emph{one} opened row contains every key it could match reduced this to \rv{reuse.one-cover}. This shortcut can miss opportunities to stop. If every pair from three keys is an opened row, an unread row limited to two adds nothing, yet the shortcut opens it. In the later six panels the staged order needed \rv{reuse.later.staged} reads.
+
 \section{Projected removal counts and held-out singletons}\label{app:projections}
 
 We use both projections of Eq.~\eqref{eq:anchors} in Sect.~\ref{sec:projection}. For each rollup we averaged the absolute residuals over its flags as a percentage of the parent. The across-rollup mean was 0.323\%, compared with 0.595\% for predicting no change from the parent. Summing only the signed changes that passed the service rule gave a smaller mean absolute error of 0.220\%, yet predicted a nonpositive joint change more often (mean 18.8\% versus 10.1\%). This is an error analysis conditional on an observed whole-merge increase.

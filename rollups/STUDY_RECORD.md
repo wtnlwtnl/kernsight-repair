@@ -3,7 +3,7 @@
 Use the timestamp and the **first snapshot** column to read what the
 study proposed at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 67 design and analysis notes in the Rust study. It omits
+table covers 68 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -138,3 +138,4 @@ results are included in the downloadable study.
 | 22 00:17:40 | [`a416a689`](https://github.com/wtnlwtnl/kernsight-repair/blob/a416a689160acb0709ed2b54b29fefca09db4824/rollups/context/MARGINS.md) | How close was the best alternative on the supposedly missing keys? | [context/MARGINS.md](context/MARGINS.md) |
 | 22 01:15:42 | [`1927e7eb`](https://github.com/wtnlwtnl/kernsight-repair/blob/1927e7ebed32708d18d0b27ab538aef01711968f/rollups/replication/tests_only/PLAN.md) | Do selected matches recur even when only the tests changed? | [replication/tests_only/PLAN.md](replication/tests_only/PLAN.md) |
 | 22 02:05:08 | [`997af684`](https://github.com/wtnlwtnl/kernsight-repair/blob/997af684ddc7e560b220e51e79913eafc68e62c7/rollups/replication/ALIGNMENT.md) | Does the very same contrast survive? | [replication/ALIGNMENT.md](replication/ALIGNMENT.md) |
+| 22 02:22:19 | [`60db8a53`](https://github.com/wtnlwtnl/kernsight-repair/blob/60db8a536041425af23c98a58f4145b18a48ba80/rollups/context/REUSE.md) | Can the decision survive a change of target workloads? | [context/REUSE.md](context/REUSE.md) |

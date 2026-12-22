@@ -335,6 +335,42 @@ def paired_repeats(m):
         add("range", "repeat", test, {"both": "p11"})
 
 
+def reuse_values(m):
+    m.group(
+        "results/horizon_reuse_summary",
+        "lists.",
+        {k: k for k in ("early", "late", "separate", "changed", "extra")},
+        scope="all",
+    )
+    m.group(
+        "results/reuse_summary",
+        "reuse.",
+        {
+            k.replace("_", "-"): k
+            for k in (
+                "gain_enough",
+                "amount_enough",
+                "union_enough",
+                "staged",
+                "add_union",
+                "add_challenger",
+                "minimum",
+                "after_sign",
+                "pairs",
+                "one_cover",
+                "nonzero",
+                "union_first",
+                "total",
+            )
+        },
+        window="main",
+        subset="all",
+    )
+    m.group(
+        "results/reuse_summary", "reuse.later.", {"staged": "staged"}, window="later", subset="all"
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -357,6 +393,7 @@ def report():
     transfer(m)
     matched_checks(m)
     paired_repeats(m)
+    reuse_values(m)
     return m
 
 

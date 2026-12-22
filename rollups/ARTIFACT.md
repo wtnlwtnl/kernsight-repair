@@ -60,6 +60,7 @@ in this artifact, without an external replication claim.
 | Does the signal survive a change of measurement? | Compare alternative cutoffs, references, change points, architectures and CPU cycle flags. | [Sensitivity](estimates/sensitivity.csv) · [Histories](SEGMENTATION.md) · [Counters](results/counter_summary.csv) |
 | Does an additional match recur? | Recompile a selected input in each of the 31 positive rollups. On 30 of those, also try an unflagged change. | [Selection and results](replication/README.md) · [Matched controls](replication/results/paired_summary.csv) · [Repeated process check](replication/PLACEBO.md) |
 | Is more inspection necessary? | Replay pre-test and post-test information separately. Compare to hindsight and random order, then relax trust in the summaries. | [Review builds](results/prior_summary.csv) · [Decisions](results/gain_summary.csv) · [Orders](context/ORDER.md) · [Errors](context/ERRORS.md) |
+| Will the answer survive another target list? | Revisit the same comparisons with five and twenty measurements after the boundary. Check the minimum for all possible target subsets. | [Decision and proof](context/REUSE.md) · [Paired check](results/horizon_reuse.csv) · [Inspection sets](results/reuse_audit.csv) |
 | Does a diagnosis predict what a reversal changes? | Follow the same input across the actual batch, individual builds and a later action. | [Reversals](results/action_groups.csv) · [Service keys](results/actions.csv) · [Windows symbols](abi/README.md) |
 | Which edits would qualify? | Vary source and behavior independently, compare measured and predicted choices, then test new code. | [Source builds](factorial/README.md) · [Scoring](DECISIONS.md) · [Edits](repair/README.md) |
 | Do the edits work on the original inputs? | Look at costs above the parent, savings against the preceding version and variation within benchmark. | [Selection](repair/transfer/PLAN.md) · [Outcomes](repair/transfer/README.md) · [Independent arithmetic](src/workload_audit.py) |
@@ -67,7 +68,7 @@ in this artifact, without an external replication claim.
 Use [the numerical index](number-index.html) to find the generating CSV row
 for a linked manuscript value. Figure rendering is in [figures.py](src/figures.py).
 The [design history](STUDY_RECORD.md) links to the original versions of
-67 notes and distinguishes initial choices from later analyses.
+68 notes and distinguishes initial choices from later analyses.
 The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
 [extensions](EXTENSIONS.md) and [measurement log](MEASUREMENT.md) record
 the sequence of decisions, pilots and interruptions. The

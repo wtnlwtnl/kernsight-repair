@@ -971,6 +971,88 @@ def displays():
     save(fig, 10)
 
 
+def reuse_figure():
+    """Contrast a changed detector menu with a minimal ambiguity after a full-list stop."""
+    import json
+
+    from records import Reader
+
+    e = next(r for r in Reader().cohort() if r.pr == 164285)
+    h = read("horizon_reuse").set_index("event").loc[e.pr]
+    keys = read("segmentation_keys").query("event == @e.pr and kind == 'flag'").set_index("cell")
+    at5 = {k for k, r in keys.iterrows() if r.post_5 == "++"}
+    at20 = {k for k, r in keys.iterrows() if r.post_20 == "++"}
+    picked = [int(x) for x in str(h.early_rows).split()]
+    check(
+        at5 < at20
+        and set(e.flags()) == at20
+        and len(at20) == 6
+        and h.extra == 0
+        and picked == [162727, 164059],
+        "case menus",
+    )
+    order = sorted(at5) + sorted(at20 - at5)
+    ix = [v.number for v in e.meta]
+    data = [{k for k in order if e.observed(ix.index(m), k).hit()} for m in reversed(picked)]
+    check(data[1] == {397} and data[0] == at20 - {397}, "example no longer illustrates split")
+    fig, bg = canvas(57)
+    label(bg, 0.5, 53.3, "a", "Changing the list in #164285")
+    label(bg, 64.6, 53.3, "b", "An unresolved subset")
+    line(bg, 62.0, 1.8, 62.0, 55)
+    left = [22.8 + 6.69 * i for i in range(6)]
+    text(bg, 0.7, 46.3, "Key", FADE)
+    for x, k in zip(left, order):
+        text(bg, x, 46.3, str(k), RUST if k == 397 else FADE, b=k == 397, align="center", sz=7.75)
+    for j, (lab, chosen, c) in enumerate(
+        zip(
+            ("5 points", "20 points", "#164059", "#162727"),
+            (at5, at20, *data),
+            (TEAL, TEAL, BLUE, RUST),
+        )
+    ):
+        y = [40.0, 34.4, 26, 20.4][j]
+        text(bg, 0.7, y, lab, FADE, sz=8.1)
+        for x, k in zip(left, order):
+            box(bg, x - 2.4, y - 1.96, 4.8, 3.92, c if k in chosen else GRID)
+    line(bg, 0.5, 30.2, 59.3, 30.2)
+    line(bg, 0.5, 16.1, 59.3, 16.1)
+    for i, (size, value) in enumerate([(5, h.gain5), (20, h.gain20)]):
+        yy = 11.05 - i * 6.2
+        text(bg, 0.7, yy, f"Gain after {size} points", FADE)
+        n = len((at5, at20)[i])
+        text(bg, 58.5, yy, f"{int(value)} of {n}", RUST if value else INK, b=True, align="right")
+
+    example = json.loads((ROOT / "context/reuse-example.json").read_bytes())
+    row = example["rows"]
+    targets = example["targets"]["primary"]
+    check(targets == ["a", "b", "c"] and row[2]["counts"] == [2, 0], "small case")
+    observed = [set(r["matches"]) for r in row[:2]]
+    right = [87, 95, 103]
+    for x, k in zip(right, targets):
+        text(bg, x, 46.3, k, FADE, b=True, align="center")
+    text(bg, 65, 46.3, "Read", FADE)
+    for j, values in enumerate(observed):
+        yy = 40.0 - j * 5.6
+        text(bg, 65, yy, "PR " + str(j + 1), FADE)
+        for k, x in zip(targets, right):
+            box(bg, x - 3, yy - 1.96, 6, 3.92, BLUE if k in values else GRID)
+    line(bg, 65, 30.2, 118, 30.2)
+    text(bg, 65, 25.5, "PR 3 can match at most two", FADE, sz=8.1)
+    text(bg, 65, 19.9, "If PR 3 hits", FADE, sz=8.1)
+    for j, subset in enumerate((set(targets), {"a", "c"})):
+        x = 95 + 16 * j
+        text(bg, x, 19.9, "All three" if not j else "a and c", FADE, align="center", sz=8.1)
+        for i, third in enumerate((set(), {"a", "c"})):
+            yy = 11.05 - 6.2 * i
+            if not j:
+                text(bg, 65, yy, "None" if not i else "a and c", FADE)
+            sets = [s & subset for s in (*observed, third)]
+            val = len(set.union(*sets)) - max(map(len, sets))
+            text(bg, x, yy, str(val), RUST if j else INK, b=True, align="center")
+    line(bg, 65, 16.1, 118, 16.1)
+    save(fig, 11)
+
+
 def partitioning():
     """Two distinct follow-up questions in Rust rollup 165244."""
     import csv
@@ -1069,7 +1151,7 @@ def partitioning():
         y = 9.35 if i < 3 else 3.8
         box(ax, x, y - 1.57, 3.2, 3.2, color, ec=GREY if i == 0 else "none")
         text(ax, x + 4.5, y, n, FADE, sz=7.75)
-    save(fig, 11)
+    save(fig, 12)
 
 
 def reversal():
@@ -1137,7 +1219,7 @@ def reversal():
     ]:
         box(ax, x, 3.1, 3.2, 3, c)
         text(ax, x + 4.7, 4.6, msg, sz=8)
-    save(fig, 12)
+    save(fig, 13)
 
 
 def mechanisms():
@@ -1210,7 +1292,7 @@ def mechanisms():
         ax.scatter(x, 77, s=20, marker=m, color=c)
         text(ax, x + 2.7, 77, t, sz=8)
     line(ax, 0.3, 41, 118, 41)
-    save(fig, 13)
+    save(fig, 14)
 
 
 def requirements():
@@ -1269,7 +1351,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 14)
+    save(fig, 15)
 
 
 def parser_edits():
@@ -1363,7 +1445,7 @@ def parser_edits():
         text(ax, 0.6, y, show, c, True, "left", 8.3)
     text(ax, 1, 5, "Invocation", FADE)
     text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
-    save(fig, 15)
+    save(fig, 16)
 
 
 def repair_grid():
@@ -1473,7 +1555,7 @@ def repair_grid():
     ):
         box(ax, x, 1.8, 3.7, 3.3, c)
         text(ax, x + 5.4, 3.4, s, FADE, sz=7.85)
-    save(fig, 16)
+    save(fig, 17)
 
 
 def main():
@@ -1488,6 +1570,7 @@ def main():
         budgets,
         review,
         displays,
+        reuse_figure,
         partitioning,
         reversal,
         mechanisms,
