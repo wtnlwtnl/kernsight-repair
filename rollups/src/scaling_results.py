@@ -197,6 +197,7 @@ def score_cell(source, cmd, order, record, tools):
         first=order[0],
         rlib=record["rlib"],
         failures=errors,
+        distinct_outputs=len({r["product"] for r in calls if r["ok"]}),
         compared=int(trace is not None),
         **(trace if trace is not None else dict.fromkeys(COUNTERS, "")),
     )

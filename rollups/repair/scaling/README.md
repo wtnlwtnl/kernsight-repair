@@ -80,3 +80,47 @@ python -S src/scaling_results.py --measured "$out/data" --output "$out/tables"
 With archived observations use `python -S src/scaling_results.py`.
 The resulting tables have prefix `scaling_` and suffixes `builds`,
 `calls`, `cells` and `contrasts`.
+
+## Results on #167996
+
+All 108 measured compilations and 18 untimed checks succeeded. The
+checker found the same entries in the same order. All 63 invocations
+with executable output also ran the program and obtained the expected
+answer. As a further check after measurement, for every fixed setting
+we counted distinct output hashes across the seven calls. Each of the
+18 settings had one. The [individual files and counts](results/scaling_calls.csv)
+and [per-setting results](results/scaling_cells.csv) separate these checks.
+
+| Extra functions | Visits, both naming conventions | Names reused, ordinary / explicit | Saved with ordinary names | Saved with explicit names |
+|---:|---:|---:|---:|---:|
+| 0 | 2,370 | 1 (common) | 94,157 | 94,157 |
+| 16 | 2,386 | 1 / 17 | 93,955 | 118,843 |
+| 128 | 2,498 | 1 / 129 | 101,281 | 269,978 |
+| 1,024 | 3,394 | 1 / 1,025 | 129,528 | 1,465,849 |
+| 4,096 | 6,466 | 1 / 4,097 | 224,547 | 6,061,279 |
+
+These are savings of compiler instructions for executable output,
+relative to the unmodified **same** revision for each naming condition.
+The last entry is 3.93% of 154,342,836. The zero-size reference is one
+measurement used in both columns. These are controlled changes to the
+number of exports in a dependency. The source text compiled in the
+profiled command is the same throughout.
+
+We computed the [planned contrasts](results/scaling_contrasts.csv) from medians and from all observed pairs.
+
+* With 4,096 explicit names the saving exceeded the zero-size saving
+  by 5,967,122 instructions. The full range was 5,942,317 to 6,020,952.
+* With the same 4,096 functions, the saving was larger by 5,836,732 on
+  explicit names than on ordinary names. The range was 5,823,739 to
+  5,889,583. The sign also held across all runs at 16, 128 and 1,024.
+* For object output neither walk visited a symbol. The 4,096-function
+  difference in savings was −1,728, ranging from −2,605 to 35,957.
+  Subtracting this control from the executable contrast left 5,838,460
+  instructions, ranging from 5,787,782 to 5,892,188.
+
+With ordinary names, adding functions already increases the number of
+visits saved. At a fixed size, much more work can be shared with explicit
+names. Other operations on the lists also depend on the names. These
+differences cannot isolate a constant marginal cost per reuse. The
+[separate timing study](../native/README.md) on the earlier revision
+explains why we keep instruction savings and elapsed time distinct.

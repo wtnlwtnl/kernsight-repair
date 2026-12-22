@@ -1,0 +1,151 @@
+{
+  "argv": [
+    "-Zthreads=1",
+    "--edition=2021",
+    "-Ccodegen-units=1",
+    "-Clto=off",
+    "-Cdebuginfo=2",
+    "-Copt-level=0",
+    "--crate-type=bin",
+    "--emit=obj",
+    "--extern",
+    "payload=libpayload.rlib",
+    "main.rs"
+  ],
+  "builds": {
+    "base": {
+      "driver": "06a5270c222d2f9deb7157dea45d0cc95827bb5020a483b592279effdf2b7b98",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "9316bb47ac4d415456a572644e93ee7ce9da91fda2e946f05b9a9a21f6cd28f9"
+    },
+    "checked": {
+      "driver": "62bfad5e0ae9e441a4bcb4789af1c70d16712a805b3a9e095ed36ea8500dd6d4",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "1462fd8e1e64d67cd037af8e17079fb2471ec07dc86ec51733ed81392175bf94"
+    },
+    "shared": {
+      "driver": "7655125380deb01f7eb401738a31110edf8dab0015b099540decdf21d3822fe0",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "0a1d1a0e6b3baaf7338f328133b94501e2c1178c0d385c071c8807d7bf4bea97"
+    }
+  },
+  "cell": {
+    "amount": 128,
+    "family": "named",
+    "id": "named-128",
+    "sha256": "6ece49e6db17fe1a01dd5b4f97d7824292d9a9aca13d92c44ad11cf51af2ca8f",
+    "slot": 2
+  },
+  "collector": [
+    "--tool=cachegrind",
+    "--cache-sim=no",
+    "--branch-sim=no",
+    "--cachegrind-out-file=counter"
+  ],
+  "cpu": 4,
+  "library": [
+    "-Zthreads=1",
+    "--edition=2021",
+    "-Ccodegen-units=1",
+    "-Clto=off",
+    "-Cdebuginfo=2",
+    "-Copt-level=0",
+    "--crate-type=rlib",
+    "--crate-name=payload",
+    "payload.rs"
+  ],
+  "main": "c21959b274ed42eb2b567586967fbcbcb8665e3eed4751677c684d16e7be726b",
+  "mode": "obj",
+  "rlib": "65aa9933bdea25cc92e5c16d22d879d6c2ba066b847d1538a967149d0ac2ac1d",
+  "runs": [
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:07:16+00:00",
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "rows": [
+        {
+          "after": 0,
+          "before_export": 0,
+          "before_link": 0,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 0,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "started": "2026-12-22T14:07:16+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "checked"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:07:35+00:00",
+      "instructions": 41168777,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:07:16+00:00",
+      "status": 0,
+      "stderr": "7b5c9677ce364bfaec961b52593062a0193174995b7b452fe2fe5d718c5911e3",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "shared"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:07:53+00:00",
+      "instructions": 41160458,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:07:35+00:00",
+      "status": 0,
+      "stderr": "f44c4f88d581b3cbe952f903ed4276dd0d33f2cf1adcd021f22f8273a2c63d94",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:08:11+00:00",
+      "instructions": 41180970,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:07:53+00:00",
+      "status": 0,
+      "stderr": "fc72c3d6c5516414739ebd94a562cf9e31983787083c2827a43d5c8d631c4699",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:08:28+00:00",
+      "instructions": 41149682,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:08:11+00:00",
+      "status": 0,
+      "stderr": "2c9edfeddece3f3f5d82d70ba71d5dba6632de874d9208fbedbe240304810188",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "shared"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:08:45+00:00",
+      "instructions": 41168523,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:08:28+00:00",
+      "status": 0,
+      "stderr": "f5b92d2b820947ad68ca4de0d04cdf34e22ed340910a3b031447056f24f7ff28",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "shared"
+    },
+    {
+      "bytes": 18408,
+      "ended": "2026-12-22T14:09:03+00:00",
+      "instructions": 41179939,
+      "product": "a19cb8e8d009682c59cfb64870dd36457d90d13caf380f14a605abab49c880e3",
+      "started": "2026-12-22T14:08:45+00:00",
+      "status": 0,
+      "stderr": "349d28188e7fdc0156fdf9a4c5d6ff05c628acab8a96d1d4314bb4443ef5330a",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    }
+  ]
+}
