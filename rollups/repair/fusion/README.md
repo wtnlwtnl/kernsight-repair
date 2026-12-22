@@ -10,6 +10,8 @@ would miss if we tested object files alone. It applies to Rust
 The [Rust MIT license](../RUST-LICENSE-MIT.txt) covers the Rust material.
 Both the edits and their tests are research artifacts.
 
+The [single patch against the merged Rust version](COMBINED.md) lets a reader inspect all six changed compiler files and verify the measured source without rebuilding any compiler.
+
 ## What changed on the five probes?
 
 [Costs](results/fusion_probes.csv) · [Decisions](results/fusion_score.csv) ·
