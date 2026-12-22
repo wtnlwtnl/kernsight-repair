@@ -170,3 +170,26 @@ ordered. See the [interval derivation](context/GAIN.md).
 The replay check fills the hidden rows with each construction and
 rescores the completed input. It verifies the claimed endpoints, the
 error allowance, and the absence of any edits to the visible matches.
+
+## How many details should I budget for?
+
+Place [reserve.py](reserve.py) alongside [triage.py](triage.py).
+Supply the same visible-data document, for example
+
+```sh
+python -I -S reserve.py triage-example.json
+```
+
+The example already includes two replies. Of 22 unopened comparisons,
+none needs to be opened to decide whether G is positive. The exact
+amount or union can still require three more, PRs #163992, #165569 and
+#165047. Each `guaranteed_views` value is the smallest worst-case
+budget from that state. The listed `rows` suffice and can all be
+necessary. These sets may overlap. Do not add the three costs together.
+Recompute after each inspection. Replies may let you stop sooner.
+
+The budget requires complete replies and correct upper bounds. It
+rejects a visible contradiction but cannot diagnose an unseen one.
+It does not apply to the one-count and one-row error models. The
+[derivation and tests](context/BUDGET.md) distinguish a guarantee
+from a minimal explanation of a known outcome.

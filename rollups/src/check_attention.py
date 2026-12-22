@@ -11,7 +11,7 @@ from records import ROOT, check, rows
 
 JS = """
 () => {
-  const steps=[],stress=[],intervals=[],goals=[];
+  const steps=[],stress=[],intervals=[],goals=[],reserves=[];
   for(const p of panels){
     const s=simulate(p,"none",false,Infinity);
     steps.push([p.pr,s.steps.map(r=>r.pr).join(" "),s.owner.size]);
@@ -48,6 +48,22 @@ JS = """
         intervals.push([p.pr,policy,i,part.steps[i-1]?.pr||0,part.owner.size,unionHigh,best,low,high]);
       }
     }
+    for(const [goal,policy,name] of [["sign","display","gain"],["exact","capacity","amount"],["union","capacity","union"]]){
+      const stop=simulate(p,"none",false,Infinity,goal,policy);
+      for(let i=0;i<=stop.steps.length;i++){
+        const permitted=new Set(stop.steps.slice(0,i).map(r=>r.pr));
+        const answers={hits:new Proxy(p.answers.hits,{
+          get(table,k){
+            if(!permitted.delete(+k))throw Error("reserve read unopened detail "+k);
+            return table[k];
+          }
+        })};
+        const part=simulate({...p,answers},"none",false,i,goal,policy);
+        const keep=reserve(part,split(p.keys));
+        if(permitted.size)throw Error("reserve prefix incomplete");
+        reserves.push([p.pr,name,i,keep.length,keep.sort((x,y)=>x-y).join(" ")]);
+      }
+    }
     for(const r of p.rows){
       if(!r.counts||!sum(r.counts)) continue;
       for(const part of ["zero",0,1]){
@@ -60,13 +76,28 @@ JS = """
       }
     }
   }
-  return {steps,stress,intervals,goals};
+  return {steps,stress,intervals,goals,reserves};
 }
 """
 
 
 def verify(page):
     observations = page.evaluate(JS)
+    planned = {
+        (
+            int(d["event"]),
+            d["question"],
+            int(d["opened"]),
+            int(d["reserve"]),
+            " ".join(sorted(d["rows"].split(), key=int)),
+        )
+        for d in rows(ROOT / "results/reserve_steps.csv")
+    }
+    check(
+        len(planned) == len(observations["reserves"]) == 665
+        and set(map(tuple, observations["reserves"])) == planned,
+        "wrong remaining views",
+    )
     shown = {
         (int(d["event"]), d["order"], int(d["matched"]))
         for d in rows(ROOT / "results/display_replay.csv")
@@ -142,6 +173,10 @@ def test(browser, screen, storage):
     check(page.locator("#which option").count() == 79, "cohorts")
     check("#165458" in page.inner_text("#message"), "opening suggestion")
     check(page.locator("#reveal").count() == 0, "truth withheld")
+    check("5" in page.inner_text("#reserveLabel"), "starting budget")
+    page.click("#reserveLabel")
+    check(page.inner_text("#reserveRows").count("#") == 5, "reserve list")
+    page.click("#reserveLabel")
     capture("start")
     page.click("#step")
     check(page.inner_text("#remaining") == "77", "81 hits")
@@ -176,6 +211,7 @@ def test(browser, screen, storage):
         [q.inner_text() for q in page.locator(".caps b").all()] == ["2", "5", "5"],
         "hindsight witnesses",
     )
+    check("0" in page.inner_text("#reserveLabel"), "gain settled")
     capture("gain")
     page.select_option("#policy", "path")
     page.click("#finish")
@@ -194,6 +230,7 @@ def test(browser, screen, storage):
     check("76" in page.inner_text("#audit h2"), "blank fault")
     page.click("#lang")
     check(page.inner_text("h1") == "When can we stop reading?", "language")
+    check(not page.is_visible("#reserveBox"), "wrong fault model")
     capture("stale")
     page.select_option("#belief", "cautious")
     page.click("#finish")

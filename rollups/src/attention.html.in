@@ -133,6 +133,11 @@
         <div class="track" aria-hidden="true"><div id="bar0"></div><div id="bar1"></div></div>
         <div id="legend" class="line note"></div>
         <div id="rangeBox"></div>
+        <details id="reserveBox">
+          <summary id="reserveLabel"></summary>
+          <p class="note" data-en="Assume every count bounds the matching keys from above and every query returns a complete row. Reading the listed rows suffices for every possible reply. No strategy can guarantee the answer with a smaller budget. Actual replies may allow an earlier stop.">假设各类匹配数均不超过摘要上界，且每次查询都能得到完整明细。读完下列行一定能回答所选问题。无论采用何种顺序，更少的预算都无法事前保证有答案。实际读到内容后，可能提早停止。</p>
+          <p id="reserveRows" class="note"></p>
+        </details>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <div class="actions">
           <button id="step" class="primary" data-en="Open next">打开下一条</button>
@@ -216,6 +221,19 @@ function gapBounds(total,need,steps,ordered){
   }
   return {best,low:sum(known)-cover,high:sum(known)+sum(possible)-left,
           unionHigh:sum(known)+sum(possible)};
+}
+// Use visible counts only. An undecided sign with a nonempty union
+// needs rows that can extend it or (when no winner exists) cover all of it.
+function reserve(s,total) {
+  if (!s.interval) return null;
+  if (!s.next) return [];
+  const seen=total.map((n,j)=>n-s.need[j]), v=sum(seen), m=s.interval.best;
+  return s.ordered.filter(row=>{
+    if(row.score>0) return true;
+    if(s.goal==="union"||m===v) return false;
+    const cap=row.counts||total, inside=sum(seen.map((n,j)=>Math.min(n,cap[j])));
+    return s.goal==="sign"?inside===v:inside>m;
+  }).map(row=>row.pr);
 }
 function gainOrder(ordered,total,state,policy){
   const possible=r=>sum(total.map((v,i)=>Math.min(v,(r.counts||total)[i])));
@@ -391,6 +409,11 @@ function render(){
   }
   budget=s.steps.length;
   const total=split(panel.keys),d=panel.keys.length;
+  const required=reserve(s,total);
+  el("reserveBox").hidden=required===null;
+  el("reserveLabel").textContent=required?t("最坏情况下还需预留 "+required.length+" 条明细",
+    "Worst-case remaining budget · "+required.length+(required.length===1?" view":" views")):"";
+  el("reserveRows").textContent=required?.length?required.map(n=>"#"+n).join(" · "):"";
   el("covered").innerHTML=pairText(d-s.left.size,d);
   el("remaining").textContent=s.left.size;
   el("opened").innerHTML=pairText(budget,panel.rows.length);

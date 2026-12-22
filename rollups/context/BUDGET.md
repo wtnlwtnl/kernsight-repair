@@ -108,3 +108,46 @@ Before tabulating new results, fix the following checks.
 * Keep actual measurements fixed. Never treat an adversarial
   completion as observed, alter the live evaluation strategy, or
   equate a view with a build or a unit of elapsed time.
+
+## Observed and guaranteed views
+
+Run `python -S src/reserve_results.py` after `src/gain_bounds.py`.
+The [summary](../results/reserve_summary.csv) aggregates the
+[panels](../results/reserve_panels.csv) with one vote per rollup. Every
+row of the [step file](../results/reserve_steps.csv) gives the still
+needed PRs *before* revealing a new answer. Open [the demonstration](../attention.html)
+and expand the remaining budget to see these IDs. With a changed
+count or cautious mode the bound is inapplicable and hidden.
+
+| Window and question | Already settled | Minimum on observed answers | Actual replay | Needed to guarantee | Updated after one |
+|---|---:|---:|---:|---:|---:|
+| Main, G positive? | 29/73 | 84 | 85 | 201 | 156 |
+| Main, exact G | 29/73 | 148 | 150 | 201 | 157 |
+| Main, union | 4/73 | 175 | 180 | 234 | 187 |
+| Later, G positive? | 4/6 | 3 | 3 | 8 | 3 |
+| Later, exact G | 4/6 | 3 | 3 | 8 | 3 |
+| Later, union | 0/6 | 7 | 7 | 12 | 7 |
+
+For the binary question the 44 initially unsettled main panels
+consumed 44 first queries. A total of 112 more would then suffice
+for any continuation, or 156 including those first queries. This
+is a strict reduction on 14 panels. For example, in #165760, five
+of the 24 summaries allow a match. The actual first two responses
+already rule out any member covering the entire union, but three
+more views can still be necessary to give the exact G. No view on
+the three original traces at a still-open state lay outside its
+current reserve. We have checked all 665 recorded states. The second
+window is small. Its results are descriptive.
+
+The [independent tests](../tests/test_reserve.py) examine 43,146
+states across three-row games with 1 to 3 keys. For each fixed
+set of caps, they enumerate every allowed reply and work back
+from the concrete terminal answers. A nonconstant answer requires
+minimizing, over queries, that query's cost plus the largest
+remaining cost among replies. Both the unit-price case and prices
+4, 9 and 16 per view reproduce the formula on each state. Rerun
+from the study root with
+
+```sh
+PYTHONPATH=src python -S -m unittest discover -s tests -p test_reserve.py
+```

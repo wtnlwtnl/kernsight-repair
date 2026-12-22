@@ -3,7 +3,7 @@
 Use the timestamp and the **first snapshot** column to read what the
 study proposed at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 70 design and analysis notes in the Rust study. It omits
+table covers 71 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -53,6 +53,9 @@ independent registration.
   Only the [22 December check](context/FORWARD.md) fixes a future merge
   interval. These results have separate denominators. None provides
   evidence that a team used the procedure to make a decision.
+  Our later [reading budget](context/BUDGET.md) is a separate
+  deterministic guarantee using valid summaries. It leaves the
+  preselected live procedure untouched.
 * **Source experiments.** Cases and probes were informed by earlier
   matches, upstream discussions and in some cases rejected edits.
   The [workload evaluation](repair/transfer/PLAN.md) fixes the cost
@@ -149,3 +152,4 @@ results are included in the downloadable study.
 | 22 02:22:19 | [`60db8a53`](https://github.com/wtnlwtnl/kernsight-repair/blob/60db8a536041425af23c98a58f4145b18a48ba80/rollups/context/REUSE.md) | Can the decision survive a change of target workloads? | [context/REUSE.md](context/REUSE.md) |
 | 22 03:06:07 | [`0a1e1a02`](https://github.com/wtnlwtnl/kernsight-repair/blob/0a1e1a02715ba119adb96771c4add563950280e0/rollups/replication/tests_only/CROSS.md) | Which part of a CI installation carries the contrast? | [replication/tests_only/CROSS.md](replication/tests_only/CROSS.md) |
 | 22 03:39:09 | [`aaa96225`](https://github.com/wtnlwtnl/kernsight-repair/blob/aaa962254f97feace73e6e4a6483eda227dd66cd/rollups/replication/small/PLAN.md) | Measuring whole panels when service probes are absent | [replication/small/PLAN.md](replication/small/PLAN.md) |
+| 22 04:05:35 | [`a120d6f7`](https://github.com/wtnlwtnl/kernsight-repair/blob/a120d6f7d7dabf5c14a4f43ffd14b93ff7608f61/rollups/context/BUDGET.md) | What budget is sufficient before seeing the replies? | [context/BUDGET.md](context/BUDGET.md) |
