@@ -81,3 +81,25 @@ comparisons use the interrupted jobs.
   the expected roster and repeated this batch with the same inputs.
   See [the follow-up](repair/ui/PLAN.md) for the paired check of
   standard library paths.
+
+## 22 December 2026, around 00:12
+
+After a further interruption we checked that the processes had stopped
+before reusing their dedicated working directories. Committed versions,
+inputs and CPU assignments remained unchanged. The following two
+measurements had one completed count in an unsaved triplicate. For
+audit purposes we give the discarded value as well as all three
+retained counts in process order.
+
+| Workload and version | Discarded | Retained |
+|---|---:|---|
+| #163661, unflagged comparator, original settings | 2,353,211,896 | 2,353,195,922 / 2,353,179,947 / 2,353,177,948 |
+| #165760, cell 125, parent | 101,902,130 | 101,853,022 / 101,849,763 / 101,910,139 |
+
+The #164609 image task retained the completed whole and parent
+comparisons. No run of the review choice R had finished. The
+#162859 build retained the packaged whole. Compilation of `0111`
+resumed. Neither a stale task directory for R nor one for the
+`1111` measurement of cell 525 could be reused. We cleared the two
+abandoned directories. The latter comparison went to the retry queue
+after the other builds. Neither supplied a reading to the analysis.
