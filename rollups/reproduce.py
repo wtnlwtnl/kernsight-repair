@@ -267,6 +267,7 @@ def regenerate(root, full, archive_only, figures):
         # The index names SHA-256 hashes of the distributed CSV bytes.
         # The fresh calculations above can vary in the final decimal.
         call(str(BASE / "src" / "number_index.py"), "--verify")
+        call(str(BASE / "src" / "figure_reader.py"))
         call("-m", "unittest", "discover", "-s", "tests")
     if figures:
         call("src/figures.py")

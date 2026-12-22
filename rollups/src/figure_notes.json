@@ -1,0 +1,155 @@
+{
+  "design": [
+    0,
+    "One batch, several leads",
+    "一次合并，几条线索",
+    "On Rust #165760, even the best individual PR matches only 81 of 158 alert configurations. The other PRs add 54 distinct matches. Read each square once.",
+    "在 Rust #165760 的 158 个告警配置中，最佳单项匹配 81 个。其余 PR 合起来又覆盖 54 个。每个方格只算一次。",
+    "Several PRs can match one configuration. These counts alone cannot tell a maintainer which PR to remove.",
+    "同一配置可被多个 PR 匹配。仅凭数量无法判断该撤回谁。"
+  ],
+  "selection": [
+    1,
+    "Which merges have data?",
+    "哪些合并有完整记录？",
+    "Read the distribution of missing measurements by merge month. Of 351 rollups, 177 had at least one instruction increase alert. Only 73 had all the individual measurements on those alerts.",
+    "按月查看缺测。351 次批量合并有 177 次出现指令数上升告警，只有 73 次能在所有相关配置上查到每一个成员的测量。",
+    "The months cover different numbers of days. A missing measurement does not mean zero change.",
+    "各月覆盖天数不同。没有测量记录不能当成没有变化。"
+  ],
+  "coverage": [
+    1,
+    "Beyond the best single PR",
+    "最佳单项还漏了多少？",
+    "Read each bar as one rollup. Other members add coverage in 31 of 73. Across rollups the mean gain is 8.46 percentage points, the median zero.",
+    "每一柱代表一次合并。73 批中有 31 批的其他成员增加了覆盖。按批次平均多覆盖 8.46 个百分点，中位数为零。",
+    "The best single PR is chosen after seeing all measurements. An investigator does not know it in advance.",
+    "这里的最佳单项从全部结果中选出。调查开始时还不知道它是谁。"
+  ],
+  "sensitivity": [
+    2,
+    "What qualifies as an alert?",
+    "改变告警标准会怎样？",
+    "Dots show the share of eligible rollups with extra matches. The last column instead measures the average amount gained. With a 0.5% floor, 7 of 42 eligible rollups have a gain.",
+    "点表示符合条件的批次中出现额外匹配的比例，末列表示平均增加多少覆盖。门槛升到 0.5% 时，42 个符合条件的批次里只剩 7 个有增益。",
+    "Changing the rule also changes the denominator. The intervals do not account for every source of dependence.",
+    "判定规则会改变分母。区间没有涵盖所有相关性来源。"
+  ],
+  "references": [
+    2,
+    "One parent per configuration",
+    "同一配置要共用参考版本",
+    "For #166265, several members match the same configurations. Within a row, changing the common reference can move multiple comparisons together.",
+    "在 #166265 中，多个成员命中同样的配置。对同一行改用另一个公共参考值，会同时改变多个比较。",
+    "Picking a different parent observation for each cell can manufacture outcomes that cannot occur together.",
+    "给每个单元格各选一个参考值，可能拼出无法同时成立的结果。"
+  ],
+  "histories": [
+    2,
+    "When did the increase begin?",
+    "上升究竟从何时开始？",
+    "Compare fitted changes with the dashed merge boundary, then vary the amount of later history. Two methods can agree on a break that precedes the merge.",
+    "将拟合出的变点与虚线标出的合并边界对照，再改变能看到的后续历史。两种方法可能都把变点放在合并之前。",
+    "The full-history fit uses future measurements. An alert can still matter even if neither method detects a break.",
+    "长历史拟合用到了后续记录。没检出变点也无法证明原告警有误。"
+  ],
+  "replication": [
+    2,
+    "Does the same contrast recur?",
+    "同一个差距能否复现？",
+    "A is a best member and B supplies an extra match. At 0.2%, 17 archive contrasts and 14 local medians pass the three checks. Only 11 are the same cases.",
+    "A 是最佳单项，B 提供额外匹配。以 0.2% 为门槛，平台有 17 批通过三项检查，本地中位数有 14 批通过。两边重合的是 11 批。",
+    "One inexpensive contrast was selected from each positive rollup. Repeated execution of a binary cannot establish a source-level cause.",
+    "每个有增益的批次只选了一个便宜的对比。反复运行同一份二进制文件无法确立源码层面的原因。"
+  ],
+  "budgets": [
+    3,
+    "Order or extra opportunities?",
+    "顺序更好，还是多看了几项？",
+    "Hold the prefix through the first match fixed, then give each order the same number of extra slots. The right panel compares the resulting coverage.",
+    "固定直到首次匹配为止的查询顺序，再给各个方法同样多的额外机会。右侧比较各自多覆盖了多少。",
+    "A query counts a comparison. Workloads may differ in duration and a reader may already have the results.",
+    "一次查询代表一个比较。测试耗时各不相同，结果也可能早已生成。"
+  ],
+  "review": [
+    3,
+    "Choosing where to start",
+    "先看哪个成员？",
+    "Promoting PRs with the same review-time alerts raises mean first-choice coverage from 25.51% to 37.22% on complete panels. The ranges at right allow for missing data.",
+    "在完整样本里，优先看评审时已有相同告警的 PR，第一项的平均覆盖从 25.51% 升至 37.22%。右侧范围纳入了缺测。",
+    "A simpler rule using the latest report heading was competitive. The later week supplies little evidence about the ranking.",
+    "只读最近报告标题的简单方法也有竞争力。后续一周能用来区分两种排序的案例很少。"
+  ],
+  "displays": [
+    3,
+    "Three ways to stop",
+    "三种问题，三种停止时机",
+    "A reader who only needs to know whether the best PR misses any match can often stop early. Given valid counts, 85 of 831 detail views settled that question on all 73 panels.",
+    "如果只想知道最佳单项有没有遗漏，常常可以提早停止。假设摘要没有少报，打开 831 条明细中的 85 条就能判断全部 73 批。",
+    "A detail view is neither a build nor a measured unit of human effort. A stale summary can invalidate an early stop.",
+    "打开一条明细不等同于编译一次，也无法换算成人工工时。摘要过期会影响结论。"
+  ],
+  "reuse_figure": [
+    3,
+    "A different list of alerts",
+    "告警清单变了怎么办？",
+    "In #164285, a longer history restores a key matched only by the other PR. Reuse the measurements and recompute the decision for the new list.",
+    "在 #164285 中，更长的历史让另一个 PR 独有的匹配重新出现。旧测量可以保留，对新清单的结论需要重算。",
+    "The second example is constructed to show ambiguity. It is not an additional observed rollup.",
+    "第二个例子用来演示歧义，不计入真实批次。"
+  ],
+  "partitioning": [
+    4,
+    "Frequency versus cost",
+    "命中多和代价高是一回事吗？",
+    "On #165244, alert counts and the cost of one optimized build point to different PRs. Recompiling with one code generation unit greatly reduces that particular contrast.",
+    "在 #165244 中，告警数量与某次优化编译的开销指向不同的 PR。改成单个代码生成单元后，后一个差距显著缩小。",
+    "Changing the unit count affects other optimizations. Regrouping alone has not been isolated.",
+    "改动单元数还会影响其他优化，无法把全部差距归结为分组。"
+  ],
+  "reversal": [
+    4,
+    "What changed after a revert?",
+    "真实撤回改善了哪些配置？",
+    "Read each column down. A later revert improved 76 of 81 leading matches and none of the 54 additional matches under the service rule.",
+    "逐列往下看。按平台规则，后续一次撤回让首选的 81 个匹配中有 76 个改善，额外的 54 个匹配里没有一项改善。",
+    "The revert had its own parent. It also undid a behavior fix, so the decreases do not make it a safe repair.",
+    "撤回时的父版本已经改变，且撤回还破坏了一项功能修复。开销降低不足以说明可以安全采用。"
+  ],
+  "mechanisms": [
+    4,
+    "Isolating an operation",
+    "把额外工作定位到具体操作",
+    "Compare each of 24 individual builds with the complete merge. Targeted probes vary path length or the traits derived by a program.",
+    "比较 24 个单项构建和整批合并。针对性探针改变路径长度，或改变程序需要派生的特征。",
+    "Each row has its own scale. Inputs designed around a mechanism cannot estimate its frequency in other projects.",
+    "各行刻度不同。按机制设计的输入无法给出该现象在其他项目的频率。"
+  ],
+  "requirements": [
+    5,
+    "Which combinations qualify?",
+    "哪些组合能通过性能门槛？",
+    "Each cell gives the smallest common cost tolerance that would admit a measured version on five tasks. A basis point is 0.01%. Compare object and executable outputs.",
+    "每格表示一个实测版本在五个任务上全部通过所需的最小共同容差。1 个基点是 0.01%。可以比较目标文件和可执行文件两种输出。",
+    "Check behavior separately. Low cost alone may favor a version that has lost a required diagnostic or symbol name.",
+    "还要单独检查行为。只看开销可能选到丢失诊断或正确符号名的版本。"
+  ],
+  "parser_edits": [
+    5,
+    "Who benefits from the parser edit?",
+    "解析器改动让谁获益？",
+    "Reusing one lookahead saves work on long paths. Inspect shorter paths, individual files and the location highlighted in a diagnostic as separate tests.",
+    "复用一次预读可以降低长路径的开销。还要分别检查短路径、单个文件，以及诊断高亮的位置。",
+    "A stable exit code need not preserve the diagnostic. The generated inputs do not cover all Rust syntax.",
+    "退出码相同不能保证诊断不变。生成的输入也无法覆盖全部 Rust 语法。"
+  ],
+  "repair_grid": [
+    5,
+    "Do the edits transfer?",
+    "改动能迁移到原始工作负载吗？",
+    "The top panel compares five development tasks and four behavior checks. The bottom panel returns to 31 service configurations from a single rollup.",
+    "上半部分比较五个开发任务和四项行为检查。下半部分回到同一批次里平台测过的 31 个配置。",
+    "These 31 configurations all belong to #165760. The contrast experiment uses 31 different rollups.",
+    "这里的 31 个配置都来自 #165760。前面的跨批次复测则来自 31 个不同的合并。"
+  ]
+}

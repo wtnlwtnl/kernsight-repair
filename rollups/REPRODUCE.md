@@ -200,6 +200,27 @@ explain the two example panels and the additional browser test
 
 ## Figures and manuscript
 
+Open [the figure guide](figures.html#en-1) in the extracted directory.
+The plots and bilingual notes are embedded. Each expandable panel links
+to the corresponding inputs, lists the generating function and provides
+a command for regenerating that one plot. Follow the links within a
+complete copy of the release. The [index](figure-index.csv) retains one
+row per figure and input, including the input size and SHA-256, PDF and
+SVG digests, and the function location. An input identifies the entire
+file. Figures may use subsets of its rows. The list covers direct data
+inputs and the program for generating the parser examples, excluding
+integrity manifests, transitive dependencies and fonts.
+
+`python -S src/figure_reader.py` checks file hashes, diagram order, embedded
+images, notes and index without loading any external packages. The optional
+publication command `python src/figure_reader.py --write` regenerates all
+figures into a temporary folder and checks that their PDFs match the
+distributed PDFs byte for byte before publishing SVGs of the same figures.
+This strict check depends on the original rendering environment. Recreate
+the PDFs first if making a different edition. With Chromium and Playwright
+installed, `python src/check_figure_reader.py` exercises both languages,
+every figure and the corresponding links across five offline window sizes.
+
 The article reads [numerical inputs](manuscript/numbers.tex) for the
 main endpoint, its intervals, sensitivity checks, policy table, summary
 costs and motivating reversal. The comments identify the source rows.

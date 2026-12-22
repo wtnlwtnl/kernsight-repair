@@ -70,7 +70,10 @@ in this artifact, without an external replication claim.
 | Do the edits work on the original inputs? | Look at costs above the parent, savings against the preceding version and variation within benchmark. | [Selection](repair/transfer/PLAN.md) · [Outcomes](repair/transfer/README.md) · [Independent arithmetic](src/workload_audit.py) |
 
 Use [the numerical index](number-index.html) to find the generating CSV row
-for a linked manuscript value. Figure rendering is in [figures.py](src/figures.py).
+for a linked manuscript value. [The figure guide](figures.html#en-1) pairs each vector
+plot with a short reading note, a limitation and the files used to produce it.
+[The index](figure-index.csv) identifies input hashes, PDF files and the
+corresponding function in [figures.py](src/figures.py).
 The [design history](STUDY_RECORD.md) links to the original versions of
 70 notes and distinguishes initial choices from later analyses.
 The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
