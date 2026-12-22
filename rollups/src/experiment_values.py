@@ -225,6 +225,72 @@ def repeat_checks(m):
     )
 
 
+def transfer(m):
+    f = "repair/transfer/results/summary"
+    for label in ("whole", "replacement", "both", "joint"):
+        settings = dict(group="all", label=label, cap_bp=20)
+        prefix = "transfer." + label + "."
+        if label == "whole":
+            m.group(f, prefix, {"miss": "miss_w"}, mode="median", **settings)
+        else:
+            m.group(
+                f,
+                prefix,
+                {
+                    "passes": "passes",
+                    "recovered": "recovered",
+                    "new": "new_miss",
+                    "adverse": "adverse",
+                    "drop": "step_drop",
+                },
+                mode="median",
+                **settings,
+            )
+            m.group(f, prefix, {"strict": "passes"}, mode="range", **settings)
+    for group in ("A", "additional", "unmatched"):
+        m.group(
+            f,
+            "transfer.replacement.",
+            {group: "step_drop"},
+            group=group,
+            label="replacement",
+            cap_bp=20,
+            mode="range",
+        )
+    m.group(
+        f,
+        "transfer.replacement.",
+        {"Apr": "recovered"},
+        group="A",
+        label="replacement",
+        cap_bp=20,
+        mode="range",
+    )
+    m.group(
+        f, "transfer.joint.", {"half": "passes"}, group="all", label="joint", cap_bp=50, mode="median"
+    )
+    m.group(
+        f, "transfer.joint.", {"one": "passes"}, group="all", label="joint", cap_bp=100, mode="range"
+    )
+    m.group(
+        f,
+        "transfer.joint.",
+        {"worst": ("worst_parent_bp", from_bp)},
+        group="all",
+        label="joint",
+        cap_bp=20,
+        mode="median",
+    )
+    m.group(
+        "repair/transfer/results/combined",
+        "transfer.joint.",
+        {"rise": ("change_bp", from_bp), "least": ("low_bp", from_bp)},
+        cell=282,
+        cap_bp=20,
+        mode="median",
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -244,6 +310,7 @@ def report():
     diagnostics(m)
     partitioning(m)
     repeat_checks(m)
+    transfer(m)
     return m
 
 

@@ -1298,6 +1298,116 @@ def parser_edits():
     save(fig, 15)
 
 
+def repair_grid():
+    """Parent-relative results on the five development probes and additional service tasks."""
+    tasks = ("hello_debug", "hello_opt", "unused", "derive_doc", "path8")
+    roster = [
+        ("whole", "Whole"),
+        ("removed", "Remove D"),
+        ("inline", "Inline"),
+        ("ordered", "Ordered"),
+        ("peek", "Peek"),
+        ("split", "Split"),
+        ("R-111", "R-111"),
+        ("both", "Both"),
+        ("joint", "Joint"),
+    ]
+    sources = ["repair/results", "repair/liveness/results"]
+    original = pd.concat([read("five_inputs", path) for path in sources])
+    controls = original.query("baseline == 'parent' and mode == 'link'").set_index(
+        ["version", "input"]
+    )
+    verify = pd.concat([read("requirements", path) for path in sources])
+    passing = verify.query("mode=='link' and estimate=='median' and cap_bp==20").set_index("version")
+    remote = read("effects", "repair/transfer/results").query("cap_bp == 20")
+    cells = remote.query("label=='whole' and mode=='median'").sort_values("cell")
+    check(
+        cells.cell.nunique() == len(cells) == 31
+        and controls.index.is_unique
+        and passing.index.is_unique,
+        "incomplete chart inputs",
+    )
+    grouped = [
+        ("leader", "A alone"),
+        ("overlap", "A +"),
+        ("additional", "Extra"),
+        ("unmatched", "None"),
+    ]
+    versions = [("whole", "Whole"), ("replacement", "R-111"), ("both", "Both"), ("joint", "Joint")]
+    outcomes = remote.set_index(["label", "cell", "mode"])
+    check(outcomes.index.is_unique, "duplicate cells")
+    fig, ax = canvas(125)
+    label(ax, 0.7, 121.6, "a", "Five probes used to guide the edits")
+    text(ax, 0.7, 115.5, "Change in median instructions relative to the parent (%)", FADE)
+    for i, n in enumerate(("Debug", "Optim.", "Unused", "Docs", "Path-8")):
+        text(ax, 30.3 + 16.6 * i, 108.2, n, FADE, True, "center", 8.1)
+    text(ax, 111, 108.2, "Kept", FADE, True, "center", 8.1)
+    for j, (key, display) in enumerate(roster):
+        y = 101.5 - 6.6 * j - (1.4 if j >= 6 else 0)
+        text(ax, 1, y, display, INK, key in ("whole", "both", "joint"))
+        passes = 0
+        for i, task in enumerate(tasks):
+            r = controls.loc[(key, task)]
+            fail = bool(r.over20)
+            passes += not fail
+            x = 30.3 + 16.6 * i
+            box(ax, x - 8.1, y - 3.05, 16.2, 6.1, "#FBE6DC" if fail else PALE)
+            value = f"{r.delta_pct:+.3f}".replace("-", "−")
+            text(ax, x, y, value, RUST if fail else INK, fail, "center", 8.0)
+        witness = bool(passing.loc[key, "behavior"])
+        check((passes == 5) == bool(passing.loc[key, "performance"]), "different primary decision")
+        text(
+            ax, 111, y, "4/4" if witness else "Lost D", TEAL if witness else RUST, True, "center", 7.9
+        )
+        if j == 5:
+            line(ax, 1, y - 4, 118, y - 4)
+    line(ax, 0.5, 41.7, 118, 41.7)
+    label(ax, 0.7, 37.4, "b", "Transfer to 31 configurations with archived flags")
+    x = 22.0
+    pitch = 2.50
+    counts = [0] * len(versions)
+    for group, title in grouped:
+        ids = cells.loc[cells.group == group, "cell"].tolist()
+        text(ax, x + len(ids) * pitch / 2, 30.8, title, FADE, True, "center", 7.9)
+        for idx in ids:
+            for j, (tag, _) in enumerate(versions):
+                base = outcomes.loc[(tag, idx, "median")]
+                strict = outcomes.loc[(tag, idx, "range")]
+                keep = bool(base.passes)
+                solid = bool(strict.passes)
+                check(keep or not solid, "non-nested costs")
+                counts[j] += keep
+                y = 25.1 - 5.35 * j
+                box(
+                    ax,
+                    x + 0.12,
+                    y - 2.1,
+                    pitch - 0.24,
+                    4.2,
+                    LT if solid else ("#FAD8A8" if keep else RUST),
+                )
+                if not solid:
+                    if keep:
+                        line(ax, x + 0.65, y, x + pitch - 0.65, y, INK, 0.8)
+                    else:
+                        line(ax, x + 0.7, y - 0.8, x + pitch - 0.7, y + 0.8, WHITE, 0.6)
+            x += pitch
+        x += 1.6
+    text(ax, 112, 30.8, "Pass", FADE, True, "center", 7.9)
+    for j, (_, name) in enumerate(versions):
+        y = 25.1 - 5.35 * j
+        text(ax, 1, y, name, INK, True, sz=8.2)
+        text(ax, 112, y, f"{counts[j]}/31", INK, True, align="center", sz=8.0)
+    for x, c, s in (
+        (1, LT, "Pass over ranges"),
+        (42, "#FAD8A8", "Median pass only"),
+        (83, RUST, "Median over cap"),
+    ):
+        box(ax, x, 1.8, 3.7, 3.3, c)
+        text(ax, x + 5.4, 3.4, s, FADE, sz=7.85)
+    save(fig, 16)
+
+
 def main():
     functions = [
         design,
@@ -1315,6 +1425,7 @@ def main():
         mechanisms,
         requirements,
         parser_edits,
+        repair_grid,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

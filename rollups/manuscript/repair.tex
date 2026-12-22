@@ -41,4 +41,35 @@ Two versions can agree on the wrong output. We therefore compared $W$ and Joint 
 
 With execution disabled, each build passed \rv{ui.ok} tests, failed \rv{ui.fail} and skipped \rv{ui.ignore}. Making the standard library source available at the expected path converted \rv{ui.restored} failures to passes, bringing the total to \rv{ui.linked}. Within each setup, the two compilers agreed on every status and the hashes of all failure reports. The remaining \rv{ui.remaining} failures were in tests with directives for expected run-time errors. In separate \data{repair/ui/results/runtime_selection.csv}{checks} with automatic execution enabled, each compiler passed all \rv{ui.fail.passed} revisions of the files with these directives and all \rv{ui.pass.passed} revisions of those with an explicit \code{run-pass} directive. These checks revisit a subset of the original cases. A pass can mean that the compiler issued the expected error. The evidence concerns the harness expectations on the tested paths.
 
-\answer{5}{At the 0.2\% limit on the five probes, the choice of edits depends on the requested output and which behavior must survive. With executable output and correct Windows names, replacing \code{A} and removing \code{B} and \code{D} is the unique minimum in this design. With all four witnesses, none of the 24 versions qualifies even at 1\%. Combining the replacement with two local edits retained all four behaviors. It met all five cost limits at 0.5\% and missed one at 0.2\% on the medians. We observed no change in test status on \rv{ui.cases} revisions from Rust's test suite.}
+\subsection{Testing edits on the original workloads}\label{sec:transfer}
+
+The five probes helped us develop these edits. We next asked whether the same code helped when compiling the workloads on which the service had recorded an alert. We took the 58 of 158 keys whose archived parent count was at most one billion instructions. Of the 42 matched only by \code{A}, we kept the cheapest for each benchmark name. We kept all 16 remaining keys. This \data{repair/transfer/PLAN.md}{panel} therefore includes 15 with \code{A} alone, five with \code{A} and another match, eight with additional matches only and three without a match. It covers 31 configurations of \emph{one} rollup. Section~\ref{sec:repeat} instead sampled one configuration per rollup. Some configurations informed our earlier probes. Neither selection is representative of the costliest workloads.
+
+We measured $P$, $W$, the replacement \code{R-111}, Both and Joint on these keys with the same workload archive, command checks and version controls as in Sect.~\ref{sec:repeat}. We counted every selected key, even when $W$ no longer exceeded the local cap. This separates the question of meeting a cost target relative to $P$ from the question of saving work relative to $W$.
+
+\paragraph{What did the upstream replacement buy?}
+The local $W$ exceeded the cap on \rv{transfer.whole.miss} of 31 keys (Fig.~\ref{fig:repair-grid}). Replacing \code{A} saved at least 0.2\% of $W$ on \rv{transfer.replacement.A} of the 20 keys matching \code{A}, \rv{transfer.replacement.additional} of the eight with only additional matches and \rv{transfer.replacement.unmatched} of the three unmatched keys. These results held across all pairs of runs. Yet only \rv{transfer.replacement.Apr} of the 20 regained the cap over $P$. A large saving can leave a substantial residual cost.
+
+\paragraph{What did the experimental edits add?}
+Peek did not save 0.2\% over the replacement on any key on the medians (Table~\ref{tab:transfer}). Even on the three matches to \code{D}, all on \code{html5ever}, its savings were only 0.015--0.017\%. One new pass on \code{token-stream-stress} did not hold across runs. Adding Split lost that pass but brought the check, debug and optimized builds of Unused below the cap. On the six other matches to \code{B}, all on \code{issue-58319}, Joint still exceeded the cap, reaching up to \rv{transfer.joint.worst}\% over $P$.
+
+We then \data{repair/transfer/results/combined.csv}{compared Joint directly} with the replacement alone. Every gain at 0.2\% came from Unused, the benchmark that motivated Split. On \code{issue-46449} Joint added \rv{transfer.joint.rise}\% over the replacement on medians, as little as \rv{transfer.joint.least}\% across pairs of runs. Both versions met the cap on that key. At 0.5\%, Joint passed \rv{transfer.joint.half} of 31 on medians, despite meeting all five limits on the development probes. At 1\% it passed \rv{transfer.joint.one} of 31 even across runs.
+
+\begin{table}[tbp]
+\caption{Results on 31 configurations of \pr{165760} at 0.2\%. Pass counts keys within the limit over $P$ on medians. Range requires this for every observed pair of counts. Regained and Lost count transitions into and out of Pass from $W$. Worse counts increases above 0.2\% over $W$. Saved counts decreases of at least 0.2\% from the \emph{preceding} version in order $W$, \code{R-111}, Both, Joint. Columns other than Range use medians}\label{tab:transfer}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Version & Pass & Range & Regained & Lost & Worse & Saved\\
+\midrule
+\code{R-111} & \rv{transfer.replacement.passes} & \rv{transfer.replacement.strict} & \rv{transfer.replacement.recovered} & \rv{transfer.replacement.new} & \rv{transfer.replacement.adverse} & \rv{transfer.replacement.drop}\\
+Both & \rv{transfer.both.passes} & \rv{transfer.both.strict} & \rv{transfer.both.recovered} & \rv{transfer.both.new} & \rv{transfer.both.adverse} & \rv{transfer.both.drop}\\
+Joint & \rv{transfer.joint.passes} & \rv{transfer.joint.strict} & \rv{transfer.joint.recovered} & \rv{transfer.joint.new} & \rv{transfer.joint.adverse} & \rv{transfer.joint.drop}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\graphic{Fig16}{Performance and behavior on \pr{165760}. \textbf{a} Bold costs exceed the 0.2\% cap. The last column checks the four behaviors. The two Hello tasks request executables. \textbf{b} Each column shows one of 31 original configurations ordered by key within group. Groups refer to archived matches for \code{A} alone, \code{A} with another PR, only other PRs and no PR. A pass requires an increase of at most 0.2\% over $P$. A dash marks a pass on medians alone and a slash a failure on medians}{repair-grid}
+
+\answer{5}{At the 0.2\% limit on the five probes, the choice of edits depends on the requested output and which behavior must survive. With executable output and correct Windows names, replacing \code{A} and removing \code{B} and \code{D} is the unique minimum in this design. With all four witnesses, none of the 24 versions qualifies even at 1\%. Combining the replacement with two local edits retained all four behaviors. It met all five cost limits at 0.5\% and missed one at 0.2\% on the medians. Test status was unchanged on \rv{ui.cases} Rust test revisions. On 31 service tasks, it met the 0.2\% cap on \rv{transfer.joint.passes}, up from \rv{transfer.replacement.passes} with the replacement alone. All three gains came from one benchmark.}
