@@ -151,3 +151,21 @@ from the study root with
 ```sh
 PYTHONPATH=src python -S -m unittest discover -s tests -p test_reserve.py
 ```
+## Extension to error allowances
+
+22 December 2026 UTC. The three exact-cap budgets above, the
+[existing safety analysis](ERRORS.md), the paths followed on the
+unmodified records and several examples are already known. We have
+not yet computed the remaining worst-case costs under the two error
+allowances along those paths.
+
+We will use the same unit costs and outcomes. Include both cases
+from `triage.py`, a single excess match and a single arbitrary
+misreported row. Derive remaining budgets, check them against
+decision trees and report how many *more* views one would need to
+reserve on the original records. Check the point after the first
+step of the existing replay and the point at which the reader would
+stop if it trusted all counts. Keep this path fixed for comparison.
+If the earlier rule would stop immediately, both points refer to the
+initial state. These are counterfactual costs of guaranteeing an
+answer. We are not estimating the frequency of bad summaries.
