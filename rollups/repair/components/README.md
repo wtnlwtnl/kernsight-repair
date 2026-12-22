@@ -71,6 +71,22 @@ ww is used throughout a given assignment. We retain assignments with
 opposite signs and count a reduction exactly on 20 basis points as
 meeting the stated threshold. These ranges describe measured repeats.
 
+## What the surviving path shows
+
+On all nine B matches, switching the tools while keeping W's target
+files saved at least 0.2% of W. The same was true for the complete
+removal. Switching only the libraries in the second step never saved
+that much. The contribution of the second step went in the opposite
+direction on all six configurations of `issue-58319`. For the initial
+incremental check (284) it added 0.463% after the tools had saved
+1.426%. On the three `unused-warnings` keys the difference in the
+second step stayed within 0.002% in either direction.
+
+These are [paired comparisons](results/effects.csv) at two benchmark
+names using the only compatible hybrid. We observed no other path
+through the same four combinations. We cannot infer a separate main
+effect of the library, and we cannot compare B with C on this outcome.
+
 ## Reproducing the check
 
 From `rollups/` use `python -S src/component_results.py` for the
