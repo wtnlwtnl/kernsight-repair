@@ -140,6 +140,12 @@ def analyze(items, observed, allow_missing):
                         t_up=int(left),
                         w_up=int(whole),
                         both=int(left and whole),
+                        in_both=int(
+                            left
+                            and whole
+                            and clears(r["w"], r["p"], bp)
+                            and clears(r["t"], r["p"], bp)
+                        ),
                         t_bp=10000 * (t - p) / p,
                         w_bp=10000 * (w - p) / p,
                     )
@@ -170,7 +176,7 @@ def summary(data):
                 members=len(group),
                 events=len({r["event"] for r in group}),
                 workloads=len({r["benchmark"] for r in group}),
-                **{k: sum(r[k] for r in group) for k in ("t_up", "w_up", "both")},
+                **{k: sum(r[k] for r in group) for k in ("t_up", "w_up", "both", "in_both")},
                 events_both=len({r["event"] for r in group if r["both"]}),
             )
 

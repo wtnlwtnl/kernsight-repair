@@ -24,8 +24,11 @@ class ControlRepeatTest(unittest.TestCase):
         self.assertFalse(clears(500, 500, 0))
         self.assertTrue(clears(501, 500, 20))
         self.assertFalse(clears(502, 501, 20))
-        first = dict(mode="range", bp=20, event=4, benchmark="include-blob", both=1, w_up=1, t_up=1)
-        second = first | dict(benchmark="probe", both=0, t_up=0, event=5)
+        first = dict(
+            mode="range", bp=20, event=4, benchmark="include-blob", both=1, in_both=1, w_up=1, t_up=1
+        )
+        second = first | dict(benchmark="probe", both=0, in_both=0, t_up=0, event=5)
         a, b = summary([first, first, second])
         self.assertEqual((a["members"], a["events"], a["events_both"], a["both"]), (3, 2, 1, 2))
+        self.assertEqual((a["in_both"], b["in_both"]), (2, 0))
         self.assertEqual((b["members"], b["events"], b["events_both"]), (1, 1, 0))

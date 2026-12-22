@@ -177,3 +177,10 @@ denominators. For the comparison with C use only common cases, keeping
 B and C paired, and also report the signed difference of indicators on
 those cases. Neither exercise assumes independent rollups or workloads.
 The ranges describe changes in weighting, not confidence intervals.
+## Repeating matches when only tests changed
+
+[Separate diagnostic](tests_only/README.md) on one matching input per
+tests-only member in the complete panels. Three of 12 pairs still passed
+a 0.2% margin for both the whole and the tests-only build across three
+fresh runs, including one outside `include-blob`. The question concerns
+a selected match. It supplies no estimate of the false positive rate.

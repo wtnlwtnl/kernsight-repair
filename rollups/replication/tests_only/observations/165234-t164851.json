@@ -1,0 +1,111 @@
+{
+  "archives": {
+    "rust-std": {
+      "bytes": 33097896,
+      "sha256": "d711179be933c19edfed279717e0e16da3ed264ec16a6834adafb677ea2262de",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/dd2f9858f8f0ac1a7e0e44ed4e6f60fbd0676792/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 99904480,
+      "sha256": "b0e59be4051d9df43c1b0c4b05f7e978e6605d672cc989b73d35f1aa925f9a9f",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/dd2f9858f8f0ac1a7e0e44ed4e6f60fbd0676792/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "argv": [
+    "--crate-name",
+    "tt_muncher",
+    "--edition=2021",
+    "src/main.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "bin",
+    "--emit=dep-info,metadata",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "-C",
+    "metadata=bc13f7d059fd40ca",
+    "-C",
+    "extra-filename=-09941fc59fb6d066",
+    "--out-dir",
+    "$LAB/task/measurement/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/proc-macro2/8639547d9a0d335f/out",
+    "-L",
+    "dependency=$LAB/task/project/target/debug/build/unicode-xid/51bf93a9f03d4f4c/out",
+    "--extern",
+    "quote=$LAB/task/project/target/debug/build/quote/e296694f9dfac8b5/out/libquote-e296694f9dfac8b5.rmeta",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/task/measurement/incremental-state"
+  ],
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "tt-muncher",
+    "--profile",
+    "check",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 525,
+  "compiler": "rustc 1.101.0-nightly (dd2f9858f 2026-10-31)\nbinary: rustc\ncommit-hash: dd2f9858f8f0ac1a7e0e44ed4e6f60fbd0676792\ncommit-date: 2026-10-31\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0-nightly\nLLVM version: 23.1.4\n",
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    2
+  ],
+  "event": 165234,
+  "input": "tt-muncher",
+  "position": 1,
+  "role": "t164851",
+  "runs": [
+    {
+      "finished": "2026-12-22T02:30:39+00:00",
+      "instructions": 1806198043,
+      "patched": 0,
+      "prepared": "2026-12-22T02:30:19+00:00",
+      "repeat": 1,
+      "started": "2026-12-22T02:30:19+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T02:31:00+00:00",
+      "instructions": 1808407349,
+      "patched": 0,
+      "prepared": "2026-12-22T02:30:40+00:00",
+      "repeat": 2,
+      "started": "2026-12-22T02:30:39+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T02:31:19+00:00",
+      "instructions": 1807551728,
+      "patched": 0,
+      "prepared": "2026-12-22T02:31:00+00:00",
+      "repeat": 3,
+      "started": "2026-12-22T02:31:00+00:00",
+      "warm": 1
+    }
+  ],
+  "sha": "dd2f9858f8f0ac1a7e0e44ed4e6f60fbd0676792",
+  "source": "adcf12b401bc2c0a6d3747a0f2813d7c9dad68db470e682b19fe1f805eb9a105",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}
