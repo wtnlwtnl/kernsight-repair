@@ -73,7 +73,7 @@ full compilations met 0.2% and the three full compilations with
 incremental compilation enabled did not. The classification holds for
 every pairing of observed counts, even for the close result on key
 284. On that key the range is 0.19384% to 0.19386% after rounding
-outwards. See [counts](results/counts.csv), [effects](results/effects.csv)
+to five decimals. See [counts](results/counts.csv), [effects](results/effects.csv)
 and the [summary](results/summary.csv).
 
 | Change | Saving on the six configurations | Reached 0.2% |
