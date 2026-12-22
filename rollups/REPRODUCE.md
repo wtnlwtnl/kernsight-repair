@@ -114,6 +114,15 @@ stopping rule. The next-case button cycles through changed first choices,
 including ties in coverage. Sources in the member table link directly
 to selected pre-merge reports. Each uses a different reference.
 
+The third panel is available under the original x86 instruction rule.
+Each column keeps the set of eligible alerts fixed, comparing candidate
+PRs with other PRs on those same keys. Try **x86 and Arm instructions**
+with a 0.2% margin on #165760. The best candidate misses 20 of 96 keys.
+Switch between #165458 and #165569 to see the two directions of the
+comparison. The cycle option retains x86 instruction flags, imposing
+the selected margin on both measurements. It does not require a cycle
+flag. See [the design](context/MARGINS.md) for the complete definitions.
+
 The CSV button exports all member comparisons and the joint version for
 each currently displayed key. Position 0 denotes the joint version. The
 columns `instructions_relevant` and `cycles_positive_flag` use the original
@@ -132,8 +141,10 @@ compares its digest. The optional `python src/check_explorer.py` loads
 the page into a disconnected browser, verifies 320 nonempty panels across
 six settings, 584 stopping decisions including exhaustive search,
 2,544 prefix entries, 2,044 paired review-priority comparisons and 803
-additional chronology checks against
-the output tables, then exercises the
+additional chronology checks against the output tables. It checks the
+direct contrasts independently computed in JavaScript for 1,122
+panel and rule combinations and 3,509 candidate examples in the main
+window. The test also exercises the
 language switch, filters and CSV export on desktop and mobile layouts.
 This separate UI check was run with Playwright 1.62.0 and Chromium 156.
 

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import cycles
 from earlier import archive
-from records import DIMS, ROOT, Reader, check, rows
+from records import ARM, DIMS, ROOT, Reader, check, rows
 
 
 def pack_obs(v, z):
@@ -84,8 +84,22 @@ def dataset(root=ROOT):
             )
             for m in e.meta
         ]
+
+        # Only a whole alert with common, observed counts in that target can enter.
+        def signature(k, cells=e.cells):
+            return tuple(cells[k][d] for d in DIMS if d != "target")
+
+        other = e.common(e.flags(ARM))
+        arm_alerts = {signature(h): h for h in other}
+        check(len(arm_alerts) == len(other), "ambiguous other target")
         cells = []
         for key in keys:
+            arm = None
+            alt = arm_alerts.get(signature(key))
+            if alt is not None:
+                comps = [e.observed(j, alt) for j in range(len(e.meta))]
+                check(all(0 < v.b < 2**53 for v in comps), "unrepresentable ARM count")
+                arm = dict(id=alt, values=[[v.b, int(v.hit())] for v in comps])
             cell = e.cells[key]
             whole = e.whole[key]
             c_rows = [cyc[e.pr, m].get(key) for m in ids]
@@ -104,6 +118,7 @@ def dataset(root=ROOT):
                     id=key,
                     **{k: cell[k] for k in DIMS},
                     category=cell["category"],
+                    arm=arm,
                     p=whole.a,
                     z=c_rows[0].a if live else None,
                     v=[pack_obs(v, z) for v, z in zip(values, c_rows, strict=True)],

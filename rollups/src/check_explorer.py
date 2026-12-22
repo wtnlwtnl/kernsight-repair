@@ -42,6 +42,83 @@ JS = """
 """
 
 
+GAPS = """
+() => {
+  const panels=[],witnesses=[];
+  for(const view of ["original","cycles","architecture"]){
+    marginSeries(view).forEach((results,t)=>{
+      const rule=cutoffs[t];
+      for(const r of results){
+        const e=data.find(item=>item.id===r.id), common=[r.id,view,rule];
+        panels.push([...common,r.n,r.minimum,e.members[r.best].id,
+          r.hits.filter(m=>m===r.minimum).length,(r.pair||[]).map(x=>x.key.id).join(" ")]);
+        if(!r.pair)continue;
+        e.members.forEach((m,j)=>{
+          const {key,rivals,count}=r.pair.find(row=>row.rivals[j]>=0), i=rivals[j];
+          witnesses.push([...common,m.id,r.hits[j],key.id,key.benchmark,
+            view==="architecture"?key.arm.id:(view==="cycles"?key.id:""),
+            e.members[i].id,count[j][0],count[i][0],count[j][1]??"",count[i][1]??""]);
+        });
+      }
+    });
+  }
+  return [panels,witnesses];
+}
+"""
+
+
+def check_gaps(payload):
+    for filename, cols, actual in [
+        ("margins", "keys minimum candidate ties cells", payload[0]),
+        (
+            "margin_examples",
+            "candidate misses cell benchmark other_cell challenger value challenger_value aux_value aux_challenger",
+            payload[1],
+        ),
+    ]:
+        keys = ["event", "view", "rule", *cols.split()]
+        expected = [
+            tuple(row[k] for k in keys)
+            for row in rows(ROOT / f"results/{filename}.csv")
+            if row["view"] != "later"
+        ]
+        check(sorted(expected) == sorted(tuple(map(str, a)) for a in actual), filename)
+        print(len(expected), filename, "match the independent offline display")
+
+
+def inspect_margin(page, short, dump):
+    check(page.locator("#margin").is_visible(), "direct margin visible")
+    check("26 / 73" in page.inner_text("#marginChart button[aria-pressed=true]"), "direct margin")
+    check("32 / 158" in page.inner_text("#marginResult"), "misses")
+    check("1,679,355,855" in page.inner_text("#contrast"), "reading")
+    check("165569" in page.inner_text("#contrast"), "challenger")
+    page.select_option("#firstPR", "165569")
+    check("165458" in page.inner_text("#contrast"), "reversed challenge")
+    page.click('#marginChart [data-bp="flags"]')
+    check("54 / 158" in page.inner_text("#marginResult"), "original alert rule")
+    page.click('#marginChart [data-bp="20"]')
+    page.select_option("#measure", "architecture")
+    check("20 / 96" in page.inner_text("#marginResult"), "common targets")
+    check("1,710,690,518" in page.inner_text("#contrast"), "other target")
+    if dump:
+        filename = (
+            ("mobile" if short else "desktop") + "-" + page.locator("html").get_attribute("lang")
+        )
+        page.locator("#margin").screenshot(path=str(dump / (filename + ".png")))
+    page.select_option("#measure", "cycles")
+    check("23 / 158" in page.inner_text("#marginResult"), "cycle margin")
+    check("13 / 73" in page.inner_text("#marginChart button[aria-pressed=true]"), "cycle count")
+    check("1,045,108,804" in page.inner_text("#contrast"), "cycle reading")
+    check(
+        page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),
+        "mobile comparison",
+    )
+    page.select_option("#measure", "original")
+    page.click('#marginChart [data-bp="100"]')
+    check("4 / 73" in page.inner_text("#marginChart button[aria-pressed=true]"), "strict result")
+    page.click('#marginChart [data-bp="20"]')
+
+
 def validate(rows_in_page):
     expected = {}
     for file in ("signals", "counter"):
@@ -121,8 +198,10 @@ def test(browser, screen, folder, dump):
     page.set_default_timeout(5000)
     if not short:
         validate(page.evaluate(JS))
+        check_gaps(page.evaluate(GAPS))
     check(page.inner_text("#ratio") == "31 / 73", "initial ratio")
     check(page.inner_text("#heading") == "#165760", "initial selection")
+    inspect_margin(page, short, dump)
     check("35 / 158" in page.inner_text("#counter"), "first match")
     if dump:
         page.screenshot(path=str(dump / f"{screen['width']}-zh.png"), full_page=True)
@@ -143,6 +222,7 @@ def test(browser, screen, folder, dump):
         "next event",
     )
     page.select_option("#domain", "bp20")
+    check(page.locator("#margin").is_hidden(), "incompatible alert rule")
     check(
         page.locator("#order").input_value() == "path" and not page.locator("#priorBox").is_visible(),
         "scope",
@@ -159,6 +239,7 @@ def test(browser, screen, folder, dump):
     page.click('#events [data-id="165760"]')
     page.click("#lang")
     check(page.inner_text("h1") == "Beyond the first match", "translation")
+    inspect_margin(page, short, dump)
     page.click('#rules [data-rule="tier"]')
     check("135 of 158" in page.inner_text("#counter"), "tier match")
     check(page.locator("#budget").input_value() == "13", "tier budget")

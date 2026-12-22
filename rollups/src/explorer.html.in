@@ -132,6 +132,28 @@ td span.dot{border-radius:50%;display:inline-block;width:.68em;height:.68em;marg
 #earlierView{display:block;margin-top:4px}
 #priorBox .down{color:var(--orange)}
 #priorBox .up{color:var(--teal)}
+#marginAxis{margin-top:16px}
+#marginChart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 15px}
+#marginChart button{text-align:left;font-size:.87rem}
+#marginChart b{display:block;font-size:1.07rem;line-height:1.65}
+#marginChart .meter{display:block;height:5px;border-radius:2px;background:var(--muted);overflow:hidden}
+#marginChart .meter i{display:block;height:100%;background:var(--teal)}
+#marginChart [aria-pressed=true] .meter{background:#345664}
+#marginChart [aria-pressed=true] i{background:#84dacc}
+#marginInspect{margin-top:14px;padding:12px 15px;background:#eff4f1;border-radius:8px}
+#marginInspect label{font-weight:600}
+#contrast{margin-top:10px;overflow-wrap:anywhere}
+#contrast table{width:100%;background:white}
+#contrast p+p,#marginCaveat{margin-top:10px}
+#contrast .em{font-weight:600}
+@media(max-width:710px){
+  #marginChart{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #marginChart button{padding:6px}
+  #marginInspect{padding:10px}
+  #contrast td,#contrast th{padding-right:5px}
+  #contrast table{font-size:.83rem}
+  #contrast td:last-child,#contrast th:last-child{padding-right:1px}
+}
 @media(max-width:1060px){.wrap{padding-inline:22px}.grid{grid-template-columns:213px minmax(0,1fr);gap:14px}.card{padding:20px}.intro{gap:20px;grid-template-columns:1fr 1fr}.metrics{gap:15px}}
 @media(max-width:850px){
   .intro{grid-template-columns:1fr;gap:15px;padding-block:19px}.grid{display:block}
@@ -255,6 +277,26 @@ td span.dot{border-radius:50%;display:inline-block;width:.68em;height:.68em;marg
       <div class="table" id="table"></div>
       <p class="small" id="note"></p>
     </section>
+    <section class="card" id="margin" aria-labelledby="comparison" hidden>
+      <div class="row between">
+        <h2 id="comparison"><span class="step">03</span><span data-zh="漏掉的告警，差距有多大？" data-en="Are the misses close calls?"></span></h2>
+        <select id="measure"></select>
+      </div>
+      <p class="small hint" id="design"></p>
+      <p class="eyebrow" id="marginAxis" data-zh="每个首选都至少漏一项的合并数" data-en="Rollups where every first choice misses at least one key"></p>
+      <div id="marginChart" role="group" aria-labelledby="marginAxis"></div>
+      <div aria-live="polite">
+        <p id="marginResult"></p>
+        <div id="marginInspect">
+          <div class="row between">
+            <label for="firstPR" data-zh="假如首先检查" data-en="Try a first choice"></label>
+            <select id="firstPR"></select>
+          </div>
+          <div id="contrast"></div>
+        </div>
+      </div>
+      <p class="small" id="marginCaveat"></p>
+    </section>
   </div>
 </div>
 <footer class="footer small" id="caveats"></footer>
@@ -269,7 +311,7 @@ const t = (zh,en) => lang==="zh" ? zh : en;
 const escape = v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct = (a,b) => (100*a/b).toFixed(1)+"%";
 const diff = (a,b) => (b >= a ? "+" : "") + (100*(b-a)/a).toFixed(3)+"%";
-const link = (target, label) => `<a href="https://github.com/rust-lang/rust/${target}" target="_blank" rel="noopener">${escape(label)} ↗</a>`;
+const link = (target, label) => `<a href="https://github.com/rust-lang/rust/${target}" target="_blank" rel="noopener">${escape(label)} <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10"><path d="M1 9 9 1M2 1H9V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`;
 const pr = id => link("pull/"+id, "#"+id);
 const sha = s => link("commit/"+s,s.slice(0,8));
 const options = (id, values, name) => {
@@ -395,6 +437,133 @@ function labels(){
     "Each tile is one x86-64 configuration defined by benchmark, profile, scenario, target, backend and frontend threads. Each probe adds one member to the same parent. A match is evidence for triage. It cannot establish causality, a defect count or a successful fix. Sensitivity analyses use the complete panels only. The file runs offline. Arrow links open GitHub."
   );
 }
+// Each threshold retains the same alerts for a given view. The denominator for
+// a direct comparison is the reading of the candidate, never that of the parent.
+const cutoffs=["flags","strict","10","20","50","100"];
+const marginCache=new Map();
+let marginCut="20";
+function marginPanel(raw,view,rule){
+  const arm=view==="architecture", cycles=view==="cycles";
+  const rows=raw.cells.filter(c=>!arm || c.arm).slice().sort((a,b)=>a.id-b.id);
+  if(!rows.length)return null;
+  const hits=raw.members.map(()=>0),examples=[];
+  const greater=(a,b)=>a>b && (rule==="strict" || 10000n*BigInt(a-b)>=BigInt(rule)*BigInt(b));
+  for(const key of rows){
+    const x=key.v.slice(1);
+    const match=x.map(v=>on(v,key.p,"exact"));
+    const count=x.map((v,i)=>arm?[v[0],key.arm.values[i][0]]:cycles?[v[0],v[2]]:[v[0]]);
+    const challengers=match.map((_,i)=>i).filter(i=>match[i] && (!arm || key.arm.values[i][1]));
+    const rivals=count.map((v,j)=>{
+      if(match[j] || (arm && key.arm.values[j][1]))return -1;
+      const i=challengers.find(k=>rule==="flags" || v.every((a,h)=>greater(count[k][h],a)));
+      if(i===undefined)return -1;
+      hits[j]++;
+      return i;
+    });
+    if(rivals.some(i=>i>=0))examples.push({key,count,rivals});
+  }
+  const minimum=Math.min(...hits),best=hits.indexOf(minimum);
+  let pair=null;
+  // This archive only needs pairs. A positive case without such a pair
+  // is an error in this release, never a negative.
+  if(minimum){
+    scan:for(let a=0;a<examples.length;a++)for(let b=a+1;b<examples.length;b++){
+      const row=examples[a],other=examples[b];
+      if(row.rivals.some((i,j)=>i<0 && other.rivals[j]<0))continue;
+      if(row.key.benchmark!==other.key.benchmark){
+        pair=[row,other];
+        break scan;
+      }
+      pair??=[row,other];
+    }
+    if(!pair)throw new Error("Expected a pair of keys");
+  }
+  return {id:raw.id,n:rows.length,hits,minimum,best,pair,examples};
+}
+function marginSeries(view){
+  if(!marginCache.has(view)){
+    marginCache.set(view,cutoffs.map(rule=>data.map(q=>marginPanel(q,view,rule)).filter(Boolean)));
+  }
+  return marginCache.get(view);
+}
+function showMargin(keep=false){
+  $("margin").hidden=$("domain").value!=="exact";
+  if($("margin").hidden)return;
+  options("measure",[
+    ["original",t("x86 指令数","x86 instructions")],
+    ["architecture",t("x86 和 Arm 指令数","x86 and Arm instructions")],
+    ["cycles",t("x86 指令数和周期数","x86 instructions and cycles")]
+  ],t("成员间直接比较","Member comparison"));
+  const view=$("measure").value, all=marginSeries(view);
+  const arm=view==="architecture", cycles=view==="cycles";
+  $("design").textContent=t("固定合并的告警。只有另一个 PR 匹配、首选没匹配，且前者的计数比首选高出所选幅度，才算漏掉一项。点下方阈值试算。",
+    "Keep the rollup flags fixed. Count a miss when another PR matches, the first choice does not and the other PR’s count exceeds the first by the selected margin. Select a threshold.")+
+    (arm?t(" 两个平台都必须满足条件。"," Require the same contrast on both targets."):
+    cycles?t(" 用指令告警判定匹配，两个计数都要达到差距要求。"," Use instruction flags and require the gap in both readings."):"");
+  const names=[t("只看告警","Flags"),"> 0%",..."0.1 0.2 0.5 1".split(" ").map(x=>"≥ "+x+"%")];
+  $("marginChart").innerHTML=all.map((items,i)=>{
+    const n=items.filter(r=>r.minimum).length;
+    return `<button type="button" data-bp="${cutoffs[i]}" aria-pressed="${cutoffs[i]===marginCut}">${names[i]}
+      <b>${n} / ${items.length}</b><span class="meter" aria-hidden="true"><i style="width:${pct(n,items.length)}"></i></span></button>`;
+  }).join("");
+  const p=all[cutoffs.indexOf(marginCut)].find(r=>r.id===e.id);
+  $("marginInspect").hidden=!p;
+  $("marginCaveat").textContent=t("“只看告警”不要求数值差距。两个 PR 之间的差距以首选的计数为分母。两个 PR 的读数不同，不能说明撤掉其中一个就能修好。",
+    "The Flags setting imposes no margin. Percentages use the candidate’s count. A difference between PRs does not establish what removing one would fix.");
+  if(!p){
+    $("marginResult").textContent=t("本次合并缺少同时满足两个平台条件的可比告警，未计入分母。","No aligned flag meets both target requirements here. This rollup is outside the denominator.");
+    return;
+  }
+  const best=pr(e.members[p.best].id);
+  let summary=t(`合并 #${p.id} 选 ${best} 时遗漏最少，共 <strong>${p.minimum} / ${p.n}</strong> 项。`,
+    `Rollup #${p.id} · The minimum is <strong>${p.minimum} / ${p.n}</strong> with ${best}.`);
+  if(p.pair){
+    const keys=p.pair.map(r=>`<b>${escape(r.key.benchmark)}</b> (${r.key.id})`).join(t(" 和 "," and "));
+    summary+=t(`只看 ${keys} 就能看出，无论先查哪个 PR，都会漏掉其中至少一项。`,
+      ` Every first choice misses at least one of ${keys}.`);
+  }else{
+    summary+=t(" 有首选在该规则下没有漏项，仍可能有谁也没匹配的告警。",
+      " One PR has no misses by this rule. Some alerts may still lack any match.");
+  }
+  $("marginResult").innerHTML=summary;
+  options("firstPR",e.members.map((m,i)=>[String(m.id),`#${m.id}　·　${p.hits[i]} ${t("项遗漏","missed")}`]),
+    t("选择首个 PR","First PR"));
+  if(!keep)$("firstPR").value=String(e.members[p.best].id);
+  showContrast();
+}
+function showContrast(){
+  const view=$("measure").value;
+  const p=marginSeries(view)[cutoffs.indexOf(marginCut)].find(r=>r.id===e.id);
+  const j=e.members.findIndex(m=>m.id===+$("firstPR").value);
+  const row=(p.pair||p.examples).find(r=>r.rivals[j]>=0);
+  if(!row){
+    $("contrast").textContent=t("没有其他 PR 在它未匹配的配置上达到所选条件。",
+      "None of the other PRs qualifies on a configuration this one missed.");
+    return;
+  }
+  const {key,count,rivals}=row, i=rivals[j], other=e.members[i],first=e.members[j];
+  const dims=[key.benchmark,key.profile,key.scenario,t(key.frontend_threads+" 线程",key.frontend_threads+(+key.frontend_threads===1?" thread":" threads"))];
+  const name=t("配置 ","Key ")+key.id+(view==="architecture"?" / "+key.arm.id:"");
+  const caption=[name,...dims].map(escape).join(" · ");
+  const chosen=pr(first.id),rival=pr(other.id);
+  const note=t(`${chosen} 未匹配，${rival} 匹配。`,`${chosen} missed this key. ${rival} matched it.`);
+  const labels=[t("x86 指令","x86 instr."),view==="architecture"?t("Arm 指令","Arm instr."):t("x86 周期","x86 cycles")];
+  const table=grid([t("计数","Count"),"#"+first.id,"#"+other.id,t("差距","Gap")],
+    count[j].map((a,h)=>{
+      const b=count[i][h];
+      return `<tr><td>${labels[h]}</td><td>${a.toLocaleString("en-US")}</td><td>${b.toLocaleString("en-US")}</td><td><span class="em">${diff(a,b)}</span></td></tr>`;
+    }));
+  $("contrast").innerHTML=`<p class="small">${caption}</p><p>${note}</p><div class="table">${table}</div>`;
+}
+$("measure").onchange=()=>showMargin();
+$("marginChart").onclick=evt=>{
+  const choice=evt.target.closest("button");
+  if(!choice)return;
+  marginCut=choice.dataset.bp;
+  showMargin();
+  $("marginChart").querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
+$("firstPR").onchange=showContrast;
 function adaptDefinition(d){
   for (const opt of $("order").options) opt.disabled=d!=="exact" && priorOrders.includes(opt.value);
   if (d!=="exact" && priorOrders.includes($("order").value)) $("order").value="path";
@@ -472,6 +641,7 @@ function selectPanel(keep=false){
   $("end").textContent=members.length;
   if (!keep && !activeRule) activeRule="first";
   redraw();
+  showMargin(keep);
 }
 function priorKeys(q,cell) {
   const seen=[], flagged=[];
