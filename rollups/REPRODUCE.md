@@ -180,9 +180,12 @@ calculation on all panels, including allowance for a faulty summary.
 To ask how many details could still be required before learning their
 contents, use `python -I -S reserve.py triage-example.json` alongside
 `triage.py`. The [budget analysis](context/BUDGET.md) gives the smallest
-worst-case reserve for each question under valid upper bounds. The browser
-test checks the same reserve at 665 states across both windows, with no
-access to hidden identities of matches.
+worst-case reserve for each question under valid upper bounds, one excess
+match (`--trust one-count`) or one faulty row (`--trust one-row`). The browser
+test checks all three sets of required views at 665 states across both
+windows, with no access to hidden identities of matches. The
+[reopening table](results/reserve_risk.csv) compares the guarantees
+on exactly the same observations.
 
 The separate [robustness analysis](context/ERRORS.md) asks whether a
 second match could be certified when one count or one row may be wrong.

@@ -137,6 +137,8 @@
           <summary id="reserveLabel"></summary>
           <p class="note" data-en="Assume every count bounds the matching keys from above and every query returns a complete row. Reading the listed rows suffices for every possible reply. No strategy can guarantee the answer with a smaller budget. Actual replies may allow an earlier stop.">假设各类匹配数均不超过摘要上界，且每次查询都能得到完整明细。读完下列行一定能回答所选问题。无论采用何种顺序，更少的预算都无法事前保证有答案。实际读到内容后，可能提早停止。</p>
           <p id="reserveRows" class="note"></p>
+          <div class="note" data-en="How does the guarantee change if the summaries undercount? Keep exactly the same replies open. Each error allowance applies to the entire batch. These figures do not change the stopping rule above.">如果担心摘要少报，保持当前已读内容不变，比较还需预留的明细数。每种容错额度适用于整个批次。以下数字不改变上方按原始计数作出的决定。</div>
+          <p class="note"><b data-en="At most one excess match" >最多少报一项</b> · <strong id="singleNeed"></strong><br><b data-en="At most one arbitrary row">最多一行失效</b> · <strong id="staleNeed"></strong></p>
         </details>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <div class="actions">
@@ -234,6 +236,24 @@ function reserve(s,total) {
     const cap=row.counts||total, inside=sum(seen.map((n,j)=>Math.min(n,cap[j])));
     return s.goal==="sign"?inside===v:inside>m;
   }).map(row=>row.pr);
+}
+// Compare two shared error allowances using the same unaltered observations.
+// All rows opened in the unaltered traces respect their bounds.
+function relaxedReserve(s,total,stale){
+  if(!s.interval)return null;
+  const known=total.map((v,j)=>v-s.need[j]), v=sum(known), d=sum(total);
+  const rows=s.ordered, ids=rows.map(r=>r.pr);
+  const m=s.interval.best;
+  if(s.goal==="union"||v===m&&v>0) return v===d?[]:ids;
+  if(v===0) return d>1&&ids.length>=2&&rows.some(r=>r.score>0)?ids:[];
+  if(stale)return ids;
+  // Nonempty union, no winner and at most one excess match.
+  const deficit=r=>sum(known.map((n,j)=>Math.max(0,n-(r.counts||total)[j])));
+  if(s.goal==="exact")return v<d?ids:rows.filter(r=>v-deficit(r)>=m).map(r=>r.pr);
+  const canWin=rows.filter(r=>deficit(r)<=1);
+  if(!canWin.length)return [];
+  if(v<d&&canWin.some(r=>deficit(r)===0))return ids;
+  return rows.filter(r=>deficit(r)<=1||r.score>0).map(r=>r.pr);
 }
 function gainOrder(ordered,total,state,policy){
   const possible=r=>sum(total.map((v,i)=>Math.min(v,(r.counts||total)[i])));
@@ -411,6 +431,8 @@ function render(){
   const total=split(panel.keys),d=panel.keys.length;
   const required=reserve(s,total);
   el("reserveBox").hidden=required===null;
+  el("singleNeed").textContent=relaxedReserve(s,total,false)?.length??"";
+  el("staleNeed").textContent=relaxedReserve(s,total,true)?.length??"";
   el("reserveLabel").textContent=required?t("最坏情况下还需预留 "+required.length+" 条明细",
     "Worst-case remaining budget · "+required.length+(required.length===1?" view":" views")):"";
   el("reserveRows").textContent=required?.length?required.map(n=>"#"+n).join(" · "):"";

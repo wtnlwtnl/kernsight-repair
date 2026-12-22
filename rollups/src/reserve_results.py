@@ -55,6 +55,15 @@ def analyze_panel(window, event, headers, previous):
             check((i is None) == (not forced), "disagreement about terminal answer")
             if available is not None:
                 check(forced <= available, "previously irrelevant query required")
+            extra = {}
+            last = forced
+            for fault in ("one_count", "one_row"):
+                robust = budget(document, fault.replace("_", "-"))["budgets"][question]
+                extra[fault] = robust["guaranteed_views"]
+                extra[fault + "_rows"] = " ".join(robust["rows"])
+                wider = set(robust["rows"])
+                check(last <= wider, "shared error should only introduce new requirements")
+                last = wider
             useful = i is not None and members[i] in forced
             prefix.append(
                 dict(
@@ -63,6 +72,7 @@ def analyze_panel(window, event, headers, previous):
                     unread=answer["unread"],
                     reserve=decision["guaranteed_views"],
                     rows=" ".join(decision["rows"]),
+                    **extra,
                     next_pr=None if i is None else members[i],
                     next_in_reserve=None if i is None else int(useful),
                 )
@@ -122,6 +132,37 @@ def report(panels):
             )
 
 
+def reassess(steps):
+    """Re-price the same observations. No new reveals or simulated faults."""
+    for window in ("main", "later"):
+        for goal in TRACE:
+            series = {}
+            for item in steps:
+                if (item["window"], item["question"]) == (window, goal):
+                    series.setdefault(item["event"], []).append(item)
+            for stage, index in (("before", 0), ("first", 1), ("stop", -1)):
+                points = [path[min(index, len(path) - 1)] for path in series.values()]
+                opened = sum(p["opened"] for p in points)
+                original = sum(p["reserve"] for p in points)
+                for allowance in ("one_count", "one_row"):
+                    costs = [p[allowance] for p in points]
+                    more = sum(costs) - original
+                    yield dict(
+                        window=window,
+                        question=goal,
+                        stage=stage,
+                        allowance=allowance,
+                        events=len(points),
+                        spent=opened,
+                        valid=original,
+                        remaining=sum(costs),
+                        total=opened + sum(costs),
+                        extra=more,
+                        increased=sum(c > p["reserve"] for c, p in zip(costs, points, strict=True)),
+                        resolved=sum(v == 0 for v in costs),
+                    )
+
+
 def analyze():
     old = {(t["window"], int(t["event"])): t for t in rows(ROOT / "results/gain_panels.csv")}
     panels, steps = [], []
@@ -137,7 +178,12 @@ def analyze():
                 panels.append(panel)
                 steps.extend(trace)
     check(not old, "missing complete panel")
-    return dict(reserve_panels=panels, reserve_steps=steps, reserve_summary=list(report(panels)))
+    return dict(
+        reserve_panels=panels,
+        reserve_steps=steps,
+        reserve_summary=list(report(panels)),
+        reserve_risk=list(reassess(steps)),
+    )
 
 
 if __name__ == "__main__":

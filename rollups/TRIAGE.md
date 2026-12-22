@@ -188,8 +188,21 @@ budget from that state. The listed `rows` suffice and can all be
 necessary. These sets may overlap. Do not add the three costs together.
 Recompute after each inspection. Replies may let you stop sooner.
 
-The budget requires complete replies and correct upper bounds. It
-rejects a visible contradiction but cannot diagnose an unseen one.
-It does not apply to the one-count and one-row error models. The
+Each view must return a complete row. By default the upper bounds
+must be valid. To allow one error across the entire batch, try
+
+```sh
+python -I -S reserve.py triage-example.json --trust one-count
+python -I -S reserve.py triage-example.json --trust one-row
+```
+
+The three budgets for this example become 0, 22, 22 with one
+excess match and 22, 22, 22 with one arbitrary faulty row.
+The example has a lower bound of 31 extra matches with valid caps.
+One hidden match cannot erase the gain. Any single arbitrary row
+could cover everything seen so far. If an opened row used up the
+allowance, the other rows must satisfy their reported caps. The
+tool rejects any input that exceeds the allowance. An unseen error
+cannot be diagnosed by checking the opened rows alone. The
 [derivation and tests](context/BUDGET.md) distinguish a guarantee
 from a minimal explanation of a known outcome.

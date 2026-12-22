@@ -169,3 +169,116 @@ stop if it trusted all counts. Keep this path fixed for comparison.
 If the earlier rule would stop immediately, both points refer to the
 initial state. These are counterfactual costs of guaranteeing an
 answer. We are not estimating the frequency of bad summaries.
+### When the reports might be wrong
+
+Use the remaining allowance after the opened rows. If those rows
+already violate the assumption there is no legal completion and
+`reserve.py` rejects the input. If they used the allowance without
+exceeding it, the earlier proof applies to all unread rows. Otherwise
+let N be the set of unread rows, d the size of the target, and cᵢ
+the maximum number of keys in V that row i can match **without**
+using the allowance. Sum the minima of its caps and the corresponding
+group sizes in V. E still denotes the rows that can extend V without
+using the allowance. Write C₁ for the rows with cᵢ ≥ v − 1.
+
+The table gives all required rows. Reserve their cardinality, or
+their summed prices for fixed positive view costs. An empty N always
+gives zero.
+
+| Question and current state | At most one excess match | At most one faulty row |
+|---|---|---|
+| Union, v < d | N | N |
+| Union, v = d | none | none |
+| Sign or amount, v = 0 | N if a gain is possible, else none | same |
+| Sign or amount, 0 < v = m | N if v < d, else none | same |
+| Amount, m < v < d | N | N |
+| Amount, m < v = d | rows with cᵢ ≥ m | N |
+| Sign, m < v = d | C₁ | N |
+| Sign, m < v < d, no row in C₁ | none | N |
+| Sign, m < v < d, some cᵢ = v | N | N |
+| Sign, m < v < d, maximum cᵢ = v − 1 | C₁ ∪ E | N |
+
+**Why these rows suffice and can all be necessary.** The error
+allowance is shared. Giving each unread row an extra key independently
+would allow several impossible completions.
+
+1. For the union with a key missing, empty answers force all N.
+   Any single outstanding row could add that key, even with zero
+   reported counts. The same pair of alternatives changes the
+   amount when v is positive, and also the sign when v equals m.
+   With one arbitrary faulty row and m < v, any one row could cover
+   V. Empty answers again force all N for either question.
+2. With V empty a gain is possible exactly when d ≥ 2, at least
+   two rows remain and one row can take a singleton without error.
+   Two different singletons witness sufficiency. To force all N,
+   answer empty until a further empty answer would settle the sign.
+   If the query is on a row with positive capacity, return an
+   allowed singleton. Every remaining row could add a different
+   singleton with the allowance. Otherwise only one further row
+   can remain, and it has positive capacity. Spend the allowance
+   on the current query to return a singleton distinct from one
+   that last row could supply. Either way all remaining rows must
+   be opened. The amount implies the sign.
+3. For a full union and one excess match the only possible change
+   is to raise m. Raising it at all needs cᵢ ≥ m. Restoring a tie
+   needs cᵢ ≥ v − 1. Empty answers force all such rows. No other
+   row can matter.
+4. The remaining question is the sign when 0 < m < v < d with
+   one excess match. A row unable to cover V even with that excess
+   cannot cover any later superset. If C₁ is empty, the gain is
+   certain. If a row can cover V without the excess, answer empty
+   until the last such row, return V on that row and use step 1.
+   This forces all N.
+5. In the last row of the table a tie would consume the allowance.
+   An omitted row cannot establish the tie. To break it by adding a
+   key that row would itself need the same allowance. Thus rows
+   outside C₁ ∪ E cannot change the answer. Return empty replies
+   until the last query in C₁, and then V using the excess.
+   Empty answers force all remaining rows of E by the original
+   proof for correct bounds. The strategy has now had to open
+   every row in C₁ ∪ E.
+
+For example, suppose three primary keys have already been matched,
+no single opened row has more than two, and one secondary key is
+still unmatched. The remaining caps are (2,0), (0,1) and (0,0).
+With one excess match, the binary budget is two. A tie requires
+the first row to spend the allowance. The second can then break
+the tie. The third can do neither on any possible path to a tie.
+The exact amount can require all three. Increasing the first cap
+to (3,0) makes all three necessary even for the binary decision.
+
+### Reopening the same investigations
+
+The [replay](../results/reserve_risk.csv) holds the observations
+fixed. The next table shows **remaining** budgets at three points.
+Each entry gives valid counts / one excess / one arbitrary row.
+The first-step column already conditions on reading 44, 44 or 69
+details, respectively, in the main window and 2, 2 or 6 in the
+later week. When no first step was taken, the original information
+is retained.
+
+| Window and goal | Before | After first step | At original stop | Panels reopened at stop, one excess / one row |
+|---|---:|---:|---:|---:|
+| Main, sign | 201 / 728 / 728 | 112 / 605 / 605 | 0 / 223 / 564 | 23 / 53 of 73 |
+| Main, amount | 201 / 728 / 728 | 113 / 605 / 605 | 0 / 424 / 499 | 45 / 51 of 73 |
+| Main, union | 234 / 831 / 831 | 118 / 582 / 582 | 0 / 381 / 381 | 37 / 37 of 73 |
+| Later, sign | 8 / 47 / 47 | 1 / 37 / 37 | 0 / 25 / 36 | 3 / 4 of 6 |
+| Later, amount | 8 / 47 / 47 | 1 / 37 / 37 | 0 / 36 / 36 | 4 / 4 of 6 |
+| Later, union | 12 / 50 / 50 | 1 / 34 / 34 | 0 / 33 / 33 | 4 / 4 of 6 |
+
+Both error allowances initially require the same reserve. One
+possible excess already lets **any** unread row break a nonempty
+tie with a new singleton. After more replies, covering a larger
+union may take many excess matches. Of the original 73 binary
+answers, 50 remain determined with one excess and 20 with one
+stale row. At that point 85 views have already been spent. The
+223 and 564 are additional worst-case reserves. They need not
+equal the views actually spent by a policy that anticipated
+faults [from the start](ERRORS.md).
+
+The two extra decision-tree checks cover 104,259 states with one
+excess and 132,306 with one faulty row, including paths that use
+the allowance. They compare unit and nonuniform costs without
+any analytical stopping rule. The [browser](../attention.html)
+independently computes the row sets for both error models at all
+665 unaltered prefixes. No fault rate is inferred.

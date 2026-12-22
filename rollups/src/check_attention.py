@@ -61,7 +61,9 @@ JS = """
         const part=simulate({...p,answers},"none",false,i,goal,policy);
         const keep=reserve(part,split(p.keys));
         if(permitted.size)throw Error("reserve prefix incomplete");
-        reserves.push([p.pr,name,i,keep.length,keep.sort((x,y)=>x-y).join(" ")]);
+        for(const [kind,planned] of [["reserve",keep],["one_count",relaxedReserve(part,split(p.keys),false)],["one_row",relaxedReserve(part,split(p.keys),true)]]){
+          reserves.push([p.pr,name,i,kind,planned.length,planned.sort((x,y)=>x-y).join(" ")]);
+        }
       }
     }
     for(const r of p.rows){
@@ -88,13 +90,19 @@ def verify(page):
             int(d["event"]),
             d["question"],
             int(d["opened"]),
-            int(d["reserve"]),
-            " ".join(sorted(d["rows"].split(), key=int)),
+            kind,
+            int(d[kind]),
+            " ".join(sorted(d[lists].split(), key=int)),
         )
         for d in rows(ROOT / "results/reserve_steps.csv")
+        for kind, lists in (
+            ("reserve", "rows"),
+            ("one_count", "one_count_rows"),
+            ("one_row", "one_row_rows"),
+        )
     }
     check(
-        len(planned) == len(observations["reserves"]) == 665
+        len(planned) == len(observations["reserves"]) == 3 * 665
         and set(map(tuple, observations["reserves"])) == planned,
         "wrong remaining views",
     )
@@ -212,6 +220,12 @@ def test(browser, screen, storage):
         "hindsight witnesses",
     )
     check("0" in page.inner_text("#reserveLabel"), "gain settled")
+    page.click("#reserveLabel")
+    check(
+        page.inner_text("#singleNeed") == "0" and page.inner_text("#staleNeed") == "22",
+        "conditional reserve",
+    )
+    page.click("#reserveLabel")
     capture("gain")
     page.select_option("#policy", "path")
     page.click("#finish")
