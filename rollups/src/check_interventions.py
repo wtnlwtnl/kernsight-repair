@@ -114,6 +114,58 @@ def check_csv(path, m):
         verify((x * 10000 <= y * 10020) == bool(int(r["within_limit"])), "exported decisions")
 
 
+def follow_costs(page, root, width):
+    verify(page.locator("#field").is_visible(), "measured workloads")
+    verify(page.locator("#workKey option").count() == 31, "workload menu")
+    labels = {"A": "drop-a", "B": "drop-b", "C": "drop-c", "D": "drop-d", "R-010": "chosen"}
+    n = page.locator("#workTable [data-edit]").count()
+    verify(n in (4, 9), "number of decisions")
+    page.select_option("#workKey", "10")
+    page.select_option("#fieldLevel", "50")
+    page.click("#workRaw")
+    verify("A (#165458)" in page.inner_text("#fieldHits"), "raw evidence")
+    verify(page.inner_text("#workCounts").count("\n") == n, "process counts")
+    verify(page.evaluate("document.body.scrollWidth<=innerWidth"), "task overflows viewport")
+    page.click("#workRaw")
+    page.select_option("#fieldLevel", "20")
+    if width != 1360:
+        return
+    outcomes = page.evaluate("""()=>{
+      const a=[];
+      for(const input of originalTasks){
+        for(const edit of Object.keys(input.counts)){
+          if(edit==='parent')continue;
+          for(const bp of [10,20,50,100]){
+            const v=reading(input,edit,bp);
+            a.push([input.key,edit,bp,+v.fits,+v.always,+v.saves,+v.robust]);
+          }
+        }
+      }
+      return a;
+    }""")
+    require = 31 * 4 * n
+    computed = {
+        (k, d, b): (med, allruns, drops, always) for k, d, b, med, allruns, drops, always in outcomes
+    }
+    verify(len(outcomes) == len(computed) == require, "all measured outcomes")
+    seen = set()
+    folders = ["transfer", "removals"] if n == 9 else ["transfer"]
+    for name in folders:
+        path = root / "repair" / name / "results/effects.csv"
+        with path.open(encoding="utf-8") as file:
+            for row in csv.DictReader(file):
+                version = row["label"] if name == "transfer" else labels[row["edit"]]
+                key = int(row["cell"]), version, int(row["cap_bp"])
+                j = int(row["mode"] == "range")
+                verify(computed[key][j] == int(row["passes"]), "relative to parent")
+                if name == "removals" or version == "replacement":
+                    flag = "drop" if name == "removals" else "step_drop"
+                    verify(computed[key][j + 2] == int(row[flag]), "relative to whole")
+                seen.add((*key, j))
+    verify(len(seen) == require * 2, "task decisions")
+    print(len(seen), "task and cap decisions match released tables")
+
+
 def visual(page, screens, width):
     verify(page.evaluate("document.body.scrollWidth<=innerWidth"), "viewport overflow")
     if screens:
@@ -140,6 +192,7 @@ def visual(page, screens, width):
         if e == 165760:
             continue
         page.click(f'[data-event="{e}"]')
+        verify(page.locator("#field").is_hidden(), "unrelated case")
         page.select_option("#source", "rebuild")
         page.click('[data-cap="null"]')
         page.select_option("#how", "0")
@@ -171,6 +224,7 @@ def exercise(browser, args, folder, width):
         path = folder / "comparison.csv"
         download.value.save_as(path)
         check_csv(path, next(m for m in menus(args.root, 165760) if m["mode"] == "link"))
+    follow_costs(page, args.root, width)
     visual(page, args.screens, width)
     verify(not errors, str(errors))
     context.close()

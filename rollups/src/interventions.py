@@ -7,6 +7,31 @@ from pathlib import Path
 from decision_audit import ROOT, SETS, menus, validate
 
 
+def panel(root=ROOT, *, omit_deletions=False):
+    """Read the independent workload audit inputs for the decision page."""
+    import workload_audit as study
+
+    chosen = study.select(root)
+    versions = {k: "transfer" for k in study.CHAIN}
+    if not omit_deletions:
+        versions.update({k: "removals" for k in study.DROP.values()})
+    return [
+        dict(
+            key=k,
+            title=desc["benchmark"],
+            profile=desc["profile"],
+            scenario=desc["scenario"],
+            category=desc["category"],
+            hits=sorted(matches),
+            counts={
+                tag: study.read_values(root / "repair" / name, tag, k)
+                for tag, name in versions.items()
+            },
+        )
+        for k, (desc, matches) in sorted(chosen.items())
+    ]
+
+
 def render(root=ROOT, events=tuple(SETS), audit=True):
     data = []
     for event in events:
@@ -19,7 +44,11 @@ def render(root=ROOT, events=tuple(SETS), audit=True):
     template = Path(__file__).with_suffix(".html.in").read_text(encoding="utf-8")
     if template.count("__MENUS__") != 1:
         raise ValueError("Missing substitution point")
-    return template.replace("__MENUS__", bare)
+    tasks = panel(root) if 165760 in events else []
+    if template.count("__ORIGINAL_TASKS__") != 1:
+        raise ValueError("Missing workload slot")
+    raw = json.dumps(tasks, separators=(",", ":"), ensure_ascii=False).replace("<", r"\u003c")
+    return template.replace("__MENUS__", bare).replace("__ORIGINAL_TASKS__", raw)
 
 
 if __name__ == "__main__":

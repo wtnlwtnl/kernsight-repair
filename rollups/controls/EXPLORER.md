@@ -41,6 +41,19 @@ and full observations open only if selected.
   counts refer to compiling or documenting the inputs, not executing the
   programs.
 
+## The separate table of original service keys
+
+Below the five inputs for #165760 is a comparison on the 31 remeasured
+service configurations. Choose a configuration and set the tolerance to
+0.1%, 0.2%, 0.5% or 1%. Removing the member indicated by the archive
+may save enough instructions relative to W and still miss a bound set
+relative to the parent. In particular, compare keys 300 and 302 for
+the same program. Median and range answers use exact integer products.
+
+These tasks have their own controls. They neither constrain the optimum
+above nor enter its CSV export. See the [removal tables](../repair/removals/results/)
+for the underlying results.
+
 ## Checks and export
 
 `python -S src/interventions.py` generates the page after verifying the

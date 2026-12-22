@@ -99,6 +99,31 @@ td,th{padding-inline:4px}.row .tag{font-size:11px;padding:1px 4px}.sub,#graph,.e
 #caprow{gap:7px}#caprow button{padding:6px 9px}#caprow strong{width:100%}
 }
 @media print{body{background:white}.duo{display:block}#detail{position:static;break-inside:avoid}#lang,#export,input[type=range]{display:none}.scroll{max-height:none!important}.shelf>div{color:var(--ink);background:white}.shelf small{color:var(--ink)}}
+#field{margin-top:17px}
+#field[hidden]{display:none}
+#fieldGroup{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0;background:#f1f6f8;padding:12px;border-radius:8px}
+#fieldGroup label{flex:2;min-width:0;max-width:100%}
+#fieldGroup p{flex:1;font-size:14px;min-width:220px;margin:0;overflow-wrap:anywhere}
+#fieldHits b{color:var(--teal)}
+#fieldNote,#workNote,#workRaw{margin-top:8px}
+#fieldLevel,#workKey{font-size:14px;max-width:100%}
+#workCounts code{display:block;padding:6px 0;font-size:12px;white-space:pre}
+#workCounts{overflow:auto}
+#workTable .split td{border-top:2px solid var(--line)}
+#workTable .support td:first-child{box-shadow:inset 3px 0 var(--teal);font-weight:600}
+#workTable .support{background:#f1faf7}
+@media(max-width:650px){
+  #fieldGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  #fieldGroup p{min-width:0}
+  #workTable thead{display:none}
+  #workTable tbody{display:block}
+  #workTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  #workTable td{display:block;font-size:13px;border:0;padding:4px 5px;text-align:left}
+  #workTable .split td{border:0}
+  #workTable td:first-child{grid-column:1/-1;font-weight:600;background:#f3f6f8;padding-left:7px}
+  #workTable td:not(:first-child)::before{content:attr(data-label);font-size:12px;display:block;color:var(--muted)}
+}
+
 </style>
 </head>
 <body>
@@ -142,6 +167,21 @@ td,th{padding-inline:4px}.row .tag{font-size:11px;padding:1px 4px}.sub,#graph,.e
 <div class="sub"><details id="raw"><summary id="raw-title"></summary><div id="raw-list"></div></details></div>
 </section>
 </div>
+<section id="field" class="card panel" hidden>
+  <div class="between">
+    <h2 id="fieldTitle"></h2>
+    <div class="flex"><label for="fieldLevel" id="fieldLabel"></label><select id="fieldLevel"></select></div>
+  </div>
+  <p class="note" id="fieldNote"></p>
+  <div id="fieldGroup">
+    <label class="field"><span id="workLabel"></span><select id="workKey"></select></label>
+    <p id="fieldHits"></p>
+  </div>
+  <div class="scroll"><table id="workTable"></table></div>
+  <p class="note" id="workNote"></p>
+  <details><summary id="workRaw"></summary><div id="workCounts"></div></details>
+</section>
+
 <details class="card notes" id="notes"><summary id="read-title"></summary><div id="read-list"></div></details>
 <p class="fine" id="fine"></p><noscript>请在本地浏览器开启 JavaScript。 Enable JavaScript in your local browser.</noscript>
 </main>
@@ -308,6 +348,7 @@ function setup(){
   html('read-list',text.map(p=>'<p>'+esc(p)+'</p>').join('')+
     `<a href="https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups/${large?'factorial':docs?'powerset':'controls/'+m.event}" target="_blank" rel="noopener noreferrer">${t('实验记录与代码','Raw observations and code')} ↗</a>`);
   update();
+  fieldSetup();
 }
 const signed = n => (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(3)+'%';
 const peak = (r,i)=>Math.max(...r.evidence.map(e=>e.pairs[i].pct));
@@ -431,6 +472,71 @@ function step(d){const q=view.rows,i=q.findIndex(r=>r.id===state.selected);show(
 el('prev').onclick=()=>step(-1);
 el('next').onclick=()=>step(1);
 el('best').onclick=()=>show(view.stats[state.how].ties[0]||view.floor[state.how].ids[0]);
+
+// The service tasks were measured separately from the five probes.
+// A key carries three ordered raw counts for each available version.
+const originalTasks=__ORIGINAL_TASKS__;
+const removedLetter={'drop-a':'A','drop-b':'B','drop-c':'C','drop-d':'D'};
+function reading(d,label,bp){
+  const {parent:p,whole:w}=d.counts, a=d.counts[label];
+  const fits=(x,y)=>10000n*BigInt(x)<=BigInt(10000+bp)*BigInt(y);
+  const drop=(x,y)=>10000n*BigInt(x)<=BigInt(10000-bp)*BigInt(y);
+  return {
+    fits:fits(a[1],p[1]),always:fits(a[2],p[0]),
+    saves:drop(a[1],w[1]),robust:drop(a[2],w[0]),
+    overW:signed(100*(a[1]-w[1])/w[1]),overP:signed(100*(a[1]-p[1])/p[1])
+  };
+}
+function fieldSetup(){
+  el('field').hidden=state.event!==165760 || !originalTasks.length;
+  if(el('field').hidden)return;
+  put('fieldTitle',t('改动代码后，原来的告警怎样了？','What happened on the original workloads?'));
+  put('fieldLabel',t('本表容差','Table tolerance'));
+  put('fieldNote',t(
+    '另一次实验重测了 158 个服务告警中的 31 个。偏向编译成本低的配置。这里的设置只作用于本表，不参与上面五项输入的最优组合计算。',
+    'A separate experiment revisits 31 of 158 service alerts, favoring smaller workloads. Its controls apply here only. These measurements do not enter the optimization above.'));
+  fill('fieldLevel',[10,20,50,100].map(x=>[x,x/100+'%']),el('fieldLevel').value||20);
+  put('workLabel',t('服务告警编号及配置','Service key and configuration'));
+  const group=q=>!q.hits.length?3:!q.hits.includes("A")?0:q.hits.length>1?1:2;
+  const sorted=originalTasks.slice().sort((x,y)=>group(x)-group(y)||x.key-y.key);
+  fill('workKey',sorted.map(r=>[r.key,`${r.key}  ·  ${r.title} / ${r.profile} / ${r.scenario}  [${r.hits.join('+')||'–'}]`]),el('workKey').value||sorted[0].key);
+  showWork();
+}
+function showWork(){
+  const item=originalTasks.find(x=>x.key===+el('workKey').value);
+  const bp=+el('fieldLevel').value, cut=(bp/100)+'%';
+  const edits={
+    whole:t('整批 W','Whole W'),replacement:t('改用 R-111','Use R-111'),
+    both:t('Both · 再加 Peek','Both · add Peek'),joint:t('Joint · 再加 Split','Joint · add Split'),
+    chosen:t('R-010 · 换 A，撤 B 和 D','R-010 · replace A, omit B and D')
+  };
+  for(const [key,id] of Object.entries(removedLetter))edits[key]=t('只撤 '+id,'Remove '+id);
+  const names={A:165458,B:164217,C:165569,D:165047};
+  const hits=item.hits.map(a=>`${a} (#${names[a]})`).join(' + ')||none();
+  const desc=`${item.key} · ${item.title} · ${item.profile} · ${item.scenario} · ${item.category}`;
+  html('fieldHits',esc(desc)+'<br>'+t('服务中曾匹配','Service matches')+'　<b>'+esc(hits)+'</b>');
+  const labels=[t('本地编译器','Local compiler'),t('相对 W','vs W'),t('相对 P','vs P'),t('本项对 P','Cap vs P'),t('31 项通过数','Passes of 31')];
+  const cols=arr=>arr.map((v,i)=>`<td data-label="${esc(labels[i])}">${v}</td>`).join('');
+  const result=Object.entries(edits).filter(([key])=>item.counts[key]).map(([key,title])=>{
+    const r=reading(item,key,bp);
+    const supported=item.hits.includes(removedLetter[key]);
+    const n=originalTasks.filter(q=>reading(q,key,bp).fits).length;
+    const kind=r.always?'ok':r.fits?'neutral':'no';
+    const text=r.always?t('范围通过','Range pass'):r.fits?t('中位数通过','Median only'):t('中位数超限','Over cap');
+    const vsW=key==='whole'?'—':`<span class="${r.saves?'yes':''}">${r.overW}${r.saves?' ✓':''}</span>`;
+    return `<tr data-edit="${key}" class="${supported?'support ':''}${['drop-a','chosen'].includes(key)?'split':''}">${cols([title+(supported?t(' · 匹配',' · matched'):''),vsW,r.overP,`<span class="tag ${kind}">${text}</span>`,n+' / 31'])}</tr>`;
+  });
+  html('workTable',`<thead><tr>${labels.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${result.join('')}</tbody>`);
+  put('workNote',t(
+    `百分比按指令数中位数计算。✓ 表示比整批 W 至少少 ${cut}。通过要求比父版本 P 多不超过 ${cut}，范围通过要求全部读数组合都符合。末列按中位数统计。匹配标记来自服务。撤回可能破坏必要行为。`,
+    `Percentages use median instructions. ✓ marks a saving of at least ${cut} from W. Passing allows at most ${cut} above P. A range pass holds across every pair of runs. The last column counts median passes. Match labels come from the service. A removal can lose required behavior.`));
+  put('workRaw',t('查看每个编译器的三次计数（从小到大）','Inspect all three readings per compiler in ascending order'));
+  html('workCounts',`<code>${Object.entries(item.counts).map(([tag,v])=>tag.padEnd(13)+v.map(n=>nfmt(n).padStart(16)).join('')).join('\n')}</code>`);
+}
+el('fieldLevel').onchange=showWork;
+el('workKey').onchange=showWork;
+
+
 setup();
 </script>
 </body>
