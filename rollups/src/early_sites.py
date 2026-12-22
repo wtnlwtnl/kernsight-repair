@@ -285,6 +285,43 @@ def coverage(data):
         )
 
 
+def workload_groups(data):
+    """Use a fixed service denominator for each type of match, including unmeasured keys."""
+    groups = ("leader", "overlap", "additional", "unmatched")
+    labels = ("whole", "joint", "fuse", "inline")
+    menu = list(coverage(data))
+    for row in menu:
+        hits = set(row["matches"].split())
+        leader = "165458" in hits
+        other = bool(hits - {"165458"})
+        expected = (
+            ("overlap" if other else "leader") if leader else ("additional" if other else "unmatched")
+        )
+        check(row["group"] == expected, "group inconsistent with matches")
+    for mode in MODES:
+        # A pass across runs requires the highest candidate count and
+        # the lowest parent count to meet the bound, including equality.
+        lo, hi = (1, 1) if mode == "median" else (0, 2)
+        for group in (*groups, "all"):
+            matches = [r for r in menu if group == "all" or group == r["group"]]
+            selected = [data[r["cell"]] for r in matches if r["local"]]
+            check(
+                all(set(labels) <= cell.keys() for cell in selected), "missing version on tested key"
+            )
+            yield dict(
+                group=group,
+                mode=mode,
+                flagged=len(matches),
+                tested=len(selected),
+                **{
+                    label: sum(
+                        1 - exceeds(cell[label][hi], cell["parent"][lo], 20) for cell in selected
+                    )
+                    for label in labels
+                },
+            )
+
+
 def aggregate(batch):
     for cap in GRID.values():
         for mode in MODES:
@@ -331,6 +368,7 @@ def report(folder):
         diagnostics=diag,
         counts=counts,
         service=list(coverage(old)),
+        groups=list(workload_groups(old)),
         effects=effects_table,
         summary=list(aggregate(effects_table)),
         ui=pairs,

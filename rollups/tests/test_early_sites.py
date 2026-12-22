@@ -2,7 +2,7 @@ import unittest
 from collections import Counter
 
 from decisions import Cost
-from early_sites import archived, coverage, effects, lineage
+from early_sites import archived, coverage, effects, lineage, workload_groups
 from fusion_ui import pair
 from transfer_inputs import extension, schedule, selected
 
@@ -54,6 +54,29 @@ class Revisit(unittest.TestCase):
         self.assertTrue(all(r["drop_b_pass"] == 1 and r["drop_a_pass"] == 0 for r in bad))
         self.assertEqual(sum(r["fuse_pass"] for r in bad), 3)
         self.assertTrue(all(r["inline_pass"] == "" for r in menu))
+
+    def test_denominators_and_crossing_in_final_column(self):
+        data, *_ = archived()
+        with self.assertRaisesRegex(ValueError, "missing version"):
+            list(workload_groups(data))
+        for cell in data.values():
+            cell["inline"] = cell["parent"]
+        # Keep the median on target but put an observed run above budget.
+        cell = data[283]
+        p = cell["parent"].low
+        cell["inline"] = Cost(p, p, 2 * p)
+        results = {(r["group"], r["mode"]): r for r in workload_groups(data)}
+        self.assertEqual(len(results), 10)
+        for mode in ("range", "median"):
+            total = results["all", mode]
+            subs = [v for (g, m), v in results.items() if m == mode and g != "all"]
+            for k in ("flagged", "tested", "whole", "joint", "fuse", "inline"):
+                self.assertEqual(total[k], sum(v[k] for v in subs))
+            self.assertEqual((total["flagged"], total["tested"]), (158, 58))
+        self.assertEqual(results["all", "median"]["whole"], 5)
+        self.assertEqual(results["all", "median"]["fuse"], 50)
+        self.assertEqual(results["additional", "median"]["inline"], 8)
+        self.assertEqual(results["additional", "range"]["inline"], 7)
 
     def test_compare_same_failure_output_and_new_failure(self):
         before = {"a": "failed", "b": "ok"}, {"a": "x"}
