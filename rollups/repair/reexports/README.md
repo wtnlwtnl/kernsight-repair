@@ -194,3 +194,25 @@ total. `trace_areas.csv` compares broad groups. `trace_ranks.csv` gives
 the ten largest increases and ten largest decreases when available. A
 zero in a difference can represent the absence of a label in both runs.
 Each reported range holds the group membership or individual label fixed.
+
+### Resolving costs with no function label
+
+We examined the first two Together contrasts while these profiles
+were completing. Both showed 9,098 fewer instructions charged to
+resolver labels. The opposite movements in the totals were instead
+present in the unresolved counts, including an increase of 80,486 on
+184. Cachegrind's label `???` does not specify a file. Before
+collecting further profiles we chose a second instrument. Callgrind
+records the loaded object separately from the function name.
+
+Use W, the deletion and Together on **all three** failed inputs, three
+times each. Keep the same compiler bytes and commands, with a separate
+warm-up for every incremental run. Count self instructions once by
+loaded object. Drop the inclusive costs attached to calls. In addition,
+report the subset with missing or address-only names for each object.
+No search for a subset of hot functions. Which object contributes most
+to the contrast between the two Hello states? Compute the change on
+184 minus the change on 185 with W as reference for each. Use the
+entire process with the median total each time and also report ranges
+over all assignments of runs. An object can identify where to look,
+without identifying the source operation, a code defect or its cause.
