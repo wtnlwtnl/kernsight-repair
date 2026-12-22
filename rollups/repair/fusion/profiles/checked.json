@@ -1,0 +1,512 @@
+{
+  "binaries": {
+    "driver": "e46e1dc536333c6384a0ee8215f9ca72a792aec68fe4e29a7169c1146df745c2",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "75124e94ea1d6562d41ae19adb71d3bd9b43ee8d2f4080a1d29273b843decec0",
+    "sysroot": "267d8b8417a3a32bfa401b50f4f2b353bc48c2b15638951a2e3413e486b795d5"
+  },
+  "build": {
+    "base": "7d2a75f59b089aa4a1a5908e57c776db91e2c0bdba3b931ae4dbe4067fdc67e3",
+    "before": "joint",
+    "cores": [
+      1,
+      2
+    ],
+    "ended": "2026-12-22T06:38:05+00:00",
+    "files": {
+      "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+        "check": "f3bf644e4c1a5f2cf733588dab736a2dc9caecde00902b0ee1394d2868d748cc",
+        "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+        "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+      },
+      "compiler/rustc_codegen_ssa/src/base.rs": {
+        "check": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+        "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+        "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+      }
+    },
+    "jobs": 2,
+    "previous_tree": "77ce96932be65d1d92ff603f63359d0700dd38fb2ed412c86955e243a389dfdd",
+    "started": "2026-12-22T06:28:22+00:00",
+    "tree": "6a056eb8f6c739d12afdbf3bf471e05b95a7e5107794b51223e247ed18e2f71d"
+  },
+  "cases": [
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=link",
+        "-Ccodegen-units=1",
+        "-Cdebuginfo=2",
+        "helloworld.rs"
+      ],
+      "name": "debug_link",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 2346,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 18,
+          "lto": "No",
+          "shared": 1
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=obj",
+        "-Ccodegen-units=1",
+        "-Cdebuginfo=2",
+        "helloworld.rs"
+      ],
+      "name": "debug_obj",
+      "records": [
+        {
+          "after": 0,
+          "before_export": 0,
+          "before_link": 0,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 0,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=link",
+        "-Ccodegen-units=1",
+        "-Copt-level=3",
+        "helloworld.rs"
+      ],
+      "name": "opt_link",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 2346,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 18,
+          "lto": "No",
+          "shared": 1
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--error-format=json",
+        "-Znext-solver=coherence",
+        "--edition=2015",
+        "--emit=obj",
+        "-Ccodegen-units=1",
+        "-Copt-level=3",
+        "helloworld.rs"
+      ],
+      "name": "opt_obj",
+      "records": [
+        {
+          "after": 0,
+          "before_export": 0,
+          "before_link": 0,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 0,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=off",
+        "main.rs"
+      ],
+      "name": "bin_off",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 2346,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 18,
+          "lto": "No",
+          "shared": 1
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Copt-level=2",
+        "-Ccodegen-units=8",
+        "main.rs"
+      ],
+      "name": "bin_local",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 2346,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 18,
+          "lto": "ThinLocal",
+          "shared": 1
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=thin",
+        "main.rs"
+      ],
+      "name": "bin_thin",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 0,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 0,
+          "lto": "Thin",
+          "shared": 0
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=bin",
+        "-Clto=fat",
+        "main.rs"
+      ],
+      "name": "bin_fat",
+      "records": [
+        {
+          "after": 2346,
+          "before_export": 2346,
+          "before_link": 0,
+          "crate": "Executable",
+          "different_names": 0,
+          "exports": 1,
+          "links": 0,
+          "lto": "Fat",
+          "shared": 0
+        }
+      ],
+      "sha256": "421837203d60a10e09e798dfd68160b470c48b0d99d8c8ef8e352328d4baacdf",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=rlib",
+        "library.rs"
+      ],
+      "name": "rlib",
+      "records": [
+        {
+          "after": 0,
+          "before_export": 0,
+          "before_link": 0,
+          "crate": "Rlib",
+          "different_names": 0,
+          "exports": 0,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=staticlib",
+        "library.rs"
+      ],
+      "name": "staticlib",
+      "records": [
+        {
+          "after": 2347,
+          "before_export": 2347,
+          "before_link": 0,
+          "crate": "StaticLib",
+          "different_names": 0,
+          "exports": 2,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=dylib",
+        "library.rs"
+      ],
+      "name": "dylib",
+      "records": [
+        {
+          "after": 2349,
+          "before_export": 2349,
+          "before_link": 2349,
+          "crate": "Dylib",
+          "different_names": 0,
+          "exports": 1874,
+          "links": 1869,
+          "lto": "No",
+          "shared": 1868
+        }
+      ],
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "library.rs"
+      ],
+      "name": "cdylib",
+      "records": [
+        {
+          "after": 2347,
+          "before_export": 2347,
+          "before_link": 2347,
+          "crate": "Cdylib",
+          "different_names": 0,
+          "exports": 2,
+          "links": 19,
+          "lto": "No",
+          "shared": 2
+        }
+      ],
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=proc-macro",
+        "library.rs"
+      ],
+      "name": "proc-macro",
+      "records": [
+        {
+          "after": 2518,
+          "before_export": 0,
+          "before_link": 2518,
+          "crate": "ProcMacro",
+          "different_names": 0,
+          "exports": 2,
+          "links": 18,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "68e74fb9537a767ecfcb406d4ce0a4cd5136dfad45849ea99868ee32014e35d5",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=rlib,cdylib,staticlib",
+        "library.rs"
+      ],
+      "name": "rlib_cdylib_staticlib",
+      "records": [
+        {
+          "after": 0,
+          "before_export": 0,
+          "before_link": 0,
+          "crate": "Rlib",
+          "different_names": 0,
+          "exports": 5,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        },
+        {
+          "after": 2349,
+          "before_export": 2349,
+          "before_link": 2349,
+          "crate": "Cdylib",
+          "different_names": 0,
+          "exports": 2,
+          "links": 20,
+          "lto": "No",
+          "shared": 2
+        },
+        {
+          "after": 2349,
+          "before_export": 2349,
+          "before_link": 0,
+          "crate": "StaticLib",
+          "different_names": 0,
+          "exports": 2,
+          "links": 0,
+          "lto": "No",
+          "shared": 0
+        }
+      ],
+      "sha256": "9c0d3733ebb2433cecfa8d2623485cf2d004a205ef8301cd80d6ed364bc4de82",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "--target",
+        "i686-pc-windows-msvc",
+        "-Cpanic=abort",
+        "windows.rs"
+      ],
+      "name": "msvc",
+      "records": [
+        {
+          "after": 2,
+          "before_export": 2,
+          "before_link": 2,
+          "crate": "Cdylib",
+          "different_names": 2,
+          "exports": 2,
+          "links": 2,
+          "lto": "No",
+          "shared": 2
+        }
+      ],
+      "sha256": "3b3afc99d4bb9242e1be07fb6ff43f5348a6b84138ec32eaf464b601c22c325a",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--emit=link",
+        "-Zno-link",
+        "--crate-type=cdylib",
+        "--target",
+        "i686-pc-windows-gnu",
+        "-Cpanic=abort",
+        "windows.rs"
+      ],
+      "name": "gnu",
+      "records": [
+        {
+          "after": 2,
+          "before_export": 2,
+          "before_link": 2,
+          "crate": "Cdylib",
+          "different_names": 2,
+          "exports": 2,
+          "links": 2,
+          "lto": "No",
+          "shared": 2
+        }
+      ],
+      "sha256": "3b3afc99d4bb9242e1be07fb6ff43f5348a6b84138ec32eaf464b601c22c325a",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "core": 4,
+  "ended": "2026-12-22T06:44:08+00:00",
+  "label": "checked",
+  "started": "2026-12-22T06:44:03+00:00"
+}

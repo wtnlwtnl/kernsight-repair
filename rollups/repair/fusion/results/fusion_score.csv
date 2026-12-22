@@ -1,0 +1,49 @@
+label,mode,cap_bp,measure,before_fail,after_fail,failed,witnesses,satisfies
+fuse,link,10,median,1,0,,1,1
+fuse,link,10,range,2,0,,1,1
+fuse,link,20,median,1,0,,1,1
+fuse,link,20,range,2,0,,1,1
+fuse,link,50,median,0,0,,1,1
+fuse,link,50,range,0,0,,1,1
+fuse,link,100,median,0,0,,1,1
+fuse,link,100,range,0,0,,1,1
+fuse,object,10,median,2,2,hello_debug hello_opt,1,0
+fuse,object,10,range,2,2,hello_debug hello_opt,1,0
+fuse,object,20,median,2,2,hello_debug hello_opt,1,0
+fuse,object,20,range,2,2,hello_debug hello_opt,1,0
+fuse,object,50,median,0,0,,1,1
+fuse,object,50,range,0,0,,1,1
+fuse,object,100,median,0,0,,1,1
+fuse,object,100,range,0,0,,1,1
+walk-w,link,10,median,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,link,10,range,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,link,20,median,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,link,20,range,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,link,50,median,3,3,hello_debug hello_opt path8,1,0
+walk-w,link,50,range,3,3,hello_debug hello_opt path8,1,0
+walk-w,link,100,median,3,3,hello_debug hello_opt path8,1,0
+walk-w,link,100,range,3,3,hello_debug hello_opt path8,1,0
+walk-w,object,10,median,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,object,10,range,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,object,20,median,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,object,20,range,4,4,hello_debug hello_opt unused path8,1,0
+walk-w,object,50,median,1,1,path8,1,0
+walk-w,object,50,range,1,1,path8,1,0
+walk-w,object,100,median,1,1,path8,1,0
+walk-w,object,100,range,1,1,path8,1,0
+walk-z,link,10,median,3,2,unused path8,0,0
+walk-z,link,10,range,3,2,unused path8,0,0
+walk-z,link,20,median,2,2,unused path8,0,0
+walk-z,link,20,range,2,2,unused path8,0,0
+walk-z,link,50,median,1,1,path8,0,0
+walk-z,link,50,range,1,1,path8,0,0
+walk-z,link,100,median,1,1,path8,0,0
+walk-z,link,100,range,1,1,path8,0,0
+walk-z,object,10,median,4,4,hello_debug hello_opt unused path8,0,0
+walk-z,object,10,range,4,4,hello_debug hello_opt unused path8,0,0
+walk-z,object,20,median,2,4,hello_debug hello_opt unused path8,0,0
+walk-z,object,20,range,2,4,hello_debug hello_opt unused path8,0,0
+walk-z,object,50,median,1,1,path8,0,0
+walk-z,object,50,range,1,1,path8,0,0
+walk-z,object,100,median,1,1,path8,0,0
+walk-z,object,100,range,1,1,path8,0,0

@@ -1,0 +1,39 @@
+{
+  "binaries": {
+    "driver": "9b406735bb2edcd71f85d80298879e0cd987ea7798a94c7934e51cda8ea3b660",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "75124e94ea1d6562d41ae19adb71d3bd9b43ee8d2f4080a1d29273b843decec0",
+    "sysroot": "3d4039330d931e101421464a12bb0c5c36f2a9337eb45a947cb41060d9e91b9c"
+  },
+  "build": {
+    "base": "7d2a75f59b089aa4a1a5908e57c776db91e2c0bdba3b931ae4dbe4067fdc67e3",
+    "before": "joint",
+    "cores": [
+      1,
+      2
+    ],
+    "ended": "2026-12-22T05:44:03+00:00",
+    "files": {
+      "compiler/rustc_codegen_ssa/src/back/linker.rs": {
+        "fuse": "b271474436e100097ea3279cfd0ee27d445839068839f178cd30569fb4aa7127",
+        "original": "56423877f4eff70646a452829115277fefd8e622675b64a0186f6234f394291e"
+      },
+      "compiler/rustc_codegen_ssa/src/base.rs": {
+        "fuse": "7165d9d7c3af2ed0e575bd1138b67d46309b9ed4f5b547c743f2fe78c8538a02",
+        "original": "030efd51fbbb183e48d988811036e977ce8aca3e04b75a99a3efe33550b6c27c"
+      }
+    },
+    "jobs": 2,
+    "method": "rebuilt",
+    "previous_tree": "77ce96932be65d1d92ff603f63359d0700dd38fb2ed412c86955e243a389dfdd",
+    "started": "2026-12-22T05:19:28+00:00",
+    "tree": "26026a4b393d3a166029b50fc161e50900c4499ffaa82f49549ac5162c944eb8"
+  },
+  "bytes": 78226065,
+  "compiler": "rustc 1.102.0-nightly\nbinary: rustc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "label": "fuse",
+  "pack": "5193c1954e5974a484d19d47379ba51ab3b812ecad678d28be03a1f173cb1509",
+  "rustdoc": "rustdoc 1.102.0-nightly\nbinary: rustdoc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "sealed": "2026-12-22T05:44:07+00:00",
+  "tree": "26026a4b393d3a166029b50fc161e50900c4499ffaa82f49549ac5162c944eb8"
+}

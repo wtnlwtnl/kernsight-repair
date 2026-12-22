@@ -23,6 +23,7 @@ not add counts from execution controls to the original coverage.
 A test selected for automatic execution can still be skipped by the
 harness. Equivalent test status does not imply identical generated code,
 identical behavior on every target or a successful full Rust test run.
+
 ## Replay
 
 Complete [the main compiletest setup](../ui/README.md) and the
@@ -48,3 +49,16 @@ above requires the original harness and helper. For reconstruction
 using a different harness, collect the Joint inputs again as well.
 With the archived files, `python -S src/fusion_ui.py` only reads the
 records and does not run the compiler or tests.
+
+## Results
+
+With linked sources, Fuse and Joint returned the same status for all
+2,148 revisions on 2,104 files. Both passed 2,115, failed 22 and
+ignored 11. Each of the 22 shared failures had the same recorded
+output hash. An unchanged failure is still a failure.
+Under `--run auto`, both passed all 205 registered positive revisions
+and both sets of negative controls (21 and four revisions). These
+tests overlap the first comparison. The per-case rows and counts
+come from the [saved events](ui/).
+
+[Cases](results/fusion_ui.csv) · [Summary](results/fusion_ui_summary.csv)
