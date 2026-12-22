@@ -73,6 +73,7 @@ OTHER_RESULTS = (
     "repair/removals",
     "repair/ui",
     "repair/native",
+    "repair/fusion",
     *SOURCE_GROUPS,
 )
 
@@ -246,6 +247,8 @@ def regenerate(root, full, archive_only, figures):
         call("src/ui_results.py")
         call("src/runtime_pass.py")
         call("src/native_results.py")
+        call("src/fusion_results.py")
+        call("src/fusion_transfer.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/workload_cost.py")

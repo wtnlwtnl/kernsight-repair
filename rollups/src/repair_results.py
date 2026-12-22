@@ -111,9 +111,9 @@ def review(label, r, reference):
     ), changed
 
 
-def read_runs(label, r, seen):
+def read_runs(label, r, seen, *, probes_only=False):
     workloads = [*BENCHMARKS, "path1", "path4", "path8"]
-    if label not in EXTRA["builds"]:
+    if label not in EXTRA["builds"] and not probes_only:
         workloads += sorted(k for k, v in SPEC["inputs"].items() if v["kind"] == "file")
     order = [(k, i) for i in (1, 2, 3) for k in workloads]
     random.Random("165047:" + label).shuffle(order)

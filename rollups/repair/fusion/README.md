@@ -1,0 +1,126 @@
+# Can the compiler share a dependency scan?
+
+[Protocol](PLAN.md) · [Production variant](fuse.patch) · [Untimed assertions](check.patch) ·
+[Tree and command digests](inputs.json) · [Original study of 31 keys](../transfer/README.md)
+
+These experiments follow up the cost of the Debug Hello executable
+after Joint. The edit targets preparation for linking, a stage we
+would miss if we tested object files alone. It applies to Rust
+[6f1c7ee](https://github.com/rust-lang/rust/blob/6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b/compiler/rustc_codegen_ssa/src/back/linker.rs#L1625-L1803).
+The [Rust MIT license](../RUST-LICENSE-MIT.txt) covers the Rust material.
+Both the edits and their tests are research artifacts.
+
+## What is shared?
+
+Rust constructs two lists per crate type. One specifies exports. The
+other keeps symbols available at link time. In the common case each
+list reads the same sequence of static dependencies in the same
+order. For one symbol, let V mean that the level qualifies and the
+crate is not compiler-builtins. Let U and I denote the `used` and
+`rustc_std_internal_symbol` flags.
+
+| Predicate in the original code | Action in the new scan |
+| --- | --- |
+| Ordinary exports enabled and V | Create the original export entry, then extend the export list with any aliases. Also reuse that entry's linker name when the link list is enabled. |
+| Link list enabled and (V or U or I) without the previous case | Calculate the linker name with the original routine and append it only to the link list. |
+| Otherwise | Neither list gains an entry for this visit. |
+
+An ordinary entry stores `link_name` exactly when the linker name
+differs from the exported `name`. Selecting `link_name` if present and
+`name` otherwise recovers the same string. The kind also comes from
+the same symbol. Extra aliases, allocator shims and the metadata name
+still appear only in the export list. Overrides and procedural macros
+retain their special rules. Full and cross-crate thin LTO, static
+libraries and rlibs disable the link list as before.
+
+For a fixed sequence of symbols the argument applies to each step
+and hence to the two ordered lists. It assumes that evaluation of the
+queries interleaved in the new order does not change their results.
+The [finite test](../../tests/test_fusion.py) enumerates 256 combinations
+in a model of one step. An independent compiler build also runs the
+original loops on the same input and asserts equality of lengths,
+ordered names, optional names and kinds. The extra logging occurs only
+in that build. The check does not establish equivalence for all
+targets, dependency graphs, diagnostics, incremental histories or
+linkers.
+
+The [matrix](../../src/fusion_cases.py) includes both forms of the two
+Hello commands. Twelve further invocations use `-Zno-link` to inspect
+compiler work without a system linker, including two Windows targets,
+a crate producing multiple outputs and four LTO settings. A request
+can bypass the collectors. A row at position zero records a command
+without a logged comparison. Count crate configurations separately
+from invocations. Neither number measures independent projects.
+
+## How to read the comparisons
+
+* `fuse` is Joint with the shared walk. `walk-w` and `walk-z` use the
+  same walk on W and W without A. Only `fuse` enters the new transfer
+  comparison. The fourth build, `checked`, is never timed.
+* [Profile analysis](../../src/fusion_results.py) uses W's paired
+  observations in [the repair study](../observations/whole.json),
+  from identical compiler binaries to A-111. P and Z-111 come from
+  the [factorial study](../../factorial/README.md). The five-cap
+  decision includes only rows marked `primary`. The shallow path
+  is an additional check. In object mode only the two Hello commands
+  change. The interaction is the absolute instruction saving with A
+  minus the saving without A. A positive value indicates more work
+  saved with A. This contrast is specific to a single background.
+* [Workload analysis](../../src/fusion_transfer.py) retains the original
+  31 keys. It adds all 27 remaining keys under the same budget.
+  A binary link request means `rustc`, `--crate-type bin` and `link`
+  among `--emit` outputs, as read from the recorded command.
+  A library can request `link` and stay outside this stratum.
+* In `fusion_cells.csv`, magnitudes in basis points are ratios of
+  medians, with step extrema across observed repeats. In `range` mode
+  each binary outcome must hold for **every** pairing. Thus a recovery
+  at 20 requires even the lowest Joint count to exceed the highest
+  P count by over 0.2%, and even the highest Fuse count to fit within
+  0.2% of the lowest P count. The reverse defines a loss. Savings
+  and increases of at least 0.2% relative to Joint include equality.
+  Crossing the limit and delivering a reduction of this size are
+  different events. No limit is a universal engineering standard.
+
+## Reproduction
+
+Run from `rollups/`. The checks of recorded observations need Python
+alone. They write CSV tables in `repair/fusion/results/`.
+
+```sh
+python -S src/fusion_results.py
+python -S src/fusion_transfer.py
+PYTHONPATH=src python -S -m unittest discover -s tests -p test_fusion.py
+```
+
+To gather new observations, first follow the [transfer procedure](../transfer/README.md)
+through the five measurements with `out` and `PYTHONPATH` still set.
+The [build program](replay.py) reuses this disposable working directory,
+the same benchmark suite and installation paths. Run external builds
+on an isolated machine. The example needs three allowed CPU IDs.
+Keep outputs outside the repository.
+
+```sh
+export PYTHONPATH="$PYTHONPATH:repair/fusion"
+d="$out/fusion"
+mkdir -p "$d"
+python repair/fusion/replay.py "$out/lab" "$d/profiles" "$d/builds" "$d/packs" \
+  --archive "$out/test/bench.tgz" --build-cores 0 1 --profile-core 2
+taskset -c 2 python repair/transfer/measure_keys.py \
+  "$out/test" "$out/builds" "$out/packs" "$d/observations" \
+  --extend --labels parent whole joint
+taskset -c 2 python repair/transfer/measure_keys.py \
+  "$out/test" "$d/builds" "$d/packs" "$d/observations" \
+  --extend --labels fuse
+python -S src/fusion_results.py --profiles "$d/profiles" --output "$d/tables"
+python -S src/fusion_transfer.py --profiles "$d/profiles" --builds "$d/builds" \
+  --observations "$d/observations" --initial-observations "$out/raw" \
+  --initial-builds "$out/builds" --output "$d/tables"
+```
+
+The diagnostic analysis compares the new profiles with the distributed
+measurements of the earlier backgrounds. For a new experiment on
+a different host, rerun those backgrounds locally as well. Transfer
+analysis accepts explicit paths to the prior snapshots and counts.
+
+Mixing a new compiler
+with old counts from a different build invalidates the comparison.

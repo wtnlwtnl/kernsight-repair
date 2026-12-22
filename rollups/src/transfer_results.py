@@ -68,6 +68,27 @@ def verify_build(label, build, original, extra):
     )
 
 
+def sample_cost(label, cell, position, build, row, r, inputs, argv, tools):
+    """Check a measured version and key against the build and other versions of that key."""
+    check(r["label"] == label and r["cell"] == cell and r["position"] == position, "task")
+    check(
+        r["binaries"] == build["binaries"] and r["cargo"] == CARGO and r["llvm"] == LLVM,
+        "tools",
+    )
+    tools.add(r["valgrind"])
+    check(r["source"] == inputs[row["benchmark"]], "input")
+    check(build["sealed"] <= r["started"] <= r["ended"], "snapshot time")
+    check(
+        all(r["started"] <= x["started"] <= x["finished"] <= r["ended"] for x in r["runs"]),
+        "time",
+    )
+    check([x["repeat"] for x in r["runs"]] == [1, 2, 3], "order")
+    h = command(r, row, True)
+    check(argv.setdefault(cell, h) == h, f"command changed for {cell}")
+    v = cost(r["runs"])
+    return h, v
+
+
 def acquire(builds, observed, original, extra, items, partial=False, labels=LABELS):
     inputs = read(BASE / "inputs.json")
     check(set(inputs) == {r["benchmark"] for r in items.values()}, "input roster")
@@ -83,22 +104,7 @@ def acquire(builds, observed, original, extra, items, partial=False, labels=LABE
             if partial and not path.exists():
                 continue
             row, r = items[cell], read(path)
-            check(r["label"] == label and r["cell"] == cell and r["position"] == position, "task")
-            check(
-                r["binaries"] == build["binaries"] and r["cargo"] == CARGO and r["llvm"] == LLVM,
-                "tools",
-            )
-            tools.add(r["valgrind"])
-            check(r["source"] == inputs[row["benchmark"]], "input")
-            check(build["sealed"] <= r["started"] <= r["ended"], "snapshot time")
-            check(
-                all(r["started"] <= x["started"] <= x["finished"] <= r["ended"] for x in r["runs"]),
-                "time",
-            )
-            check([x["repeat"] for x in r["runs"]] == [1, 2, 3], "order")
-            h = command(r, row, True)
-            check(argv.setdefault(cell, h) == h, f"command changed for {cell}")
-            v = cost(r["runs"])
+            h, v = sample_cost(label, cell, position, build, row, r, inputs, argv, tools)
             data[cell][label] = v
             records.append(
                 dict(
