@@ -16,6 +16,21 @@ add missing local results to the service denominator. A number in
 `absent` the blank means unknown. When it is `complete` the blank
 means that none of the observed PRs matched.
 
+## Findings
+
+At 0.2%, 15 of the 27 increases recurred on the local whole rollup.
+Four of the nine rollups retained at least two. Of these four, only
+#163111 showed additional matches using medians. Its one extra
+match held for all choices of repeats. #162742 could gain up to
+two in the same check. Neither rollup was missing service data.
+
+In the six panels without service comparisons, only two retained at
+least two increases. At 0.2% the best single member and the union
+tied throughout those six, including all choices of repeats.
+At 0.1%, one of the six showed a gain on medians. These are
+measurements on affordable panels, with a different machine,
+under a specified margin. They do not resolve the missing original data.
+
 ## Deriving the range
 
 Write one row per member and one column per service key. For each
@@ -89,7 +104,7 @@ roster and one-pass budget. The second checks identities, archive
 digests, input digests, worker count, profile, captured arguments,
 scenario setup and all three positive counts per triplicate. The
 output tables under `replication/results` are `small_costs.csv`,
-`small_keys.csv` and `small_panels.csv`. The `distinct` rows only
+`small_keys.csv` `small_panels.csv`, `small_totals.csv` and `small_overlap.csv`. The `distinct` rows only
 revisit the rollup containing both solver labels. Substitute them
 for #167679's `all` rows to avoid including that pair twice.
 
