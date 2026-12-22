@@ -256,6 +256,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/native_results.py")
         call("src/native_results.py", "--followup")
         call("src/fusion_results.py")
+        call("src/fusion_ui.py")
         call("src/fusion_transfer.py")
         call("src/fusion_workloads.py")
         call("src/component_results.py")
