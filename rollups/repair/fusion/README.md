@@ -39,6 +39,43 @@ implicated change. This is evidence of compensation and does not
 isolate the cost of A. On the optimized build the difference in
 savings can have either sign.
 
+## Returning to the service inputs
+
+[All 58 configurations](results/walk_cells.csv) · [Alerts by use of the changed path](results/walk_strata.csv) ·
+[Thresholds and commands](results/fusion_strata.csv) · [Untimed checks](WORKLOADS.md)
+
+With the 0.2% cap over the local parent and medians of three runs,
+the extra scan change recovered four previously failing tasks. Three
+were Hello builds. The fourth, cell 522, passed despite saving only
+0.091% of Joint. This is a different criterion from saving at least
+0.2% of Joint, which eight tasks did.
+
+| Panel | Programs | Within cap on W | On Joint | On Fuse | Recovered on all repeat pairs |
+|---|---:|---:|---:|---:|---:|
+| Original 31 | 16 | 5 | 22 | 24 | 1 |
+| Other 27 | 8 | 0 | 24 | 26 | 2 |
+
+The programs can overlap between panels. The added tasks all have A
+as their only service match. Six configurations of `issue-58319`
+and two of `unify-linearly` still exceeded the cap. In particular,
+saving instructions relative to Joint on key 603 did not bring
+that workload back within 0.2% of its parent. No confidence level
+is attached to these ranges of recorded repeats.
+
+The checking compiler completed all commands. On 15 of the original
+31 and all 27 added tasks it reused names. Exactly these 42 asked
+for link output from a binary. Of the remaining 16, 13 ran the
+checks without reuse. Three never called the collector and supply
+no evidence of equality. All 110 ordered lists compared were equal.
+
+Seven of 42 reuse cases saved at least 0.2% of Joint on medians.
+One of the other 16 saved that much too. Cell 282, the optimized
+unchanged incremental `issue-46449` build, compared empty lists with
+no visits and still saved 0.434%. In the other direction, none of
+the 58 costs rose by at least 0.2% of Joint. Instrumentation, compiler
+code generation and incremental state all limit attribution. A better
+total alone cannot show that a workload benefited from sharing names.
+
 ## What is shared?
 
 Rust constructs two lists per crate type. One specifies exports. The

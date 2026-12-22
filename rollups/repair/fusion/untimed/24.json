@@ -1,0 +1,89 @@
+{
+  "argv": [
+    "--crate-name",
+    "bitmaps",
+    "--edition=2021",
+    "src/lib.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "lib",
+    "--emit=dep-info,metadata,link",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "embed-bitcode=no",
+    "--cfg",
+    "feature=\"default\"",
+    "--cfg",
+    "feature=\"std\"",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values(\"default\", \"std\"))",
+    "-C",
+    "metadata=fbb723095d4bd3d8",
+    "-C",
+    "extra-filename=-4415b3982144aeb4",
+    "--out-dir",
+    "$LAB/active/measurement/out",
+    "-C",
+    "strip=debuginfo",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/active/measurement/incremental-state"
+  ],
+  "binaries": {
+    "driver": "e46e1dc536333c6384a0ee8215f9ca72a792aec68fe4e29a7169c1146df745c2",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "75124e94ea1d6562d41ae19adb71d3bd9b43ee8d2f4080a1d29273b843decec0",
+    "sysroot": "267d8b8417a3a32bfa401b50f4f2b353bc48c2b15638951a2e3413e486b795d5"
+  },
+  "cargo": "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "bitmaps@3.2.1",
+    "--release",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 24,
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    3
+  ],
+  "finished": "2026-12-22T09:43:19+00:00",
+  "llvm": "0d1a2a64b965479253df2c104e97e4fc4e730bb774bd77fdf57dc32d3c0cf842",
+  "pack": "f4197941f6ed10f3b275cf021462bad6caa9527633cfaa892235c0ddbf9fd5a9",
+  "phase": "final",
+  "records": [
+    {
+      "after": 0,
+      "before_export": 0,
+      "before_link": 0,
+      "crate": "Rlib",
+      "different_names": 0,
+      "exports": 0,
+      "links": 0,
+      "lto": "ThinLocal",
+      "shared": 0
+    }
+  ],
+  "sealed": "2026-12-22T06:44:18+00:00",
+  "source": "26c05dc274c47fc709962aa2e6ea05725321db136aac4faa3e53d99f65b04015",
+  "started": "2026-12-22T09:43:19+00:00",
+  "status": 0,
+  "stderr": "53836529ea513c0817aaff0521dd7bb39469e39aefef24f0c89c4256377c3782",
+  "tool": "rustc"
+}

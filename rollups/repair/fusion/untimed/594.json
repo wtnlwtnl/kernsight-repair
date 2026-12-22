@@ -1,0 +1,78 @@
+{
+  "argv": [
+    "--crate-name",
+    "issue_32062_equality_relations_complexity",
+    "--edition=2015",
+    "src/main.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "bin",
+    "--emit=dep-info,link",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "-C",
+    "metadata=5631f6af2feb4b5e",
+    "--out-dir",
+    "$LAB/active/measurement/out",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich"
+  ],
+  "binaries": {
+    "driver": "e46e1dc536333c6384a0ee8215f9ca72a792aec68fe4e29a7169c1146df745c2",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "75124e94ea1d6562d41ae19adb71d3bd9b43ee8d2f4080a1d29273b843decec0",
+    "sysroot": "267d8b8417a3a32bfa401b50f4f2b353bc48c2b15638951a2e3413e486b795d5"
+  },
+  "cargo": "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "issue-32062-equality-relations-complexity@0.1.0",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 594,
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    3
+  ],
+  "finished": "2026-12-22T09:52:48+00:00",
+  "llvm": "0d1a2a64b965479253df2c104e97e4fc4e730bb774bd77fdf57dc32d3c0cf842",
+  "pack": "f4197941f6ed10f3b275cf021462bad6caa9527633cfaa892235c0ddbf9fd5a9",
+  "phase": "final",
+  "records": [
+    {
+      "after": 2346,
+      "before_export": 2346,
+      "before_link": 2346,
+      "crate": "Executable",
+      "different_names": 0,
+      "exports": 1,
+      "links": 18,
+      "lto": "No",
+      "shared": 1
+    }
+  ],
+  "sealed": "2026-12-22T06:44:18+00:00",
+  "source": "a14f734cf0b2a5070a936c13e9de511da881e5407eb85e42040556bea092eccd",
+  "started": "2026-12-22T09:52:48+00:00",
+  "status": 0,
+  "stderr": "f7999d73f837b8029b5470a31f9066054495ca5faafbc5f363b66052d17e6cbd",
+  "tool": "rustc"
+}
