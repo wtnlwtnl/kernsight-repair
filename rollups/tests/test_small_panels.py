@@ -5,7 +5,7 @@ import random
 import unittest
 
 from decisions import Cost
-from small_panels import exceeds, point, range_gain, score
+from small_panels import exceeds, point, range_gain, score, summarize
 
 
 def fixed(x):
@@ -62,6 +62,17 @@ class Panel(unittest.TestCase):
         for endpoint in [980, 1020]:
             mixed[0] = fixed(endpoint)
             self.assertEqual(range_gain([mixed, fixed_key], 20), (0, 0))
+
+    def test_summarize_keeps_only_fixed_panels(self):
+        row = dict(subset="all", bp=20, keys=3, whole=2, eligible=1)
+        complete = dict(**row, coverage="complete", gain=1, range_low=0, range_high=1)
+        missing = dict(**row, coverage="absent", gain=0, range_low=0, range_high=0)
+        totals = list(summarize([complete, missing, dict(complete, subset="distinct")]))
+        all_panels, full, absent = totals
+        self.assertEqual([r["events"] for r in totals], [2, 1, 1])
+        self.assertEqual(all_panels["keys"], 6)
+        self.assertEqual((full["gain"], absent["gain"]), (1, 0))
+        self.assertEqual((all_panels["positive_min"], all_panels["positive_max"]), (0, 1))
 
     def test_random_exhaustive(self):
         rng = random.Random(167442)

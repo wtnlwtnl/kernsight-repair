@@ -189,12 +189,111 @@ def acquire(observed, partial=False):
     return output
 
 
+def summarize(raw):
+    for bp in MARGINS:
+        for scope in ("all", "complete", "absent"):
+            r = [
+                x
+                for x in raw
+                if x["subset"] == "all" and x["bp"] == bp and scope in ("all", x["coverage"])
+            ]
+            if not r:
+                continue
+            yield dict(
+                scope=scope,
+                bp=bp,
+                events=len(r),
+                keys=sum(x["keys"] for x in r),
+                whole=sum(x["whole"] for x in r),
+                eligible=sum(x["eligible"] for x in r),
+                gain=sum(x["gain"] > 0 for x in r),
+                positive_min=sum(x["range_low"] > 0 for x in r),
+                positive_max=sum(x["range_high"] > 0 for x in r),
+            )
+
+
+def repeated_key(observed):
+    """Descriptive alignment at the intersection of two workload samples."""
+    import csv
+    import gzip
+
+    from decisions import cost
+    from records import ROOT, rows
+
+    numbers = {str(n) for n, _, _ in panels()}
+    selections = [x for x in rows(HERE.parent / "cases.csv") if x["event"] in numbers]
+    check(len(selections) == 1, "unexpected meeting of studies")
+    row = selections[0]
+    n, k = row["event"], row["cell"]
+    check((n, k) == ("163111", "243"), "key in common")
+    comp = next(x for x in rows(HERE.parent / "comparators.csv") if x["event"] == n)
+    selected = {
+        "p": "p",
+        "w": "w",
+        "m" + row["best"]: "a",
+        "m" + row["other"]: "b",
+        "m" + comp["comparator"]: "c",
+    }
+    with gzip.open(ROOT / "archive/instructions.csv.gz", "rt") as f:
+        columns = f.readline().strip().split(",")
+        records = csv.DictReader((ln for ln in f if ln.startswith(n + ",")), fieldnames=columns)
+        archive = {x["variant"]: x for x in records if x["cell"] == k}
+    reference = int(archive[n]["base"])
+    versions = {"p": None, "w": n}
+    versions.update({"m" + pr: pr for pr in sorted(archive) if pr != n})
+    check(len(versions) == 12 and selected.keys() <= versions.keys(), "incomplete overlap")
+
+    def load(folder, suffix):
+        return json.loads((folder / f"{n}-{suffix}.json").read_bytes())
+
+    p = cost(load(observed, "p-" + k)["runs"])
+    initial = cost(load(HERE.parent / "controlled", "p")["runs"])
+    for role, pr in versions.items():
+        rec = load(observed, role + "-" + k)
+        point = cost(rec["runs"])
+        label = selected.get(role)
+        original = ""
+        if label:
+            old = load(HERE.parent / "controlled", label)
+            for field in (
+                "event",
+                "cell",
+                "sha",
+                "input",
+                "source",
+                "archives",
+                "compiler",
+                "argv",
+                "controls",
+                "tool",
+                "cargo",
+                "cargo_args",
+                "valgrind",
+            ):
+                check(old[field] == rec[field], f"mismatch on {field} between the two studies")
+            original = 10000 * (cost(old["runs"]).mid - initial.mid) / initial.mid
+        reported = int(archive[pr]["value"]) if pr else reference
+        yield dict(
+            event=n,
+            cell=k,
+            role=role,
+            selection=label or "",
+            service_bp=10000 * (reported - reference) / reference,
+            earlier_bp=original,
+            complete_bp=10000 * (point.mid - p.mid) / p.mid,
+            clears20=int(exceeds(point.mid, p.mid, 20)),
+        )
+
+
 def main(observed, output, partial):
     check(
         not partial or output.resolve() != (HERE.parent / "results").resolve(),
         "separate partial output",
     )
     tables = acquire(observed, partial)
+    tables["small_totals"] = list(summarize(tables["small_panels"]))
+    if not partial:
+        tables["small_overlap"] = list(repeated_key(observed))
     for k, records in tables.items():
         print(k, len(records))
         write(output / (k + ".csv"), records)

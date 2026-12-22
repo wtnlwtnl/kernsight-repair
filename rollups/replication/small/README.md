@@ -46,6 +46,35 @@ probability of more extreme values on another run. The [tests](../../tests/test_
 also enumerate actual counts on small generated panels, including
 a case in which only the middle parent observation supports a gain.
 
+## Overlap with one earlier contrast
+
+After obtaining the panel for #163111 and before finishing #162742,
+we added a descriptive alignment for the one key common to this sample
+and the selected-contrast study. This comparison was prompted by
+the result. On #163111 both the original service and the full local
+panel show an additional match. The individual PR chosen in the first
+study does not account for that local gain.
+
+The `small_overlap` table joins every version on the check of
+`include-blob`, key 243. Five rows have an earlier run as well. We
+require agreement of compiler and package identities, source input,
+captured arguments and tool settings on these rows. Positions, CPU
+assignments, absolute paths and observations can differ. Shifts are
+in basis points against P within each run. At least 0.2% is required for
+the primary local comparison. The service uses its original threshold.
+
+| Individual change | Service | Local, selected versions | Local, all versions |
+|---|---:|---:|---:|
+| [#163083](https://github.com/rust-lang/rust/pull/163083), previously selected | +0.143% | +0.003% | +0.005% |
+| [#163108](https://github.com/rust-lang/rust/pull/163108), also a service match | +0.441% | Unmeasured | +0.442% |
+
+Both showed an increase under the original service rule. Only
+#163108 cleared 0.2% in either the service data or the complete
+local panel. On two documentation configurations [#163107](https://github.com/rust-lang/rust/pull/163107)
+remained the leading member. In the local panel, this member does
+not pass the threshold on the check. Testing the previously selected
+addition alone would miss the other member reproducing the increase.
+
 ## Recalculation
 
 From the study root run
