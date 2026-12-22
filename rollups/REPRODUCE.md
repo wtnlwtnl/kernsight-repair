@@ -177,6 +177,13 @@ list and row counts, but no detailed answers on unread members.
 The default offline reproduction compares that program to the study
 calculation on all panels, including allowance for a faulty summary.
 
+To ask how many details could still be required before learning their
+contents, use `python -I -S reserve.py triage-example.json` alongside
+`triage.py`. The [budget analysis](context/BUDGET.md) gives the smallest
+worst-case reserve for each question under valid upper bounds. The browser
+test checks the same reserve at 665 states across both windows, with no
+access to hidden identities of matches.
+
 The separate [robustness analysis](context/ERRORS.md) asks whether a
 second match could be certified when one count or one row may be wrong.
 It uses the same panels and is included in the offline calculation.

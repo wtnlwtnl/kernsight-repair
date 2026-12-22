@@ -322,6 +322,11 @@ def member_margins(m):
 
 def report():
     m = Numbers()
+    for q in ("gain", "amount", "union"):
+        fields = {q: "reserve"}
+        if q == "gain":
+            fields.update(first="first", updated="total_after_one")
+        m.group("results/reserve_summary", "reserve.", fields, window="main", question=q)
     main_example(m)
     prior_first(m)
     m.group(

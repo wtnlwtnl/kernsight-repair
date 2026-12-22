@@ -2,6 +2,11 @@
 \newcommand{\recordvalue}[2]{\expandafter\def\csname studyvalue#1\endcsname{#2}}
 \DeclareRobustCommand{\rv}[1]{\ifcsname studyvalue#1\endcsname\csname studyvalue#1\endcsname\else\errmessage{Missing measured value #1}\fi}
 
+\recordvalue{reserve.gain}{201}% results/reserve_summary.csv window=main question=gain reserve
+\recordvalue{reserve.first}{44}% results/reserve_summary.csv window=main question=gain first
+\recordvalue{reserve.updated}{156}% results/reserve_summary.csv window=main question=gain total_after_one
+\recordvalue{reserve.amount}{201}% results/reserve_summary.csv window=main question=amount reserve
+\recordvalue{reserve.union}{234}% results/reserve_summary.csv window=main question=union reserve
 \recordvalue{profile.selected}{108}% results/profile_rule.csv rule=codegen scope=all label=revert selected
 \recordvalue{profile.down}{77}% results/profile_rule.csv rule=codegen scope=all label=revert both
 \recordvalue{profile.others}{31}% results/profile_rule.csv rule=codegen scope=all label=revert selected_only
