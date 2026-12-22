@@ -9,6 +9,7 @@ import random
 import subprocess
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from queue import SimpleQueue
 from tempfile import TemporaryDirectory
@@ -95,10 +96,10 @@ def select_edit(lab, label):
     return dict(**expected, touched=sorted(edits))
 
 
-def audit_build(record, label):
+def audit_build(record, label, *, reference=BASE):
     if label in ORIGINAL:
         check_build(record, label)
-        initial = read(BASE / "builds" / (label + ".json"))
+        initial = read(reference / "builds" / (label + ".json"))
         check(initial["binaries"] == record["binaries"], "new build differs from #162859 study")
     else:
         ref = read(LOCK)["edits"][label]
@@ -132,16 +133,23 @@ def trial(root, working, env, example):
     return row
 
 
-def validation(lab, work):
+def validation(lab, work, reference):
     for label in VERSIONS:
         target = work / "probes" / (label + ".json")
         record = read(work / "builds" / (label + ".json"))
-        audit_build(record, label)
+        audit_build(record, label, reference=reference)
         if target.exists():
             check(read(target)["binaries"] == record["binaries"], "different validation")
             continue
         with fresh(lab / "examples") as root:
-            prepare_compiler(lab, root, work / "packs", record, label, verify_source=audit_build)
+            prepare_compiler(
+                lab,
+                root,
+                work / "packs",
+                record,
+                label,
+                verify_source=partial(audit_build, reference=reference),
+            )
             doc = dict(label=label, binaries=record["binaries"], started=stamp(), examples=[])
             for case in cases():
                 with TemporaryDirectory(dir=root) as tmp:
@@ -183,7 +191,7 @@ def profile(lab, work, cores):
         list(pool.map(run, todo))
 
 
-def run(lab, work, archives, phase, cores):
+def run(lab, work, archives, phase, cores, reference):
     check(STUDY.event == 162859, "select #162859")
     check(len(set(cores)) == len(cores) and set(cores) <= os.sched_getaffinity(0), "unavailable CPU")
     check(
@@ -207,13 +215,13 @@ def run(lab, work, archives, phase, cores):
             pack(
                 lab, label, work / "builds", work / "packs", min(2, len(cores)), selector=select_edit
             )
-            audit_build(read(work / "builds" / (label + ".json")), label)
+            audit_build(read(work / "builds" / (label + ".json")), label, reference=reference)
             if i == 0:
                 prefetch(lab, lab / "source/build" / TARGET / "stage0/bin/rustc")
     mark(lab)
     if phase in ("all", "probes"):
         os.sched_setaffinity(0, {cores[0]})
-        validation(lab, work)
+        validation(lab, work, reference)
     if phase in ("all", "profile"):
         os.sched_setaffinity(0, cores)
         profile(lab, work, cores)
@@ -224,7 +232,15 @@ if __name__ == "__main__":
     p.add_argument("lab", type=Path)
     p.add_argument("work", type=Path)
     p.add_argument("--archives", type=Path)
+    p.add_argument("--initial", type=Path, default=BASE)
     p.add_argument("--phase", choices=("lock", "build", "probes", "profile", "all"), default="all")
     p.add_argument("--cores", nargs="+", type=int, required=True)
     a = p.parse_args()
-    run(a.lab.resolve(), a.work.resolve(), a.archives and a.archives.resolve(), a.phase, a.cores)
+    run(
+        a.lab.resolve(),
+        a.work.resolve(),
+        a.archives and a.archives.resolve(),
+        a.phase,
+        a.cores,
+        a.initial.resolve(),
+    )
