@@ -120,18 +120,51 @@ def run(lab, transfer, removals, output, stage):
             affected = a if a != "w" else b
             for i, cell in enumerate(loads()[affected], 1):
                 task = items[cell]
-                key(
-                    lab,
-                    output / "observations",
-                    pair,
-                    build,
-                    cell,
-                    task,
-                    inputs[task["benchmark"]],
-                    root,
-                    i,
-                    False,
-                )
+                failure = output / "failures" / f"{pair}-{cell}.json"
+                if failure.is_file():
+                    continue
+                path = output / "observations" / failure.name
+                sealed = path.exists()
+                try:
+                    key(
+                        lab,
+                        output / "observations",
+                        pair,
+                        build,
+                        cell,
+                        task,
+                        inputs[task["benchmark"]],
+                        root,
+                        i,
+                        False,
+                    )
+                except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+                    if sealed or path.exists():
+                        raise
+                    failure.parent.mkdir(exist_ok=True)
+                    kind = (
+                        "timeout"
+                        if isinstance(exc, subprocess.TimeoutExpired)
+                        else "os"
+                        if isinstance(exc, OSError)
+                        else "command"
+                    )
+                    save(
+                        failure,
+                        dict(
+                            label=pair,
+                            cell=cell,
+                            position=i,
+                            binaries=bins,
+                            source=inputs[task["benchmark"]],
+                            cpu=cpus,
+                            kind=kind,
+                            error=hashlib.sha256(str(exc).encode()).hexdigest(),
+                            ended=stamp(),
+                        ),
+                    )
+                    print(stamp(), pair, cell, "failed", kind, flush=True)
+
             check(details(sysroot) == bins, "compiler files changed during measurement")
 
 

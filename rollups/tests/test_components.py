@@ -41,3 +41,20 @@ class Components(unittest.TestCase):
         self.assertEqual(rows["total"]["low"], 20.0)
         self.assertEqual(rows["total"]["always_saves"], 1)
         self.assertEqual(rows["libs_d"]["always_small"], 1)
+
+    def test_one_or_zero_accepted_hybrids(self):
+        raw = effects(10000, 9980, None, 9950)
+        self.assertEqual(raw, dict(total=50, tools_w=20, libs_d=30))
+        self.assertEqual(effects(10000, None, 9980, 9950), dict(total=50, tools_d=30, libs_w=20))
+        self.assertEqual(effects(10000, None, None, 9950), dict(total=50))
+        w = Cost(10000, 10001, 10500)
+        dw = Cost(9958, 9970, 9980)
+        dd = Cost(9940, 9942, 9950)
+        actual = {r["effect"]: r for r in contrasts([w, dw, None, dd])}
+        self.assertEqual(actual["tools_w"]["always_saves"], 1)
+        self.assertEqual(actual["libs_d"]["always_saves"], 0)
+        self.assertEqual(actual["libs_d"]["saves"], 1)
+        self.assertEqual(actual["libs_d"]["low"], float(80000 / 10500))
+        self.assertEqual(actual["libs_d"]["high"], 40)
+        self.assertEqual(actual["total"]["low"], 50)
+        self.assertEqual([r["effect"] for r in contrasts([w, None, None, dd])], ["total"])

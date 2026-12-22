@@ -64,7 +64,9 @@ All reported reductions have the same denominator ww in that comparison.
 
 The table uses positive values for reductions in basis points (100 per
 percent). Both paths through the square sum to the total. For the range
-we evaluate all 81 assignments of three readings to four roles. The same
+we evaluate all 81 assignments of three readings to four roles when
+both hybrids exist, 27 for one available path, and nine for a total alone.
+A missing tool or library comparison stays absent from the output. The same
 ww is used throughout a given assignment. We retain assignments with
 opposite signs and count a reduction exactly on 20 basis points as
 meeting the stated threshold. These ranges describe measured repeats.

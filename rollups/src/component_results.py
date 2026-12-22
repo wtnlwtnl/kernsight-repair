@@ -63,15 +63,21 @@ def preflight(path):
 
 def effects(ww, dw, wd, dd):
     """First letter denotes tools, second denotes libraries. All units are bp of ww."""
-    check(min(ww, dw, wd, dd) > 0, "instruction count")
-    values = (ww - dd, ww - dw, wd - dd, ww - wd, dw - dd, ww - dw - wd + dd)
-    return {k: Fraction(10000 * v, ww) for k, v in zip(EFFECTS, values, strict=True)}
+    check(ww > 0 and dd > 0 and all(n is None or n > 0 for n in (dw, wd)), "instruction count")
+    values = {"total": ww - dd}
+    if dw is not None:
+        values.update(tools_w=ww - dw, libs_d=dw - dd)
+    if wd is not None:
+        values.update(tools_d=wd - dd, libs_w=ww - wd)
+    if dw is not None and wd is not None:
+        values["interaction"] = ww - dw - wd + dd
+    return {k: Fraction(10000 * values[k], ww) for k in EFFECTS if k in values}
 
 
 def contrasts(costs):
-    typical = effects(*(c.mid for c in costs))
-    all_values = [effects(*p) for p in product(*costs)]
-    for k in EFFECTS:
+    typical = effects(*(c.mid if c is not None else None for c in costs))
+    all_values = [effects(*p) for p in product(*(c if c is not None else (None,) for c in costs))]
+    for k in typical:
         yield dict(
             effect=k,
             bp=float(typical[k]),
@@ -90,6 +96,7 @@ def tables(work):
     files = read(BASE / "inputs.json")
     argv, tools = {}, set()
     expected = set()
+    rejected = set()
     reports = []
     outcomes = []
     for letter, keys in loads().items():
@@ -109,7 +116,24 @@ def tables(work):
                         continue
                     folder = work
                     position = keys.index(key) + 1
-                    expected.add(f"{label}-{key}.json")
+                    name = f"{label}-{key}.json"
+                    failure = work / "failures" / name
+                    if failure.is_file():
+                        d = read(failure)
+                        check(
+                            d["label"] == label
+                            and d["cell"] == key
+                            and d["position"] == position
+                            and d["binaries"] == build["binaries"]
+                            and d["cpu"] == build["cpu"]
+                            and d["kind"] in ("command", "os", "timeout")
+                            and hex64(d["error"])
+                            and d["source"] == files[menu[key]["benchmark"]],
+                            "failed command",
+                        )
+                        rejected.add(name)
+                        continue
+                    expected.add(name)
                 r = read(folder / "observations" / f"{label}-{key}.json")
                 h, c = sample_cost(label, key, position, build, menu[key], r, files, argv, tools)
                 if symbol in PAIRS:
@@ -127,11 +151,12 @@ def tables(work):
                     )
                 )
                 commands[symbol] = c
-            if len(commands) == 4:
-                for result in contrasts(list(commands.values())):
-                    outcomes.append(
-                        dict(member=group, cell=key, benchmark=menu[key]["benchmark"], **result)
-                    )
+            ordering = ("ww", letter + "w", "w" + letter, letter * 2)
+            for result in contrasts([commands.get(v) for v in ordering]):
+                outcomes.append(
+                    dict(member=group, cell=key, benchmark=menu[key]["benchmark"], **result)
+                )
+    check({p.name for p in (work / "failures").glob("*.json")} == rejected, "unexpected failure")
     check(
         {p.name for p in (work / "observations").glob("*.json")} == expected,
         "missing or unexpected measurements",
