@@ -1,0 +1,56 @@
+--- a/compiler/rustc_resolve/src/lib.rs
++++ b/compiler/rustc_resolve/src/lib.rs
+@@ -1350,3 +1350,3 @@
+ /// This is the visitor that walks the whole crate.
+-pub struct Resolver<'ra, 'tcx> {
++pub struct Resolver<'ra, 'tcx: 'ra> {
+     tcx: TyCtxt<'tcx>,
+--- a/compiler/rustc_resolve/src/build_reduced_graph.rs
++++ b/compiler/rustc_resolve/src/build_reduced_graph.rs
+@@ -344,6 +344,7 @@
+         for (i, child) in children.iter().enumerate() {
+             self.build_reduced_graph_for_external_crate_res(
+                 child,
++                &child.reexport_chain,
+                 module,
+                 i,
+                 None,
+@@ -353,8 +354,15 @@
+         for (i, child) in
+             self.cstore().ambig_module_children_untracked(self.tcx, def_id).enumerate()
+         {
++            // Unlike module_children, the iterator produces temporary entries.
++            let chain: &[Reexport] = if child.main.reexport_chain.is_empty() {
++                &[]
++            } else {
++                self.arenas.dropless.alloc_slice(&child.main.reexport_chain)
++            };
+             self.build_reduced_graph_for_external_crate_res(
+                 &child.main,
++                chain,
+                 module,
+                 children.len() + i,
+                 Some(&child.second),
+@@ -368,6 +376,7 @@
+     fn build_reduced_graph_for_external_crate_res(
+         &self,
+         child: &ModChild,
++        chain: &'ra [Reexport],
+         parent: ExternModule<'ra>,
+         child_index: usize,
+         ambig_child: Option<&ModChild>,
+@@ -397,13 +406,8 @@
+         // Record primary definitions.
+         let mut define_extern = |ns| {
+             let orig_ident_span = orig_ident.span;
+-            let reexport_chain: &[Reexport] = if !reexport_chain.is_empty() {
+-                self.arenas.dropless.alloc_slice(reexport_chain)
+-            } else {
+-                &[]
+-            };
+             let decl = self.arenas.alloc_decl(DeclData {
+-                kind: DeclKind::Def(res, reexport_chain),
++                kind: DeclKind::Def(res, chain),
+                 ambiguity: CmCell::new(ambig),
+                 initial_vis: vis,
+                 ambiguity_vis_max: CmCell::new(None),

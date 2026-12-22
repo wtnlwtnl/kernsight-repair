@@ -1,0 +1,13 @@
+--- a/compiler/rustc_resolve/src/lib.rs
++++ b/compiler/rustc_resolve/src/lib.rs
+@@ -1240,7 +1240,9 @@
+                     next_binding = source_decl;
+                 }
+                 DeclKind::Def(_, reexport_chain) => {
+-                    full_reexport_chain.extend(reexport_chain.iter().copied());
++                    if !reexport_chain.is_empty() {
++                        full_reexport_chain.extend_from_slice(reexport_chain);
++                    }
+                     break;
+                 }
+             }

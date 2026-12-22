@@ -76,6 +76,7 @@ OTHER_RESULTS = (
     "repair/native/followup",
     "repair/fusion",
     "repair/indexed/extension",
+    "repair/reexports",
     *SOURCE_GROUPS,
 )
 
@@ -257,6 +258,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/fusion_transfer.py")
         call("src/fusion_workloads.py")
         call("src/indexed_results.py")
+        call("src/reexport_results.py", event=162859)
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
         call("src/workload_cost.py")
