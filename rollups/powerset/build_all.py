@@ -112,7 +112,7 @@ def store_json(target, record):
     tmp.replace(target)
 
 
-def pack(lab, label, output, bins, jobs):
+def pack(lab, label, output, bins, jobs, *, selector=select):
     target = output / (label + ".json")
     sealed = bins / (label + ".tar.zst")
     if target.is_file():
@@ -120,7 +120,7 @@ def pack(lab, label, output, bins, jobs):
         check(r["source"]["label"] == label and sha256(sealed) == r["pack"], "snapshot changed")
         return
     print(stamp(), "building", label, flush=True)
-    rec = select(lab, label)
+    rec = selector(lab, label)
     rec.update(started=stamp(), jobs=jobs, cores=sorted(os.sched_getaffinity(0)))
     build(lab, jobs, with_rustdoc=STUDY.main)
     rec["ended"] = stamp()

@@ -40,20 +40,24 @@ def summarize_runs(label, runs, link=False):
     return {k: cost(group[k]) for k in keys}
 
 
-def diagnostic_witnesses(d):
-    for k, n in UI.items():
-        check(d[k]["file"] == n and d[k]["status"] in (0, 1), "diagnostic input or tool failure")
-    b, c, h = (d[k] for k in "BCD")
-
+def field_witness(b):
     def lines(diag):
         return {x[0] for x in diag["positions"]}
 
-    grouped = b["status"] == 1 and any(
+    return b["status"] == 1 and any(
         r["level"] == "error"
         and lines(r) == {6, 7}
         and {11, 16, 21} <= set().union(*(lines(n) for n in r["children"] if n["level"] == "note"))
         for r in b["reports"]
     )
+
+
+def diagnostic_witnesses(d):
+    for k, n in UI.items():
+        check(d[k]["file"] == n and d[k]["status"] in (0, 1), "diagnostic input or tool failure")
+    b, c, h = (d[k] for k in "BCD")
+
+    grouped = field_witness(b)
     accepted = c["status"] == 0 and not any(r["level"] == "error" for r in c["reports"])
     path = h["status"] == 0 and any(
         r["level"] == "note"

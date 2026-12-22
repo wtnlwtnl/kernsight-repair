@@ -57,8 +57,8 @@ def check_build(record, label):
     )
 
 
-def prepare_compiler(lab, root, bins, build, label):
-    check_build(build, label)
+def prepare_compiler(lab, root, bins, build, label, *, verify_source=check_build):
+    verify_source(build, label)
     pack = bins / (label + ".tar.zst")
     check(sha256(pack) == build["pack"], "different binary pack")
     sysroot = root / "sysroot"
@@ -86,10 +86,12 @@ def verify(record, label, cell, build, source):
     )
 
 
-def record_one(lab, builds, bins, output, label, cell, sources):
-    row = KEYS[cell]
+def record_one(
+    lab, builds, bins, output, label, cell, sources, *, tasks=None, verify_source=check_build
+):
+    row = (KEYS if tasks is None else tasks)[cell]
     build = json.loads((builds / (label + ".json")).read_bytes())
-    check_build(build, label)
+    verify_source(build, label)
     source = sources[row["benchmark"]]
     tag = f"{label}-{cell}"
     target = output / (tag + ".json")
@@ -98,7 +100,7 @@ def record_one(lab, builds, bins, output, label, cell, sources):
         return
     print(stamp(), "prepare", tag, flush=True)
     with fresh(lab / f"job-{cell}") as root:
-        env = prepare_compiler(lab, root, bins, build, label)
+        env = prepare_compiler(lab, root, bins, build, label, verify_source=verify_source)
         cargo = call([lab / "cargo-bin/bin/cargo", "--version"], root, env).stdout.strip()
         tool = call([lab / "vg/usr/bin/valgrind", "--version"], root, env).stdout.strip()
         args, leaf = capture(lab, root, row, env)

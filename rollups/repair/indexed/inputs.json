@@ -1,0 +1,1013 @@
+{
+  "builds": {
+    "split-p": {
+      "before": "0000",
+      "content": "db6366798211e36c1e23a3d17b6f08a5a1d78c878999c29abb25b5b6422f4e30",
+      "edited": "221d630bbda09ac1e35941ab4551b5b541d786e480f12a742ad724773b7d922b",
+      "label": "split-p",
+      "original": "4e0921280d6991cdb0f14004a683425039b836765919e182e5d43a665877bc41",
+      "previous": "3c477ffd034a1454757afbf577846ebd788633c3e9ad0afe0b58633cf61c3bd9",
+      "tree": "f4fdbb93a2d0380d26793ae1d9f863b581ff42c35429f4c904bd933af7d280fb"
+    },
+    "split-w": {
+      "before": "1101",
+      "content": "30c6713b7f6c4f5d52ecce9a31e4605deebd6a3200b3258f528b7ef579b8f8d9",
+      "edited": "221d630bbda09ac1e35941ab4551b5b541d786e480f12a742ad724773b7d922b",
+      "label": "split-w",
+      "original": "4e0921280d6991cdb0f14004a683425039b836765919e182e5d43a665877bc41",
+      "previous": "311ddadc2fbc1dd8e7cb6cfc63a58b5b138c38cdae3e00bd54fc937a5a4f6df1",
+      "tree": "5d0f7872d9a48e3d833bb0c8ab09e46225f0c3047eec6149f50146dad1057edb"
+    }
+  },
+  "earlier_suite": "1ae69d78dc7a9c2a9944a875dc83596538700fc72937472b5b3a91fb9be8ec6c",
+  "example": {
+    "name": "lint/dead-code/trivial-field-reads/grouped-diagnostic.rs",
+    "sha256": "4a2e107cc6e71854affd495f44f493874e783c0452fce39cba72fb0c1c35272e"
+  },
+  "inputs": {
+    "include-blob": "8f2dbd6b2075002a057e843d9650962045a31ff1933eba6e05441ae97eabc789",
+    "issue-58319": "ac1ed02069b33b2152a7e9c298e268412213040c5c2639625026f261168fd574",
+    "unused-warnings": "74793168a07e8d4fea083684ec9b648c0e056ce02d8940861f1d5f7928ec4a3d"
+  },
+  "later_suite": "45f12b8def508b1328182e0eb7de5e0ef9b4e58dab7828bac6866294a6f6f9b5",
+  "patch": "50d986fc3c32cdd0193dd8b4e0bdbc076a8e0ac833579e5c4fa89b8c1e3cbfc6",
+  "port": "93bdf6bc5547ae63e85052f2ba2370625fda586bf7e739a3d75eddab84205236",
+  "ui": [
+    {
+      "name": "associated-consts/associated-const-dead-code.rs",
+      "sha256": "0a4f030cd0d3f7d850f5344edcd0e1702cf14b6dd5951177887b73ba54e2f059"
+    },
+    {
+      "name": "associated-consts/associated-const-underscore-dead-code.rs",
+      "sha256": "f074f9e16e6f2f2948064a7b48a4825f8f8facb190ec3cd52188f6202382a33f"
+    },
+    {
+      "name": "attributes/used/used-not-dead-code-lint.rs",
+      "sha256": "099e2d93e5a13cf83cc010f2f06e625e949fd7b7a023fbd17420a8a7ecd4f2e3"
+    },
+    {
+      "name": "comptime/link-dead-code.rs",
+      "sha256": "d87a372d018104668618221608348ff626e6f45b5a2cb5ce932e10d88102e62e"
+    },
+    {
+      "name": "consts/long-constant-evaluation-cause-dead-code.rs",
+      "sha256": "adcb46835dc8447a2c0eb1afeb632e836f74ea70becaf8656007ec65df3fa47b"
+    },
+    {
+      "name": "derives/attr-macro-changes-type-kind.rs",
+      "sha256": "f2faba16fcb6d5025933f244b2bdf7131faae4f7e2de37fcc542d212756017ad"
+    },
+    {
+      "name": "derives/auxiliary/derive-marker-tricky.rs",
+      "sha256": "3880b85d9ed356e18102bb1150125a4a6525ffde3bb2ae0cfaf3a40f76e33219"
+    },
+    {
+      "name": "derives/auxiliary/derive-no-generics.rs",
+      "sha256": "68998a394ce7891927b941eb460eb95e01c8f4493d0f7a2b4a19595312ea8d92"
+    },
+    {
+      "name": "derives/auxiliary/derive-no-std.rs",
+      "sha256": "d8d8c9cd675135b11b2f3320977b67baf5c6c97aa65cb6c580fe4f6f0e31f298"
+    },
+    {
+      "name": "derives/auxiliary/generated-enum-derive.rs",
+      "sha256": "0cae3a7e5066b564bd7b05f998c2644eb18c027afc76cba0523b75564d724d32"
+    },
+    {
+      "name": "derives/auxiliary/struct-to-enum.rs",
+      "sha256": "42e82f5a1503bdcb74e4ebf53541999f055d8163b32a3b9e89e6f1d2fb6712cc"
+    },
+    {
+      "name": "derives/clone-copy/clone-ref-to-dst.rs",
+      "sha256": "16aa31f7a172f5ed9d17aa0472dd27db35c2d42fff14b4ba058fe5e9de1e680a"
+    },
+    {
+      "name": "derives/clone-copy/clone-vector-element-size.rs",
+      "sha256": "ebb62db6ccca6e365e8b37458f763035dcde087b9abc8316e605dceaf28f25c5"
+    },
+    {
+      "name": "derives/clone-copy/copy-drop-mutually-exclusive.rs",
+      "sha256": "d95fc5effbcc9bbb4e99289c9d61698e104be9fc3ca86fe52b0a962d2b0d0997"
+    },
+    {
+      "name": "derives/clone-copy/derive-clone-basic.rs",
+      "sha256": "bdbb0e130683592880aceb704537f0fcd3f25b0173caf8fe0db7c6e368022a86"
+    },
+    {
+      "name": "derives/clone-copy/derive-copy-clone-non-copy-field-diagnostic.rs",
+      "sha256": "037f6bb77d0590548d5952312dab154a0bd1fe4d14521652b066fe38c64ecf11"
+    },
+    {
+      "name": "derives/clone-copy/derives-span-Clone.rs",
+      "sha256": "b1b920db732a7a52706edcd81585c1972daee74c2e54e53cd80d2e8dddbc22f7"
+    },
+    {
+      "name": "derives/clone-copy/deriving-copyclone.rs",
+      "sha256": "1c9e5d41b181fe6e5091ddcce5a25ccb4ed4c402ab0abf89b7e4d1901094ed90"
+    },
+    {
+      "name": "derives/clone-copy/duplicate-derive-copy-clone-diagnostics.rs",
+      "sha256": "c0a33e4d52651fe11da51bf9b041d617f7e49bf7e29765f2bc1a6c86507a3f77"
+    },
+    {
+      "name": "derives/clone-copy/misbehaving-clone-impl.rs",
+      "sha256": "3b693bfe5c48783c47922f8127db294423a47960d17c3bce115bac4988449ea3"
+    },
+    {
+      "name": "derives/clone-debug-dead-code-in-the-same-struct.rs",
+      "sha256": "5272e8c959dfe66ed211174626b676c4b4e09764e6edf0171393395ba97ba2fa"
+    },
+    {
+      "name": "derives/clone-debug-dead-code.rs",
+      "sha256": "154567858a0d866096a53d2d88870902f4c6bcc4171a8cf2e22874fa19bf1a52"
+    },
+    {
+      "name": "derives/clone-include-gat-hrtb.rs",
+      "sha256": "e6cb38c1d6a8efc10f175477ee753392673c673aa3bbc029f9b5f276870d6875"
+    },
+    {
+      "name": "derives/coercepointee/auxiliary/another-proc-macro.rs",
+      "sha256": "27c3256e3a6b86e1554cafe84597e0db113b2cf7b6bab96f7d37f79d8cf53b9c"
+    },
+    {
+      "name": "derives/coercepointee/auxiliary/malicious-macro.rs",
+      "sha256": "4b7939be317ac59c93cf19e3e3105cce54c282713cd70a841fec9547d35202af"
+    },
+    {
+      "name": "derives/coercepointee/built-in-proc-macro-scope.rs",
+      "sha256": "3e787455a1fcccec80d0f1ca013276530d8a597e9ed921646cf415bc352e4f42"
+    },
+    {
+      "name": "derives/coercepointee/coerce-pointee-bounds-issue-127647.rs",
+      "sha256": "cac34a6dded89d8facf00237eac71e6ff3f78233ae6bcdf775bd4ad9132820b3"
+    },
+    {
+      "name": "derives/coercepointee/deriving-coerce-pointee-expanded.rs",
+      "sha256": "30255f9b57a0169718ea7cc9da690592ceb80ff714277b9573fb851aae84d537"
+    },
+    {
+      "name": "derives/coercepointee/deriving-coerce-pointee-neg.rs",
+      "sha256": "175f8fbff9eb9a03ad4e201f93140dae822595cd36e0fe5edd969972c7bc7699"
+    },
+    {
+      "name": "derives/coercepointee/deriving-coerce-pointee.rs",
+      "sha256": "b65837deb00ee17b7e480e4549227a4c13df94547ddbdb426701e9b39bcde075"
+    },
+    {
+      "name": "derives/coercepointee/proc-macro-attribute-mixing.rs",
+      "sha256": "4bbff642259209044df1aaa42c9fc5b9d2122e9777d1d30ab701b0f9b1402a8b"
+    },
+    {
+      "name": "derives/debug/derive-Debug-enum-variants.rs",
+      "sha256": "1daf61d637425ecd34fb82dc6842ee634e4a8b16408da2bfc7f89091d44819f0"
+    },
+    {
+      "name": "derives/debug/derive-Debug-use-ufcs-struct.rs",
+      "sha256": "01088cea2c816e73eaf4a28e0764a23d0bbfc60b6cb1f6d3d248207246f46504"
+    },
+    {
+      "name": "derives/debug/derive-Debug-use-ufcs-tuple.rs",
+      "sha256": "0a7a4a500d965afe1305fdf60128bce7acb37b0b576d38906f54a729d046b8ad"
+    },
+    {
+      "name": "derives/debug/derive-debug-2.rs",
+      "sha256": "b7c241534c2ae716197db1e5cfc73f5ecab14ea2fa3fb8e466e249ac3b6995e7"
+    },
+    {
+      "name": "derives/debug/derive-debug-generic-with-lifetime.rs",
+      "sha256": "dcd087b1927809f757d0dcb81bc2f0b22224370ac404efe0206cf9ba571231fa"
+    },
+    {
+      "name": "derives/debug/derive-debug-newtype-unsized-slice.rs",
+      "sha256": "cc0a9b54f236a49f1913ef3b86b12f70b1444d2d3f703ba5e37c63b0dd03dea7"
+    },
+    {
+      "name": "derives/debug/derive-debug-uninhabited-enum.rs",
+      "sha256": "cbfa67c57761f0aea72bf13614fe7bd258ed0b9e7b43998f293e25d3cfb41ce0"
+    },
+    {
+      "name": "derives/debug/derive-debug.rs",
+      "sha256": "ae4b175c7aea73dd853e505fa9cdfb1bf8a9e7fcadfffc6ad0dee4779e2c5f61"
+    },
+    {
+      "name": "derives/debug/derives-span-Debug.rs",
+      "sha256": "6b824ead1c25a447bfe93a80deba234bee43ada6e8b3b6bd8ff4debabb2cade2"
+    },
+    {
+      "name": "derives/debug/nonsense-input-to-debug.rs",
+      "sha256": "4aa13433b137ffc66832b08d7dc794abbff6f82b89aa902e0ae39ac15de223f2"
+    },
+    {
+      "name": "derives/default/attr-macros-fieldless-types.rs",
+      "sha256": "066e3f21b617aaaec72ec8fde3adf1d73313b0b45e0e94d67f5f2d9e19c3a3c0"
+    },
+    {
+      "name": "derives/default/auxiliary/rewrite-fieldless-type-kind.rs",
+      "sha256": "024f220fa765472792d20918e362b43e9569d43da4dae4f23d6d406a89cfc962"
+    },
+    {
+      "name": "derives/default/derives-span-Default.rs",
+      "sha256": "9c0c9c84595aecaea9c3d4f3e0bc93cf6f43acb56f27b62cb11c51591fe8efe9"
+    },
+    {
+      "name": "derives/default/deriving-default-box.rs",
+      "sha256": "fdd35f797e3718b7e2a5be801fa14f0c4afe2fd2747a0e86933e9b3f8e472449"
+    },
+    {
+      "name": "derives/default/deriving-default-enum.rs",
+      "sha256": "f550008cbf47ac956d5eb25411fa54f5ca4d9d3c48617db20a7367fb67c0d277"
+    },
+    {
+      "name": "derives/default/multiple-defaults.rs",
+      "sha256": "e3245d3a27c2459d39ec880289104009d979537f81489b349b2066d3792f260b"
+    },
+    {
+      "name": "derives/derive-assoc-type-not-impl.rs",
+      "sha256": "bca08295ea68f93dfd8b3bce742dc3d714077afec3677edf222545272809eb97"
+    },
+    {
+      "name": "derives/derive-compound-arities.rs",
+      "sha256": "58fdeb2d490297b18059dda74c7990d3b025897a971f8019dd0b3dbfbdeb6316"
+    },
+    {
+      "name": "derives/derive-deadlock.rs",
+      "sha256": "17e8317cb55d3e944d7dcdcdcd7b16f8beb03cb15ff9e41a674c033e2c04184f"
+    },
+    {
+      "name": "derives/derive-enum-repr-packed.rs",
+      "sha256": "740f189b7092af18f2e4ebf8426dbbed12c69e91643ef588ca4b142384eadccc"
+    },
+    {
+      "name": "derives/derive-error-identifies-unsafe-trait-name.rs",
+      "sha256": "c5337467df15a1c9ef56e09eb387367aefed8f9020b7b354588c0ad670ab564e"
+    },
+    {
+      "name": "derives/derive-hash-on-unit-struct.rs",
+      "sha256": "fe924fdf851b84c64b430392d70e76a234d0baf45c78373c6f709e53b61e464b"
+    },
+    {
+      "name": "derives/derive-hrtb-for-bare-fn-field-with-lifetime.rs",
+      "sha256": "2e6168be16405fd46d0ccb8a44ae6fd3ae0debe9bd5c27fb3fe728415d25e9dc"
+    },
+    {
+      "name": "derives/derive-hygiene-struct-builder.rs",
+      "sha256": "0b94b79ccc76b7b1201512349411c85a1745486bd72dfda2acdcbab547538148"
+    },
+    {
+      "name": "derives/derive-hygiene.rs",
+      "sha256": "67fa257837dba8ea5c5dc14454cf9f794af7706e19a7789a158a4a68df248910"
+    },
+    {
+      "name": "derives/derive-macro-const-default.rs",
+      "sha256": "512cde395ba2cdbda5bbee7cb9eecbc9133b421c8ed0053415c86b29ddb21268"
+    },
+    {
+      "name": "derives/derive-macro-unsupported-type-params.rs",
+      "sha256": "aadfa243835c6c1533f31ae1734b8c7c79c2c64492c14776702a5597134071e4"
+    },
+    {
+      "name": "derives/derive-marker-tricky.rs",
+      "sha256": "092d82f9c7d5d34d750c62ec4a964387b29ffd7e4f0bd8e095ea17f90d68b5e5"
+    },
+    {
+      "name": "derives/derive-multiple-with-packed.rs",
+      "sha256": "7680cdd2eff745d8641465617f64413ac2ff290cc863d5e778a06686e6b8cdff"
+    },
+    {
+      "name": "derives/derive-no-std.rs",
+      "sha256": "e6313a8fed85eb121f6ec88f63bedc06c15097bc0ec558f993740909b23bcbde"
+    },
+    {
+      "name": "derives/derive-on-drop-type.rs",
+      "sha256": "d4172daaf012a997ab37b3b460a308364349d48b3d8352b3216253b0f62e8c97"
+    },
+    {
+      "name": "derives/derive-on-trait-item-or-impl-item.rs",
+      "sha256": "aad137c27b20e5f0683ff32294d5b252af1537aa5fa43e108a93f3e65c14a456"
+    },
+    {
+      "name": "derives/derive-renamed.rs",
+      "sha256": "c46773d24b0ec608df3f0721105db50883b966219c5fad8c9b8749f0186c5766"
+    },
+    {
+      "name": "derives/derive-static-str-field.rs",
+      "sha256": "98d36fb38d048eee1a874883cc18836f2a7442f99ce2c047f3c01be69aee3b59"
+    },
+    {
+      "name": "derives/derive-type-with-reference.rs",
+      "sha256": "824c81010da0556b40e212e2c75350e05a6de9f7cc9a5ada35a0967ae7abad84"
+    },
+    {
+      "name": "derives/derive-with-where-bounds.rs",
+      "sha256": "774ea1e42f8ba4784acdc93391d4accc1ffbed21da87bc683e65d6b65c087278"
+    },
+    {
+      "name": "derives/derived-trait-requires-field-impl.rs",
+      "sha256": "45ff005821401b956e799e743c47b2b8600320c58ae8abbddf5dcbdec9c5946a"
+    },
+    {
+      "name": "derives/derives-span-Hash.rs",
+      "sha256": "4d80ba24c26b51918d3fa36dd03110ca75bffc6f033e7accdacf8d2ad6959b72"
+    },
+    {
+      "name": "derives/deriving-all-codegen.rs",
+      "sha256": "235a0e9b0f40c7a4afc9efbbb01e41da7489e57e8f7fbc055b475cb7b0d017ac"
+    },
+    {
+      "name": "derives/deriving-associated-types.rs",
+      "sha256": "5089927146e74aad467f54e5c8e92f52b45a90e35b13869652d32d4cfec1a9c8"
+    },
+    {
+      "name": "derives/deriving-from-wrong-target.rs",
+      "sha256": "07233f1160383ff12de3074b732c762c619c2cdcb272fe2e9f2e97c128a5dfd0"
+    },
+    {
+      "name": "derives/deriving-from.rs",
+      "sha256": "bac1d1bde799113ccdcee4fb3517cf23e5a500d57a321cc7e425db8e92a7ea2a"
+    },
+    {
+      "name": "derives/deriving-hash.rs",
+      "sha256": "7d7bbee73540bb7f0e32bdfed3cea5d367dce254733c3c30db094efe82654f29"
+    },
+    {
+      "name": "derives/deriving-in-fn.rs",
+      "sha256": "222786f00e17aa3e7519525cac8fcb221539f46bf45605d21594b5e9c60debeb"
+    },
+    {
+      "name": "derives/deriving-meta-empty-trait-list.rs",
+      "sha256": "e30af247f858d456e727fe9b42865f69c6c8718604993f4ead1f1ae7a12d64cb"
+    },
+    {
+      "name": "derives/deriving-meta-unknown-trait.rs",
+      "sha256": "a7253c0a5c26cc4d3e6dfe9032e0af12596393e738abaefb06118e2fa45a25eb"
+    },
+    {
+      "name": "derives/deriving-no-inner-impl-error-message.rs",
+      "sha256": "3647ef65bcca5953ad4991f4810408ff0009d135d2a9e3ce51ecd15e3f007456"
+    },
+    {
+      "name": "derives/deriving-non-type.rs",
+      "sha256": "d5bdbf4be58a2f77b077d9d508c34e2a470a80e7019986d33645a6b9dab0efb0"
+    },
+    {
+      "name": "derives/deriving-with-helper.rs",
+      "sha256": "cbf938a144820750b74064f1aa106cd3cb2eeedcd2f5d3d107c801a146ceaac1"
+    },
+    {
+      "name": "derives/deriving-with-repr-packed-2.rs",
+      "sha256": "56d97dd031d8b9ddf2a80857b354f66f66bd55f2b292e6f8c87d058a530997e7"
+    },
+    {
+      "name": "derives/deriving-with-repr-packed-3.rs",
+      "sha256": "c43aa78933781d1606843ee6890d8ab996e6cb8fbd9d9470411f685eb8af6d51"
+    },
+    {
+      "name": "derives/deriving-with-repr-packed-move-errors.rs",
+      "sha256": "0ed62b1af8ed2f9e42eea51a59fff63cb9606c3a9e0906eee10e4db46525db3b"
+    },
+    {
+      "name": "derives/deriving-with-repr-packed-no-clone-suggestion.rs",
+      "sha256": "02129809f25e1e5e99c9ebeaae8dbb58272ed7f4cf0f54633388a7d893742d00"
+    },
+    {
+      "name": "derives/deriving-with-repr-packed.rs",
+      "sha256": "d33f4ee3da00294d3e58ea5f04b9acff96736d45605b202dee9b52fc3a6e1551"
+    },
+    {
+      "name": "derives/eq-ord/derive-eq-check-all-variants.rs",
+      "sha256": "5418fe21050a23ba18a8282b43d54448f8b047ef7209eae31838e47159ca36ed"
+    },
+    {
+      "name": "derives/eq-ord/derive-partial-ord-discriminant-64bit.rs",
+      "sha256": "86f15765110207f425138c4235430538adb44f738f749172e8196a081682efd1"
+    },
+    {
+      "name": "derives/eq-ord/derive-partial-ord-discriminant.rs",
+      "sha256": "7eaad7291877dc39e258563e4c71743895486c64fa4e90d2224f8caa1f56770b"
+    },
+    {
+      "name": "derives/eq-ord/derive-partial-ord.rs",
+      "sha256": "df0bbdcfb5db5417e5a45784395ca83ee94f1a66626e2ccb7b748867d3f48beb"
+    },
+    {
+      "name": "derives/eq-ord/derive-partialord-correctness.rs",
+      "sha256": "dda1c70b4e9c76776fb2ee59bc825e8d781c24764d4143bba230863dd5087cbb"
+    },
+    {
+      "name": "derives/eq-ord/derives-span-Eq.rs",
+      "sha256": "818cd1c3f9bcf33834ac220ffb97c483edd490d431a0ef7d69eae1fdd7770653"
+    },
+    {
+      "name": "derives/eq-ord/derives-span-Ord.rs",
+      "sha256": "3a6353b29cb5ab393dbc217b72d986e3a930ebae068b15416631fd3e1c3a703c"
+    },
+    {
+      "name": "derives/eq-ord/derives-span-PartialEq.rs",
+      "sha256": "58109fd82992236e70d9cc7c350d7672db20d4b3468c4cdcff78dd4553bd22c4"
+    },
+    {
+      "name": "derives/eq-ord/derives-span-PartialOrd.rs",
+      "sha256": "dc29da6056512886fae4d308341ac6d36159ddeaeb46fb0d59c50eee4c66eba6"
+    },
+    {
+      "name": "derives/eq-ord/deriving-cmp-generic-enum.rs",
+      "sha256": "b23ecd0e516e1bd2ded225f15e20197d2e8dece6eb967bb61e222227af5c57cb"
+    },
+    {
+      "name": "derives/eq-ord/deriving-cmp-generic-struct-enum.rs",
+      "sha256": "ae37592208788cf5883772a624866b29c2a1b545a46618758e62a646f362efeb"
+    },
+    {
+      "name": "derives/eq-ord/deriving-cmp-generic-struct.rs",
+      "sha256": "2414ce7a32ceb4aa239eb773e5cbd52cde884d71b127fda3db52bd341b0f4825"
+    },
+    {
+      "name": "derives/eq-ord/deriving-cmp-generic-tuple-struct.rs",
+      "sha256": "5a13bd32cdae76ff4dc3fc48d058257b98a21a113e6e6e1f3f0b02c30dfad977"
+    },
+    {
+      "name": "derives/eq-ord/deriving-cmp-shortcircuit.rs",
+      "sha256": "ce7f6aa79ace6a83a25de216f7badaac5ec67d9f250fcea1f652d72bc4cf8815"
+    },
+    {
+      "name": "derives/eq-ord/deriving-eq-ord-boxed-slice.rs",
+      "sha256": "fe8e0dca79fcdf91deb57a374babe4f671f19b60b074e1f0deead1fb2a2a6e0c"
+    },
+    {
+      "name": "derives/eq-ord/deriving-self-lifetime-totalord-totaleq.rs",
+      "sha256": "5efc8dcb158fbda5b56136f6503df995a3deb18744194c3c1b94c4daca259b3a"
+    },
+    {
+      "name": "derives/eq-ord/do-not-suggest-calling-fn-in-derive-macro.rs",
+      "sha256": "1602167c4b49e9678d920c900502db8cb5c43c7605cb5659f25b0a9eaedd4806"
+    },
+    {
+      "name": "derives/eq-ord/internal_eq_trait_method_impls.rs",
+      "sha256": "64f9a8b8d9dbf28f45d8512fe0b13deed32c82baf9cb868c9e5d1bc140cd5b4b"
+    },
+    {
+      "name": "derives/eq-ord/invalid-derive-comparison-34229.rs",
+      "sha256": "b7a41fac8332d5821c3fdde2611c1e13da93aa7858c6ce95b68dabc19d93c0b9"
+    },
+    {
+      "name": "derives/generated-derive-suggestion-issue-148207.rs",
+      "sha256": "89c42225bbb60ea4c0f315a71820584236431d038d9f71f2f762640a673e4868"
+    },
+    {
+      "name": "derives/hash-on-compound-types.rs",
+      "sha256": "21488ead2fa51e2dbfc8178bc4b5331d44bbf5acf2f6aa68162bf9d4fd5b4c08"
+    },
+    {
+      "name": "derives/imperfect-derive-advanced.rs",
+      "sha256": "e7a123912ce2337ac1c17dc83a8442ed59e60afed92396e3365f5d13ce1551a5"
+    },
+    {
+      "name": "derives/imperfect-derive-copy.rs",
+      "sha256": "09d01adeb1ce33afe8380aaf8fe5283c0152c6d2a71a8b7c8502d1b4a061f0c7"
+    },
+    {
+      "name": "derives/imperfect-derive-higher-ranked.rs",
+      "sha256": "af17194384074b96e69ee5a10b3cb1d3e0ec146d0ba929288a39bd402be7ebc1"
+    },
+    {
+      "name": "derives/imperfect-derive-phantom.rs",
+      "sha256": "23242500e5ae0f66f957c8f0583b630e42d543c548f5d8155314ea4c0f7b4b8b"
+    },
+    {
+      "name": "derives/issue-36617.rs",
+      "sha256": "69a3563d8ecc8ee15dc71914d48f3bda2d912dd3c99f4498f6b18d4e0eee78eb"
+    },
+    {
+      "name": "derives/issue-43023.rs",
+      "sha256": "79f9133db62f07f19d367ffde02525a9fc17c7b27191413e2e01d0d7398a0caa"
+    },
+    {
+      "name": "derives/issue-91492.rs",
+      "sha256": "679f5a365fcc35c9258239b8f6b70f582fef644ee9fb6536b0e9a5e78e192e7b"
+    },
+    {
+      "name": "derives/issue-91550.rs",
+      "sha256": "9e4dc0063bdc3345196767df94b22b92d71d84e7aadc0b6a02ae8b17df9fbd99"
+    },
+    {
+      "name": "derives/issue-97343.rs",
+      "sha256": "b0db216091ba93fdad47c83a695a5ec936fdd4b030a87fe52b56feaf59a02442"
+    },
+    {
+      "name": "derives/no-ice-on-derived-copy-with-associated-type-field.rs",
+      "sha256": "f522d90878c7128c952b424fc6a572939facff1edbb48272a45f95c642d7e5ea"
+    },
+    {
+      "name": "derives/no-ice-on-path-style-derive-macro.rs",
+      "sha256": "a8ef8f6852ca9004b45e12f2f7a9dacaf450a0b04533c87452c2186fe196928f"
+    },
+    {
+      "name": "derives/no-send-sync-derives.rs",
+      "sha256": "f0fde167a9e4560ff04befb62196b2b1b5de423682201c64c93ed63c6bcf141f"
+    },
+    {
+      "name": "derives/no-spurious-unused-variable-warning-on-derive-hash.rs",
+      "sha256": "9039b8f0970cefdc6c01aea1ae5fec6ffede140b5c2af44f195d34d7c096d539"
+    },
+    {
+      "name": "derives/redundant-derive-note-on-unimplemented.rs",
+      "sha256": "c3d3926c0eca4b01fa4cb622983c2752f0a67945ca32d5d689095898f1c0691c"
+    },
+    {
+      "name": "derives/six-hundred-fields.rs",
+      "sha256": "21e631acf1e82bd8848ff714a4aa67db01b05d09a1715637006cf77ed43d4428"
+    },
+    {
+      "name": "derives/ufcs-in-derive-hash.rs",
+      "sha256": "b4ac3790366f63abfe2cf727a5e697d809d1eddd3c81db9cf30001f1ed71d5d0"
+    },
+    {
+      "name": "enum/dead-code-associated-function.rs",
+      "sha256": "3e3c13bf8b9bd95666c1f64dea5c5b24818b8b2f4e74a07f7b6d2ca51a03db0f"
+    },
+    {
+      "name": "inference/infer-result-type-through-dead-code.rs",
+      "sha256": "77688ff434f8c35cf638b7f368a3639f45c093d8e008f506667dd69bc23808e2"
+    },
+    {
+      "name": "instrument-coverage/msvc-link-dead-code-inline-always-85461.rs",
+      "sha256": "6509ff58d9be9604e8766236869ec0626a5f9e0a12c5597793d4572b189fc1ff"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/allow-dead-code-transitive.rs",
+      "sha256": "1b06431f6d886089888962b091031dd8791e4027a74ec06d3590b8fc9a387244"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/allow-lint.rs",
+      "sha256": "0636865c49ea26beafeb3a715600d7e910d44d2244834ea47b7dec8b04fb5aaa"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/basic.rs",
+      "sha256": "874b62733aea287e9c106d27c2f6926008dce25999239c574787e5f0027b2fe4"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/binary-normal.rs",
+      "sha256": "f3ba1866b4d09027112b159f5c53114f40c56abc40b0b4f21c00e0178ad93706"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/binary-test.rs",
+      "sha256": "ac7c2eff52f59cee02ee10a7c9099e0b38954e3770fb5bde8db386e038e2ac51"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/deny-lint.rs",
+      "sha256": "28dd230090cfba0715b3093a1af42be5c9b46a8f3901e7a9fa041028ed6ddc97"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/interaction-allow-dead-code.rs",
+      "sha256": "73950cfaacaae171dcd9123681c93d2f6f9f32afef605acce02b532adf636f3f"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/interaction-allow-unused-pub.rs",
+      "sha256": "691b040fd3d36c20f1dbb65a7c6c9c65c8dc42f86502c510a167cf3c9895167d"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/interaction-deny-dead-code-only.rs",
+      "sha256": "7641d881f91b09d7dfc46eb2c757922b81cfe058871e82cd58c304e2fdf557b7"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/library-normal.rs",
+      "sha256": "1421d0efab99c4e21a50b94fc84150281f2ac7a0bf5e5595d5f0bc8f91d82d41"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/library-test.rs",
+      "sha256": "5bf3267ec6c3da9440206fdff84dad3f5592d0b4766aae26fce26522421d8922"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/library.rs",
+      "sha256": "f52cedf09c32431bb5fc55182f3ec6045eca6c03e8908dd5a0c237f2b78e484a"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/no-mangle-items.rs",
+      "sha256": "c84ae5330c0b3569f95c919018d11cad5dd61a56e6c94818d60a6fcaa0abf7ab"
+    },
+    {
+      "name": "lint/dead-code-pub-in-binary/test-no-crate-type.rs",
+      "sha256": "6484ed33c9eaa6e9c1eebd4812362ed125774886c2878efec16535df1062e02b"
+    },
+    {
+      "name": "lint/dead-code/alias-in-pat.rs",
+      "sha256": "72d8e58c61e319b823f3f89fde84fefc5861db3f157b81c1498bed3fd52724f7"
+    },
+    {
+      "name": "lint/dead-code/alias-type-used-as-generic-arg-in-impl.rs",
+      "sha256": "723f57f3b7df84c57aea6225f3a7fc455a00a58dfcb58143204fa27ef1daf822"
+    },
+    {
+      "name": "lint/dead-code/allow-adt-propagation-to-impls.rs",
+      "sha256": "785c3dd22f4895f5bccb359883805ca07c00028306765dfd0bbbd61581a155ac"
+    },
+    {
+      "name": "lint/dead-code/allow-dead-code-propagation-to-impls.rs",
+      "sha256": "6746238eab5e5decf9bb8853445f02fe172398ef36f2ad74493f3fdd62a342a6"
+    },
+    {
+      "name": "lint/dead-code/allow-derived-inherent-impl-issue-102190.rs",
+      "sha256": "3bad939638dc57ce6bef950cc101b2816853ddba6c36c3d517425b92dbd03ad4"
+    },
+    {
+      "name": "lint/dead-code/allow-or-expect-dead_code-114557-2.rs",
+      "sha256": "b301912737a7c3570b3f2f42d65791d9eaab3ceae50f058e15280097a24e30cf"
+    },
+    {
+      "name": "lint/dead-code/allow-or-expect-dead_code-114557-3.rs",
+      "sha256": "deaf602c289691ef1dcb8e7388147f49309c63fc127963fd1c0e14abe240e6bc"
+    },
+    {
+      "name": "lint/dead-code/allow-or-expect-dead_code-114557.rs",
+      "sha256": "fabc2648d9e688c6196864e36bcd4d780d7d5d93bd3812d46b3a9a96bbcb5b29"
+    },
+    {
+      "name": "lint/dead-code/allow-trait-or-impl.rs",
+      "sha256": "b1700f5512373c6090cc3e818718db1cf7c918704a554eaa922fc4ab0b1ce29b"
+    },
+    {
+      "name": "lint/dead-code/allow-unused-trait.rs",
+      "sha256": "ce60cfd812311d9b1ef0b4ea5553d7fae9e86e05cb49cb01acf568ef8418aede"
+    },
+    {
+      "name": "lint/dead-code/associated-type.rs",
+      "sha256": "949a3870fbe3a51b4365a7915d699878d4b767f54b7a177ff4d24bab06db7faa"
+    },
+    {
+      "name": "lint/dead-code/auxiliary/generate-inherent-impl-with-input-spans.rs",
+      "sha256": "0654a6082cbf1b00ea5090b6d3a7e37b9c8f897d491f55a2302446dfc9bd6de1"
+    },
+    {
+      "name": "lint/dead-code/auxiliary/no-dead-code-reexported-types-across-crates.rs",
+      "sha256": "f97e4d6aa30fdd7fb88369880649a5f8cfabab384270193d1ecb925aafac0b2c"
+    },
+    {
+      "name": "lint/dead-code/basic.rs",
+      "sha256": "b09fa64851f5a6b28afe9d0385f886fabe7c350646cc55ec4fde2f00bf5a3039"
+    },
+    {
+      "name": "lint/dead-code/closure-bang.rs",
+      "sha256": "56c225fe735127a50a351948882bb76557996f72f7571204523b27ea8d8e3cad"
+    },
+    {
+      "name": "lint/dead-code/const-and-self.rs",
+      "sha256": "3398ef5c5060a477f67882019ab5b0610dceaa5673249f61646873c00583ea89"
+    },
+    {
+      "name": "lint/dead-code/const-arg-used-in-pub-trait.rs",
+      "sha256": "b683e4248c2c144671f8627b0528dccf17e4cc55c8ebf023c51b43ffdf999828"
+    },
+    {
+      "name": "lint/dead-code/const-fn-used-in-impl-header.rs",
+      "sha256": "a9a5eaacc082e597c943d00b74018a3ef473f133e2d3b2399ff6758c26faf9e7"
+    },
+    {
+      "name": "lint/dead-code/const-underscore-issue-101532.rs",
+      "sha256": "e4f04ea7a08dc0bc48ca0dbe3e25d77f6ac40d491f0b553121b49b23279d59df"
+    },
+    {
+      "name": "lint/dead-code/const-underscore-issue-142104.rs",
+      "sha256": "b91398753a3b760b1a200e9c2f994ae8666dc4e05351248fefe47e061561a7ec"
+    },
+    {
+      "name": "lint/dead-code/empty-unused-enum.rs",
+      "sha256": "4882b34f153ac1722e3640171dd0dfca04d48f98980bdc75b8c05a264b3a0063"
+    },
+    {
+      "name": "lint/dead-code/empty-unused-public-enum.rs",
+      "sha256": "68d8007fdcb2cc24d10ee7f70f465a51f558b019bac8b8e7f195cf82acb51c2a"
+    },
+    {
+      "name": "lint/dead-code/enum-variants.rs",
+      "sha256": "fcb419a6045dc3941203c3a5767e80f4963be16099869ff3f5506419460bdd16"
+    },
+    {
+      "name": "lint/dead-code/expect-dead-code-152370.rs",
+      "sha256": "57918eda817242d3c2c74460950556b5aea80049b1dadd4c52df555f9a028827"
+    },
+    {
+      "name": "lint/dead-code/expect-dead-code-154324.rs",
+      "sha256": "a45fb2badc5c551955898ea89c643ae1ec5391673e537a87d2d7bcf7fcb539bf"
+    },
+    {
+      "name": "lint/dead-code/expect-dead-code-field-read-in-dead-fn.rs",
+      "sha256": "36228f43173f82cd33e79ca2c856ef87df939c0d2d55633c53e5b32819ace895"
+    },
+    {
+      "name": "lint/dead-code/expect-dead-code-through-non-expect-item.rs",
+      "sha256": "85cf30ab998962be57b2902efa0478c60d969584bc58f42fc748f97fd87bdf1e"
+    },
+    {
+      "name": "lint/dead-code/expect-on-assoc-fn-issue-148861.rs",
+      "sha256": "f545204b44bdbc162417f87520fcb89a2fc0a371b1adf08dd504ace9f63e6e7c"
+    },
+    {
+      "name": "lint/dead-code/impl-trait.rs",
+      "sha256": "2d30a0002639ab9fe78eb8e951fa96a0a7a2376c0451bb33962c528bea71d599"
+    },
+    {
+      "name": "lint/dead-code/imported_main_dead_code_under_test.rs",
+      "sha256": "c4051bd8199a911cc5764d3aa7a2cf9e62aafa3c838c2bcad0dfced6e5d2f990"
+    },
+    {
+      "name": "lint/dead-code/imported_main_glob_under_test.rs",
+      "sha256": "6a83c12f4a22c6147578e13e4bde2d7b75486d82c03d2dc3f0ab65a24bafb006"
+    },
+    {
+      "name": "lint/dead-code/imported_main_path_under_test.rs",
+      "sha256": "fc6f7b6c1503bac231892f508cd8315ebba9ff83520c0049cac7109ba1508b0b"
+    },
+    {
+      "name": "lint/dead-code/imported_main_renamed_from_mod_under_test.rs",
+      "sha256": "9748b5a482c1360255c9dc5c8d30a14118290ab2fddf644a24f7b81cea073ee4"
+    },
+    {
+      "name": "lint/dead-code/in-closure.rs",
+      "sha256": "a31900efba5d26b70faa54ffc4edbeacf4321c9e6e64070fdf93c751d4fb0069"
+    },
+    {
+      "name": "lint/dead-code/inferred-generic-arg.rs",
+      "sha256": "81f7e0c2233780b6fa8597b707d2ff7028be48cf35441214b919b00e78f919b4"
+    },
+    {
+      "name": "lint/dead-code/issue-41883.rs",
+      "sha256": "c1f7c70131008097d44ac246badfbf94954f502ea15d5383f7bfd7f75dd19106"
+    },
+    {
+      "name": "lint/dead-code/issue-59003.rs",
+      "sha256": "1e3627c084103f0b44f1c28b2a61307e4ada94e82b90465051ee8d64559f5bed"
+    },
+    {
+      "name": "lint/dead-code/issue-68408-false-positive.rs",
+      "sha256": "29610c1f0da94498281a3b53bade7fe9e72afdf30e86daac7beddcc61da5ae3e"
+    },
+    {
+      "name": "lint/dead-code/issue-85071-2.rs",
+      "sha256": "b433d59e9151263256ea810694ce2901fdda66b4bdd937306b8b7943e205a769"
+    },
+    {
+      "name": "lint/dead-code/issue-85071.rs",
+      "sha256": "f0caccab896da4ee5e56105119c4cd37eb24bc6eba76c123c56334f3ea676df0"
+    },
+    {
+      "name": "lint/dead-code/issue-85255.rs",
+      "sha256": "f449d97a46f084e41ca8cbabb17dbcf188b4a40b37a55edc3b2250ada82555ac"
+    },
+    {
+      "name": "lint/dead-code/leading-underscore.rs",
+      "sha256": "624450ca5768a071467314bf658ac4cb36edc6fc8fdccd9fbaf4c624e78a60f3"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-1.rs",
+      "sha256": "af67a1df74c5e83af4f1fd671c078406adbac554127a74cf41cd477cdd6a0da6"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-2-under-test.rs",
+      "sha256": "d20192c575e45c3b734f035275d718b5bdec876473af006d60845486914ac083"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-2.rs",
+      "sha256": "6755757cca9f9232a53e3f8c583e8fa9273b1bae08b7529bfaffcd3f949007f7"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-3.rs",
+      "sha256": "a0324553a7b676e3ea141bd77fbb8c05feb628e8c1d1d52d67eef7333f070692"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-4.rs",
+      "sha256": "395303a8085bb005a924ece9009f3c836d30ececea56e2f0c2e6bb754125be6a"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-5.rs",
+      "sha256": "c332d454a667f8b2b6e69648bb79eeb6f2e70b8d0b84a0e9979de76188224bf9"
+    },
+    {
+      "name": "lint/dead-code/lint-dead-code-6.rs",
+      "sha256": "8264839980524a94bc20ca74a41798b4cd5bfc0f9f413706da15953d767e6a56"
+    },
+    {
+      "name": "lint/dead-code/lint-unused-adt-appeared-in-pattern.rs",
+      "sha256": "794883642695eb265448c165e450381e7efa466ecdd9833abb740d7ca787d267"
+    },
+    {
+      "name": "lint/dead-code/multiple-dead-codes-in-the-same-struct.rs",
+      "sha256": "3e1f050dc1cf3eccef7b560325ffe46bdeab81a2beccfed492e85f8e722487b8"
+    },
+    {
+      "name": "lint/dead-code/newline-span.rs",
+      "sha256": "fddcb984f19365e7a3b2abfe67a620e14a382c32c0fcb2cd7f4a93c222ba9e02"
+    },
+    {
+      "name": "lint/dead-code/no-dead-code-for-static-trait-impl.rs",
+      "sha256": "776d0ee33d557062e798ee8d506465e36d63c681e2f0ae16264b46507e209b92"
+    },
+    {
+      "name": "lint/dead-code/no-dead-code-reexported-types-across-crates.rs",
+      "sha256": "58ef1480298bc190b9680be235341ec6adc4fc2b2518bab292b84d1755fc0502"
+    },
+    {
+      "name": "lint/dead-code/not-lint-adt-appeared-in-pattern-issue-120770.rs",
+      "sha256": "a151f0af34ce31962f483fe564388524e02b6280732ab8aebaa4936de699f49b"
+    },
+    {
+      "name": "lint/dead-code/offset-of-correct-param-env.rs",
+      "sha256": "679faa0627864e994e1af300711e29d64583f8dedee22804680a5c0318f5f501"
+    },
+    {
+      "name": "lint/dead-code/offset-of.rs",
+      "sha256": "dfaf85aeb438933628bd3c9e8b7606d78f6c07916edb16616f62d01fb6055562"
+    },
+    {
+      "name": "lint/dead-code/pub-field-in-priv-mod.rs",
+      "sha256": "d64b7b08bb3b64d0a114841966b2062bfdba7b6f6fb772f54e61a7ec00ccbafd"
+    },
+    {
+      "name": "lint/dead-code/self-assign.rs",
+      "sha256": "402073dca176a578549a8a6b17484452256e682486dce22e700fd3f0a25a6779"
+    },
+    {
+      "name": "lint/dead-code/struct-used-as-pattern-issue-56750.rs",
+      "sha256": "c84843ac7d7b08b4d40ba33999506c3380ce147b92aff9afc8e9ff9ccf3d3446"
+    },
+    {
+      "name": "lint/dead-code/submodule_main_not_entry_under_test.rs",
+      "sha256": "482fe576c586b7f4e4ce0436a0dc13c90610f73f41d1a07bea34aa71b38f107f"
+    },
+    {
+      "name": "lint/dead-code/trait-impl.rs",
+      "sha256": "826a68079f1cfbdeff0827681de1a887f5bd8ce2fe9f94570118eb651e5f2835"
+    },
+    {
+      "name": "lint/dead-code/trait-only-used-as-type-bound.rs",
+      "sha256": "9bf93d8eb10ef293e2791f93837dfb43958b55cc7dfb3af93a4e6b0a46214322"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/auxiliary/macro_def.rs",
+      "sha256": "b218b4887558b825962bc8bc0b2dc8e1b3b53d4c4de9d546c4fe36643f2151cd"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/deduplicate-usage-sites.rs",
+      "sha256": "baaaf4defa8b53bdea2cc762b0871cef2d8bd63b700961b16fdc4117964378c3"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/from-macro.rs",
+      "sha256": "ea349d5f2fc26a151cbc142e496a9d863948627df07cd155b482217ad73104cf"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/grouped-diagnostic.rs",
+      "sha256": "4a2e107cc6e71854affd495f44f493874e783c0452fce39cba72fb0c1c35272e"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/inherent-method.rs",
+      "sha256": "f011e630381e5e74105ebdf6ca3f017082bb71dbb1449da017b2d9eb0b2fed6c"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/manual-trait-impl.rs",
+      "sha256": "644776ac13b2427d586992ae30f2baafebef893b5a6bdea7625ebeccc46d788a"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/mixed-allow-trivial.rs",
+      "sha256": "eb0521e92150f45bde4e8fcf6e1f521c79164a630a5d6a64571e0728e30bc110"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/multiple-usages.rs",
+      "sha256": "c96ac543f43c1a3f8074e861cdc5837a1727cc38715bc64cea8d4083684b5fb5"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/on-main.rs",
+      "sha256": "5704b15f1467f145fab092f728fc0c5ad21ea0a7ae0f6f4bf66ab078d0cf5516"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/two-usage-sites.rs",
+      "sha256": "03c711708afbec70ed8bb654417220bf8c7fc0640cbd68d97bfaa4fe3c651089"
+    },
+    {
+      "name": "lint/dead-code/trivial-field-reads/use-innermost-usage-site.rs",
+      "sha256": "f6c35edf7f25b83adebfab82f0af12577098c5ae3aa18f59f4d1733f469ce189"
+    },
+    {
+      "name": "lint/dead-code/tuple-struct-field.rs",
+      "sha256": "e9166201a6f8c8a85619fd4d3e46027995246856f137cb9c29326cfc98ac6b52"
+    },
+    {
+      "name": "lint/dead-code/type-alias-used-in-impl-59333.rs",
+      "sha256": "a587bdd7c38ed479baafa6d8213e3ddfcd462aceed0e895243288ab0873b4d0e"
+    },
+    {
+      "name": "lint/dead-code/type-alias.rs",
+      "sha256": "12a36f4cb84e4986db71cc946008042a56a3f326c71cca2cdc200d2e85dd5312"
+    },
+    {
+      "name": "lint/dead-code/type-in-foreign.rs",
+      "sha256": "a893d81548cb252a0d71c75410be097243da1a2929fcceea99659c7c00aba372"
+    },
+    {
+      "name": "lint/dead-code/type-in-transparent.rs",
+      "sha256": "9ae79d5c22904c75fe0e14edc552a7a6f61dcf50ba0febbd3b0b4ff3c3bb5113"
+    },
+    {
+      "name": "lint/dead-code/unused-adt-impl-pub-trait-with-assoc-const.rs",
+      "sha256": "af756bb968b12280739a4a34bfc90431cd5035735560c39b356e36ca1b1e8abd"
+    },
+    {
+      "name": "lint/dead-code/unused-adt-impls-pub-trait.rs",
+      "sha256": "8e6f9d22506ddb806417704465991075621ad8b308731364f17bd76b12ba9721"
+    },
+    {
+      "name": "lint/dead-code/unused-adt-impls-trait.rs",
+      "sha256": "80d83891801013984e11270fd2b16307e8422b36eab8ffdc43c6967577b9ee41"
+    },
+    {
+      "name": "lint/dead-code/unused-assoc-fns.rs",
+      "sha256": "daf61f993e69544ccb9f87f53412b7cc6851144e243b0c31782885c9a8f5f4f7"
+    },
+    {
+      "name": "lint/dead-code/unused-enum.rs",
+      "sha256": "88780b01f13e96c2747b76c844af541ccad67d08059e51925c7cc4b06c023bee"
+    },
+    {
+      "name": "lint/dead-code/unused-fn-with-check-pass.rs",
+      "sha256": "04e3a4441af01e1713a921f0692bb5c955b78da743be51a4123c1a3470c239c6"
+    },
+    {
+      "name": "lint/dead-code/unused-struct-derive-default.rs",
+      "sha256": "5302b9f1d49ad3fa1ff8b2668d17e7d5f5d1ad0f7519468904c08b0c8de90edb"
+    },
+    {
+      "name": "lint/dead-code/unused-struct-variant.rs",
+      "sha256": "ed86007bd063f2ef10fe803beefdee8c475ddcf41ec5c166e81d71cb793027e9"
+    },
+    {
+      "name": "lint/dead-code/unused-struct-with-external-trait-impl.rs",
+      "sha256": "5b66edd6381902db4be9a493842cee424db339879ce69e0174f8fe5f9cc39986"
+    },
+    {
+      "name": "lint/dead-code/unused-trait-with-assoc-const.rs",
+      "sha256": "64ad0fe46b16e9276995c5c459251d05a682796fa8171a33adc6911c0cd3ed2d"
+    },
+    {
+      "name": "lint/dead-code/unused-trait-with-assoc-ty.rs",
+      "sha256": "29295e136ae5cfbb3e7389cf0e7f92cdf9371832ee34aaa9de6df9935616418d"
+    },
+    {
+      "name": "lint/dead-code/unused-variant-manual-clone-impl-tuple.rs",
+      "sha256": "54235f234670752b3eb94b81872261923ec60848e43b002f5ece20ae4bede216"
+    },
+    {
+      "name": "lint/dead-code/unused-variant-manual-clone-impl.rs",
+      "sha256": "67db2d0224079b13f9c6516fd053026619c2d57c094fc3808ae7e71ee6a3731f"
+    },
+    {
+      "name": "lint/dead-code/unused-variant-pub.rs",
+      "sha256": "5128711eaa2f21eb796c62085ec744e17f131f475ea279aa3cd382a4615b01fa"
+    },
+    {
+      "name": "lint/dead-code/unused-variant.rs",
+      "sha256": "7da9ea58acff794c840a79d0bbb8cff41184ed364013525ff7e5c83baf2a1ba0"
+    },
+    {
+      "name": "lint/dead-code/with-core-crate.rs",
+      "sha256": "59b0703144b3fe151b6bd9298475892719bcf15352c7cfb711f47f93f75ed6dd"
+    },
+    {
+      "name": "lint/dead-code/with-impl.rs",
+      "sha256": "f73da304c9738187d9089335661d3eaba363b4a2d99ff6becab05ed7f74e0661"
+    },
+    {
+      "name": "lint/rfc-2383-lint-reason/expect_inside_dead_code.rs",
+      "sha256": "d395082caabaa460b004672a92cfabf91362111fb0480c76cce10c784206ee5a"
+    },
+    {
+      "name": "nll/nested-bodies-in-dead-code.rs",
+      "sha256": "112dfc0094ebdd4949e88a3c5280f487ce0e949094409278f3fef7d173fe1055"
+    },
+    {
+      "name": "reachable/never-assign-dead-code.rs",
+      "sha256": "9383df521b498021905be9243f0059a84524d6e1f20a4b3182605fe538da4d95"
+    },
+    {
+      "name": "scalable-vectors/dead-code.rs",
+      "sha256": "501946b8b82300c5102a9a45f10e446aa4b413ac7f21b06937c86f6e67f8055c"
+    },
+    {
+      "name": "test-attrs/test-warns-dead-code.rs",
+      "sha256": "50fc097c175e637789081eac2047ce53014ffd847c75104e917e23f164c447a1"
+    },
+    {
+      "name": "traits/const-traits/const-closure-link-dead-code.rs",
+      "sha256": "b7675d0d3977f551a60a0d25c34a80ecc41d2b8b218ad2f19571de7e62afd8b0"
+    },
+    {
+      "name": "type-alias-enum-variants/issue-63151-dead-code-lint-fields-in-patterns.rs",
+      "sha256": "66a67ee8d2423793f43bf83824c1c96663984276f17ab8dd4cbfa16a924bea41"
+    },
+    {
+      "name": "uninhabited/privately-uninhabited-dead-code.rs",
+      "sha256": "dbcbec4e6252c885e01c513f14df99740d623b3a6e5eb6118647784ea1d03b90"
+    },
+    {
+      "name": "union/union-lint-dead-code.rs",
+      "sha256": "75eecaee998b32c31c6c54a842ed8fe64e37f3940e7f3a27d0b8aa7af452e1cb"
+    }
+  ]
+}

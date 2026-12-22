@@ -3,7 +3,9 @@
 import itertools as it
 import unittest
 
+from decisions import Cost
 from indexed_history import envelope, workloads
+from indexed_results import direction, verify_lock
 from records import ROOT, rows
 from transfer_inputs import BASE
 
@@ -21,6 +23,23 @@ class MatchedChanges(unittest.TestCase):
                     shifts = [100 * (sum(w[:n]) / n - sum(w[n:]) / m) for w in completions]
                     self.assertAlmostEqual(min(shifts), d["low_pp"])
                     self.assertAlmostEqual(max(shifts), d["high_pp"])
+
+    def test_contrasts(self):
+        verify_lock()
+        for lo in range(499, 502):
+            for hi in range(500, 503):
+                a = Cost(lo, lo + 1, lo + 2)
+                b = Cost(hi - 2, hi - 1, hi)
+                for bp in (0, 10, 20, 50, 100):
+                    truth = []
+                    for x, y in it.product(a, b):
+                        truth.append(
+                            0 if x == y or abs(x - y) * 10000 < bp * y else (1 if x > y else -1)
+                        )
+                    self.assertEqual(direction(a, b, bp, False), truth[4])
+                    self.assertEqual(
+                        direction(a, b, bp, True), truth[0] if len(set(truth)) == 1 else 0
+                    )
 
     def test_crossing(self):
         menu = list(rows(BASE / "menu.csv"))
