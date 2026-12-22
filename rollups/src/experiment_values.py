@@ -291,6 +291,32 @@ def transfer(m):
     )
 
 
+def matched_checks(m):
+    base = "replication/results/"
+    for margin, fields in (
+        (0, ("both", "b_only", "c_only", "neither", "b_strict")),
+        (20, ("three", "b_strict", "c_three")),
+    ):
+        m.group(
+            base + "paired_summary",
+            f"repeat.match.{margin}.",
+            {k.replace("_", "-"): k for k in fields},
+            scope="all",
+            condition="controlled",
+            statistic="median",
+            margin_bp=margin,
+        )
+    for margin in (0, 20):
+        m.group(
+            base + "placebo_summary",
+            f"repeat.same.{margin}.",
+            {"any": "any_both"},
+            setting="controlled",
+            role="pwab",
+            bp=margin,
+        )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -311,6 +337,7 @@ def report():
     partitioning(m)
     repeat_checks(m)
     transfer(m)
+    matched_checks(m)
     return m
 
 

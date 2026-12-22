@@ -42,6 +42,37 @@ we selected on a positive result in the archive, a count of 31 there
 at zero is expected. We cannot use these counts to estimate a detection
 rate or a proportion of causal PRs.
 
+## Adding the unflagged member
+
+For the 30 common tasks the controlled medians give the following
+[paired counts](results/paired_summary.csv). `B only` means that B
+passed all three comparisons while C failed at least one of them.
+The last column counts the subset of B successes for which B also
+exceeds C by the required margin.
+
+| Required increase | B only | C only | Both | Neither | B passes and clears C |
+|---|---:|---:|---:|---:|---:|
+| Strict | 16 | 1 | 5 | 8 | 21 |
+| ≥0.1% | 17 | 0 | 0 | 13 | 17 |
+| ≥0.2% | 13 | 0 | 0 | 17 | 12 |
+| ≥0.5% | 5 | 0 | 0 | 25 | 5 |
+
+At 0.2% the last count drops to ten under the range rule. Those ten
+survive excluding both the unmatched tier and the diffstat exception.
+We chose C after observing early measurements of the original four
+builds and ran it separately. It need not be inert. We do not treat
+its success rate as a false positive rate.
+
+In the [same-binary diagnostic](results/placebo_summary.csv), 124 of
+124 controlled P, W, A and B triples admitted a strict joint increase
+for some ordering of the *same three counts*. Only one admitted this
+at 0.2%. In actual acquisition order these counts were 43 and one.
+Sharing the parent run between B and W increased the mean fraction
+of [single-run combinations](results/sampling_summary.csv) reaching
+0.2% on both parent comparisons by less than 0.1 percentage points
+over independent choices of parent run. A sustained bias in the
+parent binary would affect both calculations.
+
 ## Verify the released experiment
 
 From `rollups/` run
@@ -130,6 +161,7 @@ execute the unchanged step and any earlier patch in the local sequence.
 Use the observed contrasts as a portability test. Shared source snapshots,
 wrapper options and instrumentation can all differ from the public service.
 A repeated sign is much weaker evidence than a repeated relevance decision.
+
 ## Dependence on the selected workload
 
 On 21 December 2026, after 28 paired repetitions and before the C pass,
