@@ -1,0 +1,49 @@
+{
+  "binaries": {
+    "driver": "fff509a6ed6c98c78ab32b3ab97eb685ff037028e51e3f9ae3d2951e67cb8e63",
+    "rustc": "4e1381347cc16db3566c28cb8640cce0d2c795258ff92625bb8ae5bbe3a05fb3",
+    "sysroot": "cbd2d946243811a24a7cc7de26dfe9d5b9f82f074aa6eb42585b86f45f03c50a"
+  },
+  "bytes": 72445288,
+  "pack": "68f9cb3db30f0b7b9857879d83be22c3e5cdd52a69e4b173bacf0e1f1a1dd94f",
+  "source": {
+    "content": "b3a86bbc9ba808fd09dfcb77975dc67a1ee5788865909528f94da00ee3f355b0",
+    "cores": [
+      1,
+      2
+    ],
+    "ended": "2026-12-22T10:04:37+00:00",
+    "jobs": 2,
+    "label": "rebuild",
+    "started": "2026-12-22T09:50:36+00:00",
+    "touched": [
+      "compiler/rustc_borrowck/src/diagnostics/conflict_errors.rs",
+      "compiler/rustc_borrowck/src/diagnostics/find_use.rs",
+      "compiler/rustc_borrowck/src/diagnostics/mod.rs",
+      "compiler/rustc_borrowck/src/region_infer/region_context.rs",
+      "compiler/rustc_codegen_gcc/src/attributes.rs",
+      "compiler/rustc_middle/src/mir/mod.rs",
+      "compiler/rustc_middle/src/mir/pretty.rs",
+      "compiler/rustc_middle/src/mir/traversal.rs",
+      "compiler/rustc_middle/src/mir/visit.rs",
+      "compiler/rustc_mir_build/src/builder/mod.rs",
+      "compiler/rustc_mir_transform/src/abort_unwinding_calls.rs",
+      "compiler/rustc_mir_transform/src/check_enums.rs",
+      "compiler/rustc_mir_transform/src/ffi_unwind_calls.rs",
+      "compiler/rustc_mir_transform/src/inline.rs",
+      "compiler/rustc_mir_transform/src/instsimplify.rs",
+      "compiler/rustc_mir_transform/src/lib.rs",
+      "compiler/rustc_mir_transform/src/lint_tail_expr_drop_order.rs",
+      "compiler/rustc_mir_transform/src/lower_intrinsics.rs",
+      "compiler/rustc_mir_transform/src/shim.rs",
+      "compiler/rustc_mir_transform/src/simplify.rs",
+      "src/tools/clippy/clippy_utils/src/lib.rs",
+      "src/tools/clippy/clippy_utils/src/mir/mod.rs"
+    ],
+    "tree": "c6bc7d99e6f67fea2d975bcac2423905c4c33aa76612892df5fb2311dab84b89"
+  },
+  "tools": {
+    "rustc": "rustc 1.102.0-nightly\nbinary: rustc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.6\n"
+  },
+  "witness": null
+}

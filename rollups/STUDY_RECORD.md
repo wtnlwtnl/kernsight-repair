@@ -3,7 +3,7 @@
 Use the timestamp and the **first snapshot** column to read what the
 study recorded at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 86 design and analysis notes in the Rust study. It omits
+table covers 87 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -191,3 +191,4 @@ results are included in the downloadable study.
 | 22 07:32:01 | [`8fcd381b`](https://github.com/wtnlwtnl/kernsight-repair/blob/8fcd381b8797c981b4ad409c2a55abc9e90094cc/rollups/repair/fusion/COMBINED.md) | A single diff from the Rust rollup to the measured Fuse compiler | [repair/fusion/COMBINED.md](repair/fusion/COMBINED.md) |
 | 22 08:44:23 | [`bc42d174`](https://github.com/wtnlwtnl/kernsight-repair/blob/bc42d1746ea7a32f34028e11bfccdcb12568bb94/rollups/replication/bridge/PLAN.md) | Do the same alerts recur with the distributed compilers? | [replication/bridge/PLAN.md](replication/bridge/PLAN.md) |
 | 22 09:51:45 | [`6f1dccac`](https://github.com/wtnlwtnl/kernsight-repair/blob/6f1dccac4dedf9a8d80491c9e7e93aabc284c596/rollups/replication/blob/PLAN.md) | Does the extra cost in #163111 follow the input bytes? | [replication/blob/PLAN.md](replication/blob/PLAN.md) |
+| 22 10:04:52 | [`6de7501f`](https://github.com/wtnlwtnl/kernsight-repair/blob/6de7501f6e2584b392be84b62b4610619fbf3fe4/rollups/repair/sites/PLAN.md) | Can we retain the field-read notes without a set per field? | [repair/sites/PLAN.md](repair/sites/PLAN.md) |
