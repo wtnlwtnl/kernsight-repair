@@ -252,3 +252,60 @@ using either explicit setting have been run.
   function inside libc is responsible. The tunable can affect many
   allocations in the same process. No original cap decision is revised.
   No change to user installations is proposed.
+
+### Results on the three inputs
+
+Every one of the twelve edit-by-input comparisons kept its original
+direction across all pairs of fresh runs. The [45 Cachegrind
+profiles](results/trace_areas.csv) corroborate the initial observation.
+The resolver labels contributed exactly −9,098 instructions on each of
+the two Hello checks. Together cost 68,016 more instructions than W
+after the print edit and 32,769 fewer on the unchanged input. The gap
+between those effects is 100,785 instructions. Of that gap, 100,373
+were in labels without a function name.
+
+In 27 new Callgrind runs, the process gap was 100,857. Of these,
+100,681 were in the C library and 176 in the compiler driver. The
+[object table](results/trace_files.csv) and [difference between input
+states](results/trace_states.csv) are independent of the earlier
+Cachegrind profiles. All summands for each tool come from the same
+selected runs. The two tools give slightly different totals.
+
+The last 36 Callgrind profiles use explicit settings. Each cell below
+subtracts W from Together under the same setting. Brackets cover all
+pairs of measured runs, without a distributional assumption.
+
+| Incremental input | Cache limit 7 | Cache disabled |
+|---|---:|---:|
+| Hello, print edited | +67,984 [67,922 to 68,012] | −39,967 [−40,697 to −39,721] |
+| Hello, unchanged | −32,719 [−32,889 to −32,688] | −11,693 [−11,810 to −11,034] |
+| issue-88862 | −123,428 [−123,433 to −123,300] | −150,269 [−150,360 to −149,630] |
+
+With the setting at seven, the first two effects kept their original
+directions. For the C library alone, the gap between them was +100,563
+[100,563 to 100,720] at seven and −27,990 [−29,359 to −27,739] at zero.
+Even the largest absolute gap at zero was below half the smallest at
+seven. The [three inputs](results/cache_files.csv), [two Hello
+states](results/cache_states.csv) and [test of the
+prediction](results/cache_sensitivity.csv) show a reversal on the
+print edit in the entire process. The absolute instruction totals
+of **both** compilers on **all three** tests were higher with the
+cache disabled. This is evidence that the marginal effect of the
+compiler patch depends on allocator policy. It is not a reason to
+disable the cache, nor does it identify any one runtime routine.
+
+Run the two additional stages with the retained lab and build
+directory, in the same environment as the label analysis above.
+
+```sh
+objects=$(mktemp -d)
+python repair/reexports/trace_checks.py "$lab" "$out" "$objects" --cpus 0 1 2 --by-object
+python -S src/reexport_objects.py --folder "$objects" --output "$out/results"
+allocator=$(mktemp -d)
+python repair/reexports/trace_checks.py "$lab" "$out" "$allocator" --cpus 0 1 2 --allocator
+python -S src/allocator_sensitivity.py --folder "$allocator" --output "$out/results"
+```
+
+To check the archived runs offline, omit the two measurement commands
+and run the analysis scripts without arguments. Each rebuilds its
+three CSV files from the compressed records.
