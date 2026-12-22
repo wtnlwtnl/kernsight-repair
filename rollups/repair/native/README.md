@@ -64,3 +64,27 @@ means a lower cost for a. We use p for parent, w and x for copies of
 Whole, and j for Joint. An unsuccessful command keeps its row and
 diagnostic digest. A pair depending on that command is missing. We never
 classify a sign as stable on an incomplete series.
+## Second campaign
+
+The [additional experiment](FOLLOWUP.md) replaces p with f for Fuse.
+The saved specification names a different ordering seed. We kept all 98
+orders of the original campaign (including warm-ups) unchanged. The test in
+[the native schedule checks](../../tests/test_native_results.py) compares these
+to a fingerprint taken from the first implementation.
+
+Use the commands and settings above. For the driver add
+`--fusion "$fbuilds" "$fpacks"`, where the two directories contain the
+[additional build](../fusion/README.md). Keep the first campaign's inputs,
+LLVM library, original build and package paths and scratch path. Select
+a different output directory for the second record. For the offline scorer
+add `--followup --fusion-builds "$fbuilds"` and point `--observed` and
+`--output` to the second campaign. For the archived results one can run
+
+```sh
+python -S src/native_results.py
+python -S src/native_results.py --followup
+```
+
+The second campaign reports fj, fw, jw and xw. The sign convention is
+the same as before, so fj below zero means Fuse required less time than
+Joint. All ratios pair commands in the same block of a single campaign.

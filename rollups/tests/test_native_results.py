@@ -1,10 +1,22 @@
+import hashlib
 import unittest
 from itertools import permutations
 
-from native_results import GROUPS, INPUTS, NAMES, SIZE, analyze, block, differences, verify
+from native_results import (
+    GROUPS,
+    INPUTS,
+    NAMES,
+    SECOND_NAMES,
+    SECOND_SEED,
+    SIZE,
+    analyze,
+    block,
+    differences,
+    verify,
+)
 
 
-def fixture(n, warm=False):
+def fixture(n, warm=False, followup=False):
     runs = [
         dict(
             task=k,
@@ -16,7 +28,7 @@ def fixture(n, warm=False):
             user_us=6,
             system_us=4,
         )
-        for k, r in block(n, warmup=warm)
+        for k, r in block(n, warmup=warm, followup=followup)
     ]
     return dict(number=n, runs=runs, session=0)
 
@@ -56,6 +68,34 @@ class NativeDesign(unittest.TestCase):
         verify(d, {}, False)
         with self.assertRaises(ValueError):
             verify(d, {})
+
+    def test_followup_and_original_schedules(self):
+        original = [block(i, warmup=w) for w, count in ((True, 2), (False, 96)) for i in range(count)]
+        self.assertEqual(
+            hashlib.sha256(str(original).encode()).hexdigest(),
+            "6c74b66be8254895edc6fee13b2cde4e97c1b3c054bf3684c0e7e2d4d9b65a99",
+        )
+        for g in range(GROUPS):
+            group = [block(i + g * SIZE, followup=True) for i in range(SIZE)]
+            for task in INPUTS:
+                orders = {tuple(r for k, r in sequence if k == task) for sequence in group}
+                self.assertEqual(orders, set(permutations(SECOND_NAMES)))
+        second = record()
+        second["spec"] = {"seed": SECOND_SEED}
+        second["sessions"][0]["warmup"] = [fixture(i, True, True) for i in (0, 1)]
+        second["blocks"] = [fixture(n, followup=True) for n in range(96)]
+        verify(second, second["spec"])
+        result = analyze(second)
+        self.assertEqual(result["summary"][0]["timed"], 2688)
+        self.assertEqual({r["contrast"] for r in result["paired"]}, {"fj", "fw", "jw", "xw"})
+        for r in result["paired"]:
+            if r["metric"] == "elapsed" and r["contrast"] == "fj":
+                self.assertAlmostEqual(r["median_pct"], 25.0)
+        with self.assertRaises(ValueError):
+            verify(second, {})
+        second["blocks"][1] = fixture(1)
+        with self.assertRaises(ValueError):
+            verify(second, second["spec"])
 
     def test_reject_incorrect_order(self):
         data = record()

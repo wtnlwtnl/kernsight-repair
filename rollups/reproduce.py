@@ -73,6 +73,7 @@ OTHER_RESULTS = (
     "repair/removals",
     "repair/ui",
     "repair/native",
+    "repair/native/followup",
     "repair/fusion",
     "repair/indexed/extension",
     *SOURCE_GROUPS,
@@ -250,6 +251,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/ui_results.py")
         call("src/runtime_pass.py")
         call("src/native_results.py")
+        call("src/native_results.py", "--followup")
         call("src/fusion_results.py")
         call("src/fusion_transfer.py")
         call("src/indexed_results.py")

@@ -20,6 +20,9 @@ NAMES = {"p": "parent", "w": "whole", "j": "joint", "x": "whole"}
 INPUTS = (*BENCHMARKS, "path8", "path1", "path4")
 COMPARISONS = ("jw", "wp", "jp", "xw")
 SEED = "165760-native-01"
+SECOND_SEED = "165760-native-02"
+SECOND_NAMES = {"f": "fuse", "w": "whole", "j": "joint", "x": "whole"}
+SECOND_PAIRS = ("fj", "fw", "jw", "xw")
 GROUPS = 4
 SIZE = 24
 
@@ -30,26 +33,27 @@ def load(path):
     )
 
 
-def ranked(values, key):
+def ranked(values, key, seed=SEED):
     def rank(v):
-        return hashlib.sha256(f"{SEED}/{key}/{v}".encode()).digest()
+        return hashlib.sha256(f"{seed}/{key}/{v}".encode()).digest()
 
     return sorted(values, key=rank)
 
 
-def block(number, *, warmup=False):
+def block(number, *, warmup=False, followup=False):
     """Each task sees every order once per consecutive group of 24."""
+    seed = SECOND_SEED if followup else SEED
     tag = "warm" if warmup else "main"
     group, k = divmod(number, SIZE)
-    orders = ["".join(p) for p in permutations(NAMES)]
+    orders = ["".join(p) for p in permutations(SECOND_NAMES if followup else NAMES)]
     result = []
-    for task in ranked(INPUTS, f"task/{tag}/{number}"):
-        selected = ranked(orders, f"role/{task}/{tag}/{group}")[k]
+    for task in ranked(INPUTS, f"task/{tag}/{number}", seed):
+        selected = ranked(orders, f"role/{task}/{tag}/{group}", seed)[k]
         result.extend((task, x) for x in selected)
     return result
 
 
-def specification(previous, builds):
+def specification(previous, builds, fusion_builds=None):
     check(previous["label"] == "whole", "source of commands")
     modes = {}
     for task in INPUTS:
@@ -68,26 +72,28 @@ def specification(previous, builds):
         check(args[-1] == name + ".rs" and "-Zthreads=1" in args, "measurement settings")
         modes[task] = dict(tool=row["tool"], argv=args, sha256=row["sha256"])
     packs = {}
-    for name in sorted(set(NAMES.values())):
-        build = load(builds / (name + ".json"))
+    roles = SECOND_NAMES if fusion_builds is not None else NAMES
+    for name in sorted(set(roles.values())):
+        folder = fusion_builds if name == "fuse" else builds
+        build = load(folder / (name + ".json"))
         check(build["label"] == name, "foreign package")
         packs[name] = {k: build[k] for k in ("tree", "binaries", "pack")}
     return dict(
         commands=modes,
         builds=packs,
-        roles=NAMES,
+        roles=roles,
         library=LLVM,
-        seed=SEED,
+        seed=SECOND_SEED if fusion_builds is not None else SEED,
         groups=GROUPS,
         size=SIZE,
         clocks=["perf_counter_ns", "RUSAGE_CHILDREN"],
     )
 
 
-def verify_block(row, n, warmup=False):
+def verify_block(row, n, warmup=False, *, followup=False):
     check(row["number"] == n, "incorrect block number")
     sequence = [(item["task"], item["role"]) for item in row["runs"]]
-    check(sequence == block(n, warmup=warmup), "incorrect role or task order")
+    check(sequence == block(n, warmup=warmup, followup=followup), "incorrect role or task order")
     for r in row["runs"]:
         check(type(r["status"]) is int and type(r["output"]) is bool, "bad status")
         check(
@@ -100,6 +106,7 @@ def verify_block(row, n, warmup=False):
 
 def verify(data, spec, complete=True):
     check(data["spec"] == spec and len(data["cpu"]) == 1, "changed protocol")
+    followup = spec.get("seed") == SECOND_SEED
     sessions = data["sessions"]
     blocks = data["blocks"]
     check(
@@ -112,10 +119,10 @@ def verify(data, spec, complete=True):
     for s in sessions:
         check(len(s["warmup"]) == 2 and bool(s["load"]), "warm-ups or load record")
         for i, b in enumerate(s["warmup"]):
-            verify_block(b, i, True)
+            verify_block(b, i, True, followup=followup)
     for i, b in enumerate(blocks):
         check(b["session"] == max(j for j, n in enumerate(starts) if n <= i), "wrong session")
-        verify_block(b, i)
+        verify_block(b, i, followup=followup)
 
 
 def valid(r):
@@ -146,6 +153,9 @@ def differences(pairs):
 
 
 def analyze(data):
+    followup = data["spec"].get("seed") == SECOND_SEED
+    names = SECOND_NAMES if followup else NAMES
+    contrasts = SECOND_PAIRS if followup else COMPARISONS
     roles, groups, paired, failures = [], [], [], []
     main = data["blocks"]
     warm = [s["warmup"] for s in data["sessions"]]
@@ -164,7 +174,7 @@ def analyze(data):
                 return elapsed(observed[phase, i, k, r], metric)
 
             values = {}
-            for r in NAMES:
+            for r in names:
                 values[r] = [duration(i, r) for i in range(len(main))]
                 good = [v for v in values[r] if v is not None]
                 firsts = [
@@ -181,7 +191,7 @@ def analyze(data):
                         warmup2_ms=warm_medians[1],
                     )
                 )
-            for xy in COMPARISONS:
+            for xy in contrasts:
                 a, b = xy
                 pairs = list(zip(values[a], values[b], strict=True))
                 portions = []
@@ -205,9 +215,9 @@ def analyze(data):
                 )
     summary = dict(
         sessions=len(warm),
-        warmup=len(warm) * 2 * len(block(0)),
+        warmup=len(warm) * 2 * len(block(0, followup=followup)),
         blocks=len(main),
-        timed=len(main) * len(block(0)),
+        timed=len(main) * len(block(0, followup=followup)),
         failures=len(failures),
     )
     return dict(roles=roles, groups=groups, paired=paired, summary=[summary])
@@ -215,20 +225,25 @@ def analyze(data):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--observed", type=Path, default=HOME / "observations.json.gz")
+    p.add_argument("--observed", type=Path)
+    p.add_argument("--followup", action="store_true", help="score the separate Fuse campaign")
+    p.add_argument("--fusion-builds", type=Path, default=ROOT / "repair/fusion/builds")
     p.add_argument("--original", type=Path, default=ROOT / "repair/observations")
     p.add_argument("--builds", type=Path, default=ROOT / "repair/transfer/builds")
-    p.add_argument("--output", type=Path, default=HOME / "results")
+    p.add_argument("--output", type=Path)
     a = p.parse_args()
-    spec = specification(load(a.original / "whole.json"), a.builds)
-    record = load(a.observed)
+    folder = HOME / "followup" if a.followup else HOME
+    spec = specification(
+        load(a.original / "whole.json"), a.builds, a.fusion_builds if a.followup else None
+    )
+    record = load(a.observed or folder / "observations.json.gz")
     verify(record, spec)
     results = analyze(record)
     for which, records in results.items():
-        write(a.output / (which + ".csv"), records)
+        write((a.output or folder / "results") / (which + ".csv"), records)
     print(results["summary"][0])
     for row in results["paired"]:
-        if row["contrast"] == "jw":
+        if row["contrast"] == ("fj" if a.followup else "jw"):
             print(
                 *(row[k] for k in ("task", "metric", "median_pct", "minimum_group", "maximum_group"))
             )

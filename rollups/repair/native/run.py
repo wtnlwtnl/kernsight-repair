@@ -19,7 +19,17 @@ from measure import details, workspace
 from rerun import stamp
 from snapshots import expected
 
-from native_results import GROUPS, LLVM, NAMES, SIZE, block, load, specification, verify, verify_block
+from native_results import (
+    GROUPS,
+    LLVM,
+    SECOND_SEED,
+    SIZE,
+    block,
+    load,
+    specification,
+    verify,
+    verify_block,
+)
 from records import ROOT, check
 
 
@@ -94,10 +104,11 @@ def invoke(root, commands, content, env, task, role):
 
 def run_block(root, spec, content, env, n, warmup=False):
     row = dict(number=n, started=stamp(), runs=[])
-    for task, role in block(n, warmup=warmup):
+    followup = spec["seed"] == SECOND_SEED
+    for task, role in block(n, warmup=warmup, followup=followup):
         row["runs"].append(invoke(root, spec["commands"], content, env, task, role))
     row["ended"] = stamp()
-    verify_block(row, n, warmup)
+    verify_block(row, n, warmup, followup=followup)
     return row
 
 
@@ -113,7 +124,7 @@ def run(a):
     a.destination.parent.mkdir(parents=True, exist_ok=True)
     a.lab.mkdir(parents=True, exist_ok=True)
     check(not a.destination.exists(), "completed timings already present")
-    spec = specification(load(a.original / "whole.json"), a.builds)
+    spec = specification(load(a.original / "whole.json"), a.builds, a.fusion[0] if a.fusion else None)
     content = material(a.inputs, spec["commands"])
     library = a.llvm / "libLLVM.so.23.1-rust-1.102.0-nightly"
     check(
@@ -138,9 +149,10 @@ def run(a):
             TMPDIR=str(root / "tmp"),
             HOME=str(root / "home"),
         )
-        for role, label in NAMES.items():
+        for role, label in spec["roles"].items():
             info = spec["builds"][label]
-            pack = a.packages / (label + ".tar.zst")
+            folder = a.fusion[1] if label == "fuse" else a.packages
+            pack = folder / (label + ".tar.zst")
             check(info["tree"] == expected(label) and sha256(pack) == info["pack"], "build origin")
             where = root / role
             where.mkdir()
@@ -172,7 +184,7 @@ def run(a):
                 sum(t["failure"] is not None for t in row["runs"]),
                 flush=True,
             )
-        for role, label in NAMES.items():
+        for role, label in spec["roles"].items():
             check(details(root / role) == spec["builds"][label]["binaries"], "installation changed")
         check(sorted(os.sched_getaffinity(0)) == cpu, "CPU changed")
     verify(data, spec)
@@ -186,5 +198,12 @@ if __name__ == "__main__":
         p.add_argument(k, type=lambda s: Path(s).resolve())
     p.add_argument(
         "--load", required=True, choices=("no-other-study-job", "other-job-on-separate-cpu")
+    )
+    p.add_argument(
+        "--fusion",
+        type=lambda s: Path(s).resolve(),
+        nargs=2,
+        metavar=("BUILDS", "PACKAGES"),
+        help="select the separate follow-up with the Fuse records and archive",
     )
     run(p.parse_args())
