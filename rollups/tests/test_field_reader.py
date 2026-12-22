@@ -6,6 +6,7 @@ from pathlib import Path
 
 import msgpack
 
+from field_check import audit
 from field_reader import details
 from records import DIMS, X86
 
@@ -78,6 +79,24 @@ class FieldTests(unittest.TestCase):
         self.assertEqual(r["read"]["visited"], [])
         self.assertEqual(client.calls[3:], [W, A, B])
         self.assertEqual([c["phase"] for c in r["requests"]], ["decision"] * 4 + ["audit"] * 2)
+
+    def test_blind_replay(self):
+        for mode in ("complete", "missing"):
+            with self.subTest(mode=mode):
+                _, doc = self.probe(mode)
+                # With one flag no missing completion can change the answer.
+                row = audit(json.loads(json.dumps(doc)))
+                self.assertEqual((row["low"], row["high"], row["check"]), (0, 0, "forced"))
+                self.assertEqual(row["missing_cells"], int(mode == "missing"))
+                doc["requests"][-1]["phase"] = "decision"
+                with self.assertRaisesRegex(ValueError, "request order"):
+                    audit(doc)
+
+    def test_changed_advice(self):
+        _, doc = self.probe("complete")
+        doc["read"]["advice"]["additional_exists"] = True
+        with self.assertRaisesRegex(ValueError, "differs"):
+            audit(doc)
 
     def test_unobserved_in_audit(self):
         _, r = self.probe("missing")

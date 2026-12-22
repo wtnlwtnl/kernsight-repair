@@ -112,3 +112,64 @@ GitHub caches the extraction command is `python src/all_alerts.py
 --capture MAIN LATER --output NEW`. The [tests](../tests/test_all_alerts.py)
 also check a hypothetical unsupported zero that would lead to a
 decision with no unconditional guarantee.
+## Public run after the UTC cutoff
+
+We specified the day in
+[93b8218](https://github.com/wtnlwtnl/kernsight-repair/commit/93b8218)
+and used the reader at
+[fcb9257](https://github.com/wtnlwtnl/kernsight-repair/commit/fcb9257).
+At 00:00:14 and 00:00:16 UTC on 22 December, both title searches for
+21 December returned the same three rollups. We did not change the
+earlier sample or use the 21 December outcomes to tune the order.
+
+| Rust rollup | PRs | Whole result | Member reads to decide | Further lookups for validation |
+|---|---:|---|---:|---|
+| [#167962](https://github.com/rust-lang/rust/pull/167962) | 3 | No flagged increase | — | None |
+| [#167975](https://github.com/rust-lang/rust/pull/167975) | 14 | Two flagged increases | 1 | 6 returned, 7 unavailable |
+| [#167996](https://github.com/rust-lang/rust/pull/167996) | 5 | No flagged increase | — | None |
+
+The reader opened [#163985](https://github.com/rust-lang/rust/pull/163985)
+in the middle rollup and obtained the answer at 00:00:34 UTC. Both targets
+were full optimized builds of nalgebra 0.33.0, one using the old solver.
+The [bot summary](https://github.com/rust-lang/rust/pull/167975#issuecomment-7925620233)
+had one primary and one secondary change. The detail matched **both**.
+No other member could add another flagged key. This argument needs
+no assumptions about the seven absent summaries. This PR was also
+first in the roster, so there is no advantage over roster order here.
+
+Only then did the audit request the remaining thirteen comparisons.
+The six with a reported zero had no match. Seven with absent summaries
+returned HTTP 500 even after retries. Those fourteen member–key cells
+remain unknown. Every completion has gain zero. One observed row is a
+minimum certificate in this case, since before it was opened the
+missing rows alone could have had disjoint matches or no matches.
+The last request in the three-event check ended at 00:03:03 UTC.
+Counts above are distinct lookups after caching. They exclude retries,
+title searches and four common requests per rollup (three to GitHub
+and one for the whole measurement). No increase leaves no question
+for the reader. We do not count this as a successful decision.
+
+The [small public record](reader_live/day.json) contains retrieval times,
+successful response digests, logical request order, a projection of the
+target rows and the check after stopping. Error entries record the
+final HTTP status. It excludes commenters' text, login names and raw
+network replies. A second pass over the private replies produced the
+same JSON bytes. To run the [offline check](../src/field_check.py),
+from `rollups/` use
+
+```sh
+python -S src/field_check.py
+```
+
+This replays the decision from the projected measurements, compares
+the requested versions with the order recorded before validation,
+then recomputes the attainable bounds without using the summaries.
+See [the output table](../results/field_day.csv). It cannot authenticate
+the source responses or recover absent rows. To repeat the acquisition
+at a **new** snapshot use
+`python src/field_reader.py NEW_CACHE NEW_FILE.json` with the collection
+dependencies, followed by `python src/field_reader.py NEW_CACHE REPLAY.json --offline`.
+Keep new observations separate. The search index and measurements can
+change. Since the first two lookups were near midnight, we will repeat
+just those title searches after 06:00 UTC as an indexing check. We will
+report any difference without revising the original operational result.

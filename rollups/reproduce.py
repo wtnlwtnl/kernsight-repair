@@ -35,6 +35,7 @@ ARCHIVE_SCRIPTS = (
     "display",
     "request_lists",
     "thread_check",
+    "field_check",
     "all_alerts",
     "certificates",
     "gain_bounds",
