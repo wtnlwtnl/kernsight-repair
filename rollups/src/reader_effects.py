@@ -5,12 +5,12 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from reader_shapes import HERE, LABELS, LOCK, METER, SHAPES, WIDTHS, menu, specification
+from reader_shapes import HERE, LABELS, LOCK, METER, SHAPES, SILENCED, WIDTHS, menu, specification
 from records import check
 from scaling_inputs import HERE as SCAN
 from scaling_results import installed, load, triplet, verify_lock
 from score import write
-from site_inputs import FLAGS, validated
+from site_inputs import FLAGS, sha, validated
 from transfer_results import hex64
 
 
@@ -34,10 +34,10 @@ def plan():
     return doc
 
 
-def compare(row, data, tools, start):
+def compare(row, data, tools, start, flags=FLAGS):
     key = {k: row[k] for k in ("id", "shape", "width")}
     check(data["setting"] == row and data["tools"] == tools, "input/build pairing")
-    check(data["argv"] == list(FLAGS) and data["collector"] == METER, "invocation")
+    check(data["argv"] == list(flags) and data["collector"] == METER, "invocation")
     check(type(data["cpu"]) is int and data["cpu"] >= 0, "worker")
     check([x["version"] for x in data["runs"]] == row["order"], "trial order")
     for run in data["runs"]:
@@ -121,26 +121,57 @@ def contrast(effects):
     return changes
 
 
-def report(folder, scale):
+def suppression(a, b):
+    """Check output and visits before comparing a warning-free follow-up to its reference."""
+    check(
+        a["setting"] == b["setting"] and a["tools"] == b["tools"] and a["cpu"] == b["cpu"],
+        "different input, installations or worker",
+    )
+    clean = sha(b"")
+    same_sites = (
+        a["runs"][0].get("snapshots") == b["runs"][0].get("snapshots")
+        and a["runs"][0]["status"] == b["runs"][0]["status"] == 0
+    )
+    empty = all(
+        r["status"] == 0 and r["stderr_bytes"] == 0 and r["stderr"] == r["stdout"] == clean
+        for r in b["runs"]
+    )
+    return dict(same_snapshots=int(same_sites), silent=int(empty))
+
+
+def report(folder, scale, primary_only=False):
     record = plan()
     base = folder / "builds/base.json"
     check(base.read_bytes() == (scale / "builds/base.json").read_bytes(), "changed reference")
     builds, tools = installed(folder / "builds", record, LABELS)
     start = max(load(folder / "builds" / (k + ".json"))["ended"] for k in LABELS)
-    support, measurements, active = [], [], {}
-    source = folder / "observations"
-    check({p.stem for p in source.glob("*.json")} == {r["id"] for r in menu()}, "coverage")
-    for r in menu():
-        q = load(source / (r["id"] + ".json"))
-        counts, entry, diff = compare(r, q, tools, start)
-        support.append(counts)
-        if diff is not None:
-            measurements.append(entry)
-            active[(r["shape"], r["width"])] = diff
-    check(len({q["cpu"] for q in support}) == 1, "changed CPU")
-    return dict(
-        builds=builds, inspections=support, measurements=measurements, change=contrast(active)
-    )
+    records = dict(builds=builds)
+    sets = [("observations", "", FLAGS)]
+    if not primary_only:
+        sets.append(("quiet", "quiet_", SILENCED))
+    originals = {}
+    for subdir, prefix, flags in sets:
+        support, measurements, active = [], [], {}
+        source = folder / subdir
+        check({p.stem for p in source.glob("*.json")} == {r["id"] for r in menu()}, "coverage")
+        for r in menu():
+            k = r["id"]
+            q = load(source / (k + ".json"))
+            counts, entry, diff = compare(r, q, tools, start, flags)
+            start = q["runs"][-1]["ended"]
+            if prefix:
+                counts.update(suppression(originals[k], q))
+            else:
+                originals[k] = q
+            support.append(counts)
+            if diff is not None:
+                measurements.append(entry)
+                active[(r["shape"], r["width"])] = diff
+        check(len({q["cpu"] for q in support}) == 1, "changed CPU")
+        records[prefix + "inspections"] = support
+        records[prefix + "measurements"] = measurements
+        records[prefix + "change"] = contrast(active)
+    return records
 
 
 if __name__ == "__main__":
@@ -148,10 +179,15 @@ if __name__ == "__main__":
     p.add_argument("--measured", type=Path, default=HERE)
     p.add_argument("--scale", type=Path, default=SCAN)
     p.add_argument("--output", type=Path, default=HERE / "results")
+    p.add_argument(
+        "--primary-only", action="store_true", help="Only verify the original, with warnings enabled."
+    )
     a = p.parse_args()
-    t = report(a.measured, a.scale)
+    t = report(a.measured, a.scale, a.primary_only)
     for name, records in t.items():
         if records:
             write(a.output / (name + ".csv"), records)
     print(len(t["measurements"]), "of", len(t["inspections"]), "complete contrasts")
-    print([q for q in t["change"] if q["primary"]])
+    for k in ("change", "quiet_change"):
+        if k in t:
+            print(k, [q for q in t[k] if q["primary"]])

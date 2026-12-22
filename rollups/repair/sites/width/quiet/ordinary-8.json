@@ -1,0 +1,142 @@
+{
+  "argv": [
+    "--edition=2021",
+    "--emit=metadata",
+    "-Zthreads=1",
+    "--color=never",
+    "--crate-name",
+    "sites",
+    "check.rs",
+    "--cap-lints=allow"
+  ],
+  "collector": [
+    "--tool=cachegrind",
+    "--cache-sim=no",
+    "--branch-sim=no",
+    "--cachegrind-out-file=counter",
+    "--log-file=profile"
+  ],
+  "cpu": 1,
+  "runs": [
+    {
+      "ended": "2026-12-22T14:44:34+00:00",
+      "snapshots": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "started": "2026-12-22T14:44:34+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "verify"
+    },
+    {
+      "ended": "2026-12-22T14:44:44+00:00",
+      "instructions": 27214995,
+      "snapshots": [],
+      "started": "2026-12-22T14:44:34+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    },
+    {
+      "ended": "2026-12-22T14:44:54+00:00",
+      "instructions": 27218891,
+      "snapshots": [],
+      "started": "2026-12-22T14:44:44+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "inline"
+    },
+    {
+      "ended": "2026-12-22T14:45:04+00:00",
+      "instructions": 27218891,
+      "snapshots": [],
+      "started": "2026-12-22T14:44:54+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "inline"
+    },
+    {
+      "ended": "2026-12-22T14:45:14+00:00",
+      "instructions": 27214995,
+      "snapshots": [],
+      "started": "2026-12-22T14:45:04+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    },
+    {
+      "ended": "2026-12-22T14:45:25+00:00",
+      "instructions": 27214995,
+      "snapshots": [],
+      "started": "2026-12-22T14:45:14+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "base"
+    },
+    {
+      "ended": "2026-12-22T14:45:36+00:00",
+      "instructions": 27218891,
+      "snapshots": [],
+      "started": "2026-12-22T14:45:25+00:00",
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "inline"
+    }
+  ],
+  "setting": {
+    "id": "ordinary-8",
+    "order": [
+      "verify",
+      "base",
+      "inline",
+      "inline",
+      "base",
+      "base",
+      "inline"
+    ],
+    "shape": "ordinary",
+    "size": 777,
+    "source": "3f1b2e21b1bc862be18d0f04b49e749aceac2d21dd721d98da02fd7065a68cd2",
+    "width": 8
+  },
+  "tools": {
+    "base": {
+      "driver": "06a5270c222d2f9deb7157dea45d0cc95827bb5020a483b592279effdf2b7b98",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "9316bb47ac4d415456a572644e93ee7ce9da91fda2e946f05b9a9a21f6cd28f9"
+    },
+    "inline": {
+      "driver": "38fb17f298fd8d54102bda3a7a177639afb243cd344fb3d28eeb3fa9df6feda3",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "cc4f95909f4e1f8c6646a095921bc930766c0299db0e3a6542f8989d14ee271d"
+    },
+    "verify": {
+      "driver": "a567c55798317d68245c34f773dae23867df8e36ccec03fc10cf5ae6b5f9926a",
+      "rustc": "eb4e6e18a360b2926e7778809147decb01e48001cf384a0ebe915ea00d618db8",
+      "sysroot": "e9329a5df3c0c1fb91828f23bfe5726fedf351938ce505da71e0e8b800113670"
+    }
+  }
+}

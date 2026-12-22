@@ -38,7 +38,7 @@ shared between studies. No scan changes enter the measurements here.
 export PYTHONPATH=src:case:abi:mechanism:factorial:replication:repair:repair/transfer:repair/scaling:repair/sites
 python repair/sites/width/readers.py "$out/lab" --mode check
 python repair/sites/width/readers.py "$out/lab" --earlier "$out/data" --out "$out/width" --cpus 0 1 2
-python -S src/reader_effects.py --measured "$out/width" --scale "$out/data" --output "$out/tables-width"
+python -S src/reader_effects.py --measured "$out/width" --scale "$out/data" --output "$out/tables-width" --primary-only
 ```
 
 The driver runs a separate identity check, then uses the same path
@@ -97,4 +97,17 @@ Run the following after the original measurement.
 
 ```sh
 python repair/sites/width/readers.py "$out/lab" --earlier "$out/data" --out "$out/width" --cpus 0 1 2 --mode quiet
+python -S src/reader_effects.py --measured "$out/width" --scale "$out/data" --output "$out/tables-width"
 ```
+### Outcome
+
+The checker recorded the same sequence of snapshot counts as before on
+[all twelve inputs](results/quiet_inspections.csv). Apart from the checker's
+own audit messages, the output and error streams were empty for every
+process. The [change in the difference](results/quiet_change.csv) was
++1,567,134 instructions (previously +1,573,744). At 614 fields the
+[edit](results/quiet_measurements.csv) saved 1,479,278 on One and added
+105,211 on Two. The count at width eight on One changed from a cost
+to a saving. The three savings reaching 0.2% were unchanged. The large
+difference at 614 fields can thus occur without printing diagnostics.
+This check does not separate all work on warnings from site tracking.

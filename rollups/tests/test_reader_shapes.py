@@ -5,9 +5,10 @@ import unittest
 from collections import Counter
 from itertools import product
 
-from reader_effects import compare, contrast, plan
+from reader_effects import compare, contrast, plan, suppression
 from reader_shapes import FLAGS, METER, TAG, WIDTHS, fixture, menu
 from scaling_results import triplet
+from site_inputs import sha
 
 
 class ReaderControls(unittest.TestCase):
@@ -27,6 +28,20 @@ class ReaderControls(unittest.TestCase):
                     self.assertEqual((len(v), len(set(v))), (width, distinct))
                     fields.update(map(int, v))
                 self.assertEqual(fields, {k: 2 for k in range(width)})
+
+    def test_silent_diagnostics_do_not_imply_equal_snapshots(self):
+        empty = sha(b"")
+        first = dict(status=0, snapshots=[[8, 8, 8]], stderr_bytes=1, stderr=sha(b"1"), stdout=empty)
+        record = dict(setting=next(menu()), tools={}, cpu=0, runs=[first])
+        second = dict(first, stderr_bytes=0, stderr=empty)
+        paired = dict(record, runs=[second])
+        self.assertEqual(suppression(record, paired), dict(same_snapshots=1, silent=1))
+        second["snapshots"] = []
+        self.assertEqual(suppression(record, paired), dict(same_snapshots=0, silent=1))
+        second["stdout"] = sha(b"2")
+        self.assertEqual(suppression(record, paired)["silent"], 0)
+        with self.assertRaisesRegex(ValueError, "worker"):
+            suppression(record, dict(paired, cpu=1))
 
     def test_eight_cell_contrast(self):
         vals = [(2000 + 31 * i, 2001 + 32 * i, 2001 + 35 * i) for i in range(8)]
