@@ -216,3 +216,39 @@ to the contrast between the two Hello states? Compute the change on
 entire process with the median total each time and also report ranges
 over all assignments of runs. An object can identify where to look,
 without identifying the source operation, a code defect or its cause.
+
+### A test of allocator sensitivity
+
+22 December UTC. In the six Hello sets of profiles that have completed, the
+opposite shifts are visible in libc. Counts with no function name in
+libc increased by about 80,000 on 184 and decreased by about 20,000
+on 185 after the joint edit. This is compatible with changes in work
+for allocating and releasing memory. It would also be compatible with
+other changes, such as moving bytes.
+
+We will change one allocator setting without changing the tools or
+libraries on disk. The guest uses glibc 2.41. The
+[GNU C Library manual](https://sourceware.org/glibc/manual/latest/html_node/Memory-Allocation-Tunables.html)
+explains the per-thread cache and setting `glibc.malloc.tcache_count`
+to zero. The dynamic loader, run under Callgrind with collection off,
+reported the requested settings of 0 and 7. No compiler measurements
+using either explicit setting have been run.
+
+* Repeat the joint edit and W at both values on the same three inputs,
+  with three processes per setting. Set the tunable in the command
+  environment for each warm-up and final compiler execution. Leave
+  the Cargo preparation and the system unchanged. Give both conditions
+  an environment string of the same length. Record the explicit
+  setting and the loader check. Keep all object totals. Do not assume
+  that the unset case and the explicit 7 setting give identical results.
+* First look for the same direction on both Hello inputs with the
+  explicit setting of 7. With the thread cache disabled, does the
+  difference in the two libc contributions shrink by at least half
+  in absolute value? This is a sensitivity check, not a performance
+  target. Report the totals even if the change grows, reverses sign
+  or the other contrasts fail. Use medians and all combinations of
+  observed runs, including for the difference of differences.
+* Neither a sign reversal nor a change of magnitude establishes which
+  function inside libc is responsible. The tunable can affect many
+  allocations in the same process. No original cap decision is revised.
+  No change to user installations is proposed.

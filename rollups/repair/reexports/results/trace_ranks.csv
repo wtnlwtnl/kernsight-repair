@@ -1,0 +1,223 @@
+cell,version,direction,rank,label,area,change,low,high
+184,1011,increase,1,"core::ptr::hash::<rustc_codegen_llvm::llvm::ffi::Type, rustc_hash::FxHasher>",other,1095,1095,1095
+184,1011,increase,2,<rustc_stable_hash::sip128::SipHasher128>::short_write_process_buffer::<4>,other,154,154,154
+184,1011,increase,3,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",other,132,132,132
+184,1011,increase,4,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",other,111,111,111
+184,1011,increase,5,"<(*const (), rustc_data_structures::stable_hash::StableHashControls) as hashbrown::Equivalent<(*const (), rustc_data_structures::stable_hash::StableHashControls)>>::equivalent",other,72,72,72
+184,1011,increase,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#f10fe5ab8edb97b6e6fab478e075db1c27952fb3b9e30240d5181f2a5596b6f2",other,66,66,66
+184,1011,increase,7,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,64,64,64
+184,1011,increase,8,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",other,31,31,31
+184,1011,increase,9,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",other,25,25,25
+184,1011,increase,10,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,21,-21,42
+184,1011,decrease,1,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-14658,-14658,-14658
+184,1011,decrease,2,???,unknown,-9258,-9258,-9258
+184,1011,decrease,3,free,other,-7594,-7594,-7594
+184,1011,decrease,4,<rustc_middle::ich::StableHashState as rustc_data_structures::stable_hash::StableHashCtxt>::def_path_hash,other,-7308,-7308,-7308
+184,1011,decrease,5,malloc,other,-7193,-7193,-7193
+184,1011,decrease,6,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]>>::try_grow,other,-6300,-6300,-6300
+184,1011,decrease,7,<rustc_middle::middle::resolve::ModChild as rustc_data_structures::stable_hash::StableHash>::stable_hash::<rustc_middle::ich::StableHashState>,other,-6285,-6285,-6285
+184,1011,decrease,8,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-6165,-6165,-6165
+184,1011,decrease,9,<rustc_stable_hash::sip128::SipHasher128>::short_write_process_buffer::<8>,other,-6160,-6160,-6160
+184,1011,decrease,10,<rustc_middle::middle::resolve::Reexport as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-6042,-6042,-6042
+184,together,increase,1,???,unknown,80486,80486,80486
+184,together,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,2295,2295,2295
+184,together,increase,3,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,1636,1636,1636
+184,together,increase,4,free,other,245,245,245
+184,together,increase,5,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,219,219,219
+184,together,increase,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",other,37,37,37
+184,together,increase,7,<usize as hashbrown::Equivalent<usize>>::equivalent,other,32,32,32
+184,together,increase,8,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",other,31,31,31
+184,together,increase,9,calloc,other,30,30,30
+184,together,increase,10,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",other,29,29,29
+184,together,decrease,1,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-12994,-12994,-12994
+184,together,decrease,2,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-3047,-3047,-3047
+184,together,decrease,3,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-831,-831,-831
+184,together,decrease,4,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-116,-116,-116
+184,together,decrease,5,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,-21,-63,42
+184,together,decrease,6,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<rustc_span::symbol::Ident>> as core::iter::traits::iterator::Iterator>::size_hint,other,-20,-20,-20
+184,together,decrease,7,<rustc_resolve::Resolver>::finalize_imports,resolver,-18,-18,-18
+184,together,decrease,8,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<wasm_encoder::core::code::Catch>> as core::iter::traits::iterator::Iterator>::next,other,-12,-12,-12
+184,together,decrease,9,<rustc_resolve::ModuleData>::new,resolver,-11,-11,-11
+184,together,decrease,10,__udivti3,other,-11,-33,22
+184,borrow,increase,1,???,unknown,80786,80786,80786
+184,borrow,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,2295,2295,2295
+184,borrow,increase,3,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,1636,1636,1636
+184,borrow,increase,4,free,other,245,245,245
+184,borrow,increase,5,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,80,80,80
+184,borrow,increase,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",other,37,37,37
+184,borrow,increase,7,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",other,33,33,33
+184,borrow,increase,8,calloc,other,30,30,30
+184,borrow,increase,9,"<(*const (), rustc_data_structures::stable_hash::StableHashControls) as hashbrown::Equivalent<(*const (), rustc_data_structures::stable_hash::StableHashControls)>>::equivalent",other,16,16,16
+184,borrow,increase,10,<usize as hashbrown::Equivalent<usize>>::equivalent,other,16,16,16
+184,borrow,decrease,1,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-12994,-12994,-12994
+184,borrow,decrease,2,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-3047,-3047,-3047
+184,borrow,decrease,3,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-831,-831,-831
+184,borrow,decrease,4,"<indexmap::map::IndexMap<rustc_lint_defs::LintId, rustc_middle::lint::LevelSpec<rustc_lint_defs::StableLintExpectationId>, rustc_hash::FxBuildHasher>>::get::<rustc_lint_defs::LintId>",other,-19,-19,-19
+184,borrow,decrease,5,<rustc_resolve::ModuleData>::new,resolver,-11,-11,-11
+184,tail,increase,1,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,131,131,131
+184,tail,increase,2,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",other,31,31,31
+184,tail,increase,3,"core::slice::sort::shared::smallsort::insertion_sort_shift_left::<(&alloc::string::String, &core::option::Option<alloc::string::String>), <[(&alloc::string::String, &core::option::Option<alloc::string::String>)]>::sort_unstable_by<<rustc_da...#792ee7f347718d13f9dbdf62f3947e97ba9807a068ed0308f0ef28fa6a5aac7b",other,26,0,26
+184,tail,increase,4,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",other,25,25,25
+184,tail,increase,5,<usize as hashbrown::Equivalent<usize>>::equivalent,other,20,20,20
+184,tail,increase,6,"<(rustc_middle::ty::Ty, rustc_middle::ty::Ty) as hashbrown::Equivalent<(rustc_middle::ty::Ty, rustc_middle::ty::Ty)>>::equivalent",other,18,18,18
+184,tail,increase,7,<jiff::fmt::util::Decimal>::signed,other,5,-5,5
+184,tail,decrease,1,???,unknown,-277,-277,-277
+184,tail,decrease,2,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-116,-116,-116
+184,tail,decrease,3,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<rustc_span::symbol::Ident>> as core::iter::traits::iterator::Iterator>::size_hint,other,-20,-20,-20
+184,tail,decrease,4,"<indexmap::map::IndexMap<rustc_lint_defs::LintId, rustc_middle::lint::LevelSpec<rustc_lint_defs::StableLintExpectationId>, rustc_hash::FxBuildHasher>>::get::<rustc_lint_defs::LintId>",other,-19,-19,-19
+184,tail,decrease,5,<rustc_resolve::Resolver>::finalize_imports,resolver,-18,-18,-18
+184,tail,decrease,6,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<wasm_encoder::core::code::Catch>> as core::iter::traits::iterator::Iterator>::next,other,-12,-12,-12
+184,tail,decrease,7,<rustc_resolve::DeclData>::reexport_chain,resolver,-6,-6,-6
+184,tail,decrease,8,"<hashbrown::raw::RawTable<(&str, u64)>>::insert_no_grow",other,-5,-5,-5
+184,tail,decrease,9,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",other,-4,-4,-4
+185,1011,increase,1,"core::ptr::hash::<rustc_codegen_llvm::llvm::ffi::Type, rustc_hash::FxHasher>",other,160,160,160
+185,1011,increase,2,<rustc_stable_hash::sip128::SipHasher128>::short_write_process_buffer::<4>,other,154,154,154
+185,1011,increase,3,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,64,64,64
+185,1011,increase,4,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,21,-21,42
+185,1011,increase,5,calloc,other,21,21,21
+185,1011,increase,6,mprotect,other,15,15,15
+185,1011,increase,7,<[u8] as rustc_data_structures::stable_hash::StableHash>::stable_hash::<rustc_middle::ich::StableHashState>,other,13,13,13
+185,1011,increase,8,<usize as hashbrown::Equivalent<usize>>::equivalent,other,12,12,12
+185,1011,increase,9,<rustc_middle::ich::StableHashState as rustc_data_structures::stable_hash::StableHashCtxt>::stable_hash_span,other,11,11,11
+185,1011,increase,10,<rustc_resolve::check_unused::UnusedImportCheckVisitor as rustc_ast::visit::Visitor>::visit_item,resolver,11,11,11
+185,1011,decrease,1,???,unknown,-153065,-153115,-153010
+185,1011,decrease,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-14658,-14658,-14658
+185,1011,decrease,3,<rustc_middle::ich::StableHashState as rustc_data_structures::stable_hash::StableHashCtxt>::def_path_hash,other,-7308,-7308,-7308
+185,1011,decrease,4,free,other,-7298,-7298,-7298
+185,1011,decrease,5,malloc,other,-6943,-6943,-6943
+185,1011,decrease,6,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]>>::try_grow,other,-6300,-6300,-6300
+185,1011,decrease,7,<rustc_middle::middle::resolve::ModChild as rustc_data_structures::stable_hash::StableHash>::stable_hash::<rustc_middle::ich::StableHashState>,other,-6285,-6285,-6285
+185,1011,decrease,8,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-6165,-6165,-6165
+185,1011,decrease,9,<rustc_stable_hash::sip128::SipHasher128>::short_write_process_buffer::<8>,other,-6160,-6160,-6160
+185,1011,decrease,10,<rustc_middle::middle::resolve::Reexport as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-6042,-6042,-6042
+185,together,increase,1,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,2295,2295,2295
+185,together,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,1636,1636,1636
+185,together,increase,3,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,219,219,219
+185,together,increase,4,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#924413a298f92972dc24ac74e21ea6bef1f41ddb9fc55b08deb9c28d48491f87",other,37,37,37
+185,together,increase,5,<usize as hashbrown::Equivalent<usize>>::equivalent,other,32,32,32
+185,together,increase,6,malloc,other,25,25,25
+185,together,increase,7,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,21,-42,21
+185,together,increase,8,__udivti3,other,11,-22,11
+185,together,increase,9,mprotect,other,5,5,5
+185,together,increase,10,"<hashbrown::raw::RawTable<(rustc_lint_defs::LintId, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>::{closure#0}>",other,4,4,4
+185,together,decrease,1,???,unknown,-19887,-19887,-19769
+185,together,decrease,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-12994,-12994,-12994
+185,together,decrease,3,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-3047,-3047,-3047
+185,together,decrease,4,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-831,-831,-831
+185,together,decrease,5,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-116,-116,-116
+185,together,decrease,6,free,other,-71,-71,-71
+185,together,decrease,7,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#85a15f33fc7547a993866b1b4b094f772b60e8068fc267db05832a45a382ccae",other,-37,-37,-37
+185,together,decrease,8,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<rustc_span::symbol::Ident>> as core::iter::traits::iterator::Iterator>::size_hint,other,-20,-20,-20
+185,together,decrease,9,<rustc_resolve::Resolver>::finalize_imports,resolver,-18,-18,-18
+185,together,decrease,10,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<wasm_encoder::core::code::Catch>> as core::iter::traits::iterator::Iterator>::next,other,-12,-12,-12
+185,borrow,increase,1,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,2295,2295,2295
+185,borrow,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,1636,1636,1636
+185,borrow,increase,3,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,80,80,80
+185,borrow,increase,4,malloc,other,25,25,25
+185,borrow,increase,5,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,21,-42,21
+185,borrow,increase,6,<usize as hashbrown::Equivalent<usize>>::equivalent,other,16,16,16
+185,borrow,increase,7,__udivti3,other,11,-22,11
+185,borrow,increase,8,mprotect,other,5,5,5
+185,borrow,decrease,1,???,unknown,-19678,-19678,-19568
+185,borrow,decrease,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-12994,-12994,-12994
+185,borrow,decrease,3,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-3047,-3047,-3047
+185,borrow,decrease,4,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-831,-831,-831
+185,borrow,decrease,5,free,other,-71,-71,-71
+185,borrow,decrease,6,"core::slice::sort::shared::smallsort::insertion_sort_shift_left::<(&alloc::string::String, &core::option::Option<alloc::string::String>), <[(&alloc::string::String, &core::option::Option<alloc::string::String>)]>::sort_unstable_by<<rustc_da...#792ee7f347718d13f9dbdf62f3947e97ba9807a068ed0308f0ef28fa6a5aac7b",other,-26,-26,26
+185,borrow,decrease,7,"<indexmap::map::IndexMap<rustc_lint_defs::LintId, rustc_middle::lint::LevelSpec<rustc_lint_defs::StableLintExpectationId>, rustc_hash::FxBuildHasher>>::get::<rustc_lint_defs::LintId>",other,-19,-19,-19
+185,borrow,decrease,8,<rustc_resolve::ModuleData>::new,resolver,-11,-11,-11
+185,tail,increase,1,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,131,131,131
+185,tail,increase,2,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#924413a298f92972dc24ac74e21ea6bef1f41ddb9fc55b08deb9c28d48491f87",other,37,37,37
+185,tail,increase,3,<u32 as rustc_data_structures::base_n::ToBaseN>::to_base,other,21,-42,42
+185,tail,increase,4,<usize as hashbrown::Equivalent<usize>>::equivalent,other,20,20,20
+185,tail,increase,5,__udivti3,other,11,-22,22
+185,tail,decrease,1,???,unknown,-278,-278,-160
+185,tail,decrease,2,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-116,-116,-116
+185,tail,decrease,3,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#85a15f33fc7547a993866b1b4b094f772b60e8068fc267db05832a45a382ccae",other,-37,-37,-37
+185,tail,decrease,4,"core::slice::sort::shared::smallsort::insertion_sort_shift_left::<(&alloc::string::String, &core::option::Option<alloc::string::String>), <[(&alloc::string::String, &core::option::Option<alloc::string::String>)]>::sort_unstable_by<<rustc_da...#792ee7f347718d13f9dbdf62f3947e97ba9807a068ed0308f0ef28fa6a5aac7b",other,-26,-26,26
+185,tail,decrease,5,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<rustc_span::symbol::Ident>> as core::iter::traits::iterator::Iterator>::size_hint,other,-20,-20,-20
+185,tail,decrease,6,"<indexmap::map::IndexMap<rustc_lint_defs::LintId, rustc_middle::lint::LevelSpec<rustc_lint_defs::StableLintExpectationId>, rustc_hash::FxBuildHasher>>::get::<rustc_lint_defs::LintId>",other,-19,-19,-19
+185,tail,decrease,7,<rustc_resolve::Resolver>::finalize_imports,resolver,-18,-18,-18
+185,tail,decrease,8,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<wasm_encoder::core::code::Catch>> as core::iter::traits::iterator::Iterator>::next,other,-12,-12,-12
+185,tail,decrease,9,<rustc_resolve::DeclData>::reexport_chain,resolver,-6,-6,-6
+185,tail,decrease,10,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",other,-4,-4,-4
+295,1011,increase,1,"core::ptr::hash::<rustc_codegen_llvm::llvm::ffi::Type, rustc_hash::FxHasher>",other,138915,138915,138915
+295,1011,increase,2,"rustc_middle::ty::codec::encode_with_shorthand::<rustc_middle::query::on_disk_cache::CacheEncoder, rustc_middle::ty::Ty, <rustc_middle::query::on_disk_cache::CacheEncoder as rustc_middle::ty::codec::TyEncoder>::type_shorthands>",other,5954,5954,5954
+295,1011,increase,3,<usize as hashbrown::Equivalent<usize>>::equivalent,other,1088,1088,1088
+295,1011,increase,4,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::register_obligation_at,other,700,700,700
+295,1011,increase,5,calloc,other,488,488,488
+295,1011,increase,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#02807b98c1d00b67243396e829417bf80395e8f1252355c5a1dc6f015d6d7113",other,409,409,409
+295,1011,increase,7,realloc,other,408,408,408
+295,1011,increase,8,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::compress::<<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::process_obligations<rustc_trait_selection::traits::fulfill::FulfillProcessor>::{closure#1}>,other,293,293,293
+295,1011,increase,9,<rustc_middle::traits::query::type_op::ProvePredicate as rustc_trait_selection::traits::query::type_op::QueryTypeOp>::perform_query,other,242,242,242
+295,1011,increase,10,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize, rustc_hash::FxBuildHasher>>::rustc_entry",other,194,194,194
+295,1011,decrease,1,???,unknown,-415055,-415055,-415055
+295,1011,decrease,2,"core::ptr::hash::<rustc_resolve::DeclData, rustc_hash::FxHasher>",resolver,-138910,-138910,-138910
+295,1011,decrease,3,<rustc_stable_hash::sip128::SipHasher128>::short_write_process_buffer::<8>,other,-46662,-46662,-46662
+295,1011,decrease,4,free,other,-43799,-43799,-43799
+295,1011,decrease,5,malloc,other,-42379,-42379,-42379
+295,1011,decrease,6,<rustc_middle::middle::resolve::ModChild as rustc_data_structures::stable_hash::StableHash>::stable_hash::<rustc_middle::ich::StableHashState>,other,-42296,-42296,-42296
+295,1011,decrease,7,<rustc_middle::middle::resolve::Reexport as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-38164,-38164,-38164
+295,1011,decrease,8,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as rustc_serialize::serialize::Decodable<rustc_metadata::rmeta::decoder::MetadataDecodeContext>>::decode,other,-37458,-37458,-37458
+295,1011,decrease,9,<rustc_middle::ich::StableHashState as rustc_data_structures::stable_hash::StableHashCtxt>::def_path_hash,other,-37352,-37352,-37352
+295,1011,decrease,10,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]>>::try_grow,other,-37320,-37320,-37320
+295,together,increase,1,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,5080,5080,5080
+295,together,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,3760,3760,3760
+295,together,increase,3,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#85a15f33fc7547a993866b1b4b094f772b60e8068fc267db05832a45a382ccae",other,1779,1779,1779
+295,together,increase,4,calloc,other,1351,1351,1351
+295,together,increase,5,malloc,other,1098,1098,1098
+295,together,increase,6,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::register_obligation_at,other,1030,1030,1030
+295,together,increase,7,<rustc_middle::ty::Ty>::needs_drop,other,522,522,522
+295,together,increase,8,<rustc_middle::ty::context::CtxtInterners>::intern_predicate,other,450,450,450
+295,together,increase,9,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::compress::<<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::process_obligations<rustc_trait_selection::traits::fulfill::FulfillProcessor>::{closure#1}>,other,409,409,409
+295,together,increase,10,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",other,384,384,384
+295,together,decrease,1,???,unknown,-99074,-99074,-99074
+295,together,decrease,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-22210,-22210,-22210
+295,together,decrease,3,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",other,-5842,-5842,-5842
+295,together,decrease,4,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-4455,-4455,-4455
+295,together,decrease,5,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-2320,-2320,-2320
+295,together,decrease,6,"<(*const (), rustc_data_structures::stable_hash::StableHashControls) as hashbrown::Equivalent<(*const (), rustc_data_structures::stable_hash::StableHashControls)>>::equivalent",other,-1640,-1640,-1640
+295,together,decrease,7,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-1215,-1215,-1215
+295,together,decrease,8,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,other,-631,-631,-631
+295,together,decrease,9,"<hashbrown::map::HashMap<rustc_middle::ty::Ty, (), rustc_hash::FxBuildHasher>>::insert",other,-585,-585,-585
+295,together,decrease,10,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#a9cc22d0d80ab7a4dfb9e3c2d3c7a7eee37061c5dea9296da7c80939ca316cdd",other,-544,-544,-544
+295,borrow,increase,1,<rustc_resolve::Resolver>::build_reduced_graph_external,resolver,5080,5080,5080
+295,borrow,increase,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res,resolver,3760,3760,3760
+295,borrow,increase,3,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#85a15f33fc7547a993866b1b4b094f772b60e8068fc267db05832a45a382ccae",other,2203,2203,2203
+295,borrow,increase,4,malloc,other,973,973,973
+295,borrow,increase,5,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::register_obligation_at,other,820,820,820
+295,borrow,increase,6,"<(rustc_middle::ty::TypingEnv, rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>>) as hashbrown::Equivalent<(rustc_middle::ty::TypingEnv, rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>>)>>::equivalent",other,584,584,584
+295,borrow,increase,7,<rustc_middle::ty::context::CtxtInterners>::intern_predicate,other,577,577,577
+295,borrow,increase,8,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::compress::<<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::process_obligations<rustc_trait_selection::traits::fulfill::FulfillProcessor>::{closure#1}>,other,555,555,555
+295,borrow,increase,9,"<hashbrown::raw::RawTable<(rustc_middle::ty::context::InternedInSet<rustc_type_ir::ty_info::WithCachedTypeInfo<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::c...#7cbbe284bd40bf5bc7ba8c6dd370d8744362bdbe685663f764ad1726223f896f",other,506,506,506
+295,borrow,increase,10,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>>), rustc_middle::traits::cache::WithDepNode<rustc_middle::traits::select::EvaluationResult>, rustc_hash::FxBuildHasher>>::insert",other,294,294,294
+295,borrow,decrease,1,???,unknown,-132295,-132295,-132295
+295,borrow,decrease,2,<rustc_resolve::Resolver>::build_reduced_graph_for_external_crate_res::{closure#2},resolver,-22210,-22210,-22210
+295,borrow,decrease,3,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",other,-5392,-5392,-5392
+295,borrow,decrease,4,"<std::thread::local::LocalKey<rustc_data_structures::sync::worker_local::ThreadData>>::with::<<rustc_data_structures::sync::worker_local::RegistryId>::verify::{closure#0}, (rustc_data_structures::sync::worker_local::RegistryId, usize)>",other,-4455,-4455,-4455
+295,borrow,decrease,5,"<(*const (), rustc_data_structures::stable_hash::StableHashControls) as hashbrown::Equivalent<(*const (), rustc_data_structures::stable_hash::StableHashControls)>>::equivalent",other,-1640,-1640,-1640
+295,borrow,decrease,6,"<rustc_data_structures::sync::worker_local::THREAD_DATA::{K#0}::{closure#1} as core::ops::function::FnOnce<(core::option::Option<&mut core::option::Option<rustc_data_structures::sync::worker_local::ThreadData>>,)>>::call_once",other,-1215,-1215,-1215
+295,borrow,decrease,7,"<hashbrown::map::HashMap<rustc_middle::ty::Ty, (), rustc_hash::FxBuildHasher>>::insert",other,-585,-585,-585
+295,borrow,decrease,8,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#a9cc22d0d80ab7a4dfb9e3c2d3c7a7eee37061c5dea9296da7c80939ca316cdd",other,-544,-544,-544
+295,borrow,decrease,9,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",other,-417,-417,-417
+295,borrow,decrease,10,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,other,-405,-405,-405
+295,tail,increase,1,malloc,other,1225,1225,1225
+295,tail,increase,2,"<hashbrown::raw::RawTable<(rustc_middle::ty::context::InternedInSet<rustc_type_ir::ty_info::WithCachedTypeInfo<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::c...#7cbbe284bd40bf5bc7ba8c6dd370d8744362bdbe685663f764ad1726223f896f",other,750,750,750
+295,tail,increase,3,<rustc_middle::ty::context::CtxtInterners>::intern_predicate,other,482,482,482
+295,tail,increase,4,realloc,other,268,268,268
+295,tail,increase,5,<rustc_middle::traits::query::type_op::ProvePredicate as rustc_trait_selection::traits::query::type_op::QueryTypeOp>::perform_query,other,187,187,187
+295,tail,increase,6,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize, rustc_hash::FxBuildHasher>>::rustc_entry",other,168,168,168
+295,tail,increase,7,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_type_ir::canonical::CanonicalQueryInput<rustc_middle::ty::context::TyCtxt, rustc_middle::ty::ParamEnvAnd<rustc_middle::traits::query::MethodAutoderefSteps>>, rustc_hash::FxBuildHasher>>::insert",other,165,165,165
+295,tail,increase,8,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",other,156,156,156
+295,tail,increase,9,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>>), rustc_middle::traits::cache::WithDepNode<rustc_middle::traits::select::EvaluationResult>, rustc_hash::FxBuildHasher>>::insert",other,132,132,132
+295,tail,increase,10,"<hashbrown::map::HashMap<rustc_lint_defs::LintId, (), rustc_hash::FxBuildHasher>>::insert",other,131,131,131
+295,tail,decrease,1,???,unknown,-22041,-22041,-22041
+295,tail,decrease,2,<smallvec::SmallVec<[rustc_middle::middle::resolve::Reexport; 2]> as core::iter::traits::collect::Extend<rustc_middle::middle::resolve::Reexport>>::extend::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<rustc_middle::middle::resolve::Reexport>>>,other,-2320,-2320,-2320
+295,tail,decrease,3,calloc,other,-1156,-1156,-1156
+295,tail,decrease,4,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,other,-467,-467,-467
+295,tail,decrease,5,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<rustc_span::symbol::Ident>> as core::iter::traits::iterator::Iterator>::size_hint,other,-400,-400,-400
+295,tail,decrease,6,<rustc_resolve::Resolver>::finalize_imports,resolver,-288,-288,-288
+295,tail,decrease,7,<rustc_middle::ty::Ty>::needs_drop,other,-255,-255,-255
+295,tail,decrease,8,<core::iter::adapters::cloned::Cloned<core::slice::iter::Iter<wasm_encoder::core::code::Catch>> as core::iter::traits::iterator::Iterator>::next,other,-240,-240,-240
+295,tail,decrease,9,"<hashbrown::map::HashMap<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::context::TyCtxt>>, (), rustc_hash::FxBuildHasher>>::insert",other,-238,-238,-238
+295,tail,decrease,10,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>), rustc_middle::traits::cache::WithDepNode<core::result::Result<core::option::Option<rustc_middle::traits::select::SelectionCandidate>, rustc_middle::traits::SelectionError>>, rustc_hash::FxBuildHasher>>::insert",other,-221,-221,-221
