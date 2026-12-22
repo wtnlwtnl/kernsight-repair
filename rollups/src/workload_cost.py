@@ -24,6 +24,8 @@ PANELS = {
     "installation": ("replication/installation/observations", None, 5),
     "tests_only": ("replication/tests_only/observations", None, 34),
     "small": ("replication/small/observations", None, 242),
+    "bridge": ("replication/bridge/observations", None, 132),
+    "tools_cross": ("repair/components/observations", 165760, 9),
     "components": ("replication/tests_only/exchange", None, 16),
     "review": ("confirmation/observations", None, 68),
     "edits": ("repair/transfer/observations", 165760, 155),

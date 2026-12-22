@@ -65,6 +65,7 @@ ARCHIVE_SCRIPTS = (
 )
 OTHER_RESULTS = (
     "confirmation",
+    "replication/bridge",
     "partition",
     "replication",
     "factorial",
@@ -269,6 +270,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/reexport_results.py", event=162859)
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
+            call("src/bridge_results.py", event=n)
         call("src/workload_cost.py")
         call("src/decision_audit.py")
         call("src/protection.py")
