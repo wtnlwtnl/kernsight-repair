@@ -294,13 +294,22 @@ def pending(output, tag, sha, r, inputs, stabilize, expected):
     return None
 
 
-def run_one(lab, output, r, role, position, inputs, record, controlled=None):
+def run_one(
+    lab,
+    output,
+    r,
+    role,
+    position,
+    inputs,
+    record,
+    controlled=None,
+    *,
+    archive_dir=HERE / "observations",
+):
     tag = r["event"] + "-" + role
     sha = r["sha_" + role]
     expected = (
-        None
-        if record
-        else json.loads((HERE / "observations" / (tag + ".json")).read_bytes())["archives"]
+        None if record else json.loads((archive_dir / (tag + ".json")).read_bytes())["archives"]
     )
     tasks = []
     for directory, stabilize in [(output, False), (controlled, True)]:
