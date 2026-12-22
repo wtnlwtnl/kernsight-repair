@@ -23,15 +23,15 @@
 \definecolor{linkteal}{RGB}{0,92,88}
 \usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=linkblue,
             urlcolor=linkteal,citecolor=linkblue,pdfdisplaydoctitle]{hyperref}
-\hypersetup{bookmarksdepth=2,pdftitle={Beyond the first match in performance regression triage. Evidence from Rust compiler rollups},
+\hypersetup{bookmarksdepth=2,pdftitle={Beyond the first match in performance regression triage. Evidence from common-parent builds of the Rust compiler},
  pdfsubject={An empirical study of common-parent builds and measured code changes},
- pdfkeywords={performance regression, continuous integration, triage, Rust, software maintenance}}
+ pdfkeywords={Performance regression, Continuous integration, Regression localization, Compiler testing, Software maintenance}}
 \urlstyle{same}
 \def\doi#1{\url{https://doi.org/#1}}
 \newcommand{\pr}[1]{\href{https://github.com/rust-lang/rust/pull/#1}{\mbox{\##1}}}
 \newcommand{\rs}[2]{\href{https://github.com/rust-lang/rustc-perf/blob/ee091931ffa5a28947ea277053ad1545aaadad9e/#1}{#2}}
 \newcommand{\artifact}{https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups}
-\newcommand{\data}[2]{\href{https://github.com/wtnlwtnl/kernsight-repair/blob/research/rust-rollups/rollups/#1}{#2}}
+\newcommand{\data}[2]{\href{https://github.com/wtnlwtnl/kernsight-repair/blob/983ac3f8c1b93575e455339c1f72071f476ac540/rollups/#1}{#2}}
 \newcommand{\graphic}[3]{%
   \begin{figure}[htbp]
   \centering\includegraphics[width=\linewidth]{#1.pdf}
@@ -88,6 +88,7 @@
 \input{projections}
 \input{implementation}
 \input{quartetchecks}
+\FloatBarrier
 \bibliographystyle{spbasic}
 \bibliography{rollups}
 \end{document}

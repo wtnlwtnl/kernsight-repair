@@ -28,6 +28,14 @@ separate PDFs that point to the other volume use the public GitHub copy.
 Use the combined PDF for offline cross-references. The interactive
 edition follows that same combined version.
 
+The links to individual research files in the paper, its interactive
+edition and its number index point to the [data snapshot](https://github.com/wtnlwtnl/kernsight-repair/tree/983ac3f8c1b93575e455339c1f72071f476ac540/rollups).
+This keeps CSV line references stable. If changing any linked tables,
+update the revision in `main.tex`, `src/paper_web.py` and
+`src/number_index.html.in` in the study checkout after committing the
+new data. The landing page and the two cross-volume links still use the
+research branch.
+
 [Editable sources](editable.zip) contain the single master and its
 section files. Edit the master project, including authors and statements,
 before making either separate file. No compiler experiments are required
