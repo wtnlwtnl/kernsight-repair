@@ -1,0 +1,102 @@
+{
+  "accumulated": true,
+  "archives": {
+    "rust-std": {
+      "bytes": 32683788,
+      "sha256": "5554eecf2f7d13ba6db1e99a811cedd8f152e04a8e6f01f8d6243d988ad1826a",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/0ba1f5b38796b59ff0bac4d315604b7167e62cf2/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "bytes": 99463160,
+      "sha256": "532ebfeba32f347945b3d97b962a8eefbc0d23954b1a7d32adb7a649215234a0",
+      "url": "https://ci-artifacts.rust-lang.org/rustc-builds/0ba1f5b38796b59ff0bac4d315604b7167e62cf2/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "argv": [
+    "--crate-name",
+    "include_blob",
+    "--edition=2024",
+    "src/main.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "bin",
+    "--emit=dep-info,link",
+    "-C",
+    "embed-bitcode=no",
+    "-C",
+    "debuginfo=2",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "-C",
+    "metadata=9d6b1897664d1b8a",
+    "--out-dir",
+    "$LAB/task/measurement/out",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/task/measurement/incremental-state"
+  ],
+  "cargo": "cargo 1.101.0-beta.1 (111443f3d 2026-11-05)",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "include-blob",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 248,
+  "compiler": "rustc 1.102.0-nightly (0ba1f5b38 2026-11-26)\nbinary: rustc\ncommit-hash: 0ba1f5b38796b59ff0bac4d315604b7167e62cf2\ncommit-date: 2026-11-26\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.6\n",
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    0
+  ],
+  "event": 166613,
+  "input": "include-blob",
+  "position": 6,
+  "role": "c",
+  "runs": [
+    {
+      "finished": "2026-12-22T10:47:04+00:00",
+      "instructions": 2314467335,
+      "patched": 0,
+      "prepared": "2026-12-22T10:46:35+00:00",
+      "repeat": 1,
+      "started": "2026-12-22T10:46:35+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-22T10:47:33+00:00",
+      "instructions": 2314557249,
+      "patched": 0,
+      "prepared": "2026-12-22T10:47:04+00:00",
+      "repeat": 2,
+      "started": "2026-12-22T10:47:04+00:00",
+      "warm": 0
+    },
+    {
+      "finished": "2026-12-22T10:48:02+00:00",
+      "instructions": 2314446044,
+      "patched": 0,
+      "prepared": "2026-12-22T10:47:33+00:00",
+      "repeat": 3,
+      "started": "2026-12-22T10:47:33+00:00",
+      "warm": 0
+    }
+  ],
+  "sha": "0ba1f5b38796b59ff0bac4d315604b7167e62cf2",
+  "source": "8f2dbd6b2075002a057e843d9650962045a31ff1933eba6e05441ae97eabc789",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}

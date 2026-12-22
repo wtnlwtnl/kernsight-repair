@@ -6,9 +6,55 @@ local experiments. The [source study](../../powerset/README.md)
 and its [two controls](../../controls/PLAN.md) build from source.
 The additional runs here use Rust's own prebuilt CI packages.
 
+## What replicated?
+
+The final compiler arguments aligned on **all 22 configurations**
+after normalizing the one directory. Six compilers per configuration
+and three processes per compiler give **396 new measurements** here.
+The [identity comparison](results/identities.csv) uses the same
+22 original alerts throughout. Do not infer a failure rate for other
+inputs.
+
+| Unit, using the original relative cutoff | Service | Local CI packages | Local source builds | Common to all three |
+|---|---:|---:|---:|---:|
+| Rollup and configuration | 22 | 14 | 2 | 1 |
+| PR and configuration, independent of the rollup outcome | 13 | 12 | 6 | 2 |
+| PR and configuration with a corresponding rollup increase | 13 | 11 | 2 | 1 |
+
+The second and third rows have 88 opportunities (four PRs per rollup).
+An identity includes its rollup. The two local sets in the last row
+retain six and one of the original 13 pairs. Seven service pairs are
+absent from both. All results here use medians. At a common 0.2% floor
+the two local rollup counts become 13 and 3. Three rollup alerts are in
+both sets under that criterion. With no minimum size, 17 and 8 point
+upwards and seven increase in both.
+
+* [#162859](results/162859-panels.csv) was selected because of the
+  seven configurations beyond the strongest single addition in
+  the archive. Conditioning on a qualifying rollup, two remain
+  beyond the local leader with the CI packages and none with the
+  source builds. Requiring every cross-pair of runs to clear the
+  cutoff leaves gains of one and zero.
+* [#164224](results/164224-effects.csv) has two service matches and
+  two local matches with CI packages. No PR–configuration match
+  belongs to both sets. On all four workloads the locally built rollup cost
+  less than the corresponding parent on every pairing of runs.
+* [#166613](results/166613-effects.csv) has four original alerts,
+  all retained with CI packages and none retained with local builds.
+  Key 243 increased by 0.462% locally with the official packages
+  and by 0.002% with the local builds. This is a case in which even
+  changes with the same sign call for a magnitude comparison. See the
+  [separate file-length experiment](../blob/MERGE.md).
+
+These counts compare two build procedures as a whole. The two
+local rows can have the same final compiler arguments and still
+differ in bootstrap, compiler code, target libraries and generated
+artifacts. It would be unsafe to recast all missing local matches
+as errors on the service.
+
 ## Recheck the archived runs
 
-From `rollups/` with Python 3.13, the subset inputs and this archive,
+From `rollups/` with Python 3.11 or newer, the subset inputs and this archive,
 run the block below. No network, Rust or additional packages are
 needed. First run the main offline check to audit the source builds
 and reconstruct the menus as well.
