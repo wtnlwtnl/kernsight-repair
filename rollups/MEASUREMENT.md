@@ -156,7 +156,11 @@ re-executing their commands.
   `runs` counts completed measured invocations, three per assignment.
   The same event, input or binary may occur in several rows. The
   combined row deduplicates events and keys, retaining the repeated
-  measurements. The profiles are not independent samples.
+  measurements. In the `indexed` row the event identifies the compiler
+  source background (#166613), including for inputs selected on the
+  earlier batch. Only the 62 new triplicates enter that row. The other
+  16 used in the comparison are already counted in `quartet_3`.
+  The profiles are not independent samples.
 * `profile_s` sums the elapsed intervals between starting and returning
   from the profiler, with timestamps rounded to seconds by the recorder.
   `covered_s` takes their union. Intervals for concurrently active jobs

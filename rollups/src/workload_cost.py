@@ -27,6 +27,7 @@ PANELS = {
     "review": ("confirmation/observations", None, 68),
     "edits": ("repair/transfer/observations", 165760, 155),
     "fusion": ("repair/fusion/observations", 165760, 139),
+    "indexed": ("repair/indexed/extension/observations", 166613, 62),
     "removals": ("repair/removals/observations", 165760, 155),
     "quartet_1": ("powerset/observations", 162859, 306),
     "quartet_2": ("controls/164224/observations", 164224, 68),
