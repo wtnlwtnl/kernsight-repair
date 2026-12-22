@@ -371,6 +371,28 @@ def reuse_values(m):
     )
 
 
+def test_only_repeats(m):
+    source = "replication/results/test_summary"
+    m.group(
+        source,
+        "testrep.",
+        dict(members="members", rollups="events", service="both"),
+        scope="all",
+        mode="archive",
+        bp=20,
+    )
+    m.group(source, "testrep.", dict(positive="both"), scope="all", mode="median", bp=0)
+    m.group(source, "testrep.", dict(recur="in_both"), scope="all", mode="range", bp=20)
+    m.group(
+        source,
+        "testrep.",
+        dict(other="members", outside="in_both"),
+        scope="without_blob",
+        mode="range",
+        bp=20,
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -394,6 +416,7 @@ def report():
     matched_checks(m)
     paired_repeats(m)
     reuse_values(m)
+    test_only_repeats(m)
     return m
 
 
