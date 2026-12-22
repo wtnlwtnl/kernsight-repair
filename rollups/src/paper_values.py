@@ -327,6 +327,21 @@ def report():
         if q == "gain":
             fields.update(first="first", updated="total_after_one")
         m.group("results/reserve_summary", "reserve.", fields, window="main", question=q)
+    for fault, label in (("one_count", "count"), ("one_row", "row")):
+        which = dict(window="main", question="gain", allowance=fault)
+        table_name = "results/reserve_risk"
+        if fault == "one_count":
+            m.group(table_name, "reserve.count.", {"start": "remaining"}, stage="before", **which)
+        else:
+            common = one(table_name, stage="before", **which)["remaining"]
+            check(str(common) == str(m.rows["reserve.count.start"][0]), "initial budget mismatch")
+        m.group(
+            table_name,
+            f"reserve.{label}.",
+            {"more": "remaining", "settled": "resolved"},
+            stage="stop",
+            **which,
+        )
     main_example(m)
     prior_first(m)
     m.group(

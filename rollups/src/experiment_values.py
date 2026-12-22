@@ -421,6 +421,22 @@ def confirmed_choices(m):
     )
 
 
+def component_checks(m):
+    m.group(
+        "replication/results/exchange_summary",
+        "swap.",
+        dict(tasks="tasks", held="range20"),
+        contrast="diagonal",
+    )
+    m.group(
+        "replication/results/exchange_contrasts",
+        "swap.",
+        dict(ctfe=("median_bp", from_bp)),
+        event=166924,
+        contrast="diagonal",
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -446,6 +462,7 @@ def report():
     reuse_values(m)
     test_only_repeats(m)
     confirmed_choices(m)
+    component_checks(m)
     return m
 
 
