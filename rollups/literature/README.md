@@ -152,7 +152,7 @@ python -I -S literature/discovery.py --refresh ../new-crossref
 
 [metadata.csv](metadata.csv) contains the bibliographic fields used to
 check the journal manuscript. These are separate from discovery ranks.
-The 75 DOI records are from Crossref, which can be queried at
+The 77 DOI records are from Crossref, which can be queried at
 `https://api.crossref.org/works/DOI`. For the remaining entry we used
 the [ICML proceedings](https://proceedings.mlr.press/v306/he26y.html).
 The year column retains distinct online, print and issued years. The
@@ -185,3 +185,34 @@ Crossref returned so the differences remain visible.
   [reference in the same JSS paper](https://www.jstatsoft.org/article/view/v058i03/v58i03.pdf)
   and the [changepoint manual](https://cran.r-project.org/web/packages/changepoint/changepoint.pdf)
   give 507–512.
+## What is new about the inspection budget?
+
+A question that can already be expressed as a known minimum-cost
+cover would require a narrower claim. Two additional sources were
+checked on 22 December in response to this concern. The first was
+found with the arXiv query `all:"worst-case" AND (all:"adaptive submodular cover" OR all:"worst-case cover" OR all:"query-competitive" OR all:"worst-case adaptive")`.
+The second used `all:"explorable uncertainty" AND (all:prediction OR all:predictions OR all:covering OR all:query)`.
+We looked up the titles separately on Crossref.
+
+* Yuan and Tang, [Worst-Case Adaptive Submodular Cover](https://doi.org/10.65109/prdk3486),
+  pp. 1915–1922. We checked the marginal utility definition and the
+  fixed-target problem on pp. 5–6 of the [authors' version](https://arxiv.org/abs/2210.13694v3).
+  We used this version because the conference PDF host was unavailable.
+  The Crossref record has conflicting event data, including a 2004
+  acronym. We use the title, authors, pages and 2023 publication year
+  also associated with the [OpenAlex record](https://openalex.org/W7124242207)
+  and omit the event edition. The paper's two-row example checks the
+  specific utility that indicates whether the answer is known. It
+  does not rule out all possible reductions to submodular cover.
+* Erlebach et al., [Sorting and Hypergraph Orientation under
+  Uncertainty with Predictions](https://doi.org/10.24963/ijcai.2023/619),
+  IJCAI 2023. We checked the definition of robustness and the
+  results for untrusted predictions in the [proceedings PDF](https://www.ijcai.org/proceedings/2023/0619.pdf).
+  A prediction can guide an algorithm whose answer must remain
+  correct when advice is wrong. Our bound on the number of excess
+  matches restricts the set of possible tables. The counted
+  guarantee can fail outside that set.
+
+Both references concern the information model, with different
+objectives from performance triage. They are not software engineering
+benchmarks or empirical replications.
