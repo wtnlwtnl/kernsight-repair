@@ -326,6 +326,8 @@ def report():
         fields = {q: "reserve"}
         if q == "gain":
             fields.update(first="first", updated="total_after_one")
+        else:
+            fields[q + "updated"] = "total_after_one"
         m.group("results/reserve_summary", "reserve.", fields, window="main", question=q)
     for fault, label in (("one_count", "count"), ("one_row", "row")):
         which = dict(window="main", question="gain", allowance=fault)
@@ -342,6 +344,16 @@ def report():
             stage="stop",
             **which,
         )
+        for goal in ("amount", "union"):
+            m.group(
+                table_name,
+                f"reserve.{label}.",
+                {goal: "remaining"},
+                stage="stop",
+                window="main",
+                question=goal,
+                allowance=fault,
+            )
     main_example(m)
     prior_first(m)
     m.group(
