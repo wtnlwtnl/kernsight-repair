@@ -18,7 +18,7 @@ from snapshots import save
 from trees import index_archive, inputs_tree
 from versions import all_files, build_locked, identify, prepare, verify_folder
 
-from reader_shapes import LABELS, LOCK, METER, SITES, fixture, menu, specification
+from reader_shapes import LABELS, LOCK, METER, SILENCED, SITES, fixture, menu, specification
 from records import ROOT, check
 from scaling_inputs import TEMP, fingerprint, sha
 from scaling_results import installed, load, verify_lock
@@ -85,7 +85,7 @@ def build(lab, earlier, out, cpus):
         check(fingerprint(inputs_tree(src)) == state["fixed"]["base"], "failed to restore")
 
 
-def trial(lab, folder, name, data):
+def trial(lab, folder, name, data, flags=FLAGS):
     with workspace(folder / "work") as root:
         (root / "check.rs").write_bytes(data)
         compiler = tool(root, lab, name)
@@ -95,7 +95,7 @@ def trial(lab, folder, name, data):
         cmd = [] if name == "verify" else [lab / "vg/usr/bin/valgrind", *METER]
         t = stamp()
         try:
-            res = invoke([*cmd, compiler, *FLAGS], root, env)
+            res = invoke([*cmd, compiler, *flags], root, env)
         except subprocess.TimeoutExpired:
             return dict(version=name, started=t, ended=stamp(), status="timeout")
         snapshots, err = split_output(res.stderr)
@@ -130,7 +130,7 @@ def trial(lab, folder, name, data):
         return log
 
 
-def run(lab, out, cpu):
+def run(lab, out, cpu, quiet=False):
     os.sched_setaffinity(0, {cpu})
     _, tools = installed(out / "builds", load(LOCK), LABELS)
 
@@ -143,24 +143,39 @@ def run(lab, out, cpu):
             )
 
     check_tools()
-    dest = out / "observations"
+    flags = SILENCED if quiet else FLAGS
+    dest = out / ("quiet" if quiet else "observations")
+    if quiet:
+        for setting in menu():
+            source = load(out / "observations" / (setting["id"] + ".json"))
+            check(
+                source["setting"] == setting
+                and source["cpu"] == cpu
+                and source["tools"] == tools
+                and source["argv"] == list(FLAGS),
+                "original run",
+            )
     dest.mkdir(exist_ok=True)
     for setting in menu():
         path = dest / (setting["id"] + ".json")
         if path.exists():
             d = load(path)
             check(
-                d["setting"] == setting and d["tools"] == tools and d["cpu"] == cpu, "changed setting"
+                d["argv"] == list(flags)
+                and d["setting"] == setting
+                and d["tools"] == tools
+                and d["cpu"] == cpu,
+                "changed setting",
             )
             continue
         print(stamp(), "testing", setting["id"], flush=True)
         data = fixture(setting["shape"], setting["width"])
         with workspace(lab / "roles") as folder:
-            records = [trial(lab, folder, name, data) for name in setting["order"]]
+            records = [trial(lab, folder, name, data, flags) for name in setting["order"]]
         save(
             path,
             dict(
-                setting=setting, tools=tools, argv=list(FLAGS), collector=METER, cpu=cpu, runs=records
+                setting=setting, tools=tools, argv=list(flags), collector=METER, cpu=cpu, runs=records
             ),
         )
     check_tools()
@@ -172,7 +187,7 @@ if __name__ == "__main__":
     p.add_argument("--cpus", nargs="+", type=int)
     p.add_argument("--earlier", type=Path)
     p.add_argument("--out", type=Path)
-    p.add_argument("--mode", choices=("freeze", "check", "build", "all"), default="all")
+    p.add_argument("--mode", choices=("freeze", "check", "build", "all", "quiet"), default="all")
     a = p.parse_args()
     lab = a.lab.resolve()
     check(not lab.is_relative_to(ROOT) and not ROOT.is_relative_to(lab), "dedicated lab required")
@@ -197,7 +212,8 @@ if __name__ == "__main__":
         )
         check((lab / ".scan").is_file(), "use the earlier workspace")
         prepare(lab, None)
-        build(lab, earlier, out, a.cpus)
-        if a.mode == "all":
-            run(lab, out, a.cpus[0])
+        if a.mode != "quiet":
+            build(lab, earlier, out, a.cpus)
+        if a.mode in ("all", "quiet"):
+            run(lab, out, a.cpus[0], a.mode == "quiet")
     print(stamp(), "complete", a.mode, flush=True)

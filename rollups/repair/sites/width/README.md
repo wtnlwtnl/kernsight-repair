@@ -80,3 +80,21 @@ repeats gave the same count. Only One at widths 64, 256 and 614
 saved 0.2% or more. None of the increases reached 0.2%.
 The main comparison supports the prediction in [the plan](../WIDTH.md).
 The differing diagnostics motivate a separate check.
+## Follow-up with warnings suppressed
+
+On 22 December, after completing the primary experiment, we ran
+only the checking compiler with `--cap-lints=allow` on the three
+eight-field inputs. This suppressed the warnings while retaining the
+same snapshot counts. Before collecting any new instruction counts
+we chose to repeat all twelve comparisons with that option, using
+the same installations, order, CPU and inputs. Expect the primary
+contrast to remain positive. If the counts of sites change or
+diagnostics still differ in length we cannot use the result as
+a comparison at equal output size. Suppressing warnings may still
+leave work to construct them.
+
+Run the following after the original measurement.
+
+```sh
+python repair/sites/width/readers.py "$out/lab" --earlier "$out/data" --out "$out/width" --cpus 0 1 2 --mode quiet
+```

@@ -16,6 +16,7 @@ WIDTHS = (8, 64, 256, 614)
 SHAPES = ("one", "two", "ordinary")
 LABELS = ("base", "inline", "verify")
 METER = [*VGCMD, "--log-file=profile"]
+SILENCED = (*FLAGS, "--cap-lints=allow")
 BODIES = ("a", "b")
 TAG = "#[rustc_trivial_field_reads]\n"
 
