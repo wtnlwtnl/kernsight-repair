@@ -106,3 +106,48 @@ counts separately. For an additional file check after rebuilding,
 unpack each package in a private directory on the isolated machine
 and compare the section sizes reported by `objdump -h bin/rustdoc`.
 The identity tests on the released data require just the digests.
+## Results on the 58 selected configurations
+
+[Full set](results/early_service.csv) · [Groups](results/early_groups.csv) ·
+[Individual comparisons](results/early_effects.csv) · [Summary](results/early_summary.csv)
+
+On medians, 5 of the 58 selected configurations met the 0.2% limit on
+the whole merge, 46 on Joint, 50 on Fuse and 50 after adding Inline.
+Among the 55 compiler tasks, the last two versions passed on 47 each.
+All three documentation tasks passed on both. Requiring a pass for
+every pair of observed counts gave 5, 42, 50 and 49 passes. For Inline
+one remaining case was uncertain and eight were over in all pairs.
+
+All six full builds of `issue-58319` that failed with Fuse still failed
+with Inline, even though all used fewer instructions. The two unchanged
+incremental builds of that same program used more instructions and
+remained within the limit. There were compensating changes elsewhere.
+On medians, key 201 lost its pass and key 596 gained one. The former
+remained a loss for all pairs. On the latter, both versions straddled
+the boundary. Key 603 straddled it with Fuse and exceeded it with Inline.
+
+From the study root, `python -I -S src/workload_audit.py --four-versions --cell 201`
+recounts the original matches, 58 inputs, four versions, 464 decisions
+and ten group summaries with integer counts and fractions. It also shows
+raw counts for key 201. Replace it with 596 for the other crossing.
+
+### A follow-up on the boundaries
+
+22 December 2026, after the entire panel above and before new measurements.
+Freeze the original verdicts. Repeat precisely the configurations at
+which adding Inline to Fuse changes the median pass decision at the 0.2%
+cap or either version has an uncertain decision across repeats. The set
+is 201, 596 and 603. We expect 201 to retain the loss and do not expect
+the apparent recovery on 596 to be reliable.
+
+For each configuration extract four packages afresh. Use the original
+parent P, the original Fuse F, the independently rebuilt copy of Fuse R
+and the version with Inline I. The installed files of F and R are
+identical. Use the same benchmark directory, controls, per-task recipes
+and one fixed CPU as in the original comparison. Collect a new triplicate
+for each package. Use order F I P R on 201, I R F P on 596 and P F R I on
+603. Report the two Fuse results separately, comparing both to the same
+new P and the same I. Report median and all-pair decisions, the range
+of relative changes and any disagreement between F and R. Do not replace
+or pool the original counts. This is an outcome-selected repeatability
+check on a single host.

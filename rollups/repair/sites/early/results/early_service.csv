@@ -1,0 +1,159 @@
+cell,benchmark,profile,scenario,group,matches,local,whole_pass,drop_a_pass,drop_b_pass,joint_pass,fuse_pass,inline_pass
+10,await-call-tree,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+24,bitmaps-3.2.1,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+25,bitmaps-3.2.1-new-solver,check,full,unmatched,,0,,,,,,
+26,bitmaps-3.2.1-new-solver,debug,full,unmatched,,0,,,,,,
+41,cargo-0.87.1,opt,incr-unchanged,leader,165458,0,,,,,,
+49,clap_derive-4.5.32,debug,incr-unchanged,leader,165458,0,,,,,,
+51,clap_derive-4.5.32,doc-json,full,unmatched,,0,,,,,,
+54,clap_derive-4.5.32,opt,incr-patched: println,leader,165458,0,,,,,,
+55,clap_derive-4.5.32,opt,incr-unchanged,leader,165458,0,,,,,,
+65,coercions,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+72,coercions,opt,incr-unchanged,leader,165458,1,0,1,1,1,1,1
+75,cranelift-codegen-0.119.0,check,incr-patched: println,additional,164217,0,,,,,,
+81,cranelift-codegen-0.119.0,doc,full,additional,165569,0,,,,,,
+82,cranelift-codegen-0.119.0,doc-json,full,unmatched,,0,,,,,,
+85,cranelift-codegen-0.119.0,opt,incr-patched: println,leader,165458,0,,,,,,
+86,cranelift-codegen-0.119.0,opt,incr-unchanged,leader,165458,0,,,,,,
+105,deep-vector,debug,incr-patched: add vec item,leader,165458,0,,,,,,
+106,deep-vector,debug,incr-patched: println,leader,165458,0,,,,,,
+125,deeply-nested-multi,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+136,derive,doc-json,full,additional,165569,0,,,,,,
+142,diesel-2.2.10,check,incr-patched: println,additional,164217,0,,,,,,
+152,diesel-2.2.10,opt,incr-patched: println,unmatched,,0,,,,,,
+153,diesel-2.2.10,opt,incr-unchanged,leader,165458,0,,,,,,
+175,eza-0.21.2,debug,incr-unchanged,leader,165458,0,,,,,,
+186,helloworld,debug,full,leader,165458,1,0,,,1,1,1
+187,helloworld,debug,incr-full,leader,165458,1,0,,,1,1,1
+188,helloworld,debug,incr-patched: println,leader,165458,1,0,,,0,1,1
+189,helloworld,debug,incr-unchanged,leader,165458,1,0,,,0,1,1
+192,helloworld,opt,full,leader,165458,1,0,,,1,1,1
+193,helloworld,opt,incr-full,leader,165458,1,0,,,1,1,1
+194,helloworld,opt,incr-patched: println,leader,165458,1,0,,,1,1,1
+195,helloworld,opt,incr-unchanged,leader,165458,1,0,1,0,0,1,1
+200,html5ever-0.31.0,check,incr-patched: println,additional,165047,1,1,1,1,1,1,1
+201,html5ever-0.31.0,check,incr-unchanged,additional,165047,1,1,1,1,1,1,0
+206,html5ever-0.31.0,doc,full,additional,165569,0,,,,,,
+207,html5ever-0.31.0,doc-json,full,unmatched,,0,,,,,,
+210,html5ever-0.31.0,opt,incr-patched: println,leader,165458,1,0,1,0,1,1,1
+211,html5ever-0.31.0,opt,incr-unchanged,overlap,165047 165458,1,0,1,0,1,1,1
+241,image-0.25.6,opt,incr-patched: println,leader,165458,0,,,,,,
+242,image-0.25.6,opt,incr-unchanged,leader,165458,0,,,,,,
+282,issue-46449,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+283,issue-58319,check,full,additional,164217,1,0,0,1,0,0,0
+284,issue-58319,check,incr-full,additional,164217,1,0,0,1,0,0,0
+286,issue-58319,debug,full,overlap,164217 165458,1,0,0,0,0,0,0
+287,issue-58319,debug,incr-full,overlap,164217 165458,1,0,0,0,0,0,0
+288,issue-58319,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+291,issue-58319,opt,full,overlap,164217 165458,1,0,0,0,0,0,0
+292,issue-58319,opt,incr-full,overlap,164217 165458,1,0,0,0,0,0,0
+293,issue-58319,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+297,issue-88862,debug,full,leader,165458,1,0,,,1,1,1
+298,issue-88862,debug,incr-full,leader,165458,1,0,,,1,1,1
+299,issue-88862,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+300,issue-88862,doc,full,additional,165569,1,1,1,1,1,1,1
+301,issue-88862,doc-json,full,unmatched,,1,1,1,1,1,1,1
+302,issue-88862,opt,full,unmatched,,1,0,1,0,1,1,1
+304,issue-88862,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+311,large-workspace,debug,incr-patched: println,leader,165458,1,0,,,1,1,1
+312,large-workspace,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+318,large-workspace,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+319,libc-0.2.172,check,full,additional,164217,0,,,,,,
+320,libc-0.2.172,check,incr-full,additional,164217 163992,0,,,,,,
+324,libc-0.2.172,debug,incr-full,additional,164217,0,,,,,,
+327,libc-0.2.172,doc,full,additional,165569,0,,,,,,
+328,libc-0.2.172,doc-json,full,additional,165569,0,,,,,,
+330,libc-0.2.172,opt,incr-full,unmatched,,0,,,,,,
+377,projection-caching,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+382,projection-caching,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+386,regex-automata-0.4.8,check,incr-patched: println,additional,164217,0,,,,,,
+397,regex-automata-0.4.8,doc,full,unmatched,,0,,,,,,
+398,regex-automata-0.4.8,doc-json,full,additional,165569,0,,,,,,
+401,regex-automata-0.4.8,opt,incr-patched: add empty block,leader,165458,0,,,,,,
+405,regex-automata-0.4.8,opt,incr-unchanged,leader,165458,0,,,,,,
+414,regression-31157,doc,full,unmatched,,1,1,1,1,1,1,1
+419,regression-31157,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+428,ripgrep-14.1.1,doc,full,additional,165569,0,,,,,,
+429,ripgrep-14.1.1,doc-json,full,additional,165569,0,,,,,,
+433,ripgrep-14.1.1,opt,incr-unchanged,leader,165458,0,,,,,,
+434,ripgrep-14.1.1-tiny,doc-json,full,additional,165569,0,,,,,,
+448,serde-1.0.219,opt,incr-patched: println,leader,165458,0,,,,,,
+449,serde-1.0.219,opt,incr-unchanged,leader,165458,0,,,,,,
+474,serde_derive-1.0.219,debug,incr-unchanged,leader,165458,0,,,,,,
+476,serde_derive-1.0.219,doc-json,full,unmatched,,0,,,,,,
+480,serde_derive-1.0.219,opt,incr-unchanged,leader,165458,0,,,,,,
+483,stm32f4-0.15.1,check,incr-patched: negate,additional,164217,0,,,,,,
+487,stm32f4-0.15.1,debug,incr-patched: negate,additional,164217,0,,,,,,
+489,stm32f4-0.15.1,doc,full,additional,165569,0,,,,,,
+490,stm32f4-0.15.1,doc-json,full,additional,165569,0,,,,,,
+493,stm32f4-0.15.1,opt,incr-patched: negate,additional,164217,0,,,,,,
+503,syn-2.0.101,doc,full,additional,165569,0,,,,,,
+504,syn-2.0.101,doc-json,full,additional,165569,0,,,,,,
+508,syn-2.0.101,opt,incr-unchanged,leader,165458,0,,,,,,
+515,token-stream-stress,debug,full,leader,165458,1,0,,,1,1,1
+516,token-stream-stress,debug,incr-full,leader,165458,1,0,,,1,1,1
+517,token-stream-stress,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+520,token-stream-stress,opt,full,leader,165458,1,0,,,1,1,1
+521,token-stream-stress,opt,incr-full,leader,165458,1,0,,,1,1,1
+522,token-stream-stress,opt,incr-unchanged,leader,165458,1,0,1,0,0,1,1
+523,tt-muncher,check,full,leader,165458,0,,,,,,
+528,tt-muncher,debug,incr-unchanged,leader,165458,0,,,,,,
+530,tt-muncher,doc-json,full,unmatched,,0,,,,,,
+533,tt-muncher,opt,incr-unchanged,unmatched,,0,,,,,,
+548,typenum-1.18.0,check,full,additional,164217,0,,,,,,
+552,typenum-1.18.0,debug,full,additional,164217,0,,,,,,
+554,typenum-1.18.0,debug,incr-patched: add fn,additional,164217,0,,,,,,
+558,typenum-1.18.0,opt,full,unmatched,,0,,,,,,
+559,typenum-1.18.0,opt,incr-full,additional,164217,0,,,,,,
+560,typenum-1.18.0,opt,incr-patched: add fn,additional,164217,0,,,,,,
+562,typenum-1.18.0-new-solver,check,full,unmatched,,0,,,,,,
+563,typenum-1.18.0-new-solver,debug,full,unmatched,,0,,,,,,
+564,typenum-1.18.0-new-solver,opt,full,unmatched,,0,,,,,,
+594,unify-linearly,debug,full,leader,165458,1,0,,,1,1,1
+595,unify-linearly,debug,incr-full,leader,165458,1,0,,,1,1,1
+596,unify-linearly,debug,incr-patched: dummy fn,leader,165458,1,0,,,0,0,1
+597,unify-linearly,debug,incr-unchanged,leader,165458,1,0,,,1,1,1
+600,unify-linearly,opt,full,leader,165458,1,0,,,1,1,1
+601,unify-linearly,opt,incr-full,leader,165458,1,0,,,1,1,1
+602,unify-linearly,opt,incr-patched: dummy fn,leader,165458,1,0,,,1,1,1
+603,unify-linearly,opt,incr-unchanged,leader,165458,1,0,1,0,0,0,0
+604,unused-warnings,check,full,additional,164217,1,0,0,1,1,1,1
+605,unused-warnings,check,incr-full,additional,164217,0,,,,,,
+606,unused-warnings,check,incr-patched: dummy fn,additional,164217,0,,,,,,
+608,unused-warnings,debug,full,additional,164217,1,0,0,1,1,1,1
+609,unused-warnings,debug,incr-full,additional,164217,0,,,,,,
+610,unused-warnings,debug,incr-patched: dummy fn,additional,164217,0,,,,,,
+611,unused-warnings,debug,incr-unchanged,leader,165458,0,,,,,,
+614,unused-warnings,opt,full,additional,164217,1,0,0,1,1,1,1
+615,unused-warnings,opt,incr-full,additional,164217,0,,,,,,
+616,unused-warnings,opt,incr-patched: dummy fn,additional,164217,0,,,,,,
+617,unused-warnings,opt,incr-unchanged,leader,165458,0,,,,,,
+639,wg-grammar,opt,incr-unchanged,leader,165458,1,0,1,0,1,1,1
+650,clap_derive-4.5.32-nll,debug,incr-unchanged,leader,165458,0,,,,,,
+652,clap_derive-4.5.32-nll,doc-json,full,unmatched,,0,,,,,,
+655,clap_derive-4.5.32-nll,opt,incr-patched: println,leader,165458,0,,,,,,
+656,clap_derive-4.5.32-nll,opt,incr-unchanged,leader,165458,0,,,,,,
+665,ripgrep-14.1.1-nll,doc,full,additional,165569,0,,,,,,
+666,ripgrep-14.1.1-nll,doc-json,full,additional,165569,0,,,,,,
+670,ripgrep-14.1.1-nll,opt,incr-unchanged,leader,165458,0,,,,,,
+683,serde-1.0.219-nll,opt,incr-patched: println,leader,165458,0,,,,,,
+684,serde-1.0.219-nll,opt,incr-unchanged,leader,165458,0,,,,,,
+1387,tokio-1.53.1,doc,full,additional,165569,0,,,,,,
+1389,tokio-1.53.1,doc-json,full,additional,165569,0,,,,,,
+1395,tokio-1.53.1,opt,incr-patched: add println,leader,165458,0,,,,,,
+1397,tokio-1.53.1,opt,incr-unchanged,leader,165458,0,,,,,,
+1423,serde-1.0.219,opt,incr-patched: println,unmatched,,0,,,,,,
+1425,serde-1.0.219,opt,incr-unchanged,leader,165458,0,,,,,,
+1427,deref-sidebar-stress,doc,full,additional,165569,0,,,,,,
+1429,enum-stress,check,full,additional,164217,0,,,,,,
+1431,enum-stress,check,incr-full,additional,164217,0,,,,,,
+1435,enum-stress,debug,full,additional,164217,0,,,,,,
+1437,enum-stress,debug,incr-full,additional,164217,0,,,,,,
+1441,enum-stress,doc,full,additional,165569,0,,,,,,
+1443,enum-stress,doc-json,full,additional,165569,0,,,,,,
+1445,enum-stress,opt,full,additional,164217,0,,,,,,
+1447,enum-stress,opt,incr-full,additional,164217,0,,,,,,
+1477,cargo-0.87.1,opt,incr-unchanged,leader,165458,0,,,,,,
+1507,typenum-1.18.0-new-solver,check,full,unmatched,,0,,,,,,
+1509,typenum-1.18.0-new-solver,debug,full,unmatched,,0,,,,,,
+1511,typenum-1.18.0-new-solver,opt,full,unmatched,,0,,,,,,
