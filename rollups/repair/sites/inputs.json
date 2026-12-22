@@ -1,0 +1,71 @@
+{
+  "base_tree": "c6bc7d99e6f67fea2d975bcac2423905c4c33aa76612892df5fb2311dab84b89",
+  "before": {
+    "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+    "compiler/rustc_passes/src/dead.rs": "fa3d3bd8b2de64db2270f303f369eebcd0269f2124c5a70e7c1ccee77b9e137c"
+  },
+  "builds": {
+    "collect": {
+      "content": "ec1c39915a71e13e8ed88e470c37d667f7b1c8b6b1891f6ad88c87f68e2196d1",
+      "counted": true,
+      "edited": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+        "compiler/rustc_passes/src/dead.rs": "5c10ffea1255349e33b29dcc32da88a949d2bdf2e9ef666ebd4eb5a480b75a9e"
+      },
+      "label": "collect",
+      "patch": "a1d43f64576a6a39460f45b9c8a12bf70c9ceafe656998f6ae9da64e4f01d62c",
+      "tree": "73d915fb1e89245f2b03111f9c32f505f79dbc1f60560c31746e02495532b2b9"
+    },
+    "inline": {
+      "content": "d05cf6cc9300342feb9de7899f648879ca2a9a27c5a6304eb2d7079f6069d910",
+      "counted": true,
+      "edited": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+        "compiler/rustc_passes/src/dead.rs": "aff06e91e0099b45eea990cf071993f5e23a7efe956dca88817f094189e0b554"
+      },
+      "label": "inline",
+      "patch": "c04620b73078c281025c3379678967c1c7e9abec302b2b00f9a931d2fa3dce0b",
+      "tree": "14aa57e576a0163e55d8f44fee1eae154301a1ca1325fc88c58b1779bc841a9b"
+    },
+    "store": {
+      "content": "f8b1790234c6a545ab1efe56fd5ba8f6e77fc0db56e85dcff847e602b9f08898",
+      "counted": true,
+      "edited": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+        "compiler/rustc_passes/src/dead.rs": "c0e14d60e0d5c4745e74f71fca68c01829b8acfbe14660f2cd5ca37a516cba67"
+      },
+      "label": "store",
+      "patch": "1e69fc5c99c06b0c0ce33e8e9f30a3ca6e1399782d0e0b2437d975a5fd7b6774",
+      "tree": "63428faad7114faf4a48fc965a9fa2f50a4a78b8ac56e536db182becb4de4ce9"
+    },
+    "verify": {
+      "content": "61ae6b37faae84033eca303025214c244f1f71362fe0a0a830d97489e05685fc",
+      "counted": false,
+      "edited": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+        "compiler/rustc_passes/src/dead.rs": "dd219fa7686ce7de7af34dfe0d6d06840a174b23e7cd67e7d27a1d6704e97e54"
+      },
+      "label": "verify",
+      "patch": "95e926740fd794eb56f74d11c6f634ea79add9ad566414a7318a402113588a96",
+      "tree": "7f98c145be83bf94929e94760f9fef29283f67cbc9a4f2505fc0ccb21563395a"
+    }
+  },
+  "fixture": {
+    "none-614": "efe988c60defa87ac59967f5c72f3c525ae436e0f41588362400272ab567874b",
+    "none-64": "b62c32ebf6385aba39d084d4b326d7f9d9cd7c4a01468ba1500d381f90d24d8d",
+    "none-8": "182e978659a0ea22637fa9b08d0ff7953d540ca9f722bd44ee753242b52e52cb",
+    "one-614": "89b1cc83e839609797bc28c3093fe406c2f100201b3fd6293020155cdcbc9951",
+    "one-64": "8196e7f7ab31abfbc35015b12700a304e16c7cf418a6948c59ade5a63e77d4fa",
+    "one-8": "96694682e4b29d6cea5d28db20c956af9ef0f2e593ac36dfc3ffc1e5ae4dd6c4",
+    "repeat-1-0": "540ee948e20c77ce3cbd96ba138bb89117a50e8ac29afefe2dbd26bffe97d2ff",
+    "repeat-1-1": "ac249086235919aaaceab2e95322f9853e8138b6ffb7110d9ee29d1eeec28b9c",
+    "repeat-12-0": "6326cc86e8253e50e47928d4eafbb1eb81be3793d2787c4e07f1445d8620dc24",
+    "repeat-12-1": "ca674bba37aef8a223cd68d615cff8671603cdd6fa99f61a1fa6d520cae0b3be",
+    "repeat-4-0": "6f10f5572ab252011884d53d3bfd64fba56e89a18e68e7284ae441ed59fe5486",
+    "repeat-4-1": "e4622ac8d238db6481bfbc504b6b3989b424535dc5bd56f47fee387f69ea0eca",
+    "two-614": "4c1e8432f50621b0bf3033b5e665cfc499698edf75f4bfba6889396dabb917b5",
+    "two-64": "cd877d80b4d3a764864d21007dc7d38f681b24a0861ae6d96d3d1cc4b190ae3b",
+    "two-8": "a7cee724fa617f3ae6fb83b6ef3a40f7ce7fc136ce7ab20fcf63fde7e16a7346"
+  },
+  "other_inputs": "14565f294ab54820429a1e28ed10734a199d7e1ee4acc3cbb1a227289dafadfc"
+}

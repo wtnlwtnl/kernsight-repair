@@ -1,0 +1,44 @@
+--- a/compiler/rustc_passes/src/dead.rs
++++ b/compiler/rustc_passes/src/dead.rs
+@@ -20,7 +20,9 @@
+ use rustc_lint_defs::builtin::{DEAD_CODE, DEAD_CODE_PUB_IN_BINARY};
+ use rustc_lint_defs::{self as lint, Lint, StableLintExpectationId};
+ use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
+-use rustc_middle::middle::dead_code::{DeadCodeLivenessSnapshot, DeadCodeLivenessSummary};
++use rustc_middle::middle::dead_code::{
++    DeadCodeLivenessSnapshot, DeadCodeLivenessSummary, OrderedReadSites,
++};
+ use rustc_middle::middle::privacy::Level;
+ use rustc_middle::query::Providers;
+ use rustc_middle::ty::{self, AssocTag, TyCtxt};
+@@ -154,7 +156,7 @@
+             .items()
+             .map(|(def_id, site_ids)| {
+                 #[expect(rustc::potential_query_instability)]
+-                let mut site_ids = site_ids.iter().copied().collect::<Vec<_>>();
++                let mut site_ids = site_ids.iter().copied().collect::<OrderedReadSites>();
+                 site_ids.sort_unstable_by_key(|id| tcx.def_path_hash(id.to_def_id()));
+                 (*def_id, site_ids)
+             })
+--- a/compiler/rustc_middle/src/middle/dead_code.rs
++++ b/compiler/rustc_middle/src/middle/dead_code.rs
+@@ -1,6 +1,10 @@
+ use rustc_hir::def_id::{LocalDefId, LocalDefIdMap, LocalDefIdSet};
+ use rustc_macros::StableHash;
+ use rustc_span::Span;
++use smallvec::SmallVec;
++
++/// Most fields recorded from a derive have just one observed read site.
++pub type OrderedReadSites = SmallVec<[LocalDefId; 1]>;
+ 
+ /// A single snapshot of dead-code liveness analysis state.
+ #[derive(Clone, Debug, StableHash)]
+@@ -8,7 +12,7 @@
+     pub live: LocalDefIdSet,
+     /// This maps defs that were only used from items annotated with
+     /// `#[rustc_trivial_field_reads]` to those items
+-    pub sites_by_defid: LocalDefIdMap<Vec<LocalDefId>>,
++    pub sites_by_defid: LocalDefIdMap<OrderedReadSites>,
+     /// For each of the items annotated with `#[rustc_trivial_field_reads]`,
+     /// we store the attr span here, so we can use it for diagnostics if needed
+     pub sites: LocalDefIdMap<Span>,
