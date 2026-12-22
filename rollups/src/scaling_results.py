@@ -66,12 +66,17 @@ def verify_lock():
 
 
 def versions(folder):
-    plan = verify_lock()
+    return installed(folder, verify_lock(), LABELS)
+
+
+def installed(folder, plan, labels):
+    """Check installed target files, compiler identities and build environment."""
+    check(labels[0] == "base", "require unedited compiler first")
     output = []
     tools = {}
     base = {}
     reports = set()
-    for name in LABELS:
+    for name in labels:
         record = load(folder / (name + ".json"))
         check(
             record["version"] == name and record["source"] == plan["variants"][name],
@@ -113,7 +118,7 @@ def versions(folder):
             )
         )
     check(
-        len({k["driver"] for k in output}) == len(LABELS) and len(reports) == 1,
+        len({k["driver"] for k in output}) == len(labels) and len(reports) == 1,
         "compiler or profiler changed",
     )
     return output, tools

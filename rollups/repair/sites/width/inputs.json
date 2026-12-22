@@ -1,0 +1,248 @@
+{
+  "fixed": {
+    "base": "9ec69dd772301c17174f2e07072c9d8a62c4a2fdb2d87cccc46a6a51fc62f903",
+    "collector": [
+      "--tool=cachegrind",
+      "--cache-sim=no",
+      "--branch-sim=no",
+      "--cachegrind-out-file=counter",
+      "--log-file=profile"
+    ],
+    "command": [
+      "--edition=2021",
+      "--emit=metadata",
+      "-Zthreads=1",
+      "--color=never",
+      "--crate-name",
+      "sites",
+      "check.rs"
+    ],
+    "earlier_lock": "3a7a3d0c64f8f64a90912565e3f7dd2c739ebd953ac9caf5fceeb5d73082940c",
+    "inputs": [
+      {
+        "id": "one-8",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "one",
+        "size": 835,
+        "source": "eb527d5d9661742401e5a1bf5e070126d2a332020d7a4d8f1d1db4471b026415",
+        "width": 8
+      },
+      {
+        "id": "two-8",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "two",
+        "size": 835,
+        "source": "145292c280d3a5fbae4dd8e4f16c74e42724bf8a8b3b9120ed30d9d2aae59346",
+        "width": 8
+      },
+      {
+        "id": "ordinary-8",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "ordinary",
+        "size": 777,
+        "source": "3f1b2e21b1bc862be18d0f04b49e749aceac2d21dd721d98da02fd7065a68cd2",
+        "width": 8
+      },
+      {
+        "id": "one-64",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "one",
+        "size": 4531,
+        "source": "53988512de60f4616ea5498a0dd86e46501abd70dc8825222cb3e49f4deb9dca",
+        "width": 64
+      },
+      {
+        "id": "two-64",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "two",
+        "size": 4531,
+        "source": "5d29cdce2a9f0384ad911676c3ddeebfb6220369ba4cb385767bf8dee39b4888",
+        "width": 64
+      },
+      {
+        "id": "ordinary-64",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "ordinary",
+        "size": 4473,
+        "source": "de4c853b41d16545f4d1e90ccb29de509b9d71681c2a8ba22b5afbef89ae50d1",
+        "width": 64
+      },
+      {
+        "id": "one-256",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "one",
+        "size": 17203,
+        "source": "9fc81f2608f8729fbe84b87bf0b8673cedb44746d583bd22725917c9c51c4114",
+        "width": 256
+      },
+      {
+        "id": "two-256",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "two",
+        "size": 17203,
+        "source": "2e0ccfb95d9b480ac010da0fb5feda19a724edfeee63c4165a15e32c5363c2b6",
+        "width": 256
+      },
+      {
+        "id": "ordinary-256",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "ordinary",
+        "size": 17145,
+        "source": "d7b3b4e445f36c23ff24d6231e6d684b9d74a7e62d183f7e10761efcdc939fce",
+        "width": 256
+      },
+      {
+        "id": "one-614",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "one",
+        "size": 40831,
+        "source": "44d2d65cd28bfaa29ea6036f7b7b3ba5a2dff1a800d27639d3e5958118cecdb6",
+        "width": 614
+      },
+      {
+        "id": "two-614",
+        "order": [
+          "verify",
+          "base",
+          "inline",
+          "inline",
+          "base",
+          "base",
+          "inline"
+        ],
+        "shape": "two",
+        "size": 40831,
+        "source": "3545b75029f0e097bec3137111c3254c245ad2c79192a2e1401d32b39da86eef",
+        "width": 614
+      },
+      {
+        "id": "ordinary-614",
+        "order": [
+          "verify",
+          "inline",
+          "base",
+          "base",
+          "inline",
+          "inline",
+          "base"
+        ],
+        "shape": "ordinary",
+        "size": 40773,
+        "source": "28d823d85314b57c375c3ca2a0dfb162caf6553e7178d67fc3b32ec29f6b7185",
+        "width": 614
+      }
+    ],
+    "patches": {
+      "inline": "c04620b73078c281025c3379678967c1c7e9abec302b2b00f9a931d2fa3dce0b",
+      "verify": "95e926740fd794eb56f74d11c6f634ea79add9ad566414a7318a402113588a96"
+    },
+    "revision": "bd0fb336e8ff18611c2743d68fd5ae792664e3d8"
+  },
+  "original": {
+    "compiler/rustc_middle/src/middle/dead_code.rs": "64c982b5a939bdabd4a9f33c98ab2dcca40ca2b768ba410f80c552c194e77543",
+    "compiler/rustc_passes/src/dead.rs": "506f77ef70ec19aeab8c623b69d510037ca56cacfce94c52aa0b7a4332c381dc"
+  },
+  "variants": {
+    "base": {
+      "files": {
+        "compiler/rustc_codegen_ssa/src/back/linker.rs": "18e130ec1e49c0a704a5b578003b4ac27b067435da6fe180ec5dc4f8584e64e3",
+        "compiler/rustc_codegen_ssa/src/base.rs": "cecc743b3d5f1911a25b1b9bc75670d7a98f87004292be9e1ee32942ef1932ee"
+      },
+      "tree": "9ec69dd772301c17174f2e07072c9d8a62c4a2fdb2d87cccc46a6a51fc62f903"
+    },
+    "inline": {
+      "files": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+        "compiler/rustc_passes/src/dead.rs": "f8755689f81f7f6043545057ccd466055e07694911ea38080be239f981bdfc70"
+      },
+      "tree": "23f9f4f1e21dc754349c279dc90c224b967b0731ce783a0aa031b225575d4e71"
+    },
+    "verify": {
+      "files": {
+        "compiler/rustc_middle/src/middle/dead_code.rs": "df8ee582e0b99e700779490a7e6626eb1314efb59ad045aaa6e0fbda70dbf16a",
+        "compiler/rustc_passes/src/dead.rs": "a53648f1b3586322e279f16f257f8e80131bc4e8f8f6968b1e3e513e2e9426b4"
+      },
+      "tree": "ce44fd73ca287e7ea9ce6ed339217e9a30d4423bd0952e4a317f6f9854c59e39"
+    }
+  }
+}

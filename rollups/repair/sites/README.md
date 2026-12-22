@@ -107,6 +107,8 @@ generated examples and the field-read witness. Each had 108 successes,
 All status and stream hashes agreed. These checks cover selected
 inputs, including inputs intended to cause errors.
 
+The [two-read experiment](width/README.md) keeps the number of field reads fixed while changing which function reads each one.
+
 ## Reproduction
 
 From `rollups/` run `python -S src/site_results.py` for the retained

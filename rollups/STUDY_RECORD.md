@@ -3,7 +3,7 @@
 Use the timestamp and the **first snapshot** column to read what the
 study recorded at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 89 design and analysis notes in the Rust study. It omits
+table covers 90 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -194,3 +194,4 @@ results are included in the downloadable study.
 | 22 10:04:52 | [`6de7501f`](https://github.com/wtnlwtnl/kernsight-repair/blob/6de7501f6e2584b392be84b62b4610619fbf3fe4/rollups/repair/sites/PLAN.md) | Can we retain the field-read notes without a set per field? | [repair/sites/PLAN.md](repair/sites/PLAN.md) |
 | 22 10:49:13 | [`58135144`](https://github.com/wtnlwtnl/kernsight-repair/blob/5813514443343230dd28674f7d7200e225436ece/rollups/replication/blob/MERGE.md) | Does a second size-sensitive alert require a change in isolation? | [replication/blob/MERGE.md](replication/blob/MERGE.md) |
 | 22 11:11:07 | [`57134900`](https://github.com/wtnlwtnl/kernsight-repair/blob/57134900bfa4bec14bdafadd16bd3c7fcf969698/rollups/replication/blob/LOOP.md) | Which operation changes with each 16-byte block? | [replication/blob/LOOP.md](replication/blob/LOOP.md) |
+| 22 11:53:32 | [`ed45172e`](https://github.com/wtnlwtnl/kernsight-repair/blob/ed45172e4ff48f06572cc85009be9407c1469b72/rollups/repair/sites/WIDTH.md) | What predicts a saving when the number of reads is fixed? | [repair/sites/WIDTH.md](repair/sites/WIDTH.md) |

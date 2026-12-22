@@ -95,13 +95,18 @@ def all_files(root):
 def compile_versions(lab, output, cpus):
     record, inputs = identify(lab)
     check(record == json.loads(LOCK.read_bytes()), "unlocked sources")
+    build_locked(lab, output, cpus, record, inputs, LABELS)
+
+
+def build_locked(lab, output, cpus, record, inputs, labels):
+    """Compile a checked list of variants against the same immutable resources."""
     extract_pinned(lab, RESOURCES, TEMP)
     check((lab / "prepared").read_text() == TEMP, "unknown prepared folder")
     os.sched_setaffinity(0, cpus)
     source = lab / "source"
     target = output / "builds"
     target.mkdir(exist_ok=True, parents=True)
-    for name in LABELS:
+    for name in labels:
         path = target / (name + ".json")
         installed = lab / ("version-" + name)
         expected = record["variants"][name]
