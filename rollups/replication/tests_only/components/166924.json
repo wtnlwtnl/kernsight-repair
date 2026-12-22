@@ -1,0 +1,247 @@
+{
+  "components": {
+    "p": {
+      "bin": "987798c419d4f5e564e8c262d82350b6746005b6d24f5ace1e124476cccb227d",
+      "driver": "c0d59f21100702a9195ebeea1b02f43983166bf0d826278e690dee78c5282354",
+      "lib": "712279b56609f5df425b03e022ca912744a40b2fbf19a45ac5b27fbeb684b6aa",
+      "llvm": "106a6114c38c0d005bcd840d14ea6a6142bc2919d823a5a09dd852b1dc36a48f",
+      "tools": "9469a0fc484504afd3217e23b58e4adf8228163d6d763ec01b04495eab2899ff"
+    },
+    "t": {
+      "bin": "919b9d7676abf550ca494bf4da2a153c2cb7ab3080338f32277fcc64d397ea56",
+      "driver": "ac86955fc47c8dba9d550d9ba0ff4f1d9f8b813b8acf6d0d10fb1c3b4b7e87fa",
+      "lib": "52cfdd75e36bd2b9e9fc14690c810d5dd8b556bd26d92a39fa593c79fad11210",
+      "llvm": "092b13578964b071c3b84ce485ce77e7eacd7b2d6702e2d4149264568b2dd435",
+      "tools": "bb3c95b8e55435e58e2ebb6b82df517b1ad0c07e98cfa4160ac684f914e015ba"
+    }
+  },
+  "event": 166924,
+  "sections": {
+    "p": {
+      "driver": {
+        "bytes": 165626464,
+        "name": "librustc_driver-5083417678cd2ba5.so",
+        "sections": {
+          ".bolt.org.text": {
+            "offset": 19085376,
+            "sha256": "26ccc9c604ac12565676d67e116edd2320f835590de11b3856c0597ed4339b93",
+            "size": 70536569
+          },
+          ".fini": {
+            "offset": 89621976,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 89621948,
+            "sha256": "8de5f64871d6a9280c65ca66d70fc755993d681e6596f2e366ac7ea87175bb22",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 89622000,
+            "sha256": "18d9196e31f16ef228c68d3ced237ec524975b85d2116b7f761342e64a44024e",
+            "size": 6352
+          },
+          ".text": {
+            "offset": 94371840,
+            "sha256": "76ada630102e86f7ea88ecfe11731405475fbd7f6d491e0ccdccfb2f43c0b534",
+            "size": 26979748
+          },
+          ".text.cold": {
+            "offset": 122820992,
+            "sha256": "ed2f912c2a434d41a9db36c1087b9d9be1e2e7feec5747875122f67035689cac",
+            "size": 10380554
+          },
+          ".text.warm": {
+            "offset": 121351616,
+            "sha256": "aa732bc5bf24f1bb0153ec698e3357cd41e4d7560d2cae5ee553a97051141a19",
+            "size": 1469351
+          }
+        },
+        "sha256": "99db93823e4cae1d3172a2d06b7ff85c1baf5ef7cf40b1ce2a8f6d345d4339f8"
+      },
+      "llvm": {
+        "bytes": 208032160,
+        "name": "libLLVM.so.23.1-rust-1.102.0-nightly",
+        "sections": {
+          ".bolt.org.text": {
+            "offset": 74154624,
+            "sha256": "7dcaadfd411cb28ba5f722017464f24ab09999493245582ffa31019b898038d5",
+            "size": 69871395
+          },
+          ".fini": {
+            "offset": 74154592,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 74154564,
+            "sha256": "73b2a5f48eb7ac42c61654f1778b9844bf02c01236b8f9de4cb4516448f3bf27",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 144026032,
+            "sha256": "c122f902abd66326d47155e8aaa0b5c08fe0f1d2e9d652b2f5bb0ce4ffa319f9",
+            "size": 5024
+          },
+          ".text": {
+            "offset": 148897792,
+            "sha256": "c334a92bca57e0260a707d80d0cef05e3315f9323170f8b31a4d3b2535a58bcc",
+            "size": 13616815
+          },
+          ".text.cold": {
+            "offset": 165244864,
+            "sha256": "81478d03b392768ed80edd8f034faf24b066eb6da30ff4fb0bb3e799ded41e2f",
+            "size": 8914624
+          },
+          ".text.warm": {
+            "offset": 162514624,
+            "sha256": "1687e5734cc8a2d77722852124689233234d50a3cabca51338f688f5e7b64a2f",
+            "size": 2730194
+          }
+        },
+        "sha256": "24a886579c5352c4083e90fdb9ffb10ead278e4877e2cdced82f8979a281f8df"
+      },
+      "rustc": {
+        "bytes": 647392,
+        "name": "rustc",
+        "sections": {
+          ".fini": {
+            "offset": 562156,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 562128,
+            "sha256": "6815ef9a7c5c1c6a94f1442ef9b7e6bf7c57a7de1a0ac32d500f2cb62ea457d1",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 562176,
+            "sha256": "268e71d108766e6f8b8c323d9080b0bf981be31610398e5128938a0b073457d3",
+            "size": 864
+          },
+          ".text": {
+            "offset": 72976,
+            "sha256": "239e095c7fb58f46dfb23e89ee10422acfd58f5c46edcbd4b083c301b198eb23",
+            "size": 489151
+          }
+        },
+        "sha256": "4e85afdb268d21555970166e263658495538c59dea628d0adbc6ec80133e0a1d"
+      }
+    },
+    "t": {
+      "driver": {
+        "bytes": 166390480,
+        "name": "librustc_driver-5083417678cd2ba5.so",
+        "sections": {
+          ".bolt.org.text": {
+            "offset": 19085504,
+            "sha256": "e0114e95b5a24912e8bdf492a439de67af5f19c0786ea8b12e2fb5920b56d521",
+            "size": 70529513
+          },
+          ".fini": {
+            "offset": 89615048,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 89615020,
+            "sha256": "7247e0b8af1ee24dc8f0882c2b8d98328e32227f77c2de839b5c3a84686e7c0f",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 89615072,
+            "sha256": "e3b2d55ac184ea7b623d378c0d19073fa25c83ab5aa4094f93d95bcf869aff24",
+            "size": 6352
+          },
+          ".text": {
+            "offset": 94371840,
+            "sha256": "28073691248999f7b584dd403f93f62de1cfdd0be47f1226dbbacd408ca95ab0",
+            "size": 27697892
+          },
+          ".text.cold": {
+            "offset": 123539072,
+            "sha256": "ab94878de9f14632b9c4a6bddecc419e1add2ebb922231c9949bbd837fab46af",
+            "size": 10398218
+          },
+          ".text.warm": {
+            "offset": 122069760,
+            "sha256": "9f208cf9ee876ff0ec55cea5fec8175978ec920b0f3014b4939352a5947a6b90",
+            "size": 1469287
+          }
+        },
+        "sha256": "a022843cd8bca7376e3d0f52ef2feb93371087653945d3065a14c84bee0dac14"
+      },
+      "llvm": {
+        "bytes": 208084960,
+        "name": "libLLVM.so.23.1-rust-1.102.0-nightly",
+        "sections": {
+          ".bolt.org.text": {
+            "offset": 74158656,
+            "sha256": "01c965dd51868b255a567acdff5e3b2b70d7c42084df1eaa999870f966e4da3d",
+            "size": 70014355
+          },
+          ".fini": {
+            "offset": 74158608,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 74158580,
+            "sha256": "e582f67a0835e9f596f4e0bdaa724629a0105d049ae78a4d5e501e3701cde34e",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 144173024,
+            "sha256": "04d668ccfc8e81b1a09705bbc48def05095470b02af47c9cbfbde1d37636b93a",
+            "size": 5024
+          },
+          ".text": {
+            "offset": 148897792,
+            "sha256": "d269687ca073340c3630f627dd50cfe149f0f0d5959fce7ee667854cff8ba309",
+            "size": 13604271
+          },
+          ".text.cold": {
+            "offset": 165254720,
+            "sha256": "ebb7325cb804f8b3680dfdc51f1b05c5d02d939cab9acec25794bff5f5806d11",
+            "size": 8954304
+          },
+          ".text.warm": {
+            "offset": 162502080,
+            "sha256": "52e1e8ac8681e0f24fffde5f4ebe1399f2ebaa344cf223b8ddf6ec737d8d8453",
+            "size": 2752622
+          }
+        },
+        "sha256": "9dd78c369001eb319b28248172257169a9218249fe15212db12213940dd18968"
+      },
+      "rustc": {
+        "bytes": 646408,
+        "name": "rustc",
+        "sections": {
+          ".fini": {
+            "offset": 561148,
+            "sha256": "66e6f54550612182b4ad78f30b140dd08318b968db3878de2db65fef87dc04d7",
+            "size": 9
+          },
+          ".init": {
+            "offset": 561120,
+            "sha256": "6815ef9a7c5c1c6a94f1442ef9b7e6bf7c57a7de1a0ac32d500f2cb62ea457d1",
+            "size": 26
+          },
+          ".plt": {
+            "offset": 561168,
+            "sha256": "268e71d108766e6f8b8c323d9080b0bf981be31610398e5128938a0b073457d3",
+            "size": 864
+          },
+          ".text": {
+            "offset": 72976,
+            "sha256": "015c83ed26cf92a9c4a79a4be781485419849dc0b8e2318d21aa0dcd1f577265",
+            "size": 488143
+          }
+        },
+        "sha256": "05ffa7469189fd2117f19a626bbcb6da46fa37cb1a7734b44449632091e3cbc3"
+      }
+    }
+  }
+}

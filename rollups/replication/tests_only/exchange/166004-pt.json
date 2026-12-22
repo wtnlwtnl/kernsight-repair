@@ -1,0 +1,78 @@
+{
+  "cargo": "cargo 1.100.0-beta.1 (3d7cf6e93 2026-09-25)",
+  "cell": 243,
+  "codes": [
+    "E0514"
+  ],
+  "compiler": "rustc 1.102.0-nightly (c55b900aa 2026-11-16)\nbinary: rustc\ncommit-hash: c55b900aa3e4d23bb5628a00718304b31077d619\ncommit-date: 2026-11-16\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.5\n",
+  "components": {
+    "p": {
+      "bin": "09878b4aae03099371a96b30389aad11bb951ef9fbeb6183f3d28920134629e3",
+      "driver": "774faf459680adb2dbe1aa2471f688ff1dd98ef29df70af6940b02da542ce93d",
+      "lib": "0954e0fff3e50058554785aa9c2b30ee09b5f239bc19fd0e4013b86eedec2fe3",
+      "llvm": "d84eae8a66bff80fd60bb1d55828893ddb85d97fcd3e1f4a0b311996c486cf5c",
+      "tools": "34340652da607b32b5c50570df2309bd79b193faed2620a5d5b80fc68ac6c059"
+    },
+    "t": {
+      "bin": "068ecc3384adc20f25bd37931df9b17d90a5cd1ecf09007c9786f7cc2bf8324a",
+      "driver": "fa15315956410379ccbd73194a40aa12dbd957fa1bf2b18da79fe2ca0825d176",
+      "lib": "31ffb432b9cec6ae371820285a14d02ea53ea9949c10b0f65d5a07e147fb0d7a",
+      "llvm": "aec48134c4eb586185c5f2a247d8fbdc2aa22d97a22d476949dc393e5fced882",
+      "tools": "f0e9980f637db8a903e14028f0a885742635bdf5fb4ce4a9f79ba6b126b19806"
+    }
+  },
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    3
+  ],
+  "diagnostic": "1226d5c456baafc391ff16d03b30f94d4b512321de2de8e3b49c2ae8c13006ad",
+  "event": 166004,
+  "input": "include-blob",
+  "install": {
+    "bin": "09878b4aae03099371a96b30389aad11bb951ef9fbeb6183f3d28920134629e3",
+    "driver": "774faf459680adb2dbe1aa2471f688ff1dd98ef29df70af6940b02da542ce93d",
+    "lib": "31ffb432b9cec6ae371820285a14d02ea53ea9949c10b0f65d5a07e147fb0d7a",
+    "llvm": "d84eae8a66bff80fd60bb1d55828893ddb85d97fcd3e1f4a0b311996c486cf5c",
+    "tools": "34340652da607b32b5c50570df2309bd79b193faed2620a5d5b80fc68ac6c059"
+  },
+  "label": "pt",
+  "packages": {
+    "p": {
+      "rust-std": {
+        "bytes": 32898104,
+        "sha256": "1eec2b2c31b67175c1957186111641fc64bcdc23d1023b47625a34325fd87527",
+        "url": "https://ci-artifacts.rust-lang.org/rustc-builds/c55b900aa3e4d23bb5628a00718304b31077d619/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "bytes": 101863496,
+        "sha256": "7ba6863e745b93ef398f0b3a1f9d5f24c167e6a06becda0b340104c0b744815b",
+        "url": "https://ci-artifacts.rust-lang.org/rustc-builds/c55b900aa3e4d23bb5628a00718304b31077d619/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    },
+    "t": {
+      "rust-std": {
+        "bytes": 32855436,
+        "sha256": "e5e77626932941a364883375bdbe92004c05be86560113b00b61d7d3f490ae0c",
+        "url": "https://ci-artifacts.rust-lang.org/rustc-builds/1a2f7e3d7fe4688f09f1b6ed3831cd9b38179e77/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "bytes": 99964024,
+        "sha256": "99a0bf82c29d94073a387b0817cdbbe4bd4b6f506c785f6cb052186e8885bfe4",
+        "url": "https://ci-artifacts.rust-lang.org/rustc-builds/1a2f7e3d7fe4688f09f1b6ed3831cd9b38179e77/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    }
+  },
+  "position": 3,
+  "runs": [],
+  "source": "8f2dbd6b2075002a057e843d9650962045a31ff1933eba6e05441ae97eabc789",
+  "stage": "cargo",
+  "status": "incompatible",
+  "valgrind": "valgrind-3.24.0",
+  "versions": [
+    "c55b900aa3e4d23bb5628a00718304b31077d619",
+    "1a2f7e3d7fe4688f09f1b6ed3831cd9b38179e77"
+  ]
+}

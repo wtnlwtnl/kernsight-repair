@@ -41,3 +41,48 @@ diagonal TT vs PP again. A consistent contrast at one fixed component
 helps locate the observed difference. Such exchanges cannot identify
 a specific optimization, attribute a difference to a test or measure
 the frequency of a build effect.
+## Outcome
+
+The [16 installation checks](../results/exchange_tasks.csv) include
+**eight failures**. In both directions all four pairs produced Rust's
+library version error `E0514`. Four also reported `E0425`. No mixed
+combination contributed an instruction count. The four comparisons
+holding the compiler or libraries constant are therefore **unavailable**
+on all four problems. The zeroes in the last two columns of the
+[summary](../results/exchange_summary.csv) for those comparisons have
+a denominator of zero.
+
+The original combinations all ran. Their 24 new executions give the
+following contrasts, conditional on build and input. The last column
+compares the smallest T count to the largest P count.
+
+| Rollup | T | Input cell | Median T over P | Across ranges |
+|---|---|---:|---:|---:|
+| #163661 | #163651 | 243 | +0.4378% | +0.4377% |
+| #164355 | #164335 | 247 | +0.0004% | −0.0054% |
+| #166004 | #165919 | 243 | +0.4621% | +0.4607% |
+| #166924 | #166735 | 95 | +0.3378% | +0.3378% |
+
+At a margin of 0.2%, each retained its previous classification.
+See the [direct contrasts](../results/exchange_contrasts.csv). In
+all four pairs **all three** of `rustc`, the driver and LLVM differed
+in [`.text` size and digest](../results/exchange_sections.csv).
+The differences extend into executable sections. They do not explain
+which executed instructions differed. The component experiment could
+not separate the effects of the compiler and the target libraries.
+
+## Reproduction
+
+Run `python -S src/exchange_results.py` in the study directory for
+offline checks. For a fresh run, use the same prepared lab, CPU,
+environment, paths and prerequisites as in the
+[tests-only exercise](README.md). The host needs GNU `readelf`.
+
+```sh
+taskset -c "$cpu" python replication/exchange.py "$temp/lab" "$temp/cross" --sections "$temp/sections"
+python -S src/exchange_results.py --observed "$temp/cross" --sections "$temp/sections" --output "$temp/cross-results"
+```
+
+The archived installation checks include the incompatible outcomes.
+The script does not exchange source code, alter version checks or
+supply estimates for invocations that failed.

@@ -62,3 +62,10 @@ python -S src/control_repeats.py --observed "$temp/test-rows" --output "$temp/te
 The runner compares to known archive hashes by default. Compiler build IDs
 and order are preserved. A fresh machine need not reproduce individual
 counts or conclusions.
+### Can we isolate the component responsible?
+
+In a [follow-up](CROSS.md) the two original installations ran
+in four pairs, confirming the previous three clear contrasts. None
+of the eight attempts to exchange unmodified target libraries
+passed the compiler's version check. The resulting missing
+measurements limit the interpretation of these pairs.
