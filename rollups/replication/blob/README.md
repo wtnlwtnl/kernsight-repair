@@ -11,6 +11,78 @@ We ask which data need to be present to observe the additional
 cost. The compiler command and Rust source stay fixed. These are
 new measurements at variants of a single key.
 
+## Three similar totals, three different operations
+
+Each input file has 31,457,280 bytes at full size. The table starts
+with the measured excess over the correct CI parent and subtracts the
+same difference for two empty files. All costs below are instructions,
+using the median total of three runs at each setting.
+
+| Comparison | Binary only | ASCII only | Both | Largest positive contribution with both files |
+|---|---:|---:|---:|---|
+| #163108 added to the parent of #163111 | 3,939,082 | 7,106 | 3,928,895 | Byte interning, 3,932,155 |
+| All of #163111 | 1,958,728 | 1,963,374 | 3,930,860 | Table growth, 3,932,128 |
+| All of #166613 | 225 | 3,932,361 | 3,932,397 | String interning, 3,932,158 |
+
+The first pair comes from **one** rollup. The original match persists
+with both files present. Taking one file away gives a different
+answer about where to look. On the third row not a single addition
+matched the service alert. The adjusted excess on the local build
+of the same source pair was only 319 instructions at full size.
+
+The smallest maximum errors of the fixed predictions were 381,594
+for the binary model on #163108, 370,325 for the two-file model on
+#163111 and 237 for the text model on #166613. Only the last uses
+the four corners instead of nine settings. For each of the first two,
+the worst error was at 15 MiB of text and no binary data. Cachegrind
+charged 373,350 of the first error to the unresolved label `???`.
+The models do not describe all operations. The change to two-byte
+text characters on #166613 raised the full-size difference by another
+15,732,555 instructions, with no increase in file length.
+
+The [input tables](../results/blob_deltas.csv), [second experiment](../results/merge_blob_deltas.csv)
+and [attribution](../results/loop_full.csv) retain the unrounded
+contrasts. Neither similarity in total cost nor a matching sign
+establishes a shared mechanism.
+
+### Which loops ran?
+
+Using the [byte label alone](../results/loop_summary.csv) the count
+prediction for adding the second 15 MiB of binary data on #163111
+was exact on all five binaries and all three text lengths, across
+all pairs of runs. Extending it down to zero on the six CI
+binaries in #166613 missed by 31 to 34 instructions. Neither local
+source build gave a simple byte loop by the same rule.
+
+The [additional static predictions](../results/fragment_checks.csv)
+were all indeterminate. The [18 execution traces](../results/position_summary.csv)
+allowed us to distinguish the following cases.
+
+* On #163111, from 15 to 30 MiB, every instruction in one of the
+  five candidate table loops executed exactly 983,040 additional
+  times, for either file separately. That loop had ten instructions
+  on the parent and on #163108 and eleven on the rollup. The
+  additional instruction was a `movabs`. The byte loop had ten,
+  twelve and ten instructions, respectively. Its execution count
+  grew with the binary file only. Two extra `mov` instructions per
+  16 bytes in one file and one extra `movabs` per 16 bytes in both
+  files can yield the same total.
+* On #166613, the exact count test **failed** for both text loops
+  from zero to 30 MiB. Every position ran 1,966,079 additional times,
+  one fewer than predicted. From 15 to 30 MiB the supplementary
+  test succeeded on both versions. The loop had ten instructions
+  on the parent and twelve on the merged version. The two extra
+  instructions times 1,966,079 account for the entire 3,932,158
+  instruction change in this label.
+
+The [per-candidate rows](../results/position_candidates.csv)
+include the mnemonics and the smallest and largest change at any
+instruction. Function definitions for the four interning routines
+we checked were unchanged within each set of versions. The whole
+Rust module was not always unchanged. The experiment localizes
+executed work in specific binaries. It does not establish which
+source edit changed machine code generation or how to repair it.
+
 ## How to read the files
 
 * `blob_counts` records counts for each compiler and input, with the
@@ -136,7 +208,7 @@ of 16 bytes. This is a check specific to this disassembly. A compiler can
 emit a different loop or move the code into another function.
 
 The [source records](sources.csv) give the public revisions, file
-digests and line ranges for `ByteSymbol::intern`, `intern_byte_str` and
+digests and line ranges for `ByteSymbol::intern`, `intern_byte_str`, `intern_str` and
 `intern_inner` in `compiler/rustc_span/src/symbol.rs`. We also record
 the lockfile and its entries for `rustc-hash`. We compare the bytes of
 each definition from its signature through the closing brace. We do not
@@ -151,3 +223,72 @@ to add up. `loop_costs` reports the contribution to the difference from
 each label and all other work, alongside the range of contrasts
 between repetitions. `loop_full` subtracts the empty-input contrast for
 the original two files. A missing label is left blank.
+
+## Two follow-ups to the byte loop
+
+The [dated follow-ups](LOOP.md) separate the inspection of three labels.
+The observed size curves motivated each of them. In the first
+experiment we inspected `ByteSymbol::intern`. In the two additions
+we inspected table growth during interning on #163111 and
+`Interner::intern_str` on #166613. The [source comparisons](sources.csv)
+also check the bytes of `intern_str`. In `loop_full`, `rest` uses the
+two earlier labels and is undefined if either label is unavailable.
+The later `remainder` subtracts every observed contrast among all
+three functions. The `attributed` column gives how many were present.
+A missing label does not imply that an operation costs nothing.
+
+The direct-branch test for steps of 16 bytes failed to isolate a
+unique routine and loop in any of the five additional images. In
+the three versions on #163111, five loops in the table function
+passed the test. In each #166613 string profile, a single label
+corresponded to several symbol entries. [Decoding](fragment.py) keeps
+an exact inventory of mangled function names, including `.cold`
+fragments. The [static check](../../src/fragment_cost.py) leaves
+those predictions blank, including when one body length would fit
+the observed slope.
+
+[Instruction-level checks](position.py) then used the Callgrind
+tool in the same Valgrind installation. An absolute instruction
+position would not be meaningful across builds. The script pairs
+the original binary hash with its symbol table, verifies each code
+fragment again, and maps each candidate to an ordered list of
+instructions within that routine. Each position gets its own self
+count. Calls may have a separate inclusive cost line, which must be
+skipped. A position may occur in several blocks, whose counts must
+then be summed. The reader checks aggregate counts against both
+totals in the trace and the separate log. Only the counts of
+interest, the totals, file digests and run identities are kept.
+
+Recompute the additional tables with Python from `rollups/`.
+
+```sh
+python -S src/fragment_cost.py
+python -S src/position_cost.py
+```
+
+For a new collection, supply the original laboratory for #163111
+or a new private directory, and the laboratory for #166613 from
+the [paired build comparison](../bridge/README.md). Use the latter
+after the size experiment has finished. The Cargo versions differ
+between rollups. Each command must agree with the previous
+measurements for that rollup. Set the CPU to an available logical
+CPU. The raw Callgrind file is temporary.
+
+```sh
+export PYTHONPATH=src:case:abi:mechanism:factorial:replication:confirmation:replication/blob
+out=$(mktemp -d)
+python replication/blob/fragment.py "$out/fragments"
+python -S src/fragment_cost.py --records "$out/fragments" --output "$out/results"
+taskset -c 0 python replication/blob/position.py 163111 "$lab1" "$out/positions"
+export PYTHONPATH=$PYTHONPATH:powerset:replication/bridge KSR_ROLLUP=166613
+taskset -c 0 python replication/blob/position.py 166613 "$lab2" "$out/positions"
+python -S src/position_cost.py --directory "$out/positions" --output "$out/results"
+```
+
+Read [the position comparison](../../src/position_cost.py) by matching
+the event, compiler role, operation and both file sizes. The criterion
+is an exact per-instruction change over the specified contrast. The
+nearest error is the minimum across loops of the maximum absolute
+error across instructions. This descriptive quantity cannot turn an
+approximate match into an exact one. In the text-only control the
+byte loop has a predicted change of zero, with no length estimate.

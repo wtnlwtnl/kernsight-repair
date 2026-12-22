@@ -1,0 +1,601 @@
+method,role,setting,metric,reference,rank,label,effect,total,parent,member,parent_ref,member_ref
+build,w,b0-t0,delta,,1,???,32719,20037,13576123,13608842,,
+build,w,b0-t0,delta,,2,<rustc_hash::FxBuildHasher as core::hash::BuildHasher>::hash_one::<&rustc_middle::dep_graph::dep_node::DepNode>,-7803,20037,7803,0,,
+build,w,b0-t0,delta,,3,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_span::def_id::DefId, rustc_hash::FxBuildHasher>>::insert",2014,20037,29841,31855,,
+build,w,b0-t0,delta,,4,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::insert_range<core::range::RangeInclusive<rustc_mir_transform::dest_prop::TwoStepIndex>>::{closure#0}>",-1796,20037,1796,0,,
+build,w,b0-t0,delta,,5,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_hir_id::OwnerId, rustc_hash::FxBuildHasher>>::insert",1347,20037,28848,30195,,
+build,w,b0-t0,delta,,6,rustc_mir_transform::check_call_recursion::check_recursion::<rustc_mir_transform::check_call_recursion::CallRecursion>,-1208,20037,1306,98,,
+build,w,b0-t0,delta,,7,<rustc_index::interval::IntervalSet<rustc_mir_dataflow::points::PointIndex>>::union,-1115,20037,23985,22870,,
+build,w,b0-t0,delta,,8,rustc_borrowck::def_use::categorize,-1006,20037,1006,0,,
+build,w,b0-t0,delta,,9,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::contains::{closure#0}>",-994,20037,994,0,,
+build,w,b0-t0,delta,,10,<rustc_data_structures::graph::iterate::TriColorDepthFirstSearch<rustc_middle::mir::basic_blocks::BasicBlocks>>::run_from_start::<rustc_mir_transform::check_call_recursion::Search<rustc_mir_transform::check_call_recursion::CallRecursion>>,982,20037,0,982,,
+build,w,b0-t0,delta,,0,<other labels>,-3103,20037,17929375,17926272,,
+build,w,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,31601077,31621114,31601077,31621114
+build,w,b30-t0,delta,,1,???,32711,20669,19007239,19039950,,
+build,w,b30-t0,delta,,2,<rustc_hash::FxBuildHasher as core::hash::BuildHasher>::hash_one::<&rustc_middle::dep_graph::dep_node::DepNode>,-7803,20669,7803,0,,
+build,w,b30-t0,delta,,3,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_span::def_id::DefId, rustc_hash::FxBuildHasher>>::insert",2014,20669,29841,31855,,
+build,w,b30-t0,delta,,4,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::insert_range<core::range::RangeInclusive<rustc_mir_transform::dest_prop::TwoStepIndex>>::{closure#0}>",-1796,20669,1796,0,,
+build,w,b30-t0,delta,,5,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_hir_id::OwnerId, rustc_hash::FxBuildHasher>>::insert",1347,20669,28848,30195,,
+build,w,b30-t0,delta,,6,rustc_mir_transform::check_call_recursion::check_recursion::<rustc_mir_transform::check_call_recursion::CallRecursion>,-1208,20669,1306,98,,
+build,w,b30-t0,delta,,7,<rustc_index::interval::IntervalSet<rustc_mir_dataflow::points::PointIndex>>::union,-1115,20669,23985,22870,,
+build,w,b30-t0,delta,,8,rustc_borrowck::def_use::categorize,-1006,20669,1006,0,,
+build,w,b30-t0,delta,,9,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::contains::{closure#0}>",-994,20669,994,0,,
+build,w,b30-t0,delta,,10,<rustc_data_structures::graph::iterate::TriColorDepthFirstSearch<rustc_middle::mir::basic_blocks::BasicBlocks>>::run_from_start::<rustc_mir_transform::check_call_recursion::Search<rustc_mir_transform::check_call_recursion::CallRecursion>>,982,20669,0,982,,
+build,w,b30-t0,delta,,0,<other labels>,-2463,20669,32677727,32675264,,
+build,w,b30-t0,adjusted,b0-t0,1,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",212,632,9790,9906,9829,9733
+build,w,b30-t0,adjusted,b0-t0,2,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",150,632,3561,3586,3686,3561
+build,w,b30-t0,adjusted,b0-t0,3,"<(rustc_middle::ty::Ty, rustc_middle::ty::Ty) as hashbrown::Equivalent<(rustc_middle::ty::Ty, rustc_middle::ty::Ty)>>::equivalent",126,632,1062,1116,1125,1053
+build,w,b30-t0,adjusted,b0-t0,4,"<hashbrown::raw::RawTable<(rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize)>>::remove_entry::<hashbrown::map::equivalent_key<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize>::{closure#0}>",66,632,9330,9356,9396,9356
+build,w,b30-t0,adjusted,b0-t0,5,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",-37,632,4293,4293,4256,4293
+build,w,b30-t0,adjusted,b0-t0,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#924413a298f92972dc24ac74e21ea6bef1f41ddb9fc55b08deb9c28d48491f87",-37,632,603,603,566,603
+build,w,b30-t0,adjusted,b0-t0,7,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#f10fe5ab8edb97b6e6fab478e075db1c27952fb3b9e30240d5181f2a5596b6f2",37,632,2060,2060,2060,2023
+build,w,b30-t0,adjusted,b0-t0,8,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>), rustc_middle::traits::cache::WithDepNode<core::result::Result<core::option::Option<rustc_middle::traits::select::SelectionCandidate>, rustc_middle::traits::SelectionError>>, rustc_hash::FxBuildHasher>>::insert",35,632,2427,2427,2462,2427
+build,w,b30-t0,adjusted,b0-t0,9,"<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>) as hashbrown::Equivalent<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>)>>::equivalent",28,632,620,620,648,620
+build,w,b30-t0,adjusted,b0-t0,10,"<hashbrown::raw::RawTable<(rustc_middle::ty::context::InternedInSet<rustc_type_ir::ty_info::WithCachedTypeInfo<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::c...#7cbbe284bd40bf5bc7ba8c6dd370d8744362bdbe685663f764ad1726223f896f",-28,632,4272,4272,4272,4300
+build,w,b30-t0,adjusted,b0-t0,0,<other labels>,80,632,51742527,51762975,31562777,31583145
+build,w,b0-t30,delta,,1,???,32735,20113,21700037,21732772,,
+build,w,b0-t30,delta,,2,<rustc_hash::FxBuildHasher as core::hash::BuildHasher>::hash_one::<&rustc_middle::dep_graph::dep_node::DepNode>,-7803,20113,7803,0,,
+build,w,b0-t30,delta,,3,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_span::def_id::DefId, rustc_hash::FxBuildHasher>>::insert",2014,20113,29841,31855,,
+build,w,b0-t30,delta,,4,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::insert_range<core::range::RangeInclusive<rustc_mir_transform::dest_prop::TwoStepIndex>>::{closure#0}>",-1796,20113,1796,0,,
+build,w,b0-t30,delta,,5,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_hir_id::OwnerId, rustc_hash::FxBuildHasher>>::insert",1347,20113,28848,30195,,
+build,w,b0-t30,delta,,6,rustc_mir_transform::check_call_recursion::check_recursion::<rustc_mir_transform::check_call_recursion::CallRecursion>,-1208,20113,1306,98,,
+build,w,b0-t30,delta,,7,<rustc_index::interval::IntervalSet<rustc_mir_dataflow::points::PointIndex>>::union,-1115,20113,23985,22870,,
+build,w,b0-t30,delta,,8,rustc_borrowck::def_use::categorize,-1006,20113,1006,0,,
+build,w,b0-t30,delta,,9,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::contains::{closure#0}>",-994,20113,994,0,,
+build,w,b0-t30,delta,,10,<rustc_data_structures::graph::iterate::TriColorDepthFirstSearch<rustc_middle::mir::basic_blocks::BasicBlocks>>::run_from_start::<rustc_mir_transform::check_call_recursion::Search<rustc_mir_transform::check_call_recursion::CallRecursion>>,982,20113,0,982,,
+build,w,b0-t30,delta,,0,<other labels>,-3043,20113,967548844,967545801,,
+build,w,b0-t30,adjusted,b0-t0,1,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#685e5c9fa5c433448682fc3d2f5a2b7da725ad78ebaf727a8cb598f50e1a5a24",-74,76,4330,4293,4256,4293
+build,w,b0-t30,adjusted,b0-t0,2,"<hashbrown::raw::RawTable<(rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize)>>::remove_entry::<hashbrown::map::equivalent_key<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize>::{closure#0}>",66,76,9330,9356,9396,9356
+build,w,b0-t30,adjusted,b0-t0,3,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",63,76,9708,9675,9829,9733
+build,w,b0-t30,adjusted,b0-t0,4,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize, rustc_hash::FxBuildHasher>>::rustc_entry",43,76,8057,8113,8113,8126
+build,w,b0-t30,adjusted,b0-t0,5,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_middle::ty::PseudoCanonicalInput<rustc_middle::ty::Ty>, (rustc_middle::query::erase::ErasedData<[u8; 16]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::get::<rustc_middle::ty::PseudoCanonicalInput<rustc_middle::ty::Ty>>",-39,76,1018,1018,979,1018
+build,w,b0-t30,adjusted,b0-t0,6,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#924413a298f92972dc24ac74e21ea6bef1f41ddb9fc55b08deb9c28d48491f87",-37,76,566,566,566,603
+build,w,b0-t30,adjusted,b0-t0,7,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#f10fe5ab8edb97b6e6fab478e075db1c27952fb3b9e30240d5181f2a5596b6f2",37,76,2126,2126,2060,2023
+build,w,b0-t30,adjusted,b0-t0,8,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>), rustc_middle::traits::cache::WithDepNode<core::result::Result<core::option::Option<rustc_middle::traits::select::SelectionCandidate>, rustc_middle::traits::SelectionError>>, rustc_hash::FxBuildHasher>>::insert",31,76,2431,2427,2462,2427
+build,w,b0-t30,adjusted,b0-t0,9,"<hashbrown::raw::RawTable<(rustc_middle::ty::context::InternedInSet<rustc_type_ir::ty_info::WithCachedTypeInfo<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::c...#7cbbe284bd40bf5bc7ba8c6dd370d8744362bdbe685663f764ad1726223f896f",-28,76,4328,4328,4272,4300
+build,w,b0-t30,adjusted,b0-t0,10,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,27,76,9737,9737,9764,9737
+build,w,b0-t30,adjusted,b0-t0,0,<other labels>,-13,76,989292829,989312934,31549380,31569498
+build,w,b30-t30,delta,,1,???,32733,20356,32066139,32098872,,
+build,w,b30-t30,delta,,2,<rustc_hash::FxBuildHasher as core::hash::BuildHasher>::hash_one::<&rustc_middle::dep_graph::dep_node::DepNode>,-7803,20356,7803,0,,
+build,w,b30-t30,delta,,3,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_span::def_id::DefId, rustc_hash::FxBuildHasher>>::insert",2014,20356,29841,31855,,
+build,w,b30-t30,delta,,4,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::insert_range<core::range::RangeInclusive<rustc_mir_transform::dest_prop::TwoStepIndex>>::{closure#0}>",-1796,20356,1796,0,,
+build,w,b30-t30,delta,,5,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_hir_id::OwnerId, rustc_hash::FxBuildHasher>>::insert",1347,20356,28848,30195,,
+build,w,b30-t30,delta,,6,rustc_mir_transform::check_call_recursion::check_recursion::<rustc_mir_transform::check_call_recursion::CallRecursion>,-1208,20356,1306,98,,
+build,w,b30-t30,delta,,7,<rustc_index::interval::IntervalSet<rustc_mir_dataflow::points::PointIndex>>::union,-1115,20356,23985,22870,,
+build,w,b30-t30,delta,,8,rustc_borrowck::def_use::categorize,-1006,20356,1006,0,,
+build,w,b30-t30,delta,,9,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::contains::{closure#0}>",-994,20356,994,0,,
+build,w,b30-t30,delta,,10,<rustc_data_structures::graph::iterate::TriColorDepthFirstSearch<rustc_middle::mir::basic_blocks::BasicBlocks>>::run_from_start::<rustc_mir_transform::check_call_recursion::Search<rustc_mir_transform::check_call_recursion::CallRecursion>>,982,20356,0,982,,
+build,w,b30-t30,delta,,0,<other labels>,-2798,20356,982295181,982292383,,
+build,w,b30-t30,adjusted,b0-t0,1,"<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>) as hashbrown::Equivalent<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>)>>::equivalent",106,319,570,648,648,620
+build,w,b30-t30,adjusted,b0-t0,2,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>), rustc_middle::traits::cache::WithDepNode<core::result::Result<core::option::Option<rustc_middle::traits::select::SelectionCandidate>, rustc_middle::traits::SelectionError>>, rustc_hash::FxBuildHasher>>::insert",101,319,2396,2462,2462,2427
+build,w,b30-t30,adjusted,b0-t0,3,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",100,319,3611,3586,3686,3561
+build,w,b30-t30,adjusted,b0-t0,4,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,81,319,9710,9764,9764,9737
+build,w,b30-t30,adjusted,b0-t0,5,<rustc_type_ir::infer_ctxt::TypingModeEqWrapper<rustc_middle::ty::context::TyCtxt> as core::cmp::PartialEq>::eq,78,319,1051,1114,1103,1088
+build,w,b30-t30,adjusted,b0-t0,6,"<hashbrown::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>::insert",-70,319,2771,2739,2701,2739
+build,w,b30-t30,adjusted,b0-t0,7,"<hashbrown::raw::RawTable<(rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize)>>::remove_entry::<hashbrown::map::equivalent_key<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize>::{closure#0}>",66,319,9330,9356,9396,9356
+build,w,b30-t30,adjusted,b0-t0,8,"<hashbrown::raw::RawTable<(rustc_middle::ty::context::InternedInSet<rustc_type_ir::ty_info::WithCachedTypeInfo<rustc_type_ir::binder::Binder<rustc_middle::ty::context::TyCtxt, rustc_type_ir::predicate_kind::PredicateKind<rustc_middle::ty::c...#7cbbe284bd40bf5bc7ba8c6dd370d8744362bdbe685663f764ad1726223f896f",-56,319,4300,4272,4272,4300
+build,w,b30-t30,adjusted,b0-t0,9,"<(rustc_middle::ty::Ty, rustc_middle::ty::Ty) as hashbrown::Equivalent<(rustc_middle::ty::Ty, rustc_middle::ty::Ty)>>::equivalent",45,319,1107,1080,1125,1053
+build,w,b30-t30,adjusted,b0-t0,10,<rustc_middle::ty::context::CtxtInterners>::intern_predicate,-42,319,37344,37323,37323,37344
+build,w,b30-t30,adjusted,b0-t0,0,<other labels>,-90,319,1014384709,1014404911,31528597,31548889
+build,w,utf8,delta,,1,???,32719,20370,50457041,50489760,,
+build,w,utf8,delta,,2,<rustc_hash::FxBuildHasher as core::hash::BuildHasher>::hash_one::<&rustc_middle::dep_graph::dep_node::DepNode>,-7803,20370,7803,0,,
+build,w,utf8,delta,,3,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_span::def_id::DefId, rustc_hash::FxBuildHasher>>::insert",2014,20370,29841,31855,,
+build,w,utf8,delta,,4,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::insert_range<core::range::RangeInclusive<rustc_mir_transform::dest_prop::TwoStepIndex>>::{closure#0}>",-1796,20370,1796,0,,
+build,w,utf8,delta,,5,"<hashbrown::map::HashMap<rustc_middle::dep_graph::dep_node::DepNode, rustc_hir_id::OwnerId, rustc_hash::FxBuildHasher>>::insert",1347,20370,28848,30195,,
+build,w,utf8,delta,,6,rustc_mir_transform::check_call_recursion::check_recursion::<rustc_mir_transform::check_call_recursion::CallRecursion>,-1208,20370,1306,98,,
+build,w,utf8,delta,,7,<rustc_index::interval::IntervalSet<rustc_mir_dataflow::points::PointIndex>>::union,-1115,20370,23985,22870,,
+build,w,utf8,delta,,8,rustc_borrowck::def_use::categorize,-1006,20370,1006,0,,
+build,w,utf8,delta,,9,"<[(u32, u32)]>::partition_point::<<rustc_index::interval::IntervalSet<rustc_mir_transform::dest_prop::TwoStepIndex>>::contains::{closure#0}>",-994,20370,994,0,,
+build,w,utf8,delta,,10,<rustc_data_structures::graph::iterate::TriColorDepthFirstSearch<rustc_middle::mir::basic_blocks::BasicBlocks>>::run_from_start::<rustc_mir_transform::check_call_recursion::Search<rustc_mir_transform::check_call_recursion::CallRecursion>>,982,20370,0,982,,
+build,w,utf8,delta,,0,<other labels>,-2770,20370,6626917341,6626914571,,
+build,w,utf8,adjusted,b30-t30,1,"<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>) as hashbrown::Equivalent<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>)>>::equivalent",92,14,626,796,570,648
+build,w,utf8,adjusted,b30-t30,2,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::insert",-92,14,9733,9563,9890,9812
+build,w,utf8,adjusted,b30-t30,3,"<hashbrown::raw::RawTable<(rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize)>>::remove_entry::<hashbrown::map::equivalent_key<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, usize>::{closure#0}>",-92,14,9389,9323,9330,9356
+build,w,utf8,adjusted,b30-t30,4,<rustc_trait_selection::traits::select::SelectionContext>::candidate_from_obligation,73,14,9737,9864,9710,9764
+build,w,utf8,adjusted,b30-t30,5,"<(rustc_middle::ty::Ty, rustc_middle::ty::Ty) as hashbrown::Equivalent<(rustc_middle::ty::Ty, rustc_middle::ty::Ty)>>::equivalent",-72,14,1071,972,1107,1080
+build,w,utf8,adjusted,b30-t30,6,"<hashbrown::map::HashMap<(rustc_middle::ty::TypingEnv, rustc_type_ir::predicate::TraitClause<rustc_middle::ty::context::TyCtxt>), rustc_middle::traits::cache::WithDepNode<core::result::Result<core::option::Option<rustc_middle::traits::select::SelectionCandidate>, rustc_middle::traits::SelectionError>>, rustc_hash::FxBuildHasher>>::insert",67,14,2431,2564,2396,2462
+build,w,utf8,adjusted,b30-t30,7,<rustc_type_ir::infer_ctxt::TypingModeEqWrapper<rustc_middle::ty::context::TyCtxt> as core::cmp::PartialEq>::eq,54,14,1088,1205,1051,1114
+build,w,utf8,adjusted,b30-t30,8,"<hashbrown::map::HashMap<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>, (), rustc_hash::FxBuildHasher>>::contains_key::<rustc_middle::ty::ParamEnvAnd<rustc_middle::ty::predicate::Predicate>>",-50,14,3586,3511,3611,3586
+build,w,utf8,adjusted,b30-t30,9,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_middle::ty::PseudoCanonicalInput<rustc_middle::ty::Ty>, (rustc_middle::query::erase::ErasedData<[u8; 16]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::get::<rustc_middle::ty::PseudoCanonicalInput<rustc_middle::ty::Ty>>",-39,14,1018,1018,979,1018
+build,w,utf8,adjusted,b30-t30,10,"<std::thread::local::LocalKey<core::cell::RefCell<std::collections::hash::map::HashMap<(*const (), rustc_data_structures::stable_hash::StableHashControls), rustc_data_structures::fingerprint::Fingerprint, rustc_hash::FxBuildHasher>>>>::with...#924413a298f92972dc24ac74e21ea6bef1f41ddb9fc55b08deb9c28d48491f87",-37,14,603,566,566,566
+build,w,utf8,adjusted,b30-t30,0,<other labels>,110,14,6677430679,6677450949,1014417689,1014437849
+ci,w,b0-t0,delta,,1,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-3312,-5154,81939,78627,,
+ci,w,b0-t0,delta,,2,base_alloc_impl.llvm.4994880202235943932,2160,-5154,0,2160,,
+ci,w,b0-t0,delta,,3,base_alloc_impl.llvm.7513691603385461400,-2160,-5154,2160,0,,
+ci,w,b0-t0,delta,,4,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,-5154,1782,0,,
+ci,w,b0-t0,delta,,5,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,-5154,0,1782,,
+ci,w,b0-t0,delta,,6,extent_try_coalesce_impl.llvm.3881289279570086585,997,-5154,0,997,,
+ci,w,b0-t0,delta,,7,extent_try_coalesce_impl.llvm.6015509192438903312,-997,-5154,997,0,,
+ci,w,b0-t0,delta,,8,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,-5154,852,0,,
+ci,w,b0-t0,delta,,9,<rustc_lint::BuiltinCombinedLateLintModPass as rustc_lint::passes::LateLintPass>::check_stmt,-762,-5154,762,0,,
+ci,w,b0-t0,delta,,10,<rustc_span::symbol::Interner>::intern_str,742,-5154,93850,94592,,
+ci,w,b0-t0,delta,,0,<other labels>,-970,-5154,22133232,22132262,,
+ci,w,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,22315574,22310420,22315574,22310420
+ci,w,b30-t0,delta,,1,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-3312,-4929,81939,78627,,
+ci,w,b30-t0,delta,,2,base_alloc_impl.llvm.4994880202235943932,2385,-4929,0,2385,,
+ci,w,b30-t0,delta,,3,base_alloc_impl.llvm.7513691603385461400,-2385,-4929,2385,0,,
+ci,w,b30-t0,delta,,4,extent_try_coalesce_impl.llvm.3881289279570086585,2179,-4929,0,2179,,
+ci,w,b30-t0,delta,,5,extent_try_coalesce_impl.llvm.6015509192438903312,-2179,-4929,2179,0,,
+ci,w,b30-t0,delta,,6,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,-4929,1782,0,,
+ci,w,b30-t0,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,-4929,0,1782,,
+ci,w,b30-t0,delta,,8,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,-4929,852,0,,
+ci,w,b30-t0,delta,,9,<rustc_lint::BuiltinCombinedLateLintModPass as rustc_lint::passes::LateLintPass>::check_stmt,-762,-4929,762,0,,
+ci,w,b30-t0,delta,,10,<rustc_span::symbol::Interner>::intern_str,742,-4929,93850,94592,,
+ci,w,b30-t0,delta,,0,<other labels>,-745,-4929,47352472,47351727,,
+ci,w,b30-t0,adjusted,b0-t0,1,extent_try_coalesce_impl.llvm.3881289279570086585,1182,225,0,2179,0,997
+ci,w,b30-t0,adjusted,b0-t0,2,extent_try_coalesce_impl.llvm.6015509192438903312,-1182,225,2179,0,997,0
+ci,w,b30-t0,adjusted,b0-t0,3,base_alloc_impl.llvm.4994880202235943932,225,225,0,2385,0,2160
+ci,w,b30-t0,adjusted,b0-t0,4,base_alloc_impl.llvm.7513691603385461400,-225,225,2385,0,2160,0
+ci,w,b30-t0,adjusted,b0-t0,5,emap_rtree_leaf_elms_lookup.llvm.11381449482411222832,126,225,0,472,0,346
+ci,w,b30-t0,adjusted,b0-t0,6,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-126,225,472,0,346,0
+ci,w,b30-t0,adjusted,b0-t0,7,base_block_alloc.llvm.4994880202235943932,105,225,0,315,0,210
+ci,w,b30-t0,adjusted,b0-t0,8,base_block_alloc.llvm.7513691603385461400,-105,225,315,0,210,0
+ci,w,b30-t0,adjusted,b0-t0,9,<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::compress::<<rustc_data_structures::obligation_forest::ObligationForest<rustc_trait_selection::traits::fulfill::PendingPredicateObligation>>::process_obligations<rustc_trait_selection::traits::fulfill::FulfillProcessor>::{closure#1}>,94,225,23995,24016,24000,23927
+ci,w,b30-t0,adjusted,b0-t0,10,rustc_hir_typeck::typeck_with_inspect::{closure#0},77,225,11120,11165,11103,11071
+ci,w,b30-t0,adjusted,b0-t0,0,<other labels>,54,225,47495755,47490760,22276758,22271709
+ci,w,b0-t30,delta,,1,<rustc_span::symbol::Interner>::intern_str,3932900,3927207,19754700,23687600,,
+ci,w,b0-t30,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-3312,3927207,81939,78627,,
+ci,w,b0-t30,delta,,3,extent_try_coalesce_impl.llvm.3881289279570086585,2538,3927207,0,2538,,
+ci,w,b0-t30,delta,,4,extent_try_coalesce_impl.llvm.6015509192438903312,-2538,3927207,2538,0,,
+ci,w,b0-t30,delta,,5,base_alloc_impl.llvm.4994880202235943932,2385,3927207,0,2385,,
+ci,w,b0-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,3927207,2385,0,,
+ci,w,b0-t30,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,3927207,1782,0,,
+ci,w,b0-t30,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,3927207,0,1782,,
+ci,w,b0-t30,delta,,9,arena_decay,1544,3927207,298,1842,,
+ci,w,b0-t30,delta,,10,tcache_bin_flush_small,-1164,3927207,567067,565903,,
+ci,w,b0-t30,delta,,0,<other labels>,-2761,3927207,805409629,805406868,,
+ci,w,b0-t30,adjusted,b0-t0,1,<rustc_span::symbol::Interner>::intern_str,3932158,3932361,19754700,23687600,93850,94592
+ci,w,b0-t30,adjusted,b0-t0,2,tcache_bin_flush_small,-1588,3932361,567067,565903,568260,568684
+ci,w,b0-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.3881289279570086585,1541,3932361,0,2538,0,997
+ci,w,b0-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-1541,3932361,2538,0,997,0
+ci,w,b0-t30,adjusted,b0-t0,5,arena_decay,1529,3932361,298,1842,1758,1773
+ci,w,b0-t30,adjusted,b0-t0,6,base_alloc_impl.llvm.4994880202235943932,225,3932361,0,2385,0,2160
+ci,w,b0-t30,adjusted,b0-t0,7,base_alloc_impl.llvm.7513691603385461400,-225,3932361,2385,0,2160,0
+ci,w,b0-t30,adjusted,b0-t0,8,emap_rtree_leaf_elms_lookup.llvm.11381449482411222832,189,3932361,0,535,0,346
+ci,w,b0-t30,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-189,3932361,535,0,346,0
+ci,w,b0-t30,adjusted,b0-t0,10,base_block_alloc.llvm.4994880202235943932,105,3932361,0,315,0,210
+ci,w,b0-t30,adjusted,b0-t0,0,<other labels>,157,3932361,805492815,805486427,21648203,21641658
+ci,w,b30-t30,delta,,1,<rustc_span::symbol::Interner>::intern_str,3932900,3927243,19754700,23687600,,
+ci,w,b30-t30,delta,,2,extent_try_coalesce_impl.llvm.3881289279570086585,4065,3927243,0,4065,,
+ci,w,b30-t30,delta,,3,extent_try_coalesce_impl.llvm.6015509192438903312,-4065,3927243,4065,0,,
+ci,w,b30-t30,delta,,4,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-3312,3927243,81939,78627,,
+ci,w,b30-t30,delta,,5,base_alloc_impl.llvm.4994880202235943932,2385,3927243,0,2385,,
+ci,w,b30-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,3927243,2385,0,,
+ci,w,b30-t30,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,3927243,1782,0,,
+ci,w,b30-t30,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,3927243,0,1782,,
+ci,w,b30-t30,delta,,9,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,3927243,852,0,,
+ci,w,b30-t30,delta,,10,<rustc_lint::BuiltinCombinedLateLintModPass as rustc_lint::passes::LateLintPass>::check_stmt,-762,3927243,762,0,,
+ci,w,b30-t30,delta,,0,<other labels>,-731,3927243,831087072,831086341,,
+ci,w,b30-t30,adjusted,b0-t0,1,<rustc_span::symbol::Interner>::intern_str,3932158,3932397,19754700,23687600,93850,94592
+ci,w,b30-t30,adjusted,b0-t0,2,extent_try_coalesce_impl.llvm.3881289279570086585,3068,3932397,0,4065,0,997
+ci,w,b30-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.6015509192438903312,-3068,3932397,4065,0,997,0
+ci,w,b30-t30,adjusted,b0-t0,4,emap_rtree_leaf_elms_lookup.llvm.11381449482411222832,315,3932397,0,661,0,346
+ci,w,b30-t30,adjusted,b0-t0,5,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-315,3932397,661,0,346,0
+ci,w,b30-t30,adjusted,b0-t0,6,base_alloc_impl.llvm.4994880202235943932,225,3932397,0,2385,0,2160
+ci,w,b30-t30,adjusted,b0-t0,7,base_alloc_impl.llvm.7513691603385461400,-225,3932397,2385,0,2160,0
+ci,w,b30-t30,adjusted,b0-t0,8,pac_decay_to_limit.llvm.10169760145863893275,152,3932397,0,483,0,331
+ci,w,b30-t30,adjusted,b0-t0,9,pac_decay_to_limit.llvm.11050315156897168795,-152,3932397,483,0,331,0
+ci,w,b30-t30,adjusted,b0-t0,10,base_block_alloc.llvm.4994880202235943932,105,3932397,0,315,0,210
+ci,w,b30-t30,adjusted,b0-t0,0,<other labels>,134,3932397,831171263,831165291,22217890,22211784
+ci,w,utf8,delta,,1,<rustc_span::symbol::Interner>::intern_str,19661536,19659798,98398145,118059681,,
+ci,w,utf8,delta,,2,extent_try_coalesce_impl.llvm.6015509192438903312,-8525,19659798,8525,0,,
+ci,w,utf8,delta,,3,extent_try_coalesce_impl.llvm.3881289279570086585,8056,19659798,0,8056,,
+ci,w,utf8,delta,,4,base_alloc_impl.llvm.4994880202235943932,3521,19659798,0,3521,,
+ci,w,utf8,delta,,5,base_alloc_impl.llvm.7513691603385461400,-3521,19659798,3521,0,,
+ci,w,utf8,delta,,6,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-3312,19659798,81939,78627,,
+ci,w,utf8,delta,,7,ecache_evict,2972,19659798,22922,25894,,
+ci,w,utf8,delta,,8,pa_dalloc,2219,19659798,195665,197884,,
+ci,w,utf8,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,19659798,1782,0,,
+ci,w,utf8,delta,,10,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,19659798,0,1782,,
+ci,w,utf8,delta,,0,<other labels>,-3148,19659798,5884606987,5884603839,,
+ci,w,utf8,adjusted,b30-t30,1,<rustc_span::symbol::Interner>::intern_str,15728636,15732555,98398145,118059681,19754700,23687600
+ci,w,utf8,adjusted,b30-t30,2,extent_try_coalesce_impl.llvm.6015509192438903312,-4460,15732555,8525,0,4065,0
+ci,w,utf8,adjusted,b30-t30,3,extent_try_coalesce_impl.llvm.3881289279570086585,3991,15732555,0,8056,0,4065
+ci,w,utf8,adjusted,b30-t30,4,ecache_evict,2972,15732555,22922,25894,12891,12891
+ci,w,utf8,adjusted,b30-t30,5,pa_dalloc,2194,15732555,195665,197884,204300,204325
+ci,w,utf8,adjusted,b30-t30,6,base_alloc_impl.llvm.4994880202235943932,1136,15732555,0,3521,0,2385
+ci,w,utf8,adjusted,b30-t30,7,base_alloc_impl.llvm.7513691603385461400,-1136,15732555,3521,0,2385,0
+ci,w,utf8,adjusted,b30-t30,8,tcache_bin_flush_small,-1062,15732555,579264,578616,569184,569598
+ci,w,utf8,adjusted,b30-t30,9,eset_remove,785,15732555,11715,12500,6318,6318
+ci,w,utf8,adjusted,b30-t30,10,pac_decay_to_limit.llvm.11050315156897168795,-444,15732555,927,0,483,0
+ci,w,utf8,adjusted,b30-t30,0,<other labels>,-57,15732555,5884098802,5884093132,830379231,830373618
+ci,a,b0-t0,delta,,1,ecache_evict,8934,16649,3483,12417,,
+ci,a,b0-t0,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-6516,16649,81939,75423,,
+ci,a,b0-t0,delta,,3,???,5508,16649,8512213,8517721,,
+ci,a,b0-t0,delta,,4,eset_remove,3720,16649,1391,5111,,
+ci,a,b0-t0,delta,,5,tcache_bin_flush_small,2575,16649,568260,570835,,
+ci,a,b0-t0,delta,,6,base_alloc_impl.llvm.2634634737409775433,2160,16649,0,2160,,
+ci,a,b0-t0,delta,,7,base_alloc_impl.llvm.7513691603385461400,-2160,16649,2160,0,,
+ci,a,b0-t0,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,16649,1782,0,,
+ci,a,b0-t0,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,16649,0,1782,,
+ci,a,b0-t0,delta,,10,<rustc_mir_transform::pass_manager::Lint<rustc_mir_transform::check_packed_ref::CheckPackedRef> as rustc_mir_transform::pass_manager::MirPass>::run_pass,-1492,16649,1494,2,,
+ci,a,b0-t0,delta,,0,<other labels>,3920,16649,13142852,13146772,,
+ci,a,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,22315574,22332223,22315574,22332223
+ci,a,b30-t0,delta,,1,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-6516,-995,81939,75423,,
+ci,a,b30-t0,delta,,2,???,4756,-995,14043787,14048543,,
+ci,a,b30-t0,delta,,3,base_alloc_impl.llvm.2634634737409775433,2385,-995,0,2385,,
+ci,a,b30-t0,delta,,4,base_alloc_impl.llvm.7513691603385461400,-2385,-995,2385,0,,
+ci,a,b30-t0,delta,,5,extent_try_coalesce_impl.llvm.1796540149017501305,2179,-995,0,2179,,
+ci,a,b30-t0,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-2179,-995,2179,0,,
+ci,a,b30-t0,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,-995,1782,0,,
+ci,a,b30-t0,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,-995,0,1782,,
+ci,a,b30-t0,delta,,9,<rustc_mir_transform::pass_manager::Lint<rustc_mir_transform::check_packed_ref::CheckPackedRef> as rustc_mir_transform::pass_manager::MirPass>::run_pass,-1492,-995,1494,2,,
+ci,a,b30-t0,delta,,10,<rustc_mir_transform::check_packed_ref::CheckPackedRef as rustc_mir_transform::pass_manager::MirLint>::run_lint,1474,-995,0,1474,,
+ci,a,b30-t0,delta,,0,<other labels>,783,-995,33402655,33403438,,
+ci,a,b30-t0,adjusted,b0-t0,1,ecache_evict,-8934,-17644,10508,10508,3483,12417
+ci,a,b30-t0,adjusted,b0-t0,2,eset_remove,-3720,-17644,4494,4494,1391,5111
+ci,a,b30-t0,adjusted,b0-t0,3,tcache_bin_flush_small,-2763,-17644,561661,561473,568260,570835
+ci,a,b30-t0,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.1796540149017501305,1182,-17644,0,2179,0,997
+ci,a,b30-t0,adjusted,b0-t0,5,extent_try_coalesce_impl.llvm.6015509192438903312,-1182,-17644,2179,0,997,0
+ci,a,b30-t0,adjusted,b0-t0,6,pa_dalloc,-825,-17644,210655,210659,202292,203121
+ci,a,b30-t0,adjusted,b0-t0,7,???,-752,-17644,14043787,14048543,8512213,8517721
+ci,a,b30-t0,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17644,128350,128350,126616,127296
+ci,a,b30-t0,adjusted,b0-t0,9,base_alloc_impl.llvm.2634634737409775433,225,-17644,0,2385,0,2160
+ci,a,b30-t0,adjusted,b0-t0,10,base_alloc_impl.llvm.7513691603385461400,-225,-17644,2385,0,2160,0
+ci,a,b30-t0,adjusted,b0-t0,0,<other labels>,30,-17644,32572202,32566635,12898162,12892565
+ci,a,b0-t30,delta,,1,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-6516,-1298,81939,75423,,
+ci,a,b0-t30,delta,,2,???,4773,-1298,16708462,16713235,,
+ci,a,b0-t30,delta,,3,extent_try_coalesce_impl.llvm.1796540149017501305,2538,-1298,0,2538,,
+ci,a,b0-t30,delta,,4,extent_try_coalesce_impl.llvm.6015509192438903312,-2538,-1298,2538,0,,
+ci,a,b0-t30,delta,,5,base_alloc_impl.llvm.2634634737409775433,2385,-1298,0,2385,,
+ci,a,b0-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,-1298,2385,0,,
+ci,a,b0-t30,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,-1298,1782,0,,
+ci,a,b0-t30,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,-1298,0,1782,,
+ci,a,b0-t30,delta,,9,tcache_bin_flush_small,-1717,-1298,567067,565350,,
+ci,a,b0-t30,delta,,10,arena_decay,1544,-1298,298,1842,,
+ci,a,b0-t30,delta,,0,<other labels>,618,-1298,808455867,808456485,,
+ci,a,b0-t30,adjusted,b0-t0,1,ecache_evict,-8912,-17947,1672,1694,3483,12417
+ci,a,b0-t30,adjusted,b0-t0,2,tcache_bin_flush_small,-4292,-17947,567067,565350,568260,570835
+ci,a,b0-t30,adjusted,b0-t0,3,eset_remove,-3734,-17947,1108,1094,1391,5111
+ci,a,b0-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.1796540149017501305,1541,-17947,0,2538,0,997
+ci,a,b0-t30,adjusted,b0-t0,5,extent_try_coalesce_impl.llvm.6015509192438903312,-1541,-17947,2538,0,997,0
+ci,a,b0-t30,adjusted,b0-t0,6,arena_decay,1529,-17947,298,1842,1758,1773
+ci,a,b0-t30,adjusted,b0-t0,7,pa_dalloc,-840,-17947,212897,212886,202292,203121
+ci,a,b0-t30,adjusted,b0-t0,8,???,-735,-17947,16708462,16713235,8512213,8517721
+ci,a,b0-t30,adjusted,b0-t0,9,pthread_mutex_trylock,-680,-17947,128690,128690,126616,127296
+ci,a,b0-t30,adjusted,b0-t0,10,base_alloc_impl.llvm.2634634737409775433,225,-17947,0,2385,0,2160
+ci,a,b0-t30,adjusted,b0-t0,0,<other labels>,-508,-17947,808197606,808189326,12898564,12890792
+ci,a,b30-t30,delta,,1,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-6516,-1008,81939,75423,,
+ci,a,b30-t30,delta,,2,???,4776,-1008,22137320,22142096,,
+ci,a,b30-t30,delta,,3,extent_try_coalesce_impl.llvm.1796540149017501305,4065,-1008,0,4065,,
+ci,a,b30-t30,delta,,4,extent_try_coalesce_impl.llvm.6015509192438903312,-4065,-1008,4065,0,,
+ci,a,b30-t30,delta,,5,base_alloc_impl.llvm.2634634737409775433,2385,-1008,0,2385,,
+ci,a,b30-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,-1008,2385,0,,
+ci,a,b30-t30,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,-1008,1782,0,,
+ci,a,b30-t30,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,-1008,0,1782,,
+ci,a,b30-t30,delta,,9,<rustc_mir_transform::pass_manager::Lint<rustc_mir_transform::check_packed_ref::CheckPackedRef> as rustc_mir_transform::pass_manager::MirPass>::run_pass,-1492,-1008,1494,2,,
+ci,a,b30-t30,delta,,10,<rustc_mir_transform::check_packed_ref::CheckPackedRef as rustc_mir_transform::pass_manager::MirLint>::run_lint,1474,-1008,0,1474,,
+ci,a,b30-t30,delta,,0,<other labels>,750,-1008,828704572,828705322,,
+ci,a,b30-t30,adjusted,b0-t0,1,ecache_evict,-8934,-17657,12891,12891,3483,12417
+ci,a,b30-t30,adjusted,b0-t0,2,eset_remove,-3720,-17657,6318,6318,1391,5111
+ci,a,b30-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.1796540149017501305,3068,-17657,0,4065,0,997
+ci,a,b30-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-3068,-17657,4065,0,997,0
+ci,a,b30-t30,adjusted,b0-t0,5,tcache_bin_flush_small,-2723,-17657,569184,569036,568260,570835
+ci,a,b30-t30,adjusted,b0-t0,6,pa_dalloc,-828,-17657,204300,204301,202292,203121
+ci,a,b30-t30,adjusted,b0-t0,7,???,-732,-17657,22137320,22142096,8512213,8517721
+ci,a,b30-t30,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17657,130084,130084,126616,127296
+ci,a,b30-t30,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-315,-17657,661,0,346,0
+ci,a,b30-t30,adjusted,b0-t0,10,emap_rtree_leaf_elms_lookup.llvm.4965482462109821383,315,-17657,0,661,0,346
+ci,a,b30-t30,adjusted,b0-t0,0,<other labels>,-40,-17657,827868734,827863097,12899976,12894379
+ci,a,utf8,delta,,1,extent_try_coalesce_impl.llvm.6015509192438903312,-8525,2707,8525,0,,
+ci,a,utf8,delta,,2,extent_try_coalesce_impl.llvm.1796540149017501305,8056,2707,0,8056,,
+ci,a,utf8,delta,,3,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-6516,2707,81939,75423,,
+ci,a,utf8,delta,,4,???,4746,2707,52456924,52461670,,
+ci,a,utf8,delta,,5,base_alloc_impl.llvm.2634634737409775433,3521,2707,0,3521,,
+ci,a,utf8,delta,,6,base_alloc_impl.llvm.7513691603385461400,-3521,2707,3521,0,,
+ci,a,utf8,delta,,7,ecache_evict,2972,2707,22922,25894,,
+ci,a,utf8,delta,,8,pa_dalloc,2200,2707,195665,197865,,
+ci,a,utf8,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,2707,1782,0,,
+ci,a,utf8,delta,,10,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,2707,0,1782,,
+ci,a,utf8,delta,,0,<other labels>,-226,2707,5930548208,5930547982,,
+ci,a,utf8,adjusted,b30-t30,1,extent_try_coalesce_impl.llvm.6015509192438903312,-4460,3715,8525,0,4065,0
+ci,a,utf8,adjusted,b30-t30,2,extent_try_coalesce_impl.llvm.1796540149017501305,3991,3715,0,8056,0,4065
+ci,a,utf8,adjusted,b30-t30,3,ecache_evict,2972,3715,22922,25894,12891,12891
+ci,a,utf8,adjusted,b30-t30,4,pa_dalloc,2199,3715,195665,197865,204300,204301
+ci,a,utf8,adjusted,b30-t30,5,base_alloc_impl.llvm.2634634737409775433,1136,3715,0,3521,0,2385
+ci,a,utf8,adjusted,b30-t30,6,base_alloc_impl.llvm.7513691603385461400,-1136,3715,3521,0,2385,0
+ci,a,utf8,adjusted,b30-t30,7,tcache_bin_flush_small,-1076,3715,579264,578040,569184,569036
+ci,a,utf8,adjusted,b30-t30,8,eset_remove,785,3715,11715,12500,6318,6318
+ci,a,utf8,adjusted,b30-t30,9,pac_decay_to_limit.llvm.11050315156897168795,-444,3715,927,0,483,0
+ci,a,utf8,adjusted,b30-t30,10,pac_decay_to_limit.llvm.11597289057974032489,282,3715,0,771,0,489
+ci,a,utf8,adjusted,b30-t30,0,<other labels>,-534,3715,5982496947,5982495546,850133931,850133064
+ci,b,b0-t0,delta,,1,???,-6660,-13846,8512213,8505553,,
+ci,b,b0-t0,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4596,-13846,81939,77343,,
+ci,b,b0-t0,delta,,3,base_alloc_impl.llvm.13193595937991509343,2160,-13846,0,2160,,
+ci,b,b0-t0,delta,,4,base_alloc_impl.llvm.7513691603385461400,-2160,-13846,2160,0,,
+ci,b,b0-t0,delta,,5,ecache_evict,-1517,-13846,3483,1966,,
+ci,b,b0-t0,delta,,6,tcache_bin_flush_small,1036,-13846,568260,569296,,
+ci,b,b0-t0,delta,,7,extent_try_coalesce_impl.llvm.6015509192438903312,-997,-13846,997,0,,
+ci,b,b0-t0,delta,,8,extent_try_coalesce_impl.llvm.4721732500173837038,884,-13846,0,884,,
+ci,b,b0-t0,delta,,9,pa_dalloc,830,-13846,202292,203122,,
+ci,b,b0-t0,delta,,10,<rustc_ast_lowering::LoweringContext>::lower_ty_direct_lifetime,670,-13846,0,670,,
+ci,b,b0-t0,delta,,0,<other labels>,-3496,-13846,12944230,12940734,,
+ci,b,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,22315574,22301728,22315574,22301728
+ci,b,b30-t0,delta,,1,???,-6735,-13273,14043787,14037052,,
+ci,b,b30-t0,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4596,-13273,81939,77343,,
+ci,b,b30-t0,delta,,3,base_alloc_impl.llvm.13193595937991509343,2385,-13273,0,2385,,
+ci,b,b30-t0,delta,,4,base_alloc_impl.llvm.7513691603385461400,-2385,-13273,2385,0,,
+ci,b,b30-t0,delta,,5,extent_try_coalesce_impl.llvm.4721732500173837038,2179,-13273,0,2179,,
+ci,b,b30-t0,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-2179,-13273,2179,0,,
+ci,b,b30-t0,delta,,7,<rustc_ast_lowering::LoweringContext>::lower_ty_direct_lifetime,670,-13273,0,670,,
+ci,b,b30-t0,delta,,8,"llvm::DenseMapBase<llvm::DenseMap<void const*, llvm::PassInfo const*, llvm::DenseMapInfo<void const*, void>, llvm::detail::DenseMapPair<void const*, llvm::PassInfo const*> >, void const*, llvm::PassInfo const*, llvm::DenseMapInfo<void const...#5c5a7baa94132bdc51a090f5d10cdc124cb4c1a1c959b722675b26062c949d97",-590,-13273,22905,22315,,
+ci,b,b30-t0,delta,,9,tcache_destroy.llvm.1931566422772458652,579,-13273,0,579,,
+ci,b,b30-t0,delta,,10,tcache_destroy.llvm.5218345995011300895,-578,-13273,578,0,,
+ci,b,b30-t0,delta,,0,<other labels>,-2023,-13273,33382448,33380425,,
+ci,b,b30-t0,adjusted,b0-t0,1,ecache_evict,1517,573,10508,10508,3483,1966
+ci,b,b30-t0,adjusted,b0-t0,2,extent_try_coalesce_impl.llvm.4721732500173837038,1295,573,0,2179,0,884
+ci,b,b30-t0,adjusted,b0-t0,3,tcache_bin_flush_small,-1212,573,561661,561485,568260,569296
+ci,b,b30-t0,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-1182,573,2179,0,997,0
+ci,b,b30-t0,adjusted,b0-t0,5,pa_dalloc,-826,573,210655,210659,202292,203122
+ci,b,b30-t0,adjusted,b0-t0,6,eset_remove,553,573,4494,4494,1391,838
+ci,b,b30-t0,adjusted,b0-t0,7,base_alloc_impl.llvm.13193595937991509343,225,573,0,2385,0,2160
+ci,b,b30-t0,adjusted,b0-t0,8,base_alloc_impl.llvm.7513691603385461400,-225,573,2385,0,2160,0
+ci,b,b30-t0,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-126,573,472,0,346,0
+ci,b,b30-t0,adjusted,b0-t0,10,emap_rtree_leaf_elms_lookup.llvm.6437958917709859382,126,573,0,472,0,346
+ci,b,b30-t0,adjusted,b0-t0,0,<other labels>,428,573,46743867,46730766,21536645,21523116
+ci,b,b0-t30,delta,,1,???,-6909,-14950,16708462,16701553,,
+ci,b,b0-t30,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4596,-14950,81939,77343,,
+ci,b,b0-t30,delta,,3,extent_try_coalesce_impl.llvm.6015509192438903312,-2538,-14950,2538,0,,
+ci,b,b0-t30,delta,,4,extent_try_coalesce_impl.llvm.4721732500173837038,2425,-14950,0,2425,,
+ci,b,b0-t30,delta,,5,base_alloc_impl.llvm.13193595937991509343,2385,-14950,0,2385,,
+ci,b,b0-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,-14950,2385,0,,
+ci,b,b0-t30,delta,,7,tcache_bin_flush_small,-1415,-14950,567067,565652,,
+ci,b,b0-t30,delta,,8,pa_dalloc,788,-14950,212897,213685,,
+ci,b,b0-t30,delta,,9,<rustc_ast_lowering::LoweringContext>::lower_ty_direct_lifetime,670,-14950,0,670,,
+ci,b,b0-t30,delta,,10,"llvm::DenseMapBase<llvm::DenseMap<void const*, llvm::PassInfo const*, llvm::DenseMapInfo<void const*, void>, llvm::detail::DenseMapPair<void const*, llvm::PassInfo const*> >, void const*, llvm::PassInfo const*, llvm::DenseMapInfo<void const...#5c5a7baa94132bdc51a090f5d10cdc124cb4c1a1c959b722675b26062c949d97",-590,-14950,22905,22315,,
+ci,b,b0-t30,delta,,0,<other labels>,-2785,-14950,808222145,808219360,,
+ci,b,b0-t30,adjusted,b0-t0,1,tcache_bin_flush_small,-2451,-1104,567067,565652,568260,569296
+ci,b,b0-t30,adjusted,b0-t0,2,extent_try_coalesce_impl.llvm.4721732500173837038,1541,-1104,0,2425,0,884
+ci,b,b0-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.6015509192438903312,-1541,-1104,2538,0,997,0
+ci,b,b0-t30,adjusted,b0-t0,4,ecache_evict,1198,-1104,1672,1353,3483,1966
+ci,b,b0-t30,adjusted,b0-t0,5,eset_remove,433,-1104,1108,988,1391,838
+ci,b,b0-t30,adjusted,b0-t0,6,???,-249,-1104,16708462,16701553,8512213,8505553
+ci,b,b0-t30,adjusted,b0-t0,7,base_alloc_impl.llvm.13193595937991509343,225,-1104,0,2385,0,2160
+ci,b,b0-t30,adjusted,b0-t0,8,base_alloc_impl.llvm.7513691603385461400,-225,-1104,2385,0,2160,0
+ci,b,b0-t30,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-189,-1104,535,0,346,0
+ci,b,b0-t30,adjusted,b0-t0,10,emap_rtree_leaf_elms_lookup.llvm.6437958917709859382,189,-1104,0,535,0,346
+ci,b,b0-t30,adjusted,b0-t0,0,<other labels>,-35,-1104,808536571,808530497,13226724,13220685
+ci,b,b30-t30,delta,,1,???,-7039,-18670,22137320,22130281,,
+ci,b,b30-t30,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4596,-18670,81939,77343,,
+ci,b,b30-t30,delta,,3,extent_try_coalesce_impl.llvm.6015509192438903312,-4065,-18670,4065,0,,
+ci,b,b30-t30,delta,,4,extent_try_coalesce_impl.llvm.4721732500173837038,3952,-18670,0,3952,,
+ci,b,b30-t30,delta,,5,base_alloc_impl.llvm.13193595937991509343,2385,-18670,0,2385,,
+ci,b,b30-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,-18670,2385,0,,
+ci,b,b30-t30,delta,,7,ecache_evict,-2017,-18670,12891,10874,,
+ci,b,b30-t30,delta,,8,tcache_bin_flush_small,-1685,-18670,569184,567499,,
+ci,b,b30-t30,delta,,9,eset_remove,-812,-18670,6318,5506,,
+ci,b,b30-t30,delta,,10,<rustc_ast_lowering::LoweringContext>::lower_ty_direct_lifetime,670,-18670,0,670,,
+ci,b,b30-t30,delta,,0,<other labels>,-3078,-18670,828119455,828116377,,
+ci,b,b30-t30,adjusted,b0-t0,1,extent_try_coalesce_impl.llvm.4721732500173837038,3068,-4824,0,3952,0,884
+ci,b,b30-t30,adjusted,b0-t0,2,extent_try_coalesce_impl.llvm.6015509192438903312,-3068,-4824,4065,0,997,0
+ci,b,b30-t30,adjusted,b0-t0,3,tcache_bin_flush_small,-2721,-4824,569184,567499,568260,569296
+ci,b,b30-t30,adjusted,b0-t0,4,pa_dalloc,-830,-4824,204300,204300,202292,203122
+ci,b,b30-t30,adjusted,b0-t0,5,ecache_evict,-500,-4824,12891,10874,3483,1966
+ci,b,b30-t30,adjusted,b0-t0,6,???,-379,-4824,22137320,22130281,8512213,8505553
+ci,b,b30-t30,adjusted,b0-t0,7,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-315,-4824,661,0,346,0
+ci,b,b30-t30,adjusted,b0-t0,8,emap_rtree_leaf_elms_lookup.llvm.6437958917709859382,315,-4824,0,661,0,346
+ci,b,b30-t30,adjusted,b0-t0,9,eset_remove,-259,-4824,6318,5506,1391,838
+ci,b,b30-t30,adjusted,b0-t0,10,base_alloc_impl.llvm.13193595937991509343,225,-4824,0,2385,0,2160
+ci,b,b30-t30,adjusted,b0-t0,0,<other labels>,-360,-4824,827998818,827989429,13026592,13017563
+ci,b,utf8,delta,,1,extent_try_coalesce_impl.llvm.6015509192438903312,-8525,-9438,8525,0,,
+ci,b,utf8,delta,,2,extent_try_coalesce_impl.llvm.4721732500173837038,8056,-9438,0,8056,,
+ci,b,utf8,delta,,3,???,-6713,-9438,52456924,52450211,,
+ci,b,utf8,delta,,4,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4596,-9438,81939,77343,,
+ci,b,utf8,delta,,5,base_alloc_impl.llvm.13193595937991509343,3521,-9438,0,3521,,
+ci,b,utf8,delta,,6,base_alloc_impl.llvm.7513691603385461400,-3521,-9438,3521,0,,
+ci,b,utf8,delta,,7,ecache_evict,2972,-9438,22922,25894,,
+ci,b,utf8,delta,,8,pa_dalloc,2201,-9438,195665,197866,,
+ci,b,utf8,delta,,9,tcache_bin_flush_small,-1200,-9438,579264,578064,,
+ci,b,utf8,delta,,10,pac_decay_to_limit.llvm.11050315156897168795,-927,-9438,927,0,,
+ci,b,utf8,delta,,0,<other labels>,-706,-9438,5929969799,5929969093,,
+ci,b,utf8,adjusted,b30-t30,1,ecache_evict,4989,9232,22922,25894,12891,10874
+ci,b,utf8,adjusted,b30-t30,2,extent_try_coalesce_impl.llvm.6015509192438903312,-4460,9232,8525,0,4065,0
+ci,b,utf8,adjusted,b30-t30,3,extent_try_coalesce_impl.llvm.4721732500173837038,4104,9232,0,8056,0,3952
+ci,b,utf8,adjusted,b30-t30,4,pa_dalloc,2201,9232,195665,197866,204300,204300
+ci,b,utf8,adjusted,b30-t30,5,eset_remove,1592,9232,11715,12495,6318,5506
+ci,b,utf8,adjusted,b30-t30,6,base_alloc_impl.llvm.13193595937991509343,1136,9232,0,3521,0,2385
+ci,b,utf8,adjusted,b30-t30,7,base_alloc_impl.llvm.7513691603385461400,-1136,9232,3521,0,2385,0
+ci,b,utf8,adjusted,b30-t30,8,tcache_bin_flush_small,485,9232,579264,578064,569184,567499
+ci,b,utf8,adjusted,b30-t30,9,pac_decay_to_limit.llvm.11050315156897168795,-444,9232,927,0,483,0
+ci,b,utf8,adjusted,b30-t30,10,pthread_mutex_trylock,408,9232,131342,131546,130084,129880
+ci,b,utf8,adjusted,b30-t30,0,<other labels>,357,9232,5982365605,5982352606,850003847,849990491
+ci,c,b0-t0,delta,,1,???,14725,25150,8512213,8526938,,
+ci,c,b0-t0,delta,,2,ecache_evict,9006,25150,3483,12489,,
+ci,c,b0-t0,delta,,3,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4980,25150,81939,76959,,
+ci,c,b0-t0,delta,,4,eset_remove,3709,25150,1391,5100,,
+ci,c,b0-t0,delta,,5,tcache_bin_flush_small,2512,25150,568260,570772,,
+ci,c,b0-t0,delta,,6,base_alloc_impl.llvm.17013734004371502907,2160,25150,0,2160,,
+ci,c,b0-t0,delta,,7,base_alloc_impl.llvm.7513691603385461400,-2160,25150,2160,0,,
+ci,c,b0-t0,delta,,8,extent_try_coalesce_impl.llvm.10325725814692454031,997,25150,0,997,,
+ci,c,b0-t0,delta,,9,extent_try_coalesce_impl.llvm.6015509192438903312,-997,25150,997,0,,
+ci,c,b0-t0,delta,,10,pa_dalloc,869,25150,202292,203161,,
+ci,c,b0-t0,delta,,0,<other labels>,-691,25150,12942839,12942148,,
+ci,c,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,22315574,22340724,22315574,22340724
+ci,c,b30-t0,delta,,1,???,13922,7365,14043787,14057709,,
+ci,c,b30-t0,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4980,7365,81939,76959,,
+ci,c,b30-t0,delta,,3,base_alloc_impl.llvm.17013734004371502907,2385,7365,0,2385,,
+ci,c,b30-t0,delta,,4,base_alloc_impl.llvm.7513691603385461400,-2385,7365,2385,0,,
+ci,c,b30-t0,delta,,5,extent_try_coalesce_impl.llvm.10325725814692454031,2179,7365,0,2179,,
+ci,c,b30-t0,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-2179,7365,2179,0,,
+ci,c,b30-t0,delta,,7,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,7365,852,0,,
+ci,c,b30-t0,delta,,8,tcache_destroy.llvm.5218345995011300895,-578,7365,578,0,,
+ci,c,b30-t0,delta,,9,tcache_destroy.llvm.622666768247708672,578,7365,0,578,,
+ci,c,b30-t0,delta,,10,<rustc_passes::dead::MarkSymbolVisitor>::mark_live_symbols,-496,7365,1543,1047,,
+ci,c,b30-t0,delta,,0,<other labels>,-229,7365,33402958,33402729,,
+ci,c,b30-t0,adjusted,b0-t0,1,ecache_evict,-9006,-17785,10508,10508,3483,12489
+ci,c,b30-t0,adjusted,b0-t0,2,eset_remove,-3709,-17785,4494,4494,1391,5100
+ci,c,b30-t0,adjusted,b0-t0,3,tcache_bin_flush_small,-2684,-17785,561661,561489,568260,570772
+ci,c,b30-t0,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.10325725814692454031,1182,-17785,0,2179,0,997
+ci,c,b30-t0,adjusted,b0-t0,5,extent_try_coalesce_impl.llvm.6015509192438903312,-1182,-17785,2179,0,997,0
+ci,c,b30-t0,adjusted,b0-t0,6,pa_dalloc,-865,-17785,210655,210659,202292,203161
+ci,c,b30-t0,adjusted,b0-t0,7,???,-803,-17785,14043787,14057709,8512213,8526938
+ci,c,b30-t0,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17785,128350,128350,126616,127296
+ci,c,b30-t0,adjusted,b0-t0,9,base_alloc_impl.llvm.17013734004371502907,225,-17785,0,2385,0,2160
+ci,c,b30-t0,adjusted,b0-t0,10,base_alloc_impl.llvm.7513691603385461400,-225,-17785,2385,0,2160,0
+ci,c,b30-t0,adjusted,b0-t0,0,<other labels>,-38,-17785,32572202,32565813,12898162,12891811
+ci,c,b0-t30,delta,,1,???,13939,7314,16708462,16722401,,
+ci,c,b0-t30,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4980,7314,81939,76959,,
+ci,c,b0-t30,delta,,3,extent_try_coalesce_impl.llvm.10325725814692454031,2538,7314,0,2538,,
+ci,c,b0-t30,delta,,4,extent_try_coalesce_impl.llvm.6015509192438903312,-2538,7314,2538,0,,
+ci,c,b0-t30,delta,,5,base_alloc_impl.llvm.17013734004371502907,2385,7314,0,2385,,
+ci,c,b0-t30,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2385,7314,2385,0,,
+ci,c,b0-t30,delta,,7,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,7314,852,0,,
+ci,c,b0-t30,delta,,8,tcache_destroy.llvm.5218345995011300895,-578,7314,578,0,,
+ci,c,b0-t30,delta,,9,tcache_destroy.llvm.622666768247708672,578,7314,0,578,,
+ci,c,b0-t30,delta,,10,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-535,7314,535,0,,
+ci,c,b0-t30,delta,,0,<other labels>,-258,7314,809023049,809022791,,
+ci,c,b0-t30,adjusted,b0-t0,1,ecache_evict,-9017,-17836,1672,1661,3483,12489
+ci,c,b0-t30,adjusted,b0-t0,2,eset_remove,-3723,-17836,1108,1094,1391,5100
+ci,c,b0-t30,adjusted,b0-t0,3,tcache_bin_flush_small,-2663,-17836,567067,566916,568260,570772
+ci,c,b0-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.10325725814692454031,1541,-17836,0,2538,0,997
+ci,c,b0-t30,adjusted,b0-t0,5,extent_try_coalesce_impl.llvm.6015509192438903312,-1541,-17836,2538,0,997,0
+ci,c,b0-t30,adjusted,b0-t0,6,pa_dalloc,-842,-17836,212897,212924,202292,203161
+ci,c,b0-t30,adjusted,b0-t0,7,???,-786,-17836,16708462,16722401,8512213,8526938
+ci,c,b0-t30,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17836,128690,128690,126616,127296
+ci,c,b0-t30,adjusted,b0-t0,9,base_alloc_impl.llvm.17013734004371502907,225,-17836,0,2385,0,2160
+ci,c,b0-t30,adjusted,b0-t0,10,base_alloc_impl.llvm.7513691603385461400,-225,-17836,2385,0,2160,0
+ci,c,b0-t30,adjusted,b0-t0,0,<other labels>,-125,-17836,808195519,808189043,12898162,12891811
+ci,c,b30-t30,delta,,1,???,13824,7151,22137320,22151144,,
+ci,c,b30-t30,delta,,2,pa_dalloc,-6558,7151,204300,197742,,
+ci,c,b30-t30,delta,,3,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4980,7151,81939,76959,,
+ci,c,b30-t30,delta,,4,ecache_evict,4269,7151,12891,17160,,
+ci,c,b30-t30,delta,,5,extent_try_coalesce_impl.llvm.10325725814692454031,4178,7151,0,4178,,
+ci,c,b30-t30,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-4065,7151,4065,0,,
+ci,c,b30-t30,delta,,7,base_alloc_impl.llvm.17013734004371502907,2385,7151,0,2385,,
+ci,c,b30-t30,delta,,8,base_alloc_impl.llvm.7513691603385461400,-2385,7151,2385,0,,
+ci,c,b30-t30,delta,,9,eset_remove,1855,7151,6318,8173,,
+ci,c,b30-t30,delta,,10,"<hashbrown::raw::RawTable<(rustc_passes::dead::ScannedItem, ())>>::reserve_rehash::<hashbrown::map::make_hasher<rustc_passes::dead::ScannedItem, (), rustc_hash::FxBuildHasher>::{closure#0}>",-852,7151,852,0,,
+ci,c,b30-t30,delta,,0,<other labels>,-520,7151,828483487,828482967,,
+ci,c,b30-t30,adjusted,b0-t0,1,pa_dalloc,-7427,-17999,204300,197742,202292,203161
+ci,c,b30-t30,adjusted,b0-t0,2,ecache_evict,-4737,-17999,12891,17160,3483,12489
+ci,c,b30-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.10325725814692454031,3181,-17999,0,4178,0,997
+ci,c,b30-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-3068,-17999,4065,0,997,0
+ci,c,b30-t30,adjusted,b0-t0,5,tcache_bin_flush_small,-2571,-17999,569184,569125,568260,570772
+ci,c,b30-t30,adjusted,b0-t0,6,eset_remove,-1854,-17999,6318,8173,1391,5100
+ci,c,b30-t30,adjusted,b0-t0,7,???,-901,-17999,22137320,22151144,8512213,8526938
+ci,c,b30-t30,adjusted,b0-t0,8,pthread_mutex_trylock,-850,-17999,130084,129914,126616,127296
+ci,c,b30-t30,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-315,-17999,661,0,346,0
+ci,c,b30-t30,adjusted,b0-t0,10,emap_rtree_leaf_elms_lookup.llvm.9465442235917592520,315,-17999,0,661,0,346
+ci,c,b30-t30,adjusted,b0-t0,0,<other labels>,228,-17999,827868734,827862611,12899976,12893625
+ci,c,utf8,delta,,1,???,14097,12951,52456924,52471021,,
+ci,c,utf8,delta,,2,extent_try_coalesce_impl.llvm.6015509192438903312,-8525,12951,8525,0,,
+ci,c,utf8,delta,,3,extent_try_coalesce_impl.llvm.10325725814692454031,8056,12951,0,8056,,
+ci,c,utf8,delta,,4,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4980,12951,81939,76959,,
+ci,c,utf8,delta,,5,base_alloc_impl.llvm.17013734004371502907,3521,12951,0,3521,,
+ci,c,utf8,delta,,6,base_alloc_impl.llvm.7513691603385461400,-3521,12951,3521,0,,
+ci,c,utf8,delta,,7,ecache_evict,2972,12951,22922,25894,,
+ci,c,utf8,delta,,8,pa_dalloc,2201,12951,195665,197866,,
+ci,c,utf8,delta,,9,pac_decay_to_limit.llvm.11050315156897168795,-927,12951,927,0,,
+ci,c,utf8,delta,,10,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-873,12951,873,0,,
+ci,c,utf8,delta,,0,<other labels>,930,12951,5930548190,5930549120,,
+ci,c,utf8,adjusted,b30-t30,1,pa_dalloc,8759,5800,195665,197866,204300,197742
+ci,c,utf8,adjusted,b30-t30,2,extent_try_coalesce_impl.llvm.6015509192438903312,-4460,5800,8525,0,4065,0
+ci,c,utf8,adjusted,b30-t30,3,extent_try_coalesce_impl.llvm.10325725814692454031,3878,5800,0,8056,0,4178
+ci,c,utf8,adjusted,b30-t30,4,ecache_evict,-1297,5800,22922,25894,12891,17160
+ci,c,utf8,adjusted,b30-t30,5,base_alloc_impl.llvm.17013734004371502907,1136,5800,0,3521,0,2385
+ci,c,utf8,adjusted,b30-t30,6,base_alloc_impl.llvm.7513691603385461400,-1136,5800,3521,0,2385,0
+ci,c,utf8,adjusted,b30-t30,7,eset_remove,-1075,5800,11715,12495,6318,8173
+ci,c,utf8,adjusted,b30-t30,8,pac_decay_to_limit.llvm.11050315156897168795,-444,5800,927,0,483,0
+ci,c,utf8,adjusted,b30-t30,9,tcache_bin_flush_small,393,5800,579264,579598,569184,569125
+ci,c,utf8,adjusted,b30-t30,10,pthread_mutex_trylock,374,5800,131342,131546,130084,129914
+ci,c,utf8,adjusted,b30-t30,0,<other labels>,-328,5800,5982365605,5982373461,850003847,850012031
+ci,d,b0-t0,delta,,1,???,28341,41374,8512213,8540554,,
+ci,d,b0-t0,delta,,2,ecache_evict,8934,41374,3483,12417,,
+ci,d,b0-t0,delta,,3,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4224,41374,81939,77715,,
+ci,d,b0-t0,delta,,4,eset_remove,3720,41374,1391,5111,,
+ci,d,b0-t0,delta,,5,tcache_bin_flush_small,2602,41374,568260,570862,,
+ci,d,b0-t0,delta,,6,base_alloc_impl.llvm.7513691603385461400,-2160,41374,2160,0,,
+ci,d,b0-t0,delta,,7,base_alloc_impl.llvm.9554713611373439159,2160,41374,0,2160,,
+ci,d,b0-t0,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,41374,1782,0,,
+ci,d,b0-t0,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,41374,0,1782,,
+ci,d,b0-t0,delta,,10,extent_try_coalesce_impl.llvm.2933034325543883902,997,41374,0,997,,
+ci,d,b0-t0,delta,,0,<other labels>,1004,41374,13144346,13145350,,
+ci,d,b0-t0,adjusted,b0-t0,0,<other labels>,0,0,22315574,22356948,22315574,22356948
+ci,d,b30-t0,delta,,1,???,27552,23547,14043787,14071339,,
+ci,d,b30-t0,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4224,23547,81939,77715,,
+ci,d,b30-t0,delta,,3,base_alloc_impl.llvm.7513691603385461400,-2385,23547,2385,0,,
+ci,d,b30-t0,delta,,4,base_alloc_impl.llvm.9554713611373439159,2385,23547,0,2385,,
+ci,d,b30-t0,delta,,5,extent_try_coalesce_impl.llvm.2933034325543883902,2179,23547,0,2179,,
+ci,d,b30-t0,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-2179,23547,2179,0,,
+ci,d,b30-t0,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,23547,1782,0,,
+ci,d,b30-t0,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,23547,0,1782,,
+ci,d,b30-t0,delta,,9,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_middle::ty::Ty, (rustc_middle::query::erase::ErasedData<[u8; 0]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::new::<<hashbrown::table::HashTable<(rustc_middle::ty::Ty, (rustc_middle::query::erase::ErasedData<[u8; 0]>, rustc_middle::dep_graph::graph::DepNodeIndex))> as core::default::Default>::default>",696,23547,0,696,,
+ci,d,b30-t0,delta,,10,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_span::def_id::LocalModId, (rustc_middle::query::erase::ErasedData<[u8; 8]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::new::<<hashbrown::table::HashTable<(r...#6bda8bcb2de8436cfe53a97d313f51236f018149ba384b84fd94b739648c6add",-696,23547,696,0,,
+ci,d,b30-t0,delta,,0,<other labels>,219,23547,33403453,33403672,,
+ci,d,b30-t0,adjusted,b0-t0,1,ecache_evict,-8934,-17827,10508,10508,3483,12417
+ci,d,b30-t0,adjusted,b0-t0,2,eset_remove,-3720,-17827,4494,4494,1391,5111
+ci,d,b30-t0,adjusted,b0-t0,3,tcache_bin_flush_small,-2719,-17827,561661,561544,568260,570862
+ci,d,b30-t0,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.2933034325543883902,1182,-17827,0,2179,0,997
+ci,d,b30-t0,adjusted,b0-t0,5,extent_try_coalesce_impl.llvm.6015509192438903312,-1182,-17827,2179,0,997,0
+ci,d,b30-t0,adjusted,b0-t0,6,pa_dalloc,-827,-17827,210655,210655,202292,203119
+ci,d,b30-t0,adjusted,b0-t0,7,???,-789,-17827,14043787,14071339,8512213,8540554
+ci,d,b30-t0,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17827,128350,128350,126616,127296
+ci,d,b30-t0,adjusted,b0-t0,9,base_alloc_impl.llvm.7513691603385461400,-225,-17827,2385,0,2160,0
+ci,d,b30-t0,adjusted,b0-t0,10,base_alloc_impl.llvm.9554713611373439159,225,-17827,0,2385,0,2160
+ci,d,b30-t0,adjusted,b0-t0,0,<other labels>,-158,-17827,32572202,32568314,12898162,12894432
+ci,d,b0-t30,delta,,1,???,28101,35189,16708462,16736563,,
+ci,d,b0-t30,delta,,2,ecache_evict,6180,35189,1672,7852,,
+ci,d,b0-t30,delta,,3,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4224,35189,81939,77715,,
+ci,d,b0-t30,delta,,4,extent_try_coalesce_impl.llvm.2933034325543883902,2651,35189,0,2651,,
+ci,d,b0-t30,delta,,5,eset_remove,2563,35189,1108,3671,,
+ci,d,b0-t30,delta,,6,extent_try_coalesce_impl.llvm.6015509192438903312,-2538,35189,2538,0,,
+ci,d,b0-t30,delta,,7,base_alloc_impl.llvm.7513691603385461400,-2385,35189,2385,0,,
+ci,d,b0-t30,delta,,8,base_alloc_impl.llvm.9554713611373439159,2385,35189,0,2385,,
+ci,d,b0-t30,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,35189,1782,0,,
+ci,d,b0-t30,delta,,10,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,35189,0,1782,,
+ci,d,b0-t30,delta,,0,<other labels>,2456,35189,809020452,809022908,,
+ci,d,b0-t30,adjusted,b0-t0,1,tcache_bin_flush_small,-2756,-6185,567067,566913,568260,570862
+ci,d,b0-t30,adjusted,b0-t0,2,ecache_evict,-2754,-6185,1672,7852,3483,12417
+ci,d,b0-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.2933034325543883902,1654,-6185,0,2651,0,997
+ci,d,b0-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-1541,-6185,2538,0,997,0
+ci,d,b0-t30,adjusted,b0-t0,5,arena_decay,1529,-6185,298,1842,1758,1773
+ci,d,b0-t30,adjusted,b0-t0,6,eset_remove,-1157,-6185,1108,3671,1391,5111
+ci,d,b0-t30,adjusted,b0-t0,7,pa_dalloc,-838,-6185,212897,212886,202292,203119
+ci,d,b0-t30,adjusted,b0-t0,8,???,-240,-6185,16708462,16736563,8512213,8540554
+ci,d,b0-t30,adjusted,b0-t0,9,pthread_mutex_trylock,-238,-6185,128690,129132,126616,127296
+ci,d,b0-t30,adjusted,b0-t0,10,base_alloc_impl.llvm.7513691603385461400,-225,-6185,2385,0,2160,0
+ci,d,b0-t30,adjusted,b0-t0,0,<other labels>,381,-6185,808195221,808194017,12896404,12894819
+ci,d,b30-t30,delta,,1,???,27560,23670,22137320,22164880,,
+ci,d,b30-t30,delta,,2,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4224,23670,81939,77715,,
+ci,d,b30-t30,delta,,3,extent_try_coalesce_impl.llvm.2933034325543883902,4065,23670,0,4065,,
+ci,d,b30-t30,delta,,4,extent_try_coalesce_impl.llvm.6015509192438903312,-4065,23670,4065,0,,
+ci,d,b30-t30,delta,,5,base_alloc_impl.llvm.7513691603385461400,-2385,23670,2385,0,,
+ci,d,b30-t30,delta,,6,base_alloc_impl.llvm.9554713611373439159,2385,23670,0,2385,,
+ci,d,b30-t30,delta,,7,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,23670,1782,0,,
+ci,d,b30-t30,delta,,8,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,23670,0,1782,,
+ci,d,b30-t30,delta,,9,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_middle::ty::Ty, (rustc_middle::query::erase::ErasedData<[u8; 0]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::new::<<hashbrown::table::HashTable<(rustc_middle::ty::Ty, (rustc_middle::query::erase::ErasedData<[u8; 0]>, rustc_middle::dep_graph::graph::DepNodeIndex))> as core::default::Default>::default>",696,23670,0,696,,
+ci,d,b30-t30,delta,,10,"<rustc_data_structures::sharded::Sharded<hashbrown::table::HashTable<(rustc_span::def_id::LocalModId, (rustc_middle::query::erase::ErasedData<[u8; 8]>, rustc_middle::dep_graph::graph::DepNodeIndex))>>>::new::<<hashbrown::table::HashTable<(r...#6bda8bcb2de8436cfe53a97d313f51236f018149ba384b84fd94b739648c6add",-696,23670,696,0,,
+ci,d,b30-t30,delta,,0,<other labels>,334,23670,828705370,828705704,,
+ci,d,b30-t30,adjusted,b0-t0,1,ecache_evict,-8934,-17704,12891,12891,3483,12417
+ci,d,b30-t30,adjusted,b0-t0,2,eset_remove,-3723,-17704,6318,6315,1391,5111
+ci,d,b30-t30,adjusted,b0-t0,3,extent_try_coalesce_impl.llvm.2933034325543883902,3068,-17704,0,4065,0,997
+ci,d,b30-t30,adjusted,b0-t0,4,extent_try_coalesce_impl.llvm.6015509192438903312,-3068,-17704,4065,0,997,0
+ci,d,b30-t30,adjusted,b0-t0,5,tcache_bin_flush_small,-2719,-17704,569184,569067,568260,570862
+ci,d,b30-t30,adjusted,b0-t0,6,pa_dalloc,-827,-17704,204300,204300,202292,203119
+ci,d,b30-t30,adjusted,b0-t0,7,???,-781,-17704,22137320,22164880,8512213,8540554
+ci,d,b30-t30,adjusted,b0-t0,8,pthread_mutex_trylock,-680,-17704,130084,130084,126616,127296
+ci,d,b30-t30,adjusted,b0-t0,9,emap_rtree_leaf_elms_lookup.llvm.3244432729299833046,-315,-17704,661,0,346,0
+ci,d,b30-t30,adjusted,b0-t0,10,emap_rtree_leaf_elms_lookup.llvm.6562637758030352104,315,-17704,0,661,0,346
+ci,d,b30-t30,adjusted,b0-t0,0,<other labels>,-40,-17704,827868734,827864964,12899976,12896246
+ci,d,utf8,delta,,1,???,27712,29259,52456924,52484636,,
+ci,d,utf8,delta,,2,extent_try_coalesce_impl.llvm.6015509192438903312,-8525,29259,8525,0,,
+ci,d,utf8,delta,,3,extent_try_coalesce_impl.llvm.2933034325543883902,8056,29259,0,8056,,
+ci,d,utf8,delta,,4,"llvm::PassRegistry::registerPass(llvm::PassInfo const&, bool)",-4224,29259,81939,77715,,
+ci,d,utf8,delta,,5,base_alloc_impl.llvm.7513691603385461400,-3521,29259,3521,0,,
+ci,d,utf8,delta,,6,base_alloc_impl.llvm.9554713611373439159,3521,29259,0,3521,,
+ci,d,utf8,delta,,7,ecache_evict,2972,29259,22922,25894,,
+ci,d,utf8,delta,,8,pa_dalloc,2198,29259,195665,197863,,
+ci,d,utf8,delta,,9,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSend + rustc_data_structures::marker::DynSync>>::drop_slow,-1782,29259,1782,0,,
+ci,d,utf8,delta,,10,<alloc::rcs::arc::Arc<dyn rustc_expand::base::AttrProcMacro + rustc_data_structures::marker::DynSync + rustc_data_structures::marker::DynSend>>::drop_slow,1782,29259,0,1782,,
+ci,d,utf8,delta,,0,<other labels>,1070,29259,5930548208,5930549278,,
+ci,d,utf8,adjusted,b30-t30,1,extent_try_coalesce_impl.llvm.6015509192438903312,-4460,5589,8525,0,4065,0
+ci,d,utf8,adjusted,b30-t30,2,extent_try_coalesce_impl.llvm.2933034325543883902,3991,5589,0,8056,0,4065
+ci,d,utf8,adjusted,b30-t30,3,ecache_evict,2972,5589,22922,25894,12891,12891
+ci,d,utf8,adjusted,b30-t30,4,pa_dalloc,2198,5589,195665,197863,204300,204300
+ci,d,utf8,adjusted,b30-t30,5,base_alloc_impl.llvm.7513691603385461400,-1136,5589,3521,0,2385,0
+ci,d,utf8,adjusted,b30-t30,6,base_alloc_impl.llvm.9554713611373439159,1136,5589,0,3521,0,2385
+ci,d,utf8,adjusted,b30-t30,7,eset_remove,783,5589,11715,12495,6318,6315
+ci,d,utf8,adjusted,b30-t30,8,tcache_bin_flush_small,511,5589,579264,579658,569184,569067
+ci,d,utf8,adjusted,b30-t30,9,pac_decay_to_limit.llvm.11050315156897168795,-444,5589,927,0,483,0
+ci,d,utf8,adjusted,b30-t30,10,pac_decay_to_limit.llvm.9400787351278471714,279,5589,0,763,0,484
+ci,d,utf8,adjusted,b30-t30,0,<other labels>,-241,5589,5982496947,5982520495,850133931,850157720

@@ -104,6 +104,7 @@ def offsets(row, spec, before, after, expected):
     deltas = [y - x for x, y in zip(left, right, strict=True)]
     return dict(
         candidate=row,
+        body=spec["body"],
         length=len(spec["offsets"]),
         minimum=min(deltas),
         maximum=max(deltas),

@@ -48,7 +48,10 @@ totals: 12
         self.assertEqual(select([main, cold | dict(code=[inst(0, "ret")])], "label")[1]["static"], 2)
 
     def test_every_instruction_needs_to_change_by_one_per_block(self):
-        catalog = {"x": dict(offsets=[0, 1], label="text"), "y": dict(offsets=[2, 5], label="text")}
+        catalog = {
+            "x": dict(offsets=[0, 1], label="text", body="add jmp"),
+            "y": dict(offsets=[2, 5], label="text", body="add jne"),
+        }
         base = dict(setting="b0-t0", counts={"x": [5, 4], "y": [0, 0]})
         blocks = 30 * (1 << 20) // 16
         result = dict(
