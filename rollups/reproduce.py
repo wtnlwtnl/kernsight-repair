@@ -152,6 +152,8 @@ def prepare(root):
     for filename in ("menu.csv", "legacy.csv"):
         (root / "confirmation" / filename).unlink()
     (root / "repair/transfer/menu.csv").unlink()
+    for filename in ("inventory", "keys", "versions"):
+        (root / f"replication/small/{filename}.csv").unlink()
     (root / "manuscript").mkdir()
 
 
@@ -204,7 +206,13 @@ def regenerate(root, full, archive_only, figures):
         verify_csv(BASE / path, root / path)
     call("src/transfer_inputs.py")
     verify_csv(BASE / "repair/transfer/menu.csv", root / "repair/transfer/menu.csv")
-    count = 3 + compare(root, "later/results") + compare(root, "confirmation")
+    call("src/small_inputs.py")
+    count = (
+        3
+        + compare(root, "later/results")
+        + compare(root, "confirmation")
+        + compare(root, "replication/small")
+    )
     if full:
         call("src/continuation.py")
         call("src/summarize.py")
@@ -223,6 +231,8 @@ def regenerate(root, full, archive_only, figures):
         call("src/placebo.py")
         call("src/alignment.py")
         call("src/control_repeats.py")
+        call("src/exchange_results.py")
+        call("src/small_panels.py")
         call("src/factorial_results.py")
         call("src/repair_results.py")
         call("src/peek_results.py")
