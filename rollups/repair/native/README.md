@@ -147,3 +147,46 @@ python -S src/install_results.py --observed "$out/installs/observations.json.gz"
 
 Keep the workspace free of other study workloads while timing. The
 offline command on the released data is `python -S src/install_results.py`.
+
+## Outcomes and limitations
+
+All three series completed on CPU 1 without restarts or failed commands.
+The count of **8,064 measured invocations** excludes 56, 56 and 1,344
+warm-ups respectively. These are repeats of seven commands on the same
+guest. There was no concurrent compiler experiment. Other activity in
+the guest, host scheduling, virtualization and file placement were not
+under experimental control.
+
+* [First paired results](results/paired.csv). Joint had a lower median
+  elapsed time than W on all seven tasks. Only Docs and Path 1 had
+  that sign in all four groups of 24. But X, a copy with identical
+  files to W, had a lower median elapsed time than W on all seven as
+  well and on four in all groups. For Path 1 its paired median change
+  was −8.45% in elapsed and −10.32% in child CPU time.
+* [Second paired results](followup/results/paired.csv). For Fuse against
+  Joint the group medians of elapsed changes spanned zero on every input.
+  The medians over all 96 blocks were +1.70% and +0.63% for Debug and
+  Optimized. The anticipated direction for these two link commands did
+  not hold. X again had lower median elapsed times than W on all tasks.
+  X and W were unpacked fourth and second, respectively, in both series.
+* We fixed two warm-ups in advance.
+  In the [first](results/roles.csv) and [second](followup/results/roles.csv)
+  sets of 28 task–role pairs, 11 first warm-up durations exceeded the
+  corresponding median elapsed time in each set. On the second warm-up
+  this was true of 13 and 7 durations respectively. Neither warm-up
+  was used in the paired estimates.
+* [Repeated installation](installs/results/summary.csv). For Debug
+  the median change of X relative to W was +9.17% in the twelve
+  installations that unpacked X before W and −5.27% in the other twelve.
+  Six of the seven median contrasts changed sign between these groups.
+  On Docs, both favored W. Installation order is associated with the
+  observed changes. We have no evidence identifying which underlying
+  process is responsible. Results for the two identical copies show why
+  merely randomizing command order can leave important sources of bias.
+* Fuse beat Joint on elapsed time in 10 of the 24 installations on Debug
+  and 11 of 24 on Optimized. Across installations the paired medians
+  changed by +0.75% and +0.95%, respectively, with each interquartile
+  range spanning zero. We cannot establish a timing benefit or
+  equivalence. Inspect [every installation](installs/results/installs.csv)
+  before interpreting even a direction. An instruction saving in a
+  particular compiler process remains a different outcome.
