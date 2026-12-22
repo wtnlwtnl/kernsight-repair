@@ -62,3 +62,11 @@ in the four-corner test. Report errors even close to zero. The loop
 counts concern the measured binaries. We have no prediction here for
 which source edit affected register allocation, the effect of repeated
 non-ASCII characters, or transfer to other compiler builds.
+The first name lookup, before inspecting instructions, shows that
+demangling hides a `.cold` suffix for both names on the earlier parent.
+In the complete static symbol table keep both the original routine
+and any such compiler-split fragments. Group by exact mangled name
+after removing only a terminal `.cold`. Retain the flags and body
+inventory by fragment. Require one routine, one unsuffixed entry
+and one qualifying loop across **all** these fragments combined.
+If the test fails, report the counts with no unique prediction.
