@@ -521,6 +521,72 @@ def histories():
     save(fig, 6)
 
 
+def paired_strip(bg):
+    data = read("aligned", "replication/results")
+    x = data.query("margin_bp == 20 and statistic == 'median'").set_index(
+        "event", verify_integrity=True
+    )
+    y = data.query("margin_bp == 20 and statistic == 'range'").set_index(
+        "event", verify_integrity=True
+    )
+    z = x[["archive", "controlled", "arm", "cycles"]].copy()
+    z["ranges"] = y.controlled
+    z["member"] = y.bc
+    check(
+        x.index.equals(y.index) and z.ranges.le(z.controlled).all() and len(z) == 31,
+        "range or pairing changed",
+    )
+    z = z.sort_values(
+        ["archive", "controlled", "ranges", "arm", "cycles", "event"], ascending=[False] * 5 + [True]
+    )
+    fields = (
+        ("archive", "Archive", BLUE),
+        ("controlled", "Local median", TEAL),
+        ("ranges", "Local range", TEAL),
+        ("member", "B over C", PURPLE),
+        ("arm", "Arm", GOLD),
+        ("cycles", "Cycles", RUST),
+    )
+    label(bg, 0.8, -3.0, "c", "Same task and PRs at 0.2%")
+    for xx, lab, fill in ((71, "Pass", TEAL), (85, "Fail", GRID), (97, "Missing", None)):
+        if fill:
+            box(bg, xx, -4, 2.1, 2.1, fill)
+        else:
+            line(bg, xx, -2, xx + 2, -4, FADE, 0.9)
+            line(bg, xx, -4, xx + 2, -2, FADE, 0.9)
+        text(bg, xx + 3.1, -3, lab, FADE, sz=8)
+    groups = list(z.groupby(["archive", "controlled"], sort=False))
+    titles = {(1, 1): "Both", (1, 0): "Archive", (0, 1): "Local", (0, 0): "Neither"}
+    x0, dx = 22.1, 2.52
+    for i, (key, block) in enumerate(groups):
+        end = x0 + len(block) * dx
+        col = TEAL if key == (1, 1) else FADE
+        text(bg, (x0 + end) / 2, -9.9, titles[key], col, b=not i, align="center", sz=8)
+        line(bg, x0, -12.2, end - 0.3, -12.2, col, 0.85 if not i else 0.45)
+        for j, (name, word, color) in enumerate(fields):
+            yy = -15.7 - j * 4.55
+            if not i:
+                text(bg, 0.9, yy, word, INK, sz=8)
+                text(
+                    bg,
+                    118.0,
+                    yy,
+                    f"{int(z[name].sum())}/{z[name].count()}",
+                    color if name != "arm" else FADE,
+                    align="right",
+                    b=True,
+                    sz=8.1,
+                )
+            for k, v in enumerate(block[name]):
+                xx = x0 + dx * k
+                if pd.isna(v):
+                    line(bg, xx + 0.1, yy - 1, xx + 2.1, yy + 1, FADE, 0.8)
+                    line(bg, xx + 0.1, yy + 1, xx + 2.1, yy - 1, FADE, 0.8)
+                else:
+                    box(bg, xx, yy - 1.26, dx - 0.32, 2.52, color if v else GRID)
+        x0 = end + 1.9
+
+
 def replication():
     """Compare the minimum of three prespecified contrasts across measurement settings."""
     table = read("comparisons", "replication/results")
@@ -542,7 +608,8 @@ def replication():
         )
     ]
     check(archive.between(0, 1.5).all() and fixed.between(-1.30, 1.07).all(), "adjust axes")
-    fig, bg = canvas(79)
+    fig, bg = canvas(121)
+    bg.set_ylim(-42, 79)
     label(bg, 0.8, 75.6, "a", "Does the increase recur?")
     label(bg, 62.2, 75.6, "b", "How many clear a margin?")
     text(bg, 0.9, 69.3, "Local minimum contrast (%)", FADE)
@@ -550,7 +617,7 @@ def replication():
     line(bg, 60.2, 11.4, 60.2, 77)
 
     def panel(x, w):
-        return fig.add_axes((x / WIDTH, 21.3 / 79, w / WIDTH, 42.5 / 79))
+        return fig.add_axes((x / WIDTH, 63.3 / 121, w / WIDTH, 42.5 / 121))
 
     a = panel(10.0, 46.8)
     b = panel(69.2, 47.8)
@@ -601,6 +668,7 @@ def replication():
     ]:
         line(bg, x, y, x + 5, y, c, 1.4, linestyle=ls)
         text(bg, x + 6.6, y, s, FADE, sz=7.9)
+    paired_strip(bg)
     save(fig, 7)
 
 

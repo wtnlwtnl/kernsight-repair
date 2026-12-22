@@ -215,6 +215,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/transport.py")
         call("src/comparator.py")
         call("src/placebo.py")
+        call("src/alignment.py")
         call("src/control_repeats.py")
         call("src/factorial_results.py")
         call("src/repair_results.py")

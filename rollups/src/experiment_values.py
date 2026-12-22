@@ -317,6 +317,24 @@ def matched_checks(m):
         )
 
 
+def paired_repeats(m):
+    def add(statistic, first, second, fields):
+        m.group(
+            "replication/results/intersections",
+            "same." + statistic + "." + second.replace("_", "-") + ".",
+            fields,
+            statistic=statistic,
+            margin_bp=20,
+            first=first,
+            second=second,
+        )
+
+    add("median", "archive", "controlled", {"both": "p11", "archive": "p10", "local": "p01"})
+    add("range", "archive", "controlled", {"both": "p11", "names": "names_both"})
+    for test in ("arm", "cycles", "cycles_flag"):
+        add("range", "repeat", test, {"both": "p11"})
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -338,6 +356,7 @@ def report():
     repeat_checks(m)
     transfer(m)
     matched_checks(m)
+    paired_repeats(m)
     return m
 
 

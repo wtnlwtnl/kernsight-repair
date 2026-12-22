@@ -1,7 +1,7 @@
 # Does one additional comparison per positive rollup survive remeasurement?
 
 [Task selection](PLAN.md) · [Unflagged comparator](COMPARATOR.md) · [Two version controls](DETERMINISM.md) ·
-[Same-binary check](PLACEBO.md) · [Selected keys and revisions](cases.csv) · [Benchmark digests](inputs.json)
+[Same-binary check](PLACEBO.md) · [Same member across counters](ALIGNMENT.md) · [Selected keys and revisions](cases.csv) · [Benchmark digests](inputs.json)
 
 These are four official compiler binaries per event. P is the parent,
 W is the whole merge, A is a best member, and B is the first member
@@ -86,6 +86,7 @@ cmp "$temp/comparators.csv" replication/comparators.csv
 python src/transport.py
 python src/comparator.py
 python src/placebo.py
+python src/alignment.py
 ```
 
 The scorer checks the revisions, archive and input hashes, option lists,
