@@ -57,3 +57,36 @@ in that analysis. The 158-row coverage table uses blank fields for unavailable
 local outcomes, including cases outside the one-billion-instruction service
 budget. A repeated workload or configuration is not independent evidence of a
 different bug.
+## Rebuild and installation check
+
+The [new control](builds/fuse.json) and [original Fuse](../../fusion/builds/fuse.json)
+have different compressed archive digests. All 56 installed paths and their
+file digests agree. We used the original observations for Fuse. The checker
+still stops if the installed control differs, even in the documentation tool.
+
+The first analysis reused the driver-only check from Fuse on both builds.
+It passed for the control. On the [edited build](builds/inline.json) it
+failed at the front-end tools. The edit in `rustc_middle` changes a
+representation shared with the documentation code. We extracted both
+installations, hashed all files, and found exactly two differences, the
+compiler driver and `bin/rustdoc`. The size of the latter's `.text` section
+changed from 6,610,742 to 6,614,790 bytes. The `rustc` launcher and 53
+target-library files were identical.
+
+The updated [check](../../../src/early_sites.py) reconstructs the complete
+installation digest from the [56-file inventory](../../fusion/whole-files.json)
+and just those two hashes. It still verifies the entire control against
+the archived version. We added separate compiler and documentation rows
+after observing this difference, while workload measurement was in
+progress. Tasks 300, 301 and 414 invoke `rustdoc`. A cost change there
+applies to the pair of changed files. We did not combine a tool with
+a driver built against a different representation.
+
+## Tests
+
+The two versions agreed on all [2,148 compile test revisions](ui/).
+Each passed 2,115, failed 22 and skipped 11. The output digests of the
+22 failing tests also agreed. These failures remain failures. The
+two versions passed all 205 positive execution checks, 21 panic revisions
+and four edition controls from the [earlier comparison](../../fusion/UI.md).
+The test sets overlap. This is evidence about these particular behaviors.

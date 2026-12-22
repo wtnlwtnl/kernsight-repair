@@ -2,7 +2,18 @@ import unittest
 from collections import Counter
 
 from decisions import Cost
-from early_sites import archived, coverage, effects, lineage, workload_groups
+from early_sites import (
+    FUSION,
+    HERE,
+    archived,
+    builds,
+    coverage,
+    effects,
+    field_installation,
+    lineage,
+    read,
+    workload_groups,
+)
 from fusion_ui import pair
 from transfer_inputs import extension, schedule, selected
 
@@ -20,6 +31,23 @@ class Revisit(unittest.TestCase):
         order = schedule("inline", full)
         self.assertEqual(sorted(full), sorted(order))
         self.assertNotEqual(order, schedule("fuse", full))
+
+    def test_rebuild_still_requires_the_same_56_installed_files(self):
+        current = read(FUSION / "builds/fuse.json")["binaries"]
+        inventory = field_installation(current, current)
+        self.assertEqual(len(inventory), 56)
+        with self.assertRaisesRegex(ValueError, "rustc launcher"):
+            field_installation(current, current | {"rustc": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "unaccounted file"):
+            field_installation(current, current | {"rustdoc": "1" * 64})
+        with self.assertRaisesRegex(ValueError, "front-end tools"):
+            field_installation(current | {"rustdoc": "1" * 64}, current)
+        before, after = builds(HERE)
+        files = field_installation(before["binaries"], after["binaries"])
+        diff = {k for k, v in inventory.items() if files[k] != v}
+        self.assertEqual(len(diff), 2)
+        self.assertIn("bin/rustdoc", diff)
+        self.assertFalse(any(k.startswith("lib/rustlib/") for k in diff))
 
     def test_loss_and_equality(self):
         p, eq, over = point(10000), point(10020), point(10021)

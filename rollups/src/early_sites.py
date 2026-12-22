@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 
 from decisions import GRID
 from factorial_results import X, witnesses
+from fusion_cases import digest
 from fusion_results import HERE as FUSION
 from fusion_results import LOCK, fixed_library, shifts
 from fusion_transfer import collect, inclusive_rise, linking
@@ -73,6 +75,30 @@ def lineage():
     return record
 
 
+def field_installation(control, variant):
+    """Recreate all 56 file hashes, permitting only the driver and rustdoc to change.
+
+    Fuse changed driver code alone. The public type in rustc_middle also changes
+    code linked into rustdoc here. The Rust launcher and 53 library files must
+    retain their original hashes. A changed control still fails fixed_library.
+    """
+    fixed_library(control)
+    files = read(FUSION / "whole-files.json")
+    [driver] = [
+        key for key in files if key.startswith("lib/librustc_driver-") and key.endswith(".so")
+    ]
+    check(set(variant) == set(control) == {"rustc", "driver", "rustdoc", "sysroot"}, "inventory keys")
+    check(files["bin/rustc"] == variant["rustc"], "rustc launcher")
+    files[driver] = variant["driver"]
+    files["bin/rustdoc"] = variant["rustdoc"]
+    check(
+        digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+        == variant["sysroot"],
+        "unaccounted file in field-site installation",
+    )
+    return files
+
+
 def builds(folder):
     record = lineage()
     control = read(FUSION / "builds/fuse.json")
@@ -93,7 +119,7 @@ def builds(folder):
         )
         check(all(obj[k] == control[k] for k in ("compiler", "rustdoc")), "version")
         check(all(map(hex64, obj["binaries"].values())), "installation digests")
-        fixed_library(obj["binaries"])
+    field_installation(repeat["binaries"], update["binaries"])
     check(repeat["sealed"] <= update["build"]["started"], "control order")
     check(repeat["binaries"] == control["binaries"], "rebuild mismatch, remeasure the control")
     check(update["binaries"]["driver"] != repeat["binaries"]["driver"], "unchanged driver")
@@ -161,6 +187,7 @@ def probe_counts(folder, update):
     versions = dict(
         **behavior,
         repeated_fuse=1,
+        changed_doc=int(later["binaries"]["rustdoc"] != previous["binaries"]["rustdoc"]),
         diagnostic_inputs=len(diag),
         diagnostic_changes=sum(r["changed"] for r in diag),
         crashes=sum(r["crash"] for r in diag),
@@ -227,6 +254,8 @@ def extend(folder, update):
             "inline", k, pos, update, items[k], observed, sources, argv, tools
         )
         check(linking(observed) == links[k] and len(tools) == 1, "tool or output changed")
+        want = "rustdoc" if items[k]["profile"] in ("doc", "doc-json") else "rustc"
+        check(observed["tool"] == want, "unexpected compiler by profile")
         old[k]["inline"] = addition
         counts.append(dict(cell=k, position=pos, command=command, **addition._asdict()))
     return counts, old
@@ -328,6 +357,8 @@ def aggregate(batch):
             subset = [d for d in batch if d["mode"] == mode and d["cap_bp"] == cap]
             groups = dict(
                 all=subset,
+                rustdoc=[d for d in subset if d["profile"] in ("doc", "doc-json")],
+                rustc=[d for d in subset if d["profile"] not in ("doc", "doc-json")],
                 missed_by_leader=[d for d in subset if d["group"] == "additional"],
                 local_misses=[d for d in subset if d["group"] == "additional" and d["whole_fail"]],
                 tuple=[d for d in subset if d["benchmark"] == "issue-58319"],
