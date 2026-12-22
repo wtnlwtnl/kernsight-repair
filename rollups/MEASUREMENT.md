@@ -103,3 +103,45 @@ resumed. Neither a stale task directory for R nor one for the
 `1111` measurement of cell 525 could be reused. We cleared the two
 abandoned directories. The latter comparison went to the retry queue
 after the other builds. Neither supplied a reading to the analysis.
+
+## How much of the workload experiment would I have to repeat?
+
+The ordinary offline replay performs **zero compiler executions**.
+For fresh measurements, distinguish the command that records the cost
+of an individual input from building the compiler, preparing the input,
+downloading archives and running an analysis. The study uses the
+count of user-mode instructions as its primary local outcome. An
+instrumented compiler invocation can be orders of magnitude slower
+than the same command without instrumentation.
+
+[Cost accounting](src/workload_cost.py) covers the experiments that
+profile the final rustc or rustdoc command using the same runner with
+second-resolution timestamps. The output in `replication/results/workload_cost.csv`
+collects one row per exercise. Use `python -S src/workload_cost.py`
+from the study root. It reads the retained measurements without
+re-executing their commands.
+
+* `events` counts rollups. `event_keys` counts distinct (rollup, workload
+  key) pairs. `triples` counts assignments to a version and condition.
+  `runs` counts completed measured invocations, three per assignment.
+  The same event, input or binary may occur in several rows. The
+  combined row deduplicates events and keys, retaining the repeated
+  measurements. The profiles are not independent samples.
+* `profile_s` sums the elapsed intervals between starting and returning
+  from the profiler, with timestamps rounded to seconds by the recorder.
+  `covered_s` takes their union. Intervals for concurrently active jobs
+  count once in the latter. `median_s` and `max_s` are per process.
+  None of these report CPU time or the time a user would take to
+  compile the same project normally. We use these timestamps to
+  describe resource requirements only.
+* `prepare_s` sums the recorded interval immediately preceding the
+  profiler in each run, including incremental warm-up where applicable.
+  It does not include Cargo capture, downloading, staging tools or
+  building the compiler. `distinct_ci_bytes` sums compressed sizes of
+  distinct CI archives by digest. This describes unique input content.
+  Fetches can repeat or use a cache. It excludes the source-build
+  packages and other prerequisites.
+* These rows exclude the factorial probes, diagnostic and mechanism
+  checks, native timing blocks, UI suites, failed attempts and discarded
+  runs. Each has its own accounting unit. The total should not be used
+  as the duration of the entire study.

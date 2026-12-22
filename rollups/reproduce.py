@@ -230,6 +230,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/native_results.py")
         for n in (162859, 164224, 166613):
             call("src/powerset_results.py", event=n)
+        call("src/workload_cost.py")
         call("src/decision_audit.py")
         call("src/protection.py")
         call("src/additivity.py", *(["--lp"] if full else []))
