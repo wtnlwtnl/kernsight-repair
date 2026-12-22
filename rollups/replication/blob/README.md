@@ -88,6 +88,11 @@ taskset -c 0 python replication/blob/merge.py "$bridge_lab" "$source_lab" \
 python -S src/merge_blob.py --observed "$more/raw" --output "$more/results"
 ```
 
+For limited storage, append `--arm build` to the measurement command
+and finish this arm before continuing with `--arm ci` on the same CPU.
+The CI phase only requires `"$bridge_lab" "$more/raw"` as positional
+arguments. Both phases together produce the same design.
+
 To compare against other locally regenerated triplicates use `--bridge`
 and `--source` on both commands. The source directory should contain
 `builds` and `observations`. Use the identical setup throughout. The

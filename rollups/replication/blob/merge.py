@@ -66,13 +66,20 @@ def measure(a, method, role, sizes):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("lab", "compiler_lab", "packs", "out"):
-        parser.add_argument(key, type=Path)
+    parser.add_argument("lab", type=Path)
+    parser.add_argument("compiler_lab", type=Path, nargs="?")
+    parser.add_argument("packs", type=Path, nargs="?")
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--arm", choices=["build", "ci", "both"], default="both")
     parser.add_argument("--bridge", type=Path, default=CI)
     parser.add_argument("--source", type=Path, default=SOURCE)
     args = parser.parse_args()
+    if args.arm != "ci" and (not args.compiler_lab or not args.packs):
+        parser.error("the source arm requires compiler_lab and packs")
     for name in ("lab", "compiler_lab", "packs", "out"):
-        setattr(args, name, getattr(args, name).resolve())
+        path = getattr(args, name)
+        if path is not None:
+            setattr(args, name, path.resolve())
     mark(args.lab)
     check(
         (args.lab / ".bridge").read_text() == MARKER and os.environ["KSR_ROLLUP"] == "166613",
@@ -80,7 +87,11 @@ if __name__ == "__main__":
     )
     check(len(os.sched_getaffinity(0)) == 1, "pin worker to one CPU")
     check(
-        not any(args.out.is_relative_to(d) for d in (ROOT, args.lab, args.compiler_lab, args.packs)),
+        not any(
+            args.out.is_relative_to(d)
+            for d in (ROOT, args.lab, args.compiler_lab, args.packs)
+            if d is not None
+        ),
         "write outside inputs",
     )
     args.out.mkdir(exist_ok=True, parents=True)
@@ -88,5 +99,7 @@ if __name__ == "__main__":
     shim(args.lab, 1)
     sizes = hashes()
     for key, roles in ROLES.items():
+        if args.arm not in ("both", key):
+            continue
         for role in roles:
             measure(args, key, role, sizes)
