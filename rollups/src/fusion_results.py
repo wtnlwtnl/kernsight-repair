@@ -98,6 +98,11 @@ def version(label, obj):
 
 
 def counter_check(row):
+    check(row["lto"] in {"No", "ThinLocal", "Thin", "Fat"}, "unexpected LTO mode")
+    check(
+        row["crate"] in {"Executable", "StaticLib", "Rlib", "ProcMacro", "Dylib", "Cdylib", "Sdylib"},
+        "crate type",
+    )
     x, y, z, r, e, links, d = (row[k] for k in FIELDS)
     check(all(type(v) is int and v >= 0 for v in (x, y, z, r, e, links, d)), "unsigned counters")
     check(z == max(x, y) and r <= min(x, y, e, links) and d <= e, "symbol traversal")

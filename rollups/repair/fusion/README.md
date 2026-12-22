@@ -44,6 +44,12 @@ in that build. The check does not establish equivalence for all
 targets, dependency graphs, diagnostics, incremental histories or
 linkers.
 
+The first instrumented build was rejected by the compiler (E0277).
+Rust's internal LTO enumeration has no debug formatter. We changed
+the logging code to name its four cases explicitly and recorded the
+new checker hashes. This affected only the checker. The measured
+patch, its three source trees and the list of checks did not change.
+
 The [matrix](../../src/fusion_cases.py) includes both forms of the two
 Hello commands. Twelve further invocations use `-Zno-link` to inspect
 compiler work without a system linker, including two Windows targets,

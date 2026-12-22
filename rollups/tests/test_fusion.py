@@ -100,6 +100,8 @@ class Fusion(unittest.TestCase):
             counter_check(parse(line))
         for line in (
             "Executable No 7 7 14 0 4 5 1",
+            "Executable Unknown 7 7 7 3 4 5 1",
+            "Unknown No 7 7 7 3 4 5 1",
             "ProcMacro No 8 8 8 0 4 5 1",
             "StaticLib ThinLocal 7 0 7 0 4 2 0",
             "Cdylib Fat 7 0 7 0 4 0 5",

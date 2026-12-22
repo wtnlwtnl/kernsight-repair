@@ -24,7 +24,7 @@
                      let name = entry.link_name.as_ref().unwrap_or(&entry.name);
                      links.push((name.clone(), info.kind));
                  }
-@@ -1746,6 +1750,29 @@
+@@ -1746,6 +1750,34 @@
          ));
      }
 
@@ -43,8 +43,13 @@
 +        let mut f = fs::OpenOptions::new().create(true).append(true).open(log).unwrap();
 +        writeln!(
 +            f,
-+            "{crate_type:?} {:?} {old_exports} {old_links} {visits} {shared} {} {} {}",
-+            tcx.sess.lto(),
++            "{crate_type:?} {} {old_exports} {old_links} {visits} {shared} {} {} {}",
++            match tcx.sess.lto() {
++                Lto::No => "No",
++                Lto::ThinLocal => "ThinLocal",
++                Lto::Thin => "Thin",
++                Lto::Fat => "Fat",
++            },
 +            exports.len(),
 +            keep.len(),
 +            exports.iter().filter(|s| s.link_name.is_some()).count(),
@@ -54,7 +59,7 @@
      (symbols, links)
  }
 
-@@ -1791,6 +1818,136 @@
+@@ -1791,6 +1823,136 @@
      true
  }
 
