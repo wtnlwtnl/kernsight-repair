@@ -275,6 +275,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/decision_audit.py")
         call("src/protection.py")
         call("src/additivity.py", *(["--lp"] if full else []))
+        call("src/interior_check.py")
         count += compare(root, "controls/results")
         call("src/interventions.py")
         if digest(root / "interventions.html") != digest(BASE / "interventions.html"):
