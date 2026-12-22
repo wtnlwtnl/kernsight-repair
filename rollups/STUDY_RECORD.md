@@ -82,6 +82,16 @@ independent registration.
   See its [outcome](repair/components/README.md) for the decision to report
   only supported combinations. [Reexport edits](repair/reexports/PLAN.md)
   follow the measured subset results and reuse the same workloads.
+* **Field reads and marginal decisions.** The [field-read plan](repair/sites/PLAN.md)
+  commits to retesting the six remaining full builds and the earlier
+  set of 58 regardless of the later result. The [generated pairs](repair/sites/WIDTH.md)
+  vary the number of distinct readers at a fixed number of reads.
+  On returning to #165760 the file check detected a changed documentation
+  tool. We added the [compiler and documentation breakdown](https://github.com/wtnlwtnl/kernsight-repair/blob/9d146c8b41d7675116680360a23982c9fc368c9e/rollups/repair/sites/early/README.md)
+  while profiling. The [follow-up choice](https://github.com/wtnlwtnl/kernsight-repair/blob/7b7a1c6427772cc08020ffb37a78a5ce4fd1307a/rollups/repair/sites/early/README.md)
+  was made after seeing all 58 outcomes and before the later triplicates.
+  Only the changed and ambiguous outcomes are in that follow-up. It
+  cannot estimate the instability rate across the panel.
 
 ## How to audit an entry
 

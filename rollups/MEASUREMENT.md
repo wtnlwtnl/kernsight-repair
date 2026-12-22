@@ -180,6 +180,9 @@ re-executing their commands.
   #166613. Its untreated observations are already in earlier rows.
   The `field_revisit` row covers one edit on the earlier #165760
   across 58 inputs. It reuses the Fuse observations for comparison.
+  The two `threshold` rows cover the later repeat on three selected
+  inputs, including a separate row for the new package of the same Fuse
+  installation. These extra counts do not replace any panel value.
   The generated [dependency](repair/scaling/README.md) and
   [field-reader](repair/sites/width/README.md) series are outside
   this ledger, as are the untimed reference checkers. Those series

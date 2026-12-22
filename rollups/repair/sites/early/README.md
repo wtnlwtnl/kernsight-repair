@@ -151,3 +151,52 @@ new P and the same I. Report median and all-pair decisions, the range
 of relative changes and any disagreement between F and R. Do not replace
 or pool the original counts. This is an outcome-selected repeatability
 check on a single host.
+
+## Checking the boundary replay
+
+We fixed the [selection and order](#a-follow-up-on-the-boundaries)
+in [7b7a1c6](https://github.com/wtnlwtnl/kernsight-repair/commit/7b7a1c6427772cc08020ffb37a78a5ce4fd1307a)
+before [these runs](threshold/). The [checker](../../../src/boundary_replay.py)
+derives this set from the original observations, verifies the order,
+binaries, inputs, controls, arguments and processor, and derives both tables.
+
+```sh
+python -I -S src/workload_audit.py --four-versions --cell 596
+python -S src/boundary_replay.py
+```
+
+The first command checks the original panel independently. The second
+reads the observations for the selected repeats. In [the counts](results/boundary_counts.csv),
+each row is one fresh installation with three runs. In [the comparisons](results/boundary_comparisons.csv),
+a positive value is an increase relative to the named base, in basis
+points (0.01%). Only rows with base P evaluate the parent-relative
+requirement. We use the unrounded counts. Pairing all observations
+gives a range, with no distributional interpretation.
+
+For a new measurement use the workspace prepared by
+[the transfer study](../../transfer/README.md), the two builds from
+that study and [Fuse](../../fusion/README.md) and the output directory
+from the start of this file. The released checker expects these same
+installations and processor. Archive new observations separately when
+the setup changes.
+
+```sh
+taskset -c 3 python repair/sites/early/repeat.py "$test" \
+  "$transfer/builds" "$transfer/packs" "$fusion/builds" "$fusion/packs" \
+  "$out" "$out/threshold"
+python -S src/boundary_replay.py --measured "$out/threshold" --output "$out/results"
+```
+
+### What repeated?
+
+With the new parent, key 201 still passed on both copies of Fuse and
+failed on Inline in every pairing. Key 596 now exceeded the cap on all
+three, even in the most favorable pairing for each. Inline had a lower
+median count than either copy of Fuse on this key. This saving did not
+restore the pass. Both copies of Fuse agreed on all median and all-pair
+decisions, including an uncertain all-pair verdict on 603. Inline was
+over in every pairing on 603. For that key the largest R count was
+0.247% above the smallest F count even though the installed files were
+identical. Across all these comparisons the median verdict for F
+was the same as for R. We keep these outcome-selected repeats separate
+from the 58-key totals.
