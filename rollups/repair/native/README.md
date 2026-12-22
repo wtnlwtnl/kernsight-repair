@@ -89,3 +89,61 @@ python -S src/native_results.py --followup
 The second campaign reports fj, fw, jw and xw. The sign convention is
 the same as before, so fj below zero means Fuse required less time than
 Joint. All ratios pair commands in the same block of a single campaign.
+
+## Installation order as a control
+
+22 December UTC, after the first series and during the second,
+before inspecting any durations from that second series. In the first
+series an identical copy of W had a lower median elapsed time on all
+seven tasks, by up to 8.45%. On four tasks the sign held in all four
+groups. Balanced invocation order does not vary the installation order.
+There could be effects of the particular installed copies. We will
+make an exploratory check on this same host without changing either
+campaign above.
+
+* Use the second set of four roles, with Fuse, W, Joint and a second
+  copy of W, for 24 separate sets of freshly unpacked installations.
+  Preserve paths, input bytes, file hashes, command arguments, host
+  load restriction and CPU. Use every order of unpacking the four
+  roles exactly once. The LLVM library remains shared throughout.
+  Reinstallation changes neither compiler source nor compiler bytes.
+* Use two warm-up blocks and four measured blocks per installation.
+  Again use all 24 orders of invocation exactly four times per input
+  in the measured blocks. Within each installation a given role occupies
+  each position once per input. Use the fixed string `165760-native-03`
+  for the schedule. On interruption retain complete sets, reinstall the
+  first incomplete set and record the restart. Do not discard failures.
+* For each of the seven inputs compare Fuse against Joint, Fuse and
+  Joint against W, and the two W roles. Use elapsed and child CPU time
+  separately. Show all four contrasts without ranking by observed size.
+  Compute the median of the paired percentage changes in each
+  installation. Give the median, quartiles, full range and sign counts
+  of those 24 medians. Report failures, completeness and same-copy
+  contrasts on the identical scale. As a diagnostic, split the same-copy
+  changes by whether the copy was unpacked before or after W. The
+  primary quantities are the unsplit distributions.
+* This is a check for repeatability across sets of installed files on
+  one guest. It is not a test of a specific cause of timing variation.
+  We have not changed the time range for any earlier result. Retain
+  the original estimates even if the sign changes. No stopping on a
+  measured difference, pooling distinct tasks, tests of significance
+  or declarations of practical equivalence.
+
+The [reinstall driver](reinstall.py) uses the same command preparation
+and timing functions. The [scorer](../../src/install_results.py) verifies
+all order and package identities and writes one row per task, contrast,
+metric and installation to `installs.csv`. Only installations with four
+valid pairs contribute to the corresponding distribution in
+`summary.csv`. `counts.csv` reports failures including warm-ups.
+
+```sh
+taskset -c 1 python -u repair/native/reinstall.py "$inputs" "$llvm" "$builds" \
+  "$packs" "$original" "$work" "$out/installs/observations.json.gz" \
+  "$fbuilds" "$fpacks"
+python -S src/install_results.py --observed "$out/installs/observations.json.gz" \
+  --builds "$builds" --original "$original" --fusion-builds "$fbuilds" \
+  --output "$out/installs/results"
+```
+
+Keep the workspace free of other study workloads while timing. The
+offline command on the released data is `python -S src/install_results.py`.
