@@ -92,43 +92,46 @@ def measure(lab, out, role, hashes_):
         )
         check(all(identity[k] == baseline[k] for k in identity), "change in command or versions")
         check(all(leaf["env"][k] == v for k, v in VERSION_CONTROLS.items()), "unstable versions")
-        d = Path(leaf["env"]["OUT_DIR"])
-        check(d.resolve().is_relative_to(root.resolve()) and d.resolve() == d, "script location")
-        binary = d / "blob-binary"
-        text = d / "blob-string"
-        for path, tag in ((binary, "binary30"), (text, "ascii30")):
-            check(
-                path.is_file()
-                and not path.is_symlink()
-                and digest(path.read_bytes()) == hashes_[tag],
-                "build script contents",
-            )
         cpu = sorted(os.sched_getaffinity(0))
         info = dict(role=role, cpu=cpu, source=baseline["source"], hashes=hashes_, **identity)
-        results = []
-        symbols = []
-        order = list(schedule(role))
-        if progress.is_file():
-            saved = json.loads(gzip.decompress(progress.read_bytes()))
-            results = saved.pop("runs")
-            labels = saved.pop("counts")
-            check(
-                saved == info
-                and [(x["repeat"], x["name"]) for x in results] == order[: len(results)],
-                "inconsistent interrupted job",
-            )
-            symbols = [Counter({k: v[i] for k, v in labels.items()}) for i in range(len(results))]
-        for rep, name in order[len(results) :]:
-            b, t, kind = SETTINGS[name]
-            for path, which, n in ((binary, "binary", b), (text, kind, t)):
-                path.write_bytes(data(which, n))
-                check(digest(path.read_bytes()) == hashes_[which + str(n)], "replacement mismatch")
-            result, counts = profile(lab, root, leaf)
-            results.append(dict(name=name, repeat=rep, **result))
-            symbols.append(counts)
-            write(progress, info, results, symbols)
-            print(stamp(), role, len(results), rep, name, result["instructions"], flush=True)
-        progress.replace(target)
+        sweep(lab, root, leaf, info, schedule(role), target, progress)
+
+
+def sweep(lab, root, leaf, info, plan, target, progress):
+    hashes_ = info["hashes"]
+    role = info["role"]
+    d = Path(leaf["env"]["OUT_DIR"])
+    check(d.resolve().is_relative_to(root.resolve()) and d.resolve() == d, "script location")
+    binary = d / "blob-binary"
+    text = d / "blob-string"
+    for path, tag in ((binary, "binary30"), (text, "ascii30")):
+        check(
+            path.is_file() and not path.is_symlink() and digest(path.read_bytes()) == hashes_[tag],
+            "build script contents",
+        )
+    results = []
+    symbols = []
+    order = list(plan)
+    if progress.is_file():
+        saved = json.loads(gzip.decompress(progress.read_bytes()))
+        results = saved.pop("runs")
+        labels = saved.pop("counts")
+        check(
+            saved == info and [(x["repeat"], x["name"]) for x in results] == order[: len(results)],
+            "inconsistent interrupted job",
+        )
+        symbols = [Counter({k: v[i] for k, v in labels.items()}) for i in range(len(results))]
+    for rep, name in order[len(results) :]:
+        b, t, kind = SETTINGS[name]
+        for path, which, n in ((binary, "binary", b), (text, kind, t)):
+            path.write_bytes(data(which, n))
+            check(digest(path.read_bytes()) == hashes_[which + str(n)], "replacement mismatch")
+        result, counts = profile(lab, root, leaf)
+        results.append(dict(name=name, repeat=rep, **result))
+        symbols.append(counts)
+        write(progress, info, results, symbols)
+        print(stamp(), role, len(results), rep, name, result["instructions"], flush=True)
+    progress.replace(target)
 
 
 def execute(a):

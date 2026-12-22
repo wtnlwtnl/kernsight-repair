@@ -93,6 +93,56 @@ def funcs(raw, column):
     return counts
 
 
+def append_samples(doc, previous, role, order, settings, data, sources, instructions):
+    """Keep one trace per median process so all of its named functions still sum to the total."""
+    runs = doc["runs"]
+    raw = doc["counts"]
+    check([(x["repeat"], x["name"]) for x in runs] == list(order), "input order")
+    check(
+        raw
+        and all(
+            k and len(v) == len(runs) and all(type(y) is int and y >= 0 for y in v)
+            for k, v in raw.items()
+        ),
+        "trace columns",
+    )
+    for i, r in enumerate(runs):
+        check(
+            r["instructions"] > 0
+            and sum(v[i] for v in raw.values()) == r["instructions"]
+            and re.fullmatch(r"[0-9a-f]{64}", r["trace"])
+            and r["started"] <= r["finished"]
+            and (not i or runs[i - 1]["finished"] <= r["started"]),
+            "profile",
+        )
+    for name, (b, t, kind) in settings.items():
+        ids = [i for i, x in enumerate(runs) if x["name"] == name]
+        costs = [runs[i]["instructions"] for i in ids]
+        check(len(costs) == 3, "triplicate")
+        data[role, name] = costs
+        representative = ids[costs.index(median(costs))]
+        symbols = funcs(raw, representative)
+        check(sum(symbols.values()) == median(costs), "command with median total")
+        sources[role, name] = symbols
+        instructions.append(
+            dict(
+                role=role,
+                setting=name,
+                binary_mib=b,
+                text_mib=t,
+                encoding=kind,
+                low=min(costs),
+                mid=median(costs),
+                high=max(costs),
+                selected_repeat=runs[representative]["repeat"],
+                labels=len(symbols),
+                previous=median([x["instructions"] for x in previous["runs"]])
+                if name == ORIGINAL
+                else "",
+            )
+        )
+
+
 def audit(directory):
     check(
         {p.name for p in directory.glob("*.json.gz")} == {role + ".json.gz" for role in ROLES},
@@ -128,58 +178,13 @@ def audit(directory):
         previous_pos = previous["position"]
         check(len(doc["cpu"]) == 1 and type(doc["cpu"][0]) is int, "affinity")
         cores.add(doc["cpu"][0])
-        runs = doc["runs"]
-        raw = doc["counts"]
-        check([(x["repeat"], x["name"]) for x in runs] == list(schedule(role)), "input order")
-        check(
-            raw
-            and all(
-                k and len(v) == len(runs) and all(type(y) is int and y >= 0 for y in v)
-                for k, v in raw.items()
-            ),
-            "trace columns",
-        )
-        for i, r in enumerate(runs):
-            check(
-                r["instructions"] > 0
-                and sum(v[i] for v in raw.values()) == r["instructions"]
-                and re.fullmatch(r"[0-9a-f]{64}", r["trace"])
-                and r["started"] <= r["finished"]
-                and (not i or runs[i - 1]["finished"] <= r["started"]),
-                "profile",
-            )
-        for name, (b, t, kind) in SETTINGS.items():
-            ids = [i for i, x in enumerate(runs) if x["name"] == name]
-            costs = [runs[i]["instructions"] for i in ids]
-            check(len(costs) == 3, "triplicate")
-            data[role, name] = costs
-            representative = ids[costs.index(median(costs))]
-            symbols = funcs(raw, representative)
-            check(sum(symbols.values()) == median(costs), "command with median total")
-            sources[role, name] = symbols
-            instructions.append(
-                dict(
-                    role=role,
-                    setting=name,
-                    binary_mib=b,
-                    text_mib=t,
-                    encoding=kind,
-                    low=min(costs),
-                    mid=median(costs),
-                    high=max(costs),
-                    selected_repeat=runs[representative]["repeat"],
-                    labels=len(symbols),
-                    previous=median([x["instructions"] for x in previous["runs"]])
-                    if name == ORIGINAL
-                    else "",
-                )
-            )
+        append_samples(doc, previous, role, schedule(role), SETTINGS, data, sources, instructions)
     check(len(cores) == 1, "CPU change")
     return data, sources, instructions
 
 
-def deltas(data):
-    for role, name in product(VERSIONS, SETTINGS):
+def deltas(data, versions=VERSIONS, settings=SETTINGS):
+    for role, name in product(versions, settings):
         b, t, kind = SETTINGS[name]
         d, levels = contrast(data, role, name)
         ref = ORIGINAL if name == "utf8" else EMPTY
@@ -202,9 +207,9 @@ def deltas(data):
         )
 
 
-def by_function(data, sources, n=10):
+def by_function(data, sources, n=10, *, versions=VERSIONS, settings=SETTINGS):
     """Allocate the exact difference using the same run for each of a process's labels."""
-    for role, name in product(VERSIONS, SETTINGS):
+    for role, name in product(versions, settings):
         ref = ORIGINAL if name == "utf8" else EMPTY
         x, y = sources[role, name], sources["p", name]
         x0, y0 = sources[role, ref], sources["p", ref]

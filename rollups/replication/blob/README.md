@@ -66,3 +66,35 @@ export PYTHONPATH=src:case:replication
 taskset -c 0 python replication/blob/run.py "$lab" "$profiles"
 python -S src/blob_results.py --observed "$profiles" --output "$tables"
 ```
+
+## A whole-merge alert without individual matches
+
+[Separate development question](MERGE.md) · [Both compiler origins](../bridge/README.md)
+
+Use the dedicated CI sandbox of #166613 after the comparisons.
+Keep the source lab, the archived P and W packages from the subset study
+and the matching data from both arms. Do not run other work in the CI
+sandbox at the same time. As for the first study, the workload's build
+script is executed. The two source compilers use the pinned LLVM library directory
+from the source lab. CI binaries and source builds are paired with their
+respective parents, never directly with one another.
+
+```sh
+export PYTHONPATH=powerset:src:case:abi:mechanism:factorial:replication:confirmation:replication/blob
+export KSR_ROLLUP=166613
+more=$(mktemp -d)
+taskset -c 0 python replication/blob/merge.py "$bridge_lab" "$source_lab" \
+  "$source_packs" "$more/raw"
+python -S src/merge_blob.py --observed "$more/raw" --output "$more/results"
+```
+
+To compare against other locally regenerated triplicates use `--bridge`
+and `--source` on both commands. The source directory should contain
+`builds` and `observations`. Use the identical setup throughout. The
+measurement order is pinned for each compiler by three independently
+ordered blocks of the five inputs. The offline analysis checks that
+normalizing only the parent directory of the output locations gives a
+single compiler command, that the identity of every build matches its
+earlier full-input run and that the sums by function agree with the
+recorded totals. It also checks the corner grid separately from the
+alternate encoding.
