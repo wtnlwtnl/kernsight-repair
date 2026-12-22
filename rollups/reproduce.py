@@ -234,6 +234,7 @@ def regenerate(root, full, archive_only, figures):
         call("src/partition_results.py")
         call("src/transport.py")
         call("src/comparator.py")
+        call("replication/check_host.py", "--read", "replication/installation/observations")
         call("src/placebo.py")
         call("src/alignment.py")
         call("src/control_repeats.py")

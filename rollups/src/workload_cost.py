@@ -21,6 +21,7 @@ from score import write
 PANELS = {
     "first": ("replication/observations", None, 154),
     "controlled": ("replication/controlled", None, 154),
+    "installation": ("replication/installation/observations", None, 5),
     "tests_only": ("replication/tests_only/observations", None, 34),
     "small": ("replication/small/observations", None, 242),
     "components": ("replication/tests_only/exchange", None, 16),

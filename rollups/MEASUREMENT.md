@@ -156,7 +156,8 @@ re-executing their commands.
   `runs` counts completed measured invocations, three per assignment.
   The same event, input or binary may occur in several rows. The
   combined row deduplicates events and keys, retaining the repeated
-  measurements. In the `indexed` row the event identifies the compiler
+  measurements. The `installation` row includes a same-host check
+  of the public runner. In the `indexed` row the event identifies the compiler
   source background (#166613), including for inputs selected on the
   earlier batch. Only the 62 new triplicates enter that row. The other
   16 used in the comparison are already counted in `quartet_3`.

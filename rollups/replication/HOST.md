@@ -77,3 +77,25 @@ an incomplete attempt. A different command, input or binary should be
 investigated before comparing costs. A single additional computer can
 test portability of this example. The [paper's larger comparison](README.md)
 still concerns one local measurement environment.
+
+## Runner validation on the original guest
+
+On 22 December we exercised the released command from an empty work
+directory, including fresh retrieval of all five CI toolchains. The
+[five resulting records](installation/observations/) and the
+[system summary](installation/system.json) are separate from the
+[original observations](controlled/). Run the following to verify them
+together.
+
+```sh
+python3 -I -S replication/check_host.py --read replication/installation/observations
+```
+
+| B versus A | Median difference in basis points | Smallest difference across all repeat pairs |
+|---|---:|---:|
+| Original | 87.1428 | 85.1520 |
+| Installation check | 87.7070 | 85.0909 |
+
+The comparison passes all four contrasts in both runs. This check
+accounts for 15 extra instrumented processes in the resource ledger.
+We use only the original measurements in the study estimates.
