@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from records import DIMS, ROOT, Reader, check, rows
@@ -36,8 +36,7 @@ def workloads():
     return tasks
 
 
-def historical():
-    data = {e.pr: e for e in Reader().cohort() if e.pr in (165760, 166613)}
+def historical(data):
     a, b = data[165760], data[166613]
     check(
         a.row["version"] == "6f1c7ee0ec0ea64802f4b7a184b63b7efb645b3b"
@@ -120,14 +119,171 @@ def summarize(data):
                 )
 
 
+def missing(history, later):
+    for row in history:
+        if row["role"] != "isolated":
+            continue
+        k = row["cell"]
+        earlier = later.data[2].get(k)
+        batch = later.whole.get(k)
+        if earlier is None:
+            why = "missing_both" if batch is None else "missing_member"
+        elif batch is None:
+            why = "missing_batch"
+        elif earlier.a != batch.a:
+            why = "different_count"
+        else:
+            why = "observed"
+        check((why == "observed") == bool(row["present"]), "reason")
+        yield dict(
+            cell=k,
+            matched=row["matched"],
+            bp=row["bp"],
+            status=why,
+            member_base=earlier.a if earlier else "",
+            batch_base=batch.a if batch else "",
+            loose_down=int(earlier.hit(row["bp"], -1)) if earlier else "",
+        )
+
+
+def envelope(left, right):
+    """Bounds on a difference of proportions from known outcomes and free missing bits."""
+
+    def ends(g):
+        n = len(g)
+        known = [r for r in g if r["present"]]
+        d = sum(x["down"] for x in known)
+        return n, len(known), d, d / n, (d + n - len(known)) / n
+
+    n, a, x, low, high = ends(left)
+    m, b, y, l0, h0 = ends(right)
+    return dict(
+        matched=n,
+        observed_match=a,
+        down_match=x,
+        other=m,
+        observed_other=b,
+        down_other=y,
+        low_pp=100 * (low - h0),
+        high_pp=100 * (high - l0),
+    )
+
+
+def bounds(data, coverage):
+    for bp in (0, 20):
+        for role in ("isolated", "batch", "same_revision"):
+            if role == "same_revision":
+                group = [
+                    dict(**x, present=int(x["loose_down"] != ""), down=x["loose_down"])
+                    for x in coverage
+                    if x["bp"] == bp
+                ]
+            else:
+                group = [x for x in data if x["bp"] == bp and x["role"] == role]
+            check(len(group) == 158 and len({x["cell"] for x in group}) == 158, "roles")
+            yield dict(
+                role=role,
+                bp=bp,
+                **envelope(
+                    [x for x in group if x["matched"]], [x for x in group if not x["matched"]]
+                ),
+            )
+
+
+def by_name(data):
+    for bp in (0, 20):
+        for role in ("isolated", "batch"):
+            group = [x for x in data if x["bp"] == bp and x["role"] == role and x["present"]]
+            by = defaultdict(list)
+            for x in group:
+                by[x["benchmark"], x["matched"]].append(x)
+            for (name, g), entries in sorted(by.items()):
+                hits = sum(x["down"] for x in entries)
+                yield dict(
+                    bp=bp,
+                    role=role,
+                    benchmark=name,
+                    matched=g,
+                    shared=int((name, 1 - g) in by),
+                    n=len(entries),
+                    down=hits,
+                    fraction=hits / len(entries),
+                )
+
+
+def weighting(names):
+    for bp in (0, 20):
+        for role in ("isolated", "batch"):
+            for common in (0, 1):
+                for omit in (0, 1):
+                    g = [
+                        r
+                        for r in names
+                        if r["bp"] == bp
+                        and r["role"] == role
+                        and (r["shared"] or not common)
+                        and (r["benchmark"] != "unused-warnings" or not omit)
+                    ]
+                    for side in (1, 0):
+                        keep = [x for x in g if x["matched"] == side]
+                        n = sum(x["n"] for x in keep)
+                        d = sum(x["down"] for x in keep)
+                        yield dict(
+                            bp=bp,
+                            role=role,
+                            shared_only=common,
+                            drop_unused=omit,
+                            matched=side,
+                            names=len(keep),
+                            keys=n,
+                            reduced=d,
+                            per_name=sum(x["fraction"] for x in keep) / len(keep) if keep else "",
+                            pooled=d / n if n else "",
+                        )
+
+
+def alternatives(history, later):
+    flags = {x["cell"]: x["matched"] for x in history if x["role"] == "batch" and x["bp"] == 0}
+    common = later.common([k for k in flags if k in later.whole])
+    for bp in (0, 20):
+        for i, member in enumerate([m.number for m in later.meta] + [later.pr]):
+            for side in (1, 0):
+                subset = [k for k in common if flags[k] == side]
+                points = [later.observed(i, k) if i < 4 else later.whole[k] for k in subset]
+                yield dict(
+                    bp=bp,
+                    version=member,
+                    matched=side,
+                    n=len(subset),
+                    down=sum(x.hit(bp, -1) for x in points),
+                    up=sum(x.hit(bp) for x in points),
+                )
+
+
+def report():
+    data = {e.pr: e for e in Reader().cohort() if e.pr in (165760, 166613)}
+    history = list(historical(data))
+    available = list(missing(history, data[166613]))
+    names = list(by_name(history))
+    return dict(
+        later_cells=history,
+        later_summary=list(summarize(history)),
+        later_missing=available,
+        later_bounds=list(bounds(history, available)),
+        later_names=names,
+        later_weighting=list(weighting(names)),
+        later_context=list(alternatives(history, data[166613])),
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, default=HERE / "results")
     a = p.parse_args()
-    history = list(historical())
-    groups = list(summarize(history))
-    write(a.output / "later_cells.csv", history)
-    write(a.output / "later_summary.csv", groups)
+    tables = report()
+    for name, table in tables.items():
+        write(a.output / (name + ".csv"), table)
+    groups = tables["later_summary"]
     print("Matched versus remaining alerts, retaining missing keys and the threshold in basis points")
     for r in groups:
         if r["group"] in ("all_b", "other"):

@@ -1295,6 +1295,128 @@ def mechanisms():
     save(fig, 14)
 
 
+def later_scan():
+    """Observed edits and unavailable keys for two maintenance events on the same pass."""
+    folder = "repair/indexed/results"
+    cases = read("later_cells", folder).query("bp==0 and role=='isolated'")
+    pairs = read("later_names", folder).query("bp==0 and role=='isolated' and shared==1")
+    labs = read("later_context", folder).query("bp==0")
+    check(len(cases) == 158 and len(pairs) == 14 and len(labs) == 10, "later scan scope")
+    fig, ax = canvas(109)
+    label(ax, 0.5, 105.5, "a", "What happened to the earlier alerts at PR #166264?")
+
+    def glyph(x, y, style):
+        if style == "na":
+            box(ax, x - 1.05, y - 1.2, 2.1, 2.4, WHITE, GREY, lw=0.65)
+            line(ax, x - 0.74, y - 0.9, x + 0.74, y + 0.9, GREY, 0.55)
+        elif style == "down":
+            ax.plot(x, y, marker="v", ms=6.65, mfc=TEAL, mec=TEAL, mew=0.5, lw=0)
+        elif style == "other":
+            box(ax, x - 1.05, y - 1.2, 2.1, 2.4, "#CAD4DD")
+
+    for x, key, title in [
+        (3, "down", "Decrease"),
+        (33, "other", "No decrease"),
+        (71, "na", "Unavailable"),
+    ]:
+        glyph(x, 100, key)
+        text(ax, x + 2.55, 100, title, sz=8.15)
+    for side, title, top in [(1, "Match", 94.5), (0, "Other", 88.9)]:
+        sub = cases[cases.matched == side]
+        n = len(sub)
+        g = sub.present.sum()
+        d = int(sub.down.sum())
+        text(ax, 0.55, top, title, BLUE if side else RUST, True)
+        text(ax, 16, top, str(n), INK, True, "right", 8)
+        for k in range(n):
+            glyph(
+                20 + 2.86 * (k % 35),
+                top - 3.2 * (k // 35),
+                "down" if k < d else "other" if k < g else "na",
+            )
+    line(ax, 0.5, 75.75, 118.5, 75.75)
+    label(ax, 0.5, 72.45, "b", "Decreases among available configurations")
+
+    def badge(x, y, side):
+        ax.plot(
+            x,
+            y,
+            marker="o" if side else "s",
+            mfc=BLUE if side else WHITE,
+            mec=BLUE if side else RUST,
+            ms=5.1 if side else 4.7,
+            mew=1,
+            lw=0,
+        )
+
+    for x, side, title in [(1.9, 1, "Matched #164217"), (40.25, 0, "Other alerts from #165760")]:
+        badge(x, 67.1, side)
+        text(ax, x + 2.6, 67.1, title, BLUE if side else RUST, sz=8.1)
+
+    def xpos(share):
+        return 37 + share * 49
+
+    def compare(y, name, points, strong=False):
+        text(ax, 0.55, y, name, b=strong, sz=8.16)
+        ends = []
+        for s, num, total in points:
+            x = xpos(num / total)
+            ends.append((x, y + (0.73 if s else -0.73), s))
+            text(
+                ax,
+                96.2 if s else 111.7,
+                y,
+                f"{num}/{total}",
+                BLUE if s else RUST,
+                strong,
+                "center",
+                8.15,
+            )
+        line(ax, *ends[0][:2], *ends[1][:2], c=GREY, lw=1.0)
+        for args in ends:
+            badge(*args)
+
+    def scale(y, last):
+        for pct in (0, 25, 50, 75, 100):
+            x = xpos(pct / 100)
+            text(ax, x, y, f"{pct}%", FADE, False, "center", 7.78)
+            line(ax, x, last, x, y - 2.4, c=GRID, lw=0.6)
+        text(ax, 96.2, y, "Match", BLUE, True, "center", 7.8)
+        text(ax, 111.7, y, "Other", RUST, True, "center", 7.8)
+
+    scale(61.9, 24)
+    for pos, (name, g) in enumerate(pairs.groupby("benchmark", sort=True)):
+        vals = [
+            (r.matched, r.down, r.n) for r in g.sort_values("matched", ascending=False).itertuples()
+        ]
+        compare(56.8 - 4.75 * pos, name.split("-0.")[0].split("-1.")[0].split("-2.")[0], vals)
+    line(ax, 0.5, 23.3, 118.5, 23.3)
+    label(ax, 0.5, 19.7, "c", "All 98 available keys by later change")
+    for i, (pr, g) in enumerate(labs.groupby("version", sort=True)):
+        x = 39.6 + 17.6 * i
+        highlighted = pr == 166264
+        if highlighted:
+            box(ax, x - 8.2, 0.15, 16.4, 16.15, PALE)
+        text(
+            ax, x, 13.3, "#" + str(pr) if pr != 166613 else "Batch", INK, highlighted, "center", 7.91
+        )
+        for r in g.itertuples():
+            text(
+                ax,
+                x,
+                7.9 if r.matched else 2.8,
+                f"{r.down}/{r.n}",
+                BLUE if r.matched else RUST,
+                highlighted,
+                "center",
+                8.03,
+            )
+    text(ax, 0.55, 13.3, "Later version", FADE, True, sz=8.04)
+    text(ax, 0.55, 7.9, "Match", BLUE, True, sz=8.04)
+    text(ax, 0.55, 2.8, "Other", RUST, True, sz=8.04)
+    save(fig, 15)
+
+
 def requirements():
     """Critical tolerance of every measured intervention, before filtering for behavior."""
     q = read("critical", "factorial/results")
@@ -1351,7 +1473,7 @@ def requirements():
                     lw=1.05,
                 )
                 text(ax, xc, y, f"{val:.1f}", fg, val <= 20, "center", 8.1)
-    save(fig, 15)
+    save(fig, 16)
 
 
 def parser_edits():
@@ -1445,7 +1567,7 @@ def parser_edits():
         text(ax, 0.6, y, show, c, True, "left", 8.3)
     text(ax, 1, 5, "Invocation", FADE)
     text(ax, x0, 5, src.splitlines()[3], sz=8.3, family="DejaVu Sans Mono", parse_math=False)
-    save(fig, 16)
+    save(fig, 17)
 
 
 def repair_grid():
@@ -1555,7 +1677,7 @@ def repair_grid():
     ):
         box(ax, x, 1.8, 3.7, 3.3, c)
         text(ax, x + 5.4, 3.4, s, FADE, sz=7.85)
-    save(fig, 17)
+    save(fig, 18)
 
 
 def main():
@@ -1574,6 +1696,7 @@ def main():
         partitioning,
         reversal,
         mechanisms,
+        later_scan,
         requirements,
         parser_edits,
         repair_grid,

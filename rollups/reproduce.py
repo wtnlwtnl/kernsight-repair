@@ -208,12 +208,14 @@ def regenerate(root, full, archive_only, figures):
         verify_csv(BASE / path, root / path)
     call("src/transfer_inputs.py")
     verify_csv(BASE / "repair/transfer/menu.csv", root / "repair/transfer/menu.csv")
+    call("src/indexed_history.py")
     call("src/small_inputs.py")
     count = (
         3
         + compare(root, "later/results")
         + compare(root, "confirmation")
         + compare(root, "replication/small")
+        + compare(root, "repair/indexed/results")
     )
     if full:
         call("src/continuation.py")

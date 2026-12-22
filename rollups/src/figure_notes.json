@@ -151,5 +151,14 @@
     "上半部分比较五个开发任务和四项行为检查。下半部分回到同一批次里平台测过的 31 个配置。",
     "These 31 configurations all belong to #165760. The contrast experiment uses 31 different rollups.",
     "这里的 31 个配置都来自 #165760。前面的跨批次复测则来自 31 个不同的合并。"
+  ],
+  "later_scan": [
+    4,
+    "A second change to the same scan",
+    "同一段扫描逻辑，后续又改了什么",
+    "Of 28 available keys matched by #164217, 17 had a decrease at #166264. Only one of the other 70 did. Compare the groups within each benchmark, then compare the four later members.",
+    "在 #164217 匹配且能对照的 28 项上，后来的 #166264 有 17 项下降。其余可对照的 70 项里只有 1 项下降。先看同一个基准内的两个组，再比较后来合并的四个成员。",
+    "The two comparisons have different parents. Some inputs disappeared, and 9 of the 17 decreases are configurations of one benchmark. This association cannot establish developer intent.",
+    "两次比较的父版本不同。部分输入缺失，17 项下降中有 9 项来自同一个基准。结果无法说明开发者为什么修改这段代码。"
   ]
 }

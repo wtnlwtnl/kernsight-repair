@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from paper_values import Numbers, tenth
+from paper_values import Numbers, f2, tenth
 from records import ROOT, check
 
 
@@ -437,6 +437,58 @@ def component_checks(m):
     )
 
 
+def later_observations(m):
+    base = "repair/indexed/results/later_"
+    for role, tag in (("isolated", "alone"), ("batch", "batch")):
+        for group, col in (("all_b", "hit"), ("other", "rest")):
+            m.group(
+                base + "summary",
+                "lateredit." + tag + "." + col + ".",
+                {"n": "available", "down": "down"},
+                role=role,
+                group=group,
+                bp=0,
+            )
+    for idx, bp in (("any", 0), ("cut", 20)):
+        m.group(
+            base + "bounds",
+            "lateredit." + idx + ".",
+            {"low": ("low_pp", f2), "high": ("high_pp", f2)},
+            role="isolated",
+            bp=bp,
+        )
+    for matched, label in [(1, "hit"), (0, "rest")]:
+        m.group(
+            base + "weighting",
+            "lateredit." + label + ".",
+            {"mean": ("per_name", tenth)},
+            role="isolated",
+            bp=0,
+            shared_only=1,
+            drop_unused=0,
+            matched=matched,
+        )
+        m.group(
+            base + "weighting",
+            "lateredit." + label + ".",
+            {"omit": ("per_name", tenth)},
+            role="isolated",
+            bp=0,
+            shared_only=1,
+            drop_unused=1,
+            matched=matched,
+        )
+    m.group(
+        base + "names",
+        "lateredit.",
+        {"unused": "down"},
+        role="isolated",
+        bp=0,
+        benchmark="unused-warnings",
+        matched=1,
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -463,6 +515,7 @@ def report():
     test_only_repeats(m)
     confirmed_choices(m)
     component_checks(m)
+    later_observations(m)
     return m
 
 
