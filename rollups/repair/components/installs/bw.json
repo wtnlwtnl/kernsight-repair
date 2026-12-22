@@ -1,0 +1,46 @@
+{
+  "accepted": true,
+  "binaries": {
+    "driver": "e6e7b24fe7f592a7491a86ad7988b7cb07a80268c71a501b49dfc7767b21af03",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "b1b6522b7425d2fa85dfdba2ea01c7194320f2cd6ebccd36f9793e93b7e98a51",
+    "sysroot": "823bd64e94596c8d57e3d56f936c77df8e3e1d7afba8c89d5b415a04a719dc7a"
+  },
+  "cpu": [
+    3
+  ],
+  "label": "bw",
+  "libraries": "450146ceedd23b512baf7f63d6107aa4e3b9360895925d85ecb0d97cc9923704",
+  "runs": [
+    {
+      "argv": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--crate-type=rlib",
+        "--emit=metadata",
+        "verify.rs"
+      ],
+      "name": "rustc",
+      "product": true,
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "-Zthreads=1",
+        "--edition=2021",
+        "--crate-type=rlib",
+        "verify.rs"
+      ],
+      "name": "rustdoc",
+      "product": true,
+      "status": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sealed": "2026-12-22T06:20:40+00:00",
+  "sha256": "e1b326b509a38fcecd892648a366d8233f331d5bda70830a74a8fa58ae5271fd",
+  "tools": "2864fd9953b2fe51e22f95323a03bd390c4a992fb5f34ca0caae30e2907f3aee"
+}

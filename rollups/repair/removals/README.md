@@ -11,6 +11,36 @@ A and B overlap on four keys, A and D on one. These five keys do not
 enter the comparison of single matches. For a fixed key we do not
 count separate removals as independent observations.
 
+## What changed at 0.2%?
+
+On eight configurations A missed, another member matched alone. Deleting
+that member saved at least 0.2% of W on seven. Deleting A did so on
+none. Six of the eight gained that much even over the best of the
+three other deletions. Both comparisons hold across all observed
+repeat combinations. Raising the threshold to 0.5% leaves only two
+of eight with a qualifying saving from the matching deletion.
+
+| Matched member | Configurations missed by A | At least 0.2% saved by deleting the match |
+|---|---:|---:|
+| B (#164217) | 5 | 5 |
+| C (#165569) | 1 | 0 |
+| D (#165047) | 2 | 2 |
+
+Conversely, deleting A saved at least 0.2% on all 15 A-only matches.
+Across 124 deletion and workload pairs, 32 of the 33 matches and three
+of the other 91 pairs saved this much on medians. Two of the latter
+passed on every pairing of repeats. The same configuration can appear
+with several members. All 31 configurations share the same merge.
+
+The fifth implementation, R-010, met the limit over the parent on
+29 of 31 configurations but gives up the two behaviors associated
+with B and D. These [comparisons](results/comparison.csv) and
+[totals](results/summary.csv) are based on complete installations.
+We also [checked](../components/README.md) whether changing only the
+compiler or only its target library could explain some differences.
+The [profile comparison](../transfer/PROFILE.md) gives a simple
+alternative to the rule based on matches.
+
 ## Reproduction
 
 Run `python -S src/removal_results.py` from `rollups/` on the frozen

@@ -1,0 +1,109 @@
+{
+  "argv": [
+    "--crate-name",
+    "rust_grammar",
+    "--edition=2015",
+    "src/lib.rs",
+    "--error-format=json",
+    "--json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent",
+    "--crate-type",
+    "lib",
+    "--emit=dep-info,metadata,link",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "embed-bitcode=no",
+    "--check-cfg",
+    "cfg(docsrs,test)",
+    "--check-cfg",
+    "cfg(feature, values())",
+    "-C",
+    "metadata=8451c379bf283eb5",
+    "-C",
+    "extra-filename=-2b25530fcc0d40dc",
+    "--out-dir",
+    "$LAB/active/measurement/out",
+    "-C",
+    "strip=debuginfo",
+    "-L",
+    "dependency=$LAB/active/project/target/release/build/indexing/42cac354828f6637/out",
+    "-L",
+    "dependency=$LAB/active/project/target/release/build/ordermap/f73b08c769337d89/out",
+    "-L",
+    "dependency=$LAB/active/project/target/release/build/proc-macro2/2db7cffc9746c965/out",
+    "-L",
+    "dependency=$LAB/active/project/target/release/build/unicode-xid/5d88fc6dcb529f43/out",
+    "--extern",
+    "gll=$LAB/active/project/target/release/build/gll/5867ec6d3f09c78c/out/libgll-5867ec6d3f09c78c.rmeta",
+    "-Znext-solver=coherence",
+    "--force-warn=unused_crate_dependencies",
+    "-Zthreads=1",
+    "-Adeprecated",
+    "-Aunknown-lints",
+    "-Zincremental-verify-ich",
+    "-C",
+    "incremental=$LAB/active/measurement/incremental-state"
+  ],
+  "binaries": {
+    "driver": "a9309da4d21e8dbfe508bf0835b7f3c6f16508b426bfd061f36f7a4edc1ec0b8",
+    "rustc": "bbc1046897455f9d4f6812b5dc15dba51f906fd585fc2599aeba6f3add4cd55a",
+    "rustdoc": "b1b6522b7425d2fa85dfdba2ea01c7194320f2cd6ebccd36f9793e93b7e98a51",
+    "sysroot": "2834930380563276dc4d90d65f5d7b8fd8b38a1fca5173ef37b13cc2aecab3dc"
+  },
+  "cargo": "35199fd1051ea2c95dbdc2924fcdb332242fb3af68851366a56d45f920a1988a",
+  "cargo_args": [
+    "rustc",
+    "--locked",
+    "-p",
+    "rust-grammar@0.1.0",
+    "--release",
+    "--",
+    "--record-ks-invocation",
+    "-Znext-solver=coherence"
+  ],
+  "cell": 639,
+  "controls": {
+    "RUSTC_FORCE_INCR_COMP_ARTIFACT_HEADER": "rustc-perf",
+    "RUSTC_FORCE_RUSTC_VERSION": "rustc-perf"
+  },
+  "cpu": [
+    3
+  ],
+  "ended": "2026-12-22T05:38:35+00:00",
+  "label": "chosen",
+  "llvm": "0d1a2a64b965479253df2c104e97e4fc4e730bb774bd77fdf57dc32d3c0cf842",
+  "position": 1,
+  "runs": [
+    {
+      "finished": "2026-12-22T05:37:47+00:00",
+      "instructions": 494176245,
+      "patched": 0,
+      "prepared": "2026-12-22T05:37:29+00:00",
+      "repeat": 1,
+      "started": "2026-12-22T05:37:26+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T05:38:11+00:00",
+      "instructions": 494339841,
+      "patched": 0,
+      "prepared": "2026-12-22T05:37:50+00:00",
+      "repeat": 2,
+      "started": "2026-12-22T05:37:47+00:00",
+      "warm": 1
+    },
+    {
+      "finished": "2026-12-22T05:38:35+00:00",
+      "instructions": 494166821,
+      "patched": 0,
+      "prepared": "2026-12-22T05:38:15+00:00",
+      "repeat": 3,
+      "started": "2026-12-22T05:38:11+00:00",
+      "warm": 1
+    }
+  ],
+  "source": "dad37f604d143b6ad28f9051cf1dcd97bf0b988baaac3febfa91604c7eae39b3",
+  "started": "2026-12-22T05:37:01+00:00",
+  "tool": "rustc",
+  "valgrind": "valgrind-3.24.0"
+}
