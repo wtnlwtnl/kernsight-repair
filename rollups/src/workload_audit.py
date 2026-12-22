@@ -31,8 +31,8 @@ def table(path):
         return list(csv.DictReader(f))
 
 
-def select(root):
-    """Recover target keys, matches and the cheapest singleton per name."""
+def universe(root):
+    """Recover the 158 alert keys and all member matches from the service archive."""
     archive = root / "archive"
     cells = {
         int(r["cell"]): r
@@ -64,6 +64,12 @@ def select(root):
     require(len(pool) == 158, "wrong whole alerts")
     freq = Counter(m for _, hits in pool.values() for m in hits)
     require(freq.most_common(1) == [(PRS["A"], 81)], "unexpected best PR")
+    return cells, pool
+
+
+def select(root, *, include_all=False):
+    """Reconstruct the smaller panel, retaining the full denominator on request."""
+    cells, pool = universe(root)
     chosen = {}
     leader = set()
     for k in sorted(pool, key=lambda k: (pool[k][0], k)):
@@ -83,13 +89,14 @@ def select(root):
     require(
         {int(r["cell"]) for r in menu if int(r["selected"])} == set(chosen), "different selection"
     )
+    require(len(menu) == len(pool) and {int(r["cell"]) for r in menu} == pool.keys(), "menu coverage")
     for r in menu:
         base, hits = pool[int(r["cell"])]
         require(
             int(r["parent"]) == base and set(map(int, r["matches"].split())) == hits,
             "different service record",
         )
-    return chosen
+    return (chosen, pool) if include_all else chosen
 
 
 def read_values(folder, label, k):
@@ -265,9 +272,130 @@ def audit(root, transfer_only=False, cell=None):
     return len(raw), sum(len(r) for r in raw.values()) * 3
 
 
+def delta_states(cost, mode, bp):
+    """Recompute each tested verdict from all admissible pairs of process counts."""
+    c = values(cost, mode)
+    states_by_name = {name: states(a, c["parent"], bp) for name, a in c.items() if name != "parent"}
+    step = states(c["inline"], c["fuse"], bp)
+    old, new = states_by_name["fuse"], states_by_name["inline"]
+    answers = {
+        "regained": old["miss"] and new["passes"],
+        "lost": old["passes"] and new["miss"],
+        "uncertain": new["over"] and not new["miss"],
+        "saved": step["drop"],
+        "added": step["rise"],
+    }
+    for name, record in states_by_name.items():
+        answers[name + "_pass"] = record["passes"]
+        answers[name + "_fail"] = record["miss"]
+    return answers
+
+
+def by_match(pool):
+    categories = {}
+    for k, (_, hits) in pool.items():
+        if not hits:
+            group = "unmatched"
+        elif PRS["A"] not in hits:
+            group = "additional"
+        elif len(hits) == 1:
+            group = "leader"
+        else:
+            group = "overlap"
+        categories[k] = group
+    return categories
+
+
+def audit_all(root, cell=None):
+    chosen, pool = select(root, include_all=True)
+    follow = root / "repair/sites/early"
+    labels = ("whole", "joint", "fuse", "inline")
+    measured = {}
+    categories = by_match(pool)
+    for k, (parent, _) in pool.items():
+        if parent > 1_000_000_000:
+            continue
+        base = "transfer" if k in chosen else "fusion"
+        locations = {
+            "parent": base,
+            "whole": base,
+            "joint": base,
+            "fuse": "fusion",
+            "inline": "sites/early",
+        }
+        measured[k] = {v: read_values(root / "repair" / s, v, k) for v, s in locations.items()}
+    require(len(measured) == 58, "tested inputs")
+    if cell is not None:
+        require(cell in pool, "choose a flagged key")
+        parent, hits = pool[cell]
+        print("Cell", cell, "archived parent", parent, "matches", sorted(hits))
+        if cell not in measured:
+            print("Outside the cost limit for selection. No local result.")
+        else:
+            verdict = delta_states(measured[cell], "median", 20)
+            conservative = delta_states(measured[cell], "range", 20)
+            for name, runs in measured[cell].items():
+                print(
+                    f"{name:<8}",
+                    *(f"{x:>13,}" for x in runs),
+                    "reference"
+                    if name == "parent"
+                    else f"median {int(verdict[name + '_pass'])}   all pairs {int(conservative[name + '_pass'])}",
+                )
+    modes = ("median", "range")
+    needed = set(product(measured, modes, (10, 20, 50, 100)))
+    for row in table(follow / "results/early_effects.csv"):
+        k, mode, bp = int(row["cell"]), row["mode"], int(row["cap_bp"])
+        needed.remove((k, mode, bp))
+        test = delta_states(measured[k], mode, bp)
+        compare(
+            row,
+            group=categories[k],
+            **{name: v for name, v in test.items() if not name.startswith("joint_")},
+        )
+    require(not needed, "missing verdicts")
+    expected = set(product((*set(categories.values()), "all"), modes))
+    summary = table(follow / "results/early_groups.csv")
+    for r in summary:
+        group, mode = r["group"], r["mode"]
+        expected.remove((group, mode))
+        keys = {k for k in pool if group == "all" or group == categories[k]}
+        selected = keys & measured.keys()
+        total = dict(flagged=len(keys), tested=len(selected))
+        decisions = [delta_states(measured[k], mode, 20) for k in selected]
+        for v in labels:
+            total[v] = sum(d[v + "_pass"] for d in decisions)
+        require(
+            all(int(r[name]) == n for name, n in total.items()), ("mismatched group", group, mode)
+        )
+        if group == "all":
+            print(mode, total)
+    require(not expected, "missing group")
+    print(
+        "Verified",
+        len(pool),
+        "service alerts,",
+        len(measured),
+        "tested configurations,",
+        8 * len(measured),
+        "decision rows and",
+        len(summary),
+        "group rows from raw counts.",
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--transfer-only", action="store_true")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--transfer-only", action="store_true")
+    scope.add_argument(
+        "--four-versions",
+        action="store_true",
+        help="check the four cumulative versions on the full 58-input panel",
+    )
     p.add_argument("--cell", type=int)
     args = p.parse_args()
-    print("Inputs and process counts", audit(ROOT, args.transfer_only, args.cell))
+    if args.four_versions:
+        audit_all(ROOT, args.cell)
+    else:
+        print("Inputs and process counts", audit(ROOT, args.transfer_only, args.cell))

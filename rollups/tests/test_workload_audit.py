@@ -1,11 +1,38 @@
 """Boundary checks for the raw-count reader on deliberately small inputs."""
 
 import unittest
+from itertools import product
 
-from workload_audit import check_chain, check_drop, check_rank, states
+from workload_audit import by_match, check_chain, check_drop, check_rank, delta_states, states
 
 
 class WorkloadAuditTests(unittest.TestCase):
+    def test_cover_types(self):
+        pool = {
+            1: (100, set()),
+            2: (100, {165458}),
+            3: (100, {165458, 164217}),
+            4: (100, {164217, 165569}),
+        }
+        self.assertEqual(by_match(pool), {1: "unmatched", 2: "leader", 3: "overlap", 4: "additional"})
+
+    def test_joint_version_recheck_for_every_combination(self):
+        # No pilot measurements. Include exact and possible threshold crossings.
+        candidates = ([990] * 3, [999, 1002, 1004], [1002] * 3, [1004] * 3)
+        for p, f, i in product(candidates, repeat=3):
+            result = delta_states(dict(parent=p, whole=p, joint=p, fuse=f, inline=i), "range", 20)
+            pairs = list(product(p, f, i))
+            passes = [500 * x <= 501 * ref for ref, _, x in pairs]
+            self.assertEqual(result["uncertain"], any(passes) and not all(passes))
+            self.assertEqual(
+                result["regained"], all(500 * old > 501 * ref >= 500 * x for ref, old, x in pairs)
+            )
+            self.assertEqual(
+                result["lost"], all(500 * old <= 501 * ref < 500 * x for ref, old, x in pairs)
+            )
+            self.assertEqual(result["saved"], all(500 * x <= 499 * old for _, old, x in pairs))
+            self.assertEqual(result["added"], all(500 * x >= 501 * old for _, old, x in pairs))
+
     def test_asymmetric_boundary(self):
         a = states([501], [500], 20)
         self.assertTrue(a["passes"] and a["rise"])
