@@ -83,6 +83,30 @@ We then \data{later/PLAN.md}{fixed a separate check} for 14--20~December. We had
 
 Four review reports qualified. Two first choices changed. In \pr{167769} neither PR matched any of three keys. In \pr{167563} neither had a service result for the single key. The resulting range of $-8.33$ to 8.33 points across the twelve rollups gives no independent support for an advantage.
 
+\paragraph{Retesting the choices most affected by missing data.}
+We \data{confirmation/PLAN.md}{selected} all three original rollups where a missing comparison could change the difference between the two first choices, and both later rollups where the choice changed. We measured every flagged configuration on four CI versions, $P$, $W$ and each choice applied to $P$. We used the version controls of Sect.~\ref{sec:repeat} and included the intervening unchanged step before incremental patches. For \pr{161208} we restored the \data{confirmation/SERDE.md}{historic benchmark} with its four threads and constrained the process to one CPU. These local observations leave the archive and its bounds unchanged.
+
+\begin{table}[tbp]
+\caption{Fresh comparisons of two first choices. $d$ counts original alerts. $W$ counts those on which the local whole-merge median was at least 0.2\% above $P$. A match requires both the whole and individual build to clear the specified margin over $P$. R selects by shared review alerts, S by paths. Range requires separation across all three repetitions. The last two rows come from the later week}\label{tab:recheck}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{0.1\% median} & \multicolumn{2}{c}{0.2\% median} & \multicolumn{2}{c}{0.2\% range}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Rollup & $d$ & $W$ & R & S & R & S & R & S\\
+\midrule
+\pr{161208} & \rv{recheck.161208.primary.keys} & \rv{recheck.161208.primary.whole} & \rv{recheck.161208.lower.r} & \rv{recheck.161208.lower.s} & \rv{recheck.161208.primary.r} & \rv{recheck.161208.primary.s} & \rv{recheck.161208.strict.r} & \rv{recheck.161208.strict.s}\\
+\pr{164609} & \rv{recheck.164609.primary.keys} & \rv{recheck.164609.primary.whole} & \rv{recheck.164609.lower.r} & \rv{recheck.164609.lower.s} & \rv{recheck.164609.primary.r} & \rv{recheck.164609.primary.s} & \rv{recheck.164609.strict.r} & \rv{recheck.164609.strict.s}\\
+\pr{167414} & \rv{recheck.167414.primary.keys} & \rv{recheck.167414.primary.whole} & \rv{recheck.167414.lower.r} & \rv{recheck.167414.lower.s} & \rv{recheck.167414.primary.r} & \rv{recheck.167414.primary.s} & \rv{recheck.167414.strict.r} & \rv{recheck.167414.strict.s}\\
+\midrule
+\pr{167563} & \rv{recheck.167563.primary.keys} & \rv{recheck.167563.primary.whole} & \rv{recheck.167563.lower.r} & \rv{recheck.167563.lower.s} & \rv{recheck.167563.primary.r} & \rv{recheck.167563.primary.s} & \rv{recheck.167563.strict.r} & \rv{recheck.167563.strict.s}\\
+\pr{167769} & \rv{recheck.167769.primary.keys} & \rv{recheck.167769.primary.whole} & \rv{recheck.167769.lower.r} & \rv{recheck.167769.lower.s} & \rv{recheck.167769.primary.r} & \rv{recheck.167769.primary.s} & \rv{recheck.167769.strict.r} & \rv{recheck.167769.strict.s}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In \pr{164609} both first choices lacked service comparisons. On the \code{image} benchmark, the whole rollup cost $\rv{recheck.image.wp}\%$ more instructions than $P$. The review choice \pr{164568} cost $\rv{recheck.image.rp}\%$ more. The path choice \pr{164581} changed the count by $\rv{recheck.image.sp}\%$. This was the only difference between the two choices at 0.2\% (Table~\ref{tab:recheck}). At 0.1\% the review choice also matched three keys in \pr{161208}. Neither of the two later rollups supplied a further advantage at either margin. A new measurement can resolve a choice for a reader on that machine without establishing which PR the original service would have flagged.
+
 \paragraph{Could a reader just inspect the discussion?}
 We subsequently \data{tries/CHRONOLOGY.md}{checked} all 382 reports in both windows. Their contents were identical on reinspection. GitHub reported no last edit and a last update before the merge. We cannot recover a historical service threshold from the messages.
 

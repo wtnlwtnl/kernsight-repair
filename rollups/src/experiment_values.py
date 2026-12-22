@@ -393,6 +393,34 @@ def test_only_repeats(m):
     )
 
 
+def confirmed_choices(m):
+    for event in (161208, 164609, 167414, 167563, 167769):
+        for margin, estimate, tag in [
+            (10, "median", "lower"),
+            (20, "median", "primary"),
+            (20, "ranges", "strict"),
+        ]:
+            cells = dict(r="r", s="s")
+            if tag == "primary":
+                cells.update(keys="d", whole="joint")
+            m.group(
+                "confirmation/results/events",
+                f"recheck.{event}.{tag}.",
+                cells,
+                event=event,
+                margin=margin,
+                estimate=estimate,
+            )
+    m.group(
+        "confirmation/results/keys",
+        "recheck.image.",
+        {k: (k + "_bp", from_bp) for k in ("wp", "rp", "sp")},
+        event=164609,
+        margin=20,
+        estimate="median",
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -417,6 +445,7 @@ def report():
     paired_repeats(m)
     reuse_values(m)
     test_only_repeats(m)
+    confirmed_choices(m)
     return m
 
 
