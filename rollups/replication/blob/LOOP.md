@@ -111,3 +111,16 @@ contain paths and processes and are temporary. These traces can
 identify which assembly was executed. They cannot demonstrate why a
 compiler selected one sequence, prove that two builds will always
 differ or identify a change a developer should roll back.
+### Two supplementary traces with a nonempty starting point
+
+After the twelve #163111 position traces and before collecting **any**
+position trace on #166613, we fixed one additional comparison.
+The earlier upper-half interval avoided a potential short path for
+empty inputs. The later experiment has a zero-length starting point
+and its Cachegrind function totals do have small remainders. Keep that
+primary comparison, then measure 15 MiB of ASCII on the later parent
+and rollup with an empty binary file. Compare to the same 30 MiB runs.
+We predict that all instructions in a unique loop will each gain
+983,040 executions, with lengths 10 and 12. The 15 MiB setting has
+not been profiled on these versions. This adds two traces, giving
+18 in total. The two comparisons share endpoints and are dependent.
