@@ -1,0 +1,12 @@
+# Does a stable number of observed sets support stopping?
+
+## Retrospective design recorded before this calculation
+
+We had already analysed the answers and costs in both windows. This new comparison is exploratory. It was motivated by the observable plateau described in the abstract of [Zhang and Pastore, TSE](https://doi.org/10.1109/TSE.2026.3764386). In mutation analysis a kill set is a set of tests. A hard-to-kill mutant may have a **smaller** nonempty set than another. Adding tests reveals new columns. Here a PR has a set of workload matches, the workload list is fixed and opening a PR reveals a new row. We keep **larger** sets for the question about coverage. We do not implement SPL-k, model defect risk, or transfer empirical claims between the two domains.
+
+1. Use all complete events in the main and later windows separately. Fix the same public order for all rules. Rank by decreasing total displayed increases, breaking ties by path order and placing absent totals last. Exclude a row only if the two bounds and the fixed alert list force it to be empty **before any opening**. An absent summary allows all alerts. The cost is details opened.
+2. Stop on the first nonempty result as a reference. Separately track the number of distinct nonempty inclusion-maximal rows, their actual family (ignoring PR identity), and the size of the union of matches. Start counting **after** the first nonempty result. Stop after 1, 2, 3 or 5 consecutive openings leaving the corresponding measure unchanged, including empty openings. If the condition never fires, finish all candidate rows. Use no lookahead, fitted cut or outcome-dependent selection among these rules.
+3. At each stop, take the observed union as the answer and subtract the largest observed row to estimate extra matches. Compare the implied binary decision with the complete answer. Report both error directions, wrong union identities, missed pairs, totals and event counts, including decisions not forced at that point. Exhaustion is a valid stop.
+4. For **each** target (binary decision, union identities, exact extra count), compute the earliest certified prefix on that fixed order, even the empty prefix. Only score the certified rule for its own target. Cross-check against the existing replays which additionally skip rows rendered irrelevant while reading. No comparison with test-generation budgets or elapsed time.
+
+All bounds in this check are assumed valid. Procedures consuming the full table use the same completed events and exclude no adverse examples.
