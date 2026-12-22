@@ -1,9 +1,9 @@
 # What did we know when we chose each analysis?
 
 Use the timestamp and the **first snapshot** column to read what the
-study proposed at that point. The last column opens the current version,
+study recorded at that point. The last column opens the current version,
 which can incorporate results, amendments or reproduction notes. The
-table covers 71 design and analysis notes in the Rust study. It omits
+table covers 84 design and analysis notes in the Rust study. It omits
 general guides, outcomes documented only in results tables, the source
 code and the historical project at the repository root.
 
@@ -66,7 +66,30 @@ independent registration.
   an instruction-count win from faster execution of the compiler.
   [Resumption notes](MEASUREMENT.md) describe interrupted measurements.
 
+* **What counts as new evidence?** The [summary stability replay](context/PLATEAU.md)
+  is an analysis of the same archived tables after their outcomes
+  were known. The [scan history](repair/indexed/CONTEXT.md) starts from
+  a later Rust optimization that was already public. The
+  [source composition](repair/fusion/COMBINED.md) verifies the measured
+  code. None of these creates another independent merge.
+* **Implementation checks.** [The shared traversal](repair/fusion/PLAN.md)
+  was developed on diagnostic commands. The [command audit](repair/fusion/WORKLOADS.md)
+  separates list equality from instructions on actual workloads.
+  [The timing follow-up](repair/native/FOLLOWUP.md) targets a different
+  outcome. [The scaling experiment](repair/scaling/PLAN.md) uses
+  another revision of the same compiler. The [combined packaging
+  study](repair/components/PLAN.md) records the preflight requirement.
+  See its [outcome](repair/components/README.md) for the decision to report
+  only supported combinations. [Reexport edits](repair/reexports/PLAN.md)
+  follow the measured subset results and reuse the same workloads.
+
 ## How to audit an entry
+
+Run `python -I -S src/check_study_record.py` from `rollups/` to check
+the local paths, links and ordering. With the complete branch history,
+add `--history` to check the first commit, UTC time and original title
+of every listed note against Git. A note may summarize an outcome in
+its first version. The table includes such notes to document the sequence.
 
 In a Git checkout containing this branch's history, from the repository
 root, for example
@@ -153,3 +176,16 @@ results are included in the downloadable study.
 | 22 03:06:07 | [`0a1e1a02`](https://github.com/wtnlwtnl/kernsight-repair/blob/0a1e1a02715ba119adb96771c4add563950280e0/rollups/replication/tests_only/CROSS.md) | Which part of a CI installation carries the contrast? | [replication/tests_only/CROSS.md](replication/tests_only/CROSS.md) |
 | 22 03:39:09 | [`aaa96225`](https://github.com/wtnlwtnl/kernsight-repair/blob/aaa962254f97feace73e6e4a6483eda227dd66cd/rollups/replication/small/PLAN.md) | Measuring whole panels when service probes are absent | [replication/small/PLAN.md](replication/small/PLAN.md) |
 | 22 04:05:35 | [`a120d6f7`](https://github.com/wtnlwtnl/kernsight-repair/blob/a120d6f7d7dabf5c14a4f43ffd14b93ff7608f61/rollups/context/BUDGET.md) | What budget is sufficient before seeing the replies? | [context/BUDGET.md](context/BUDGET.md) |
+| 22 05:00:53 | [`c9e46d4f`](https://github.com/wtnlwtnl/kernsight-repair/blob/c9e46d4f351699ac73c36a25ed34790fb93f6b2e/rollups/repair/fusion/PLAN.md) | Can two link preparations share a traversal? | [repair/fusion/PLAN.md](repair/fusion/PLAN.md) |
+| 22 05:21:04 | [`9e918cf3`](https://github.com/wtnlwtnl/kernsight-repair/blob/9e918cf370ebb8d9a656632028851ff1cadb09d5/rollups/replication/HOST.md) | A small reproducible comparison on another Linux machine | [replication/HOST.md](replication/HOST.md) |
+| 22 05:25:44 | [`8f2e3c74`](https://github.com/wtnlwtnl/kernsight-repair/blob/8f2e3c74f37f1417fdb122476e3d3963c418c388/rollups/repair/indexed/PLAN.md) | Comparing two representations of the visited state | [repair/indexed/PLAN.md](repair/indexed/PLAN.md) |
+| 22 05:27:25 | [`9e4f2559`](https://github.com/wtnlwtnl/kernsight-repair/blob/9e4f2559441c0bfa0ebc11d2f31e90aee65e18db/rollups/repair/indexed/CONTEXT.md) | Interpreting the later decrease | [repair/indexed/CONTEXT.md](repair/indexed/CONTEXT.md) |
+| 22 05:44:21 | [`5a75510d`](https://github.com/wtnlwtnl/kernsight-repair/blob/5a75510d7131bc96f973f917276f162dffac4208/rollups/repair/native/FOLLOWUP.md) | Does sharing the scan change the duration of a complete command? | [repair/native/FOLLOWUP.md](repair/native/FOLLOWUP.md) |
+| 22 05:48:18 | [`ad441c38`](https://github.com/wtnlwtnl/kernsight-repair/blob/ad441c38bd0e2a110a20aabdf9b9d9799fed810d/rollups/repair/fusion/WORKLOADS.md) | Does a real workload use the changed walk? | [repair/fusion/WORKLOADS.md](repair/fusion/WORKLOADS.md) |
+| 22 06:04:10 | [`0c78a6cf`](https://github.com/wtnlwtnl/kernsight-repair/blob/0c78a6cfa3844ad88f92e7035e51bab36e634b8b/rollups/repair/reexports/PLAN.md) | Can #162859 retain the documentation and the earlier cost? | [repair/reexports/PLAN.md](repair/reexports/PLAN.md) |
+| 22 06:12:17 | [`9762b639`](https://github.com/wtnlwtnl/kernsight-repair/blob/9762b639c48dd7543e6d45fda10191ea38d0e357/rollups/repair/components/PLAN.md) | Does the reduction follow the compiler or its target libraries? | [repair/components/PLAN.md](repair/components/PLAN.md) |
+| 22 06:18:55 | [`5417cfb9`](https://github.com/wtnlwtnl/kernsight-repair/blob/5417cfb99500ac72daf6f01fc418c513e13b80f3/rollups/powerset/RESULTS.md) | Two equally large matches lead to different decisions in #162859 | [powerset/RESULTS.md](powerset/RESULTS.md) |
+| 22 06:37:01 | [`cb090553`](https://github.com/wtnlwtnl/kernsight-repair/blob/cb0905530b0854a50058d3a8bd66330a42947b73/rollups/repair/fusion/UI.md) | Exercise the new compiler with the upstream harness | [repair/fusion/UI.md](repair/fusion/UI.md) |
+| 22 06:42:56 | [`60ba6eab`](https://github.com/wtnlwtnl/kernsight-repair/blob/60ba6eabccf31d5826468dccf4df28395fbeedd6/rollups/repair/scaling/PLAN.md) | Does sharing a compiler scan save work in a later revision? | [repair/scaling/PLAN.md](repair/scaling/PLAN.md) |
+| 22 07:03:46 | [`fc3a6c9e`](https://github.com/wtnlwtnl/kernsight-repair/blob/fc3a6c9ea7cdc3689542f4cecbe09d4ad8390eaa/rollups/context/PLATEAU.md) | Does a stable number of observed sets support stopping? | [context/PLATEAU.md](context/PLATEAU.md) |
+| 22 07:32:01 | [`8fcd381b`](https://github.com/wtnlwtnl/kernsight-repair/blob/8fcd381b8797c981b4ad409c2a55abc9e90094cc/rollups/repair/fusion/COMBINED.md) | A single diff from the Rust rollup to the measured Fuse compiler | [repair/fusion/COMBINED.md](repair/fusion/COMBINED.md) |

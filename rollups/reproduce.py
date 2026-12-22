@@ -193,6 +193,7 @@ def regenerate(root, full, archive_only, figures):
     call(str(BASE / "literature" / "discovery.py"))
     call(str(BASE / "literature" / "check_citations.py"))
     call(str(BASE / "repair" / "fusion" / "compose.py"), "--check")
+    call(str(BASE / "src" / "check_study_record.py"))
     for name in ARCHIVE_SCRIPTS:
         call("src/" + name + ".py")
     call("src/explore.py")
