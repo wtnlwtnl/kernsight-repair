@@ -112,6 +112,7 @@ GitHub caches the extraction command is `python src/all_alerts.py
 --capture MAIN LATER --output NEW`. The [tests](../tests/test_all_alerts.py)
 also check a hypothetical unsupported zero that would lead to a
 decision with no unconditional guarantee.
+
 ## Public run after the UTC cutoff
 
 We specified the day in
