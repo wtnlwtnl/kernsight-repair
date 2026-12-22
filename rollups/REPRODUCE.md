@@ -395,6 +395,10 @@ For context annotations, follow the line references in
 
 ## Repeating compiler measurements
 
+For a single-key check with prebuilt compilers, start with the
+[portable comparison](replication/HOST.md). The default offline invocation
+`python3 -I -S replication/check_host.py` needs only Python 3.11 or newer.
+
 These are optional, compute-intensive experiments. Use a separate Linux
 x86-64 environment without credentials, a fresh working directory for each
 study, GNU tar, patch, git, zstd, xz, dpkg-deb, a C/C++ toolchain, make,
