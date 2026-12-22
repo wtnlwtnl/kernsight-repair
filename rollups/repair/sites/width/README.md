@@ -54,3 +54,29 @@ One and Two at 614 fields to that at 8. In this difference all eight
 triples are distinct. Interval subtraction thus gives the exact range
 over all 6,561 choices of one run per triple. It does not model builds
 or executions beyond those observed.
+## Result with warnings enabled
+
+On #167996 the checker reported two snapshots for every input.
+Both contained only single-reader entries for One and only
+two-reader entries for Two. Both were empty for Ordinary. The
+exit statuses and stdout and stderr hashes agree across builds
+for each program. The [inspection log](results/inspections.csv)
+also shows that the warnings differed **between** programs.
+For example, the two 40,831-byte inputs at width 614 produced
+28,233 and 33,145 bytes of diagnostic output.
+
+| Fields | One | Two | Ordinary | One minus Two |
+|---:|---:|---:|---:|---:|
+| 8 | −13,020 | −5,505 | −4,139 | −7,515 |
+| 64 | 124,012 | −14,542 | −4,369 | 138,554 |
+| 256 | 588,029 | −45,529 | −4,572 | 633,558 |
+| 614 | 1,473,497 | −92,732 | −5,745 | 1,566,229 |
+
+These are instructions saved by Inline against each shape's own
+unmodified compiler [on medians](results/measurements.csv).
+The [change in the difference](results/change.csv) from 8 to 614
+was +1,573,744 instructions. Within each version and input all three
+repeats gave the same count. Only One at widths 64, 256 and 614
+saved 0.2% or more. None of the increases reached 0.2%.
+The main comparison supports the prediction in [the plan](../WIDTH.md).
+The differing diagnostics motivate a separate check.
