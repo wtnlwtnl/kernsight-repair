@@ -45,6 +45,8 @@ ARCHIVE_SCRIPTS = (
     "cycles",
     "thinning",
     "concordance",
+    "margins",
+    "margin_audit",
     "opposition",
     "binary_batch",
     "projections",
