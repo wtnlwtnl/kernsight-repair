@@ -489,6 +489,98 @@ def later_observations(m):
     )
 
 
+def transfer_deletions(m):
+    folder = "repair/removals/results/"
+    m.group(
+        folder + "comparison",
+        "deletion.",
+        {
+            "keys": "n",
+            "families": "benchmarks",
+            "match": "drops",
+            "leader": "a_drops",
+            "wins": "beats_all",
+            "against": "beats_a",
+        },
+        cap_bp=20,
+        mode="median",
+        group="additional",
+    )
+    m.group(
+        folder + "comparison",
+        "deletion.a.",
+        {"dropped": "drops", "total": "n"},
+        cap_bp=20,
+        mode="median",
+        group="leader",
+    )
+    m.group(
+        folder + "comparison",
+        "deletion.higher.",
+        {"dropped": "drops"},
+        cap_bp=50,
+        mode="median",
+        group="additional",
+    )
+    for where in ("match", "other"):
+        m.group(
+            folder + "summary",
+            "deletion." + where + ".",
+            {"n": "n", "down": "drop"},
+            cap_bp=20,
+            mode="median",
+            relation=where,
+            edit="all",
+        )
+    m.group(
+        folder + "summary",
+        "deletion.other.",
+        {"stable": "drop"},
+        cap_bp=20,
+        mode="range",
+        relation="other",
+        edit="all",
+    )
+    for k, edit in [(300, "C"), (302, "A")]:
+        m.group(
+            folder + "effects",
+            f"deletion.{k}.",
+            {"effect": ("over_w_bp", from_bp)},
+            cap_bp=20,
+            mode="median",
+            cell=k,
+            edit=edit,
+        )
+    for rule in ("matched", "codegen"):
+        m.group(
+            folder + "profile_rule",
+            "deletion." + rule + ".",
+            {"both": "both", "n": "selected"},
+            label="drop-a",
+            mode="median",
+            scope="all",
+            rule=rule,
+        )
+    m.group(
+        folder + "profile_strata",
+        "deletion.",
+        {"pairs": "pairs"},
+        label="drop-a",
+        mode="median",
+        scope="all",
+        stratum="profile_benchmark",
+    )
+    m.group(
+        folder + "summary",
+        "deletion.chosen.",
+        {"passes": "passes", "miss": "miss"},
+        cap_bp=20,
+        mode="median",
+        relation="combined",
+        edit="R-010",
+    )
+
+
 def report():
     m = Numbers()
     for name in ("hello_debug", "hello_opt", "unused", "derive_doc", "path8", "path1"):
@@ -516,6 +608,7 @@ def report():
     confirmed_choices(m)
     component_checks(m)
     later_observations(m)
+    transfer_deletions(m)
     return m
 
 

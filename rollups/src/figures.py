@@ -1680,6 +1680,69 @@ def repair_grid():
     save(fig, 18)
 
 
+def removals():
+    """One row per workload, in the same group and cell order as the transfer plot."""
+    effects = read("effects", "repair/removals/results").query("cap_bp == 20 and mode == 'median'")
+    menu = read("menu", "repair/transfer").query("selected == 1").sort_values("cell")
+    versions = ("A", "B", "C", "D", "R-010")
+    cols = list(zip(versions, (53.8, 68.05, 82.3, 96.55, 111.7), strict=True))
+    modes = {"check": "C", "opt": "O", "debug": "D", "doc": "R", "doc-json": "J"}
+    scen = {"incr-unchanged": "U", "incr-patched: println": "P", "full": "F", "incr-full": "I"}
+    names = {"html5ever-0.31.0": "html5ever", "bitmaps-3.2.1": "bitmaps"}
+    settings = (
+        ("leader", "A only"),
+        ("overlap", "A together with B or D"),
+        ("additional", "One of B, C or D only"),
+        ("unmatched", "No individual match"),
+    )
+    check(len(menu) == 31 and len(effects) == 5 * len(menu), "missing comparison")
+    look = effects.set_index(["cell", "edit"])
+    check(look.index.is_unique and len(effects.query("relation=='match'")) == 33, "incorrect labels")
+    fig, ax = canvas(156)
+    text(ax, 0.6, 152.6, "Archived alert", INK, True, sz=8.8)
+    text(ax, 75.2, 152.6, "Remove from W", INK, True, "center", 8.7)
+    line(ax, 46.8, 149.8, 103.1, 149.8, c=INK)
+    text(ax, 111.7, 152.6, "Edit", INK, True, "center", 8.7)
+    line(ax, 105.0, 149.8, 118.4, 149.8, c=INK)
+    for x, name in ((0.6, "Key"), (8.3, "Benchmark"), (36.8, "Build")):
+        text(ax, x, 147.2, name, FADE, True, sz=7.9)
+    for key, x in cols:
+        text(ax, x, 147.2, key, FADE, True, "center", 8.1)
+    y = 142.9
+    for group, title in settings:
+        cases = menu[menu.group == group]
+        box(ax, 0.5, y - 1.9, 118, 3.8, "#E7EDF1")
+        text(ax, 1.1, y, f"{title}  ({len(cases)})", BLUE, True, sz=8.05)
+        y -= 4.15
+        for _, c in cases.iterrows():
+            text(ax, 6.35, y, str(c.cell), FADE, False, "right", 7.85)
+            text(ax, 8.3, y, names.get(c.benchmark, c.benchmark), INK, sz=7.85)
+            code = modes[c.profile] + "/" + scen[c.scenario]
+            text(ax, 40.75, y, code, FADE, False, "center", 7.85)
+            for key, x in cols:
+                r = look.loc[(c.cell, key)]
+                border = r.relation == "match"
+                check(r.group == group and r.benchmark == c.benchmark, "incorrect join")
+                val = r.over_w_bp / 100
+                flag = bool(r["drop"] or r["rise"])
+                color = TEAL if r["drop"] else RUST if r["rise"] else FADE
+                face = LT if r["drop"] else "#FBE6DC" if r["rise"] else PALE
+                box(ax, x - 6.8, y - 1.76, 13.6, 3.52, face, INK if border else "none", lw=0.82)
+                value = f"{val:+.2f}".replace("-", "−") if abs(val) >= 0.005 else "0.00"
+                text(ax, x, y, value, color, flag, "center", 7.95)
+            y -= 3.83
+        y -= 0.56
+    check(4.8 < y < 6.3, "check vertical spacing")
+    for x, name, fc, ec in (
+        (0.7, "Match on P", PALE, INK),
+        (34, "Drop ≥ 0.2%", LT, "none"),
+        (70, "Rise ≥ 0.2%", "#FBE6DC", "none"),
+    ):
+        box(ax, x, 1.3, 5.2, 3.42, fc, ec, lw=0.82)
+        text(ax, x + 6.8, 3, name, INK, False, sz=8.0)
+    save(fig, 19)
+
+
 def main():
     functions = [
         design,
@@ -1700,6 +1763,7 @@ def main():
         requirements,
         parser_edits,
         repair_grid,
+        removals,
     ]
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--only", type=int, nargs="+", choices=range(1, len(functions) + 1))

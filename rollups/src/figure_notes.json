@@ -160,5 +160,14 @@
     "在 #164217 匹配且能对照的 28 项上，后来的 #166264 有 17 项下降。其余可对照的 70 项里只有 1 项下降。先看同一个基准内的两个组，再比较后来合并的四个成员。",
     "The two comparisons have different parents. Some inputs disappeared, and 9 of the 17 decreases are configurations of one benchmark. This association cannot establish developer intent.",
     "两次比较的父版本不同。部分输入缺失，17 项下降中有 9 项来自同一个基准。结果无法说明开发者为什么修改这段代码。"
+  ],
+  "removals": [
+    5,
+    "Can a match guide a removal?",
+    "按匹配结果撤哪项更有效？",
+    "Each border marks an archive match on the parent. Read across the four single removals to see which reduces instructions on the merged version. The last column combines three changes.",
+    "方框标出在共同父版本上匹配的成员。横看前四列，比较在整批代码上单独撤回各项后节约的指令。最后一列同时改了三项。",
+    "A cost decrease relative to W can still leave the task over its limit relative to P. The selected configurations favor smaller builds.",
+    "相对整批 W 有节约，仍可能超过父版本 P 的上限。所选配置偏向小型编译任务。"
   ]
 }
