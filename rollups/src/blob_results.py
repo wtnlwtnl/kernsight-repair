@@ -7,6 +7,7 @@ import gzip
 import json
 import re
 from collections import Counter
+from functools import lru_cache
 from itertools import product
 from pathlib import Path
 from statistics import median
@@ -79,6 +80,7 @@ def residuals(data, role, model, grid=GRID):
     )
 
 
+@lru_cache(maxsize=32768)
 def normalize(fn):
     """Merge labels differing only by rustc hex disambiguators for descriptive accounting."""
     fn = re.sub(r"::h[a-f0-9]{16}(?=$|\.)", "", fn)
