@@ -1,4 +1,4 @@
-"""Run the pinned Rust compiletest harness on two immutable compiler snapshots."""
+"""Run the pinned Rust compiletest harness on immutable compiler snapshots."""
 
 from __future__ import annotations
 
@@ -186,6 +186,7 @@ def run(
     for folder in (scratch, out):
         folder.mkdir(exist_ok=True, parents=True)
     for label in labels:
+        check(label != "fuse" or rust_src, "Fuse uses the linked comparison")
         package = packs / (label + ".tar.zst")
         data = read(builds / (label + ".json"))
         check(
@@ -252,7 +253,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("lab", "builds", "packs", "driver", "scratch", "out"):
         p.add_argument(name, type=Path)
-    p.add_argument("--labels", choices=LABELS, nargs="+", default=LABELS)
+    p.add_argument("--labels", choices=(*LABELS, "fuse"), nargs="+", default=LABELS)
     p.add_argument("--only", nargs="+")
     controls = p.add_mutually_exclusive_group()
     controls.add_argument(

@@ -1,0 +1,25 @@
+# Exercise the new compiler with the upstream harness
+
+22 December 2026 UTC. We fixed this extension after seeing the five
+probe costs on Fuse, the existing validation of Joint and the small
+parser and diagnostic comparisons in the new experiment. We had not
+run the compiletest suite on Fuse. Passing an object-file check does
+little to test a change in how symbols are prepared for linking.
+
+Use the **measured, uninstrumented** Fuse installation. Repeat exactly
+the second condition of the [UI study](../ui/README.md) with the
+standard library sources linked. Require the same compiler package
+as for the workload measurements and the same upstream harness,
+helper, commands, library files and input revisions as in the existing
+Joint comparison. Include the full compile-only panel and both sets of
+negative execution controls. Also repeat the [positive execution
+checks](../ui/RUNTIME.md). Use the same process options and file
+filters. Keep failures and ignored tests in every denominator.
+
+Pair each result with Joint by file and revision. Compare the status
+of each test, and compare reported failure text by digest where both
+failed. Report any extra failures. Overlap is deliberate and we do
+not add counts from execution controls to the original coverage.
+A test selected for automatic execution can still be skipped by the
+harness. Equivalent test status does not imply identical generated code,
+identical behavior on every target or a successful full Rust test run.
