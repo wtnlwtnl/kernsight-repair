@@ -23,7 +23,7 @@ python -I -S triage.py triage-example.json --witnesses
 ```
 
 > **Rust 研究分支**　[英文研究稿](rollups/manuscript/main.pdf) · [可编辑 LaTeX](rollups/manuscript/editable.zip) · [中文说明](rollups/README.md) · [离线复现](rollups/REPRODUCE.md)
-> 研究 Rust 批量合并发生编译性能告警后，查到一个匹配改动时还遗漏多少证据。本版已有历史变点分析、合并前评测、读完摘要后的停止条件、实际回退和 24 个源码组合的实测。两处新补丁保留四项行为，成本上限为 0.2% 时仍有一项超出。三组完整组合和跨版本复测仍在进行。
+> 主样本中 73 次有完整记录的 Rust 批量合并里，有 31 次即使先查到匹配最多的改动，继续查还能找到新匹配。[跨批次复测](rollups/replication/README.md)检查这些信号能否重现。另在 #165760 上[更换实现并加入两处实验性补丁](rollups/repair/transfer/README.md)，保留四项指定行为。按 0.2% 的指令数上限，31 个原始配置中通过的从 5 个增至 22 个，仍有 9 个超限。两处的 31 分别指合并次数和单次合并的配置数。
 >
 > 以下内容保留 [原工程与上一版研究](https://github.com/wtnlwtnl/kernsight-repair/tree/fbef4c439c4ffec06f113d7ad757061ce5f5d508) 的实验入口。[上一轮总结](REVIEW.md)和[旧英文稿](paper/main.pdf)讨论旧实验。请先读[研究方向调整与旧稿引文校正](rollups/STUDY_CHANGES.md)。
 

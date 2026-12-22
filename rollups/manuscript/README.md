@@ -5,17 +5,18 @@
 [Article PDF](main.pdf) · [Editable sources](editable.zip) ·
 [Analysis and data](https://github.com/wtnlwtnl/kernsight-repair/tree/research/rust-rollups/rollups)
 
-This review copy includes change point checks, stopping conditions
-for summary counts, randomized query orders, a thread-only reader, the archival analysis, the following
-week, official compiler cases, interventions on 24 measured variants
-of #165760, a six-way comparison of parser changes and checks of prediction
-errors on held-out combinations. The appendices derive the bounds and
-report the additional prediction tests. The new code for dead-code
-analysis, its activation check and the paired upstream compiler tests
-are in the article. The compiler grouping check for #165244 uses nine CI versions
-and twelve separate traces. Four-way comparisons on all 31 selected keys are included.
-The additional comparator and the three four-PR experiments are outside
-this version.
+The paper follows a Rust performance alert from a bundled merge to
+possible source edits. It separates what the public comparisons show
+from what happened when the code was actually changed. The first
+three questions concern coverage, sensitivity and stopping. The last
+two concern diagnosis and tests of potential repairs.
+
+For a short reading path, start with the example in the introduction.
+Read the five answers in order, then revisit the comparison behind
+the one that matters to you. In the measurement checks, 31 positive
+rollups each supply one input. In the repair evaluation, 31 different
+inputs all come from a single rollup. The methods and calculations
+needed to distinguish them are included here.
 
 ## Reading and editing
 
