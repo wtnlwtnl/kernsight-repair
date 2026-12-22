@@ -11,11 +11,12 @@ import tarfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from assets import TARGET, fetch, sha256
+from assets import fetch, sha256
+from toolchain import extract_pinned
 from trees import digest, fingerprint, inputs_tree, scope
 
 from quartets import STUDY
-from records import ROOT, check
+from records import check
 
 HERE = STUDY.series
 RESOURCES = json.loads((HERE / "resources.json").read_bytes())
@@ -207,36 +208,7 @@ def select(lab, label):
 
 def setup(lab):
     mark(lab)
-    if not (lab / "prepared").is_file():
-        for item, directory, strip, suffix in [
-            ("src.tgz", "source", 1, []),
-            ("backtrace.tgz", "source/library/backtrace", 1, []),
-            ("llvm.tar.xz", "llvm", 2, ["rust-dev-nightly-" + TARGET + "/rust-dev"]),
-        ]:
-            dest = lab / directory
-            dest.mkdir(parents=True, exist_ok=True)
-            subprocess.run(
-                ["tar", "-xf", lab / item, "--strip-components=" + str(strip), "-C", dest, *suffix],
-                check=True,
-            )
-        ld = lab / "llvm/bin/ld.lld"
-        if not ld.exists():
-            ld.symlink_to("lld")
-        version = RESOURCES["rustc.tar.xz"]["url"].split("/")[-2]
-        check(re.fullmatch(r"2026-\d\d-\d\d", version), "invalid bootstrap date")
-        cache = lab / "source/build/cache" / version
-        cache.mkdir(exist_ok=True, parents=True)
-        for tool in ("cargo", "rustc", "rust-std"):
-            f = cache / (tool + "-beta-" + TARGET + ".tar.xz")
-            if not f.exists():
-                f.symlink_to(lab / (tool + ".tar.xz"))
-        subprocess.run(["dpkg-deb", "-x", lab / "valgrind.deb", lab / "vg"], check=True)
-        (lab / "prepared").write_text(MARKER)
-    template = (ROOT / "factorial/boot.toml.in").read_text().replace("@LAB@", str(lab))
-    config = lab / "source/bootstrap.toml"
-    if not config.exists():
-        config.write_text(template)
-    check(config.read_text() == template, "modified compiler options")
+    extract_pinned(lab, RESOURCES, MARKER)
 
 
 if __name__ == "__main__":
