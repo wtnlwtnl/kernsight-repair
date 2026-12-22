@@ -39,6 +39,26 @@ Each event has four [tables](results).
   flags. The denominator for a coverage rate is `used`. A zero
   denominator is undefined.
 
+## Comparing identities across both local builds
+
+After regenerating the tables for all three rollups, run
+`python -S src/bridge_pool.py`. The [comparison](../../src/bridge_pool.py)
+checks each margin independently against the three panel files.
+This additional summary was designed after seeing the first two
+rollups. We retained the original classification rules.
+
+* A `rollup` identity is a pair of rollup and configuration.
+* An `addition` identity also includes the identity of one PR.
+  The four positions on one rollup are distinct from the four
+  positions on another, even when their workload identifiers match.
+* A `joint` match requires both the addition and that rollup to
+  meet the local criterion for the same configuration.
+* The reference always uses the observed service alerts. For
+  `cutoff`, `positive` and `20bp` only the **local** classifications
+  vary. The two local methods can retain the same number of service
+  alerts and agree on none of the matched PRs. Check `both_retain`,
+  `neither_retains` and `shared_new` separately.
+
 ## Measure from scratch
 
 Use a pinned x86-64 Linux CPU with the [CI replay](../README.md)
