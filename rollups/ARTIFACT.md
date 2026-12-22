@@ -75,7 +75,7 @@ plot with a short reading note, a limitation and the files used to produce it.
 [The index](figure-index.csv) identifies input hashes, PDF files and the
 corresponding function in [figures.py](src/figures.py).
 The [design history](STUDY_RECORD.md) links to the original versions of
-88 notes and distinguishes initial choices from later analyses.
+89 notes and distinguishes initial choices from later analyses.
 The [collection plan](PROTOCOL.md), [scoring plan](DESIGN.md),
 [extensions](EXTENSIONS.md) and [measurement log](MEASUREMENT.md) record
 the sequence of decisions, pilots and interruptions. The
