@@ -249,6 +249,31 @@ def totals(data):
         )
 
 
+def span(data):
+    """Report the envelope across backgrounds without pooling counts or duplicating cells."""
+    groups = defaultdict(list)
+    for r in data:
+        if r["threshold_bp"] == 20 and r["mode"] == "range":
+            groups[r["benchmark"], r["effect"]].append(r)
+    for (benchmark, effect), g in sorted(groups.items()):
+        n = GROUPS[benchmark]
+        check(len(g) == len({(r["cell"], r["context"]) for r in g}) == n * len(BACKGROUNDS), "pairs")
+        yield dict(
+            benchmark=benchmark,
+            effect=effect,
+            configurations=n,
+            contrasts=len(g),
+            median_min_bp=min(r["middle_bp"] for r in g),
+            median_max_bp=max(r["middle_bp"] for r in g),
+            lowest_bp=min(r["low_bp"] for r in g),
+            highest_bp=max(r["high_bp"] for r in g),
+            lower_all=sum(r["high_bp"] < 0 for r in g),
+            higher_all=sum(r["low_bp"] > 0 for r in g),
+            reduced=sum(r["direction"] < 0 for r in g),
+            increased=sum(r["direction"] > 0 for r in g),
+        )
+
+
 def report(series, directory):
     verify_lock()
     builds = verify_builds(series, directory)
@@ -258,6 +283,7 @@ def report(series, directory):
         scan_counts=counts,
         scan_changes=diffs,
         scan_summary=list(totals(diffs)),
+        scan_span=list(span(diffs)),
         scan_tests=list(ui_summary(directory, builds)),
     )
 

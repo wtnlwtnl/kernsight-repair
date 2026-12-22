@@ -96,6 +96,41 @@ Compare exit status, standard output and standard error on the same
 inputs. Compare tool failures explicitly. The expected diagnostic for
 the unchanged field-read example is checked separately.
 
+## Comparison on the same source and commands
+
+[Build and command counts](extension/results/scan_counts.csv) ·
+[Every contrast](extension/results/scan_changes.csv) ·
+[Across both backgrounds](extension/results/scan_span.csv) ·
+[Diagnostic status and output](extension/results/scan_tests.csv)
+
+For each compiler and configuration we take the median of three
+instruction counts. Below we give the smallest and largest reduction
+over the configurations and both backgrounds. A negative saving
+indicates an increase. The CSV files express cost changes in basis
+points, so the table negates them and divides by 100.
+
+| Program | Configurations | Upstream saving | Split saving |
+| --- | ---: | ---: | ---: |
+| `unused-warnings` | 3 | 0.624% to 0.642% | 0.579% to 0.595% |
+| `issue-58319` | 6 | 0.035% to 0.065% | 0.019% to 0.061% |
+| `include-blob` | 4 | −0.0033% to 0.0023% | −0.0006% to 0.0003% |
+
+Only the three `unused-warnings` tasks exceeded a saving of 0.2%.
+For each of these tasks on both backgrounds, the upstream optimization
+also outperformed Split over all pairings of observed runs. Split
+cost between 0.039% and 0.048% more. Neither implementation has an
+advantage as large as 0.2% over the other on any input.
+
+Every compiler returned the same expected field-read witness. On
+244 files the six compilers returned the same status and output
+digests for each file. Each accepted 108, with no crashes.
+Inputs intended to elicit diagnostics can legitimately be rejected.
+This check cannot establish equivalence for other programs.
+
+We would keep the existing upstream scan. The residual cost on the
+six configurations of `issue-58319` motivates the separate
+[comparison of how field reads are recorded](../sites/PLAN.md).
+
 ## Reproduction
 
 The first program below only needs the public archive and selection

@@ -1,0 +1,58 @@
+{
+  "binaries": {
+    "driver": "a690a6bfc2ae5785bd96956b7514f99f8e67f5732ebf675072879ec8bd8fe40b",
+    "rustc": "4e1381347cc16db3566c28cb8640cce0d2c795258ff92625bb8ae5bbe3a05fb3",
+    "sysroot": "cbac43ba21043e90a6a8dcde64d3f399e955942f4328add23d719d4a139b6681"
+  },
+  "bytes": 72442478,
+  "pack": "3b21230841f638dd5d419645610cf1fa1ed649ef95272b452479633adbf5231d",
+  "source": {
+    "before": "1101",
+    "content": "30c6713b7f6c4f5d52ecce9a31e4605deebd6a3200b3258f528b7ef579b8f8d9",
+    "cores": [
+      1,
+      2,
+      4
+    ],
+    "edited": "221d630bbda09ac1e35941ab4551b5b541d786e480f12a742ad724773b7d922b",
+    "ended": "2026-12-22T10:36:13+00:00",
+    "jobs": 3,
+    "label": "split-w",
+    "original": "4e0921280d6991cdb0f14004a683425039b836765919e182e5d43a665877bc41",
+    "previous": "311ddadc2fbc1dd8e7cb6cfc63a58b5b138c38cdae3e00bd54fc937a5a4f6df1",
+    "started": "2026-12-22T10:25:44+00:00",
+    "touched": [
+      "compiler/rustc_borrowck/src/diagnostics/conflict_errors.rs",
+      "compiler/rustc_borrowck/src/diagnostics/find_use.rs",
+      "compiler/rustc_borrowck/src/diagnostics/mod.rs",
+      "compiler/rustc_borrowck/src/region_infer/region_context.rs",
+      "compiler/rustc_codegen_gcc/src/attributes.rs",
+      "compiler/rustc_lint/src/builtin.rs",
+      "compiler/rustc_middle/src/mir/mod.rs",
+      "compiler/rustc_middle/src/mir/pretty.rs",
+      "compiler/rustc_middle/src/mir/traversal.rs",
+      "compiler/rustc_middle/src/mir/visit.rs",
+      "compiler/rustc_mir_build/src/builder/mod.rs",
+      "compiler/rustc_mir_transform/src/abort_unwinding_calls.rs",
+      "compiler/rustc_mir_transform/src/check_call_recursion.rs",
+      "compiler/rustc_mir_transform/src/check_enums.rs",
+      "compiler/rustc_mir_transform/src/ffi_unwind_calls.rs",
+      "compiler/rustc_mir_transform/src/inline.rs",
+      "compiler/rustc_mir_transform/src/instsimplify.rs",
+      "compiler/rustc_mir_transform/src/lib.rs",
+      "compiler/rustc_mir_transform/src/lint_tail_expr_drop_order.rs",
+      "compiler/rustc_mir_transform/src/lower_intrinsics.rs",
+      "compiler/rustc_mir_transform/src/shim.rs",
+      "compiler/rustc_mir_transform/src/simplify.rs",
+      "compiler/rustc_passes/src/dead.rs",
+      "src/tools/clippy/clippy_utils/src/lib.rs",
+      "src/tools/clippy/clippy_utils/src/mir/mod.rs",
+      "tests/crashes/152295.rs"
+    ],
+    "tree": "5d0f7872d9a48e3d833bb0c8ab09e46225f0c3047eec6149f50146dad1057edb"
+  },
+  "tools": {
+    "rustc": "rustc 1.102.0-nightly\nbinary: rustc\ncommit-hash: unknown\ncommit-date: unknown\nhost: x86_64-unknown-linux-gnu\nrelease: 1.102.0-nightly\nLLVM version: 23.1.6\n"
+  },
+  "witness": null
+}
